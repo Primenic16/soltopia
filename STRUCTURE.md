@@ -295,3 +295,20 @@ Rules: no nudity, ever. Island clothes stay stylish and tasteful.
 - **3 animals:** Sollie (hero), Mochi (Read charts), Bandit (rival).
 - **1 robot:** Pip (AI agents).
 Old hamster Pennie kept in `art/archive/`.
+
+## 19. Art files (2026-12-08)
+- `art/<name>.png`: full-body art on white. `art/cutout/`: transparent PNG. `art/svg/`: SVG (vtracer).
+- `art/reactions/<name>.png`: 6 game reactions per character (correct, wrong, hint, levelup, shocked, missyou). Transparent singles in `art/reactions/cutout/`, SVG in `art/svg/reactions/`.
+- Changes: Shelly is now Sino-Mauritian (hime cut); Zuzu has Ellie-Ann-style cornrows to a curly high ponytail, no headphones; Ravi v2; Pennie basket fixed.
+
+## 20. Why each character fits their topic
+- **Pennie (Money basics):** a market stall is where price, supply and demand happen every day.
+- **Shelly (Stay safe):** a lifeguard spots danger before you're in it, like scams, fake tokens and rug pulls.
+- **Mochi (Read charts):** the patient professor for the most "school" topic: candles, trends, support and resistance.
+- **Zuzu (Pro tools):** an artist who paints lines and bands, which is literally what indicators are: Bollinger Bands, moving averages, RSI.
+- **Pip (AI agents):** a robot teaching robots: how AI agents read data and trade, and their limits.
+- **Ravi (Daily market weather + gifts):** a pilot reads the weather every morning; the market has weather too.
+- **Teo (Live Rounds):** surfing is timing waves with a plan to bail; trading live charts is the same with a stop-loss.
+- **Bruno (Replay your trades):** fishermen retell every catch and every miss; replaying past trades is how you learn.
+- **Bandit (rival):** a collector who grabs shiny things fast; he shows FOMO, and the player beats him with patience.
+- **Sollie (hero):** the dodo didn't adapt and vanished; ours learns and adapts, like the player.
