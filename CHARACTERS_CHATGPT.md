@@ -21,6 +21,7 @@ You are the character designer for a friendly learning app that teaches people h
 - **App palette:** purple #9945FF, mint #14F195, sky blue #00C2FF, coral pink #FF6B8B, sun yellow #FFC94D, on a lavender-cream background. Characters keep their own natural colours but use these for accessories so the cast fits the app.
 
 - **Look (locked from Sollie):** **layered felt / paper-craft cut-out** style, exactly like the Sollie reference: every shape looks cut from soft felt sheets, with visible felt texture, soft stacked layers, gentle drop shadows between layers, rounded edges. Cute chibi proportions (big head, small body). No outlines drawn in ink, no gradients, no 3D render, no realistic fur.
+- **Ages vary (important):** Sollie is the cute young mascot. The teachers span every age (20s, 30s, 40s, 50s, elders), so the app feels made for adults too. Show age through proportions and details: young characters are small with big heads; adults are taller with longer limbs and smaller heads (about 1/4 of the height); elders have a slight stoop, wrinkles drawn as felt lines, grey or white tufts, and reading glasses or a cane. Adults keep a confident, grown-up expression: smirks, raised eyebrows, calm looks, not toddler grins.
 - **Faces:** big shiny eyes with white highlights, small happy mouths. Each character gets a **different face shape and body shape**: round, tall, chunky, tiny, long. Don't reuse one face for everyone.
 - **Mood:** warm, welcoming and silly, for total beginners. It must **not look like a crypto or finance app**: no coins, no bitcoin symbols, no rockets, no bulls or bears, no dollar signs, no neon, no dark backgrounds, no charts glowing in green and red.
 - **Hands and paws:** clear and countable. Paws have 4 toes, bird wings have 4 rounded feather fingers, the robot has 3 fingers, and no hand is ever melted or merged.
@@ -60,6 +61,7 @@ Sollie is already designed. Match the attached image exactly; don't redesign.
 - Prop (pose 9): standing proudly on top of a stack of three rounded blocks, wings raised, like reaching a summit.
 
 ### 1. **Pennie**, hamster shopkeeper (section: Money and markets) (APPROVED, reference image `art/pennie.webp`)
+- **Age:** 40s. A warm, chatty market auntie who's run her stall for 20 years.
 Pennie is already designed. Match the approved image exactly; don't redesign.
 - Very round and chubby, **bright orange fur**, huge cream cheeks, cream muzzle with two buck teeth, pink nose, pink inner ears, a little orange tuft on top.
 - Outfit: **red and cream striped apron** with a big red bow at the back and a front pocket, **yellow T-shirt**.
@@ -67,6 +69,7 @@ Pennie is already designed. Match the approved image exactly; don't redesign.
 - Prop: a woven basket of fruit (apple, grapes, orange) with a **blank** price tag.
 
 ### 2. **Bandit**, raccoon collector (Coins and tokens) (APPROVED, reference image `art/bandit.webp`)
+- **Age:** early 20s. Street-smart young hustler, cheeky grin.
 Bandit is already designed. Match the approved image exactly; don't redesign.
 - Slate blue-grey fur, dark plum eye mask, cream muzzle, plum nose, pink inner ears, a lilac swept fringe on top of the head.
 - Big ringed tail in blue-grey and dark plum stripes.
@@ -75,12 +78,14 @@ Bandit is already designed. Match the approved image exactly; don't redesign.
 - Prop: a glass jar with a blue lid full of swirly marbles and buttons (never coins).
 
 ### 3. **Shelly**, turtle guard (Stay safe)
+- **Age:** 70s. Wise grandma guard: white eyebrows, reading glasses on a chain, a little cane she taps when warning you. Slow, sharp, has seen every scam.
 - Short, wide and sturdy, mint-green skin, a big dome shell with hexagon pattern in deep teal.
 - Wears a small guard's cap.
 - Personality: careful, protective, gives the best warnings.
 - Prop: holding a big round shield with a padlock shape on it.
 
 ### 4. **Professor Mochi**, cat with glasses (Read a chart) (APPROVED, reference image `art/mochi.webp`)
+- **Age:** 40s. A dramatic university professor.
 Mochi is already designed. Match the approved image exactly; don't redesign.
 - Round, soft **lilac tabby** fur with darker purple stripes on the forehead and cheeks, cream muzzle and paws, pink nose and inner ears, long curled purple tail.
 - **Big round indigo glasses** with light rivets.
@@ -89,29 +94,34 @@ Mochi is already designed. Match the approved image exactly; don't redesign.
 - Prop: a wooden pointer stick with a round tip.
 
 ### 5. **Dam**, beaver builder (Draw lines)
+- **Age:** 30s. A strong, confident site foreman, broad shoulders, stubble tufts.
 - Chunky and strong, warm brown fur, big flat tail, two big front teeth.
 - Wears a yellow hard hat and a tool belt.
 - Personality: hard worker, proud of straight lines.
 - Prop: carrying a long straight wooden plank on one shoulder.
 
 ### 6. **Zuzu**, zebra (Patterns)
+- **Age:** mid-20s. Cool artist and DJ, streetwear, half-smile, effortlessly stylish.
 - Tall and long-legged (the tallest in the cast), black and white stripes, a punky pink mane.
 - Wears big headphones around her neck.
 - Personality: artsy, cool, spots patterns everywhere.
 - Prop: holding a paintbrush, painting stripes in the air.
 
 ### 7. **Pip**, little robot (Tools)
+- **Age:** ageless (newly built robot), excited kid energy. The only other 'young' one besides Sollie.
 - Small, round, bubble-shaped, glossy sky-blue body, short antenna with a glowing orange bulb, a screen face showing simple eyes.
 - Arms are short with 3-finger hands; rolls on one wheel.
 - Personality: excited, curious, loves gadgets.
 - Prop: holding a toolbox overflowing with gadgets (magnifying glass, ruler, compass).
 
 ### 8. **Koi**, koi fish (Solana onchain)
+- **Age:** late 20s. A dreamy, laid-back surfer type, half-closed eyes, calm smile.
 - Floats in the air inside a small round water bubble, white body with bright orange and violet patches, flowing fins.
 - Personality: calm, dreamy, knows every pool.
 - Prop: splashing happily inside a little round pool ring.
 
 ### 9. **Capy**, capybara (Pro habits)
+- **Age:** 60s. The old zen master: grey muzzle, long white eyebrows, a few wrinkles, totally unbothered.
 - Large, rectangular, chill body, warm caramel-brown fur, sleepy half-closed eyes.
 - Has a small orange (fruit) balanced on its head in every pose.
 - Personality: never panics, the calm master of the group.
