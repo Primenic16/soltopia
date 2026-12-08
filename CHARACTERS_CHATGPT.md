@@ -59,11 +59,12 @@ Sollie is already designed. Match the attached image exactly; don't redesign.
 - Personality: brave, curious, a bit clumsy, never gives up. Can't fly, so it climbs. A beginner like the player.
 - Prop (pose 9): standing proudly on top of a stack of three rounded blocks, wings raised, like reaching a summit.
 
-### 1. **Pennie**, hedgehog shopkeeper (section: Money and markets)
-- Small and very round, soft chestnut spikes, cream face and belly, tiny pink nose.
-- Wears a striped shop apron (red and white stripes).
+### 1. **Pennie**, hamster shopkeeper (section: Money and markets) (APPROVED, reference image `art/pennie.webp`)
+Pennie is already designed. Match the approved image exactly; don't redesign.
+- Very round and chubby, **bright orange fur**, huge cream cheeks, cream muzzle with two buck teeth, pink nose, pink inner ears, a little orange tuft on top.
+- Outfit: **red and cream striped apron** with a big red bow at the back and a front pocket, **yellow T-shirt**.
 - Personality: chatty, cheerful, loves a good bargain.
-- Prop: holding up a basket of fruit with a blank price tag on it.
+- Prop: a woven basket of fruit (apple, grapes, orange) with a **blank** price tag.
 
 ### 2. **Bandit**, raccoon collector (Coins and tokens) (APPROVED, reference image `art/bandit.webp`)
 Bandit is already designed. Match the approved image exactly; don't redesign.
