@@ -183,8 +183,8 @@ Tabs: **Learn · Daily Chart · Leagues · Profile**.
 
 ## 12. Decisions (status 2026-12-08)
 - Name: **Soltopia** (locked)
-- Cast (locked): **Sollie** the dodo (hero) + 4 teachers (Pennie, Shelly, Mochi, Zuzu) + rival **Bandit**. 3 women, 3 men, ages 19–45, mixed humans and animals, one felt style. Brief in `CHARACTERS_CHATGPT.md`.
-- Course: 4 lands (Money basics, Stay safe, Read charts, Pro tools); see `CURRICULUM.md`
+- Cast (locked): **Sollie** the dodo (hero) + 5 teachers (Pennie, Shelly, Mochi, Zuzu, Pip the robot) + rival **Bandit**. 3 women, 3 men, 1 robot, ages 19–45, mixed humans and animals, one felt style. Zuzu is the glamorous star. Brief in `CHARACTERS_CHATGPT.md`.
+- Course: 5 lands (Money basics, Stay safe, Read charts, Pro tools, AI agents); see `CURRICULUM.md`
 - Theme: Solana purple + mint, playful and light (locked, section 14)
 - Open: GitHub repo private or public
 
@@ -220,7 +220,7 @@ Points go into the weekly league with lesson XP. Weekly results are saved on Sol
 
 | Duolingo has | We have instead |
 |---|---|
-| Green owl | **Sollie the dodo** (hero, national bird of Mauritius) + 4 teachers (one per land) + a rival, humans and animals (see `CHARACTERS_CHATGPT.md`) |
+| Green owl | **Sollie the dodo** (hero, national bird of Mauritius) + 5 teachers (one per land) + a rival, humans and animals (see `CHARACTERS_CHATGPT.md`) |
 | Winding path of circles | **The map is a rising candlestick chart.** Each candle is a lesson; you climb the chart. |
 | Streak fire icon | Streak shown as how high Sollie has climbed |
 | Hearts | **Shields** (stop-losses): lose one on a wrong answer |

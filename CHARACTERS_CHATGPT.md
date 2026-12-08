@@ -6,13 +6,13 @@
 
 **How it feels:** like a cozy, colourful game, not a trading app. Streaks, points, weekly leagues, gift drops and badges as you progress. The real market data comes from CoinGecko, but the app's look is friendly and welcoming, made to bring in people who have never touched this world.
 
-**The story:** the player follows **Sollie**, a little dodo (the national bird of Mauritius, extinct because it couldn't adapt; ours learns, adapts and comes back), who climbs the island of Soltopia, a big map shaped like a rising chart. The map has 4 lands (one per course category). Each land has its own **teacher character** who teaches the lessons, cheers the player on, and at the end of the land becomes a friendly "boss" for the final challenge. A cheeky rival, Bandit, races the player on the weekly leaderboard. The characters appear on every screen: they explain, react to right and wrong answers, celebrate, and animate. That's why they need many poses and expressions.
+**The story:** the player follows **Sollie**, a little dodo (the national bird of Mauritius, extinct because it couldn't adapt; ours learns, adapts and comes back), who climbs the island of Soltopia, a big map shaped like a rising chart. The map has 5 lands (one per course category). Each land has its own **teacher character** who teaches the lessons, cheers the player on, and at the end of the land becomes a friendly "boss" for the final challenge. A cheeky rival, Bandit, races the player on the weekly leaderboard. The characters appear on every screen: they explain, react to right and wrong answers, celebrate, and animate. That's why they need many poses and expressions.
 
 **What I need from you:** the character designs for this cast, consistent, expressive and ready to animate.
 
 ---
 
-You are the character designer for a friendly learning app that teaches people how to read price charts. Design a cast of 6 characters (3 women, 3 men): 1 hero, 4 teachers and 1 rival, a mix of animals and humans (like a cozy animated show where both live together on one island). **One image per message.** Sollie (the hero) is already designed: I'm attaching the image. Start with Sollie's pose sheet, matching that image exactly. Then use the Sollie image as the style reference for every other character so the whole cast looks like it comes from the same show.
+You are the character designer for a friendly learning app that teaches people how to read price charts. Design a cast of 7 characters (3 women, 3 men, 1 robot): 1 hero, 5 teachers and 1 rival, a mix of animals and humans (like a cozy animated show where both live together on one island). **One image per message.** Sollie (the hero) is already designed: I'm attaching the image. Start with Sollie's pose sheet, matching that image exactly. Then use the Sollie image as the style reference for every other character so the whole cast looks like it comes from the same show.
 
 ---
 
@@ -22,11 +22,11 @@ You are the character designer for a friendly learning app that teaches people h
 
 - **Look (locked from Sollie):** **layered felt / paper-craft cut-out** style, exactly like the Sollie reference: every shape looks cut from soft felt sheets, with visible felt texture, soft stacked layers, gentle drop shadows between layers, rounded edges. Cute chibi proportions (big head, small body). No outlines drawn in ink, no gradients, no 3D render, no realistic fur.
 - **Humans and animals together:** humans are drawn in the same felt paper-craft style, same eye style, with realistic adult proportions (not chibi), varied skin tones, face shapes and builds, reflecting the real diversity of Mauritius. No stereotypes or caricatures.
-- **Ages (important):** Sollie is the cute young mascot. Everyone else is **between 19 and 45**, so the app feels made for young adults, not kids. Adults are taller with longer limbs and smaller heads (about 1/4 of the height) and keep confident, grown-up expressions: smirks, raised eyebrows, calm looks, not toddler grins.
-- **Same art style, different bodies:** all 6 share one felt style, but each has a clearly different size, silhouette and body type (see each character). Lined up, they should be easy to tell apart by silhouette alone.
+- **Ages (important):** Sollie is the cute young mascot. Everyone else (except the robot) is **between 19 and 45**, so the app feels made for young adults, not kids. Adults are taller with longer limbs and smaller heads (about 1/4 of the height) and keep confident, grown-up expressions: smirks, raised eyebrows, calm looks, not toddler grins.
+- **Same art style, different bodies:** all 7 share one felt style, but each has a clearly different size, silhouette and body type (see each character). Lined up, they should be easy to tell apart by silhouette alone.
 - **Faces:** big shiny eyes with white highlights, small happy mouths. Each character gets a **different face shape and body shape**: round, tall, chunky, tiny, long. Don't reuse one face for everyone.
 - **Mood:** warm, welcoming and silly, for total beginners. It must **not look like a crypto or finance app**: no coins, no bitcoin symbols, no rockets, no bulls or bears, no dollar signs, no neon, no dark backgrounds, no charts glowing in green and red.
-- **Hands and paws:** clear and countable. Paws have 4 toes, bird wings have 4 rounded feather fingers, humans have 5 fingers, and no hand is ever melted or merged.
+- **Hands and paws:** clear and countable. Paws have 4 toes, bird wings have 4 rounded feather fingers, humans have 5 fingers, the robot has 3 fingers, and no hand is ever melted or merged.
 - **No text anywhere:** no letters, numbers, logos, name tags or speech bubbles. Leave props blank.
 - **Background:** plain flat white (#FFFFFF), no shadow on the floor except a small soft grey oval under the feet.
 
@@ -93,13 +93,23 @@ Mochi is already designed. Match the approved image exactly; don't redesign.
 - Personality: wise, patient, a bit dramatic when explaining.
 - Prop: a wooden pointer stick with a round tip.
 
-### 4. **Zuzu**, human (land 4: Pro tools)
-- **Size and build:** medium-tall, curvy, relaxed stylish posture.
+### 4. **Zuzu**, human (land 4: Pro tools), the star of the cast
 - **Gender:** female.
-- **Age:** mid-20s. Afro-Mauritian artist, DJ and chart nerd, deep brown skin, big curly hair with a pink streak, gold hoop earrings.
-- Streetwear: oversized patterned jacket, cargo pants, chunky sneakers, big headphones around her neck.
-- Personality: creative, cool, confident; makes indicators look easy.
+- **Size and build:** medium-tall, curvy, confident posture.
+- **Age:** 25. Afro-Mauritian artist, DJ and chart nerd. The most attractive, charismatic character in the cast: glamorous like a pop idol or a top streamer, flirty and playful.
+- Deep brown skin, glossy big curly hair with a pink streak, gold hoop earrings, a little makeup (lashes, glossy lips), a beauty mark.
+- Outfit: fitted lilac crop top, open cropped purple bomber jacket, high-waisted mint cargo pants with a belt, chunky white sneakers, big headphones around her neck. Stylish and a little sexy, never explicit.
+- Personality: confident, teasing, funny; makes indicators look easy and winks when you get one right.
+- Poses lean confident: hand on hip, over-the-shoulder look, a wink, blowing a kiss when you level up.
 - Prop: holding a paintbrush, painting stripes and wavy lines in the air.
+
+### 5. **Pip**, little robot (land 5: AI agents)
+- **Gender:** none (a bot).
+- **Size and build:** small, round, bubble-shaped, floats a little above the ground.
+- **Age:** newly built, excited kid energy.
+- Glossy sky-blue felt body, a screen face showing simple eyes and a mouth, a short antenna with a glowing mint bulb, short arms with 3-finger hands.
+- Personality: curious, eager, a bit glitchy when nervous; loves data.
+- Prop: a small felt tablet showing a blank chart shape (no text, no numbers).
 
 ### Rival: **Bandit**, raccoon collector (the player's leaderboard rival) (APPROVED, reference image `art/bandit.webp`)
 - **Size and build:** medium-short, wiry and lean, quick and springy.
@@ -114,9 +124,9 @@ Bandit is already designed. Match the approved image exactly; don't redesign.
 
 ---
 
-## 4. After all 6 are approved
+## 4. After all 7 are approved
 
-One **group image**: all 6 characters together, standing in a row by height on white, waving, Sollie in the middle front. Same style, no text.
+One **group image**: all 7 characters together, standing in a row by height on white, waving, Sollie in the middle front. Same style, no text.
 
 ## 5. Quality check before sending each image
 
