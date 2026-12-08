@@ -299,7 +299,7 @@ Old hamster Pennie kept in `art/archive/`.
 ## 19. Art files (2026-12-08)
 - `art/<name>.png`: full-body art on white. `art/cutout/`: transparent PNG. `art/svg/`: SVG (vtracer).
 - `art/reactions/<name>.png`: 6 game reactions per character (correct, wrong, hint, levelup, shocked, missyou). Transparent singles in `art/reactions/cutout/`, SVG in `art/svg/reactions/`.
-- Changes: Shelly is now Sino-Mauritian (hime cut); Zuzu redesigned 2026-12-08 as the "island creative" (twists with gold cuffs, painted denim jacket, sky-blue jumpsuit, paint-tube pouch); Ravi v2; Pennie basket fixed.
+- Changes: Shelly is now Sino-Mauritian (hime cut); Zuzu redesigned 2026-12-08 as the "island skater" (locs with gold cuffs, backwards mint cap, sun-and-wave tee, mint jacket at the waist, purple shorts, paint-splatter skateboard); Ravi v2; Pennie basket fixed.
 
 ## 20. Why each character fits their topic
 - **Pennie (Money basics):** a market stall is where price, supply and demand happen every day.

@@ -95,12 +95,12 @@ Mochi is already designed. Keep the approved design exactly; only the drawing st
 - Personality: wise, patient, a bit dramatic when explaining.
 - Prop: a wooden pointer stick with a round tip.
 
-### 4. **Zuzu**, human (land 4: Pro tools), the star of the cast (REDESIGNED 2026-12-08, "island creative", approved option 3; old cornrow look in `art/archive/zuzu_v2_cornrows.png`)
+### 4. **Zuzu**, human (land 4: Pro tools), the star of the cast (REDESIGNED 2026-12-08, "island skater", approved option 8; earlier looks in `art/archive/` (zuzu_v2_cornrows.png, zuzu_v3_island.png))
 - **Gender:** female.
 - **Size and build:** medium-tall, curvy, confident posture.
 - **Age:** 25. Afro-Mauritian painter and chart nerd. The glamorous, charismatic star: confident, teasing, funny.
-- Deep brown skin; **shoulder-length twists with gold cuffs**, gold hoop earrings, a small shell necklace, a playful wink.
-- Outfit: **cropped light-blue denim jacket** with sleeves rolled, hand-painted on one side (pink hibiscus, yellow sun, blue-and-white wave); **flowy sky-blue wrap jumpsuit** with a tie belt and wide legs; **brown paint-tube belt pouch** with three tubes (teal, pink, yellow, blank labels); gold bangles; **cream platform sandals**. Stylish, never explicit, no nudity, no headphones.
+- Deep brown skin; **shoulder-length locs with gold cuffs**, **mint cap worn backwards** (pink brim underside, pink strap), gold hoop earrings, a small shell necklace, a playful wink.
+- Outfit: **oversized cream tee** with a yellow sun over a teal wave and pink stripes on the sleeves; **mint jacket tied at the waist**; **purple shorts** with cream trim; white socks with two purple stripes; **mint-and-white sneakers** with pink heels; gold bangle on the brush wrist, mint and pink bangles on the other. Carries a **purple skateboard** splashed with yellow, pink and mint paint, yellow wheels. Sporty, never explicit, no nudity, no headphones.
 - Personality: confident, teasing, funny; makes indicators look easy and winks when you get one right.
 - Prop: a paintbrush that leaves a clean mint ribbon of paint in the air (she "paints" chart lines and bands).
 - Reference image: `art/zuzu.png`.
