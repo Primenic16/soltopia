@@ -268,3 +268,21 @@ Yes, the general idea does. From app-store pages (claims not verified):
 **What none of them showed:** built on Solana, lessons made from live CoinGecko data each day, Rug or Legit on brand-new Solana pools, Replay of your own wallet's trades, league results onchain.
 
 **So the pitch is not "Duolingo for crypto".** It is: *the trading school that runs on live market data and your own Solana wallet.* Lead every demo with Replay and Rug or Legit.
+
+---
+
+## 17. The island world (map of Soltopia)
+
+Soltopia is a tropical island inspired by Mauritius. Each land is a place on it, and Sollie climbs from the beach to the mountain top.
+
+| Land | Place on the island | Teacher |
+|---|---|---|
+| 1. Money basics | **The Bazaar**: a busy island market with tropical fruit stalls | Pennie |
+| 2. Stay safe | **Lifeguard Beach**: lagoon, lifeguard tower, warning flags | Shelly |
+| 3. Read charts | **The Lighthouse**: an observatory where you read the "waves" of price | Mochi |
+| 4. Pro tools | **Rainbow Dunes**: coloured sand hills (like Chamarel's seven-coloured earth), art and music | Zuzu |
+| 5. AI agents | **The Crater Lab**: a high-tech lab inside an old volcano crater | Pip |
+
+The league lives at **The Harbour**, where Bandit hangs out. Gift drops arrive by seaplane. Weather follows the market: sunny on green days, light rain on red days.
+
+Rules: no nudity, ever. Island clothes stay stylish and tasteful.

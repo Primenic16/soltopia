@@ -26,6 +26,8 @@ You are the character designer for a friendly learning app that teaches people h
 - **Same art style, different bodies:** all 7 share one felt style, but each has a clearly different size, silhouette and body type (see each character). Lined up, they should be easy to tell apart by silhouette alone.
 - **Faces:** big shiny eyes with white highlights, small happy mouths. Each character gets a **different face shape and body shape**: round, tall, chunky, tiny, long. Don't reuse one face for everyone.
 - **Mood:** warm, welcoming and silly, for total beginners. It must **not look like a crypto or finance app**: no coins, no bitcoin symbols, no rockets, no bulls or bears, no dollar signs, no neon, no dark backgrounds, no charts glowing in green and red.
+- **Island life (important):** everyone lives on Soltopia, a tropical island inspired by Mauritius. New characters wear island and beach-town clothes (linen, floral prints, sandals, sun hats, shell and flower accessories). Approved characters keep their approved outfits.
+- **No nudity, ever:** no swimsuit-only looks, no lingerie, nothing see-through. Stylish and a little sexy is fine; explicit is not.
 - **Hands and paws:** clear and countable. Paws have 4 toes, bird wings have 4 rounded feather fingers, humans have 5 fingers, the robot has 3 fingers, and no hand is ever melted or merged.
 - **No text anywhere:** no letters, numbers, logos, name tags or speech bubbles. Leave props blank.
 - **Background:** plain flat white (#FFFFFF), no shadow on the floor except a small soft grey oval under the feet.
@@ -78,7 +80,7 @@ Pennie is already designed. Match the approved image exactly; don't redesign.
 - **Size and build:** the tallest, athletic and muscular, broad shoulders.
 - **Gender:** female.
 - **Age:** early 30s. Mauritian Creole lifeguard turned scam-buster, warm brown skin, short curly hair, athletic build, a sharp confident look.
-- Wears a red lifeguard jacket over a white tee, sporty shorts, sneakers, a whistle around her neck, sunglasses pushed up on her head.
+- Wears an island lifeguard look: a red lifeguard jacket over a white tee, sporty board shorts, sandals, a whistle around her neck, sunglasses pushed up on her head, a shell bracelet.
 - Personality: protective, funny, blunt. Blows the whistle the second something looks like a scam.
 - Prop: holding up a big round felt shield with a padlock shape.
 
@@ -98,7 +100,7 @@ Mochi is already designed. Match the approved image exactly; don't redesign.
 - **Size and build:** medium-tall, curvy, confident posture.
 - **Age:** 25. Afro-Mauritian artist, DJ and chart nerd. The most attractive, charismatic character in the cast: glamorous like a pop idol or a top streamer, flirty and playful.
 - Deep brown skin, glossy big curly hair with a pink streak, gold hoop earrings, a little makeup (lashes, glossy lips), a beauty mark.
-- Outfit: fitted lilac crop top, open cropped purple bomber jacket, high-waisted mint cargo pants with a belt, chunky white sneakers, big headphones around her neck. Stylish and a little sexy, never explicit.
+- Outfit (island style): fitted lilac crop top, a flowing mint wrap skirt with a hibiscus print, a cropped purple denim jacket tied at the waist or worn open, strappy sandals, a pink hibiscus flower tucked in her hair, headphones around her neck. Stylish and a little sexy, never explicit, no nudity.
 - Personality: confident, teasing, funny; makes indicators look easy and winks when you get one right.
 - Poses lean confident: hand on hip, over-the-shoulder look, a wink, blowing a kiss when you level up.
 - Prop: holding a paintbrush, painting stripes and wavy lines in the air.
@@ -107,7 +109,7 @@ Mochi is already designed. Match the approved image exactly; don't redesign.
 - **Gender:** none (a bot).
 - **Size and build:** small, round, bubble-shaped, floats a little above the ground.
 - **Age:** newly built, excited kid energy.
-- Glossy sky-blue felt body, a screen face showing simple eyes and a mouth, a short antenna with a glowing mint bulb, short arms with 3-finger hands.
+- Glossy sky-blue felt body, a screen face showing simple eyes and a mouth, a short antenna with a glowing mint bulb, short arms with 3-finger hands. Island touch: a tiny straw sun hat and a flower lei.
 - Personality: curious, eager, a bit glitchy when nervous; loves data.
 - Prop: a small felt tablet showing a blank chart shape (no text, no numbers).
 
