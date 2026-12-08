@@ -12,7 +12,7 @@
 
 ---
 
-You are the character designer for a friendly learning app that teaches people how to read price charts. Design a cast of 10 characters: 1 hero and 9 teachers. **One image per message.** Sollie (the hero) is already designed: I'm attaching the image. Start with Sollie's pose sheet, matching that image exactly. Then use the Sollie image as the style reference for every other character so the whole cast looks like it comes from the same show.
+You are the character designer for a friendly learning app that teaches people how to read price charts. Design a cast of 10 characters: 1 hero and 9 teachers, a mix of animals and humans (like a cozy animated show where both live together on one island). **One image per message.** Sollie (the hero) is already designed: I'm attaching the image. Start with Sollie's pose sheet, matching that image exactly. Then use the Sollie image as the style reference for every other character so the whole cast looks like it comes from the same show.
 
 ---
 
@@ -21,10 +21,11 @@ You are the character designer for a friendly learning app that teaches people h
 - **App palette:** purple #9945FF, mint #14F195, sky blue #00C2FF, coral pink #FF6B8B, sun yellow #FFC94D, on a lavender-cream background. Characters keep their own natural colours but use these for accessories so the cast fits the app.
 
 - **Look (locked from Sollie):** **layered felt / paper-craft cut-out** style, exactly like the Sollie reference: every shape looks cut from soft felt sheets, with visible felt texture, soft stacked layers, gentle drop shadows between layers, rounded edges. Cute chibi proportions (big head, small body). No outlines drawn in ink, no gradients, no 3D render, no realistic fur.
+- **Humans and animals together:** humans are drawn in the same felt paper-craft style, same eye style, with realistic adult proportions (not chibi), varied skin tones, face shapes and builds, reflecting the real diversity of Mauritius. No stereotypes or caricatures.
 - **Ages vary (important):** Sollie is the cute young mascot. The teachers span every age (20s, 30s, 40s, 50s, elders), so the app feels made for adults too. Show age through proportions and details: young characters are small with big heads; adults are taller with longer limbs and smaller heads (about 1/4 of the height); elders have a slight stoop, wrinkles drawn as felt lines, grey or white tufts, and reading glasses or a cane. Adults keep a confident, grown-up expression: smirks, raised eyebrows, calm looks, not toddler grins.
 - **Faces:** big shiny eyes with white highlights, small happy mouths. Each character gets a **different face shape and body shape**: round, tall, chunky, tiny, long. Don't reuse one face for everyone.
 - **Mood:** warm, welcoming and silly, for total beginners. It must **not look like a crypto or finance app**: no coins, no bitcoin symbols, no rockets, no bulls or bears, no dollar signs, no neon, no dark backgrounds, no charts glowing in green and red.
-- **Hands and paws:** clear and countable. Paws have 4 toes, bird wings have 4 rounded feather fingers, the robot has 3 fingers, and no hand is ever melted or merged.
+- **Hands and paws:** clear and countable. Paws have 4 toes, bird wings have 4 rounded feather fingers, humans have 5 fingers, the robot has 3 fingers, and no hand is ever melted or merged.
 - **No text anywhere:** no letters, numbers, logos, name tags or speech bubbles. Leave props blank.
 - **Background:** plain flat white (#FFFFFF), no shadow on the floor except a small soft grey oval under the feet.
 
@@ -77,12 +78,11 @@ Bandit is already designed. Match the approved image exactly; don't redesign.
 - Personality: playful and sneaky but kind; loves shiny collectibles.
 - Prop: a glass jar with a blue lid full of swirly marbles and buttons (never coins).
 
-### 3. **Shelly**, turtle guard (Stay safe)
-- **Age:** 70s. Wise grandma guard: white eyebrows, reading glasses on a chain, a little cane she taps when warning you. Slow, sharp, has seen every scam.
-- Short, wide and sturdy, mint-green skin, a big dome shell with hexagon pattern in deep teal.
-- Wears a small guard's cap.
-- Personality: careful, protective, gives the best warnings.
-- Prop: holding a big round shield with a padlock shape on it.
+### 3. **Granny Shelly**, human (Stay safe)
+- **Age:** 70s. Mauritian Creole grandma, warm brown skin, short white curly hair, reading glasses on a beaded chain, small gold earrings.
+- Wears a sunny floral dress, a cardigan, and a whistle around her neck like a lifeguard of scams.
+- Personality: sharp, funny, has seen every scam twice. Taps her cane when she warns you.
+- Prop: holding up a big round felt shield with a padlock shape.
 
 ### 4. **Professor Mochi**, cat with glasses (Read a chart) (APPROVED, reference image `art/mochi.webp`)
 - **Age:** 40s. A dramatic university professor.
@@ -93,18 +93,16 @@ Mochi is already designed. Match the approved image exactly; don't redesign.
 - Personality: wise, patient, a bit dramatic when explaining.
 - Prop: a wooden pointer stick with a round tip.
 
-### 5. **Dam**, beaver builder (Draw lines)
-- **Age:** 30s. A strong, confident site foreman, broad shoulders, stubble tufts.
-- Chunky and strong, warm brown fur, big flat tail, two big front teeth.
-- Wears a yellow hard hat and a tool belt.
-- Personality: hard worker, proud of straight lines.
-- Prop: carrying a long straight wooden plank on one shoulder.
+### 5. **Dev**, human (Draw lines)
+- **Age:** 30s. Indo-Mauritian site foreman, light-brown skin, short black hair, neat beard, broad and strong.
+- Wears a yellow hard hat, an orange hi-vis vest over a grey T-shirt, work boots, a tape measure on his belt.
+- Personality: calm, precise, proud of a perfectly straight line.
+- Prop: carrying a long straight plank on one shoulder, a pencil behind his ear.
 
-### 6. **Zuzu**, zebra (Patterns)
-- **Age:** mid-20s. Cool artist and DJ, streetwear, half-smile, effortlessly stylish.
-- Tall and long-legged (the tallest in the cast), black and white stripes, a punky pink mane.
-- Wears big headphones around her neck.
-- Personality: artsy, cool, spots patterns everywhere.
+### 6. **Zuzu**, human (Patterns)
+- **Age:** mid-20s. Afro-Mauritian artist and DJ, deep brown skin, big curly hair with a pink streak, gold hoop earrings.
+- Streetwear: oversized patterned jacket, cargo pants, chunky sneakers, big headphones around her neck.
+- Personality: creative, cool, spots patterns everywhere.
 - Prop: holding a paintbrush, painting stripes in the air.
 
 ### 7. **Pip**, little robot (Tools)
@@ -114,11 +112,11 @@ Mochi is already designed. Match the approved image exactly; don't redesign.
 - Personality: excited, curious, loves gadgets.
 - Prop: holding a toolbox overflowing with gadgets (magnifying glass, ruler, compass).
 
-### 8. **Koi**, koi fish (Solana onchain)
-- **Age:** late 20s. A dreamy, laid-back surfer type, half-closed eyes, calm smile.
-- Floats in the air inside a small round water bubble, white body with bright orange and violet patches, flowing fins.
-- Personality: calm, dreamy, knows every pool.
-- Prop: splashing happily inside a little round pool ring.
+### 8. **Lin**, human (Solana onchain)
+- **Age:** late 20s. Sino-Mauritian surfer and lifeguard, light skin, black hair in a messy bun, sun-kissed cheeks.
+- Wears a teal rash-guard, board shorts, a shell necklace; a small koi-fish tattoo on the forearm (drawn in felt).
+- Personality: dreamy, laid-back, knows every pool and current around the island.
+- Prop: a surfboard under one arm with a wave pattern (no text, no logos).
 
 ### 9. **Capy**, capybara (Pro habits)
 - **Age:** 60s. The old zen master: grey muzzle, long white eyebrows, a few wrinkles, totally unbothered.
