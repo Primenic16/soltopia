@@ -30,7 +30,7 @@ You are the character designer for a friendly learning app that teaches people h
 - **Mood:** warm, welcoming and silly, for total beginners. It must **not look like a crypto or finance app**: no coins, no bitcoin symbols, no rockets, no bulls or bears, no dollar signs, no neon, no dark backgrounds, no charts glowing in green and red.
 - **Island life (important):** everyone lives on Soltopia, a tropical island inspired by Mauritius. New characters wear island and beach-town clothes (linen, floral prints, sandals, sun hats, shell and flower accessories). Approved characters keep their approved outfits.
 - **No nudity, ever:** no swimsuit-only looks, no lingerie, nothing see-through. Stylish and a little sexy is fine; explicit is not.
-- **Hands and paws:** clear and countable. Paws have 4 toes, bird wings have 4 rounded feather fingers, humans have 5 fingers, the robot has 3 fingers, and no hand is ever melted or merged.
+- **Hands and paws:** clear and countable. Paws have 4 toes, bird wings have 4 rounded feather fingers, humans have 5 fingers, the robot has 4 white glove fingers, and no hand is ever melted or merged.
 - **No text anywhere:** no letters, numbers, logos, name tags or speech bubbles. Leave props blank.
 - **Background:** plain flat white (#FFFFFF), no shadow on the floor except a small soft grey oval under the feet.
 
@@ -109,7 +109,7 @@ Mochi is already designed. Keep the approved design exactly; only the drawing st
 - **Gender:** none (a bot).
 - **Size and build:** small, round, bubble-shaped, floats a little above the ground.
 - **Age:** newly built, excited kid energy.
-- Glossy sky-blue body, a screen face showing simple eyes and a mouth, a short antenna with a glowing mint bulb, short arms with 3-finger hands. Island touch: a tiny straw sun hat and a flower lei.
+- Glossy sky-blue body, a screen face showing simple eyes and a mouth, a short antenna with a glowing mint bulb, short arms with white 4-finger glove hands. Island touch: a tiny straw sun hat and a flower lei.
 - Personality: curious, eager, a bit glitchy when nervous; loves data.
 - Prop: a small tablet showing a blank chart shape (no text, no numbers).
 
