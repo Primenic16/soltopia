@@ -14,16 +14,18 @@
 
 You are the character designer for a friendly learning app that teaches people how to read price charts. Design a cast of 7 characters (3 women, 3 men, 1 robot): 1 hero, 5 teachers and 1 rival, a mix of animals and humans (like a cozy animated show where both live together on one island). **One image per message.** Sollie (the hero) is already designed: I'm attaching the image. Start with Sollie's pose sheet, matching that image exactly. Then use the Sollie image as the style reference for every other character so the whole cast looks like it comes from the same show.
 
+**Already-approved designs (Pennie, Mochi, Bandit) were first drawn in an older felt style.** Redraw each one in the new cartoon style: keep the exact same character, colours, outfit and prop, change only the rendering to match the new Sollie.
+
 ---
 
 ## 1. Style lock (applies to every image)
 
 - **App palette:** purple #9945FF, mint #14F195, sky blue #00C2FF, coral pink #FF6B8B, sun yellow #FFC94D, on a lavender-cream background. Characters keep their own natural colours but use these for accessories so the cast fits the app.
 
-- **Look (locked from Sollie):** **layered felt / paper-craft cut-out** style, exactly like the Sollie reference: every shape looks cut from soft felt sheets, with visible felt texture, soft stacked layers, gentle drop shadows between layers, rounded edges. Cute chibi proportions (big head, small body). No outlines drawn in ink, no gradients, no 3D render, no realistic fur.
-- **Humans and animals together:** humans are drawn in the same felt paper-craft style, same eye style, with realistic adult proportions (not chibi), varied skin tones, face shapes and builds, reflecting the real diversity of Mauritius. No stereotypes or caricatures.
+- **Look (locked 2026-12-08 from the new Sollie, `art/sollie_main.webp`):** bold **flat cartoon sticker style**. Thick, smooth, rounded outlines in dark plum (#3A1F4D), never pure black. Flat bright colours with at most one soft shadow tone, a few simple fur/feather strokes drawn as line marks, rosy blush marks on the cheeks (small stripes), big glossy eyes with two white highlights. Clean, friendly, like a modern sticker pack or animated series. No felt texture, no paper-craft layers, no gradients (except a tiny soft blend on the crest), no 3D render, no realistic fur.
+- **Humans and animals together:** humans are drawn in the same cartoon style, same eye style, with realistic adult proportions (not chibi), varied skin tones, face shapes and builds, reflecting the real diversity of Mauritius. No stereotypes or caricatures.
 - **Ages (important):** Sollie is the cute young mascot. Everyone else (except the robot) is **between 19 and 45**, so the app feels made for young adults, not kids. Adults are taller with longer limbs and smaller heads (about 1/4 of the height) and keep confident, grown-up expressions: smirks, raised eyebrows, calm looks, not toddler grins.
-- **Same art style, different bodies:** all 7 share one felt style, but each has a clearly different size, silhouette and body type (see each character). Lined up, they should be easy to tell apart by silhouette alone.
+- **Same art style, different bodies:** all 7 share one cartoon style, but each has a clearly different size, silhouette and body type (see each character). Lined up, they should be easy to tell apart by silhouette alone.
 - **Faces:** big shiny eyes with white highlights, small happy mouths. Each character gets a **different face shape and body shape**: round, tall, chunky, tiny, long. Don't reuse one face for everyone.
 - **Mood:** warm, welcoming and silly, for total beginners. It must **not look like a crypto or finance app**: no coins, no bitcoin symbols, no rockets, no bulls or bears, no dollar signs, no neon, no dark backgrounds, no charts glowing in green and red.
 - **Island life (important):** everyone lives on Soltopia, a tropical island inspired by Mauritius. New characters wear island and beach-town clothes (linen, floral prints, sandals, sun hats, shell and flower accessories). Approved characters keep their approved outfits.
@@ -55,22 +57,22 @@ Colours are suggestions. Keep each character's main colour distinct from the oth
 ### Hero: **Sollie**, the little dodo (APPROVED, reference image `art/sollie_main.webp`)
 - **Size and build:** smallest of the cast, short and round.
 - **Gender:** male.
-Sollie is already designed. Match the attached image exactly; don't redesign.
+Sollie is already designed (cartoon version). Match the attached image exactly; don't redesign.
 - Plump little dodo, bright sky-blue feathers with a fluffy layered chest ruff, a two-tone **purple and blue curly crest** on top of the head.
 - Big warm orange beak with a **plum-coloured hooked tip**, open happy smile.
 - Big dark-plum eyes with white highlights, cheerful eyebrows.
 - **Purple sunglasses** with round light rivets at the corners. In poses 4 (thinking) and 7 (surprised), and in the face sheet, the sunglasses are pushed up on the forehead so the eyes show clearly.
 - Outfit: open **mint Hawaiian shirt** with blue wave prints, a **lilac T-shirt**, **purple shorts** with a mint drawstring bow, **mint and lilac flip-flops**, orange legs and feet.
 - A curly **lilac tail tuft**.
-- Wings work like hands: 4 rounded feather fingers, clear and countable.
+- Wings work like hands: 4 rounded feather fingers, clear and countable. Rosy blush stripes on the cheeks.
 - Personality: brave, curious, a bit clumsy, never gives up. Can't fly, so it climbs. A beginner like the player.
 - Prop (pose 9): standing proudly on top of a stack of three rounded blocks, wings raised, like reaching a summit.
 
-### 1. **Pennie**, hamster shopkeeper (land 1: Money basics) (APPROVED, reference image `art/pennie.webp`)
+### 1. **Pennie**, hamster shopkeeper (land 1: Money basics) (APPROVED design; old felt version `art/felt_v1/pennie_felt.webp`; redraw in the new style)
 - **Size and build:** short and very round, soft and plump.
 - **Gender:** female.
 - **Age:** early 40s. A warm, chatty market auntie who's run her stall for 20 years.
-Pennie is already designed. Match the approved image exactly; don't redesign.
+Pennie is already designed. Keep the approved design exactly; only the drawing style changes.
 - Very round and chubby, **bright orange fur**, huge cream cheeks, cream muzzle with two buck teeth, pink nose, pink inner ears, a little orange tuft on top.
 - Outfit: **red and cream striped apron** with a big red bow at the back and a front pocket, **yellow T-shirt**.
 - Personality: chatty, cheerful, loves a good bargain.
@@ -82,13 +84,13 @@ Pennie is already designed. Match the approved image exactly; don't redesign.
 - **Age:** early 30s. Mauritian Creole lifeguard turned scam-buster, warm brown skin, short curly hair, athletic build, a sharp confident look.
 - Wears an island lifeguard look: a red lifeguard jacket over a white tee, sporty board shorts, sandals, a whistle around her neck, sunglasses pushed up on her head, a shell bracelet.
 - Personality: protective, funny, blunt. Blows the whistle the second something looks like a scam.
-- Prop: holding up a big round felt shield with a padlock shape.
+- Prop: holding up a big round shield with a padlock shape.
 
-### 3. **Professor Mochi**, cat with glasses (land 3: Read charts) (APPROVED, reference image `art/mochi.webp`)
+### 3. **Professor Mochi**, cat with glasses (land 3: Read charts) (APPROVED design; old felt version `art/felt_v1/mochi_felt.webp`; redraw in the new style)
 - **Size and build:** medium height, soft round belly.
 - **Gender:** male.
 - **Age:** about 40. A dramatic university professor.
-Mochi is already designed. Match the approved image exactly; don't redesign.
+Mochi is already designed. Keep the approved design exactly; only the drawing style changes.
 - Round, soft **lilac tabby** fur with darker purple stripes on the forehead and cheeks, cream muzzle and paws, pink nose and inner ears, long curled purple tail.
 - **Big round indigo glasses** with light rivets.
 - Outfit: **magenta-plum jacket** with cream buttons and pockets, cream shirt, **coral bow tie**.
@@ -109,15 +111,15 @@ Mochi is already designed. Match the approved image exactly; don't redesign.
 - **Gender:** none (a bot).
 - **Size and build:** small, round, bubble-shaped, floats a little above the ground.
 - **Age:** newly built, excited kid energy.
-- Glossy sky-blue felt body, a screen face showing simple eyes and a mouth, a short antenna with a glowing mint bulb, short arms with 3-finger hands. Island touch: a tiny straw sun hat and a flower lei.
+- Glossy sky-blue body, a screen face showing simple eyes and a mouth, a short antenna with a glowing mint bulb, short arms with 3-finger hands. Island touch: a tiny straw sun hat and a flower lei.
 - Personality: curious, eager, a bit glitchy when nervous; loves data.
-- Prop: a small felt tablet showing a blank chart shape (no text, no numbers).
+- Prop: a small tablet showing a blank chart shape (no text, no numbers).
 
-### Rival: **Bandit**, raccoon collector (the player's leaderboard rival) (APPROVED, reference image `art/bandit.webp`)
+### Rival: **Bandit**, raccoon collector (the player's leaderboard rival) (APPROVED design, felt version not on file yet; redraw in the new style)
 - **Size and build:** medium-short, wiry and lean, quick and springy.
 - **Gender:** male.
 - **Age:** 19. Street-smart young hustler, cheeky grin; taunts the player when he passes them on the leaderboard, cheers them when they beat him.
-Bandit is already designed. Match the approved image exactly; don't redesign.
+Bandit is already designed. Keep the approved design exactly; only the drawing style changes.
 - Slate blue-grey fur, dark plum eye mask, cream muzzle, plum nose, pink inner ears, a lilac swept fringe on top of the head.
 - Big ringed tail in blue-grey and dark plum stripes.
 - Outfit: **olive-green explorer vest** with two brown flap pockets, **yellow T-shirt**, **blue-violet rolled shorts**, **orange sneakers** with cream straps.
@@ -135,5 +137,5 @@ One **group image**: all 7 characters together, standing in a row by height on w
 - Same character in all 9 cells (same colours, same outfit, same proportions).
 - Paws and fingers countable.
 - No text, no coins, no crypto symbols, no dark background.
-- Matches Sollie's felt paper-craft style (felt texture, layers, eye style).
+- Matches the new Sollie's cartoon style (outline thickness and colour, flat colours, blush marks, eye style).
 If any of these fail, fix it before showing me.
