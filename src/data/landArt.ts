@@ -12,7 +12,7 @@ export const ISLAND_IMG = "/art/lands/island.webp";
 export const LAND_LOOK: Record<LandId, { ground: string; deco: string[]; sky: string }> = {
   bazaar: { ground: "#A3E062", deco: ["#FF8FB0", "#FFC94D", "#C9A6FF"], sky: "#7FD3F5" },
   lifeguard: { ground: "#FDDB93", deco: ["#FF6B8B", "#00C2FF", "#FFFFFF"], sky: "#5CCBF2" },
-  lighthouse: { ground: "#92D367", deco: ["#FFFFFF", "#C9A6FF", "#FFC94D"], sky: "#8FB8F0" },
+  lighthouse: { ground: "#91D25F", deco: ["#FFFFFF", "#C9A6FF", "#FFC94D"], sky: "#8FB8F0" },
   dunes: { ground: "#FDD195", deco: ["#C9A6FF", "#FF8FB0", "#14F195"], sky: "#FFC7D9" },
   crater: { ground: "#93DA5F", deco: ["#14F195", "#9945FF", "#FFFFFF"], sky: "#B9A6F0" },
 };
