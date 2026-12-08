@@ -16,20 +16,18 @@ I compared Coin Bureau's beginner videos, Babypips "School of Pipsology" (the be
 
 Rule they share: **one idea per lesson, then use it right away on a real chart.**
 
-## The path (8 sections)
+## The path (4 lands, one teacher each)
 
-| # | Section | Units (4–5 lessons each, then a Chart Challenge) | Real CoinGecko data |
-|---|---|---|---|
-| 1 | **Crypto basics** | What is money · Bitcoin · Blockchain · Coins vs tokens · Price, market cap, supply, volume | `/coins/markets` live numbers |
-| 2 | **Stay safe** | Wallets · Seed phrase · Exchange vs your own wallet · Spot a scam | Solana token info (fake vs real token) |
-| 3 | **Read a chart** | Line vs candle · Candle parts (open/high/low/close) · Timeframes · Volume · Uptrend / downtrend / sideways | OHLC + volume |
-| 4 | **Draw lines** | Support · Resistance · Trendlines · Channels · Breakout vs fakeout | OHLC (past charts) |
-| 5 | **Patterns** | Doji, hammer, engulfing · Double top / bottom · Head & shoulders · Triangles · Flags | OHLC (hand-picked past moments) |
-| 6 | **Indicators** | Moving averages (SMA/EMA) · Bollinger Bands · RSI · MACD · Fibonacci | OHLC → we compute the indicator |
-| 7 | **Onchain (Solana)** | DEX pools · Liquidity · Holders · Rug signs · Trending pools | GeckoTerminal onchain endpoints |
-| 8 | **Analyst** | Compare two coins · Categories & sectors · Dominance · Risk & position size · Trading journal | Markets, categories, global data |
+| # | Land | Teacher | Units (4 lessons each, then a Chart Challenge) | Real CoinGecko data |
+|---|---|---|---|---|
+| 1 | **Money basics** | Pennie (hamster, f, early 40s) | What is money and price · Bitcoin · Blockchain · Coins vs tokens · Market cap, supply, volume · Categories | `/coins/markets`, `/coins/categories`, `/global` |
+| 2 | **Stay safe** | Shelly (human, f, early 30s) | Wallets · Seed phrase · Exchange vs your own wallet · Spot a scam · Solana pools and liquidity · Holders · *Rug or Legit* | Solana token info, new pools, pool OHLCV |
+| 3 | **Read charts** | Professor Mochi (cat, m, ~40) | Candles · Timeframes · Volume · Trends · Support · Resistance · Trendlines · Breakouts · Candle patterns · Chart patterns | OHLC + volume, past charts |
+| 4 | **Pro tools** | Zuzu (human, f, mid-20s) | Moving averages · Bollinger Bands · RSI · MACD · Fibonacci · Risk and stops · Journal · *Replay your trades* · *Live Rounds* | OHLC → we compute indicators, live prices |
 
-MVP for Dec 15 = Sections 1, 3, 4 + one Bollinger lesson from 6 (it looks great on screen).
+**Hero:** Sollie the dodo (m), with you everywhere. **Rival:** Bandit the raccoon (m, 19), races you on the weekly leaderboard.
+
+MVP for Dec 15 = Land 1 + Land 3 (support and resistance units) + one Bollinger lesson from Land 4 + Rug or Legit from Land 2.
 
 ## Inside one lesson (3–5 min)
 

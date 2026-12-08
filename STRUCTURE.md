@@ -56,7 +56,7 @@ Sources: [CoinGecko attribution guide](https://brand.coingecko.com/resources/att
 
 ## 3. The course
 
-Moved to **`CURRICULUM.md`** (8 sections, ordered like Coin Bureau / Babypips: why → safety → read charts → lines → patterns → indicators → onchain → analyst).
+Moved to **`CURRICULUM.md`**: 4 lands in the order Coin Bureau / Babypips teach (basics → safety → read charts → pro tools).
 
 **Rule for every lesson:** only about what *already happened*. Never "buy", "sell" or "it will go up".
 
@@ -177,13 +177,14 @@ Tabs: **Learn · Daily Chart · Leagues · Profile**.
 | Dec 14 | League, badges on Solana, mascot, polish, demo video | |
 | Dec 15 | Submit | **Post 3:** launch + one lesson learned |
 
-**MVP = Sections 1, 3, 4 + Chart Challenge + all 6 live features (section 15) + league + wallet + badges.** Other sections shown as "coming soon". If time runs short, cut in this order: badges on-chain → endless generator → live-number quizzes. Never cut Replay or Rug or Legit: they are the wow.
+**MVP = Land 1 + Land 3 + bits of Lands 2 and 4 (see CURRICULUM.md) + Chart Challenge + all 6 live features (section 15) + league + wallet + badges.** Other units shown as "coming soon". If time runs short, cut in this order: badges on-chain → endless generator → live-number quizzes. Never cut Replay or Rug or Legit: they are the wow.
 
 ---
 
 ## 12. Decisions (status 2026-12-08)
 - Name: **Soltopia** (locked)
-- Mascot: **Sollie the dodo** + 9 teachers (locked; art brief in `CHARACTERS_CHATGPT.md`)
+- Cast (locked): **Sollie** the dodo (hero) + 4 teachers (Pennie, Shelly, Mochi, Zuzu) + rival **Bandit**. 3 women, 3 men, ages 19–45, mixed humans and animals, one felt style. Brief in `CHARACTERS_CHATGPT.md`.
+- Course: 4 lands (Money basics, Stay safe, Read charts, Pro tools); see `CURRICULUM.md`
 - Theme: Solana purple + mint, playful and light (locked, section 14)
 - Open: GitHub repo private or public
 
@@ -191,7 +192,7 @@ Tabs: **Learn · Daily Chart · Leagues · Profile**.
 
 ## 13. Live Rounds (paper trading on live charts) — added 2026-12-08
 
-Unlocks after Section 4 (Draw lines). Practice money only, never real funds.
+Unlocks after the support/resistance units of Land 3 (Read charts). Practice money only, never real funds.
 
 1. Pick a coin from a short list (SOL, BTC, ETH, JUP...). Live chart from CoinGecko.
 2. Draw your lines, then go long or short with practice coins.
@@ -219,7 +220,7 @@ Points go into the weekly league with lesson XP. Weekly results are saved on Sol
 
 | Duolingo has | We have instead |
 |---|---|
-| Green owl | **Sollie the dodo** (hero, national bird of Mauritius) + 9 teachers, one per section (see `CHARACTERS_CHATGPT.md`) |
+| Green owl | **Sollie the dodo** (hero, national bird of Mauritius) + 4 teachers (one per land) + a rival, humans and animals (see `CHARACTERS_CHATGPT.md`) |
 | Winding path of circles | **The map is a rising candlestick chart.** Each candle is a lesson; you climb the chart. |
 | Streak fire icon | Streak shown as how high Sollie has climbed |
 | Hearts | **Shields** (stop-losses): lose one on a wrong answer |
