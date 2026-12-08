@@ -4,7 +4,7 @@
 import { useEffect, useState } from "react";
 import { LANDS, type LandId } from "@/data/curriculum";
 import { castImg, CAST } from "@/data/cast";
-import { ISLAND_IMG, ISLAND_PINS, ISLAND_START } from "@/data/landArt";
+import { ISLAND_IMG, ISLAND_PINS, ISLAND_START, PIN_LIFT } from "@/data/landArt";
 
 export function IslandScreen({
   reached,
@@ -54,7 +54,7 @@ export function IslandScreen({
               <button
                 type="button"
                 className={`island-pin ${open ? "" : "is-locked"} ${done ? "is-done" : ""} ${i === shownReached ? "is-here" : ""}`}
-                style={{ left: `${pin.x * 100}%`, top: `${pin.y * 100}%` }}
+                style={{ left: `${pin.x * 100}%`, top: `${(pin.y - PIN_LIFT) * 100}%` }}
                 onClick={() => (open ? onOpen(l.id) : onLocked(l.id))}
                 aria-label={`${l.place}, land ${l.num}${done ? ", done" : open ? "" : ", locked"}`}
               >
@@ -65,16 +65,24 @@ export function IslandScreen({
                     <svg viewBox="0 0 24 24" width="20" height="20"><rect x="5" y="10.5" width="14" height="10" rx="3" fill="#fff" stroke="#2B1A3D" strokeWidth="2.4" /><path d="M8.5 10.5V8a3.5 3.5 0 017 0v2.5" fill="none" stroke="#2B1A3D" strokeWidth="2.4" /></svg>
                   </span>
                 )}
-                <b>
-                  {done && <Check />}
-                  {open ? l.place : `Land ${l.num}`}
-                </b>
-                {open && !done && <small>{CAST[l.teacher].name} · {l.topic}</small>}
+                {done && (
+                  <span className="island-pin__done">
+                    <Check />
+                  </span>
+                )}
+                {i === shownReached && (
+                  <>
+                    <b>{l.place}</b>
+                    <small>
+                      {CAST[l.teacher].name} · {l.topic}
+                    </small>
+                  </>
+                )}
               </button>
             </div>
           );
         })}
-        <div className="island__sollie" style={{ left: `${at.x * 100}%`, top: `${at.y * 100}%` }} aria-hidden>
+        <div className="island__sollie" style={{ left: `${at.x * 100}%`, top: `${(at.y - (shownReached >= 0 ? PIN_LIFT : 0)) * 100}%` }} aria-hidden>
           <img src={castImg("sollie")} alt="" />
         </div>
       </div>

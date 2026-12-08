@@ -19,18 +19,20 @@ export const LAND_LOOK: Record<LandId, { ground: string; deco: string[]; sky: st
 
 /**
  * Where each land sits on the island picture, as a fraction of its width/height.
- * The picture is painted on the true Mauritius coast (tools/island_map/), so these
- * are the painted landmarks, which sit close to the real towns.
+ * The picture is the true Mauritius coast with landmark stickers on their real spots
+ * (tools/island_map/geo/placed.json). `at` = the landmark, the pin floats just above it.
  */
 export const ISLAND_PINS: Record<LandId, { x: number; y: number }> = {
-  bazaar: { x: 0.43, y: 0.41 }, // Port Louis
-  lifeguard: { x: 0.25, y: 0.545 }, // Flic en Flac
-  lighthouse: { x: 0.18, y: 0.765 }, // Le Morne
-  dunes: { x: 0.34, y: 0.7 }, // Chamarel
-  crater: { x: 0.51, y: 0.6 }, // Trou aux Cerfs
+  bazaar: { x: 0.391, y: 0.394 }, // Port Louis Central Market
+  lifeguard: { x: 0.2, y: 0.53 }, // Flic en Flac beach
+  lighthouse: { x: 0.241, y: 0.44 }, // Albion lighthouse
+  dunes: { x: 0.228, y: 0.7 }, // Chamarel Seven Coloured Earth
+  crater: { x: 0.4225, y: 0.574 }, // Trou aux Cerfs
 };
+/** How far above its landmark a pin floats (fraction of picture height). */
+export const PIN_LIFT = 0.045;
 /** The beach where Sollie starts (Grand Baie). */
-export const ISLAND_START = { x: 0.58, y: 0.27 };
+export const ISLAND_START = { x: 0.541, y: 0.212 };
 
 /** Side characters that live in a land (tap them in the scene). */
 export type SpotId = "harbour" | "seaplane" | "surf" | "jetty";
