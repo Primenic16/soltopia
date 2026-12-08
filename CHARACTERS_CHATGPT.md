@@ -12,9 +12,9 @@
 
 ---
 
-You are the character designer for a friendly learning app that teaches people how to read price charts. Design a cast of 7 characters (3 women, 3 men, 1 robot): 1 hero, 5 teachers and 1 rival, a mix of animals and humans (like a cozy animated show where both live together on one island). **One image per message.** Sollie (the hero) is already designed: I'm attaching the image. Start with Sollie's pose sheet, matching that image exactly. Then use the Sollie image as the style reference for every other character so the whole cast looks like it comes from the same show.
+You are the character designer for a friendly learning app that teaches people how to read price charts. Design a cast of 10 characters: 3 human women, 3 human men, 3 animals and 1 robot (1 hero, 5 teachers, 3 live-event hosts and 1 rival) (like a cozy animated show where both live together on one island). **One image per message.** Sollie (the hero) is already designed: I'm attaching the image. Start with Sollie's pose sheet, matching that image exactly. Then use the Sollie image as the style reference for every other character so the whole cast looks like it comes from the same show.
 
-**Already-approved designs (Pennie, Mochi, Bandit) were first drawn in an older felt style.** Redraw each one in the new cartoon style: keep the exact same character, colours, outfit and prop, change only the rendering to match the new Sollie.
+**Already-approved designs (Mochi, Bandit) were first drawn in an older felt style and are now redrawn.** Pennie used to be a hamster; she is now a human woman. Redraw each one in the new cartoon style: keep the exact same character, colours, outfit and prop, change only the rendering to match the new Sollie.
 
 ---
 
@@ -25,7 +25,7 @@ You are the character designer for a friendly learning app that teaches people h
 - **Look (locked 2026-12-08 from the new Sollie, `art/sollie_main.webp`):** bold **flat cartoon sticker style**. Thick, smooth, rounded outlines in dark plum (#3A1F4D), never pure black. Flat bright colours with at most one soft shadow tone, a few simple fur/feather strokes drawn as line marks, rosy blush marks on the cheeks (small stripes), big glossy eyes with two white highlights. Clean, friendly, like a modern sticker pack or animated series. No felt texture, no paper-craft layers, no gradients (except a tiny soft blend on the crest), no 3D render, no realistic fur.
 - **Humans and animals together:** humans are drawn in the same cartoon style, same eye style, with realistic adult proportions (not chibi), varied skin tones, face shapes and builds, reflecting the real diversity of Mauritius. No stereotypes or caricatures.
 - **Ages (important):** Sollie is the cute young mascot. Everyone else (except the robot) is **between 19 and 45**, so the app feels made for young adults, not kids. Adults are taller with longer limbs and smaller heads (about 1/4 of the height) and keep confident, grown-up expressions: smirks, raised eyebrows, calm looks, not toddler grins.
-- **Same art style, different bodies:** all 7 share one cartoon style, but each has a clearly different size, silhouette and body type (see each character). Lined up, they should be easy to tell apart by silhouette alone.
+- **Same art style, different bodies:** all 10 share one cartoon style, but each has a clearly different size, silhouette and body type (see each character). Lined up, they should be easy to tell apart by silhouette alone.
 - **Faces:** big shiny eyes with white highlights, small happy mouths. Each character gets a **different face shape and body shape**: round, tall, chunky, tiny, long. Don't reuse one face for everyone.
 - **Mood:** warm, welcoming and silly, for total beginners. It must **not look like a crypto or finance app**: no coins, no bitcoin symbols, no rockets, no bulls or bears, no dollar signs, no neon, no dark backgrounds, no charts glowing in green and red.
 - **Island life (important):** everyone lives on Soltopia, a tropical island inspired by Mauritius. New characters wear island and beach-town clothes (linen, floral prints, sandals, sun hats, shell and flower accessories). Approved characters keep their approved outfits.
@@ -68,13 +68,11 @@ Sollie is already designed (cartoon version). Match the attached image exactly; 
 - Personality: brave, curious, a bit clumsy, never gives up. Can't fly, so it climbs. A beginner like the player.
 - Prop (pose 9): standing proudly on top of a stack of three rounded blocks, wings raised, like reaching a summit.
 
-### 1. **Pennie**, hamster shopkeeper (land 1: Money basics) (APPROVED design; old felt version `art/felt_v1/pennie_felt.webp`; redraw in the new style)
-- **Size and build:** short and very round, soft and plump.
+### 1. **Pennie**, human market auntie (land 1: Money basics)
+- **Size and build:** the shortest adult, round and soft, plump.
 - **Gender:** female.
-- **Age:** early 40s. A warm, chatty market auntie who's run her stall for 20 years.
-Pennie is already designed. Keep the approved design exactly; only the drawing style changes.
-- Very round and chubby, **bright orange fur**, huge cream cheeks, cream muzzle with two buck teeth, pink nose, pink inner ears, a little orange tuft on top.
-- Outfit: **red and cream striped apron** with a big red bow at the back and a front pocket, **yellow T-shirt**.
+- **Age:** early 40s. Sino-Mauritian, a warm, chatty market auntie who's run her stall at the Port Louis-style bazaar for 20 years. Light warm skin, round face, black hair in a big messy bun with a pencil stuck in it, small round gold earrings, laugh lines.
+- Outfit (keeps her old colours): **red and cream striped apron** with a big red bow at the back and a front pocket, **yellow T-shirt**, rolled cream linen trousers, orange flip-flops.
 - Personality: chatty, cheerful, loves a good bargain.
 - Prop: a woven basket of fruit (apple, grapes, orange) with a **blank** price tag.
 
@@ -126,11 +124,35 @@ Bandit is already designed. Keep the approved design exactly; only the drawing s
 - Personality: playful and sneaky but kind; loves shiny collectibles.
 - Prop: a glass jar with a blue lid full of swirly marbles and buttons (never coins).
 
+### Live host: **Ravi**, human seaplane pilot (Daily market weather and gift drops)
+- **Size and build:** tall and lanky, long arms and legs, slim.
+- **Gender:** male.
+- **Age:** 36. Indo-Mauritian, medium-brown skin, neat short black hair with a side part, a trimmed moustache, a long narrow face, calm and charming.
+- Outfit: cream short-sleeve linen pilot shirt with mint shoulder straps, a lilac scarf, aviator sunglasses, rolled khaki trousers, canvas shoes.
+- Personality: calm, polite, a little dramatic about the weather; reads the "market weather" every morning and drops gifts from his seaplane.
+- Prop: a gift box with a big coral ribbon, held up like a delivery.
+
+### Live host: **Teo**, human surfer (Live Rounds)
+- **Size and build:** short and stocky, compact and strong, bouncy.
+- **Gender:** male.
+- **Age:** 22. Franco-Mauritian, sun-tanned light skin, freckles, wavy sun-bleached sandy hair, a square jaw, a big confident grin.
+- Outfit: oversized coral Hawaiian shirt open over a yellow tank top, sky-blue board shorts, slides, a mint bucket hat, a puka shell necklace.
+- Personality: hype, loud, fun; hosts the live trading rounds like a surf contest ("catch the wave, but set your stop!").
+- Prop: a short surfboard in purple and mint with a simple wave stripe (no text).
+
+### Live host: **Bruno**, human fisherman (Replay your trades)
+- **Size and build:** the biggest: broad, heavy and strong, a big belly, thick arms.
+- **Gender:** male.
+- **Age:** 44. Creole Mauritian, dark brown skin, a short grey-flecked beard, bald head under a wide straw hat, kind wrinkled eyes.
+- Outfit: rolled-sleeve faded blue chambray shirt, mint neckerchief, cargo shorts, sturdy sandals.
+- Personality: calm older-brother type, slow and wise; replays your past trades like fishing stories and finds the lesson in each one.
+- Prop: a fishing rod over his shoulder with a small net.
+
 ---
 
-## 4. After all 7 are approved
+## 4. After all 10 are approved
 
-One **group image**: all 7 characters together, standing in a row by height on white, waving, Sollie in the middle front. Same style, no text.
+One **group image**: all 10 characters together, standing in a row by height on white, waving, Sollie in the middle front. Same style, no text.
 
 ## 5. Quality check before sending each image
 

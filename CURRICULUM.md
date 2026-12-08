@@ -20,7 +20,7 @@ Rule they share: **one idea per lesson, then use it right away on a real chart.*
 
 | # | Land | Teacher | Units (4 lessons each, then a Chart Challenge) | Real CoinGecko data |
 |---|---|---|---|---|
-| 1 | **Money basics** | Pennie (hamster, f, early 40s) | What is money and price · Bitcoin · Blockchain · Coins vs tokens · Market cap, supply, volume · Categories | `/coins/markets`, `/coins/categories`, `/global` |
+| 1 | **Money basics** | Pennie (human market auntie, f, early 40s) | What is money and price · Bitcoin · Blockchain · Coins vs tokens · Market cap, supply, volume · Categories | `/coins/markets`, `/coins/categories`, `/global` |
 | 2 | **Stay safe** | Shelly (human, f, early 30s) | Wallets · Seed phrase · Exchange vs your own wallet · Spot a scam · Solana pools and liquidity · Holders · *Rug or Legit* | Solana token info, new pools, pool OHLCV |
 | 3 | **Read charts** | Professor Mochi (cat, m, ~40) | Candles · Timeframes · Volume · Trends · Support · Resistance · Trendlines · Breakouts · Candle patterns · Chart patterns | OHLC + volume, past charts |
 | 4 | **Pro tools** | Zuzu (human, f, 25, the star) | Moving averages · Bollinger Bands · RSI · MACD · Fibonacci · Risk and stops · Journal · *Replay your trades* · *Live Rounds* | OHLC → we compute indicators, live prices |

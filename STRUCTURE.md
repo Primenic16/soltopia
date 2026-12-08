@@ -286,3 +286,12 @@ Soltopia is a tropical island inspired by Mauritius. Each land is a place on it,
 The league lives at **The Harbour**, where Bandit hangs out. Gift drops arrive by seaplane. Weather follows the market: sunny on green days, light rain on red days.
 
 Rules: no nudity, ever. Island clothes stay stylish and tasteful.
+
+## 18. Cast v3 (locked 2026-12-08)
+
+10 characters, one cartoon sticker style (`art/cast_lineup.png`):
+- **3 women:** Pennie (Money basics, now human), Shelly (Stay safe), Zuzu (Pro tools).
+- **3 men (live-event hosts):** Ravi, seaplane pilot (Daily market weather + gift drops); Teo, surfer (Live Rounds); Bruno, fisherman (Replay your trades).
+- **3 animals:** Sollie (hero), Mochi (Read charts), Bandit (rival).
+- **1 robot:** Pip (AI agents).
+Old hamster Pennie kept in `art/archive/`.
