@@ -1,0 +1,261 @@
+"use client";
+// Level 2: one land at a time, Duolingo-style. The land's scene sits at the top,
+// the path of stops goes down the screen, and you only scroll up and down.
+import { useEffect, useLayoutEffect, useMemo, useRef } from "react";
+import { ALL_STEPS, LANDS, LIVE_HOST, type Land, type PathStep } from "@/data/curriculum";
+import { castImg, CAST } from "@/data/cast";
+import { LAND_LOOK, LAND_SPOTS, SCENES, sceneImg, type SpotId } from "@/data/landArt";
+import type { Progress } from "@/lib/progress";
+import { CandleStop, type StopState } from "../island/CandleStop";
+import { Bush, Flower, Palm, Stall, LifeguardTower, Lighthouse, Easel, PaintPots, LabDome, Umbrella, Boat, Rock, INK } from "../island/Scenery";
+
+const ROW = 96; // px between stops
+const BANNER = 104; // unit banner block
+const SWAY = [0, -48, -78, -48, 0, 48, 78, 48]; // Duolingo-like zigzag (px from centre)
+
+interface Item {
+  step: PathStep;
+  globalIdx: number;
+  x: number;
+  y: number;
+}
+
+function layout(land: Land) {
+  const items: Item[] = [];
+  const banners: { unitNum: number; title: string; y: number; live: boolean; unitId: string }[] = [];
+  let y = 74;
+  let k = 0;
+  land.units.forEach((u, ui) => {
+    banners.push({ unitNum: ui + 1, title: u.title, y, live: !!u.live, unitId: u.id });
+    y += BANNER;
+    u.steps.forEach((s) => {
+      const globalIdx = ALL_STEPS.findIndex((a) => a.id === s.id);
+      items.push({ step: ALL_STEPS[globalIdx], globalIdx, x: SWAY[k % SWAY.length], y });
+      k++;
+      y += ROW;
+    });
+    y += 8;
+  });
+  return { items, banners, height: y + 40 };
+}
+
+export function LandScreen({
+  land,
+  progress,
+  sollieIdx,
+  onOpenStep,
+  onLocked,
+  onSpot,
+  onTeacher,
+  onIsland,
+}: {
+  land: Land;
+  progress: Progress;
+  /** index in ALL_STEPS where Sollie stands */
+  sollieIdx: number;
+  onOpenStep: (globalIdx: number) => void;
+  onLocked: () => void;
+  onSpot: (id: SpotId) => void;
+  onTeacher: () => void;
+  onIsland: () => void;
+}) {
+  const { items, banners, height } = useMemo(() => layout(land), [land]);
+  const look = LAND_LOOK[land.id];
+  const scroller = useRef<HTMLDivElement>(null);
+  const pathRef = useRef<HTMLDivElement>(null);
+  const first = useRef(true);
+  const landIdx = LANDS.indexOf(land);
+  const next = LANDS[landIdx + 1];
+  const here = items.find((it) => it.globalIdx === sollieIdx);
+  const landDone = items.every((it) => progress.done.includes(it.step.id));
+
+  const stateOf = (it: Item): StopState =>
+    progress.done.includes(it.step.id) ? "done" : it.globalIdx === sollieIdx ? "current" : "locked";
+
+  // Keep Sollie's stop in view: jump on open, glide after a lesson.
+  const scrollToSollie = (smooth: boolean) => {
+    const sc = scroller.current;
+    const path = pathRef.current;
+    if (!sc || !path) return;
+    const y = here ? path.offsetTop + here.y : 0;
+    sc.scrollTo({ top: Math.max(0, y - sc.clientHeight * 0.55), behavior: smooth ? "smooth" : "auto" });
+  };
+  useLayoutEffect(() => {
+    first.current = true;
+  }, [land.id]);
+  useEffect(() => {
+    // wait one frame so the scene image box has its size
+    const id = requestAnimationFrame(() => {
+      scrollToSollie(!first.current);
+      first.current = false;
+    });
+    return () => cancelAnimationFrame(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [land.id, sollieIdx]);
+
+  // Decorations down both sides, same every visit.
+  const deco = useMemo(() => {
+    const out: { side: 0 | 1; y: number; kind: number; s: number; c: string }[] = [];
+    let seed = landIdx * 97 + 13;
+    const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    for (let y = 70; y < height - 30; y += 70 + rnd() * 60) {
+      out.push({ side: rnd() < 0.5 ? 0 : 1, y, kind: Math.floor(rnd() * 3), s: 0.8 + rnd() * 0.5, c: look.deco[Math.floor(rnd() * look.deco.length)] });
+    }
+    return out;
+  }, [height, landIdx, look.deco]);
+
+  const trail = items.map((it) => `${150 + it.x},${it.y}`).join(" ");
+
+  return (
+    <div className="land" ref={scroller} style={{ ["--ground" as string]: look.ground, ["--sky" as string]: look.sky }}>
+      <div className="land__col">
+        <div className="land__scene">
+          {SCENES.has(land.id) ? <img src={sceneImg(land.id)} alt={`${land.place} on Soltopia island`} /> : <SceneStandIn land={land} />}
+          {LAND_SPOTS[land.id].map((s) => (
+            <button key={s.id} type="button" className="spot" style={{ left: `${s.x * 100}%`, top: `${s.y * 100 + 14}%` }} onClick={() => onSpot(s.id)}>
+              <img src={castImg(s.who)} alt="" />
+              <span>{CAST[s.who].name}</span>
+            </button>
+          ))}
+        </div>
+
+        <div className="land__path" ref={pathRef} style={{ height }}>
+          {/* side props */}
+          {[0, 1].map((side) => (
+            <svg key={side} className={`land__deco land__deco--${side ? "r" : "l"}`} width="96" height={height} viewBox={`0 0 96 ${height}`} aria-hidden>
+              {deco
+                .filter((d) => d.side === side)
+                .map((d, i) => {
+                  const x = side ? 54 : 42;
+                  if (d.kind === 0) return <Bush key={i} x={x} y={d.y} s={d.s} color={land.id === "dunes" ? "#7FD9A8" : undefined} />;
+                  if (d.kind === 1) return <Flower key={i} x={x} y={d.y} s={d.s * 1.3} color={d.c} />;
+                  return land.id === "lifeguard" || land.id === "bazaar" ? <Palm key={i} x={x - 10} y={d.y + 10} s={d.s * 0.85} flip={!!side} /> : <Rock key={i} x={x} y={d.y} s={d.s} />;
+                })}
+            </svg>
+          ))}
+
+          {/* dotted trail between stops */}
+          <svg className="land__trail" width="300" height={height} viewBox={`0 0 300 ${height}`} aria-hidden>
+            <polyline points={trail} fill="none" stroke="rgba(43,26,61,0.22)" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" strokeDasharray="1 16" />
+          </svg>
+
+          {/* teacher stands at the top of the path */}
+          <button type="button" className="land__teacher" onClick={onTeacher} aria-label={`Talk to ${CAST[land.teacher].name}`}>
+            <img src={castImg(land.teacher)} alt="" />
+          </button>
+
+          {banners.map((b) => {
+            const unitSteps = items.filter((it) => it.step.unit.id === b.unitId);
+            const done = unitSteps.every((it) => progress.done.includes(it.step.id));
+            const reached = unitSteps.some((it) => progress.done.includes(it.step.id) || it.globalIdx === sollieIdx);
+            const host = b.live ? LIVE_HOST[b.title] : null;
+            return (
+              <div key={b.unitId} className={`unit-banner ${reached ? "" : "is-locked"} ${done ? "is-done" : ""} ${b.live ? "is-live" : ""}`} style={{ top: b.y }}>
+                {host && <img src={castImg(host)} alt="" />}
+                <div>
+                  <span>
+                    {b.live ? "Live" : `Unit ${b.unitNum}`}
+                    {done ? " · done" : ""}
+                  </span>
+                  <b>{b.title}</b>
+                </div>
+              </div>
+            );
+          })}
+
+          {items.map((it) => {
+            const st = stateOf(it);
+            return (
+              <CandleStop
+                key={it.step.id}
+                index={it.globalIdx}
+                state={st}
+                kind={it.step.kind}
+                land={land.id}
+                label={`${it.step.unit.title}: ${it.step.title}`}
+                x={`calc(50% + ${it.x}px)`}
+                y={it.y}
+                onTap={() => (st === "locked" ? onLocked() : onOpenStep(it.globalIdx))}
+              />
+            );
+          })}
+
+          {here && (
+            <>
+              <div className="stop-label" style={{ left: `calc(50% + ${here.x}px)`, top: here.y, transform: here.x > 0 ? "translate(calc(-100% - 40px), -60%)" : undefined }}>
+                <span>{here.step.kind === "challenge" ? "Chart Challenge" : here.step.kind === "live" ? "Live" : `Lesson ${here.step.indexInUnit + 1} of 4`}</span>
+                <b>{here.step.unit.title}</b>
+              </div>
+              <div className="land__sollie" style={{ left: `calc(50% + ${here.x + (here.x > 0 ? 58 : -58)}px)`, top: here.y }}>
+                <img src={castImg("sollie")} alt="Sollie" style={{ transform: here.x > 0 ? "scaleX(-1)" : undefined }} />
+              </div>
+            </>
+          )}
+        </div>
+
+        {/* the way on */}
+        <div className="land__end">
+          {next ? (
+            <div className={`next-land ${landDone ? "" : "is-locked"}`}>
+              <img src={castImg(next.teacher)} alt="" className={landDone ? "" : "is-hidden"} />
+              <div>
+                <span>Next · Land {next.num}</span>
+                <b>{next.place}</b>
+                <small>{landDone ? "The clouds have lifted!" : `Finish ${land.place} to get there.`}</small>
+              </div>
+            </div>
+          ) : (
+            <div className="next-land">
+              <img src={castImg("sollie")} alt="" />
+              <div>
+                <span>The top</span>
+                <b>You climbed Soltopia!</b>
+              </div>
+            </div>
+          )}
+          <button type="button" className="btn btn--ghost" onClick={onIsland}>
+            See the island
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/** Code-drawn scene until the ChatGPT art for this land lands in public/art/lands/. */
+function SceneStandIn({ land }: { land: Land }) {
+  const look = LAND_LOOK[land.id];
+  return (
+    <svg viewBox="0 0 400 600" className="scene-standin" aria-label={`${land.place} (sketch)`}>
+      <rect width="400" height="600" fill={look.sky} />
+      <path d="M0 250 C 80 200, 160 230, 220 180 C 290 130, 340 170, 400 150 V600 H0Z" fill="#6FC46A" stroke={INK} strokeWidth="4" />
+      <path d="M0 330 C 120 300, 260 320, 400 300 V600 H0Z" fill={look.ground} stroke={INK} strokeWidth="4" />
+      <g>
+        {land.id === "bazaar" && (
+          <>
+            <Stall x={110} y={330} s={1.6} a="#9945FF" />
+            <Stall x={290} y={330} s={1.6} a="#14F195" />
+            <Boat x={200} y={250} s={1.4} />
+          </>
+        )}
+        {land.id === "lifeguard" && (
+          <>
+            <LifeguardTower x={130} y={330} s={1.8} />
+            <Umbrella x={280} y={330} s={1.6} color="#FF6B8B" />
+          </>
+        )}
+        {land.id === "lighthouse" && <Lighthouse x={200} y={320} s={2.2} />}
+        {land.id === "dunes" && (
+          <>
+            <Easel x={140} y={330} s={1.8} />
+            <PaintPots x={270} y={330} s={1.8} />
+          </>
+        )}
+        {land.id === "crater" && <LabDome x={200} y={320} s={2.2} />}
+      </g>
+      <text x="200" y="440" textAnchor="middle" fontFamily="var(--font-display)" fontWeight="700" fontSize="34" fill={INK}>
+        {land.place}
+      </text>
+    </svg>
+  );
+}

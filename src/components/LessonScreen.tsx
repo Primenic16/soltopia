@@ -1,23 +1,23 @@
 "use client";
 // Placeholder lesson player. Real lessons (cards, questions, chart task) come next.
 import { useState } from "react";
-import { ALL_UNITS, landOf, LIVE_HOST } from "@/data/curriculum";
+import { ALL_STEPS, landOf, LIVE_HOST } from "@/data/curriculum";
 import { CAST, castImg, reactionImg } from "@/data/cast";
-import { progress as store, type Progress, unitComplete } from "@/lib/progress";
+import { progress as store, type Progress } from "@/lib/progress";
 import { Speaker } from "./Sheet";
 
-export function LessonScreen({ unitIndex, progress, onClose }: { unitIndex: number; progress: Progress; onClose: () => void }) {
-  const unit = ALL_UNITS[unitIndex];
+export function LessonScreen({ stepIndex, progress, onClose }: { stepIndex: number; progress: Progress; onClose: () => void }) {
+  const next = ALL_STEPS[stepIndex];
+  const unit = next.unit;
   const land = landOf(unit);
   const teacher = unit.live ? LIVE_HOST[unit.title] ?? land.teacher : land.teacher;
-  const review = unitComplete(progress, unit);
-  const next = unit.steps.find((s) => !progress.done.includes(s.id)) ?? unit.steps[0];
+  const [review] = useState(() => progress.done.includes(next.id));
   const [reward, setReward] = useState<null | { unitDone: boolean }>(null);
 
   const finish = () => {
     store.finish(next.id);
-    const after = unit.steps.every((s) => s.id === next.id || progress.done.includes(s.id));
-    setReward({ unitDone: after && !review });
+    const last = next.indexInUnit === unit.steps.length - 1;
+    setReward({ unitDone: last && !review });
   };
 
   const what =
@@ -65,7 +65,7 @@ export function LessonScreen({ unitIndex, progress, onClose }: { unitIndex: numb
           <img src={reactionImg("sollie", reward.unitDone ? "levelup" : "correct")} alt="Sollie cheering" className="lesson__reward-img" />
           <h1 className="lesson__title">{reward.unitDone ? "Unit done!" : "Nice one!"}</h1>
           <p className="lesson__xp">+10 XP</p>
-          {reward.unitDone && <p className="lesson__note">Sollie climbs to the next stop.</p>}
+          <p className="lesson__note">{review ? "Good practice." : reward.unitDone ? `${unit.title} done! On to the next unit.` : "Sollie walks to the next stop."}</p>
           <button type="button" className="btn btn--primary btn--big" onClick={onClose} autoFocus>
             Continue
           </button>

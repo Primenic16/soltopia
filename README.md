@@ -21,10 +21,11 @@ Open http://localhost:3000. Works on phone and desktop widths; installable as a 
 |---|---|
 | `src/data/curriculum.ts` | The 5 lands, units and steps (from `CURRICULUM.md`) |
 | `src/data/cast.ts` | The locked cast of 10 |
-| `src/lib/mapLayout.ts` | Island geometry: coast, land bands, stop positions, Sollie's road |
-| `src/components/island/` | The island art (SVG), candle stops, the map with Sollie and the camera |
+| `src/data/landArt.ts` | Which land scenes exist, pin spots on the island picture, side characters per land |
+| `src/components/land/` | Two map levels: `IslandScreen` (whole island, clouds over lands not reached) and `LandScreen` (one land, scroll down the path) |
+| `src/components/island/` | Candle stops and small SVG props |
 | `src/components/LessonScreen.tsx` | Placeholder lesson player |
 | `src/lib/progress.ts` | Progress in localStorage (Supabase later) |
-| `art/` | Source art. `python3 tools/prepare_art.py` makes the light web copies in `public/art/` |
+| `art/` | Source art. `python3 tools/prepare_art.py` makes the light web copies in `public/art/`. Land scenes from ChatGPT go in `art/map/` and `python3 tools/prepare_scenes.py` upscales them into `public/art/lands/` |
 
 Secrets go in `.env.local` only (gitignored). Never commit an API key.

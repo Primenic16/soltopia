@@ -1,7 +1,7 @@
 "use client";
 // Local progress (localStorage). Supabase replaces this later; keep the shape small.
 import { useSyncExternalStore } from "react";
-import { ALL_UNITS, type Unit } from "@/data/curriculum";
+import { ALL_STEPS, type Unit } from "@/data/curriculum";
 
 export interface Progress {
   started: boolean; // Sollie left the beach
@@ -88,11 +88,11 @@ export const progress = {
 export const unitDone = (p: Progress, u: Unit) => u.steps.filter((s) => p.done.includes(s.id)).length;
 export const unitComplete = (p: Progress, u: Unit) => unitDone(p, u) === u.steps.length;
 
-/** Index in ALL_UNITS of the unit Sollie is on (= first unfinished). ALL_UNITS.length when all done. */
-export function currentUnitIndex(p: Progress): number {
-  const i = ALL_UNITS.findIndex((u) => !unitComplete(p, u));
-  return i === -1 ? ALL_UNITS.length : i;
+/** Index in ALL_STEPS of the first unfinished step (= where Sollie stands). ALL_STEPS.length when all done. */
+export function currentStepIndex(p: Progress): number {
+  const i = ALL_STEPS.findIndex((s) => !p.done.includes(s.id));
+  return i === -1 ? ALL_STEPS.length : i;
 }
 
-/** Map stop index: 0 = the beach start, 1..N = units */
-export const sollieStop = (p: Progress) => (p.started ? currentUnitIndex(p) + 1 : 0);
+/** Map stop index: 0 = the beach start, k+1 = ALL_STEPS[k] */
+export const sollieStop = (p: Progress) => (p.started ? Math.min(currentStepIndex(p), ALL_STEPS.length - 1) + 1 : 0);

@@ -152,6 +152,16 @@ export const LANDS: Land[] = [
 ];
 
 export const ALL_UNITS: Unit[] = LANDS.flatMap((l) => l.units);
+
+/** Every step in order: one map stop each. */
+export interface PathStep extends Step {
+  unit: Unit;
+  unitIndex: number; // index in ALL_UNITS
+  indexInUnit: number;
+}
+export const ALL_STEPS: PathStep[] = ALL_UNITS.flatMap((unit, unitIndex) =>
+  unit.steps.map((s, indexInUnit) => ({ ...s, unit, unitIndex, indexInUnit })),
+);
 export const landOf = (u: Unit) => LANDS.find((l) => l.id === u.landId)!;
 
 // Who hosts each live feature (STRUCTURE.md §18-20)
