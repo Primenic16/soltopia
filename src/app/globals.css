@@ -320,7 +320,7 @@ button { font: inherit; color: inherit; }
 /* ---------- level 2: one land, scroll down ---------- */
 .land { position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden; background: var(--ground); overscroll-behavior: contain; scrollbar-width: none; }
 .land::-webkit-scrollbar { display: none; }
-.land__col { position: relative; width: 100%; max-width: 760px; margin: 0 auto; padding-bottom: calc(150px + env(safe-area-inset-bottom)); }
+.land__col { container-type: inline-size; position: relative; width: 100%; max-width: 760px; margin: 0 auto; padding-bottom: calc(150px + env(safe-area-inset-bottom)); }
 .land__scene { position: relative; width: 100%; aspect-ratio: 2 / 3; background: var(--sky); }
 .land__scene > img, .land__scene > svg { display: block; width: 100%; height: 100%; object-fit: cover; }
 .land__scene .spot { position: absolute; }
@@ -332,15 +332,12 @@ button { font: inherit; color: inherit; }
 .land__deco--l { left: 0; }
 .land__deco--r { right: 0; }
 .land__trail { top: 0; left: 50%; margin-left: -150px; pointer-events: none; }
-.land__teacher { left: 6px; top: -70px; z-index: 6; width: 92px; height: 132px; background: none; border: 0; padding: 0; cursor: pointer; }
-.land__teacher img { width: 100%; height: 100%; object-fit: contain; object-position: bottom; filter: drop-shadow(0 4px 0 rgba(43,26,61,.25)); }
-@media (min-width: 520px) { .land__teacher { left: 6%; width: 120px; height: 170px; top: -100px; } }
-.land__sollie { z-index: 9; width: 62px; transform: translate(-50%, calc(-100% + 14px)); pointer-events: none; transition: left 0.6s cubic-bezier(.3,1.4,.5,1), top 0.6s cubic-bezier(.3,1.4,.5,1); }
-.land__sollie img { width: 100%; height: auto; filter: drop-shadow(0 3px 0 rgba(43, 26, 61, 0.25)); animation: bob 1.4s ease-in-out infinite; }
+.land__sollie { z-index: 9; width: clamp(96px, 25cqw, 180px); transform: translate(-50%, calc(-100% + 14px)); pointer-events: none; transition: left 0.6s cubic-bezier(.3,1.4,.5,1), top 0.6s cubic-bezier(.3,1.4,.5,1); }
+.land__sollie img { width: 100%; height: auto; animation: bob 1.4s ease-in-out infinite; }
 .land .stop-label { position: absolute; max-width: min(170px, calc(50% - 46px)); }
 
 .unit-banner {
-  left: 50%; transform: translateX(-50%); width: min(340px, calc(100% - 120px)); z-index: 5;
+  left: 50%; transform: translateX(-50%); width: min(340px, calc(100% - 120px)); z-index: 10;
   display: flex; align-items: center; gap: 10px; padding: 8px 14px; border-radius: 16px;
   background: var(--purple); color: #fff; border: 3px solid var(--ink); box-shadow: var(--shadow);
 }
@@ -390,5 +387,30 @@ button.landbar { cursor: pointer; text-align: left; font: inherit; }
 .island-pin.is-locked b { color: var(--ink-soft); }
 .island-pin.is-here { z-index: 7; }
 .island-pin.is-here img { border-color: var(--purple); box-shadow: 0 0 0 4px var(--sun), 0 3px 0 4px var(--ink); }
-.island__sollie { position: absolute; z-index: 6; width: 48px; transform: translate(28%, -122%); pointer-events: none; transition: left 1.4s cubic-bezier(.45,0,.3,1), top 1.4s cubic-bezier(.45,0,.3,1); }
-.island__sollie img { width: 100%; animation: bob 1.4s ease-in-out infinite; filter: drop-shadow(0 3px 0 rgba(43,26,61,.3)); }
+.island__sollie { position: absolute; z-index: 6; width: 84px; transform: translate(28%, -122%); pointer-events: none; transition: left 1.4s cubic-bezier(.45,0,.3,1), top 1.4s cubic-bezier(.45,0,.3,1); }
+.island__sollie img { width: 100%; animation: bob 1.4s ease-in-out infinite; }
+
+/* Characters: always drawn heavier than the background. The art's own lines are thin
+   for its size, so characters are shown big and get a thick plum outer outline. */
+:root { --ink-w: 2.5px; }
+@media (min-width: 700px) { :root { --ink-w: 3.5px; } }
+.ink {
+  filter:
+    drop-shadow(var(--ink-w) 0 0 #3A1F4D) drop-shadow(calc(-1 * var(--ink-w)) 0 0 #3A1F4D)
+    drop-shadow(0 var(--ink-w) 0 #3A1F4D) drop-shadow(0 calc(-1 * var(--ink-w)) 0 #3A1F4D)
+    drop-shadow(0 5px 0 rgba(43, 26, 61, 0.22));
+}
+.land__teacher {
+  position: absolute; z-index: 6; left: -3%; top: 82%; height: 80cqw; aspect-ratio: 0.62;
+  transform: translateY(-100%); background: none; border: 0; padding: 0; cursor: pointer;
+}
+.land__teacher img { width: 100%; height: 100%; object-fit: contain; object-position: bottom; }
+.figure {
+  position: absolute; z-index: 5; height: 52cqw; aspect-ratio: 0.7; transform: translate(-50%, -100%);
+  background: none; border: 0; padding: 0; cursor: pointer; display: flex; flex-direction: column; align-items: center;
+}
+.figure img { flex: 1; min-height: 0; width: 100%; object-fit: contain; object-position: bottom; }
+.figure span {
+  position: absolute; bottom: -10px; font-family: var(--font-display); font-weight: 600; font-size: 12px; white-space: nowrap;
+  background: var(--sun); border: 2.5px solid var(--ink); border-radius: 99px; padding: 0 8px;
+}

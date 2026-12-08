@@ -83,7 +83,7 @@ export function IslandScreen({
           );
         })}
         <div className="island__sollie" style={{ left: `${at.x * 100}%`, top: `${(at.y - (shownReached >= 0 ? PIN_LIFT : 0)) * 100}%` }} aria-hidden>
-          <img src={castImg("sollie")} alt="" />
+          <img src={castImg("sollie")} alt="" className="ink" />
         </div>
       </div>
     </div>

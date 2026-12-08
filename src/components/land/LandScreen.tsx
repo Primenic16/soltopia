@@ -98,7 +98,7 @@ export function LandScreen({
     const out: { side: 0 | 1; y: number; kind: number; s: number; c: string }[] = [];
     let seed = landIdx * 97 + 13;
     const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-    for (let y = 70; y < height - 30; y += 70 + rnd() * 60) {
+    for (let y = 190; y < height - 30; y += 70 + rnd() * 60) {
       out.push({ side: rnd() < 0.5 ? 0 : 1, y, kind: Math.floor(rnd() * 3), s: 0.8 + rnd() * 0.5, c: look.deco[Math.floor(rnd() * look.deco.length)] });
     }
     return out;
@@ -111,9 +111,13 @@ export function LandScreen({
       <div className="land__col">
         <div className="land__scene">
           {SCENES.has(land.id) ? <img src={sceneImg(land.id)} alt={`${land.place} on Soltopia island`} /> : <SceneStandIn land={land} />}
+          {/* the teacher stands on the open ground at the bottom of the scene */}
+          <button type="button" className="land__teacher" onClick={onTeacher} aria-label={`Talk to ${CAST[land.teacher].name}`}>
+            <img src={castImg(land.teacher)} alt="" className="ink" />
+          </button>
           {LAND_SPOTS[land.id].map((s) => (
-            <button key={s.id} type="button" className="spot" style={{ left: `${s.x * 100}%`, top: `${s.y * 100 + 14}%` }} onClick={() => onSpot(s.id)}>
-              <img src={castImg(s.who)} alt="" />
+            <button key={s.id} type="button" className="figure" style={{ left: `${s.x * 100}%`, top: `${s.y * 100}%` }} onClick={() => onSpot(s.id)} aria-label={`${CAST[s.who].name}: ${s.label}`}>
+              <img src={castImg(s.who)} alt="" className="ink" style={s.flip ? { transform: "scaleX(-1)" } : undefined} />
               <span>{CAST[s.who].name}</span>
             </button>
           ))}
@@ -139,10 +143,6 @@ export function LandScreen({
             <polyline points={trail} fill="none" stroke="rgba(43,26,61,0.22)" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" strokeDasharray="1 16" />
           </svg>
 
-          {/* teacher stands at the top of the path */}
-          <button type="button" className="land__teacher" onClick={onTeacher} aria-label={`Talk to ${CAST[land.teacher].name}`}>
-            <img src={castImg(land.teacher)} alt="" />
-          </button>
 
           {banners.map((b) => {
             const unitSteps = items.filter((it) => it.step.unit.id === b.unitId);
@@ -186,8 +186,8 @@ export function LandScreen({
                 <span>{here.step.kind === "challenge" ? "Chart Challenge" : here.step.kind === "live" ? "Live" : `Lesson ${here.step.indexInUnit + 1} of 4`}</span>
                 <b>{here.step.unit.title}</b>
               </div>
-              <div className="land__sollie" style={{ left: `calc(50% + ${here.x + (here.x > 0 ? 58 : -58)}px)`, top: here.y }}>
-                <img src={castImg("sollie")} alt="Sollie" style={{ transform: here.x > 0 ? "scaleX(-1)" : undefined }} />
+              <div className="land__sollie" style={{ left: `calc(50% + ${here.x + (here.x > 0 ? 96 : -96)}px)`, top: here.y }}>
+                <img src={castImg("sollie")} alt="Sollie" className="ink" style={{ transform: here.x > 0 ? "scaleX(-1)" : undefined }} />
               </div>
             </>
           )}
