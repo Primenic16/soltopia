@@ -34,16 +34,16 @@ export const PIN_LIFT = 0.045;
 /** The beach where Sollie starts (Grand Baie). */
 export const ISLAND_START = { x: 0.541, y: 0.212 };
 
-/** Side characters that live in a land (tap them in the scene). x, y = where their feet stand, as a fraction of the scene. */
+/** Side characters of a land. Each stands alone on the path, beside a stop (one per unit, from unit 2), facing the path. Tap to talk. */
 export type SpotId = "harbour" | "seaplane" | "surf" | "jetty";
-export const LAND_SPOTS: Record<LandId, { id: SpotId; who: CastId; label: string; x: number; y: number; flip?: boolean }[]> = {
+export const LAND_SPOTS: Record<LandId, { id: SpotId; who: CastId; label: string }[]> = {
   bazaar: [
-    { id: "harbour", who: "bandit", label: "Harbour", x: 0.84, y: 0.66, flip: true },
-    { id: "seaplane", who: "ravi", label: "Seaplane", x: 0.6, y: 0.75 },
+    { id: "harbour", who: "bandit", label: "Harbour" },
+    { id: "seaplane", who: "ravi", label: "Seaplane" },
   ],
   lifeguard: [
-    { id: "surf", who: "teo", label: "Surf spot", x: 0.52, y: 0.6, flip: true },
-    { id: "jetty", who: "bruno", label: "Jetty", x: 0.85, y: 0.7, flip: true },
+    { id: "surf", who: "teo", label: "Surf spot" },
+    { id: "jetty", who: "bruno", label: "Jetty" },
   ],
   lighthouse: [],
   dunes: [],

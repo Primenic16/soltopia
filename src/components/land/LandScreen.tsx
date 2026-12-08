@@ -104,6 +104,21 @@ export function LandScreen({
     return out;
   }, [height, landIdx, look.deco]);
 
+  // Side characters live on the path, each alone beside a far-swung stop (one per unit, from unit 2 on, never right under a unit banner).
+  const spots = useMemo(() => {
+    const wide = items.filter((it) => Math.abs(it.x) >= 48).sort((a, b) => a.y - b.y);
+    const picks: Item[] = [];
+    for (const it of wide) {
+      if (picks.length >= LAND_SPOTS[land.id].length) break;
+      const unitNo = land.units.findIndex((u) => u.id === it.step.unit.id);
+      const wantRight = picks.length % 2 === 1; // alternate sides so they don't all face one way
+      if ((it.x < 0) !== wantRight) continue;
+      if (unitNo < 1 || land.units[unitNo].steps[0].id === it.step.id || picks.some((p) => p.step.unit.id === it.step.unit.id)) continue;
+      picks.push(it);
+    }
+    return LAND_SPOTS[land.id].slice(0, picks.length).map((s, i) => ({ ...s, at: picks[i] }));
+  }, [items, land]);
+
   const trail = items.map((it) => `${150 + it.x},${it.y}`).join(" ");
 
   return (
@@ -115,12 +130,6 @@ export function LandScreen({
           <button type="button" className="land__teacher" onClick={onTeacher} aria-label={`Talk to ${CAST[land.teacher].name}`}>
             <img src={castImg(land.teacher)} alt="" className="ink" />
           </button>
-          {LAND_SPOTS[land.id].map((s) => (
-            <button key={s.id} type="button" className="figure" style={{ left: `${s.x * 100}%`, top: `${s.y * 100}%` }} onClick={() => onSpot(s.id)} aria-label={`${CAST[s.who].name}: ${s.label}`}>
-              <img src={castImg(s.who)} alt="" className="ink" style={s.flip ? { transform: "scaleX(-1)" } : undefined} />
-              <span>{CAST[s.who].name}</span>
-            </button>
-          ))}
         </div>
 
         <div className="land__path" ref={pathRef} style={{ height }}>
@@ -128,7 +137,7 @@ export function LandScreen({
           {[0, 1].map((side) => (
             <svg key={side} className={`land__deco land__deco--${side ? "r" : "l"}`} width="96" height={height} viewBox={`0 0 96 ${height}`} aria-hidden>
               {deco
-                .filter((d) => d.side === side)
+                .filter((d) => d.side === side && !spots.some((sp) => (sp.at.x < 0 ? 1 : 0) === side && d.y > sp.at.y - 230 && d.y < sp.at.y + 70))
                 .map((d, i) => {
                   const x = side ? 54 : 42;
                   if (d.kind === 0) return <Bush key={i} x={x} y={d.y} s={d.s} color={land.id === "dunes" ? "#7FD9A8" : undefined} />;
@@ -163,6 +172,16 @@ export function LandScreen({
             );
           })}
 
+          {spots.map((s) => {
+            const right = s.at.x < 0; // stand across from the stop
+            return (
+              <button key={s.id} type="button" className="figure figure--path" style={{ left: `calc(50% + ${right ? 92 : -92}px)`, top: s.at.y + 30 }} onClick={() => onSpot(s.id)} aria-label={`${CAST[s.who].name}: ${s.label}`}>
+                <img src={castImg(s.who)} alt="" className="ink" style={right ? { transform: "scaleX(-1)" } : undefined} />
+                <span>{CAST[s.who].name}</span>
+              </button>
+            );
+          })}
+
           {items.map((it) => {
             const st = stateOf(it);
             return (
@@ -186,7 +205,7 @@ export function LandScreen({
                 <span>{here.step.kind === "challenge" ? "Chart Challenge" : here.step.kind === "live" ? "Live" : `Lesson ${here.step.indexInUnit + 1} of 4`}</span>
                 <b>{here.step.unit.title}</b>
               </div>
-              <div className="land__sollie" style={{ left: `calc(50% + ${here.x + (here.x > 0 ? 96 : -96)}px)`, top: here.y }}>
+              <div className="land__sollie" style={{ left: `calc(50% + ${here.x + (here.x > 0 ? 66 : -66)}px)`, top: here.y }}>
                 <img src={castImg("sollie")} alt="Sollie" className="ink" style={{ transform: here.x > 0 ? "scaleX(-1)" : undefined }} />
               </div>
             </>

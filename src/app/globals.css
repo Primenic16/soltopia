@@ -332,7 +332,7 @@ button { font: inherit; color: inherit; }
 .land__deco--l { left: 0; }
 .land__deco--r { right: 0; }
 .land__trail { top: 0; left: 50%; margin-left: -150px; pointer-events: none; }
-.land__sollie { z-index: 9; width: clamp(96px, 25cqw, 180px); transform: translate(-50%, calc(-100% + 14px)); pointer-events: none; transition: left 0.6s cubic-bezier(.3,1.4,.5,1), top 0.6s cubic-bezier(.3,1.4,.5,1); }
+.land__sollie { z-index: 9; width: clamp(80px, 22cqw, 170px); transform: translate(-50%, calc(-100% + 14px)); pointer-events: none; transition: left 0.6s cubic-bezier(.3,1.4,.5,1), top 0.6s cubic-bezier(.3,1.4,.5,1); }
 .land__sollie img { width: 100%; height: auto; animation: bob 1.4s ease-in-out infinite; }
 .land .stop-label { position: absolute; max-width: min(170px, calc(50% - 46px)); }
 
@@ -414,3 +414,5 @@ button.landbar { cursor: pointer; text-align: left; font: inherit; }
   position: absolute; bottom: -10px; font-family: var(--font-display); font-weight: 600; font-size: 12px; white-space: nowrap;
   background: var(--sun); border: 2.5px solid var(--ink); border-radius: 99px; padding: 0 8px;
 }
+/* side characters standing on the path, one at a time */
+.figure--path { z-index: 4; height: min(44cqw, 250px); }
