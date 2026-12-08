@@ -46,7 +46,7 @@ export function IslandScreen({
           return (
             <div key={l.id}>
               <div className={`island__clouds ${open ? "is-gone" : ""}`} style={{ left: `${pin.x * 100}%`, top: `${pin.y * 100}%` }} aria-hidden>
-                <svg viewBox="0 0 160 96" width="150" height="90">
+                <svg viewBox="0 0 160 96" width="108" height="65">
                   <path d="M28 84 C 6 84, 4 58, 24 54 C 18 32, 44 22, 58 34 C 64 10, 100 8, 108 30 C 124 20, 148 32, 140 54 C 158 58, 156 84, 134 84 Z" fill="#fff" stroke="#2B1A3D" strokeWidth="4" strokeLinejoin="round" />
                   <path d="M40 70 C 60 76, 100 76, 122 68" fill="none" stroke="#D9CFF0" strokeWidth="5" strokeLinecap="round" />
                 </svg>

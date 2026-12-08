@@ -18,18 +18,19 @@ export const LAND_LOOK: Record<LandId, { ground: string; deco: string[]; sky: st
 };
 
 /**
- * Where each land sits on the island overview image, as a fraction of its width/height.
- * Measured on art/map/island_overview.png (Grand Baie top, Le Morne bottom-left).
+ * Where each land sits on the island picture, as a fraction of its width/height.
+ * The picture is painted on the true Mauritius coast (tools/island_map/), so these
+ * are the painted landmarks, which sit close to the real towns.
  */
 export const ISLAND_PINS: Record<LandId, { x: number; y: number }> = {
-  bazaar: { x: 0.25, y: 0.27 },
-  lifeguard: { x: 0.13, y: 0.47 },
-  lighthouse: { x: 0.14, y: 0.83 },
-  dunes: { x: 0.35, y: 0.66 },
-  crater: { x: 0.58, y: 0.5 },
+  bazaar: { x: 0.43, y: 0.41 }, // Port Louis
+  lifeguard: { x: 0.25, y: 0.545 }, // Flic en Flac
+  lighthouse: { x: 0.18, y: 0.765 }, // Le Morne
+  dunes: { x: 0.34, y: 0.7 }, // Chamarel
+  crater: { x: 0.51, y: 0.6 }, // Trou aux Cerfs
 };
 /** The beach where Sollie starts (Grand Baie). */
-export const ISLAND_START = { x: 0.48, y: 0.15 };
+export const ISLAND_START = { x: 0.58, y: 0.27 };
 
 /** Side characters that live in a land (tap them in the scene). */
 export type SpotId = "harbour" | "seaplane" | "surf" | "jetty";
