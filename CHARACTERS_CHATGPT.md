@@ -79,11 +79,13 @@ Bandit is already designed. Match the approved image exactly; don't redesign.
 - Personality: careful, protective, gives the best warnings.
 - Prop: holding a big round shield with a padlock shape on it.
 
-### 4. **Professor Mochi**, sloth with glasses (Read a chart)
-- Medium height, long arms, soft sandy-beige fur, darker mask around the eyes, a gentle permanent smile.
-- Wears big round glasses and a tiny bow tie.
-- Personality: slow, careful, wise; reads every candle closely. A bit dramatic when explaining.
-- Prop: holding a pointer stick toward a blank easel board.
+### 4. **Professor Mochi**, cat with glasses (Read a chart) (APPROVED, reference image `art/mochi.webp`)
+Mochi is already designed. Match the approved image exactly; don't redesign.
+- Round, soft **lilac tabby** fur with darker purple stripes on the forehead and cheeks, cream muzzle and paws, pink nose and inner ears, long curled purple tail.
+- **Big round indigo glasses** with light rivets.
+- Outfit: **magenta-plum jacket** with cream buttons and pockets, cream shirt, **coral bow tie**.
+- Personality: wise, patient, a bit dramatic when explaining.
+- Prop: a wooden pointer stick with a round tip.
 
 ### 5. **Dam**, beaver builder (Draw lines)
 - Chunky and strong, warm brown fur, big flat tail, two big front teeth.
