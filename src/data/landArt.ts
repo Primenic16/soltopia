@@ -23,10 +23,10 @@ export const LAND_LOOK: Record<LandId, { ground: string; deco: string[]; sky: st
  * (tools/island_map/geo/placed.json). `at` = the landmark, the pin floats just above it.
  */
 export const ISLAND_PINS: Record<LandId, { x: number; y: number }> = {
-  bazaar: { x: 0.391, y: 0.394 }, // Port Louis Central Market
+  bazaar: { x: 0.389, y: 0.394 }, // Port Louis Central Market
   lifeguard: { x: 0.2, y: 0.53 }, // Flic en Flac beach
-  lighthouse: { x: 0.241, y: 0.44 }, // Albion lighthouse
-  dunes: { x: 0.228, y: 0.7 }, // Chamarel Seven Coloured Earth
+  lighthouse: { x: 0.239, y: 0.439 }, // Albion lighthouse
+  dunes: { x: 0.232, y: 0.699 }, // Chamarel Seven Coloured Earth
   crater: { x: 0.4225, y: 0.574 }, // Trou aux Cerfs
 };
 /** How far above its landmark a pin floats (fraction of picture height). */

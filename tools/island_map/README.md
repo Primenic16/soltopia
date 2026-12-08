@@ -15,3 +15,6 @@ Needs numpy, scipy, Pillow. Run from this folder (paths are relative).
 7. ChatGPT paints the island with terrain only (`art/map/island_terrain_v3.png`) and, separately, a 3x3 sticker sheet of the landmarks (`art/map/landmarks_sheet.png`).
 8. `cutout.py sheet.png outdir name1,...,name9` — cuts the stickers (grid order) → `art/map/landmarks/`.
 9. `place.py island_terrain_true.png out.png` — puts each sticker on its real spot (small nudges only where two would overlap: Market/Citadelle, Chamarel/Le Morne) → `geo/placed.json`.
+
+## Line weight rule
+Icons on the map are shown about 130 px wide on a 1024 px map whose outlines are 3–5 px. So landmark art must be drawn as **chunky map icons** with outlines about 1/25 of the icon's width and nothing smaller than 1/12 of it (`art/map/landmarks_icons.png`). Detailed stickers (`landmarks_sheet.png`) end up with ~1.5 px lines and look wrong next to the map; keep those for bigger uses (land scenes, cards).
