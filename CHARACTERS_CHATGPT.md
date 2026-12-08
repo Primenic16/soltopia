@@ -79,7 +79,7 @@ Sollie is already designed (cartoon version). Match the attached image exactly; 
 ### 2. **Shelly**, human (land 2: Stay safe)
 - **Size and build:** the tallest, athletic and muscular, broad shoulders.
 - **Gender:** female.
-- **Age:** early 30s. Mauritian Creole lifeguard turned scam-buster, warm brown skin, short curly hair, athletic build, a sharp confident look.
+- **Age:** early 30s. Sino-Mauritian (Chinese) lifeguard turned scam-buster, light warm skin, almond-shaped dark eyes, long straight blue-black hime cut (blunt bangs, chin-length side locks, hair to the waist), athletic build, a calm confident half-smile.
 - Wears an island lifeguard look: a red lifeguard jacket over a white tee, sporty board shorts, sandals, a whistle around her neck, sunglasses pushed up on her head, a shell bracelet.
 - Personality: protective, funny, blunt. Blows the whistle the second something looks like a scam.
 - Prop: holding up a big round shield with a padlock shape.
@@ -99,8 +99,8 @@ Mochi is already designed. Keep the approved design exactly; only the drawing st
 - **Gender:** female.
 - **Size and build:** medium-tall, curvy, confident posture.
 - **Age:** 25. Afro-Mauritian artist, DJ and chart nerd. The most attractive, charismatic character in the cast: glamorous like a pop idol or a top streamer, flirty and playful.
-- Deep brown skin, glossy big curly hair with a pink streak, gold hoop earrings, a little makeup (lashes, glossy lips), a beauty mark.
-- Outfit (island style): fitted lilac crop top, a flowing mint wrap skirt with a hibiscus print, a cropped purple denim jacket tied at the waist or worn open, strappy sandals, a pink hibiscus flower tucked in her hair, headphones around her neck. Stylish and a little sexy, never explicit, no nudity.
+- Deep brown skin; hair: cornrows that all run UP from the hairline to a high ponytail at the crown, with a big curly dark-brown ponytail down her back and a few pink curls (like Ellie-Ann's hair), gold hoop earrings, a little makeup (lashes, glossy lips), a beauty mark.
+- Outfit (island style): fitted lilac crop top, a flowing mint wrap skirt with a hibiscus print, a cropped purple denim jacket tied at the waist or worn open, strappy sandals, a pink hibiscus flower tucked in her hair. No headphones. Stylish and a little sexy, never explicit, no nudity.
 - Personality: confident, teasing, funny; makes indicators look easy and winks when you get one right.
 - Poses lean confident: hand on hip, over-the-shoulder look, a wink, blowing a kiss when you level up.
 - Prop: holding a paintbrush, painting stripes and wavy lines in the air.
@@ -125,10 +125,10 @@ Bandit is already designed. Keep the approved design exactly; only the drawing s
 - Prop: a glass jar with a blue lid full of swirly marbles and buttons (never coins).
 
 ### Live host: **Ravi**, human seaplane pilot (Daily market weather and gift drops)
-- **Size and build:** tall and lanky, long arms and legs, slim.
+- **Size and build:** tall, lean and fit.
 - **Gender:** male.
-- **Age:** 36. Indo-Mauritian, medium-brown skin, neat short black hair with a side part, a trimmed moustache, a long narrow face, calm and charming.
-- Outfit: cream short-sleeve linen pilot shirt with mint shoulder straps, a lilac scarf, aviator sunglasses, rolled khaki trousers, canvas shoes.
+- **Age:** 36. Indo-Mauritian, medium-brown skin, thick wavy black hair swept back, a neat short black beard, strong jaw, dashing movie-hero charm (v2, 2026-12-08).
+- Outfit: sky-blue short-sleeve pilot shirt with mint shoulder straps, aviators hooked on the shirt, white pilot cap with a lilac band, slim navy chinos rolled at the ankle, brown loafers, gold kada bracelet.
 - Personality: calm, polite, a little dramatic about the weather; reads the "market weather" every morning and drops gifts from his seaplane.
 - Prop: a gift box with a big coral ribbon, held up like a delivery.
 
