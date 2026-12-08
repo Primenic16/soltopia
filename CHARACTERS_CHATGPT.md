@@ -65,11 +65,13 @@ Sollie is already designed. Match the attached image exactly; don't redesign.
 - Personality: chatty, cheerful, loves a good bargain.
 - Prop: holding up a basket of fruit with a blank price tag on it.
 
-### 2. **Bandit**, magpie collector (Coins and tokens)
-- Slim and a bit tall bird, glossy black and white feathers with a blue-green shine on the wings, long tail.
-- Wears a little explorer vest with many pockets.
+### 2. **Bandit**, raccoon collector (Coins and tokens) (APPROVED, reference image `art/bandit.webp`)
+Bandit is already designed. Match the approved image exactly; don't redesign.
+- Slate blue-grey fur, dark plum eye mask, cream muzzle, plum nose, pink inner ears, a lilac swept fringe on top of the head.
+- Big ringed tail in blue-grey and dark plum stripes.
+- Outfit: **olive-green explorer vest** with two brown flap pockets, **yellow T-shirt**, **blue-violet rolled shorts**, **orange sneakers** with cream straps.
 - Personality: playful and sneaky but kind; loves shiny collectibles.
-- Prop: showing off a glass jar full of colourful shiny marbles and buttons (not coins).
+- Prop: a glass jar with a blue lid full of swirly marbles and buttons (never coins).
 
 ### 3. **Shelly**, turtle guard (Stay safe)
 - Short, wide and sturdy, mint-green skin, a big dome shell with hexagon pattern in deep teal.
