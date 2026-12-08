@@ -1,0 +1,23 @@
+# Secrets: never commit (a leaked key disqualifies the hackathon entry)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+
+# Heavy / generated
+node_modules/
+.next/
+out/
+dist/
+build/
+.vercel/
+coverage/
+*.mp4
+*.mov
+renders/
+
+# System
+.DS_Store
+*.log

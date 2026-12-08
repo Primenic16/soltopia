@@ -1,0 +1,127 @@
+# Character brief for ChatGPT (paste this whole file)
+
+## 0. The project (read first)
+
+**What it is:** **Soltopia**, a playful learning app (phone and computer) that teaches total beginners how markets work and how to read price charts, step by step, like a language-learning game. Short 3–5 minute lessons, then quick questions (multiple choice, fill in the blank, matching), then a hands-on task on a real price chart: drawing lines, spotting patterns, using simple tools.
+
+**How it feels:** like a cozy, colourful game, not a trading app. Streaks, points, weekly leagues, gift drops and badges as you progress. The real market data comes from CoinGecko, but the app's look is friendly and welcoming, made to bring in people who have never touched this world.
+
+**The story:** the player follows **Sollie**, a little dodo (the national bird of Mauritius, extinct because it couldn't adapt; ours learns, adapts and comes back), who climbs the island of Soltopia, a big map shaped like a rising chart. The map has 9 lands (one per course section). Each land has its own **teacher character** who teaches the lessons, cheers the player on, and at the end of the land becomes a friendly "boss" for the final challenge. The characters appear on every screen: they explain, react to right and wrong answers, celebrate, and animate. That's why they need many poses and expressions.
+
+**What I need from you:** the character designs for this cast, consistent, expressive and ready to animate.
+
+---
+
+You are the character designer for a friendly learning app that teaches people how to read price charts. Design a cast of 10 characters: 1 hero and 9 teachers. **One image per message.** Sollie (the hero) is already designed: I'm attaching the image. Start with Sollie's pose sheet, matching that image exactly. Then use the Sollie image as the style reference for every other character so the whole cast looks like it comes from the same show.
+
+---
+
+## 1. Style lock (applies to every image)
+
+- **App palette:** purple #9945FF, mint #14F195, sky blue #00C2FF, coral pink #FF6B8B, sun yellow #FFC94D, on a lavender-cream background. Characters keep their own natural colours but use these for accessories so the cast fits the app.
+
+- **Look (locked from Sollie):** **layered felt / paper-craft cut-out** style, exactly like the Sollie reference: every shape looks cut from soft felt sheets, with visible felt texture, soft stacked layers, gentle drop shadows between layers, rounded edges. Cute chibi proportions (big head, small body). No outlines drawn in ink, no gradients, no 3D render, no realistic fur.
+- **Faces:** big shiny eyes with white highlights, small happy mouths. Each character gets a **different face shape and body shape**: round, tall, chunky, tiny, long. Don't reuse one face for everyone.
+- **Mood:** warm, welcoming and silly, for total beginners. It must **not look like a crypto or finance app**: no coins, no bitcoin symbols, no rockets, no bulls or bears, no dollar signs, no neon, no dark backgrounds, no charts glowing in green and red.
+- **Hands and paws:** clear and countable. Paws have 4 toes, bird wings have 4 rounded feather fingers, the robot has 3 fingers, and no hand is ever melted or merged.
+- **No text anywhere:** no letters, numbers, logos, name tags or speech bubbles. Leave props blank.
+- **Background:** plain flat white (#FFFFFF), no shadow on the floor except a small soft grey oval under the feet.
+
+## 2. Sheet layout (every character)
+
+One image, **3 × 3 grid**, the same character in 9 poses, evenly spaced, full body visible in each cell, no borders or labels:
+
+| | | |
+|---|---|---|
+| 1. Idle, standing, friendly smile | 2. Waving hello | 3. Pointing to the right side (as if pointing at a chart) |
+| 4. Thinking, paw on chin | 5. Cheering, jumping with arms up | 6. Oops: sad, small sweat drop |
+| 7. Surprised, mouth open | 8. Celebrating with confetti | 9. Signature pose with their prop (see below) |
+
+Then, in a **second image**, a face sheet: the head only, 6 expressions in a 3 × 2 grid: happy, laughing, proud, confused, worried, sleepy.
+
+Square format, high resolution.
+
+---
+
+## 3. The cast
+
+Colours are suggestions. Keep each character's main colour distinct from the others.
+
+### Hero: **Sollie**, the little dodo (APPROVED, reference image `art/sollie_main.webp`)
+Sollie is already designed. Match the attached image exactly; don't redesign.
+- Plump little dodo, bright sky-blue feathers with a fluffy layered chest ruff, a two-tone **purple and blue curly crest** on top of the head.
+- Big warm orange beak with a **plum-coloured hooked tip**, open happy smile.
+- Big dark-plum eyes with white highlights, cheerful eyebrows.
+- **Purple sunglasses** with round light rivets at the corners. In poses 4 (thinking) and 7 (surprised), and in the face sheet, the sunglasses are pushed up on the forehead so the eyes show clearly.
+- Outfit: open **mint Hawaiian shirt** with blue wave prints, a **lilac T-shirt**, **purple shorts** with a mint drawstring bow, **mint and lilac flip-flops**, orange legs and feet.
+- A curly **lilac tail tuft**.
+- Wings work like hands: 4 rounded feather fingers, clear and countable.
+- Personality: brave, curious, a bit clumsy, never gives up. Can't fly, so it climbs. A beginner like the player.
+- Prop (pose 9): standing proudly on top of a stack of three rounded blocks, wings raised, like reaching a summit.
+
+### 1. **Pennie**, hedgehog shopkeeper (section: Money and markets)
+- Small and very round, soft chestnut spikes, cream face and belly, tiny pink nose.
+- Wears a striped shop apron (red and white stripes).
+- Personality: chatty, cheerful, loves a good bargain.
+- Prop: holding up a basket of fruit with a blank price tag on it.
+
+### 2. **Bandit**, magpie collector (Coins and tokens)
+- Slim and a bit tall bird, glossy black and white feathers with a blue-green shine on the wings, long tail.
+- Wears a little explorer vest with many pockets.
+- Personality: playful and sneaky but kind; loves shiny collectibles.
+- Prop: showing off a glass jar full of colourful shiny marbles and buttons (not coins).
+
+### 3. **Shelly**, turtle guard (Stay safe)
+- Short, wide and sturdy, mint-green skin, a big dome shell with hexagon pattern in deep teal.
+- Wears a small guard's cap.
+- Personality: careful, protective, gives the best warnings.
+- Prop: holding a big round shield with a padlock shape on it.
+
+### 4. **Professor Mochi**, sloth with glasses (Read a chart)
+- Medium height, long arms, soft sandy-beige fur, darker mask around the eyes, a gentle permanent smile.
+- Wears big round glasses and a tiny bow tie.
+- Personality: slow, careful, wise; reads every candle closely. A bit dramatic when explaining.
+- Prop: holding a pointer stick toward a blank easel board.
+
+### 5. **Dam**, beaver builder (Draw lines)
+- Chunky and strong, warm brown fur, big flat tail, two big front teeth.
+- Wears a yellow hard hat and a tool belt.
+- Personality: hard worker, proud of straight lines.
+- Prop: carrying a long straight wooden plank on one shoulder.
+
+### 6. **Zuzu**, zebra (Patterns)
+- Tall and long-legged (the tallest in the cast), black and white stripes, a punky pink mane.
+- Wears big headphones around her neck.
+- Personality: artsy, cool, spots patterns everywhere.
+- Prop: holding a paintbrush, painting stripes in the air.
+
+### 7. **Pip**, little robot (Tools)
+- Small, round, bubble-shaped, glossy sky-blue body, short antenna with a glowing orange bulb, a screen face showing simple eyes.
+- Arms are short with 3-finger hands; rolls on one wheel.
+- Personality: excited, curious, loves gadgets.
+- Prop: holding a toolbox overflowing with gadgets (magnifying glass, ruler, compass).
+
+### 8. **Koi**, koi fish (Solana onchain)
+- Floats in the air inside a small round water bubble, white body with bright orange and violet patches, flowing fins.
+- Personality: calm, dreamy, knows every pool.
+- Prop: splashing happily inside a little round pool ring.
+
+### 9. **Capy**, capybara (Pro habits)
+- Large, rectangular, chill body, warm caramel-brown fur, sleepy half-closed eyes.
+- Has a small orange (fruit) balanced on its head in every pose.
+- Personality: never panics, the calm master of the group.
+- Prop: sitting in a cross-legged meditation pose, eyes closed, totally zen.
+
+---
+
+## 4. After all 10 are approved
+
+One **group image**: all 10 characters together, standing in a row by height on white, waving, Sollie in the middle front. Same style, no text.
+
+## 5. Quality check before sending each image
+
+- Same character in all 9 cells (same colours, same outfit, same proportions).
+- Paws and fingers countable.
+- No text, no coins, no crypto symbols, no dark background.
+- Matches Sollie's felt paper-craft style (felt texture, layers, eye style).
+If any of these fail, fix it before showing me.
