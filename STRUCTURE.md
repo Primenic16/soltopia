@@ -183,7 +183,7 @@ Tabs: **Learn · Daily Chart · Leagues · Profile**.
 
 ## 12. Decisions (status 2026-12-08)
 - Name: **Soltopia** (locked)
-- Cast (locked): **Sollie** the dodo (hero) + 5 teachers (Pennie, Shelly, Mochi, Zuzu, Pip the robot) + rival **Bandit**. 3 women, 3 men, 1 robot, ages 19–45, mixed humans and animals, one felt style. Zuzu is the glamorous star. Brief in `CHARACTERS_CHATGPT.md`.
+- Cast (locked): **Sollie** the dodo (hero) + 5 teachers (Pennie, Shelly, Mochi, Zuzu, Pip the robot) + rival **Bandit** the raccoon (confirmed 2026-12-08). 3 women, 3 men, 1 robot, ages 19–45, mixed humans and animals, one felt style. Zuzu is the glamorous star. Brief in `CHARACTERS_CHATGPT.md`.
 - Course: 5 lands (Money basics, Stay safe, Read charts, Pro tools, AI agents); see `CURRICULUM.md`
 - Theme: Solana purple + mint, playful and light (locked, section 14)
 - Open: GitHub repo private or public
