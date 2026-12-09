@@ -197,7 +197,7 @@
 
 /* ---------- results + onboarding (twilight) ---------- */
 .results, .onboard { max-width: 520px; margin: 0 auto; display: grid; gap: 14px; text-align: center; justify-items: center; }
-.results__sollie, .onboard__sollie { width: min(200px, 50vw); }
+.results__sollie, .onboard__sollie { height: min(260px, 34vh); width: auto; }
 .results__score { margin: 0; color: var(--text-soft); }
 .results__lines { list-style: none; margin: 0; padding: 0; width: 100%; display: grid; gap: 6px; }
 .results__lines li { display: flex; justify-content: space-between; padding: 10px 14px; border-radius: 12px; background: var(--surface); }
@@ -433,7 +433,8 @@ a.ui-btn { text-decoration: none; text-align: center; }
 
 /* ---------- Arnold the Gekko (real-data guide) ---------- */
 .arnold { display: flex; align-items: flex-end; gap: 10px; }
-.arnold__art { width: 84px; flex: none; }
+/* Characters share one height so the whole cast reads the same size; width follows each figure. */
+.arnold__art { height: 110px; width: auto; flex: none; }
 .arnold__bubble { position: relative; margin: 0 0 8px; padding: 10px 12px; border-radius: 16px; background: #f2ffd6; border: 2px solid #b9e25a; color: var(--ink); font-size: 0.92rem; line-height: 1.35; }
 .arnold__bubble b { display: block; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; color: #3f7a12; }
 .feedback__data { display: flex; gap: 10px; align-items: center; }
@@ -441,7 +442,7 @@ a.ui-btn { text-decoration: none; text-align: center; }
 /* World mentors reuse Arnold's layout with their own bubble colours. */
 /* World mentors: bubble sits level with the character, with a tail pointing at them. */
 .mentor { margin: 4px 0; align-items: center; gap: 14px; }
-.mentor .arnold__art { width: 100px; }
+.mentor .arnold__art { height: 130px; width: auto; }
 .mentor .arnold__bubble { margin: 0; max-width: 440px; }
 /* On wide screens the pair stays together instead of the bubble stretching across. */
 .mentor--right { justify-content: flex-start; }
@@ -451,7 +452,7 @@ a.ui-btn { text-decoration: none; text-align: center; }
 .mentor--right .arnold__art { transform: scaleX(-1); }
 .mentor--right .arnold__bubble::before { left: auto; right: -8px; border: 2px solid; border-color: inherit; border-bottom: 0; border-left: 0; }
 /* Face only: a round avatar, for compact spots like lesson cards. */
-.mentor--face .arnold__art { width: 64px; border-radius: 50%; border: 3px solid var(--mentor-ring, #fff); background: var(--mentor-bg, #fff); }
+.mentor--face .arnold__art { width: 64px; height: auto; border-radius: 50%; border: 3px solid var(--mentor-ring, #fff); background: var(--mentor-bg, #fff); }
 .mentor--lifeguard { --mentor-ring: #ff8f80; --mentor-bg: #fff0ee; }
 .mentor--boutique { --mentor-ring: #f2b544; --mentor-bg: #fff6e6; }
 .mentor--blueprint { --mentor-ring: #6f8fe0; --mentor-bg: #eef3ff; }
@@ -460,12 +461,12 @@ a.ui-btn { text-decoration: none; text-align: center; }
 .mentor--chess .arnold__bubble b { color: #8a2338; }
 .mentor--blueprint .arnold__bubble { background: #eef3ff; border-color: #8ea8ea; }
 .mentor--blueprint .arnold__bubble b { color: #2f4fb0; }
-@media (min-width: 600px) { .mentor .arnold__art { width: 120px; } .mentor--face .arnold__art { width: 72px; } }
+@media (min-width: 600px) { .mentor .arnold__art { height: 156px; } .mentor--face .arnold__art { width: 72px; height: auto; } }
 .mentor--lifeguard .arnold__bubble { background: #fff0ee; border-color: #ff8f80; }
 .mentor--lifeguard .arnold__bubble b { color: #c8281a; }
 .mentor--boutique .arnold__bubble { background: #fff6e6; border-color: #f2b544; }
 .mentor--boutique .arnold__bubble b { color: #a85a00; }
-@media (min-width: 600px) { .arnold__art { width: 104px; } }
+@media (min-width: 600px) { .arnold__art { height: 136px; } }
 
 /* ---------- skip test ---------- */
 .skip { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin: 4px 0 14px; padding: 12px 14px; border-radius: 16px; background: #fff; border: 2px dashed rgba(153, 69, 255, 0.4); }
