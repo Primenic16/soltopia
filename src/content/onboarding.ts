@@ -24,7 +24,7 @@ export const DAILY_GOALS: { id: DailyGoal; label: string; sub: string }[] = [
 export const ROAST: { id: RoastLevel; label: string; sample: string }[] = [
   { id: "gentle", label: "Gentle", sample: "Close. Have a look at why." },
   { id: "cheeky", label: "Cheeky", sample: "Your gut called. It wants a refund." },
-  { id: "savage", label: "Savage", sample: "That answer just got liquidated." },
+  { id: "savage", label: "Savage", sample: "One brain cell, and it's on vacation." },
 ];
 
 export const ONBOARDING_COPY = {
