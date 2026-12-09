@@ -1,3 +1,5 @@
+> **Superseded 2026-12-10 by [CHATGPT_WORLDS_BRIEF.md](CHATGPT_WORLDS_BRIEF.md)** (a scene and a vertical path background per mentor, in the locked style; Ellie is now an artist).
+
 # Soltopia backgrounds: brief for ChatGPT
 
 Paste this into the xenonl chat after the handover.

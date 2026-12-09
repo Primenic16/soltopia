@@ -78,7 +78,7 @@ export const ASSETS: Record<string, AssetSlot> = Object.fromEntries(
     // Island and territory
     slot("island.map", "Soltopia island map (menu)", 16 / 10),
     // World backgrounds, Nathalie's cartoon style, no characters, no text (brief: docs/CHATGPT_BACKGROUNDS_BRIEF.md)
-    slot("cb.diorama", "Crypto Basics: Ellie's boutique street, island market district", 16 / 10),
+    slot("cb.diorama", "Crypto Basics: Ellie's open-air art market and studio", 16 / 10),
     slot("ws.diorama", "Wallets and Safety: Bernie's beach and lifeguard tower", 16 / 10),
     slot("mf.diorama", "Market Fundamentals: Ali's harbour fish market at morning", 16 / 10),
     slot("rc.diorama", "Reading Charts: Kim's architecture studio over the city", 16 / 10),
