@@ -1,5 +1,7 @@
 # Soltopia: sounds, animation and UI scout (2026-12-09)
 
+**Free only (owner's rule, 2026-12-09):** nothing paid, no trials, no premium tiers.
+
 The app has **no sounds and no animation library yet**, so this is a shortlist of free assets that are safe to ship in a hackathon entry.
 
 Nothing has been downloaded. Before we ship anything, open each licence page and keep a copy of it in `docs/licences/`.
@@ -32,8 +34,8 @@ Nothing has been downloaded. Before we ship anything, open each licence page and
 | **[Motion](https://motion.dev)** (formerly Framer Motion) | React animations: springs, page transitions, tile shuffles, list reorder | MIT | **Main pick.** Fits Next.js and our exercises (match, order, fill) |
 | **[canvas-confetti](https://github.com/catdad/canvas-confetti)** | Tiny confetti burst | Open source; check the LICENSE file before shipping | Mission clear, level up, skip test passed |
 | [GSAP](https://webflow.com/blog/gsap-becomes-free) | Pro timeline animation, now 100% free incl. all plugins | Free standard licence (only no-code animation builders need permission) | Only if we need complex sequences, e.g. the island intro |
-| [Rive](https://rive.app/runtimes) | Interactive character animation (blinking, reacting) | Runtime MIT; free exports show a Rive splash | Later: animated mentors. Too slow to make for the deadline |
-| [LottieFiles free animations](https://lottiefiles.com/free-animations/licence) | Ready-made animated icons (stars, fire, trophy) | Lottie Simple Licence: commercial use OK; reading on credit differs, so credit the author to be safe | Streak flame, star burst, loading spinner |
+| [Rive](https://rive.app/runtimes) | Interactive character animation (blinking, reacting) | Runtime MIT; free exports show a Rive splash | **Skip for now:** the free plan stamps a Rive splash on exports |
+| [LottieFiles free animations](https://lottiefiles.com/free-animations/licence) | Ready-made animated icons (stars, fire, trophy) | Lottie Simple Licence: commercial use OK; reading on credit differs, so credit the author to be safe | Streak flame, star burst, loading spinner. **Free public files only, never "Premium"** |
 
 **Rules:**
 - Respect the phone's "reduce motion" setting: animations shrink to fades.
@@ -67,6 +69,6 @@ Nothing has been downloaded. Before we ship anything, open each licence page and
    - XP counting up
    - mission cards sliding in
 3. **Celebrations:** confetti on mission clear and level up.
-4. **Later:** animated mentors in Rive, made by ChatGPT or a designer.
+4. **Later:** animated mentors, with a free tool only (not Rive's free plan, because of its splash).
 
 Nothing in this list needs a paid plan or an API key.
