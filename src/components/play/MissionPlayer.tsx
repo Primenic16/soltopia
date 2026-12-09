@@ -104,6 +104,19 @@ function CardView({ step, mentor }: { step: Extract<Step, { kind: "card" }>; men
       )}
       <h1 className="card__title">{step.title}</h1>
       <p className="card__text">{step.body}</p>
+      {step.links && (
+        <ul className="card__links">
+          {step.links.map((l) => (
+            <li key={l.url}>
+              <a href={l.url} target="_blank" rel="noopener noreferrer">
+                <b>{l.name}</b>
+                <span>{l.note}</span>
+                <small>{l.url.replace(/^https:\/\/(www\.)?/, "").replace(/\/$/, "")} ↗</small>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
       {mentor && <MentorSays mentor={mentor} line={mentor.lines.lesson} side="right" face />}
     </article>
   );

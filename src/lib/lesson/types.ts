@@ -18,7 +18,11 @@ export type CardStep = {
   art?: string;
   /** Optional small chart drawn from data on the card (e.g. a labelled candle). */
   demo?: CandleDemo;
+  /** Real, official links (e.g. wallet websites), shown as a list under the text. https only. */
+  links?: CardLink[];
 };
+
+export type CardLink = { name: string; url: string; note: string };
 
 /** A drawn example candle for teaching. Clearly marked as an illustration in the UI. */
 export type CandleDemo = { illustration: true; candles: Candle[]; labels?: boolean };

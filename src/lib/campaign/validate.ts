@@ -48,7 +48,17 @@ function parseStep(raw: unknown, where: string, errs: string[]): Step | null {
         if (!isObj(raw.demo) || raw.demo.illustration !== true) errs.push(`${at}: "demo" must have "illustration": true`);
         else demo = { illustration: true as const, labels: raw.demo.labels === true, candles: parseCandles(raw.demo.candles, at, errs) };
       }
-      return { kind: "card", id: raw.id as string, phase: raw.phase as Phase, title: raw.title as string, body: raw.body as string, ...(str(raw.art) ? { art: raw.art } : {}), ...(demo ? { demo } : {}) };
+      let links;
+      if (raw.links !== undefined) {
+        if (!Array.isArray(raw.links) || raw.links.length === 0) errs.push(`${at}: "links" must be a non-empty list`);
+        else
+          links = raw.links.map((l, i) => {
+            const ok = isObj(l) && str(l.name) && str(l.note) && typeof l.url === "string" && /^https:\/\/[a-z0-9.-]+\.[a-z]{2,}(\/|$)/i.test(l.url);
+            if (!ok) errs.push(`${at}: links[${i}] needs "name", "note" and an https "url"`);
+            return ok ? { name: l.name as string, url: l.url as string, note: l.note as string } : null;
+          }).filter((l): l is { name: string; url: string; note: string } => l !== null);
+      }
+      return { kind: "card", id: raw.id as string, phase: raw.phase as Phase, title: raw.title as string, body: raw.body as string, ...(str(raw.art) ? { art: raw.art } : {}), ...(demo ? { demo } : {}), ...(links ? { links } : {}) };
     }
     case "choice":
     case "chart-pick": {

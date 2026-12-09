@@ -11,6 +11,7 @@
     "ws-02-address-key",
     "ws-03-seed-phrase",
     "ws-04-custody",
+    "ws-05-real-wallets",
     "ws-05-sending",
     "ws-06-fees",
     "ws-07-exchanges",

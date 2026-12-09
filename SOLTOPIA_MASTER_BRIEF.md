@@ -103,11 +103,20 @@ Content is data, not code: every mission is a JSON file. ChatGPT writes missions
 - **Daily Rival Challenge**: real CoinGecko data, against a **fictional rival character**. It is not simulated real online players and has no multiplayer.
 - **Personalised onboarding**: name, goal, experience level, roast intensity.
 
+### Planned features (project owner, 2026-12-09)
+
+Not built yet. Every screen must leave room for them, on phone and desktop.
+
+- **Leaderboards**: real players ranked by XP and Daily Rival scores (weekly and all-time). Needs player accounts and a server-side store; scores are checked on the server, never trusted from the browser. The fictional Rival stays separate and is never shown as a real player.
+- **Solana wallet connection**: connect Phantom, Solflare, Backpack and other Solana wallets with the standard Solana wallet adapter, for sign-in and achievements. Read-only by default: the app asks only for the public address and never for a seed phrase or private key, and it never moves funds.
+- **Wallet lessons with real wallets**: lessons name real wallets (Solana, EVM and hardware) with links to their official sites, checked by hand. No paid placements; "not advice, pick what suits you". First one shipped: World 2, "Real wallets: Solana and EVM".
+
 ## 7. Hard rules
 
 - **Never invent market data or present synthetic data as real.** Hand-made example charts are always labelled "Illustration". Real charts come only from CoinGecko and show their source and fetch time. If live data fails, the app says so and never fills in fake numbers.
 - **Never expose API keys or wallet secrets.** Keys live only in `.env.local` or the host's environment settings, never in chat, code or commits.
 - **No trading advice and no price predictions.** Practice only; no real money.
+- **Official links only.** Any wallet, exchange or project link in a lesson points to its official site, checked by hand before it ships. If a site can't be checked, it's left out.
 - **Out of scope for the sprint:** real-money trading, token economies, multiplayer infrastructure, movement engines, complex inventory systems.
 - **Preserve all existing artwork and code.** Nothing is deleted; superseded material is archived.
 
