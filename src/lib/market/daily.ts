@@ -286,7 +286,7 @@ export function buildGlobalMarket(g: GlobalData, fetchedAt: string): QuestionSte
   }
   if (Number.isFinite(g.totalMarketCapUsd) && g.totalMarketCapUsd > 0) {
     const t = g.totalMarketCapUsd;
-    const opts = [t / 1000, t, t * 1000];
+    const opts = [t / 10, t, t * 10];
     const fmt = (v: number) => (v >= 1e12 ? `$${(v / 1e12).toFixed(2)} trillion` : v >= 1e9 ? `$${(v / 1e9).toFixed(1)} billion` : `$${(v / 1e6).toFixed(0)} million`);
     out.push({
       kind: "choice",
