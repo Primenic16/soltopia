@@ -7,7 +7,7 @@ import { DAILY_GOAL_XP, liveStreak, xpToday, type DailyGoal, type ProgressionSta
 import { DAILY_GOALS, GOALS, LEVELS, ONBOARDING_COPY, ROAST } from "@/content/onboarding";
 import { progression, rivalDay, today, useProgression } from "@/lib/progressionStore";
 import type { CampaignIndex } from "@/lib/campaign/types";
-import { ArtSlot, StatPill, TactileButton } from "@/components/ui";
+import { ArtSlot, StatPill, TactileButton, Logo } from "@/components/ui";
 import { installSounds } from "@/lib/sound";
 
 export type Tab = "adventure" | "rival" | "sollie";
@@ -60,7 +60,7 @@ export function GameNav({ tab, p }: { tab: Tab; p: ProgressionState }) {
   const rivalPending = !p.rival[rivalDay()];
   return (
     <nav className="gamenav" aria-label="Main">
-      <span className="gamenav__brand">Soltopia</span>
+      <Logo className="gamenav__brand" size="sm" />
       {TABS.map((t) => (
         <Link key={t.id} href={t.href} className={`gamenav__tab ${t.id === tab ? "is-active" : ""}`} aria-current={t.id === tab ? "page" : undefined}>
           <svg viewBox="0 0 24 24" aria-hidden className="gamenav__icon">
@@ -101,7 +101,7 @@ export function Hud({ p, campaign, back }: { p: ProgressionState; campaign: Camp
           ← {back.label}
         </Link>
       ) : (
-        <ArtSlot id="brand.logo" className="hud__logo" />
+        <Logo className="hud__logo" size="sm" />
       )}
       <div className="hud__stats">
         <DailyMeter p={p} />
@@ -148,6 +148,7 @@ function Onboarding() {
             <span key={i} className={i <= step ? "is-on" : ""} />
           ))}
         </div>
+        {step === 0 && <Logo className="onboard__logo" size="lg" />}
         <ArtSlot id="sollie.idle" className="onboard__sollie" alt="Sollie the dodo" />
         {step === 0 && (
           <>

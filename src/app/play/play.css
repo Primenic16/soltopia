@@ -355,8 +355,8 @@ a.ui-btn { text-decoration: none; text-align: center; }
 .mission__close { min-width: 44px; min-height: 44px; }
 .hud__stats { flex-wrap: nowrap; }
 @media (max-width: 599px) {
-  .play--nav .hud__logo { display: none; }
-  .play--nav .hud { justify-content: flex-end; }
+  .play--nav .hud { flex-wrap: wrap; justify-content: center; row-gap: 10px; }
+  .play--nav .hud__logo { flex: 0 0 100%; text-align: center; font-size: 1.9rem; }
   .hud__stats { gap: 6px; }
   .ui-pill { padding: 4px 9px 4px 4px; gap: 4px; font-size: 0.88rem; }
   .ui-pill__icon { width: 20px; }
@@ -670,3 +670,31 @@ button.bars__row:active { transform: translateY(2px); box-shadow: 0 1px 0 #e3d9f
 .play h1, .play h2, .path__node, .path__start, .feedback__verdict, .gamenav__brand, .rival__vs b, .stats dd { font-weight: 400; letter-spacing: 0.02em; }
 .play .card__title, .play .question__prompt { font-family: var(--font-body), system-ui, sans-serif; font-weight: 900; letter-spacing: 0; }
 .ui-btn { font-family: var(--font-display), system-ui, sans-serif; font-weight: 400; font-size: 1.1rem; letter-spacing: 0.04em; }
+
+/* ---------- the Soltopia wordmark ---------- */
+.logo-word { display: inline-block; line-height: 1; font-family: var(--font-display), system-ui, sans-serif; font-weight: 400; letter-spacing: 0.03em; white-space: nowrap; }
+.logo-word__text { position: relative; display: inline-block; padding: 0.06em 0.08em 0.14em; }
+/* back layer: thick ink outline plus a hard drop shadow, like the character art */
+.logo-word__text::before {
+  content: attr(data-text); position: absolute; inset: 0; padding: inherit; z-index: 0;
+  color: #1c1030; -webkit-text-stroke: 0.2em #1c1030; paint-order: stroke fill;
+  text-shadow: 0 0.12em 0 #1c1030;
+}
+/* front layer: the Solana gradient */
+.logo-word__text { z-index: 0; }
+.logo-word__text { background: none; }
+.logo-word__text > * { display: none; }
+.logo-word__text { color: transparent; }
+.logo-word__text::after {
+  content: attr(data-text); position: absolute; inset: 0; padding: inherit; z-index: 1;
+  background: linear-gradient(90deg, #b06bff 0%, #9945ff 30%, #4fb8ff 68%, #14f195 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.logo-word--sm { font-size: 1.55rem; }
+.logo-word--md { font-size: 2.2rem; }
+.logo-word--lg { font-size: clamp(2.6rem, 12vw, 3.6rem); }
+.hud__logo { width: auto; }
+.onboard__logo { display: block; text-align: center; margin: 0 auto 6px; }
+.gamenav__brand.logo-word { display: none; padding: 4px 8px 18px; color: inherit; }
+@media (min-width: 900px) { .gamenav__brand.logo-word { display: block; } }
+@media (min-width: 900px) { .play--nav .hud__logo { display: none; } .play--nav .hud { justify-content: flex-end; } }

@@ -56,6 +56,17 @@ export function StatPill({ icon, value, label }: { icon: string; value: ReactNod
  * Shows approved art for a slot, or a labelled placeholder with the same shape.
  * Placeholders are deliberate: they mark where the upcoming artwork goes.
  */
+/** The Soltopia wordmark: Luckiest Guy, thick comic outline, Solana purple-to-mint fill. Text, so it stays sharp at any size. */
+export function Logo({ className = "", size = "md" }: { className?: string; size?: "sm" | "md" | "lg" }) {
+  return (
+    <span className={`logo-word logo-word--${size} ${className}`} role="img" aria-label="Soltopia">
+      <span className="logo-word__text" data-text="SOLTOPIA" aria-hidden>
+        SOLTOPIA
+      </span>
+    </span>
+  );
+}
+
 export function ArtSlot({ id, className = "", decorative, alt }: { id: string; className?: string; decorative?: boolean; alt?: string }) {
   const a = asset(id);
   if (a.file) {
