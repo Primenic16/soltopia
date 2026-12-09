@@ -104,7 +104,7 @@ function CardView({ step, mentor }: { step: Extract<Step, { kind: "card" }>; men
       )}
       <h1 className="card__title">{step.title}</h1>
       <p className="card__text">{step.body}</p>
-      {mentor && <MentorSays mentor={mentor} line={mentor.lines.lesson} />}
+      {mentor && <MentorSays mentor={mentor} line={mentor.lines.lesson} side="right" />}
     </article>
   );
 }
@@ -203,9 +203,9 @@ function Feedback({ step, correct, explain, roast, onNext }: { step: QuestionSte
 }
 
 /** Arnold the Gekko next to a short line, shown wherever real market data is on screen. */
-export function MentorSays({ mentor, line }: { mentor: Mentor; line: string }) {
+export function MentorSays({ mentor, line, side = "left" }: { mentor: Mentor; line: string; side?: "left" | "right" }) {
   return (
-    <div className={`arnold mentor mentor--${mentor.tone}`}>
+    <div className={`arnold mentor mentor--${mentor.tone} mentor--${side}`}>
       <ArtSlot id={mentor.art} className="arnold__art" alt={`${mentor.name}, ${mentor.role.toLowerCase()}`} />
       <p className="arnold__bubble">
         <b>{mentor.name}</b>

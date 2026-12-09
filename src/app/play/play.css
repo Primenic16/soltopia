@@ -428,6 +428,9 @@ a.ui-btn { text-decoration: none; text-align: center; }
 .arnold__face { width: 44px; flex: none; }
 /* World mentors reuse Arnold's layout with their own bubble colours. */
 .mentor { margin: 12px 0; }
+/* On the right, the mentor is mirrored so they face the bubble. */
+.mentor--right { flex-direction: row-reverse; }
+.mentor--right .arnold__art { transform: scaleX(-1); }
 .mentor--lifeguard .arnold__bubble { background: #fff0ee; border-color: #ff8f80; }
 .mentor--lifeguard .arnold__bubble b { color: #c8281a; }
 .mentor--boutique .arnold__bubble { background: #fff6e6; border-color: #f2b544; }
