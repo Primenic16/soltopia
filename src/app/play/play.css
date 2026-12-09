@@ -430,7 +430,9 @@ a.ui-btn { text-decoration: none; text-align: center; }
 /* World mentors: bubble sits level with the character, with a tail pointing at them. */
 .mentor { margin: 4px 0; align-items: center; gap: 14px; }
 .mentor .arnold__art { width: 100px; }
-.mentor .arnold__bubble { margin: 0; }
+.mentor .arnold__bubble { margin: 0; max-width: 440px; }
+/* On wide screens the pair stays together instead of the bubble stretching across. */
+.mentor--right { justify-content: flex-start; }
 .mentor .arnold__bubble::before { content: ""; position: absolute; top: 50%; left: -8px; width: 12px; height: 12px; background: inherit; border: 2px solid; border-color: inherit; border-top: 0; border-right: 0; transform: translateY(-50%) rotate(45deg); }
 /* On the right, the mentor is mirrored so they face the bubble. */
 .mentor--right { flex-direction: row-reverse; }
