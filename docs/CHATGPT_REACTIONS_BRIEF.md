@@ -1,9 +1,8 @@
 # Soltopia: 4 reactions per character (brief for ChatGPT)
 
-Cast: **Sollie** (dodo), **Arnold** (gecko), **Ellie** (deer), **Bernie** (turtle), **Ali** (otter), **Kim** (red panda).
-Paul is left out until his animal version is approved.
+Cast: **Sollie** (dodo), **Arnold** (gecko), **Ellie** (deer), **Bernie** (turtle), **Ali** (otter), **Kim** (red panda), **Paul** (owl).
 
-Four reactions each: **happy, sad, confused, encouraging**. That makes 24 images.
+Four reactions each: **happy, sad, confused, encouraging**. That makes 28 images.
 
 ## How to run it
 
@@ -79,6 +78,15 @@ Architect. Purple goggles on her head, pencil behind her ear, purple bandana, ta
 - `kim_sad.png` — Kim the red panda holding a crumpled blueprint roll that sags in her hand, goggles slipped down her forehead, small frown, tail low.
 - `kim_confused.png` — Kim the red panda turning her blueprint tablet sideways to look at it, pencil tapping her chin, one eyebrow raised.
 - `kim_encouraging.png` — Kim the red panda pointing her pencil at the viewer with a confident smile, blueprint roll tucked under her arm.
+
+## Paul the owl · master: `refs/paul.png`
+
+Chess master. Calm, wise, thinks three moves ahead. Straw hat with a chequered band and red hibiscus, round gold glasses, red neckerchief, chequered vest with gold trim and a gold knight pin, cream shirt, tan rolled-up shorts, brown sandals.
+
+- `paul_happy.png` — Paul the owl holding up a gold chess king like a trophy, wings raised, eyes bright behind his round glasses, big smile.
+- `paul_sad.png` — Paul the owl holding a toppled gold chess king in his open wing, feathers drooping, glasses slipping down his beak, small frown.
+- `paul_confused.png` — Paul the owl with his head turned sideways the way owls do, one wing pushing his glasses up, eyebrows tufts raised.
+- `paul_encouraging.png` — Paul the owl tipping his straw hat to the viewer with one wing and holding a gold knight piece forward with the other, warm smile.
 
 ---
 
