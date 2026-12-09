@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { useCallback, useState } from "react";
 import type { Mission } from "@/lib/lesson/types";
 import type { Score } from "@/lib/lesson/engine";
-import type { Award } from "@/lib/progression";
+import { effectiveRoast, type Award } from "@/lib/progression";
 import { progression } from "@/lib/progressionStore";
 import type { CampaignIndex } from "@/lib/campaign/types";
 import { computeUnlocks, missionAfter } from "@/lib/campaign/unlocks";
@@ -48,7 +48,7 @@ export function MissionRoute({ campaign, mission }: { campaign: CampaignIndex; m
           );
         }
         if (!done) {
-          return <MissionPlayer key={run} mission={mission} mentor={mentorFor(world.id)} roast={p.profile.roast} onExit={() => router.push(`/play/${world.id}`)} onDone={onDone} />;
+          return <MissionPlayer key={run} mission={mission} mentor={mentorFor(world.id)} roast={effectiveRoast(p.profile)} onExit={() => router.push(`/play/${world.id}`)} onDone={onDone} />;
         }
         const next = missionAfter(campaign, mission.id);
         const nextOpen = next && u.missions[next.id] !== "locked";

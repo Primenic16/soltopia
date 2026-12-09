@@ -4,7 +4,7 @@
 // placeholder until the approved UI design lands.
 import type { ReactNode } from "react";
 import type { CampaignIndex } from "@/lib/campaign/types";
-import { DAILY_GOAL_XP, liveStreak, rivalTally } from "@/lib/progression";
+import { DAILY_GOAL_XP, effectiveRoast, liveStreak, rivalTally } from "@/lib/progression";
 import { progression, today } from "@/lib/progressionStore";
 import { isEarned, type WorldMastery } from "@/lib/achievements";
 import { ACHIEVEMENTS } from "@/content/achievements";
@@ -25,7 +25,8 @@ export function SollieScreen({ campaign }: { campaign: CampaignIndex }) {
         const streak = liveStreak(p, today());
         const cleared = Object.keys(p.missions).length;
         const tally = rivalTally(p);
-        const roast = ROAST.find((r) => r.id === p.profile.roast)!;
+        const level = effectiveRoast(p.profile);
+        const roast = ROAST.find((r) => r.id === level)!;
         return (
           <>
             <Hud p={p} campaign={campaign} />
@@ -33,7 +34,7 @@ export function SollieScreen({ campaign }: { campaign: CampaignIndex }) {
               <section className="companion__hero" aria-label="Sollie">
                 <ArtSlot id="sollie.idle" className="companion__art" alt="Sollie the dodo" />
                 <div className="companion__bubble">
-                  <p className="companion__greet">“{sollieGreeting(p.profile.roast, { name: p.profile.name, streak, cleared })}”</p>
+                  <p className="companion__greet">“{sollieGreeting(level, { name: p.profile.name, streak, cleared })}”</p>
                   {p.profile.goal && GOAL_LINES[p.profile.goal] && <p className="companion__goal">{GOAL_LINES[p.profile.goal]}</p>}
                 </div>
               </section>
@@ -42,12 +43,16 @@ export function SollieScreen({ campaign }: { campaign: CampaignIndex }) {
                 <h2 id="roast-h">Roast intensity</h2>
                 <div className="segmented" role="radiogroup" aria-label="Roast intensity">
                   {ROAST.map((r) => (
-                    <button key={r.id} type="button" role="radio" aria-checked={p.profile.roast === r.id} className={p.profile.roast === r.id ? "is-on" : ""} onClick={() => progression.setRoast(r.id)}>
+                    <button key={r.id} type="button" role="radio" aria-checked={level === r.id} disabled={r.id === "savage" && p.profile.adult !== true} className={level === r.id ? "is-on" : ""} onClick={() => progression.setRoast(r.id)}>
                       {r.label}
+                      {r.id === "savage" && " 18+"}
                     </button>
                   ))}
                 </div>
                 <p className="settings__sample">When you&apos;re wrong: “{roast.sample}”</p>
+                <label className="settings__age">
+                  <input type="checkbox" checked={p.profile.adult === true} onChange={(e) => progression.setProfile({ adult: e.target.checked, roast: !e.target.checked && p.profile.roast === "savage" ? "cheeky" : p.profile.roast })} /> I&apos;m 18 or older
+                </label>
               </section>
 
               <section className="panel" aria-labelledby="sound-h">

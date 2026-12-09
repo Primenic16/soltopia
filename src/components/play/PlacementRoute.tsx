@@ -9,7 +9,7 @@ import type { Mission } from "@/lib/lesson/types";
 import type { Score } from "@/lib/lesson/engine";
 import type { CampaignIndex } from "@/lib/campaign/types";
 import { computeUnlocks } from "@/lib/campaign/unlocks";
-import { canTakePlacement, PLACEMENT_PASS, type Award } from "@/lib/progression";
+import { canTakePlacement, effectiveRoast, PLACEMENT_PASS, type Award } from "@/lib/progression";
 import { localDay, progression } from "@/lib/progressionStore";
 import { ArtSlot, TactileButton } from "@/components/ui";
 import { PlayShell } from "./PlayShell";
@@ -76,7 +76,7 @@ export function PlacementRoute({ campaign, worldId, mastery }: { campaign: Campa
           );
         }
         if (playing) {
-          return <MissionPlayer mission={mastery} roast={p.profile.roast} retry={false} exitLabel="Leave the test" onExit={() => router.push(`/play/${w.id}`)} onDone={onDone} />;
+          return <MissionPlayer mission={mastery} roast={effectiveRoast(p.profile)} retry={false} exitLabel="Leave the test" onExit={() => router.push(`/play/${w.id}`)} onDone={onDone} />;
         }
         return (
           <section className="results placement">

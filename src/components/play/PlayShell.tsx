@@ -4,7 +4,7 @@
 import Link from "next/link";
 import { useEffect, useState, type ReactNode } from "react";
 import { DAILY_GOAL_XP, liveStreak, xpToday, type DailyGoal, type ProgressionState, type RoastLevel } from "@/lib/progression";
-import { DAILY_GOALS, GOALS, LEVELS, ONBOARDING_COPY, ROAST } from "@/content/onboarding";
+import { AGES, DAILY_GOALS, GOALS, IMPOSSIBLE, LEVELS, ONBOARDING_COPY, ROAST } from "@/content/onboarding";
 import { progression, rivalDay, today, useProgression } from "@/lib/progressionStore";
 import type { CampaignIndex } from "@/lib/campaign/types";
 import { ArtSlot, StatPill, TactileButton, Logo } from "@/components/ui";
@@ -127,31 +127,41 @@ export function Hud({ p, campaign, back }: { p: ProgressionState; campaign: Camp
 }
 
 function Onboarding() {
+  const [trap, setTrap] = useState<string | null>(null);
   const [name, setName] = useState("");
   const [goal, setGoal] = useState<string | null>(null);
   const [level, setLevel] = useState<string | null>(null);
   const [dailyGoal, setDailyGoal] = useState<DailyGoal | null>(null);
+  const [age, setAge] = useState<"adult" | "minor" | null>(null);
   const [roast, setRoast] = useState<RoastLevel>("cheeky");
   const [step, setStep] = useState(0);
-  const STEPS = 5;
+  const STEPS = 7;
+  const adult = age === "adult";
   const finish = () => {
     // Ask the browser to keep our save through storage clean-ups (granted silently or ignored).
     void navigator.storage?.persist?.().catch(() => {});
-    return progression.setProfile({ name: name.trim() || null, goal, level, roast, dailyGoal: dailyGoal ?? "regular", onboarded: true, createdAt: new Date().toISOString() });
+    return progression.setProfile({ name: name.trim() || null, goal, level, adult, roast: !adult && roast === "savage" ? "cheeky" : roast, dailyGoal: dailyGoal ?? "regular", onboarded: true, createdAt: new Date().toISOString() });
   };
 
-  const nav = (canGo: boolean, last = false) => (
+  const nav = (canGo: boolean, last = false, label?: string) => (
     <div className="onboard__nav">
-      {step > 0 && (
+      {step > 1 && (
         <TactileButton tone="ghost" onClick={() => setStep(step - 1)}>
           Back
         </TactileButton>
       )}
       <TactileButton big tone={last ? "mint" : "primary"} disabled={!canGo} onClick={() => (last ? finish() : setStep(step + 1))}>
-        {last ? "Let's go" : "Next"}
+        {label ?? (last ? "Let's go" : "Next")}
       </TactileButton>
     </div>
   );
+
+  const roastIdx = ROAST.findIndex((r) => r.id === roast);
+  const maxIdx = adult ? 2 : 1;
+  const pickAge = (a: "adult" | "minor") => {
+    setAge(a);
+    if (a === "minor" && roast === "savage") setRoast("cheeky");
+  };
 
   return (
     <div className="play play--twilight">
@@ -162,10 +172,27 @@ function Onboarding() {
             <span key={i} className={i <= step ? "is-on" : ""} />
           ))}
         </div>
-        {step === 0 && <Logo className="onboard__logo" size="lg" />}
-        <ArtSlot id="sollie.idle" className="onboard__sollie" alt="Sollie the dodo" />
         {step === 0 && (
           <>
+            <Logo className="onboard__logo" size="lg" />
+            <ArtSlot id="sollie.idle" className="onboard__sollie" alt="Sollie the dodo" />
+            <p className="onboard__say">{IMPOSSIBLE.hello}</p>
+            <h1 className="onboard__trap">{IMPOSSIBLE.question}</h1>
+            <OptionList items={IMPOSSIBLE.answers} value={trap} onPick={(v) => { setTrap(v); setStep(1); }} />
+          </>
+        )}
+        {step === 1 && (
+          <>
+            <ArtSlot id="sollie.wrong" className="onboard__sollie onboard__sollie--react" alt="Sollie, unimpressed" />
+            <p className="onboard__roast">{IMPOSSIBLE.roasts[trap ?? "a"]}</p>
+            <h1>{IMPOSSIBLE.verdict}</h1>
+            <p className="onboard__say">{IMPOSSIBLE.trip}</p>
+            {nav(true, false, "Take me to Soltopia")}
+          </>
+        )}
+        {step === 2 && (
+          <>
+            <ArtSlot id="sollie.idle" className="onboard__sollie" alt="Sollie the dodo" />
             <h1>{ONBOARDING_COPY.intro}</h1>
             <label className="field">
               <span>{ONBOARDING_COPY.askName}</span>
@@ -174,32 +201,59 @@ function Onboarding() {
             {nav(true)}
           </>
         )}
-        {step === 1 && (
+        {step === 3 && (
           <>
             <h1>{ONBOARDING_COPY.askGoal(name.trim() || null)}</h1>
             <OptionList items={GOALS} value={goal} onPick={setGoal} />
             {nav(Boolean(goal))}
           </>
         )}
-        {step === 2 && (
+        {step === 4 && (
           <>
             <h1>{ONBOARDING_COPY.askLevel}</h1>
             <OptionList items={LEVELS} value={level} onPick={setLevel} />
             {nav(Boolean(level))}
           </>
         )}
-        {step === 3 && (
+        {step === 5 && (
           <>
             <h1>{ONBOARDING_COPY.askDaily}</h1>
             <OptionList items={DAILY_GOALS} value={dailyGoal} onPick={setDailyGoal} />
             {nav(Boolean(dailyGoal))}
           </>
         )}
-        {step === 4 && (
+        {step === 6 && (
           <>
-            <h1>{ONBOARDING_COPY.askRoast}</h1>
-            <OptionList items={ROAST.map((r) => ({ id: r.id, label: r.label, sub: `“${r.sample}”` }))} value={roast} onPick={setRoast} />
-            {nav(true, true)}
+            <ArtSlot id="sollie.hint" className="onboard__sollie onboard__sollie--react" alt="Sollie, getting ready to roast" />
+            <h1>{ONBOARDING_COPY.askAge}</h1>
+            <OptionList items={AGES} value={age} onPick={pickAge} />
+            {age && (
+              <div className="roast-meter">
+                <h2>{ONBOARDING_COPY.askRoast}</h2>
+                <input
+                  type="range"
+                  min={0}
+                  max={2}
+                  step={1}
+                  value={roastIdx}
+                  aria-label="Roast tolerance"
+                  aria-valuetext={ROAST[roastIdx].label}
+                  onChange={(e) => setRoast(ROAST[Math.min(Number(e.target.value), maxIdx)].id)}
+                  className={`roast-meter__bar is-${roast}`}
+                />
+                <div className="roast-meter__labels">
+                  {ROAST.map((r, i) => (
+                    <button key={r.id} type="button" disabled={i > maxIdx} className={r.id === roast ? "is-on" : ""} onClick={() => setRoast(r.id)}>
+                      {r.label}
+                      {i === 2 && " 18+"}
+                    </button>
+                  ))}
+                </div>
+                <p className="roast-meter__sample">“{ROAST[roastIdx].sample}”</p>
+                {!adult && <p className="onboard__note">{ONBOARDING_COPY.savageLocked}</p>}
+              </div>
+            )}
+            {nav(Boolean(age), true)}
           </>
         )}
         <p className="onboard__note">{ONBOARDING_COPY.done}</p>

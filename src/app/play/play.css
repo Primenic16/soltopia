@@ -832,3 +832,25 @@ button.bars__row:active { transform: translateY(2px); box-shadow: 0 1px 0 #e3d9f
 .play .rival__facts, .play .rival__done { padding: 12px 14px; border-radius: 18px; background: var(--cream); border: 3px solid var(--ink-line); box-shadow: 0 4px 0 var(--ink-line); }
 .play .rival__done { background: #eafff5; }
 .play .path__start { border: 2.5px solid var(--ink-line); box-shadow: 0 3px 0 var(--ink-line); } .play .path__start--right::after { left: -11px; border-right-color: var(--ink-line); } .play .path__start--left::after { right: -11px; border-left-color: var(--ink-line); }
+
+/* ---------- Sollie's intro: impossible question + roast meter ---------- */
+.onboard__say { margin: 0; font-weight: 800; }
+.onboard__trap { font-family: var(--font-body); font-weight: 900; font-size: clamp(1.05rem, 4vw, 1.3rem); line-height: 1.35; background: #fffaf0; color: var(--ink-line, #1c1030); border: 3px solid var(--ink-line, #1c1030); border-radius: 18px; box-shadow: 0 5px 0 var(--ink-line, #1c1030); padding: 14px 16px; }
+.onboard__roast { margin: 0; font-family: var(--font-display); font-size: clamp(1.2rem, 5vw, 1.6rem); color: #ff4f7b; text-shadow: 2px 2px 0 var(--ink-line, #1c1030); animation: answer-shake 420ms ease; }
+.onboard__sollie--react { height: min(200px, 26vh); }
+.roast-meter { width: 100%; display: grid; gap: 10px; background: #fffaf0; color: var(--ink-line, #1c1030); border: 3px solid var(--ink-line, #1c1030); border-radius: 18px; box-shadow: 0 5px 0 var(--ink-line, #1c1030); padding: 14px; }
+.roast-meter h2 { margin: 0; font-size: 1.15rem; }
+.roast-meter__bar { -webkit-appearance: none; appearance: none; width: 100%; height: 22px; border-radius: 99px; border: 3px solid var(--ink-line, #1c1030); background: linear-gradient(90deg, #14f195, #ffcc33 50%, #ff4f7b); cursor: pointer; }
+.roast-meter__bar::-webkit-slider-thumb { -webkit-appearance: none; width: 34px; height: 34px; border-radius: 50%; background: #fff; border: 3px solid var(--ink-line, #1c1030); box-shadow: 0 3px 0 var(--ink-line, #1c1030); }
+.roast-meter__bar::-moz-range-thumb { width: 30px; height: 30px; border-radius: 50%; background: #fff; border: 3px solid var(--ink-line, #1c1030); }
+.roast-meter__labels { display: flex; justify-content: space-between; gap: 6px; }
+.roast-meter__labels button { flex: 1; font: inherit; font-weight: 900; padding: 6px 4px; border-radius: 10px; border: 2px solid var(--ink-line, #1c1030); background: #fff; color: inherit; cursor: pointer; }
+.roast-meter__labels button.is-on { background: var(--brand-purple, #9945ff); color: #fff; }
+.roast-meter__labels button:disabled { opacity: 0.4; cursor: not-allowed; }
+.roast-meter__sample { margin: 0; font-weight: 800; font-style: italic; }
+.settings__age { display: flex; gap: 8px; align-items: center; font-weight: 800; margin-top: 8px; }
+.segmented button:disabled { opacity: 0.4; cursor: not-allowed; }
+.onboard h1.onboard__trap { font-family: var(--font-body); font-weight: 900; text-transform: none; letter-spacing: 0; }
+.onboard__roast { position: relative; font-family: var(--font-body); font-weight: 900; font-size: 1.1rem; line-height: 1.35; color: var(--ink-line, #1c1030); text-shadow: none; background: #fffaf0; border: 3px solid #ff4f7b; border-radius: 18px; box-shadow: 0 5px 0 #ff4f7b; padding: 12px 16px; }
+.onboard__roast::before { content: ""; position: absolute; top: -12px; left: 50%; margin-left: -10px; border: 10px solid transparent; border-top: 0; border-bottom: 12px solid #ff4f7b; }
+.play--twilight .onboard .choice.is-selected { background: #9945ff; color: #fff; border-color: var(--ink-line, #1c1030); box-shadow: 0 4px 0 var(--ink-line, #1c1030); }

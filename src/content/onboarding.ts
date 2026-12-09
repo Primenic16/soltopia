@@ -23,19 +23,50 @@ export const DAILY_GOALS: { id: DailyGoal; label: string; sub: string }[] = [
 
 export const ROAST: { id: RoastLevel; label: string; sample: string }[] = [
   { id: "gentle", label: "Gentle", sample: "Close. Have a look at why." },
-  { id: "cheeky", label: "Cheeky", sample: "Bold choice. Wrong, but bold." },
-  { id: "savage", label: "Savage", sample: "I've seen coconuts read charts better." },
+  { id: "cheeky", label: "Cheeky", sample: "Your gut called. It wants a refund." },
+  { id: "savage", label: "Savage", sample: "That answer just got liquidated." },
 ];
 
 export const ONBOARDING_COPY = {
-  intro: "I'm Sollie. I lost my Atlas. You're helping me find it.",
+  intro: "I'm Sollie. Welcome to Soltopia.",
   askName: "What should I call you?",
   askGoal: (name: string | null) => `What do you want out of this${name ? `, ${name}` : ""}?`,
   askLevel: "How much do you know already?",
   askDaily: "How much time can you give me each day?",
-  askRoast: "How hard should I roast you when you're wrong?",
+  askAge: "Before I start roasting you: how old are you?",
+  askRoast: "How much roasting can you take?",
+  savageLocked: "Savage is 18+ only. You get Cheeky at most.",
   done: "Practice only: no real money, no trading advice.",
 };
+
+/**
+ * The opening. Sollie asks a question nobody can answer. Every answer is wrong
+ * (owner, 2026-12-09), he roasts you, then flies you to Soltopia, the crypto-native island.
+ * Kept free of price predictions: it is a knowledge trap, not a market call.
+ */
+export const IMPOSSIBLE = {
+  hello: "Hey. Quick test before you go anywhere.",
+  question: "In exactly one sentence: how does a validator's vote reach supermajority finality while a leader is skipping slots, and what happens to the fork it abandoned?",
+  answers: [
+    { id: "a", label: "Uh, the blockchain just... knows?" },
+    { id: "b", label: "Proof of vibes" },
+    { id: "c", label: "Is this about the stock market?" },
+    { id: "d", label: "Can I phone a friend?" },
+  ],
+  roasts: {
+    a: "\u201cThe blockchain just knows.\u201d Incredible. I've heard smarter things from a coconut.",
+    b: "Proof of vibes. Wow. That's not even a real thing, and you said it with confidence.",
+    c: "The stock market. Oh no. Oh no no no.",
+    d: "Your friend doesn't know either. Nobody knows. That's the point.",
+  } as Record<string, string>,
+  verdict: "Yeah. You suck at crypto. Don't worry, it's not your fault.",
+  trip: "Pack a bag. I'm taking you to Soltopia: an island where everyone is crypto native. The locals will teach you, one concept each.",
+};
+
+export const AGES = [
+  { id: "adult", label: "18 or older" },
+  { id: "minor", label: "Under 18" },
+] as const;
 
 /** Sollie's line for the player's chosen goal (shown on the map and My Sollie). */
 export const GOAL_LINES: Record<string, string> = {

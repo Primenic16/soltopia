@@ -33,6 +33,8 @@ export type Profile = {
   goal: string | null;
   level: string | null;
   roast: RoastLevel;
+  /** Said they are 18 or older at onboarding. Savage roasts need this; null = not asked yet. */
+  adult: boolean | null;
   dailyGoal: DailyGoal;
   onboarded: boolean;
   createdAt: string | null;
@@ -73,6 +75,11 @@ export const PLACEMENT_PASS = 0.8;
 
 export type RoastLevel = "gentle" | "cheeky" | "savage";
 
+/** The roast level Sollie actually uses: savage only for players who said they are 18+. */
+export function effectiveRoast(profile: { roast: RoastLevel; adult: boolean | null }): RoastLevel {
+  return profile.roast === "savage" && profile.adult !== true ? "cheeky" : profile.roast;
+}
+
 export const REWARDS = {
   firstClearXp: 50,
   perStarXp: 10,
@@ -95,7 +102,7 @@ export function emptyProgression(): ProgressionState {
     wallet: null,
     proofs: {},
     placement: {},
-    profile: { name: null, goal: null, level: null, roast: "cheeky", dailyGoal: "regular", onboarded: false, createdAt: null },
+    profile: { name: null, goal: null, level: null, roast: "cheeky", adult: null, dailyGoal: "regular", onboarded: false, createdAt: null },
   };
 }
 

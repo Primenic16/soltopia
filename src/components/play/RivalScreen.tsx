@@ -5,7 +5,7 @@ import { useCallback, useEffect, useState } from "react";
 import type { QuestionStep } from "@/lib/lesson/types";
 import type { Score } from "@/lib/lesson/engine";
 import type { CampaignIndex } from "@/lib/campaign/types";
-import { rivalTally, type RivalAward } from "@/lib/progression";
+import { effectiveRoast, rivalTally, type RivalAward } from "@/lib/progression";
 import { progression } from "@/lib/progressionStore";
 import { RIVAL } from "@/content/rival";
 import { ArtSlot, TactileButton, Tape } from "@/components/ui";
@@ -54,7 +54,7 @@ export function RivalScreen({ campaign }: { campaign: CampaignIndex }) {
                 retry={false}
                 exitLabel="Leave the Daily Rival"
                 mission={{ id: `rival-${d.day}`, world: "rival", kind: "story", title: "Daily Rival", goal: "", steps: d.steps }}
-                roast={p.profile.roast}
+                roast={effectiveRoast(p.profile)}
                 reactor={RIVAL}
                 onExit={() => setView({ kind: "lobby" })}
                 onDone={(score) => setView({ kind: "results", score, award: progression.rival(d.day, score.correct, score.total, d.rivalScore) })}
