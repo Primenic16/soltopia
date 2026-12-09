@@ -427,10 +427,20 @@ a.ui-btn { text-decoration: none; text-align: center; }
 .feedback__data { display: flex; gap: 10px; align-items: center; }
 .arnold__face { width: 44px; flex: none; }
 /* World mentors reuse Arnold's layout with their own bubble colours. */
-.mentor { margin: 12px 0; }
+/* World mentors: bubble sits level with the character, with a tail pointing at them. */
+.mentor { margin: 4px 0; align-items: center; gap: 14px; }
+.mentor .arnold__art { width: 100px; }
+.mentor .arnold__bubble { margin: 0; }
+.mentor .arnold__bubble::before { content: ""; position: absolute; top: 50%; left: -8px; width: 12px; height: 12px; background: inherit; border: 2px solid; border-color: inherit; border-top: 0; border-right: 0; transform: translateY(-50%) rotate(45deg); }
 /* On the right, the mentor is mirrored so they face the bubble. */
 .mentor--right { flex-direction: row-reverse; }
 .mentor--right .arnold__art { transform: scaleX(-1); }
+.mentor--right .arnold__bubble::before { left: auto; right: -8px; border: 2px solid; border-color: inherit; border-bottom: 0; border-left: 0; }
+/* Face only: a round avatar, for compact spots like lesson cards. */
+.mentor--face .arnold__art { width: 64px; border-radius: 50%; border: 3px solid var(--mentor-ring, #fff); background: var(--mentor-bg, #fff); }
+.mentor--lifeguard { --mentor-ring: #ff8f80; --mentor-bg: #fff0ee; }
+.mentor--boutique { --mentor-ring: #f2b544; --mentor-bg: #fff6e6; }
+@media (min-width: 600px) { .mentor .arnold__art { width: 120px; } .mentor--face .arnold__art { width: 72px; } }
 .mentor--lifeguard .arnold__bubble { background: #fff0ee; border-color: #ff8f80; }
 .mentor--lifeguard .arnold__bubble b { color: #c8281a; }
 .mentor--boutique .arnold__bubble { background: #fff6e6; border-color: #f2b544; }

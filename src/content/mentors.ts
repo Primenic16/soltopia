@@ -5,6 +5,8 @@ export type Mentor = {
   name: string;
   role: string;
   art: string;
+  /** Head-and-shoulders crop, for compact spots like lesson cards. */
+  face: string;
   /** Bubble colours, so each mentor reads as their own voice next to Arnold. */
   tone: "lifeguard" | "boutique";
   lines: {
@@ -20,6 +22,7 @@ export const MENTORS: Record<string, Mentor> = {
     name: "Bernie",
     role: "Lifeguard, Wallets and Safety mentor",
     art: "bernie.idle",
+    face: "bernie.face",
     tone: "lifeguard",
     lines: {
       world: "I'm Bernie, your lifeguard. Out here the sharks want your seed phrase. Stick with me and you'll spot them first.",
@@ -30,6 +33,7 @@ export const MENTORS: Record<string, Mentor> = {
     name: "Ellie",
     role: "Boutique owner, Market Fundamentals mentor",
     art: "ellie.idle",
+    face: "ellie.face",
     tone: "boutique",
     lines: {
       world: "I'm Ellie. I run a boutique, so I know why a dress sells out at $60 and sits on the rail at $90. Markets work the same way. Let's read them.",
