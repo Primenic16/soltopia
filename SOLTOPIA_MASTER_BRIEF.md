@@ -92,7 +92,7 @@ A **progression-based trading education adventure game** for young adults. It is
 - **Nathalie**, the rival, is an anime character too.
 - The animal art is archived, not deleted: in-app files in `public/art/archive/v2/animal_cast_2026-12-09/`, masters in `art/source/`. The app shows placeholders until the anime art is approved.
 - Superseded: "3g. All-animal cast", the animal looks in 3h, and the reaction brief `docs/CHATGPT_REACTIONS_BRIEF.md`.
-- **Still to decide:** Sollie (dodo) and Arnold (gecko).
+- **Sollie (dodo) and Arnold (gecko) stay as animal mascots** (project owner, 2026-12-09). They are the only animals: companion mascots next to an anime cast. Their art is unchanged.
 
 ## 4. Story (project owner, 2026-12-09)
 
@@ -117,7 +117,6 @@ On the island, **Sollie guides you through 6 mentors**, one per world, to make y
 
 **Open questions (project owner decides):**
 - **Atlas fragments.** The earlier story (Sollie lost "The Lost Atlas"; missions earn fragments) is still in the app as the fragment counter and reward. Keep it as a collectible, or replace it with something that fits the new story?
-- **Sollie and Arnold** in the anime direction: do they stay animals (a dodo and a gecko as mascot companions), or change too?
 
 ## 5. Campaign: 6 worlds, 60 story missions
 
