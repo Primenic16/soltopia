@@ -124,9 +124,10 @@
       "kind": "live",
       "id": "live",
       "phase": "conquer",
-      "challenge": "volatility-check",
-      "title": "How jumpy is jumpy?",
-      "intro": "See how much big coins really swing in a typical day from CoinGecko data; memecoins often swing far more."
+      "challenge": "hype-check",
+      "title": "Solana memecoins, for real",
+      "intro": "The biggest Solana meme coins on CoinGecko: peaks, drops and swings.",
+      "focus": "solana-meme-coins"
     }
   ]
 }

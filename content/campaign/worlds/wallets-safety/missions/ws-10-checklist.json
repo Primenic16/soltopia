@@ -128,9 +128,10 @@
       "kind": "live",
       "id": "live",
       "phase": "conquer",
-      "challenge": "stablecoin-peg",
-      "title": "Check your stablecoins",
-      "intro": "Real stablecoin prices from CoinGecko: even \"stable\" coins in your wallet are worth checking."
+      "challenge": "token-address",
+      "title": "Final check: the address",
+      "intro": "USDC's real addresses from CoinGecko: check them like you would before any send.",
+      "focus": "usd-coin"
     }
   ]
 }

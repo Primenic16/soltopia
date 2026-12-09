@@ -1,217 +1,218 @@
 {
- "id": "ws-05-real-wallets",
- "kind": "story",
- "title": "Real wallets: Solana and EVM",
- "goal": "Tell Solana and EVM wallets apart and find a real wallet from its official site.",
- "steps": [
-  {
-   "kind": "card",
-   "id": "c1",
-   "phase": "learn",
-   "title": "Different networks, different addresses",
-   "body": "Solana and Ethereum are separate networks. A Solana address is a long mix of letters and numbers. An Ethereum address starts with 0x. Always send on the network the address belongs to.",
-   "art": "ws.real.card1"
-  },
-  {
-   "kind": "card",
-   "id": "c2",
-   "phase": "learn",
-   "title": "What is an EVM?",
-   "body": "Ethereum runs its programs on the Ethereum Virtual Machine, the EVM. Many other networks, like Base, Arbitrum and Polygon, use the same EVM. They're called EVM networks, and one EVM wallet address works on all of them.",
-   "art": "ws.real.card2"
-  },
-  {
-   "kind": "card",
-   "id": "c3",
-   "phase": "learn",
-   "title": "Wallets for Solana",
-   "body": "These are real wallets, from their official sites. Soltopia isn't paid by any of them, and this isn't advice: pick what suits you.",
-   "links": [
+  "id": "ws-05-real-wallets",
+  "kind": "story",
+  "title": "Real wallets: Solana and EVM",
+  "goal": "Tell Solana and EVM wallets apart and find a real wallet from its official site.",
+  "steps": [
     {
-     "name": "Phantom",
-     "url": "https://phantom.com",
-     "note": "A popular wallet app for Solana, on phone and browser."
+      "kind": "card",
+      "id": "c1",
+      "phase": "learn",
+      "title": "Different networks, different addresses",
+      "body": "Solana and Ethereum are separate networks. A Solana address is a long mix of letters and numbers. An Ethereum address starts with 0x. Always send on the network the address belongs to.",
+      "art": "ws.real.card1"
     },
     {
-     "name": "Solflare",
-     "url": "https://solflare.com",
-     "note": "A wallet built for Solana, on phone and browser."
+      "kind": "card",
+      "id": "c2",
+      "phase": "learn",
+      "title": "What is an EVM?",
+      "body": "Ethereum runs its programs on the Ethereum Virtual Machine, the EVM. Many other networks, like Base, Arbitrum and Polygon, use the same EVM. They're called EVM networks, and one EVM wallet address works on all of them.",
+      "art": "ws.real.card2"
     },
     {
-     "name": "Backpack",
-     "url": "https://backpack.exchange",
-     "note": "A self-custody wallet for Solana, Ethereum, Base and more."
+      "kind": "card",
+      "id": "c3",
+      "phase": "learn",
+      "title": "Wallets for Solana",
+      "body": "These are real wallets, from their official sites. Soltopia isn't paid by any of them, and this isn't advice: pick what suits you.",
+      "links": [
+        {
+          "name": "Phantom",
+          "url": "https://phantom.com",
+          "note": "A popular wallet app for Solana, on phone and browser."
+        },
+        {
+          "name": "Solflare",
+          "url": "https://solflare.com",
+          "note": "A wallet built for Solana, on phone and browser."
+        },
+        {
+          "name": "Backpack",
+          "url": "https://backpack.exchange",
+          "note": "A self-custody wallet for Solana, Ethereum, Base and more."
+        }
+      ]
+    },
+    {
+      "kind": "card",
+      "id": "c4",
+      "phase": "learn",
+      "title": "Wallets for Ethereum and EVM networks",
+      "body": "These wallets use 0x addresses and work across EVM networks. Ethereum's own site keeps a longer list you can compare.",
+      "links": [
+        {
+          "name": "MetaMask",
+          "url": "https://metamask.com",
+          "note": "The best-known wallet for Ethereum and EVM networks."
+        },
+        {
+          "name": "Rabby",
+          "url": "https://rabby.io",
+          "note": "A wallet made for Ethereum and EVM networks."
+        },
+        {
+          "name": "ethereum.org wallet finder",
+          "url": "https://ethereum.org/en/wallets/find-wallet/",
+          "note": "Compare more Ethereum wallets by feature and device."
+        }
+      ]
+    },
+    {
+      "kind": "card",
+      "id": "c5",
+      "phase": "learn",
+      "title": "Hardware wallets keep keys offline",
+      "body": "A hardware wallet is a small device that keeps your keys offline. You plug it in or connect it to an app only to approve a transaction. Buy one only from the maker's own site.",
+      "links": [
+        {
+          "name": "Ledger",
+          "url": "https://www.ledger.com",
+          "note": "Hardware wallets for Bitcoin, Ethereum, Solana and more."
+        },
+        {
+          "name": "Trezor",
+          "url": "https://trezor.io",
+          "note": "Hardware wallets for Bitcoin, Ethereum, Solana, Base and more."
+        }
+      ]
+    },
+    {
+      "kind": "card",
+      "id": "c6",
+      "phase": "learn",
+      "title": "Fakes copy real names",
+      "body": "Scammers copy wallet names in ads, app stores and DMs. Type the address yourself or use a link you trust, like the ones in this lesson. A real wallet never asks for your seed phrase on a website.",
+      "art": "ws.real.card6"
+    },
+    {
+      "kind": "choice",
+      "id": "q1",
+      "phase": "practise",
+      "prompt": "An address starts with 0x. Which kind of network is it for?",
+      "choices": [
+        {
+          "id": "evm",
+          "label": "Ethereum or another EVM network"
+        },
+        {
+          "id": "sol",
+          "label": "Solana"
+        },
+        {
+          "id": "bank",
+          "label": "A bank account"
+        }
+      ],
+      "answer": "evm",
+      "explain": "Addresses that start with 0x belong to Ethereum and the other EVM networks. Solana addresses look different."
+    },
+    {
+      "kind": "choice",
+      "id": "q2",
+      "phase": "practise",
+      "prompt": "You want a wallet built for Solana. Which of these is one?",
+      "choices": [
+        {
+          "id": "rabby",
+          "label": "Rabby"
+        },
+        {
+          "id": "solflare",
+          "label": "Solflare"
+        },
+        {
+          "id": "bank",
+          "label": "Your bank's app"
+        }
+      ],
+      "answer": "solflare",
+      "explain": "Solflare is built for Solana. Rabby is made for Ethereum and EVM networks."
+    },
+    {
+      "kind": "choice",
+      "id": "q3",
+      "phase": "practise",
+      "prompt": "Why can one EVM wallet address work on Base, Arbitrum and Polygon?",
+      "choices": [
+        {
+          "id": "evm",
+          "label": "They all use the same EVM"
+        },
+        {
+          "id": "same",
+          "label": "They're all the same network"
+        },
+        {
+          "id": "bank",
+          "label": "A bank links them together"
+        }
+      ],
+      "answer": "evm",
+      "explain": "They're separate networks, but they share the Ethereum Virtual Machine, so the same address format works on each."
+    },
+    {
+      "kind": "choice",
+      "id": "q4",
+      "phase": "practise",
+      "prompt": "Where's the safest place to get a wallet?",
+      "choices": [
+        {
+          "id": "official",
+          "label": "The wallet's official site, typed in yourself"
+        },
+        {
+          "id": "dm",
+          "label": "A link someone sends you in a DM"
+        },
+        {
+          "id": "ad",
+          "label": "The first ad in a search"
+        }
+      ],
+      "answer": "official",
+      "explain": "Scammers copy real names in ads and DMs. Go to the official site directly."
+    },
+    {
+      "kind": "choice",
+      "id": "q5",
+      "phase": "practise",
+      "prompt": "What does a hardware wallet do?",
+      "choices": [
+        {
+          "id": "offline",
+          "label": "Keeps your keys offline"
+        },
+        {
+          "id": "coins",
+          "label": "Stores your coins inside it"
+        },
+        {
+          "id": "free",
+          "label": "Makes transactions free"
+        }
+      ],
+      "answer": "offline",
+      "explain": "The coins stay on the blockchain. A hardware wallet keeps the keys offline, so hackers can't reach them."
+    },
+    {
+      "kind": "live",
+      "id": "live",
+      "phase": "conquer",
+      "challenge": "network-check",
+      "title": "Which network is this?",
+      "intro": "USDC's real token addresses from CoinGecko: tell a Solana address from an EVM one.",
+      "focus": "usd-coin"
     }
-   ]
-  },
-  {
-   "kind": "card",
-   "id": "c4",
-   "phase": "learn",
-   "title": "Wallets for Ethereum and EVM networks",
-   "body": "These wallets use 0x addresses and work across EVM networks. Ethereum's own site keeps a longer list you can compare.",
-   "links": [
-    {
-     "name": "MetaMask",
-     "url": "https://metamask.com",
-     "note": "The best-known wallet for Ethereum and EVM networks."
-    },
-    {
-     "name": "Rabby",
-     "url": "https://rabby.io",
-     "note": "A wallet made for Ethereum and EVM networks."
-    },
-    {
-     "name": "ethereum.org wallet finder",
-     "url": "https://ethereum.org/en/wallets/find-wallet/",
-     "note": "Compare more Ethereum wallets by feature and device."
-    }
-   ]
-  },
-  {
-   "kind": "card",
-   "id": "c5",
-   "phase": "learn",
-   "title": "Hardware wallets keep keys offline",
-   "body": "A hardware wallet is a small device that keeps your keys offline. You plug it in or connect it to an app only to approve a transaction. Buy one only from the maker's own site.",
-   "links": [
-    {
-     "name": "Ledger",
-     "url": "https://www.ledger.com",
-     "note": "Hardware wallets for Bitcoin, Ethereum, Solana and more."
-    },
-    {
-     "name": "Trezor",
-     "url": "https://trezor.io",
-     "note": "Hardware wallets for Bitcoin, Ethereum, Solana, Base and more."
-    }
-   ]
-  },
-  {
-   "kind": "card",
-   "id": "c6",
-   "phase": "learn",
-   "title": "Fakes copy real names",
-   "body": "Scammers copy wallet names in ads, app stores and DMs. Type the address yourself or use a link you trust, like the ones in this lesson. A real wallet never asks for your seed phrase on a website.",
-   "art": "ws.real.card6"
-  },
-  {
-   "kind": "choice",
-   "id": "q1",
-   "phase": "practise",
-   "prompt": "An address starts with 0x. Which kind of network is it for?",
-   "choices": [
-    {
-     "id": "evm",
-     "label": "Ethereum or another EVM network"
-    },
-    {
-     "id": "sol",
-     "label": "Solana"
-    },
-    {
-     "id": "bank",
-     "label": "A bank account"
-    }
-   ],
-   "answer": "evm",
-   "explain": "Addresses that start with 0x belong to Ethereum and the other EVM networks. Solana addresses look different."
-  },
-  {
-   "kind": "choice",
-   "id": "q2",
-   "phase": "practise",
-   "prompt": "You want a wallet built for Solana. Which of these is one?",
-   "choices": [
-    {
-     "id": "rabby",
-     "label": "Rabby"
-    },
-    {
-     "id": "solflare",
-     "label": "Solflare"
-    },
-    {
-     "id": "bank",
-     "label": "Your bank's app"
-    }
-   ],
-   "answer": "solflare",
-   "explain": "Solflare is built for Solana. Rabby is made for Ethereum and EVM networks."
-  },
-  {
-   "kind": "choice",
-   "id": "q3",
-   "phase": "practise",
-   "prompt": "Why can one EVM wallet address work on Base, Arbitrum and Polygon?",
-   "choices": [
-    {
-     "id": "evm",
-     "label": "They all use the same EVM"
-    },
-    {
-     "id": "same",
-     "label": "They're all the same network"
-    },
-    {
-     "id": "bank",
-     "label": "A bank links them together"
-    }
-   ],
-   "answer": "evm",
-   "explain": "They're separate networks, but they share the Ethereum Virtual Machine, so the same address format works on each."
-  },
-  {
-   "kind": "choice",
-   "id": "q4",
-   "phase": "practise",
-   "prompt": "Where's the safest place to get a wallet?",
-   "choices": [
-    {
-     "id": "official",
-     "label": "The wallet's official site, typed in yourself"
-    },
-    {
-     "id": "dm",
-     "label": "A link someone sends you in a DM"
-    },
-    {
-     "id": "ad",
-     "label": "The first ad in a search"
-    }
-   ],
-   "answer": "official",
-   "explain": "Scammers copy real names in ads and DMs. Go to the official site directly."
-  },
-  {
-   "kind": "choice",
-   "id": "q5",
-   "phase": "practise",
-   "prompt": "What does a hardware wallet do?",
-   "choices": [
-    {
-     "id": "offline",
-     "label": "Keeps your keys offline"
-    },
-    {
-     "id": "coins",
-     "label": "Stores your coins inside it"
-    },
-    {
-     "id": "free",
-     "label": "Makes transactions free"
-    }
-   ],
-   "answer": "offline",
-   "explain": "The coins stay on the blockchain. A hardware wallet keeps the keys offline, so hackers can't reach them."
-  },
-  {
-   "kind": "live",
-   "id": "live",
-   "phase": "conquer",
-   "challenge": "coin-ranking",
-   "title": "Networks you can hold",
-   "intro": "Real market sizes from CoinGecko: the coins of the networks these wallets use."
-  }
- ]
+  ]
 }

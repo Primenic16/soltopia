@@ -124,9 +124,10 @@
       "kind": "live",
       "id": "live",
       "phase": "conquer",
-      "challenge": "stablecoin-peg",
-      "title": "Stablecoins in DeFi",
-      "intro": "Many DeFi loans and swaps use stablecoins: check with real CoinGecko prices whether they're holding $1 today."
+      "challenge": "category-size",
+      "title": "DeFi in numbers",
+      "intro": "Real category sizes from CoinGecko: DeFi, stablecoins, DEXs and NFTs.",
+      "focus": "defi"
     }
   ]
 }

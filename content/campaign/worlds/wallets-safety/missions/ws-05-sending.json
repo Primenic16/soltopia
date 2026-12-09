@@ -128,9 +128,10 @@
       "kind": "live",
       "id": "live",
       "phase": "conquer",
-      "challenge": "coin-ranking",
-      "title": "Same send, different value",
-      "intro": "Real CoinGecko prices: sending one coin can mean $1 or thousands, so every check counts."
+      "challenge": "token-address",
+      "title": "Check before you send",
+      "intro": "Tether's real addresses from CoinGecko: right network, every character.",
+      "focus": "tether"
     }
   ]
 }

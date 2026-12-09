@@ -124,9 +124,10 @@
       "kind": "live",
       "id": "live",
       "phase": "conquer",
-      "challenge": "percent-change",
-      "title": "Real swings, no guarantees",
-      "intro": "Real 7-day changes from CoinGecko: real prices go up and down, so \"guaranteed returns\" can't be true."
+      "challenge": "hype-check",
+      "title": "After the hype",
+      "intro": "Real meme coins from CoinGecko: how far they fell from their peaks.",
+      "focus": "meme-token"
     }
   ]
 }

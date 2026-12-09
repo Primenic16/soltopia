@@ -128,9 +128,10 @@
       "kind": "live",
       "id": "live",
       "phase": "conquer",
-      "challenge": "global-market",
-      "title": "Who holds all this?",
-      "intro": "Real CoinGecko totals: every dollar of this market sits behind someone's keys, yours or a company's."
+      "challenge": "exchange-check",
+      "title": "Who holds the keys?",
+      "intro": "Real exchanges from CoinGecko: when your coins sit on one, whose keys are they?",
+      "focus": "custody"
     }
   ]
 }

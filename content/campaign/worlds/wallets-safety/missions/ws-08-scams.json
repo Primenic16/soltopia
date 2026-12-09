@@ -124,9 +124,10 @@
       "kind": "live",
       "id": "live",
       "phase": "conquer",
-      "challenge": "volatility-check",
-      "title": "Real swings",
-      "intro": "Real 14-day swings from CoinGecko: prices move a lot, which is why scammers can dangle easy money."
+      "challenge": "ticker-check",
+      "title": "Spot the copycats",
+      "intro": "A real CoinGecko search: how many coins borrow one famous name?",
+      "focus": "pepe"
     }
   ]
 }

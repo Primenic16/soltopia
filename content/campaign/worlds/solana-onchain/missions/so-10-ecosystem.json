@@ -124,9 +124,10 @@
       "kind": "live",
       "id": "live",
       "phase": "conquer",
-      "challenge": "coin-ranking",
-      "title": "The big picture",
-      "intro": "SOL, the stablecoins and the biggest coins side by side: real prices and market caps from CoinGecko."
+      "challenge": "category-size",
+      "title": "The map in numbers",
+      "intro": "Real category sizes from CoinGecko: where the value sits.",
+      "focus": "ecosystem"
     }
   ]
 }

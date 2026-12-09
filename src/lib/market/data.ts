@@ -2,7 +2,7 @@ import "server-only";
 // Cached CoinGecko reads. All players share one upstream call per cache window,
 // which keeps us far under the rate limit (keyless: about 5 calls a minute).
 import { cacheLife } from "next/cache";
-import { getGlobal, getMarkets, getOhlcRows, type OhlcDays } from "@/lib/coingecko/client";
+import { getCategories, getCategoryMarkets, getCoinPlatforms, getExchanges, getGlobal, getMarkets, getOhlcRows, searchCoins, type OhlcDays } from "@/lib/coingecko/client";
 import { toCandles } from "./candles";
 import { buildDailyRival, type RivalSeries } from "./rival";
 
@@ -25,6 +25,37 @@ export async function cachedGlobal() {
   cacheLife({ stale: 120, revalidate: 300, expire: 900 });
   const global = await getGlobal();
   return { global, fetchedAt: new Date().toISOString() };
+}
+
+// Topic data for Worlds 2 and 6. These change slowly, so they're cached longer.
+export async function cachedPlatforms(id: string) {
+  "use cache";
+  cacheLife({ stale: 3600, revalidate: 6 * 3600, expire: 86400 });
+  return { coin: await getCoinPlatforms(id), fetchedAt: new Date().toISOString() };
+}
+
+export async function cachedExchanges() {
+  "use cache";
+  cacheLife({ stale: 300, revalidate: 900, expire: 3600 });
+  return { rows: await getExchanges(10), fetchedAt: new Date().toISOString() };
+}
+
+export async function cachedSearch(query: string) {
+  "use cache";
+  cacheLife({ stale: 3600, revalidate: 6 * 3600, expire: 86400 });
+  return { results: await searchCoins(query), fetchedAt: new Date().toISOString() };
+}
+
+export async function cachedCategories() {
+  "use cache";
+  cacheLife({ stale: 300, revalidate: 900, expire: 3600 });
+  return { rows: await getCategories(), fetchedAt: new Date().toISOString() };
+}
+
+export async function cachedCategoryMarkets(category: string) {
+  "use cache";
+  cacheLife({ stale: 300, revalidate: 900, expire: 3600 });
+  return { rows: await getCategoryMarkets(category), fetchedAt: new Date().toISOString() };
 }
 
 /**

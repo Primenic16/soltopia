@@ -124,9 +124,10 @@
       "kind": "live",
       "id": "live",
       "phase": "conquer",
-      "challenge": "coin-ranking",
-      "title": "SOL in the rankings",
-      "intro": "NFTs on Solana are usually priced in SOL: see where SOL really ranks today on CoinGecko."
+      "challenge": "category-size",
+      "title": "NFTs in numbers",
+      "intro": "Real category sizes from CoinGecko: how big NFTs are next to the rest.",
+      "focus": "nft"
     }
   ]
 }

@@ -5,8 +5,9 @@ import { cachedMarkets, cachedOhlc } from "@/lib/market/data";
 import { BASICS_COINS, buildCoinRanking, buildStablecoinPeg, buildSupplyCheck } from "@/lib/market/basics";
 import { buildGlobalMarket, buildMovingAverage, buildPercentChange, buildRangeFinder, buildVolatilityCheck, type DailySeries } from "@/lib/market/daily";
 import { dailyCandlesBefore } from "@/lib/market/rival";
-import { cachedGlobal } from "@/lib/market/data";
-import { LIVE_CHALLENGE_IDS, type LiveChallengeId, type QuestionStep } from "@/lib/lesson/types";
+import { cachedCategories, cachedCategoryMarkets, cachedExchanges, cachedGlobal, cachedPlatforms, cachedSearch } from "@/lib/market/data";
+import { buildCategorySize, buildExchangeCheck, buildHypeCheck, buildNetworkCheck, buildTickerCheck, buildTokenAddress } from "@/lib/market/topics";
+import { LIVE_CHALLENGE_IDS, LIVE_FOCUS, type LiveChallengeId, type QuestionStep } from "@/lib/lesson/types";
 
 // GET /api/challenge?id=<one of LIVE_CHALLENGE_IDS>
 // Builds the real-data "Conquer" questions on the server from cached CoinGecko
@@ -21,8 +22,34 @@ const COINS = [
 ];
 const FOUR_HOURS = 4 * 3600 * 1000;
 
-async function build(id: LiveChallengeId): Promise<QuestionStep[]> {
+const CATEGORY_NAME: Record<string, string> = { "meme-token": "meme", "solana-meme-coins": "Solana meme" };
+
+async function build(id: LiveChallengeId, focus: string): Promise<QuestionStep[]> {
   switch (id) {
+    case "network-check":
+    case "token-address": {
+      const { coin, fetchedAt } = await cachedPlatforms(focus);
+      return (id === "network-check" ? buildNetworkCheck : buildTokenAddress)(coin, fetchedAt);
+    }
+    case "exchange-check": {
+      const { rows, fetchedAt } = await cachedExchanges();
+      const all = buildExchangeCheck(rows, fetchedAt, new Date().toISOString().slice(0, 10));
+      // Exchanges lesson: volume and track record. Custody lesson: who holds the keys.
+      const keep = focus === "custody" ? ["ex-custody", "ex-oldest"] : ["ex-volume", "ex-oldest"];
+      return all.filter((q) => keep.includes(q.id));
+    }
+    case "ticker-check": {
+      const { results, fetchedAt } = await cachedSearch(focus);
+      return buildTickerCheck(focus, results, fetchedAt);
+    }
+    case "hype-check": {
+      const { rows, fetchedAt } = await cachedCategoryMarkets(focus);
+      return buildHypeCheck(rows, CATEGORY_NAME[focus] ?? focus, focus, fetchedAt);
+    }
+    case "category-size": {
+      const { rows, fetchedAt } = await cachedCategories();
+      return buildCategorySize(rows, focus, fetchedAt);
+    }
     case "market-pulse": {
       const { rows, fetchedAt } = await cachedMarkets(COINS.map((c) => c.id));
       return buildMarketPulse(rows, fetchedAt);
@@ -83,12 +110,20 @@ async function dailySeries(): Promise<DailySeries[]> {
 const IDS: readonly LiveChallengeId[] = LIVE_CHALLENGE_IDS;
 
 export async function GET(request: Request) {
-  const id = new URL(request.url).searchParams.get("id") as LiveChallengeId | null;
+  const params = new URL(request.url).searchParams;
+  const id = params.get("id") as LiveChallengeId | null;
   if (!id || !IDS.includes(id)) {
     return Response.json({ error: `id must be one of ${IDS.join(", ")}` }, { status: 400 });
   }
+  // Only allow-listed focus values reach CoinGecko.
+  const options = LIVE_FOCUS[id];
+  const asked = params.get("focus");
+  if (asked && !options?.includes(asked)) {
+    return Response.json({ error: `focus must be one of ${options?.join(", ") ?? "(none)"}` }, { status: 400 });
+  }
+  const focus = asked ?? options?.[0] ?? "";
   try {
-    const steps = await build(id);
+    const steps = await build(id, focus);
     if (steps.length === 0) {
       return Response.json({ error: "Today's data gave no clear question. Try again in a few minutes." }, { status: 503 });
     }

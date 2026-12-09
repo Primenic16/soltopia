@@ -126,17 +126,19 @@
       "kind": "live",
       "id": "live1",
       "phase": "conquer",
-      "challenge": "market-pulse",
-      "title": "SOL check",
-      "intro": "Real 24-hour moves for SOL, BTC and ETH from CoinGecko."
+      "challenge": "hype-check",
+      "title": "Hype check",
+      "intro": "Real Solana meme coins from CoinGecko.",
+      "focus": "solana-meme-coins"
     },
     {
       "kind": "live",
       "id": "live2",
       "phase": "conquer",
-      "challenge": "stablecoin-peg",
-      "title": "Stablecoin check",
-      "intro": "Real stablecoin prices from CoinGecko: the dollars of DeFi."
+      "challenge": "category-size",
+      "title": "Category check",
+      "intro": "Real category sizes from CoinGecko.",
+      "focus": "defi"
     }
   ]
 }

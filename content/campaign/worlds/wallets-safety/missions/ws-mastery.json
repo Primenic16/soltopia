@@ -126,17 +126,19 @@
       "kind": "live",
       "id": "live1",
       "phase": "conquer",
-      "challenge": "market-pulse",
-      "title": "Pulse check",
-      "intro": "Real 24h moves from CoinGecko: the value you're keeping safe changes every day."
+      "challenge": "ticker-check",
+      "title": "Copycat check",
+      "intro": "A real CoinGecko search: find the real coin among the copies.",
+      "focus": "shiba"
     },
     {
       "kind": "live",
       "id": "live2",
       "phase": "conquer",
-      "challenge": "volatility-check",
-      "title": "Swing check",
-      "intro": "Real 14-day swings from CoinGecko: big swings are why nobody can promise guaranteed returns."
+      "challenge": "network-check",
+      "title": "Which network?",
+      "intro": "Tether's real addresses from CoinGecko: Solana or EVM?",
+      "focus": "tether"
     }
   ]
 }

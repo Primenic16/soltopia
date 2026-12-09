@@ -2,7 +2,7 @@
 // same checks run in the app loader, in `npm run content:check` and in tests.
 // Every error names the file and the step, so content authors can fix it alone.
 import type { Candle } from "../market/candles.ts";
-import { LIVE_CHALLENGE_IDS, type Mission, type Phase, type Step } from "../lesson/types.ts";
+import { LIVE_CHALLENGE_IDS, LIVE_FOCUS, type LiveChallengeId, type Mission, type Phase, type Step } from "../lesson/types.ts";
 import type { CampaignFile, CampaignIndex, MissionSummary, WorldFile, WorldSummary } from "./types.ts";
 
 export type Result<T> = { ok: true; value: T } | { ok: false; errors: string[] };
@@ -92,7 +92,9 @@ function parseStep(raw: unknown, where: string, errs: string[]): Step | null {
       if (!LIVE_CHALLENGE_IDS.includes(raw.challenge as never)) errs.push(`${at}: "challenge" must be one of ${LIVE_CHALLENGE_IDS.join(", ")}`);
       if (raw.phase !== "conquer") errs.push(`${at}: live steps belong to the "conquer" phase`);
       if (!str(raw.title) || !str(raw.intro)) errs.push(`${at}: a live step needs "title" and "intro"`);
-      return { kind: "live", id: raw.id as string, phase: "conquer", challenge: raw.challenge as never, title: raw.title as string, intro: raw.intro as string };
+      const allowed = LIVE_FOCUS[raw.challenge as LiveChallengeId];
+      if (raw.focus !== undefined && !(typeof raw.focus === "string" && allowed?.includes(raw.focus))) errs.push(`${at}: "focus" for ${raw.challenge} must be one of ${allowed?.join(", ") ?? "(none: this challenge takes no focus)"}`);
+      return { kind: "live", id: raw.id as string, phase: "conquer", challenge: raw.challenge as never, title: raw.title as string, intro: raw.intro as string, ...(typeof raw.focus === "string" ? { focus: raw.focus } : {}) };
     }
     default:
       errs.push(`${at}: "kind" must be card, choice, chart-pick or live`);

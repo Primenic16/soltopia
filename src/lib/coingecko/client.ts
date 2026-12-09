@@ -109,3 +109,41 @@ export async function getGlobal(): Promise<GlobalRow> {
     activeCryptos: d.active_cryptocurrencies ?? null,
   };
 }
+
+/** Token addresses per network for one coin (/coins/{id} detail_platforms). Empty addresses are dropped. */
+export async function getCoinPlatforms(id: string): Promise<{ id: string; name: string; symbol: string; platforms: Record<string, string> }> {
+  const r = await cgGet<{ id: string; name: string; symbol: string; detail_platforms?: Record<string, { contract_address?: string }> }>(`/coins/${encodeURIComponent(id)}`, {
+    localization: false, tickers: false, market_data: false, community_data: false, developer_data: false, sparkline: false,
+  });
+  const platforms: Record<string, string> = {};
+  for (const [net, v] of Object.entries(r.detail_platforms ?? {})) {
+    if (net && v?.contract_address) platforms[net] = v.contract_address;
+  }
+  return { id: r.id, name: r.name, symbol: r.symbol, platforms };
+}
+
+/** Top exchanges (/exchanges), trimmed. */
+export async function getExchanges(perPage = 10) {
+  const rows = await cgGet<{ id: string; name: string; year_established?: number | null; trade_volume_24h_btc?: number | null }[]>("/exchanges", { per_page: perPage, page: 1 });
+  return rows.map((r) => ({ id: r.id, name: r.name, year_established: r.year_established ?? null, trade_volume_24h_btc: r.trade_volume_24h_btc ?? null }));
+}
+
+/** Coin search (/search), coins only. */
+export async function searchCoins(query: string) {
+  const r = await cgGet<{ coins?: { id: string; name: string; symbol: string; market_cap_rank?: number | null }[] }>("/search", { query });
+  return (r.coins ?? []).map((c) => ({ id: c.id, name: c.name, symbol: c.symbol, market_cap_rank: c.market_cap_rank ?? null }));
+}
+
+/** All categories with market cap and volume (/coins/categories). */
+export async function getCategories() {
+  const rows = await cgGet<{ id: string; name: string; market_cap?: number | null; volume_24h?: number | null }[]>("/coins/categories");
+  return rows.map((c) => ({ id: c.id, name: c.name, market_cap: c.market_cap ?? null, volume_24h: c.volume_24h ?? null }));
+}
+
+/** Biggest coins in one category, with all-time-high distance and 7-day change (/coins/markets?category=). */
+export async function getCategoryMarkets(category: string, perPage = 8) {
+  const rows = await cgGet<{ id: string; name: string; market_cap?: number | null; ath_change_percentage?: number | null; price_change_percentage_7d_in_currency?: number | null }[]>("/coins/markets", {
+    vs_currency: "usd", category, order: "market_cap_desc", per_page: perPage, page: 1, sparkline: false, price_change_percentage: "7d",
+  });
+  return rows.map((r) => ({ id: r.id, name: r.name, market_cap: r.market_cap ?? 0, ath_change_percentage: r.ath_change_percentage ?? null, price_change_percentage_7d_in_currency: r.price_change_percentage_7d_in_currency ?? null }));
+}

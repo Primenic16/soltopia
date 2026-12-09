@@ -81,11 +81,23 @@ export type LiveStep = {
   challenge: LiveChallengeId;
   title: string;
   intro: string;
+  /** Which coin, search or category the challenge looks at (one of LIVE_FOCUS[challenge]). */
+  focus?: string;
 };
 
 /** Real-data challenges the server can build. Add one here + in /api/challenge to use it in any mission. */
-export const LIVE_CHALLENGE_IDS = ["market-pulse", "candle-reader", "trend-spotter", "coin-ranking", "supply-check", "stablecoin-peg", "range-finder", "moving-average", "volatility-check", "global-market", "percent-change"] as const;
+export const LIVE_CHALLENGE_IDS = ["market-pulse", "candle-reader", "trend-spotter", "coin-ranking", "supply-check", "stablecoin-peg", "range-finder", "moving-average", "volatility-check", "global-market", "percent-change", "network-check", "token-address", "exchange-check", "ticker-check", "hype-check", "category-size"] as const;
 export type LiveChallengeId = (typeof LIVE_CHALLENGE_IDS)[number];
+
+/** Allowed focus values per challenge; the first is the default. Only these reach CoinGecko. */
+export const LIVE_FOCUS: Partial<Record<LiveChallengeId, readonly string[]>> = {
+  "network-check": ["usd-coin", "tether"],
+  "token-address": ["usd-coin", "tether"],
+  "exchange-check": ["exchanges", "custody"],
+  "ticker-check": ["pepe", "bonk", "shiba"],
+  "hype-check": ["meme-token", "solana-meme-coins"],
+  "category-size": ["ecosystem", "defi", "nft", "staking"],
+};
 
 export type QuestionStep = ChoiceStep | ChartPickStep;
 export type Step = CardStep | QuestionStep | LiveStep;

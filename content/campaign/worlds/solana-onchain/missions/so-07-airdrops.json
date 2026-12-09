@@ -120,9 +120,10 @@
       "kind": "live",
       "id": "live",
       "phase": "conquer",
-      "challenge": "market-pulse",
-      "title": "What really moved",
-      "intro": "Scams ride on whatever's in the news: check which big coin really moved most today with CoinGecko data."
+      "challenge": "ticker-check",
+      "title": "Real token or copy?",
+      "intro": "A real CoinGecko search for a famous Solana airdrop token: spot the copies.",
+      "focus": "bonk"
     }
   ]
 }

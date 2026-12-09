@@ -124,9 +124,10 @@
       "kind": "live",
       "id": "live",
       "phase": "conquer",
-      "challenge": "market-pulse",
-      "title": "Who's trading most?",
-      "intro": "Real 24h volume from CoinGecko: see which of SOL, BTC and ETH saw the most trading."
+      "challenge": "exchange-check",
+      "title": "Real exchanges, real volume",
+      "intro": "Real exchange data from CoinGecko: who trades the most, and who has been around longest.",
+      "focus": "exchanges"
     }
   ]
 }

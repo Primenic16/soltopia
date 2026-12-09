@@ -124,9 +124,10 @@
       "kind": "live",
       "id": "live",
       "phase": "conquer",
-      "challenge": "supply-check",
-      "title": "Supply check",
-      "intro": "Every token has a supply: read real circulating and maximum supply numbers from CoinGecko."
+      "challenge": "token-address",
+      "title": "Find the real mint",
+      "intro": "USDC's real addresses from CoinGecko, including its Solana mint.",
+      "focus": "usd-coin"
     }
   ]
 }

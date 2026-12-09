@@ -124,9 +124,10 @@
       "kind": "live",
       "id": "live",
       "phase": "conquer",
-      "challenge": "market-pulse",
-      "title": "SOL today",
-      "intro": "Staked or not, SOL's price still moves: check its real 24-hour numbers from CoinGecko."
+      "challenge": "category-size",
+      "title": "Liquid staking in numbers",
+      "intro": "Real category sizes from CoinGecko: how big liquid staking is.",
+      "focus": "staking"
     }
   ]
 }
