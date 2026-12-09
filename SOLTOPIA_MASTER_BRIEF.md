@@ -111,7 +111,7 @@ A **progression-based trading education adventure game** for young adults. It is
 **Sollie is a super roaster (owner, 2026-12-09).** The game opens with Sollie asking you an impossible crypto question. Every answer is wrong. He roasts you for it, says "you suck at crypto", and flies you to Soltopia, a crypto-native island where everyday people each teach you one concept.
 
 - **Roast meter at the start.** Sollie asks your age (18 or older, or under 18) and your roast tolerance on a meter bar: Gentle, Cheeky, Savage. **Savage is 18+ only.** Under-18 players top out at Cheeky, and old saves with no age also get Cheeky until the player ticks "I'm 18 or older" in My Sollie.
-- **Hundreds of roast lines** in `src/content/roasts.ts` (312 at the start, 2026-12-09): right and wrong lines for each level. Rules for every line: roast the answer, never the person's money, looks, body or background; no slurs, swearing or sexual jokes; never a trade call or price prediction. A test checks the count, duplicates and trade-call words. ChatGPT may polish the voice; keep the rules.
+- **Hundreds of roast lines** in `src/content/roasts.ts` (420 on 2026-12-10: 258 of them savage): right and wrong lines for each level. Rules for every line: roast the answer, never the person's money, looks, body or background; no slurs, swearing or sexual jokes; never a trade call or price prediction. A test checks the count, duplicates and trade-call words. ChatGPT may polish the voice; keep the rules.
 
 On the island, **Sollie guides you through 6 mentors**, one per world, to make you crypto native:
 
