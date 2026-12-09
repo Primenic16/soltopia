@@ -248,3 +248,38 @@ a.ui-btn { text-decoration: none; text-align: center; }
   .gamenav__tab { grid-template-columns: 28px 1fr; justify-items: start; align-items: center; gap: 10px; padding: 10px 12px; font-size: 1rem; }
   .gamenav__dot { top: 50%; right: 12px; margin-top: -5px; }
 }
+
+/* ---------- Daily Rival (twilight competitive mode) ---------- */
+.rival { max-width: 720px; margin: 0 auto; display: grid; gap: 14px; }
+.rival__card { display: grid; grid-template-columns: 96px 1fr; gap: 14px; align-items: center; padding: 14px; border-radius: var(--r); background: rgba(255, 255, 255, 0.07); box-shadow: 0 5px 0 rgba(0, 0, 0, 0.35); }
+.rival__portrait { width: 96px; border-radius: 18px; }
+.rival__name { margin: 0; font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; }
+.rival__tag { margin-left: 6px; padding: 2px 8px; border-radius: 99px; background: rgba(255, 255, 255, 0.12); font-family: var(--font-body); font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; vertical-align: middle; }
+.rival__line { margin: 6px 0 0; font-style: italic; color: #e2d6f5; }
+.rival__target { margin: 8px 0 0; }
+.rival__target b { font-size: 1.4rem; color: var(--gold); }
+.rival__done { display: grid; gap: 10px; padding: 14px; border-radius: 14px; background: rgba(20, 241, 149, 0.1); }
+.rival__done p { margin: 0; }
+.rival__facts { margin: 0; padding-left: 18px; display: grid; gap: 4px; color: #cdbbe9; font-size: 0.92rem; }
+.rival .card__source { color: #b3a2cf; }
+.rival--results { text-align: center; justify-items: center; }
+.rival__vs { display: flex; align-items: center; justify-content: center; gap: 18px; width: 100%; }
+.rival__vs > div { display: grid; justify-items: center; gap: 4px; min-width: 110px; padding: 14px; border-radius: 16px; background: rgba(255, 255, 255, 0.08); }
+.rival__vs b { font-family: var(--font-display); font-size: 2rem; }
+.rival__vs i { font-style: normal; font-weight: 800; color: var(--gold); }
+.rival__face { width: 40px; border-radius: 10px; }
+.rival__table { list-style: none; margin: 0; padding: 0; width: 100%; display: grid; gap: 6px; }
+.rival__table li { display: grid; grid-template-columns: 48px 1fr 1fr; gap: 8px; padding: 8px 12px; border-radius: 10px; background: rgba(255, 255, 255, 0.06); font-weight: 700; }
+.rival__table .is-right { color: var(--brand-mint); }
+.rival__table .is-wrong { color: var(--wrong); }
+.rival--results .results__lines, .rival--results .ui-btn { width: 100%; }
+
+/* questions inside twilight screens */
+.play--twilight .mission__phase { color: var(--ink); }
+.play--twilight .card__text { color: #e7dcf7; }
+.play--twilight .question__hint { color: #cdbbe9; }
+.play--twilight .feedback { color: var(--ink); }
+.play--twilight .feedback__source { color: #6b5a82; }
+.play--twilight .ui-progress { background: rgba(255, 255, 255, 0.14); }
+.play--twilight .choice.is-right { background: rgba(20, 241, 149, 0.2); color: #fff; }
+.play--twilight .choice.is-wrong { background: rgba(255, 107, 139, 0.2); color: #fff; }

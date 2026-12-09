@@ -16,11 +16,13 @@ export type LessonState = {
   attempts: Attempt[];
   /** Question ids already re-queued, so each is repeated at most once. */
   requeued: string[];
+  /** Missed questions come back once at the end (lessons). Off for timed/competitive runs. */
+  retry: boolean;
 };
 
-export function start(steps: Step[]): LessonState {
+export function start(steps: Step[], opts: { retry?: boolean } = {}): LessonState {
   if (steps.length === 0) throw new Error("A lesson needs at least one step");
-  return { queue: [...steps], pos: 0, feedback: null, attempts: [], requeued: [] };
+  return { queue: [...steps], pos: 0, feedback: null, attempts: [], requeued: [], retry: opts.retry ?? true };
 }
 
 export const current = (s: LessonState): Step | undefined => s.queue[s.pos];
@@ -41,7 +43,7 @@ export function answer(s: LessonState, given: Answer): LessonState {
 
   let queue = s.queue;
   let requeued = s.requeued;
-  if (!correct && !s.requeued.includes(step.id)) {
+  if (!correct && s.retry && !s.requeued.includes(step.id)) {
     queue = [...s.queue, step];
     requeued = [...s.requeued, step.id];
   }
@@ -77,6 +79,8 @@ export type Score = {
   stars: 1 | 2 | 3;
   /** All real-data (conquer) questions right on the first try */
   conquered: boolean;
+  /** First-try result per question, in the order asked */
+  firstTries: { id: string; correct: boolean }[];
 };
 
 export function score(s: LessonState): Score {
@@ -88,7 +92,7 @@ export function score(s: LessonState): Score {
   const conquerIds = new Set(s.queue.filter((q) => q.phase === "conquer" && q.kind !== "card").map((q) => q.id));
   const conquerFirst = first.filter((a) => conquerIds.has(a.stepId));
   const conquered = conquerFirst.length > 0 && conquerFirst.every((a) => a.correct);
-  return { correct, total, ratio, stars, conquered };
+  return { correct, total, ratio, stars, conquered, firstTries: first.map((a) => ({ id: a.stepId, correct: a.correct })) };
 }
 
 /** 0..1 progress through the queue, for the progress bar. */

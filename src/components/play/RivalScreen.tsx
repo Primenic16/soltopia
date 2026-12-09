@@ -1,0 +1,212 @@
+"use client";
+// Daily Rival: today's real-data questions (same for everyone, built on the
+// server), played against a fictional rival's fixed score for the day.
+import { useCallback, useEffect, useState } from "react";
+import type { QuestionStep } from "@/lib/lesson/types";
+import type { Score } from "@/lib/lesson/engine";
+import type { CampaignIndex } from "@/lib/campaign/types";
+import { rivalTally, type RivalAward } from "@/lib/progression";
+import { progression } from "@/lib/progressionStore";
+import { RIVAL } from "@/content/rival";
+import { ArtSlot, TactileButton } from "@/components/ui";
+import { Hud, PlayShell } from "./PlayShell";
+import { MissionPlayer } from "./MissionPlayer";
+
+type RivalData = { day: string; steps: QuestionStep[]; rivalCorrect: boolean[]; rivalScore: number; window: { from: string; to: string } };
+type Load = { status: "loading" } | { status: "error"; message: string } | { status: "ready"; data: RivalData };
+type View = { kind: "lobby" } | { kind: "playing"; run: number } | { kind: "results"; score: Score; award: RivalAward };
+
+const fmtDay = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString(undefined, { day: "numeric", month: "short" });
+
+export function RivalScreen({ campaign }: { campaign: CampaignIndex }) {
+  const [load, setLoad] = useState<Load>({ status: "loading" });
+  const [view, setView] = useState<View>({ kind: "lobby" });
+
+  const fetchRival = useCallback(async () => {
+    setLoad({ status: "loading" });
+    try {
+      const res = await fetch("/api/rival", { cache: "no-store" });
+      const body = await res.json();
+      if (!res.ok) throw new Error(body?.error ?? "Live data unavailable");
+      setLoad({ status: "ready", data: body as RivalData });
+    } catch (e) {
+      setLoad({ status: "error", message: e instanceof Error ? e.message : "Live data unavailable" });
+    }
+  }, []);
+  useEffect(() => {
+    // Fetch on mount; the effect only kicks off the request.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    void fetchRival();
+  }, [fetchRival]);
+
+  const playing = view.kind === "playing";
+  return (
+    <PlayShell tone="twilight" tab={playing ? undefined : "rival"}>
+      {(p) => {
+        if (playing && load.status === "ready") {
+          const d = load.data;
+          return (
+            <div className="rival-run">
+              <MissionPlayer
+                key={view.run}
+                retry={false}
+                exitLabel="Leave the Daily Rival"
+                mission={{ id: `rival-${d.day}`, world: "rival", kind: "story", title: "Daily Rival", goal: "", steps: d.steps }}
+                roast={p.profile.roast}
+                onExit={() => setView({ kind: "lobby" })}
+                onDone={(score) => setView({ kind: "results", score, award: progression.rival(d.day, score.correct, score.total, d.rivalScore) })}
+              />
+            </div>
+          );
+        }
+
+        const tally = rivalTally(p);
+        const header = <Hud p={p} campaign={campaign} />;
+
+        if (load.status === "loading") {
+          return (
+            <>
+              {header}
+              <section className="rival" aria-busy="true">
+                <p className="territory__eyebrow">Daily Rival</p>
+                <h1 className="territory__title">Fetching today&apos;s market…</h1>
+              </section>
+            </>
+          );
+        }
+        if (load.status === "error") {
+          return (
+            <>
+              {header}
+              <section className="rival">
+                <p className="territory__eyebrow">Daily Rival</p>
+                <h1 className="territory__title">Today&apos;s challenge didn&apos;t load</h1>
+                <div className="live-error" role="alert">
+                  <p>
+                    {load.message} The Daily Rival only uses real market data, so it waits rather than making numbers up.
+                  </p>
+                  <TactileButton onClick={fetchRival}>Try again</TactileButton>
+                </div>
+              </section>
+            </>
+          );
+        }
+
+        const d = load.data;
+        const official = p.rival[d.day];
+
+        if (view.kind === "results") {
+          const { score, award } = view;
+          const you = official ? official.score : score.correct;
+          const outcome = award.counted ? award.outcome : official?.outcome;
+          return (
+            <>
+              {header}
+              <section className="rival rival--results">
+                <p className="territory__eyebrow">Daily Rival · {fmtDay(d.day)}</p>
+                <h1 className="territory__title">{outcome === "win" ? "You beat the rival!" : outcome === "draw" ? "It's a draw" : "The rival wins today"}</h1>
+                <div className="rival__vs">
+                  <div>
+                    <span>You</span>
+                    <b>
+                      {score.correct}/{score.total}
+                    </b>
+                  </div>
+                  <i>vs</i>
+                  <div>
+                    <ArtSlot id={RIVAL.art} className="rival__face" decorative />
+                    <span>{RIVAL.name}</span>
+                    <b>
+                      {d.rivalScore}/{d.steps.length}
+                    </b>
+                  </div>
+                </div>
+                <p className="rival__line">“{outcome ? RIVAL.lines[outcome] : RIVAL.intro}”</p>
+                <ol className="rival__table" aria-label="Question by question">
+                  {d.steps.map((s, i) => {
+                    const mine = score.firstTries.find((f) => f.id === s.id)?.correct;
+                    return (
+                      <li key={s.id}>
+                        <span>Q{i + 1}</span>
+                        <span className={mine ? "is-right" : "is-wrong"}>You {mine ? "✓" : "✗"}</span>
+                        <span className={d.rivalCorrect[i] ? "is-right" : "is-wrong"}>Rival {d.rivalCorrect[i] ? "✓" : "✗"}</span>
+                      </li>
+                    );
+                  })}
+                </ol>
+                {award.counted ? (
+                  <ul className="results__lines">
+                    {award.lines.map((l) => (
+                      <li key={l.label}>
+                        <span>{l.label}</span>
+                        <b>+{l.xp} XP</b>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p className="results__note">Practice run: no XP. Today&apos;s official result stays {you}/{d.steps.length}.</p>
+                )}
+                <p className="results__note">
+                  Record: {tally.wins} won · {tally.losses} lost · {tally.draws} drawn. New questions every day at 00:00 UTC.
+                </p>
+                <TactileButton big tone="ghost" onClick={() => setView({ kind: "lobby" })}>
+                  Done
+                </TactileButton>
+              </section>
+            </>
+          );
+        }
+
+        return (
+          <>
+            {header}
+            <section className="rival">
+              <p className="territory__eyebrow">Daily Rival · {fmtDay(d.day)}</p>
+              <h1 className="territory__title">Beat today&apos;s score</h1>
+              <div className="rival__card">
+                <ArtSlot id={RIVAL.art} className="rival__portrait" alt={`${RIVAL.name} (fictional rival)`} />
+                <div>
+                  <p className="rival__name">
+                    {RIVAL.name} <span className="rival__tag">Fictional rival</span>
+                  </p>
+                  <p className="rival__line">“{RIVAL.intro}”</p>
+                  <p className="rival__target">
+                    Score to beat: <b>{d.rivalScore}</b> of {d.steps.length}
+                  </p>
+                </div>
+              </div>
+              {official ? (
+                <div className="rival__done">
+                  <p>
+                    <b>Today: you {official.score}, rival {official.rivalScore}.</b>{" "}
+                    {official.outcome === "win" ? "You won." : official.outcome === "draw" ? "A draw." : "The rival won."} Come back tomorrow for new questions.
+                  </p>
+                  <TactileButton big tone="ghost" onClick={() => setView({ kind: "playing", run: Date.now() })}>
+                    Practice today&apos;s set (no XP)
+                  </TactileButton>
+                </div>
+              ) : (
+                <TactileButton big tone="mint" onClick={() => setView({ kind: "playing", run: Date.now() })}>
+                  Play today&apos;s challenge
+                </TactileButton>
+              )}
+              <ul className="rival__facts">
+                <li>{d.steps.length} questions from real CoinGecko data: daily candles from {fmtDay(d.window.from)} to {fmtDay(d.window.to)} (UTC).</li>
+                <li>Everyone gets the same questions today. Your first finished run is your official score.</li>
+                <li>
+                  Your record: {tally.wins} won · {tally.losses} lost · {tally.draws} drawn
+                </li>
+              </ul>
+              <p className="card__source">
+                Data powered by{" "}
+                <a href="https://www.coingecko.com" target="_blank" rel="noreferrer">
+                  CoinGecko
+                </a>
+              </p>
+            </section>
+          </>
+        );
+      }}
+    </PlayShell>
+  );
+}

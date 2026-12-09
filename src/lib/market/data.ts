@@ -4,6 +4,7 @@ import "server-only";
 import { cacheLife } from "next/cache";
 import { getMarkets, getOhlcRows, type OhlcDays } from "@/lib/coingecko/client";
 import { toCandles } from "./candles";
+import { buildDailyRival, type RivalSeries } from "./rival";
 
 export async function cachedOhlc(id: string, days: OhlcDays) {
   "use cache";
@@ -18,3 +19,25 @@ export async function cachedMarkets(ids: string[]) {
   const rows = await getMarkets(ids);
   return { rows, fetchedAt: new Date().toISOString() };
 }
+
+/**
+ * Today's Daily Rival, built once per UTC day from the cached 30-day 4-hour
+ * candles. Only days closed before 00:00 UTC are used, so every player gets
+ * the same questions all day.
+ */
+export async function cachedRival(day: string) {
+  "use cache";
+  cacheLife({ stale: 3600, revalidate: 6 * 3600, expire: 2 * 86400 });
+  const series: RivalSeries[] = [];
+  for (const c of RIVAL_COINS) {
+    const { candles, fetchedAt } = await cachedOhlc(c.id, 30);
+    series.push({ coin: c.id, coinName: c.name, candles4h: candles, fetchedAt });
+  }
+  return buildDailyRival(day, series);
+}
+
+export const RIVAL_COINS = [
+  { id: "bitcoin", name: "Bitcoin" },
+  { id: "ethereum", name: "Ethereum" },
+  { id: "solana", name: "Solana" },
+];

@@ -11,8 +11,23 @@ const PHASE_LABEL: Record<Phase, string> = { learn: "Learn", practise: "Practise
 
 type LiveState = { status: "idle" | "loading" | "error"; message?: string };
 
-export function MissionPlayer({ mission, roast, onExit, onDone }: { mission: Mission; roast: RoastLevel; onExit: () => void; onDone: (s: engine.Score) => void }) {
-  const [state, setState] = useState(() => engine.start(mission.steps));
+export function MissionPlayer({
+  mission,
+  roast,
+  onExit,
+  onDone,
+  retry = true,
+  exitLabel = "Leave mission",
+}: {
+  mission: Mission;
+  roast: RoastLevel;
+  onExit: () => void;
+  onDone: (s: engine.Score) => void;
+  /** Bring missed questions back once (lessons). Off for the Daily Rival. */
+  retry?: boolean;
+  exitLabel?: string;
+}) {
+  const [state, setState] = useState(() => engine.start(mission.steps, { retry }));
   const [live, setLive] = useState<LiveState>({ status: "idle" });
   const step = engine.current(state);
 
@@ -47,7 +62,7 @@ export function MissionPlayer({ mission, roast, onExit, onDone }: { mission: Mis
   return (
     <div className="mission" data-phase={step.phase}>
       <header className="mission__top">
-        <TactileButton tone="ghost" onClick={onExit} aria-label="Leave mission" className="mission__close">
+        <TactileButton tone="ghost" onClick={onExit} aria-label={exitLabel} className="mission__close">
           ✕
         </TactileButton>
         <ProgressBar value={engine.progressRatio(state)} label="Mission progress" />
