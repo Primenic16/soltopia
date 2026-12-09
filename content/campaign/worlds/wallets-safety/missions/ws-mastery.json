@@ -1,0 +1,142 @@
+{
+  "id": "ws-mastery",
+  "kind": "mastery",
+  "title": "Wallets and Safety Mastery",
+  "goal": "Show you can keep your crypto safe.",
+  "steps": [
+    {
+      "kind": "card",
+      "id": "c1",
+      "phase": "learn",
+      "title": "Wallets and Safety: the big check",
+      "body": "Everything from this world in one go: wallets, keys, seed phrases, custody, sending, fees, exchanges and scams.",
+      "art": "ws.mastery.card1"
+    },
+    {
+      "kind": "choice",
+      "id": "mq1",
+      "phase": "practise",
+      "prompt": "Which one is safe to share?",
+      "choices": [
+        {
+          "id": "seed",
+          "label": "Your seed phrase"
+        },
+        {
+          "id": "key",
+          "label": "Your private key"
+        },
+        {
+          "id": "address",
+          "label": "Your public address"
+        }
+      ],
+      "answer": "address",
+      "explain": "Your public address is for receiving. The seed phrase and private key give full control."
+    },
+    {
+      "kind": "choice",
+      "id": "mq2",
+      "phase": "practise",
+      "prompt": "A \"support agent\" asks for your 24 words to unlock your wallet. What do you do?",
+      "choices": [
+        {
+          "id": "refuse",
+          "label": "Refuse: real support never asks for them"
+        },
+        {
+          "id": "half",
+          "label": "Send half the words"
+        },
+        {
+          "id": "send",
+          "label": "Send them, they're support"
+        }
+      ],
+      "answer": "refuse",
+      "explain": "No real support team ever asks for your seed phrase."
+    },
+    {
+      "kind": "choice",
+      "id": "mq3",
+      "phase": "practise",
+      "prompt": "You keep coins in an exchange account. What is that?",
+      "choices": [
+        {
+          "id": "self",
+          "label": "Self-custody: you hold the keys"
+        },
+        {
+          "id": "custodial",
+          "label": "Custodial: the exchange holds the keys"
+        },
+        {
+          "id": "offline",
+          "label": "A hardware wallet"
+        }
+      ],
+      "answer": "custodial",
+      "explain": "On an exchange, the company holds the keys: not your keys, not your coins."
+    },
+    {
+      "kind": "choice",
+      "id": "mq4",
+      "phase": "practise",
+      "prompt": "You're about to send, but the network doesn't match the receiving wallet. What do you do?",
+      "choices": [
+        {
+          "id": "send",
+          "label": "Send anyway"
+        },
+        {
+          "id": "stop",
+          "label": "Stop and pick the matching network"
+        },
+        {
+          "id": "fee",
+          "label": "Pay a bigger fee so it arrives"
+        }
+      ],
+      "answer": "stop",
+      "explain": "A network mismatch can lose the funds, and sends usually can't be undone."
+    },
+    {
+      "kind": "choice",
+      "id": "mq5",
+      "phase": "practise",
+      "prompt": "On Solana, network fees are paid in...",
+      "choices": [
+        {
+          "id": "usdc",
+          "label": "USDC"
+        },
+        {
+          "id": "dollars",
+          "label": "Dollars from your bank"
+        },
+        {
+          "id": "sol",
+          "label": "SOL"
+        }
+      ],
+      "answer": "sol",
+      "explain": "Each network's fees are paid in its own coin: SOL on Solana."
+    },
+    {
+      "kind": "live",
+      "id": "live1",
+      "phase": "conquer",
+      "challenge": "market-pulse",
+      "title": "Pulse check",
+      "intro": "Real 24h moves from CoinGecko: the value you're keeping safe changes every day."
+    },
+    {
+      "kind": "live",
+      "id": "live2",
+      "phase": "conquer",
+      "challenge": "volatility-check",
+      "title": "Swing check",
+      "intro": "Real 14-day swings from CoinGecko: big swings are why nobody can promise guaranteed returns."
+    }
+  ]
+}

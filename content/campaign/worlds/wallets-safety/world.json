@@ -1,8 +1,22 @@
 {
   "id": "wallets-safety",
-  "status": "planned",
+  "status": "live",
   "title": "Wallets and Safety",
   "blurb": "Wallets, keys, seed phrases, fees, exchanges, and how to spot a scam.",
-  "missions": [],
-  "mastery": null
+  "art": {
+    "fragment": "atlas.fragment"
+  },
+  "missions": [
+    "ws-01-wallet",
+    "ws-02-address-key",
+    "ws-03-seed-phrase",
+    "ws-04-custody",
+    "ws-05-sending",
+    "ws-06-fees",
+    "ws-07-exchanges",
+    "ws-08-scams",
+    "ws-09-too-good",
+    "ws-10-checklist"
+  ],
+  "mastery": "ws-mastery"
 }

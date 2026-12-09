@@ -1,0 +1,136 @@
+{
+  "id": "ws-06-fees",
+  "kind": "story",
+  "title": "Network fees",
+  "goal": "Explain fees and why Solana's are small.",
+  "steps": [
+    {
+      "kind": "card",
+      "id": "c1",
+      "phase": "learn",
+      "title": "Every network charges a fee",
+      "body": "Every transaction pays a small network fee. It goes to the computers, called validators, that process and record it.",
+      "art": "ws.m6.card1"
+    },
+    {
+      "kind": "card",
+      "id": "c2",
+      "phase": "learn",
+      "title": "Paid in the chain's coin",
+      "body": "Fees are paid in the chain's own coin: SOL on Solana, ETH on Ethereum. Even to send USDC on Solana, you need a little SOL for the fee.",
+      "art": "ws.m6.card2"
+    },
+    {
+      "kind": "card",
+      "id": "c3",
+      "phase": "learn",
+      "title": "Why Solana's fees are small",
+      "body": "Solana is built to handle lots of transactions quickly, so its fees are usually tiny, often a fraction of a cent. On busy networks, fees can rise when demand is high.",
+      "art": "ws.m6.card3"
+    },
+    {
+      "kind": "card",
+      "id": "c4",
+      "phase": "learn",
+      "title": "Check the total",
+      "body": "A fee is a cost, even when it's small. Exchanges may add their own withdrawal fee on top. Check the total before you confirm.",
+      "art": "ws.m6.card4"
+    },
+    {
+      "kind": "choice",
+      "id": "q1",
+      "phase": "practise",
+      "prompt": "Who receives network fees?",
+      "choices": [
+        {
+          "id": "receiver",
+          "label": "The person you're sending to"
+        },
+        {
+          "id": "validators",
+          "label": "The validators that process transactions"
+        },
+        {
+          "id": "bank",
+          "label": "Your bank"
+        }
+      ],
+      "answer": "validators",
+      "explain": "Fees pay the computers that process and record transactions."
+    },
+    {
+      "kind": "choice",
+      "id": "q2",
+      "phase": "practise",
+      "prompt": "You want to send USDC on Solana, but your wallet has zero SOL. What's the problem?",
+      "choices": [
+        {
+          "id": "fee",
+          "label": "There's no SOL to pay the fee"
+        },
+        {
+          "id": "none",
+          "label": "No problem at all"
+        },
+        {
+          "id": "usdc",
+          "label": "USDC can never move on Solana"
+        }
+      ],
+      "answer": "fee",
+      "explain": "Fees on Solana are paid in SOL, even when you send a token like USDC."
+    },
+    {
+      "kind": "choice",
+      "id": "q3",
+      "phase": "practise",
+      "prompt": "A network gets very busy. What can happen to its fees?",
+      "choices": [
+        {
+          "id": "zero",
+          "label": "They drop to zero"
+        },
+        {
+          "id": "dollars",
+          "label": "They switch to being paid in dollars"
+        },
+        {
+          "id": "rise",
+          "label": "They can go up"
+        }
+      ],
+      "answer": "rise",
+      "explain": "When lots of people want space at once, fees can rise."
+    },
+    {
+      "kind": "choice",
+      "id": "q4",
+      "phase": "practise",
+      "prompt": "An exchange shows a withdrawal fee and a network fee. What should you look at?",
+      "choices": [
+        {
+          "id": "network",
+          "label": "Only the network fee"
+        },
+        {
+          "id": "ignore",
+          "label": "Neither, fees don't matter"
+        },
+        {
+          "id": "total",
+          "label": "The total you'll pay"
+        }
+      ],
+      "answer": "total",
+      "explain": "Both fees cost you, so check the total before you confirm."
+    },
+    {
+      "kind": "live",
+      "id": "live",
+      "phase": "conquer",
+      "challenge": "market-pulse",
+      "title": "Fees in real money",
+      "intro": "Real 24h moves from CoinGecko: a fee paid in SOL is worth more or less in dollars as SOL moves."
+    }
+  ]
+}

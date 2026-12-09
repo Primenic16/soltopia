@@ -1,0 +1,277 @@
+{
+  "id": "rc-02-breakouts",
+  "kind": "story",
+  "title": "Breakouts and fakeouts",
+  "goal": "Tell a real break of a level from a false one.",
+  "steps": [
+    {
+      "kind": "card",
+      "id": "c1",
+      "phase": "learn",
+      "title": "The breakout",
+      "body": "A breakout is when price closes beyond support or resistance after a range. It shows the range has ended, at least for now.",
+      "art": "rc.m2.card1",
+      "demo": {
+        "illustration": true,
+        "candles": [
+          [
+            102,
+            108,
+            100,
+            106
+          ],
+          [
+            106,
+            110,
+            103,
+            104
+          ],
+          [
+            104,
+            109,
+            101,
+            107
+          ],
+          [
+            107,
+            110,
+            105,
+            108
+          ],
+          [
+            108,
+            116,
+            107,
+            115
+          ],
+          [
+            115,
+            119,
+            113,
+            118
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "card",
+      "id": "c2",
+      "phase": "learn",
+      "title": "The fakeout",
+      "body": "Sometimes price pokes past a level, then falls straight back inside. That is a fakeout, also called a false breakout.",
+      "art": "rc.m2.card2",
+      "demo": {
+        "illustration": true,
+        "candles": [
+          [
+            102,
+            108,
+            100,
+            106
+          ],
+          [
+            106,
+            110,
+            103,
+            104
+          ],
+          [
+            104,
+            109,
+            101,
+            108
+          ],
+          [
+            108,
+            114,
+            107,
+            107
+          ],
+          [
+            107,
+            108,
+            101,
+            102
+          ],
+          [
+            102,
+            106,
+            100,
+            104
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "card",
+      "id": "c3",
+      "phase": "learn",
+      "title": "Closes beat wicks",
+      "body": "A wick above resistance that closes back inside is weak evidence. A full close above the level says more, which is why many readers wait for the close.",
+      "art": "rc.m2.card3"
+    },
+    {
+      "kind": "card",
+      "id": "c4",
+      "phase": "learn",
+      "title": "Volume, then patience",
+      "body": "A breakout on high trading volume shows many people took part. Even then it can fail. A breakout describes what happened, not what comes next.",
+      "art": "rc.m2.card4"
+    },
+    {
+      "kind": "chart-pick",
+      "id": "q1",
+      "phase": "practise",
+      "prompt": "Practice chart (an illustration). Price ranged under 110. Tap the first candle that closed above 110.",
+      "chart": {
+        "illustration": true,
+        "candles": [
+          [
+            103,
+            109,
+            101,
+            108
+          ],
+          [
+            108,
+            110,
+            104,
+            105
+          ],
+          [
+            105,
+            108,
+            102,
+            107
+          ],
+          [
+            107,
+            110,
+            105,
+            109
+          ],
+          [
+            109,
+            115,
+            108,
+            114
+          ],
+          [
+            114,
+            116,
+            111,
+            112
+          ]
+        ]
+      },
+      "answer": 4,
+      "explain": "The fifth candle closed at 114, above the 110 ceiling. The earlier candles touched 110 at most, then closed below it."
+    },
+    {
+      "kind": "choice",
+      "id": "q2",
+      "phase": "practise",
+      "prompt": "Practice chart (an illustration). The ringed candle went up to 113, then closed at 107, back under 110. What is it?",
+      "choices": [
+        {
+          "id": "breakout",
+          "label": "A confirmed breakout"
+        },
+        {
+          "id": "fakeout",
+          "label": "A possible fakeout"
+        },
+        {
+          "id": "support",
+          "label": "New support"
+        }
+      ],
+      "answer": "fakeout",
+      "explain": "It poked above the level but closed back inside the range, the classic fakeout shape.",
+      "chart": {
+        "illustration": true,
+        "candles": [
+          [
+            103,
+            109,
+            101,
+            107
+          ],
+          [
+            107,
+            110,
+            104,
+            105
+          ],
+          [
+            105,
+            109,
+            103,
+            108
+          ],
+          [
+            108,
+            113,
+            107,
+            107
+          ],
+          [
+            107,
+            108,
+            102,
+            103
+          ]
+        ],
+        "highlight": 3
+      }
+    },
+    {
+      "kind": "choice",
+      "id": "q3",
+      "phase": "practise",
+      "prompt": "Which is stronger evidence of a breakout above resistance?",
+      "choices": [
+        {
+          "id": "wick",
+          "label": "A wick above it that closes back inside"
+        },
+        {
+          "id": "close",
+          "label": "A full close above it"
+        }
+      ],
+      "answer": "close",
+      "explain": "A close above the level shows price held there for the whole period. A wick alone was rejected."
+    },
+    {
+      "kind": "choice",
+      "id": "q4",
+      "phase": "practise",
+      "prompt": "A breakout happened on very high volume. What does that tell you?",
+      "choices": [
+        {
+          "id": "rise",
+          "label": "Price will keep rising"
+        },
+        {
+          "id": "safe",
+          "label": "It can't turn into a fakeout"
+        },
+        {
+          "id": "many",
+          "label": "Many people took part, but it can still fail"
+        }
+      ],
+      "answer": "many",
+      "explain": "Volume adds weight to what happened. It says nothing certain about what happens next."
+    },
+    {
+      "kind": "live",
+      "id": "live",
+      "phase": "conquer",
+      "challenge": "range-finder",
+      "title": "Mark the range",
+      "intro": "Real daily candles from CoinGecko: find the ceiling and floor a breakout would have to escape."
+    }
+  ]
+}

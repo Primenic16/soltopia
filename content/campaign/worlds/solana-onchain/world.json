@@ -1,8 +1,22 @@
 {
   "id": "solana-onchain",
-  "status": "planned",
+  "status": "live",
   "title": "Solana and On-chain",
   "blurb": "Staking, DeFi, DEXs, tokens, memecoin risk, NFTs and on-chain activity.",
-  "missions": [],
-  "mastery": null
+  "art": {
+    "fragment": "atlas.fragment"
+  },
+  "missions": [
+    "so-01-staking",
+    "so-02-defi",
+    "so-03-dex-pools",
+    "so-04-tokens",
+    "so-05-memecoins",
+    "so-06-nfts",
+    "so-07-airdrops",
+    "so-08-onchain",
+    "so-09-ai-agents",
+    "so-10-ecosystem"
+  ],
+  "mastery": "so-mastery"
 }

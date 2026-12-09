@@ -1,0 +1,132 @@
+{
+  "id": "so-03-dex-pools",
+  "kind": "story",
+  "title": "DEXs and liquidity pools",
+  "goal": "Explain how swaps use pools, what liquidity providers do, and what slippage is.",
+  "steps": [
+    {
+      "kind": "card",
+      "id": "c1",
+      "phase": "learn",
+      "title": "A DEX: swap from your wallet",
+      "body": "A decentralised exchange (DEX) lets you swap tokens straight from your wallet. No company holds your funds while you trade.",
+      "art": "so.m3.card1"
+    },
+    {
+      "kind": "card",
+      "id": "c2",
+      "phase": "learn",
+      "title": "Swapping against a pool",
+      "body": "Many DEXs use liquidity pools: a pot of two tokens, like SOL and USDC. You put one token in and take the other out. The price follows the balance of the pot.",
+      "art": "so.m3.card2"
+    },
+    {
+      "kind": "card",
+      "id": "c3",
+      "phase": "learn",
+      "title": "Liquidity providers",
+      "body": "People who add both tokens to a pool are liquidity providers. They earn a share of the swap fees. If prices move a lot, they can end up worse off than just holding: that's impermanent loss.",
+      "art": "so.m3.card3"
+    },
+    {
+      "kind": "card",
+      "id": "c4",
+      "phase": "learn",
+      "title": "Slippage",
+      "body": "A big swap in a small pool moves the price against you. The gap between the price you expected and the price you got is slippage. Your slippage setting caps how much you accept.",
+      "art": "so.m3.card4"
+    },
+    {
+      "kind": "choice",
+      "id": "q1",
+      "phase": "practise",
+      "prompt": "On a DEX, what do you swap against?",
+      "choices": [
+        {
+          "id": "cashier",
+          "label": "A bank cashier"
+        },
+        {
+          "id": "site",
+          "label": "The CoinGecko website"
+        },
+        {
+          "id": "pool",
+          "label": "A liquidity pool of two tokens"
+        }
+      ],
+      "answer": "pool",
+      "explain": "On most DEXs you trade with a pool: put one token in, take the other out."
+    },
+    {
+      "kind": "choice",
+      "id": "q2",
+      "phase": "practise",
+      "prompt": "What do liquidity providers earn?",
+      "choices": [
+        {
+          "id": "fees",
+          "label": "A share of the swap fees"
+        },
+        {
+          "id": "profit",
+          "label": "Guaranteed profit"
+        },
+        {
+          "id": "free",
+          "label": "Free SOL from Solana"
+        }
+      ],
+      "answer": "fees",
+      "explain": "Providers earn fees from swaps, but they also carry risks like impermanent loss."
+    },
+    {
+      "kind": "choice",
+      "id": "q3",
+      "phase": "practise",
+      "prompt": "You make a very big swap in a tiny pool. What is likely?",
+      "choices": [
+        {
+          "id": "none",
+          "label": "No effect on the price"
+        },
+        {
+          "id": "slip",
+          "label": "More slippage: a worse price"
+        }
+      ],
+      "answer": "slip",
+      "explain": "A big swap shifts a small pool's balance a lot, so the price moves against you."
+    },
+    {
+      "kind": "choice",
+      "id": "q4",
+      "phase": "practise",
+      "prompt": "What is impermanent loss, in simple terms?",
+      "choices": [
+        {
+          "id": "seed",
+          "label": "Losing your seed phrase"
+        },
+        {
+          "id": "lp",
+          "label": "A provider ending up worse off than just holding"
+        },
+        {
+          "id": "closed",
+          "label": "The DEX closing for the night"
+        }
+      ],
+      "answer": "lp",
+      "explain": "When prices move, a provider's share of the pool can be worth less than if they'd just held the tokens."
+    },
+    {
+      "kind": "live",
+      "id": "live",
+      "phase": "conquer",
+      "challenge": "market-pulse",
+      "title": "Pool prices, real market",
+      "intro": "Pool prices follow the wider market: see SOL's, BTC's and ETH's real 24-hour moves and volume from CoinGecko."
+    }
+  ]
+}

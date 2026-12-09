@@ -1,0 +1,171 @@
+{
+  "id": "rc-10-chart-checklist",
+  "kind": "story",
+  "title": "Chart checklist",
+  "goal": "Read a chart step by step without trusting a single signal.",
+  "steps": [
+    {
+      "kind": "card",
+      "id": "c1",
+      "phase": "learn",
+      "title": "Trend first",
+      "body": "Start with the big picture. Higher highs and lows, lower ones, or sideways? Then check a longer timeframe too.",
+      "art": "rc.m10.card1"
+    },
+    {
+      "kind": "card",
+      "id": "c2",
+      "phase": "learn",
+      "title": "Levels next",
+      "body": "Mark the support and resistance that price has reacted to before. Note where the latest price sits between them.",
+      "art": "rc.m10.card2"
+    },
+    {
+      "kind": "card",
+      "id": "c3",
+      "phase": "learn",
+      "title": "Volume and timeframe",
+      "body": "Check whether volume was high or low during the move. Say which timeframe you're reading: a 30-minute chart and a daily chart can disagree.",
+      "art": "rc.m10.card3"
+    },
+    {
+      "kind": "card",
+      "id": "c4",
+      "phase": "learn",
+      "title": "No single signal",
+      "body": "One candle, one cross or one RSI number is never enough. Look for several things that agree, and remember: all of it describes the past.",
+      "art": "rc.m10.card4"
+    },
+    {
+      "kind": "choice",
+      "id": "q1",
+      "phase": "practise",
+      "prompt": "What comes first on the chart checklist?",
+      "choices": [
+        {
+          "id": "candle",
+          "label": "The last candle's shape"
+        },
+        {
+          "id": "rsi",
+          "label": "The RSI number"
+        },
+        {
+          "id": "trend",
+          "label": "The trend"
+        }
+      ],
+      "answer": "trend",
+      "explain": "Start with the big picture, then zoom into details."
+    },
+    {
+      "kind": "choice",
+      "id": "q2",
+      "phase": "practise",
+      "prompt": "Practice chart (an illustration). The last candle is a hammer, but the chart shows lower highs and lower lows. What's the careful reading?",
+      "choices": [
+        {
+          "id": "still",
+          "label": "Still a downtrend; one hammer isn't enough"
+        },
+        {
+          "id": "reversed",
+          "label": "The trend has reversed up"
+        },
+        {
+          "id": "cancel",
+          "label": "The hammer cancels the lows"
+        }
+      ],
+      "answer": "still",
+      "explain": "The structure is still down. One candle is one piece of evidence, not a verdict.",
+      "chart": {
+        "illustration": true,
+        "candles": [
+          [
+            120,
+            121,
+            115,
+            116
+          ],
+          [
+            116,
+            118,
+            111,
+            112
+          ],
+          [
+            112,
+            114,
+            107,
+            108
+          ],
+          [
+            108,
+            110,
+            103,
+            104
+          ],
+          [
+            104,
+            105,
+            95,
+            103
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "choice",
+      "id": "q3",
+      "phase": "practise",
+      "prompt": "A daily chart trends up, and a 30-minute chart trends down. Which is right?",
+      "choices": [
+        {
+          "id": "daily",
+          "label": "Only the daily"
+        },
+        {
+          "id": "both",
+          "label": "Both, on different timeframes"
+        },
+        {
+          "id": "neither",
+          "label": "Neither, charts are random"
+        }
+      ],
+      "answer": "both",
+      "explain": "Timeframes can disagree. Always say which one you're reading."
+    },
+    {
+      "kind": "choice",
+      "id": "q4",
+      "phase": "practise",
+      "prompt": "How many signals should a careful chart reader rely on?",
+      "choices": [
+        {
+          "id": "one",
+          "label": "One strong one"
+        },
+        {
+          "id": "none",
+          "label": "None: charts are useless"
+        },
+        {
+          "id": "several",
+          "label": "Several that agree, never one alone"
+        }
+      ],
+      "answer": "several",
+      "explain": "Combine trend, levels, volume and timeframe. Even then, it's a description, not a prediction."
+    },
+    {
+      "kind": "live",
+      "id": "live",
+      "phase": "conquer",
+      "challenge": "trend-spotter",
+      "title": "Checklist step one",
+      "intro": "Real daily candles from CoinGecko, name hidden: start your checklist with the trend."
+    }
+  ]
+}

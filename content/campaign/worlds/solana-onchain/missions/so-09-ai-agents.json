@@ -1,0 +1,132 @@
+{
+  "id": "so-09-ai-agents",
+  "kind": "story",
+  "title": "AI agents and crypto",
+  "goal": "Explain what an AI agent is, how it reads market data, and how to keep it on a short leash.",
+  "steps": [
+    {
+      "kind": "card",
+      "id": "c1",
+      "phase": "learn",
+      "title": "What an AI agent is",
+      "body": "An AI agent is a program that uses an AI model to take steps on its own: read data, decide, and use tools, within the limits you set.",
+      "art": "so.m9.card1"
+    },
+    {
+      "kind": "card",
+      "id": "c2",
+      "phase": "learn",
+      "title": "Agents read market data",
+      "body": "An agent can fetch prices through an API, like CoinGecko's. It reads the same numbers you can, so it's only as good as its data and its instructions.",
+      "art": "so.m9.card2"
+    },
+    {
+      "kind": "card",
+      "id": "c3",
+      "phase": "learn",
+      "title": "Set limits, keep your keys",
+      "body": "Never give an agent your seed phrase or unlimited wallet permission. Use a separate wallet with a small amount, spending limits, and approvals you review.",
+      "art": "so.m9.card3"
+    },
+    {
+      "kind": "card",
+      "id": "c4",
+      "phase": "learn",
+      "title": "Fake AI trading bots",
+      "body": "Scams sell \"AI bots\" that promise guaranteed or daily profits. No bot can promise profit. A promise like that, or a request for your seed phrase, means scam.",
+      "art": "so.m9.card4"
+    },
+    {
+      "kind": "choice",
+      "id": "q1",
+      "phase": "practise",
+      "prompt": "Where can an AI agent get crypto prices?",
+      "choices": [
+        {
+          "id": "guess",
+          "label": "It makes them up"
+        },
+        {
+          "id": "api",
+          "label": "From a data API, like CoinGecko's"
+        },
+        {
+          "id": "seed",
+          "label": "From your seed phrase"
+        }
+      ],
+      "answer": "api",
+      "explain": "Agents read data through APIs, the same numbers you can look up yourself."
+    },
+    {
+      "kind": "choice",
+      "id": "q2",
+      "phase": "practise",
+      "prompt": "An agent's setup page asks for your seed phrase. What do you do?",
+      "choices": [
+        {
+          "id": "give",
+          "label": "Give it: it's only a bot"
+        },
+        {
+          "id": "once",
+          "label": "Share it once, then change it"
+        },
+        {
+          "id": "refuse",
+          "label": "Refuse: never share your seed phrase"
+        }
+      ],
+      "answer": "refuse",
+      "explain": "Your seed phrase controls everything in the wallet. No agent or app should ever get it."
+    },
+    {
+      "kind": "choice",
+      "id": "q3",
+      "phase": "practise",
+      "prompt": "What's a safer way to let an agent act for you?",
+      "choices": [
+        {
+          "id": "limits",
+          "label": "A separate wallet, a small amount and spending limits"
+        },
+        {
+          "id": "main",
+          "label": "Your main wallet with unlimited permission"
+        }
+      ],
+      "answer": "limits",
+      "explain": "Limits cap the damage if the agent makes a mistake or gets tricked."
+    },
+    {
+      "kind": "choice",
+      "id": "q4",
+      "phase": "practise",
+      "prompt": "An ad says: \"Our AI bot guarantees 3% profit every day.\" What is that?",
+      "choices": [
+        {
+          "id": "trust",
+          "label": "Trustworthy, because it's AI"
+        },
+        {
+          "id": "scam",
+          "label": "A scam warning sign"
+        },
+        {
+          "id": "normal",
+          "label": "A normal bot feature"
+        }
+      ],
+      "answer": "scam",
+      "explain": "No bot can guarantee profit. Guaranteed returns are a classic scam promise."
+    },
+    {
+      "kind": "live",
+      "id": "live",
+      "phase": "conquer",
+      "challenge": "trend-spotter",
+      "title": "Read it like an agent",
+      "intro": "An agent reads charts as data: read the same real daily candles yourself and call the trend."
+    }
+  ]
+}

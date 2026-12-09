@@ -1,0 +1,136 @@
+{
+  "id": "rs-07-fear-greed",
+  "kind": "story",
+  "title": "Fear and greed",
+  "goal": "Spot FOMO, panic selling and revenge trading.",
+  "steps": [
+    {
+      "kind": "card",
+      "id": "c1",
+      "phase": "learn",
+      "title": "FOMO",
+      "body": "FOMO is fear of missing out. A price shoots up, everyone talks about it, and you rush in without a plan, after much of the move already happened.",
+      "art": "rs.m7.card1"
+    },
+    {
+      "kind": "card",
+      "id": "c2",
+      "phase": "learn",
+      "title": "Panic selling",
+      "body": "When prices drop fast, fear shouts \"get out now\". Selling in a panic means acting on feelings instead of the plan you made earlier.",
+      "art": "rs.m7.card2"
+    },
+    {
+      "kind": "card",
+      "id": "c3",
+      "phase": "learn",
+      "title": "Revenge trading",
+      "body": "After a loss, wanting to win it back fast leads to bigger, rushed trades. One loss can quickly turn into several.",
+      "art": "rs.m7.card3"
+    },
+    {
+      "kind": "card",
+      "id": "c4",
+      "phase": "learn",
+      "title": "The fix: plan and pause",
+      "body": "Write your plan before you start. When you feel a rush of fear or excitement, stop and wait before doing anything.",
+      "art": "rs.m7.card4"
+    },
+    {
+      "kind": "choice",
+      "id": "q1",
+      "phase": "practise",
+      "prompt": "A coin jumped 40% today and everyone online is excited. You feel you must get in now. What is this?",
+      "choices": [
+        {
+          "id": "dca",
+          "label": "Dollar-cost averaging"
+        },
+        {
+          "id": "fomo",
+          "label": "FOMO"
+        },
+        {
+          "id": "div",
+          "label": "Diversification"
+        }
+      ],
+      "answer": "fomo",
+      "explain": "Rushing in because others are excited is fear of missing out."
+    },
+    {
+      "kind": "choice",
+      "id": "q2",
+      "phase": "practise",
+      "prompt": "You lost $50 and instantly want a bigger trade to win it back. What's this called?",
+      "choices": [
+        {
+          "id": "revenge",
+          "label": "Revenge trading"
+        },
+        {
+          "id": "paper",
+          "label": "Paper trading"
+        },
+        {
+          "id": "dca",
+          "label": "Dollar-cost averaging"
+        }
+      ],
+      "answer": "revenge",
+      "explain": "Chasing a loss with bigger, rushed trades is revenge trading."
+    },
+    {
+      "kind": "choice",
+      "id": "q3",
+      "phase": "practise",
+      "prompt": "Prices fall fast and you want to get out of everything without checking your plan. What's driving you?",
+      "choices": [
+        {
+          "id": "plan",
+          "label": "Your written plan"
+        },
+        {
+          "id": "patience",
+          "label": "Patience"
+        },
+        {
+          "id": "panic",
+          "label": "Fear and panic"
+        }
+      ],
+      "answer": "panic",
+      "explain": "Acting on fear instead of your plan is panic selling."
+    },
+    {
+      "kind": "choice",
+      "id": "q4",
+      "phase": "practise",
+      "prompt": "What's the best first move when you feel strong fear or greed?",
+      "choices": [
+        {
+          "id": "fast",
+          "label": "Act fast before it's too late"
+        },
+        {
+          "id": "double",
+          "label": "Make your trade bigger"
+        },
+        {
+          "id": "pause",
+          "label": "Pause and check your written plan"
+        }
+      ],
+      "answer": "pause",
+      "explain": "A pause lets the feeling pass so your plan, not your mood, decides."
+    },
+    {
+      "kind": "live",
+      "id": "live",
+      "phase": "conquer",
+      "challenge": "percent-change",
+      "title": "Feel the swing",
+      "intro": "Real 7-day changes from CoinGecko: moves like these are what set off fear and greed."
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+{
+  "id": "ws-05-sending",
+  "kind": "story",
+  "title": "Sending crypto",
+  "goal": "Read an address, a network and a confirmation before you send.",
+  "steps": [
+    {
+      "kind": "card",
+      "id": "c1",
+      "phase": "learn",
+      "title": "Copy, paste, check",
+      "body": "Copy and paste an address, never type it. Then check that the first and last few characters match. Some malware swaps addresses you copy.",
+      "art": "ws.m5.card1"
+    },
+    {
+      "kind": "card",
+      "id": "c2",
+      "phase": "learn",
+      "title": "Match the network",
+      "body": "Coins and tokens live on specific chains. Before sending, check the network matches on both sides, for example Solana to Solana. A mismatch can lose the funds.",
+      "art": "ws.m5.card2"
+    },
+    {
+      "kind": "card",
+      "id": "c3",
+      "phase": "learn",
+      "title": "No undo button",
+      "body": "On Solana, a sent transaction usually can't be reversed. If it goes to the wrong address, nobody can pull it back.",
+      "art": "ws.m5.card3"
+    },
+    {
+      "kind": "card",
+      "id": "c4",
+      "phase": "learn",
+      "title": "Test first, then confirm",
+      "body": "For a big amount, send a small test first. Once the transaction is confirmed, you can look it up on a block explorer, a public website that shows the chain.",
+      "art": "ws.m5.card4"
+    },
+    {
+      "kind": "choice",
+      "id": "q1",
+      "phase": "practise",
+      "prompt": "How should you enter someone's address?",
+      "choices": [
+        {
+          "id": "type",
+          "label": "Type it from memory"
+        },
+        {
+          "id": "paste",
+          "label": "Copy and paste it, then check the start and end"
+        },
+        {
+          "id": "guess",
+          "label": "Type the first few characters only"
+        }
+      ],
+      "answer": "paste",
+      "explain": "Pasting avoids typos, and checking the start and end catches swapped addresses."
+    },
+    {
+      "kind": "choice",
+      "id": "q2",
+      "phase": "practise",
+      "prompt": "You sent SOL to the wrong address on Solana. Can it be reversed?",
+      "choices": [
+        {
+          "id": "call",
+          "label": "Yes, Solana support can undo it"
+        },
+        {
+          "id": "wait",
+          "label": "Yes, it undoes itself after 24 hours"
+        },
+        {
+          "id": "no",
+          "label": "Usually not: sends are final"
+        }
+      ],
+      "answer": "no",
+      "explain": "Solana transactions usually can't be reversed, so the checks come before you send."
+    },
+    {
+      "kind": "choice",
+      "id": "q3",
+      "phase": "practise",
+      "prompt": "You're moving USDC from an exchange to your Solana wallet. The exchange's network picker says Ethereum. What do you do?",
+      "choices": [
+        {
+          "id": "send",
+          "label": "Send it: USDC is USDC"
+        },
+        {
+          "id": "switch",
+          "label": "Switch to the Solana network first"
+        },
+        {
+          "id": "any",
+          "label": "Pick any network, they all connect"
+        }
+      ],
+      "answer": "switch",
+      "explain": "The network must match on both sides. A mismatch can lose the funds."
+    },
+    {
+      "kind": "choice",
+      "id": "q4",
+      "phase": "practise",
+      "prompt": "You're sending a large amount to a new address. What's a sensible first step?",
+      "choices": [
+        {
+          "id": "test",
+          "label": "Send a small test amount first"
+        },
+        {
+          "id": "all",
+          "label": "Send everything at once to save time"
+        },
+        {
+          "id": "skip",
+          "label": "Skip the checks if the address looks familiar"
+        }
+      ],
+      "answer": "test",
+      "explain": "A small test proves the address and network are right before the big send."
+    },
+    {
+      "kind": "live",
+      "id": "live",
+      "phase": "conquer",
+      "challenge": "coin-ranking",
+      "title": "Same send, different value",
+      "intro": "Real CoinGecko prices: sending one coin can mean $1 or thousands, so every check counts."
+    }
+  ]
+}

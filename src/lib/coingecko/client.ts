@@ -94,3 +94,18 @@ export async function getMarkets(ids: string[], vsCurrency = "usd"): Promise<Mar
     last_updated: r.last_updated,
   }));
 }
+
+/** The whole crypto market (/global), trimmed to what the lessons use. */
+export type GlobalRow = { totalMarketCapUsd: number; btcDominance: number; ethDominance: number | null; change24h: number | null; activeCryptos: number | null };
+
+export async function getGlobal(): Promise<GlobalRow> {
+  const r = await cgGet<{ data: { total_market_cap?: Record<string, number>; market_cap_percentage?: Record<string, number>; market_cap_change_percentage_24h_usd?: number; active_cryptocurrencies?: number } }>("/global");
+  const d = r.data ?? {};
+  return {
+    totalMarketCapUsd: d.total_market_cap?.usd ?? NaN,
+    btcDominance: d.market_cap_percentage?.btc ?? NaN,
+    ethDominance: d.market_cap_percentage?.eth ?? null,
+    change24h: d.market_cap_change_percentage_24h_usd ?? null,
+    activeCryptos: d.active_cryptocurrencies ?? null,
+  };
+}

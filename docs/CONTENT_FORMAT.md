@@ -117,6 +117,11 @@ The server replaces this step with questions built from **real CoinGecko data**.
 | `coin-ranking` | price and market cap of BTC, ETH, SOL, USDC, USDT | value of 0.01 BTC, biggest market cap, a $1 coin vs a pricier one |
 | `supply-check` | circulating and max supply | share of the 21M Bitcoin already out, which coin has a cap, market cap = price × supply |
 | `stablecoin-peg` | USDC/USDT price and 24h change | is USDC within a cent of $1, which coin is the stablecoin, which moved less |
+| `range-finder` | last 14 complete daily candles of SOL | highest high (resistance), lowest low (support), is the last close near the top or bottom |
+| `moving-average` | 7-day average of daily closes | is price above or below it, is the average rising or falling |
+| `volatility-check` | 14 days of daily ranges for SOL, BTC, ETH | which swings most (only with a clear gap), typical daily swing, widest day |
+| `global-market` | CoinGecko `/global` | Bitcoin dominance over or under half, total market cap, whole market up or down in 24h |
+| `percent-change` | 7 daily closes | 7-day change bucket, hypothetical "$100 became" maths (not advice) |
 
 New challenge types need engineering (ask Claude); once built, any mission can use them by id.
 

@@ -1,0 +1,136 @@
+{
+  "id": "rs-08-paper-trading",
+  "kind": "story",
+  "title": "Paper trading and journaling",
+  "goal": "Practise with pretend money and learn from a trading journal.",
+  "steps": [
+    {
+      "kind": "card",
+      "id": "c1",
+      "phase": "learn",
+      "title": "Paper trading",
+      "body": "Paper trading means practising with pretend money on real prices. You learn how it feels and what goes wrong, without losing anything.",
+      "art": "rs.m8.card1"
+    },
+    {
+      "kind": "card",
+      "id": "c2",
+      "phase": "learn",
+      "title": "Its limits",
+      "body": "Pretend money doesn't scare you like real money. Fees and slippage are easy to forget, so paper results can look better than real ones would.",
+      "art": "rs.m8.card2"
+    },
+    {
+      "kind": "card",
+      "id": "c3",
+      "phase": "learn",
+      "title": "Keep a journal",
+      "body": "For every practice trade, write down why you entered, your stop, how you exited and how you felt. Notes are more honest than memory.",
+      "art": "rs.m8.card3"
+    },
+    {
+      "kind": "card",
+      "id": "c4",
+      "phase": "learn",
+      "title": "Review and learn",
+      "body": "Read your journal regularly. Look for repeated mistakes, like ignoring stops or rushing in. Finding one bad habit is worth more than one win.",
+      "art": "rs.m8.card4"
+    },
+    {
+      "kind": "choice",
+      "id": "q1",
+      "phase": "practise",
+      "prompt": "What is paper trading?",
+      "choices": [
+        {
+          "id": "borrow",
+          "label": "Trading with borrowed money"
+        },
+        {
+          "id": "copy",
+          "label": "Copying someone else's trades"
+        },
+        {
+          "id": "pretend",
+          "label": "Practising with pretend money on real prices"
+        }
+      ],
+      "answer": "pretend",
+      "explain": "Paper trading uses real prices but pretend money, so nothing is lost."
+    },
+    {
+      "kind": "choice",
+      "id": "q2",
+      "phase": "practise",
+      "prompt": "Why can paper results look better than real ones?",
+      "choices": [
+        {
+          "id": "fake",
+          "label": "Paper trading uses fake prices"
+        },
+        {
+          "id": "fear",
+          "label": "Pretend money brings no real fear, and fees get forgotten"
+        },
+        {
+          "id": "closed",
+          "label": "Real markets close at night"
+        }
+      ],
+      "answer": "fear",
+      "explain": "Without real fear, fees or slippage, practice can look easier than the real thing."
+    },
+    {
+      "kind": "choice",
+      "id": "q3",
+      "phase": "practise",
+      "prompt": "Which belongs in a trading journal?",
+      "choices": [
+        {
+          "id": "why",
+          "label": "Why you entered, your stop and how you felt"
+        },
+        {
+          "id": "wins",
+          "label": "Only your wins"
+        },
+        {
+          "id": "nothing",
+          "label": "Nothing: memory is enough"
+        }
+      ],
+      "answer": "why",
+      "explain": "A journal records reasons, plans and feelings, losses included."
+    },
+    {
+      "kind": "choice",
+      "id": "q4",
+      "phase": "practise",
+      "prompt": "Your journal shows you ignored your stop five times. What's the useful lesson?",
+      "choices": [
+        {
+          "id": "pointless",
+          "label": "Stops are pointless"
+        },
+        {
+          "id": "more",
+          "label": "Trade more to make up for it"
+        },
+        {
+          "id": "habit",
+          "label": "It's a repeated habit to fix"
+        }
+      ],
+      "answer": "habit",
+      "explain": "Spotting a repeated mistake is exactly what a journal is for."
+    },
+    {
+      "kind": "live",
+      "id": "live",
+      "phase": "conquer",
+      "challenge": "candle-reader",
+      "title": "Practice on real candles",
+      "intro": "Real 30-minute SOL candles from CoinGecko: the same kind of data you'd read while paper trading."
+    }
+  ]
+}

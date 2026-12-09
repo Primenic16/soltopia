@@ -3,11 +3,22 @@
   "status": "live",
   "title": "Market Fundamentals",
   "blurb": "Why prices move, how to read a candle, and how to spot a trend.",
-  "art": { "diorama": "mf.diorama", "fragment": "atlas.fragment" },
+  "art": {
+    "diorama": "mf.diorama",
+    "fragment": "atlas.fragment"
+  },
   "missions": [
     "mf-01-supply-demand",
     "mf-02-candlesticks",
-    "mf-03-trends"
+    "mf-03-trends",
+    "mf-04-volume",
+    "mf-05-volatility",
+    "mf-06-timeframes",
+    "mf-07-market-cap",
+    "mf-08-liquidity",
+    "mf-09-whole-market",
+    "mf-10-coin-page",
+    "mf-11-buy-sell-profit"
   ],
   "mastery": "mf-mastery"
 }

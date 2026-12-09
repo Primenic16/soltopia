@@ -1,8 +1,22 @@
 {
   "id": "reading-charts",
-  "status": "planned",
+  "status": "live",
   "title": "Reading Charts",
   "blurb": "Support and resistance, breakouts, moving averages and chart patterns that matter.",
-  "missions": [],
-  "mastery": null
+  "art": {
+    "fragment": "atlas.fragment"
+  },
+  "missions": [
+    "rc-01-support-resistance",
+    "rc-02-breakouts",
+    "rc-03-highs-lows",
+    "rc-04-moving-averages",
+    "rc-05-candle-patterns",
+    "rc-06-rsi",
+    "rc-07-bollinger",
+    "rc-08-macd",
+    "rc-09-compare-coins",
+    "rc-10-chart-checklist"
+  ],
+  "mastery": "rc-mastery"
 }

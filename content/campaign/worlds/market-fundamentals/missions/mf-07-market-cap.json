@@ -1,0 +1,136 @@
+{
+  "id": "mf-07-market-cap",
+  "kind": "story",
+  "title": "Market cap in action",
+  "goal": "Compare large and small caps instead of prices.",
+  "steps": [
+    {
+      "kind": "card",
+      "id": "c1",
+      "phase": "learn",
+      "title": "Market cap recap",
+      "body": "Market cap is price times circulating supply. It's the total value of all the coins out there, not the price of one.",
+      "art": "mf.m7.card1"
+    },
+    {
+      "kind": "card",
+      "id": "c2",
+      "phase": "learn",
+      "title": "Price alone misleads",
+      "body": "A coin at $0.01 isn't automatically cheap, and one at $1,000 isn't automatically expensive. A tiny price with a huge supply can still mean a huge market cap.",
+      "art": "mf.m7.card2"
+    },
+    {
+      "kind": "card",
+      "id": "c3",
+      "phase": "learn",
+      "title": "Large caps and small caps",
+      "body": "Large caps like Bitcoin and Ethereum are worth a lot in total and trade busily. Small caps are worth far less and usually swing much more.",
+      "art": "mf.m7.card3"
+    },
+    {
+      "kind": "card",
+      "id": "c4",
+      "phase": "learn",
+      "title": "Moving a big ship",
+      "body": "It takes far more money to move a large cap by 10% than a small cap. That's one reason small caps tend to jump around more.",
+      "art": "mf.m7.card4"
+    },
+    {
+      "kind": "choice",
+      "id": "q1",
+      "phase": "practise",
+      "prompt": "Example: a coin costs $2 and 50 million are in circulation. What's its market cap?",
+      "choices": [
+        {
+          "id": "25m",
+          "label": "$25 million"
+        },
+        {
+          "id": "100m",
+          "label": "$100 million"
+        },
+        {
+          "id": "52m",
+          "label": "$52 million"
+        }
+      ],
+      "answer": "100m",
+      "explain": "Market cap = price × supply = $2 × 50 million = $100 million."
+    },
+    {
+      "kind": "choice",
+      "id": "q2",
+      "phase": "practise",
+      "prompt": "Coin A costs $0.05. Coin B costs $500. Which has the bigger market cap?",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Coin A"
+        },
+        {
+          "id": "b",
+          "label": "Coin B"
+        },
+        {
+          "id": "cant",
+          "label": "Can't tell without the supply"
+        }
+      ],
+      "answer": "cant",
+      "explain": "Price alone isn't enough. Market cap needs price × supply."
+    },
+    {
+      "kind": "choice",
+      "id": "q3",
+      "phase": "practise",
+      "prompt": "Which usually swings more in a day?",
+      "choices": [
+        {
+          "id": "small",
+          "label": "A small cap"
+        },
+        {
+          "id": "large",
+          "label": "A large cap"
+        },
+        {
+          "id": "same",
+          "label": "They always swing the same"
+        }
+      ],
+      "answer": "small",
+      "explain": "Small caps take less money to move, so they usually swing more."
+    },
+    {
+      "kind": "choice",
+      "id": "q4",
+      "phase": "practise",
+      "prompt": "Coin X: price $10, supply 1 million. Coin Y: price $1, supply 100 million. Which is the larger cap?",
+      "choices": [
+        {
+          "id": "equal",
+          "label": "They're equal"
+        },
+        {
+          "id": "x",
+          "label": "Coin X"
+        },
+        {
+          "id": "y",
+          "label": "Coin Y"
+        }
+      ],
+      "answer": "y",
+      "explain": "X is $10 million. Y is $100 million. The cheaper coin is the bigger one."
+    },
+    {
+      "kind": "live",
+      "id": "live",
+      "phase": "conquer",
+      "challenge": "coin-ranking",
+      "title": "Cap Ranking",
+      "intro": "Real prices and market caps for five big coins from CoinGecko: rank them by total value, not by price."
+    }
+  ]
+}

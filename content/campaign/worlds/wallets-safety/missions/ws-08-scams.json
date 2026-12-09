@@ -1,0 +1,132 @@
+{
+  "id": "ws-08-scams",
+  "kind": "story",
+  "title": "Scams 101",
+  "goal": "Spot phishing, fake support and fake giveaways.",
+  "steps": [
+    {
+      "kind": "card",
+      "id": "c1",
+      "phase": "learn",
+      "title": "Phishing: fake look-alikes",
+      "body": "Scammers copy real websites and apps with tiny changes to the address. Use bookmarks or type known addresses yourself. Don't trust links in messages or ads.",
+      "art": "ws.m8.card1"
+    },
+    {
+      "kind": "card",
+      "id": "c2",
+      "phase": "learn",
+      "title": "Fake support",
+      "body": "Scammers pose as support in DMs, comments and chats. Real support doesn't message you first and never asks for your seed phrase or private key.",
+      "art": "ws.m8.card2"
+    },
+    {
+      "kind": "card",
+      "id": "c3",
+      "phase": "learn",
+      "title": "Giveaways that take",
+      "body": "\"Send 1 SOL, get 2 back\" is always a scam. Fake celebrity and project giveaways simply keep whatever you send.",
+      "art": "ws.m8.card3"
+    },
+    {
+      "kind": "card",
+      "id": "c4",
+      "phase": "learn",
+      "title": "Read before you sign",
+      "body": "Connecting your wallet to a site is one step. Signing is another: a bad approval can let a site drain your tokens. Only sign on sites you trust.",
+      "art": "ws.m8.card4"
+    },
+    {
+      "kind": "choice",
+      "id": "q1",
+      "phase": "practise",
+      "prompt": "A \"support\" account messages you first, offering to fix your wallet. What's most likely?",
+      "choices": [
+        {
+          "id": "help",
+          "label": "Real help from the team"
+        },
+        {
+          "id": "scam",
+          "label": "A scam"
+        },
+        {
+          "id": "bonus",
+          "label": "A reward for being a user"
+        }
+      ],
+      "answer": "scam",
+      "explain": "Real support doesn't message you first. This is a classic fake-support scam."
+    },
+    {
+      "kind": "choice",
+      "id": "q2",
+      "phase": "practise",
+      "prompt": "A link in a message opens a site that looks like your wallet's, but the address has one extra letter. What do you do?",
+      "choices": [
+        {
+          "id": "use",
+          "label": "Use it, it looks the same"
+        },
+        {
+          "id": "seed",
+          "label": "Enter your seed phrase to check it's real"
+        },
+        {
+          "id": "leave",
+          "label": "Close it and open the real site from your bookmark"
+        }
+      ],
+      "answer": "leave",
+      "explain": "A tiny change in the address is a sign of phishing. Bookmarks take you to the real site."
+    },
+    {
+      "kind": "choice",
+      "id": "q3",
+      "phase": "practise",
+      "prompt": "\"Send 1 SOL to this address and get 2 SOL back!\" What is this?",
+      "choices": [
+        {
+          "id": "scam",
+          "label": "A scam that keeps what you send"
+        },
+        {
+          "id": "deal",
+          "label": "A lucky deal"
+        },
+        {
+          "id": "fee",
+          "label": "A normal network fee"
+        }
+      ],
+      "answer": "scam",
+      "explain": "Giveaways that ask you to send first always keep the money."
+    },
+    {
+      "kind": "choice",
+      "id": "q4",
+      "phase": "practise",
+      "prompt": "A site you've never used asks you to sign an approval to \"claim a reward\". What's the safe move?",
+      "choices": [
+        {
+          "id": "sign",
+          "label": "Sign it quickly before the reward ends"
+        },
+        {
+          "id": "close",
+          "label": "Don't sign: close the site"
+        }
+      ],
+      "answer": "close",
+      "explain": "A bad approval can let a site drain your tokens. Only sign on sites you trust."
+    },
+    {
+      "kind": "live",
+      "id": "live",
+      "phase": "conquer",
+      "challenge": "volatility-check",
+      "title": "Real swings",
+      "intro": "Real 14-day swings from CoinGecko: prices move a lot, which is why scammers can dangle easy money."
+    }
+  ]
+}

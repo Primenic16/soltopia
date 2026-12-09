@@ -1,0 +1,218 @@
+{
+  "id": "rc-08-macd",
+  "kind": "story",
+  "title": "MACD basics",
+  "goal": "Understand MACD as the gap between a fast and a slow average.",
+  "steps": [
+    {
+      "kind": "card",
+      "id": "c1",
+      "phase": "learn",
+      "title": "Two averages",
+      "body": "MACD, short for Moving Average Convergence Divergence, starts with a fast average of price, usually 12 periods, and a slow one, usually 26 periods.",
+      "art": "rc.m8.card1"
+    },
+    {
+      "kind": "card",
+      "id": "c2",
+      "phase": "learn",
+      "title": "The gap is the line",
+      "body": "The MACD line is the fast average minus the slow one. Above zero, recent prices sit above the longer average. Below zero, the opposite.",
+      "art": "rc.m8.card2"
+    },
+    {
+      "kind": "card",
+      "id": "c3",
+      "phase": "learn",
+      "title": "Signal line and bars",
+      "body": "A signal line, an average of the MACD line itself, is drawn on top. Bars show the gap between the two lines growing or shrinking.",
+      "art": "rc.m8.card3"
+    },
+    {
+      "kind": "card",
+      "id": "c4",
+      "phase": "learn",
+      "title": "Late by design",
+      "body": "MACD is built from averages, so it reacts after price moves. In sideways markets its lines cross back and forth. It describes; it doesn't predict.",
+      "art": "rc.m8.card4",
+      "demo": {
+        "illustration": true,
+        "candles": [
+          [
+            100,
+            103,
+            98,
+            102
+          ],
+          [
+            102,
+            104,
+            99,
+            100
+          ],
+          [
+            100,
+            103,
+            98,
+            102
+          ],
+          [
+            102,
+            104,
+            99,
+            99.5
+          ],
+          [
+            99.5,
+            103,
+            98,
+            102.5
+          ],
+          [
+            102.5,
+            104,
+            99,
+            100
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "choice",
+      "id": "q1",
+      "phase": "practise",
+      "prompt": "The fast average is 105 and the slow average is 100. What is the MACD line?",
+      "choices": [
+        {
+          "id": "minus5",
+          "label": "-5"
+        },
+        {
+          "id": "205",
+          "label": "205"
+        },
+        {
+          "id": "plus5",
+          "label": "+5"
+        }
+      ],
+      "answer": "plus5",
+      "explain": "Fast minus slow: 105 - 100 = +5."
+    },
+    {
+      "kind": "choice",
+      "id": "q2",
+      "phase": "practise",
+      "prompt": "The MACD line is below zero. What does that mean?",
+      "choices": [
+        {
+          "id": "fast",
+          "label": "The fast average is below the slow one"
+        },
+        {
+          "id": "crash",
+          "label": "Price is about to crash"
+        },
+        {
+          "id": "broken",
+          "label": "The coin has no buyers"
+        }
+      ],
+      "answer": "fast",
+      "explain": "Below zero just means recent prices sit under the longer average."
+    },
+    {
+      "kind": "choice",
+      "id": "q3",
+      "phase": "practise",
+      "prompt": "Practice chart (an illustration). In a choppy sideways market like this, what tends to happen to MACD crossings?",
+      "choices": [
+        {
+          "id": "perfect",
+          "label": "They become very reliable"
+        },
+        {
+          "id": "flip",
+          "label": "They flip back and forth often"
+        },
+        {
+          "id": "vanish",
+          "label": "They disappear"
+        }
+      ],
+      "answer": "flip",
+      "explain": "With no trend, the averages keep crossing, so crossings mean little here.",
+      "chart": {
+        "illustration": true,
+        "candles": [
+          [
+            100,
+            103,
+            98,
+            102
+          ],
+          [
+            102,
+            104,
+            99,
+            100
+          ],
+          [
+            100,
+            103,
+            98,
+            102
+          ],
+          [
+            102,
+            104,
+            99,
+            99.5
+          ],
+          [
+            99.5,
+            103,
+            98,
+            102.5
+          ],
+          [
+            102.5,
+            104,
+            99,
+            100
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "choice",
+      "id": "q4",
+      "phase": "practise",
+      "prompt": "Why does MACD always react after price moves?",
+      "choices": [
+        {
+          "id": "averages",
+          "label": "It's built from averages of past prices"
+        },
+        {
+          "id": "delay",
+          "label": "The app adds a delay"
+        },
+        {
+          "id": "volume",
+          "label": "It only uses volume"
+        }
+      ],
+      "answer": "averages",
+      "explain": "Averages lag, and MACD is made of averages."
+    },
+    {
+      "kind": "live",
+      "id": "live",
+      "phase": "conquer",
+      "challenge": "moving-average",
+      "title": "Fast vs slow",
+      "intro": "MACD compares averages. Real daily closes from CoinGecko: where is the latest close against its 7-day average?"
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "id": "rs-01-risk-reward",
+  "kind": "story",
+  "title": "Risk vs reward",
+  "goal": "Weigh what you could lose against what you hope to gain.",
+  "steps": [
+    {
+      "kind": "card",
+      "id": "c1",
+      "phase": "learn",
+      "title": "Every trade has two sides",
+      "body": "Risk is what you could lose. Reward is what you hope to gain. Only the risk can be decided in advance; the reward is never certain.",
+      "art": "rs.m1.card1"
+    },
+    {
+      "kind": "card",
+      "id": "c2",
+      "phase": "learn",
+      "title": "Bigger reward, bigger risk",
+      "body": "Things that could rise a lot can usually fall a lot too. A big possible gain almost always comes with a big possible loss.",
+      "art": "rs.m1.card2"
+    },
+    {
+      "kind": "card",
+      "id": "c3",
+      "phase": "learn",
+      "title": "The risk/reward ratio",
+      "body": "Example: you plan to risk $10 while aiming for $30. That's a 1:3 risk/reward. It's a way to compare plans, not a promise that the $30 will come.",
+      "art": "rs.m1.card3"
+    },
+    {
+      "kind": "card",
+      "id": "c4",
+      "phase": "learn",
+      "title": "Losses are hard to undo",
+      "body": "Example: $100 falls 50% to $50. To get back to $100 it must rise 100%, not 50%. The bigger the loss, the harder the climb back.",
+      "art": "rs.m1.card4"
+    },
+    {
+      "kind": "choice",
+      "id": "q1",
+      "phase": "practise",
+      "prompt": "Example: you plan to risk $20 while aiming for $60. What's the risk/reward?",
+      "choices": [
+        {
+          "id": "1-2",
+          "label": "1:2"
+        },
+        {
+          "id": "1-3",
+          "label": "1:3"
+        },
+        {
+          "id": "3-1",
+          "label": "3:1"
+        }
+      ],
+      "answer": "1-3",
+      "explain": "$60 is three times $20, so it's 1:3: one part risk for three parts hoped-for reward."
+    },
+    {
+      "kind": "choice",
+      "id": "q2",
+      "phase": "practise",
+      "prompt": "A coin could double in a week. What does that usually tell you?",
+      "choices": [
+        {
+          "id": "safe",
+          "label": "It's a safe coin"
+        },
+        {
+          "id": "certain",
+          "label": "It will double"
+        },
+        {
+          "id": "both",
+          "label": "It could also fall a lot"
+        }
+      ],
+      "answer": "both",
+      "explain": "Big possible gains usually come with big possible losses."
+    },
+    {
+      "kind": "choice",
+      "id": "q3",
+      "phase": "practise",
+      "prompt": "Example: $200 falls 50% to $100. What rise gets it back to $200?",
+      "choices": [
+        {
+          "id": "100",
+          "label": "100%"
+        },
+        {
+          "id": "50",
+          "label": "50%"
+        },
+        {
+          "id": "25",
+          "label": "25%"
+        }
+      ],
+      "answer": "100",
+      "explain": "$100 has to double to reach $200, and doubling is a 100% rise."
+    },
+    {
+      "kind": "choice",
+      "id": "q4",
+      "phase": "practise",
+      "prompt": "Does a 1:3 risk/reward mean you will make three times what you risk?",
+      "choices": [
+        {
+          "id": "yes",
+          "label": "Yes, that's the deal"
+        },
+        {
+          "id": "no",
+          "label": "No, it's a plan, not a promise"
+        }
+      ],
+      "answer": "no",
+      "explain": "The ratio compares a plan's possible loss and hoped-for gain. Nothing guarantees the gain."
+    },
+    {
+      "kind": "live",
+      "id": "live",
+      "phase": "conquer",
+      "challenge": "volatility-check",
+      "title": "How big are real swings?",
+      "intro": "Real daily ranges for BTC, ETH and SOL from CoinGecko show how much risk a single day can hold."
+    }
+  ]
+}

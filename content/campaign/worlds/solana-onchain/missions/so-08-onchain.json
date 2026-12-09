@@ -1,0 +1,132 @@
+{
+  "id": "so-08-onchain",
+  "kind": "story",
+  "title": "Reading on-chain activity",
+  "goal": "Use a block explorer to read transactions, holders and whale wallets.",
+  "steps": [
+    {
+      "kind": "card",
+      "id": "c1",
+      "phase": "learn",
+      "title": "The chain is public",
+      "body": "Every Solana transaction is recorded on a public chain. Anyone can look it up with a block explorer, such as Solana Explorer or Solscan. Addresses aren't names, but what they do is visible.",
+      "art": "so.m8.card1"
+    },
+    {
+      "kind": "card",
+      "id": "c2",
+      "phase": "learn",
+      "title": "Reading a transaction",
+      "body": "An explorer shows a transaction's signature, the wallets involved, what moved, the fee, and whether it succeeded or failed.",
+      "art": "so.m8.card2"
+    },
+    {
+      "kind": "card",
+      "id": "c3",
+      "phase": "learn",
+      "title": "Holders",
+      "body": "Look up a token and you can see its biggest holders. If a few wallets hold most of the supply, selling by just one of them could move the price a lot.",
+      "art": "so.m8.card3"
+    },
+    {
+      "kind": "card",
+      "id": "c4",
+      "phase": "learn",
+      "title": "Watching whales",
+      "body": "A whale is a wallet holding a huge amount. A big transfer can mean many things, like moving coins between their own wallets. It's information, not a signal to copy.",
+      "art": "so.m8.card4"
+    },
+    {
+      "kind": "choice",
+      "id": "q1",
+      "phase": "practise",
+      "prompt": "Which tool lets you look up a Solana transaction?",
+      "choices": [
+        {
+          "id": "weather",
+          "label": "A weather app"
+        },
+        {
+          "id": "seed",
+          "label": "Your seed phrase"
+        },
+        {
+          "id": "explorer",
+          "label": "A block explorer like Solscan"
+        }
+      ],
+      "answer": "explorer",
+      "explain": "Block explorers read the public chain and show every transaction."
+    },
+    {
+      "kind": "choice",
+      "id": "q2",
+      "phase": "practise",
+      "prompt": "Three wallets hold most of a token's supply. Why does that matter?",
+      "choices": [
+        {
+          "id": "safe",
+          "label": "It proves the token is safe"
+        },
+        {
+          "id": "dump",
+          "label": "If one sells, the price could fall a lot"
+        },
+        {
+          "id": "nothing",
+          "label": "It doesn't matter at all"
+        }
+      ],
+      "answer": "dump",
+      "explain": "When supply is concentrated, a few holders can move the price hard."
+    },
+    {
+      "kind": "choice",
+      "id": "q3",
+      "phase": "practise",
+      "prompt": "A whale moves a lot of SOL. What do you know for sure?",
+      "choices": [
+        {
+          "id": "up",
+          "label": "The price will go up"
+        },
+        {
+          "id": "crash",
+          "label": "The price will crash"
+        },
+        {
+          "id": "transfer",
+          "label": "A transfer happened; the reason isn't certain"
+        }
+      ],
+      "answer": "transfer",
+      "explain": "The chain shows what moved, not why. Big transfers have many possible reasons."
+    },
+    {
+      "kind": "choice",
+      "id": "q4",
+      "phase": "practise",
+      "prompt": "What can an explorer show about a transaction?",
+      "choices": [
+        {
+          "id": "moved",
+          "label": "What moved and whether it succeeded"
+        },
+        {
+          "id": "seed",
+          "label": "The sender's seed phrase"
+        }
+      ],
+      "answer": "moved",
+      "explain": "Explorers show public transaction details. Seed phrases are never on-chain."
+    },
+    {
+      "kind": "live",
+      "id": "live",
+      "phase": "conquer",
+      "challenge": "global-market",
+      "title": "The whole market",
+      "intro": "An explorer shows one wallet at a time; CoinGecko adds everything up: read the real size of the whole crypto market."
+    }
+  ]
+}

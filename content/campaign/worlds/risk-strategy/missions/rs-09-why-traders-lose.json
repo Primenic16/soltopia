@@ -1,0 +1,140 @@
+{
+  "id": "rs-09-why-traders-lose",
+  "kind": "story",
+  "title": "Why most traders lose",
+  "goal": "Name the common ways traders lose money.",
+  "steps": [
+    {
+      "kind": "card",
+      "id": "c1",
+      "phase": "learn",
+      "title": "Fees add up",
+      "body": "Every trade has costs. Example: a $1,000 account pays $2 per trade and makes 100 trades. That's $200 in fees, 20% of the account, before any wins or losses.",
+      "art": "rs.m9.card1"
+    },
+    {
+      "kind": "card",
+      "id": "c2",
+      "phase": "learn",
+      "title": "Overtrading and no plan",
+      "body": "Trading too often, sometimes just out of boredom, piles up fees and mistakes. Trading without written rules turns every decision into a guess.",
+      "art": "rs.m9.card2"
+    },
+    {
+      "kind": "card",
+      "id": "c3",
+      "phase": "learn",
+      "title": "Leverage and emotions",
+      "body": "Leverage turns small moves into big losses. Fear, greed and revenge trading push people to break their own rules.",
+      "art": "rs.m9.card3"
+    },
+    {
+      "kind": "card",
+      "id": "c4",
+      "phase": "learn",
+      "title": "The odds are tough",
+      "body": "Studies of frequent traders often find that most of them lose money over time. Knowing why is the first step to protecting yourself.",
+      "art": "rs.m9.card4"
+    },
+    {
+      "kind": "choice",
+      "id": "q1",
+      "phase": "practise",
+      "prompt": "Example: you pay $3 per trade and make 50 trades. How much do you pay in fees?",
+      "choices": [
+        {
+          "id": "53",
+          "label": "$53"
+        },
+        {
+          "id": "150",
+          "label": "$150"
+        },
+        {
+          "id": "15",
+          "label": "$15"
+        }
+      ],
+      "answer": "150",
+      "explain": "$3 × 50 = $150."
+    },
+    {
+      "kind": "choice",
+      "id": "q2",
+      "phase": "practise",
+      "prompt": "Which habit piles up fees and mistakes fastest?",
+      "choices": [
+        {
+          "id": "journal",
+          "label": "Keeping a journal"
+        },
+        {
+          "id": "rules",
+          "label": "Having written rules"
+        },
+        {
+          "id": "over",
+          "label": "Overtrading"
+        }
+      ],
+      "answer": "over",
+      "explain": "More trades mean more fees and more chances to make mistakes."
+    },
+    {
+      "kind": "choice",
+      "id": "q3",
+      "phase": "practise",
+      "prompt": "Which is NOT a common reason traders lose?",
+      "choices": [
+        {
+          "id": "plan",
+          "label": "Following a written plan"
+        },
+        {
+          "id": "fees",
+          "label": "Fees"
+        },
+        {
+          "id": "lev",
+          "label": "Leverage"
+        },
+        {
+          "id": "emo",
+          "label": "Emotions"
+        }
+      ],
+      "answer": "plan",
+      "explain": "Fees, leverage and emotions cost traders money. A written plan helps protect against them."
+    },
+    {
+      "kind": "choice",
+      "id": "q4",
+      "phase": "practise",
+      "prompt": "Example: a $500 account pays $50 in fees in a month. What share of the account is that?",
+      "choices": [
+        {
+          "id": "5",
+          "label": "5%"
+        },
+        {
+          "id": "50",
+          "label": "50%"
+        },
+        {
+          "id": "10",
+          "label": "10%"
+        }
+      ],
+      "answer": "10",
+      "explain": "$50 ÷ $500 = 0.10, which is 10%."
+    },
+    {
+      "kind": "live",
+      "id": "live",
+      "phase": "conquer",
+      "challenge": "volatility-check",
+      "title": "Why it's hard",
+      "intro": "Real daily ranges from CoinGecko: with swings this size, small mistakes and leverage get costly fast."
+    }
+  ]
+}

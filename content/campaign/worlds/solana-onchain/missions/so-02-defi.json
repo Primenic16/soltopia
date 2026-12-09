@@ -1,0 +1,132 @@
+{
+  "id": "so-02-defi",
+  "kind": "story",
+  "title": "DeFi basics",
+  "goal": "Explain lending and swapping without a bank, and the risk of smart-contract bugs.",
+  "steps": [
+    {
+      "kind": "card",
+      "id": "c1",
+      "phase": "learn",
+      "title": "Finance without a bank",
+      "body": "DeFi means decentralised finance: lending, borrowing and swapping done by smart contracts on a blockchain, not by a bank.",
+      "art": "so.m2.card1"
+    },
+    {
+      "kind": "card",
+      "id": "c2",
+      "phase": "learn",
+      "title": "Smart contracts do the work",
+      "body": "A smart contract is a program on the chain that follows its code automatically. It's open all day, every day, and anyone with a wallet can use it.",
+      "art": "so.m2.card2"
+    },
+    {
+      "kind": "card",
+      "id": "c3",
+      "phase": "learn",
+      "title": "Lending and borrowing",
+      "body": "Lenders put tokens into a pool and may earn interest. Borrowers lock up collateral worth more than their loan. If the collateral's price falls too far, it can be sold off to repay the loan.",
+      "art": "so.m2.card3"
+    },
+    {
+      "kind": "card",
+      "id": "c4",
+      "phase": "learn",
+      "title": "Code can fail",
+      "body": "If a smart contract has a bug, attackers can drain it, and there's usually no bank to refund you. Audits help, but they aren't a guarantee.",
+      "art": "so.m2.card4"
+    },
+    {
+      "kind": "choice",
+      "id": "q1",
+      "phase": "practise",
+      "prompt": "Who runs a DeFi lending app?",
+      "choices": [
+        {
+          "id": "manager",
+          "label": "A bank manager"
+        },
+        {
+          "id": "gov",
+          "label": "The government"
+        },
+        {
+          "id": "contracts",
+          "label": "Smart contracts on a blockchain"
+        }
+      ],
+      "answer": "contracts",
+      "explain": "DeFi replaces the bank with programs on the chain that follow their code."
+    },
+    {
+      "kind": "choice",
+      "id": "q2",
+      "phase": "practise",
+      "prompt": "Why does a DeFi borrower lock up collateral?",
+      "choices": [
+        {
+          "id": "gift",
+          "label": "As a gift to the app"
+        },
+        {
+          "id": "back",
+          "label": "To back the loan in case it isn't repaid"
+        },
+        {
+          "id": "nft",
+          "label": "To get a free NFT"
+        }
+      ],
+      "answer": "back",
+      "explain": "Collateral protects lenders: if its value drops too far, it's sold off to repay the loan."
+    },
+    {
+      "kind": "choice",
+      "id": "q3",
+      "phase": "practise",
+      "prompt": "A DeFi app is drained through a code bug. Who refunds you?",
+      "choices": [
+        {
+          "id": "nobody",
+          "label": "Usually nobody"
+        },
+        {
+          "id": "bank",
+          "label": "Your bank"
+        },
+        {
+          "id": "solana",
+          "label": "Solana, automatically"
+        }
+      ],
+      "answer": "nobody",
+      "explain": "There's no bank behind DeFi, so losses from a bug usually aren't refunded."
+    },
+    {
+      "kind": "choice",
+      "id": "q4",
+      "phase": "practise",
+      "prompt": "An app says: \"Audited, so 100% safe.\" Is that right?",
+      "choices": [
+        {
+          "id": "yes",
+          "label": "Yes, an audit means no bugs"
+        },
+        {
+          "id": "no",
+          "label": "No: audits help but aren't a guarantee"
+        }
+      ],
+      "answer": "no",
+      "explain": "Audits lower the risk of bugs, but audited contracts have still been hacked."
+    },
+    {
+      "kind": "live",
+      "id": "live",
+      "phase": "conquer",
+      "challenge": "stablecoin-peg",
+      "title": "Stablecoins in DeFi",
+      "intro": "Many DeFi loans and swaps use stablecoins: check with real CoinGecko prices whether they're holding $1 today."
+    }
+  ]
+}

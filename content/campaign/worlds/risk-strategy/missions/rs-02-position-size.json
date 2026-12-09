@@ -1,0 +1,132 @@
+{
+  "id": "rs-02-position-size",
+  "kind": "story",
+  "title": "Position size",
+  "goal": "Risk only a small, fixed share of your money on any one idea.",
+  "steps": [
+    {
+      "kind": "card",
+      "id": "c1",
+      "phase": "learn",
+      "title": "What position size means",
+      "body": "Position size is how much money you put into one idea. It decides how much a single mistake can cost you.",
+      "art": "rs.m2.card1"
+    },
+    {
+      "kind": "card",
+      "id": "c2",
+      "phase": "learn",
+      "title": "A small, fixed share",
+      "body": "Many careful traders limit the risk on any one idea to a small fixed share of their money, such as 1% or 2%. Then no single mistake does much damage.",
+      "art": "rs.m2.card2"
+    },
+    {
+      "kind": "card",
+      "id": "c3",
+      "phase": "learn",
+      "title": "The simple maths",
+      "body": "Example: you have $1,000 and limit risk to 2% per idea. 2% of $1,000 is $1,000 × 0.02 = $20. That's the most you plan to lose on that idea.",
+      "art": "rs.m2.card3"
+    },
+    {
+      "kind": "card",
+      "id": "c4",
+      "phase": "learn",
+      "title": "Why small shares protect you",
+      "body": "Example: ten losses in a row at 2% each still leave you over 80% of your money. At 20% each, only about 11% would be left.",
+      "art": "rs.m2.card4"
+    },
+    {
+      "kind": "choice",
+      "id": "q1",
+      "phase": "practise",
+      "prompt": "Example: you have $500 and limit risk to 1% per idea. What's the most you plan to lose?",
+      "choices": [
+        {
+          "id": "50",
+          "label": "$50"
+        },
+        {
+          "id": "5",
+          "label": "$5"
+        },
+        {
+          "id": "half",
+          "label": "$0.50"
+        }
+      ],
+      "answer": "5",
+      "explain": "1% of $500 is $500 × 0.01 = $5."
+    },
+    {
+      "kind": "choice",
+      "id": "q2",
+      "phase": "practise",
+      "prompt": "Example: you have $2,000 and plan to risk $40 on one idea. What share is that?",
+      "choices": [
+        {
+          "id": "20",
+          "label": "20%"
+        },
+        {
+          "id": "4",
+          "label": "4%"
+        },
+        {
+          "id": "2",
+          "label": "2%"
+        }
+      ],
+      "answer": "2",
+      "explain": "$40 ÷ $2,000 = 0.02, which is 2%."
+    },
+    {
+      "kind": "choice",
+      "id": "q3",
+      "phase": "practise",
+      "prompt": "Why limit risk to a small share per idea?",
+      "choices": [
+        {
+          "id": "damage",
+          "label": "So one mistake can't do much damage"
+        },
+        {
+          "id": "win",
+          "label": "Because small trades always win"
+        },
+        {
+          "id": "fees",
+          "label": "Because it removes all fees"
+        }
+      ],
+      "answer": "damage",
+      "explain": "A small fixed share keeps any single loss small, so you can survive a run of mistakes."
+    },
+    {
+      "kind": "choice",
+      "id": "q4",
+      "phase": "practise",
+      "prompt": "Ten losses in a row. Which leaves you more money?",
+      "choices": [
+        {
+          "id": "20",
+          "label": "Risking 20% each time"
+        },
+        {
+          "id": "2",
+          "label": "Risking 2% each time"
+        }
+      ],
+      "answer": "2",
+      "explain": "At 2% you keep over 80%; at 20% you keep only about 11%."
+    },
+    {
+      "kind": "live",
+      "id": "live",
+      "phase": "conquer",
+      "challenge": "percent-change",
+      "title": "Real moves, real sizes",
+      "intro": "Real 7-day price changes from CoinGecko: see how much a position would have moved in one week."
+    }
+  ]
+}

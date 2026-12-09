@@ -1,0 +1,132 @@
+{
+  "id": "ws-07-exchanges",
+  "kind": "story",
+  "title": "Exchanges: CEX and DEX",
+  "goal": "Explain both kinds of exchange and their trade-offs.",
+  "steps": [
+    {
+      "kind": "card",
+      "id": "c1",
+      "phase": "learn",
+      "title": "CEX: a company in the middle",
+      "body": "A centralised exchange (CEX) is run by a company. You open an account, usually prove who you are, and it holds your coins while they're there.",
+      "art": "ws.m7.card1"
+    },
+    {
+      "kind": "card",
+      "id": "c2",
+      "phase": "learn",
+      "title": "DEX: trading from your wallet",
+      "body": "A decentralised exchange (DEX) is a program on the blockchain. You connect your own wallet and swap tokens directly, keeping your keys.",
+      "art": "ws.m7.card2"
+    },
+    {
+      "kind": "card",
+      "id": "c3",
+      "phase": "learn",
+      "title": "Each has trade-offs",
+      "body": "A CEX is easy and has support, but you trust the company. A DEX gives you control, but mistakes are yours, and anyone can list a token, scams included.",
+      "art": "ws.m7.card3"
+    },
+    {
+      "kind": "card",
+      "id": "c4",
+      "phase": "learn",
+      "title": "Volume shows activity",
+      "body": "Volume is how much was traded in a time period. High volume means lots of trading activity. It doesn't tell you whether a coin is good or safe.",
+      "art": "ws.m7.card4"
+    },
+    {
+      "kind": "choice",
+      "id": "q1",
+      "phase": "practise",
+      "prompt": "Which kind of exchange holds your coins for you?",
+      "choices": [
+        {
+          "id": "dex",
+          "label": "A DEX"
+        },
+        {
+          "id": "cex",
+          "label": "A CEX"
+        }
+      ],
+      "answer": "cex",
+      "explain": "A centralised exchange is custodial: the company holds the keys."
+    },
+    {
+      "kind": "choice",
+      "id": "q2",
+      "phase": "practise",
+      "prompt": "On a DEX, who keeps the keys?",
+      "choices": [
+        {
+          "id": "staff",
+          "label": "The DEX's staff"
+        },
+        {
+          "id": "bank",
+          "label": "A bank"
+        },
+        {
+          "id": "you",
+          "label": "You, in your own wallet"
+        }
+      ],
+      "answer": "you",
+      "explain": "You swap straight from your own wallet, so the keys stay with you."
+    },
+    {
+      "kind": "choice",
+      "id": "q3",
+      "phase": "practise",
+      "prompt": "Why be careful with unknown tokens on a DEX?",
+      "choices": [
+        {
+          "id": "anyone",
+          "label": "Anyone can list a token, scams included"
+        },
+        {
+          "id": "checked",
+          "label": "They're all checked, so no reason"
+        },
+        {
+          "id": "fees",
+          "label": "DEX tokens have no fees"
+        }
+      ],
+      "answer": "anyone",
+      "explain": "DEXs don't vet tokens, so fake and scam tokens can appear next to real ones."
+    },
+    {
+      "kind": "choice",
+      "id": "q4",
+      "phase": "practise",
+      "prompt": "A coin has very high 24h volume. What does that tell you?",
+      "choices": [
+        {
+          "id": "safe",
+          "label": "It's a safe coin"
+        },
+        {
+          "id": "busy",
+          "label": "Lots of trading happened"
+        },
+        {
+          "id": "good",
+          "label": "It's a good project"
+        }
+      ],
+      "answer": "busy",
+      "explain": "Volume measures trading activity, nothing more."
+    },
+    {
+      "kind": "live",
+      "id": "live",
+      "phase": "conquer",
+      "challenge": "market-pulse",
+      "title": "Who's trading most?",
+      "intro": "Real 24h volume from CoinGecko: see which of SOL, BTC and ETH saw the most trading."
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "id": "so-10-ecosystem",
+  "kind": "story",
+  "title": "The Solana ecosystem map",
+  "goal": "Place wallets, DEXs, lending, NFTs, payments and stablecoins on one map.",
+  "steps": [
+    {
+      "kind": "card",
+      "id": "c1",
+      "phase": "learn",
+      "title": "Wallets are the front door",
+      "body": "Wallet apps, such as Phantom or Solflare, hold your keys and connect you to Solana apps. Every app you use asks your wallet to approve what it does.",
+      "art": "so.m10.card1"
+    },
+    {
+      "kind": "card",
+      "id": "c2",
+      "phase": "learn",
+      "title": "Swapping and lending",
+      "body": "DEXs let you swap tokens, and aggregators like Jupiter search many pools for a good route. Lending apps let you lend and borrow.",
+      "art": "so.m10.card2"
+    },
+    {
+      "kind": "card",
+      "id": "c3",
+      "phase": "learn",
+      "title": "Stablecoins power DeFi",
+      "body": "Stablecoins like USDC are the dollars of DeFi. They're used in swaps, loans and payments because their price aims to stay at $1.",
+      "art": "so.m10.card3"
+    },
+    {
+      "kind": "card",
+      "id": "c4",
+      "phase": "learn",
+      "title": "NFTs and payments",
+      "body": "Solana also hosts NFT marketplaces and payment apps, helped by fast confirmations and small fees. Every app adds its own risk, so check it before you connect.",
+      "art": "so.m10.card4"
+    },
+    {
+      "kind": "choice",
+      "id": "q1",
+      "phase": "practise",
+      "prompt": "What connects you to Solana apps?",
+      "choices": [
+        {
+          "id": "search",
+          "label": "A search engine"
+        },
+        {
+          "id": "wallet",
+          "label": "A wallet app"
+        },
+        {
+          "id": "nft",
+          "label": "An NFT"
+        }
+      ],
+      "answer": "wallet",
+      "explain": "Your wallet holds your keys and approves what each app does."
+    },
+    {
+      "kind": "choice",
+      "id": "q2",
+      "phase": "practise",
+      "prompt": "What does a swap aggregator do?",
+      "choices": [
+        {
+          "id": "seed",
+          "label": "Stores your seed phrase"
+        },
+        {
+          "id": "mint",
+          "label": "Mints new NFTs"
+        },
+        {
+          "id": "route",
+          "label": "Searches many pools for a good swap route"
+        }
+      ],
+      "answer": "route",
+      "explain": "Aggregators compare pools so your swap can find a good route."
+    },
+    {
+      "kind": "choice",
+      "id": "q3",
+      "phase": "practise",
+      "prompt": "Why are stablecoins used so much in DeFi?",
+      "choices": [
+        {
+          "id": "steady",
+          "label": "Their price aims to stay at $1"
+        },
+        {
+          "id": "grow",
+          "label": "They're guaranteed to grow"
+        },
+        {
+          "id": "free",
+          "label": "They're free to make for anyone"
+        }
+      ],
+      "answer": "steady",
+      "explain": "A steady price makes stablecoins handy for swaps, loans and payments."
+    },
+    {
+      "kind": "choice",
+      "id": "q4",
+      "phase": "practise",
+      "prompt": "You find a new Solana app. What do you do before connecting your wallet?",
+      "choices": [
+        {
+          "id": "fast",
+          "label": "Connect at once and approve everything"
+        },
+        {
+          "id": "check",
+          "label": "Check it's the real app and read what you sign"
+        }
+      ],
+      "answer": "check",
+      "explain": "Each app adds risk. Checking first and reading each approval keeps you safe."
+    },
+    {
+      "kind": "live",
+      "id": "live",
+      "phase": "conquer",
+      "challenge": "coin-ranking",
+      "title": "The big picture",
+      "intro": "SOL, the stablecoins and the biggest coins side by side: real prices and market caps from CoinGecko."
+    }
+  ]
+}

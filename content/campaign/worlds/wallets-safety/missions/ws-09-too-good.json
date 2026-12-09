@@ -1,0 +1,132 @@
+{
+  "id": "ws-09-too-good",
+  "kind": "story",
+  "title": "Too good to be true",
+  "goal": "Spot rug pulls and pump schemes.",
+  "steps": [
+    {
+      "kind": "card",
+      "id": "c1",
+      "phase": "learn",
+      "title": "No guaranteed returns",
+      "body": "Crypto prices swing up and down. Anyone promising guaranteed or huge fixed returns, like \"double your money in a week\", is lying or doesn't understand the risk.",
+      "art": "ws.m9.card1"
+    },
+    {
+      "kind": "card",
+      "id": "c2",
+      "phase": "learn",
+      "title": "What a rug pull is",
+      "body": "In a rug pull, a team launches a token, attracts buyers, then takes the money and vanishes. Warning signs: an anonymous team, and liquidity that isn't locked, so they can pull it out anytime.",
+      "art": "ws.m9.card2"
+    },
+    {
+      "kind": "card",
+      "id": "c3",
+      "phase": "learn",
+      "title": "Pump and dump",
+      "body": "A group hypes a tiny coin so its price and volume spike suddenly, then sells to the late buyers. A sudden volume spike on a tiny coin is a warning sign.",
+      "art": "ws.m9.card3"
+    },
+    {
+      "kind": "card",
+      "id": "c4",
+      "phase": "learn",
+      "title": "Pressure is a red flag",
+      "body": "\"Buy now before it's too late!\" is a pressure tactic. Honest projects don't need you to rush. If you feel rushed, slow down.",
+      "art": "ws.m9.card4"
+    },
+    {
+      "kind": "choice",
+      "id": "q1",
+      "phase": "practise",
+      "prompt": "A project promises 5% a day, guaranteed. What's the right reaction?",
+      "choices": [
+        {
+          "id": "great",
+          "label": "A great deal"
+        },
+        {
+          "id": "normal",
+          "label": "Normal for crypto"
+        },
+        {
+          "id": "flag",
+          "label": "A red flag: nobody can guarantee returns"
+        }
+      ],
+      "answer": "flag",
+      "explain": "Prices swing both ways, so guaranteed returns are a sign of a scam."
+    },
+    {
+      "kind": "choice",
+      "id": "q2",
+      "phase": "practise",
+      "prompt": "Rug or legit? Anonymous team, liquidity not locked, promises of 100x.",
+      "choices": [
+        {
+          "id": "rug",
+          "label": "Strong rug pull warning signs"
+        },
+        {
+          "id": "legit",
+          "label": "Looks legit"
+        },
+        {
+          "id": "chain",
+          "label": "Can't be a scam, it's on a blockchain"
+        }
+      ],
+      "answer": "rug",
+      "explain": "An anonymous team plus unlocked liquidity means they could take the money and vanish."
+    },
+    {
+      "kind": "choice",
+      "id": "q3",
+      "phase": "practise",
+      "prompt": "Rug or legit? A tiny coin's volume jumps 50 times in an hour while group chats hype it.",
+      "choices": [
+        {
+          "id": "winner",
+          "label": "A sure winner"
+        },
+        {
+          "id": "pump",
+          "label": "A possible pump and dump"
+        },
+        {
+          "id": "stable",
+          "label": "A sign it's a stablecoin"
+        }
+      ],
+      "answer": "pump",
+      "explain": "A sudden volume spike on a tiny coin, plus hype, is a pump-and-dump warning sign."
+    },
+    {
+      "kind": "choice",
+      "id": "q4",
+      "phase": "practise",
+      "prompt": "Rug or legit? A channel says: \"Buy in the next 10 minutes or miss out forever!\"",
+      "choices": [
+        {
+          "id": "good",
+          "label": "A sign it's a good project"
+        },
+        {
+          "id": "pressure",
+          "label": "A pressure tactic: a red flag"
+        }
+      ],
+      "answer": "pressure",
+      "explain": "Rushing you is a pressure tactic. Honest projects don't need it."
+    },
+    {
+      "kind": "live",
+      "id": "live",
+      "phase": "conquer",
+      "challenge": "percent-change",
+      "title": "Real swings, no guarantees",
+      "intro": "Real 7-day changes from CoinGecko: real prices go up and down, so \"guaranteed returns\" can't be true."
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "id": "so-05-memecoins",
+  "kind": "story",
+  "title": "Memecoins and their risks",
+  "goal": "Explain why memecoins are so risky: hype, rug pulls, and most going to zero.",
+  "steps": [
+    {
+      "kind": "card",
+      "id": "c1",
+      "phase": "learn",
+      "title": "Coins built on a joke",
+      "body": "A memecoin is a token based on a meme, a joke or a trend. Most have no product, profits or use behind them: their price runs on attention.",
+      "art": "so.m5.card1"
+    },
+    {
+      "kind": "card",
+      "id": "c2",
+      "phase": "learn",
+      "title": "Hype moves the price",
+      "body": "Memecoin prices can jump or crash in minutes on social posts. The big wins you hear about are rare. The many losers go quiet.",
+      "art": "so.m5.card2"
+    },
+    {
+      "kind": "card",
+      "id": "c3",
+      "phase": "learn",
+      "title": "Rug pulls",
+      "body": "In a rug pull, the creators sell their huge pile or pull the pool's liquidity, and the price collapses. Holders are left with tokens nobody will buy.",
+      "art": "so.m5.card3"
+    },
+    {
+      "kind": "card",
+      "id": "c4",
+      "phase": "learn",
+      "title": "Most go to zero",
+      "body": "Most memecoins end up losing almost all their value. Any money in one is money you could lose completely. This is a lesson in risk, not a tip.",
+      "art": "so.m5.card4"
+    },
+    {
+      "kind": "choice",
+      "id": "q1",
+      "phase": "practise",
+      "prompt": "What usually drives a memecoin's price?",
+      "choices": [
+        {
+          "id": "gov",
+          "label": "A government guarantee"
+        },
+        {
+          "id": "profits",
+          "label": "Company profits"
+        },
+        {
+          "id": "hype",
+          "label": "Attention and hype"
+        }
+      ],
+      "answer": "hype",
+      "explain": "Most memecoins have nothing behind them except attention, so hype moves the price."
+    },
+    {
+      "kind": "choice",
+      "id": "q2",
+      "phase": "practise",
+      "prompt": "The creators pull the pool's liquidity and the price crashes. What is that called?",
+      "choices": [
+        {
+          "id": "rug",
+          "label": "A rug pull"
+        },
+        {
+          "id": "stake",
+          "label": "Staking"
+        },
+        {
+          "id": "airdrop",
+          "label": "An airdrop"
+        }
+      ],
+      "answer": "rug",
+      "explain": "Pulling liquidity or dumping a big pile on holders is a rug pull."
+    },
+    {
+      "kind": "choice",
+      "id": "q3",
+      "phase": "practise",
+      "prompt": "A friend says: \"This memecoin can't lose.\" What's true?",
+      "choices": [
+        {
+          "id": "safe",
+          "label": "Memecoins are safe bets"
+        },
+        {
+          "id": "zero",
+          "label": "Most memecoins lose almost all their value"
+        }
+      ],
+      "answer": "zero",
+      "explain": "Nothing is a sure thing, and memecoins are among the riskiest tokens."
+    },
+    {
+      "kind": "choice",
+      "id": "q4",
+      "phase": "practise",
+      "prompt": "Why do you mostly hear about memecoin winners?",
+      "choices": [
+        {
+          "id": "none",
+          "label": "Because there are no losers"
+        },
+        {
+          "id": "quiet",
+          "label": "The many losers go quiet, so rare winners stand out"
+        },
+        {
+          "id": "law",
+          "label": "Losing is not allowed"
+        }
+      ],
+      "answer": "quiet",
+      "explain": "You only hear the success stories, which makes winning look far more common than it is."
+    },
+    {
+      "kind": "live",
+      "id": "live",
+      "phase": "conquer",
+      "challenge": "volatility-check",
+      "title": "How jumpy is jumpy?",
+      "intro": "See how much big coins really swing in a typical day from CoinGecko data; memecoins often swing far more."
+    }
+  ]
+}

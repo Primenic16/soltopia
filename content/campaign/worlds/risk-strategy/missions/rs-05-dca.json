@@ -1,0 +1,132 @@
+{
+  "id": "rs-05-dca",
+  "kind": "story",
+  "title": "Dollar-cost averaging",
+  "goal": "Explain DCA as a method and work out an average price.",
+  "steps": [
+    {
+      "kind": "card",
+      "id": "c1",
+      "phase": "learn",
+      "title": "Same amount, regular times",
+      "body": "Dollar-cost averaging (DCA) means putting in the same amount at regular times, like $50 each week, whatever the price.",
+      "art": "rs.m5.card1"
+    },
+    {
+      "kind": "card",
+      "id": "c2",
+      "phase": "learn",
+      "title": "More units when cheaper",
+      "body": "A fixed amount gets more units when the price is low and fewer when it's high. Example: $100 gets 10 units at $10, or 5 units at $20.",
+      "art": "rs.m5.card2"
+    },
+    {
+      "kind": "card",
+      "id": "c3",
+      "phase": "learn",
+      "title": "Working out the average",
+      "body": "Example: $100 at $10 gets 10 units; $100 at $20 gets 5. That's $200 for 15 units, about $13.33 each, not $15.",
+      "art": "rs.m5.card3"
+    },
+    {
+      "kind": "card",
+      "id": "c4",
+      "phase": "learn",
+      "title": "A method, not a promise",
+      "body": "DCA takes away the stress of picking one moment. It doesn't stop losses: if the price keeps falling, everything you put in loses value.",
+      "art": "rs.m5.card4"
+    },
+    {
+      "kind": "choice",
+      "id": "q1",
+      "phase": "practise",
+      "prompt": "What is dollar-cost averaging?",
+      "choices": [
+        {
+          "id": "feel",
+          "label": "Everything at once when it feels right"
+        },
+        {
+          "id": "rising",
+          "label": "Putting money in only when the price is rising"
+        },
+        {
+          "id": "regular",
+          "label": "The same amount at regular times"
+        }
+      ],
+      "answer": "regular",
+      "explain": "DCA is a fixed amount on a fixed schedule, whatever the price."
+    },
+    {
+      "kind": "choice",
+      "id": "q2",
+      "phase": "practise",
+      "prompt": "Example: you put in $60 when the price is $20. How many units do you get?",
+      "choices": [
+        {
+          "id": "3",
+          "label": "3"
+        },
+        {
+          "id": "20",
+          "label": "20"
+        },
+        {
+          "id": "1200",
+          "label": "1,200"
+        }
+      ],
+      "answer": "3",
+      "explain": "$60 ÷ $20 = 3 units."
+    },
+    {
+      "kind": "choice",
+      "id": "q3",
+      "phase": "practise",
+      "prompt": "Example: $100 at $5, then $100 at $20. What's your average price per unit?",
+      "choices": [
+        {
+          "id": "12.5",
+          "label": "$12.50"
+        },
+        {
+          "id": "8",
+          "label": "$8"
+        },
+        {
+          "id": "25",
+          "label": "$25"
+        }
+      ],
+      "answer": "8",
+      "explain": "$100 ÷ $5 = 20 units and $100 ÷ $20 = 5 units. $200 ÷ 25 units = $8 each."
+    },
+    {
+      "kind": "choice",
+      "id": "q4",
+      "phase": "practise",
+      "prompt": "Does DCA guarantee a profit?",
+      "choices": [
+        {
+          "id": "no",
+          "label": "No: if the price keeps falling you still lose"
+        },
+        {
+          "id": "yes",
+          "label": "Yes, if you wait long enough"
+        }
+      ],
+      "answer": "no",
+      "explain": "DCA is a way to spread out timing. It can't stop a falling price from causing losses."
+    },
+    {
+      "kind": "live",
+      "id": "live",
+      "phase": "conquer",
+      "challenge": "percent-change",
+      "title": "Then versus now",
+      "intro": "Real 7-day price changes from CoinGecko: work out what money put in a week ago would be worth now."
+    }
+  ]
+}

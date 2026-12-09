@@ -2,7 +2,7 @@ import "server-only";
 // Cached CoinGecko reads. All players share one upstream call per cache window,
 // which keeps us far under the rate limit (keyless: about 5 calls a minute).
 import { cacheLife } from "next/cache";
-import { getMarkets, getOhlcRows, type OhlcDays } from "@/lib/coingecko/client";
+import { getGlobal, getMarkets, getOhlcRows, type OhlcDays } from "@/lib/coingecko/client";
 import { toCandles } from "./candles";
 import { buildDailyRival, type RivalSeries } from "./rival";
 
@@ -18,6 +18,13 @@ export async function cachedMarkets(ids: string[]) {
   cacheLife({ stale: 60, revalidate: 120, expire: 600 });
   const rows = await getMarkets(ids);
   return { rows, fetchedAt: new Date().toISOString() };
+}
+
+export async function cachedGlobal() {
+  "use cache";
+  cacheLife({ stale: 120, revalidate: 300, expire: 900 });
+  const global = await getGlobal();
+  return { global, fetchedAt: new Date().toISOString() };
 }
 
 /**

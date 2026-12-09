@@ -1,0 +1,132 @@
+{
+  "id": "rs-04-diversification",
+  "kind": "story",
+  "title": "Diversification and its limits",
+  "goal": "Explain spreading risk, and why crypto coins often move together.",
+  "steps": [
+    {
+      "kind": "card",
+      "id": "c1",
+      "phase": "learn",
+      "title": "Not all eggs in one basket",
+      "body": "Diversification means spreading money across different things, so one bad result doesn't sink everything.",
+      "art": "rs.m4.card1"
+    },
+    {
+      "kind": "card",
+      "id": "c2",
+      "phase": "learn",
+      "title": "It only helps if they differ",
+      "body": "Spreading only helps when things don't all move the same way. Ten things that rise and fall together act like one.",
+      "art": "rs.m4.card2"
+    },
+    {
+      "kind": "card",
+      "id": "c3",
+      "phase": "learn",
+      "title": "Crypto often moves together",
+      "body": "Many coins tend to follow Bitcoin's lead. On a bad day for the crypto market, most coins often fall at the same time.",
+      "art": "rs.m4.card3"
+    },
+    {
+      "kind": "card",
+      "id": "c4",
+      "phase": "learn",
+      "title": "Many coins isn't safety",
+      "body": "Holding five coins can feel safe, but if they all drop together you lose on all five. Diversification reduces risk; it never removes it.",
+      "art": "rs.m4.card4"
+    },
+    {
+      "kind": "choice",
+      "id": "q1",
+      "phase": "practise",
+      "prompt": "What does diversification mean?",
+      "choices": [
+        {
+          "id": "one",
+          "label": "Putting everything in one coin"
+        },
+        {
+          "id": "spread",
+          "label": "Spreading money across different things"
+        },
+        {
+          "id": "often",
+          "label": "Trading more often"
+        }
+      ],
+      "answer": "spread",
+      "explain": "Diversification is spreading money so one bad result doesn't sink everything."
+    },
+    {
+      "kind": "choice",
+      "id": "q2",
+      "phase": "practise",
+      "prompt": "You hold 10 coins that all move with Bitcoin. How diversified are you?",
+      "choices": [
+        {
+          "id": "little",
+          "label": "Not much: they act like one"
+        },
+        {
+          "id": "very",
+          "label": "Very: it's 10 coins"
+        }
+      ],
+      "answer": "little",
+      "explain": "Spreading only helps when things move differently. Ten coins moving together behave like one."
+    },
+    {
+      "kind": "choice",
+      "id": "q3",
+      "phase": "practise",
+      "prompt": "On a bad day for the whole crypto market, what often happens?",
+      "choices": [
+        {
+          "id": "random",
+          "label": "Each coin moves at random"
+        },
+        {
+          "id": "small",
+          "label": "Small coins always rise"
+        },
+        {
+          "id": "together",
+          "label": "Most coins fall together"
+        }
+      ],
+      "answer": "together",
+      "explain": "Many coins follow Bitcoin, so they often fall at the same time."
+    },
+    {
+      "kind": "choice",
+      "id": "q4",
+      "phase": "practise",
+      "prompt": "Diversification...",
+      "choices": [
+        {
+          "id": "reduces",
+          "label": "Reduces risk but never removes it"
+        },
+        {
+          "id": "removes",
+          "label": "Removes all risk"
+        },
+        {
+          "id": "profit",
+          "label": "Guarantees a profit"
+        }
+      ],
+      "answer": "reduces",
+      "explain": "Spreading money lowers risk; nothing makes it disappear."
+    },
+    {
+      "kind": "live",
+      "id": "live",
+      "phase": "conquer",
+      "challenge": "market-pulse",
+      "title": "Do they move together?",
+      "intro": "Real 24-hour moves for SOL, BTC and ETH from CoinGecko: did they move the same way today?"
+    }
+  ]
+}

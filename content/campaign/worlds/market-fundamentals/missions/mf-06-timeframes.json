@@ -1,0 +1,218 @@
+{
+  "id": "mf-06-timeframes",
+  "kind": "story",
+  "title": "Timeframes",
+  "goal": "Read the same coin on 4-hour and daily candles.",
+  "steps": [
+    {
+      "kind": "card",
+      "id": "c1",
+      "phase": "learn",
+      "title": "One coin, many zooms",
+      "body": "A candle can cover any time slot: 30 minutes, 4 hours, a day or a week. That slot is the chart's timeframe.",
+      "art": "mf.m6.card1"
+    },
+    {
+      "kind": "card",
+      "id": "c2",
+      "phase": "learn",
+      "title": "Small candles build big ones",
+      "body": "Six 4-hour candles make one daily candle. The day opens at the first open and closes at the last close. Its high and low are the extremes of all six.",
+      "art": "mf.m6.card2",
+      "demo": {
+        "illustration": true,
+        "candles": [
+          [
+            100,
+            104,
+            98,
+            102
+          ],
+          [
+            102,
+            106,
+            101,
+            105
+          ],
+          [
+            105,
+            109,
+            103,
+            108
+          ],
+          [
+            108,
+            110,
+            104,
+            106
+          ],
+          [
+            106,
+            107,
+            99,
+            101
+          ],
+          [
+            101,
+            105,
+            100,
+            104
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "card",
+      "id": "c3",
+      "phase": "learn",
+      "title": "Small frames are noisy",
+      "body": "Short timeframes show every wiggle. Longer timeframes smooth the wiggles out and show the main direction.",
+      "art": "mf.m6.card3"
+    },
+    {
+      "kind": "card",
+      "id": "c4",
+      "phase": "learn",
+      "title": "Check two timeframes",
+      "body": "A coin can look like it's falling on the 4-hour chart while the daily chart still trends up. Read both, and always say which one you mean.",
+      "art": "mf.m6.card4"
+    },
+    {
+      "kind": "choice",
+      "id": "q1",
+      "phase": "practise",
+      "prompt": "How many 4-hour candles make one daily candle?",
+      "choices": [
+        {
+          "id": "6",
+          "label": "6"
+        },
+        {
+          "id": "4",
+          "label": "4"
+        },
+        {
+          "id": "24",
+          "label": "24"
+        }
+      ],
+      "answer": "6",
+      "explain": "A day has 24 hours. 24 ÷ 4 = 6 candles."
+    },
+    {
+      "kind": "choice",
+      "id": "q2",
+      "phase": "practise",
+      "prompt": "Practice chart (an illustration). These six 4-hour candles make one day. What is that day's high?",
+      "choices": [
+        {
+          "id": "104",
+          "label": "104"
+        },
+        {
+          "id": "106",
+          "label": "106"
+        },
+        {
+          "id": "110",
+          "label": "110"
+        }
+      ],
+      "answer": "110",
+      "explain": "The daily high is the highest point of all six candles: the fourth candle reached 110.",
+      "chart": {
+        "illustration": true,
+        "candles": [
+          [
+            100,
+            104,
+            98,
+            102
+          ],
+          [
+            102,
+            106,
+            101,
+            105
+          ],
+          [
+            105,
+            109,
+            103,
+            108
+          ],
+          [
+            108,
+            110,
+            104,
+            106
+          ],
+          [
+            106,
+            107,
+            99,
+            101
+          ],
+          [
+            101,
+            105,
+            100,
+            104
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "choice",
+      "id": "q3",
+      "phase": "practise",
+      "prompt": "The 30-minute chart is all over the place. Where do you look for the main direction?",
+      "choices": [
+        {
+          "id": "next",
+          "label": "The next 30-minute candle"
+        },
+        {
+          "id": "longer",
+          "label": "A longer timeframe, like daily"
+        },
+        {
+          "id": "1m",
+          "label": "A 1-minute chart"
+        }
+      ],
+      "answer": "longer",
+      "explain": "Longer timeframes smooth out the noise and show the main direction."
+    },
+    {
+      "kind": "choice",
+      "id": "q4",
+      "phase": "practise",
+      "prompt": "You say SOL is going up; a friend says it's going down. How could you both be right?",
+      "choices": [
+        {
+          "id": "lying",
+          "label": "One of you is lying"
+        },
+        {
+          "id": "random",
+          "label": "Charts are random"
+        },
+        {
+          "id": "frames",
+          "label": "You're reading different timeframes"
+        }
+      ],
+      "answer": "frames",
+      "explain": "The same coin can trend one way on a daily chart and the other way on a short one."
+    },
+    {
+      "kind": "live",
+      "id": "live",
+      "phase": "conquer",
+      "challenge": "trend-spotter",
+      "title": "Daily Trend",
+      "intro": "About 29 real daily candles from CoinGecko, built from 4-hour data and with the coin hidden: call the daily trend."
+    }
+  ]
+}

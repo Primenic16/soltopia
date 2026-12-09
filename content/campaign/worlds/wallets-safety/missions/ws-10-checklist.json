@@ -1,0 +1,136 @@
+{
+  "id": "ws-10-checklist",
+  "kind": "story",
+  "title": "Your safety checklist",
+  "goal": "Apply the full safety checklist.",
+  "steps": [
+    {
+      "kind": "card",
+      "id": "c1",
+      "phase": "learn",
+      "title": "Guard the secrets",
+      "body": "Your seed phrase and private key: never share them, never type them into a website or chat. Keep the seed phrase offline.",
+      "art": "ws.m10.card1"
+    },
+    {
+      "kind": "card",
+      "id": "c2",
+      "phase": "learn",
+      "title": "Check before you send",
+      "body": "Paste the address and check its start and end. Check the network matches. Keep a little SOL for fees. Sends usually can't be undone.",
+      "art": "ws.m10.card2"
+    },
+    {
+      "kind": "card",
+      "id": "c3",
+      "phase": "learn",
+      "title": "Know who holds the keys",
+      "body": "On an exchange, the company holds them. In self-custody, you do. Many people keep a small everyday hot wallet and store the rest offline.",
+      "art": "ws.m10.card3"
+    },
+    {
+      "kind": "card",
+      "id": "c4",
+      "phase": "learn",
+      "title": "Slow down with offers",
+      "body": "Ignore DMs from \"support\", unknown links and giveaways. Guaranteed returns and pressure to buy fast are red flags. When in doubt, don't click.",
+      "art": "ws.m10.card4"
+    },
+    {
+      "kind": "choice",
+      "id": "q1",
+      "phase": "practise",
+      "prompt": "Which checks belong before every send?",
+      "choices": [
+        {
+          "id": "amount",
+          "label": "Only the amount"
+        },
+        {
+          "id": "none",
+          "label": "None, sends can be undone"
+        },
+        {
+          "id": "checks",
+          "label": "The address's start and end, and the network"
+        }
+      ],
+      "answer": "checks",
+      "explain": "The address and network must be right, because sends usually can't be undone."
+    },
+    {
+      "kind": "choice",
+      "id": "q2",
+      "phase": "practise",
+      "prompt": "Where should your seed phrase live?",
+      "choices": [
+        {
+          "id": "offline",
+          "label": "Written down and stored offline"
+        },
+        {
+          "id": "chat",
+          "label": "In a chat with a friend, just in case"
+        },
+        {
+          "id": "email",
+          "label": "In your email drafts"
+        }
+      ],
+      "answer": "offline",
+      "explain": "Offline storage keeps it away from hackers and leaks."
+    },
+    {
+      "kind": "choice",
+      "id": "q3",
+      "phase": "practise",
+      "prompt": "Someone in a chat offers a guaranteed 20% a week if you send them USDC. What does the checklist say?",
+      "choices": [
+        {
+          "id": "test",
+          "label": "Send a little to test it"
+        },
+        {
+          "id": "walk",
+          "label": "Walk away: guaranteed returns are a red flag"
+        },
+        {
+          "id": "proof",
+          "label": "Ask for screenshots as proof"
+        }
+      ],
+      "answer": "walk",
+      "explain": "Guaranteed returns are a red flag, and screenshots are easy to fake."
+    },
+    {
+      "kind": "choice",
+      "id": "q4",
+      "phase": "practise",
+      "prompt": "You want to send USDC on Solana. What else does your wallet need?",
+      "choices": [
+        {
+          "id": "seed2",
+          "label": "A second seed phrase"
+        },
+        {
+          "id": "nothing",
+          "label": "Nothing else"
+        },
+        {
+          "id": "sol",
+          "label": "A little SOL for the fee"
+        }
+      ],
+      "answer": "sol",
+      "explain": "Solana fees are paid in SOL, even when you send USDC."
+    },
+    {
+      "kind": "live",
+      "id": "live",
+      "phase": "conquer",
+      "challenge": "stablecoin-peg",
+      "title": "Check your stablecoins",
+      "intro": "Real stablecoin prices from CoinGecko: even \"stable\" coins in your wallet are worth checking."
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "id": "so-07-airdrops",
+  "kind": "story",
+  "title": "Airdrops and airdrop scams",
+  "goal": "Tell a real airdrop from a scam and never sign a transaction you don't understand.",
+  "steps": [
+    {
+      "kind": "card",
+      "id": "c1",
+      "phase": "learn",
+      "title": "Free tokens, sometimes real",
+      "body": "An airdrop is when a project sends tokens to many wallets, often to reward early users. Some real projects do this.",
+      "art": "so.m7.card1"
+    },
+    {
+      "kind": "card",
+      "id": "c2",
+      "phase": "learn",
+      "title": "Tokens you didn't ask for",
+      "body": "Anyone can send any token to your wallet address. A strange token showing up doesn't mean it's real or worth anything. Often it's bait: leave it alone.",
+      "art": "so.m7.card2"
+    },
+    {
+      "kind": "card",
+      "id": "c3",
+      "phase": "learn",
+      "title": "The malicious link",
+      "body": "Scam airdrops say \"claim your reward\" and send you to a website. That site asks you to sign a transaction that can drain your wallet.",
+      "art": "so.m7.card3"
+    },
+    {
+      "kind": "card",
+      "id": "c4",
+      "phase": "learn",
+      "title": "Read before you sign",
+      "body": "Your wallet asks you to approve every transaction. Read what it will do. If you didn't expect it or don't understand it, reject it. Never type your seed phrase into any site.",
+      "art": "so.m7.card4"
+    },
+    {
+      "kind": "choice",
+      "id": "q1",
+      "phase": "practise",
+      "prompt": "An unknown token appears in your wallet with the message \"Claim $500 at this link\". What do you do?",
+      "choices": [
+        {
+          "id": "click",
+          "label": "Click the link to claim"
+        },
+        {
+          "id": "leave",
+          "label": "Leave it alone and don't visit the link"
+        },
+        {
+          "id": "send",
+          "label": "Send it to a friend"
+        }
+      ],
+      "answer": "leave",
+      "explain": "Unasked-for tokens with claim links are a classic bait. Ignoring them is safe."
+    },
+    {
+      "kind": "choice",
+      "id": "q2",
+      "phase": "practise",
+      "prompt": "A claim site asks you to approve a transaction you don't understand. What do you do?",
+      "choices": [
+        {
+          "id": "reject",
+          "label": "Reject it"
+        },
+        {
+          "id": "approve",
+          "label": "Approve it fast before it expires"
+        }
+      ],
+      "answer": "reject",
+      "explain": "If you don't understand what you're signing, don't sign. Rushing you is a scam trick."
+    },
+    {
+      "kind": "choice",
+      "id": "q3",
+      "phase": "practise",
+      "prompt": "Can signing one malicious transaction empty your wallet?",
+      "choices": [
+        {
+          "id": "no",
+          "label": "No, wallets block all bad transactions"
+        },
+        {
+          "id": "yes",
+          "label": "Yes, it can drain your wallet"
+        }
+      ],
+      "answer": "yes",
+      "explain": "A signed transaction does what it says, even if that's sending everything away."
+    },
+    {
+      "kind": "choice",
+      "id": "q4",
+      "phase": "practise",
+      "prompt": "An airdrop site asks for your seed phrase to \"verify your wallet\". What do you do?",
+      "choices": [
+        {
+          "id": "type",
+          "label": "Type it in"
+        },
+        {
+          "id": "half",
+          "label": "Type in only half of it"
+        },
+        {
+          "id": "close",
+          "label": "Never: close the site, it's a scam"
+        }
+      ],
+      "answer": "close",
+      "explain": "No real airdrop or support team ever needs your seed phrase."
+    },
+    {
+      "kind": "live",
+      "id": "live",
+      "phase": "conquer",
+      "challenge": "market-pulse",
+      "title": "What really moved",
+      "intro": "Scams ride on whatever's in the news: check which big coin really moved most today with CoinGecko data."
+    }
+  ]
+}

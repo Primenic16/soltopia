@@ -1,0 +1,136 @@
+{
+  "id": "ws-03-seed-phrase",
+  "kind": "story",
+  "title": "The seed phrase",
+  "goal": "Never share it, store it offline.",
+  "steps": [
+    {
+      "kind": "card",
+      "id": "c1",
+      "phase": "learn",
+      "title": "Your wallet's backup words",
+      "body": "When you create a wallet, it shows a seed phrase, usually 12 or 24 words. Those words can rebuild all your keys on any device.",
+      "art": "ws.m3.card1"
+    },
+    {
+      "kind": "card",
+      "id": "c2",
+      "phase": "learn",
+      "title": "Seed phrase = full control",
+      "body": "Whoever has your seed phrase controls every coin in that wallet. They don't need your phone or your password.",
+      "art": "ws.m3.card2"
+    },
+    {
+      "kind": "card",
+      "id": "c3",
+      "phase": "learn",
+      "title": "Never share, never type it in",
+      "body": "Never share your seed phrase with anyone. Never type it into a website, a chat or a form. No real support team will ever ask for it.",
+      "art": "ws.m3.card3"
+    },
+    {
+      "kind": "card",
+      "id": "c4",
+      "phase": "learn",
+      "title": "Store it offline",
+      "body": "Write it on paper or metal and keep it somewhere safe and private. Don't keep it in screenshots, notes apps, email or cloud storage.",
+      "art": "ws.m3.card4"
+    },
+    {
+      "kind": "choice",
+      "id": "q1",
+      "phase": "practise",
+      "prompt": "How long is a seed phrase, usually?",
+      "choices": [
+        {
+          "id": "pin",
+          "label": "A 4-digit PIN"
+        },
+        {
+          "id": "words",
+          "label": "12 or 24 words"
+        },
+        {
+          "id": "one",
+          "label": "One secret word"
+        }
+      ],
+      "answer": "words",
+      "explain": "Most wallets use 12 or 24 words, and those words can rebuild every key."
+    },
+    {
+      "kind": "choice",
+      "id": "q2",
+      "phase": "practise",
+      "prompt": "A \"wallet support\" agent in a chat asks for your seed phrase to fix a bug. What is this?",
+      "choices": [
+        {
+          "id": "scam",
+          "label": "A scam: real support never asks for it"
+        },
+        {
+          "id": "normal",
+          "label": "Normal: support needs it to help"
+        },
+        {
+          "id": "fine",
+          "label": "Fine, if they seem friendly"
+        }
+      ],
+      "answer": "scam",
+      "explain": "No real support team ever asks for your seed phrase. Anyone who does is trying to take your coins."
+    },
+    {
+      "kind": "choice",
+      "id": "q3",
+      "phase": "practise",
+      "prompt": "Where should your seed phrase live?",
+      "choices": [
+        {
+          "id": "screenshot",
+          "label": "A screenshot in your photos"
+        },
+        {
+          "id": "cloud",
+          "label": "A notes app that syncs to the cloud"
+        },
+        {
+          "id": "paper",
+          "label": "On paper, stored safely offline"
+        }
+      ],
+      "answer": "paper",
+      "explain": "Offline storage keeps it away from hackers. Photos, notes and cloud files can leak."
+    },
+    {
+      "kind": "choice",
+      "id": "q4",
+      "phase": "practise",
+      "prompt": "A website says: \"Enter your seed phrase to claim your reward.\" What do you do?",
+      "choices": [
+        {
+          "id": "leave",
+          "label": "Close it and never type it in"
+        },
+        {
+          "id": "enter",
+          "label": "Enter it quickly before the reward ends"
+        },
+        {
+          "id": "half",
+          "label": "Enter only half the words"
+        }
+      ],
+      "answer": "leave",
+      "explain": "Never type your seed phrase into a website. Even part of it helps a thief."
+    },
+    {
+      "kind": "live",
+      "id": "live",
+      "phase": "conquer",
+      "challenge": "coin-ranking",
+      "title": "What a leak would cost",
+      "intro": "Real prices from CoinGecko: this is the kind of value a leaked seed phrase hands to a thief."
+    }
+  ]
+}

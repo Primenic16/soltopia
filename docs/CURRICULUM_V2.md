@@ -92,8 +92,11 @@ Worlds 4–6 keep the one-line topics until ChatGPT writes their tables. Their o
 
 ## Build status (2026-12-09)
 
-- **World 1, Crypto Basics: drafted by Claude at the project owner's request, waiting for the owner's approval.** All 10 missions and the mastery are in `content/campaign/worlds/crypto-basics/` (4 cards, 4 practice questions and a real-data step each). ChatGPT may rewrite the wording and add Sollie's voice; the learning goals stay.
-- Real-data steps used in World 1 (three new challenge types were built for it): money → `coin-ranking`, crypto → `coin-ranking`, blockchain → `market-pulse`, decentralisation → `coin-ranking`, Bitcoin → `supply-check`, Ethereum → `coin-ranking`, Solana → `market-pulse`, stablecoins → `stablecoin-peg`, market cap → `supply-check`, myths → `market-pulse`, mastery → `supply-check` + `stablecoin-peg`.
-- Wallets and Safety and worlds 4–6 have no missions yet: they show as coming soon and don't block the worlds after them.
+- **All 6 worlds are drafted: 61 story missions + 6 masteries (67), drafted by Claude at the project owner's request ("draft all"), waiting for the owner's approval of the wording.** ChatGPT may rewrite the wording and add Sollie's and each mentor's voice; the learning goals stay.
+- Every story mission: 4 cards, 4 practice questions, 1 real-data step. Every mastery: 1 card, 5 questions, 2 real-data steps.
+- World 3 gained mission 11, "Buying, selling and profit", for its mentor Ellie (boutique owner).
+- Topics carried over from the old plan: indicators (RSI, Bollinger Bands, MACD) in World 4; "Rug or Legit" checks in World 2 mission 9; AI agents in World 6 mission 9.
+- 11 real-data challenge types, all from CoinGecko (see CONTENT_FORMAT.md). Answers come from the data; unclear data skips the question.
+- Authored practice charts (42) are marked as illustrations; every candle was checked to be valid.
 - Players who already had Market Fundamentals progress keep access to it.
-- Skip tests work for every world that has a mastery challenge.
+- Skip tests work for every world.

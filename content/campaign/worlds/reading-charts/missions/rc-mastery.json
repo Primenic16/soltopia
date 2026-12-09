@@ -1,0 +1,192 @@
+{
+  "id": "rc-mastery",
+  "kind": "mastery",
+  "title": "Reading Charts Mastery",
+  "goal": "Show you can read levels, trends, patterns and indicators, and know their limits.",
+  "steps": [
+    {
+      "kind": "card",
+      "id": "c1",
+      "phase": "learn",
+      "title": "Reading Charts: the big check",
+      "body": "Everything from this world in one go: levels, breakouts, trends, averages, candle patterns, RSI, Bollinger Bands, MACD and percent change. Remember: every one of them describes the past.",
+      "art": "rc.mastery.card1"
+    },
+    {
+      "kind": "choice",
+      "id": "mq1",
+      "phase": "practise",
+      "prompt": "Practice chart (an illustration). Price kept stopping its falls near 100. What is 100 here?",
+      "choices": [
+        {
+          "id": "res",
+          "label": "Resistance"
+        },
+        {
+          "id": "sup",
+          "label": "Support"
+        },
+        {
+          "id": "bo",
+          "label": "A breakout"
+        }
+      ],
+      "answer": "sup",
+      "explain": "Falls kept stopping there, so it acted as a floor: support.",
+      "chart": {
+        "illustration": true,
+        "candles": [
+          [
+            108,
+            109,
+            103,
+            104
+          ],
+          [
+            104,
+            105,
+            100,
+            102
+          ],
+          [
+            102,
+            107,
+            101,
+            106
+          ],
+          [
+            106,
+            107,
+            100,
+            101
+          ],
+          [
+            101,
+            106,
+            100,
+            105
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "chart-pick",
+      "id": "mq2",
+      "phase": "practise",
+      "prompt": "Practice chart (an illustration). Tap the bearish engulfing candle.",
+      "chart": {
+        "illustration": true,
+        "candles": [
+          [
+            100,
+            105,
+            99,
+            104
+          ],
+          [
+            104,
+            109,
+            103,
+            108
+          ],
+          [
+            109,
+            110,
+            102,
+            103
+          ],
+          [
+            103,
+            105,
+            100,
+            104
+          ]
+        ]
+      },
+      "answer": 2,
+      "explain": "The third candle is bearish and its body (109 to 103) fully covers the previous bullish body (104 to 108)."
+    },
+    {
+      "kind": "choice",
+      "id": "mq3",
+      "phase": "practise",
+      "prompt": "Price closes above resistance on high volume. What do you know for sure?",
+      "choices": [
+        {
+          "id": "rise",
+          "label": "Price will keep rising"
+        },
+        {
+          "id": "fake",
+          "label": "It was a fakeout"
+        },
+        {
+          "id": "bo",
+          "label": "A breakout happened, and it can still fail"
+        }
+      ],
+      "answer": "bo",
+      "explain": "A close above the level is a breakout. Nothing guarantees what comes next."
+    },
+    {
+      "kind": "choice",
+      "id": "mq4",
+      "phase": "practise",
+      "prompt": "Which of these predicts tomorrow's price?",
+      "choices": [
+        {
+          "id": "rsi",
+          "label": "RSI"
+        },
+        {
+          "id": "macd",
+          "label": "MACD"
+        },
+        {
+          "id": "bb",
+          "label": "Bollinger Bands"
+        },
+        {
+          "id": "none",
+          "label": "None of them"
+        }
+      ],
+      "answer": "none",
+      "explain": "They're all built from past prices. They describe, they don't predict."
+    },
+    {
+      "kind": "choice",
+      "id": "mq5",
+      "phase": "practise",
+      "prompt": "Coin A went from 20 to 25. Coin B went from 400 to 440. Which rose more in percent?",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Coin A"
+        },
+        {
+          "id": "b",
+          "label": "Coin B"
+        }
+      ],
+      "answer": "a",
+      "explain": "A: 5 / 20 = +25%. B: 40 / 400 = +10%."
+    },
+    {
+      "kind": "live",
+      "id": "live1",
+      "phase": "conquer",
+      "challenge": "range-finder",
+      "title": "Range check",
+      "intro": "Real daily candles from CoinGecko: find the support, the resistance, and where price sits now."
+    },
+    {
+      "kind": "live",
+      "id": "live2",
+      "phase": "conquer",
+      "challenge": "moving-average",
+      "title": "Average check",
+      "intro": "Real daily closes from CoinGecko: read the latest close against its 7-day average."
+    }
+  ]
+}

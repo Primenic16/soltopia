@@ -1,0 +1,171 @@
+{
+  "id": "rc-09-compare-coins",
+  "kind": "story",
+  "title": "Comparing two coins",
+  "goal": "Compare coins fairly with percent change.",
+  "steps": [
+    {
+      "kind": "card",
+      "id": "c1",
+      "phase": "learn",
+      "title": "Dollars don't compare",
+      "body": "A $1 move is huge for a $10 coin and tiny for a $1,000 coin. To compare coins fairly, use percent change instead.",
+      "art": "rc.m9.card1"
+    },
+    {
+      "kind": "card",
+      "id": "c2",
+      "phase": "learn",
+      "title": "The formula",
+      "body": "Percent change = (new - old) / old x 100. From 50 to 60 is a change of 10, and 10 / 50 = 0.2, so +20%.",
+      "art": "rc.m9.card2"
+    },
+    {
+      "kind": "card",
+      "id": "c3",
+      "phase": "learn",
+      "title": "Same window",
+      "body": "Compare both coins over the same period, like the same 7 days. Mixing timeframes makes the comparison meaningless.",
+      "art": "rc.m9.card3"
+    },
+    {
+      "kind": "card",
+      "id": "c4",
+      "phase": "learn",
+      "title": "Ups and downs aren't equal",
+      "body": "Down 50% then up 50% leaves you at 75% of the start. And a coin that rose most last week tells you about last week only.",
+      "art": "rc.m9.card4"
+    },
+    {
+      "kind": "choice",
+      "id": "q1",
+      "phase": "practise",
+      "prompt": "Coin A went from 10 to 12. Coin B went from 200 to 220. Which rose more in percent?",
+      "choices": [
+        {
+          "id": "b",
+          "label": "Coin B"
+        },
+        {
+          "id": "a",
+          "label": "Coin A"
+        },
+        {
+          "id": "same",
+          "label": "The same"
+        }
+      ],
+      "answer": "a",
+      "explain": "A rose 2 on 10 (+20%). B rose 20 on 200 (+10%)."
+    },
+    {
+      "kind": "choice",
+      "id": "q2",
+      "phase": "practise",
+      "prompt": "Practice chart (an illustration). Price opened at 80 and the last candle closed at 60. What is the percent change?",
+      "choices": [
+        {
+          "id": "minus20",
+          "label": "-20%"
+        },
+        {
+          "id": "minus33",
+          "label": "-33%"
+        },
+        {
+          "id": "minus25",
+          "label": "-25%"
+        }
+      ],
+      "answer": "minus25",
+      "explain": "(60 - 80) / 80 = -20 / 80 = -25%.",
+      "chart": {
+        "illustration": true,
+        "candles": [
+          [
+            80,
+            81,
+            75,
+            76
+          ],
+          [
+            76,
+            78,
+            70,
+            71
+          ],
+          [
+            71,
+            73,
+            66,
+            67
+          ],
+          [
+            67,
+            68,
+            61,
+            62
+          ],
+          [
+            62,
+            64,
+            59,
+            60
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "choice",
+      "id": "q3",
+      "phase": "practise",
+      "prompt": "An example $100 falls 50%, then rises 50%. Where does it end?",
+      "choices": [
+        {
+          "id": "75",
+          "label": "$75"
+        },
+        {
+          "id": "100",
+          "label": "$100"
+        },
+        {
+          "id": "125",
+          "label": "$125"
+        }
+      ],
+      "answer": "75",
+      "explain": "Down 50% leaves $50. Up 50% of $50 adds $25: $75."
+    },
+    {
+      "kind": "choice",
+      "id": "q4",
+      "phase": "practise",
+      "prompt": "Coin A rose more than coin B last week. What does that tell you?",
+      "choices": [
+        {
+          "id": "next",
+          "label": "A will rise more next week too"
+        },
+        {
+          "id": "better",
+          "label": "A is the better coin"
+        },
+        {
+          "id": "past",
+          "label": "How they moved last week, nothing more"
+        }
+      ],
+      "answer": "past",
+      "explain": "Percent change compares the past. It isn't a forecast or a recommendation."
+    },
+    {
+      "kind": "live",
+      "id": "live",
+      "phase": "conquer",
+      "challenge": "percent-change",
+      "title": "Seven days in percent",
+      "intro": "Real daily closes from CoinGecko: work out how far a coin moved in percent over 7 days."
+    }
+  ]
+}

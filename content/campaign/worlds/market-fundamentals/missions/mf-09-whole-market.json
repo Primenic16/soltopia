@@ -1,0 +1,136 @@
+{
+  "id": "mf-09-whole-market",
+  "kind": "story",
+  "title": "The whole market",
+  "goal": "Read total market cap and Bitcoin dominance.",
+  "steps": [
+    {
+      "kind": "card",
+      "id": "c1",
+      "phase": "learn",
+      "title": "Total market cap",
+      "body": "Add up the market caps of every coin and you get the total crypto market cap. It shows whether the whole market grew or shrank.",
+      "art": "mf.m9.card1"
+    },
+    {
+      "kind": "card",
+      "id": "c2",
+      "phase": "learn",
+      "title": "Bitcoin dominance",
+      "body": "Bitcoin dominance is Bitcoin's share of the total market cap. If Bitcoin is 50 of every 100 dollars in crypto, dominance is 50%.",
+      "art": "mf.m9.card2"
+    },
+    {
+      "kind": "card",
+      "id": "c3",
+      "phase": "learn",
+      "title": "Reading dominance",
+      "body": "Rising dominance means Bitcoin grew faster than the rest, or fell less. Falling dominance means other coins gained share.",
+      "art": "mf.m9.card3"
+    },
+    {
+      "kind": "card",
+      "id": "c4",
+      "phase": "learn",
+      "title": "The tide lifts most boats",
+      "body": "Many coins move in the same direction as the whole market. Check the market's 24h change before blaming or praising one coin.",
+      "art": "mf.m9.card4"
+    },
+    {
+      "kind": "choice",
+      "id": "q1",
+      "phase": "practise",
+      "prompt": "What is the total crypto market cap?",
+      "choices": [
+        {
+          "id": "btc",
+          "label": "Bitcoin's price"
+        },
+        {
+          "id": "sum",
+          "label": "Every coin's market cap added up"
+        },
+        {
+          "id": "count",
+          "label": "The number of coins that exist"
+        }
+      ],
+      "answer": "sum",
+      "explain": "Total market cap adds up the market caps of all coins."
+    },
+    {
+      "kind": "choice",
+      "id": "q2",
+      "phase": "practise",
+      "prompt": "Example numbers: the whole market is worth 1,000 billion dollars and Bitcoin is 600 billion of it. What's Bitcoin dominance?",
+      "choices": [
+        {
+          "id": "40",
+          "label": "40%"
+        },
+        {
+          "id": "6",
+          "label": "6%"
+        },
+        {
+          "id": "60",
+          "label": "60%"
+        }
+      ],
+      "answer": "60",
+      "explain": "600 out of 1,000 is 60%."
+    },
+    {
+      "kind": "choice",
+      "id": "q3",
+      "phase": "practise",
+      "prompt": "Bitcoin dominance falls while the total market cap stays flat. What happened?",
+      "choices": [
+        {
+          "id": "others",
+          "label": "Other coins gained share"
+        },
+        {
+          "id": "btc",
+          "label": "Bitcoin gained share"
+        },
+        {
+          "id": "double",
+          "label": "The market doubled"
+        }
+      ],
+      "answer": "others",
+      "explain": "Bitcoin's slice of an unchanged pie got smaller, so other coins' slices got bigger."
+    },
+    {
+      "kind": "choice",
+      "id": "q4",
+      "phase": "practise",
+      "prompt": "SOL fell 3% today. The whole market fell 3% too. What's the fairest reading?",
+      "choices": [
+        {
+          "id": "sol",
+          "label": "Something went wrong only with SOL"
+        },
+        {
+          "id": "tide",
+          "label": "SOL moved with the whole market"
+        },
+        {
+          "id": "next",
+          "label": "SOL will rise tomorrow"
+        }
+      ],
+      "answer": "tide",
+      "explain": "SOL fell about as much as the market, so it mostly moved with the tide."
+    },
+    {
+      "kind": "live",
+      "id": "live",
+      "phase": "conquer",
+      "challenge": "global-market",
+      "title": "Whole Market",
+      "intro": "Real CoinGecko global data: read the total market cap, Bitcoin dominance and the whole market's 24h change."
+    }
+  ]
+}

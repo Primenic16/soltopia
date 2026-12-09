@@ -1,0 +1,132 @@
+{
+  "id": "rs-10-your-rules",
+  "kind": "story",
+  "title": "Building your own rules",
+  "goal": "Write a simple set of personal rules and stick to them.",
+  "steps": [
+    {
+      "kind": "card",
+      "id": "c1",
+      "phase": "learn",
+      "title": "Why write rules",
+      "body": "Rules made while calm protect you from decisions made while excited or scared. If a rule isn't written down, it's easy to bend.",
+      "art": "rs.m10.card1"
+    },
+    {
+      "kind": "card",
+      "id": "c2",
+      "phase": "learn",
+      "title": "What rules cover",
+      "body": "Good rules answer: how much money in total, how much risk per idea, where the exit is, and when to stop for the day.",
+      "art": "rs.m10.card2"
+    },
+    {
+      "kind": "card",
+      "id": "c3",
+      "phase": "learn",
+      "title": "Rules about yourself",
+      "body": "Add rules for your feelings too. Example: no new trade on the same day as a big loss; never act on a tip from a stranger online.",
+      "art": "rs.m10.card3"
+    },
+    {
+      "kind": "card",
+      "id": "c4",
+      "phase": "learn",
+      "title": "Follow, review, adjust",
+      "body": "Follow your rules every time, even when it's boring. Review them with your journal, and change them only while calm, never mid-trade.",
+      "art": "rs.m10.card4"
+    },
+    {
+      "kind": "choice",
+      "id": "q1",
+      "phase": "practise",
+      "prompt": "When should you write your rules?",
+      "choices": [
+        {
+          "id": "calm",
+          "label": "While calm, before trading"
+        },
+        {
+          "id": "move",
+          "label": "During a big price move"
+        },
+        {
+          "id": "loss",
+          "label": "Right after a loss"
+        }
+      ],
+      "answer": "calm",
+      "explain": "Rules work best when made with a clear head, before money is on the line."
+    },
+    {
+      "kind": "choice",
+      "id": "q2",
+      "phase": "practise",
+      "prompt": "Which of these is a clear, written rule?",
+      "choices": [
+        {
+          "id": "gut",
+          "label": "Trust my gut"
+        },
+        {
+          "id": "well",
+          "label": "Try to do well"
+        },
+        {
+          "id": "1pc",
+          "label": "Example: risk at most 1% of my money per idea"
+        }
+      ],
+      "answer": "1pc",
+      "explain": "A clear rule is specific enough that you can tell whether you followed it."
+    },
+    {
+      "kind": "choice",
+      "id": "q3",
+      "phase": "practise",
+      "prompt": "You're mid-trade and want to move your stop further away. What do your rules say?",
+      "choices": [
+        {
+          "id": "plan",
+          "label": "Stick to the plan; review rules later while calm"
+        },
+        {
+          "id": "feel",
+          "label": "Move it: feelings know best"
+        }
+      ],
+      "answer": "plan",
+      "explain": "Rules change only while calm, never in the middle of a trade."
+    },
+    {
+      "kind": "choice",
+      "id": "q4",
+      "phase": "practise",
+      "prompt": "A stranger online says a coin is \"about to explode\". What does a good personal rule say?",
+      "choices": [
+        {
+          "id": "quick",
+          "label": "Act on tips quickly"
+        },
+        {
+          "id": "never",
+          "label": "Never act on tips from strangers"
+        },
+        {
+          "id": "double",
+          "label": "Put in double"
+        }
+      ],
+      "answer": "never",
+      "explain": "Tips from strangers are often hype, or even scams. A rule stops you acting on them."
+    },
+    {
+      "kind": "live",
+      "id": "live",
+      "phase": "conquer",
+      "challenge": "range-finder",
+      "title": "Rules meet real data",
+      "intro": "Real 14-day candles from CoinGecko: practise reading the price levels a written rule might refer to."
+    }
+  ]
+}

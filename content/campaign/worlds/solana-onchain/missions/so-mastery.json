@@ -1,0 +1,142 @@
+{
+  "id": "so-mastery",
+  "kind": "mastery",
+  "title": "Solana and On-chain Mastery",
+  "goal": "Show you know staking, DeFi, tokens, on-chain safety and AI agents.",
+  "steps": [
+    {
+      "kind": "card",
+      "id": "c1",
+      "phase": "learn",
+      "title": "Solana and On-chain: the big check",
+      "body": "Everything from this world in one go: staking, DeFi, pools, tokens, memecoins, NFTs, airdrops, explorers, AI agents and the ecosystem.",
+      "art": "so.mastery.card1"
+    },
+    {
+      "kind": "choice",
+      "id": "mq1",
+      "phase": "practise",
+      "prompt": "You unstake SOL. What happens?",
+      "choices": [
+        {
+          "id": "instant",
+          "label": "It's back in your wallet instantly"
+        },
+        {
+          "id": "wait",
+          "label": "You wait for the epoch to end, usually a few days"
+        },
+        {
+          "id": "lost",
+          "label": "The validator keeps it"
+        }
+      ],
+      "answer": "wait",
+      "explain": "Unstaking takes time: the SOL unlocks after the current epoch."
+    },
+    {
+      "kind": "choice",
+      "id": "mq2",
+      "phase": "practise",
+      "prompt": "You swap a large amount in a small pool and get a worse price than expected. That's...",
+      "choices": [
+        {
+          "id": "slip",
+          "label": "Slippage"
+        },
+        {
+          "id": "rug",
+          "label": "A rug pull"
+        },
+        {
+          "id": "airdrop",
+          "label": "An airdrop"
+        }
+      ],
+      "answer": "slip",
+      "explain": "Big swaps move a small pool's price against you: that gap is slippage."
+    },
+    {
+      "kind": "choice",
+      "id": "mq3",
+      "phase": "practise",
+      "prompt": "Two tokens share a name. Which detail tells you which is real?",
+      "choices": [
+        {
+          "id": "logo",
+          "label": "The logo"
+        },
+        {
+          "id": "hype",
+          "label": "How much people talk about it"
+        },
+        {
+          "id": "mint",
+          "label": "The mint address, checked against official sources"
+        }
+      ],
+      "answer": "mint",
+      "explain": "Names and logos can be copied; mint addresses are unique."
+    },
+    {
+      "kind": "choice",
+      "id": "mq4",
+      "phase": "practise",
+      "prompt": "A surprise token's website asks you to sign a transaction to \"claim\" it. What's safest?",
+      "choices": [
+        {
+          "id": "sign",
+          "label": "Sign it to claim"
+        },
+        {
+          "id": "reject",
+          "label": "Reject it and leave the token alone"
+        }
+      ],
+      "answer": "reject",
+      "explain": "Malicious transactions can drain a wallet. Never sign what you didn't expect."
+    },
+    {
+      "kind": "choice",
+      "id": "mq5",
+      "phase": "practise",
+      "prompt": "Which setup for a trading AI agent is safest?",
+      "choices": [
+        {
+          "id": "seed",
+          "label": "Give it your seed phrase"
+        },
+        {
+          "id": "unlimited",
+          "label": "Unlimited access to your main wallet"
+        },
+        {
+          "id": "small",
+          "label": "A separate wallet, a small amount and spending limits"
+        },
+        {
+          "id": "promise",
+          "label": "A bot that promises daily profit"
+        }
+      ],
+      "answer": "small",
+      "explain": "Limits keep the risk small, and nobody can promise profit."
+    },
+    {
+      "kind": "live",
+      "id": "live1",
+      "phase": "conquer",
+      "challenge": "market-pulse",
+      "title": "SOL check",
+      "intro": "Real 24-hour moves for SOL, BTC and ETH from CoinGecko."
+    },
+    {
+      "kind": "live",
+      "id": "live2",
+      "phase": "conquer",
+      "challenge": "stablecoin-peg",
+      "title": "Stablecoin check",
+      "intro": "Real stablecoin prices from CoinGecko: the dollars of DeFi."
+    }
+  ]
+}

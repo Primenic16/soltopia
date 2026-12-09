@@ -1,8 +1,22 @@
 {
   "id": "risk-strategy",
-  "status": "planned",
+  "status": "live",
   "title": "Risk and Strategy",
   "blurb": "Position size, diversification, DCA, emotions and building your own rules. Never advice.",
-  "missions": [],
-  "mastery": null
+  "art": {
+    "fragment": "atlas.fragment"
+  },
+  "missions": [
+    "rs-01-risk-reward",
+    "rs-02-position-size",
+    "rs-03-affordable-loss",
+    "rs-04-diversification",
+    "rs-05-dca",
+    "rs-06-stop-levels",
+    "rs-07-fear-greed",
+    "rs-08-paper-trading",
+    "rs-09-why-traders-lose",
+    "rs-10-your-rules"
+  ],
+  "mastery": "rs-mastery"
 }

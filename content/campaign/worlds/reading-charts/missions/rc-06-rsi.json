@@ -1,0 +1,179 @@
+{
+  "id": "rc-06-rsi",
+  "kind": "story",
+  "title": "RSI: overbought and oversold",
+  "goal": "Read an RSI number and know why it is never a signal alone.",
+  "steps": [
+    {
+      "kind": "card",
+      "id": "c1",
+      "phase": "learn",
+      "title": "A momentum gauge",
+      "body": "RSI, the Relative Strength Index, compares recent gains with recent losses, usually over 14 periods. It turns them into a number from 0 to 100.",
+      "art": "rc.m6.card1"
+    },
+    {
+      "kind": "card",
+      "id": "c2",
+      "phase": "learn",
+      "title": "70 and 30",
+      "body": "Above 70 is often called overbought: recent gains were strong. Below 30 is often called oversold: recent losses were strong. These are labels, not instructions.",
+      "art": "rc.m6.card2"
+    },
+    {
+      "kind": "card",
+      "id": "c3",
+      "phase": "learn",
+      "title": "It can stay there",
+      "body": "In a strong trend, RSI can stay above 70 or below 30 for a long time while price keeps moving the same way.",
+      "art": "rc.m6.card3"
+    },
+    {
+      "kind": "card",
+      "id": "c4",
+      "phase": "learn",
+      "title": "Never alone",
+      "body": "RSI is built only from past prices. It describes how strongly price moved, not what it will do next, so it is never a reason to act on its own.",
+      "art": "rc.m6.card4"
+    },
+    {
+      "kind": "choice",
+      "id": "q1",
+      "phase": "practise",
+      "prompt": "RSI always reads between...",
+      "choices": [
+        {
+          "id": "price",
+          "label": "Zero and the coin's price"
+        },
+        {
+          "id": "minus",
+          "label": "-1 and 1"
+        },
+        {
+          "id": "100",
+          "label": "0 and 100"
+        }
+      ],
+      "answer": "100",
+      "explain": "RSI is scaled from 0 to 100."
+    },
+    {
+      "kind": "choice",
+      "id": "q2",
+      "phase": "practise",
+      "prompt": "A coin's RSI is 78. What does that describe?",
+      "choices": [
+        {
+          "id": "gains",
+          "label": "Recent gains were strong"
+        },
+        {
+          "id": "fall",
+          "label": "Price will fall soon"
+        },
+        {
+          "id": "act",
+          "label": "A must-act moment"
+        }
+      ],
+      "answer": "gains",
+      "explain": "Above 70 means strong recent gains. It doesn't say what comes next."
+    },
+    {
+      "kind": "choice",
+      "id": "q3",
+      "phase": "practise",
+      "prompt": "Practice chart (an illustration). After a run like this, mostly gains and one small dip, where would RSI most likely sit?",
+      "choices": [
+        {
+          "id": "low",
+          "label": "Low, under 30"
+        },
+        {
+          "id": "high",
+          "label": "High, over 70"
+        },
+        {
+          "id": "50",
+          "label": "Exactly 50"
+        }
+      ],
+      "answer": "high",
+      "explain": "Gains far outweigh losses here, so RSI would read high.",
+      "chart": {
+        "illustration": true,
+        "candles": [
+          [
+            100,
+            104,
+            99,
+            103
+          ],
+          [
+            103,
+            108,
+            102,
+            107
+          ],
+          [
+            107,
+            111,
+            106,
+            110
+          ],
+          [
+            110,
+            111,
+            108,
+            109
+          ],
+          [
+            109,
+            114,
+            108,
+            113
+          ],
+          [
+            113,
+            118,
+            112,
+            117
+          ],
+          [
+            117,
+            121,
+            116,
+            120
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "choice",
+      "id": "q4",
+      "phase": "practise",
+      "prompt": "RSI drops below 30. Is that alone a reason to act?",
+      "choices": [
+        {
+          "id": "yes",
+          "label": "Yes, oversold always bounces"
+        },
+        {
+          "id": "no",
+          "label": "No: it only describes past losses, and trends can continue"
+        }
+      ],
+      "answer": "no",
+      "explain": "RSI can stay low for a long time. One indicator is never enough."
+    },
+    {
+      "kind": "live",
+      "id": "live",
+      "phase": "conquer",
+      "challenge": "trend-spotter",
+      "title": "Momentum behind the trend",
+      "intro": "RSI comes from the size of past moves. Real daily candles from CoinGecko: read the direction those moves add up to."
+    }
+  ]
+}

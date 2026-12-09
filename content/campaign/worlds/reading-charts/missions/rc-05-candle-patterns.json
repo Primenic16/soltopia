@@ -1,0 +1,259 @@
+{
+  "id": "rc-05-candle-patterns",
+  "kind": "story",
+  "title": "Candle patterns that matter",
+  "goal": "Spot a doji, a hammer and an engulfing candle, and know their limits.",
+  "steps": [
+    {
+      "kind": "card",
+      "id": "c1",
+      "phase": "learn",
+      "title": "Doji: a tie",
+      "body": "A doji opens and closes at almost the same price, so its body is a thin line. Buyers and sellers ended the period roughly even.",
+      "art": "rc.m5.card1",
+      "demo": {
+        "illustration": true,
+        "candles": [
+          [
+            100,
+            105,
+            95,
+            100.3
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "card",
+      "id": "c2",
+      "phase": "learn",
+      "title": "Hammer: a long lower tail",
+      "body": "A hammer has a small body near the top and a lower wick at least twice the body. Sellers pushed price down, then buyers pushed it back up.",
+      "art": "rc.m5.card2",
+      "demo": {
+        "illustration": true,
+        "candles": [
+          [
+            106,
+            107,
+            101,
+            102
+          ],
+          [
+            102,
+            103,
+            98,
+            99
+          ],
+          [
+            99,
+            101,
+            90,
+            100
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "card",
+      "id": "c3",
+      "phase": "learn",
+      "title": "Engulfing: a takeover",
+      "body": "A bullish engulfing is a bullish candle whose body fully covers the previous bearish body. A bearish engulfing is the mirror image.",
+      "art": "rc.m5.card3",
+      "demo": {
+        "illustration": true,
+        "candles": [
+          [
+            108,
+            109,
+            103,
+            104
+          ],
+          [
+            104,
+            105,
+            99,
+            100
+          ],
+          [
+            99,
+            107,
+            98,
+            106
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "card",
+      "id": "c4",
+      "phase": "learn",
+      "title": "Context decides",
+      "body": "A pattern means more near support or resistance, after a clear move. On its own it is one period's story, not a signal to act on.",
+      "art": "rc.m5.card4"
+    },
+    {
+      "kind": "chart-pick",
+      "id": "q1",
+      "phase": "practise",
+      "prompt": "Practice chart (an illustration). Tap the doji.",
+      "chart": {
+        "illustration": true,
+        "candles": [
+          [
+            100,
+            106,
+            99,
+            105
+          ],
+          [
+            105,
+            109,
+            101,
+            105.2
+          ],
+          [
+            105,
+            110,
+            104,
+            109
+          ],
+          [
+            109,
+            110,
+            104,
+            105
+          ]
+        ]
+      },
+      "answer": 1,
+      "explain": "The second candle opened at 105 and closed at 105.2: almost no body, so it's a doji."
+    },
+    {
+      "kind": "chart-pick",
+      "id": "q2",
+      "phase": "practise",
+      "prompt": "Practice chart (an illustration). Price has been falling. Tap the hammer.",
+      "chart": {
+        "illustration": true,
+        "candles": [
+          [
+            118,
+            119,
+            114,
+            115
+          ],
+          [
+            115,
+            116,
+            111,
+            112
+          ],
+          [
+            112,
+            113,
+            108,
+            109
+          ],
+          [
+            109,
+            110,
+            105,
+            106
+          ],
+          [
+            106,
+            107,
+            97,
+            105
+          ]
+        ]
+      },
+      "answer": 4,
+      "explain": "The last candle has a tiny body near its top and a long lower wick: sellers pushed down, buyers pushed back."
+    },
+    {
+      "kind": "choice",
+      "id": "q3",
+      "phase": "practise",
+      "prompt": "Practice chart (an illustration). The ringed candle and the one before it form which pattern?",
+      "choices": [
+        {
+          "id": "doji",
+          "label": "A doji"
+        },
+        {
+          "id": "engulfing",
+          "label": "A bullish engulfing"
+        },
+        {
+          "id": "hammer",
+          "label": "A hammer"
+        }
+      ],
+      "answer": "engulfing",
+      "explain": "The ringed bullish body (101 to 108) fully covers the previous bearish body (106 to 102).",
+      "chart": {
+        "illustration": true,
+        "candles": [
+          [
+            110,
+            111,
+            105,
+            106
+          ],
+          [
+            106,
+            107,
+            101,
+            102
+          ],
+          [
+            101,
+            109,
+            100,
+            108
+          ],
+          [
+            108,
+            110,
+            106,
+            109
+          ]
+        ],
+        "highlight": 2
+      }
+    },
+    {
+      "kind": "choice",
+      "id": "q4",
+      "phase": "practise",
+      "prompt": "A hammer appears in the middle of a range, far from any level. How much should it count?",
+      "choices": [
+        {
+          "id": "little",
+          "label": "Little: patterns need context"
+        },
+        {
+          "id": "lot",
+          "label": "A lot: hammers always work"
+        },
+        {
+          "id": "signal",
+          "label": "It's a clear signal to act"
+        }
+      ],
+      "answer": "little",
+      "explain": "Patterns mean more at key levels after a clear move. Alone, they're one candle's story."
+    },
+    {
+      "kind": "live",
+      "id": "live",
+      "phase": "conquer",
+      "challenge": "candle-reader",
+      "title": "Read real candles",
+      "intro": "Real 30-minute Solana candles from CoinGecko: read each one before you look for patterns."
+    }
+  ]
+}

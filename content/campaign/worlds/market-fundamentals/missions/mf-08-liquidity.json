@@ -1,0 +1,132 @@
+{
+  "id": "mf-08-liquidity",
+  "kind": "story",
+  "title": "Liquidity",
+  "goal": "Explain why thin markets jump.",
+  "steps": [
+    {
+      "kind": "card",
+      "id": "c1",
+      "phase": "learn",
+      "title": "What liquidity means",
+      "body": "Liquidity is how easily you can buy or sell without moving the price. A liquid market has lots of buyers and sellers waiting at nearby prices.",
+      "art": "mf.m8.card1"
+    },
+    {
+      "kind": "card",
+      "id": "c2",
+      "phase": "learn",
+      "title": "Thin markets jump",
+      "body": "In a thin market, few orders wait near the price. One big order eats through them, and the price leaps or drops in seconds.",
+      "art": "mf.m8.card2"
+    },
+    {
+      "kind": "card",
+      "id": "c3",
+      "phase": "learn",
+      "title": "The spread",
+      "body": "The gap between the best price a buyer offers and the best price a seller asks is the spread. Liquid markets have small spreads. Thin ones have wide spreads that cost you on every trade.",
+      "art": "mf.m8.card3"
+    },
+    {
+      "kind": "card",
+      "id": "c4",
+      "phase": "learn",
+      "title": "Volume hints at liquidity",
+      "body": "Busy markets with high volume are usually more liquid. A coin with very low volume can be hard to sell when you want to.",
+      "art": "mf.m8.card4"
+    },
+    {
+      "kind": "choice",
+      "id": "q1",
+      "phase": "practise",
+      "prompt": "Which market is more liquid?",
+      "choices": [
+        {
+          "id": "thin",
+          "label": "A few orders, far apart in price"
+        },
+        {
+          "id": "deep",
+          "label": "Many buyers and sellers at close prices"
+        }
+      ],
+      "answer": "deep",
+      "explain": "Lots of orders close to the price make it easy to trade without moving it."
+    },
+    {
+      "kind": "choice",
+      "id": "q2",
+      "phase": "practise",
+      "prompt": "Someone sells a large amount of a tiny coin and the price drops 20% in a minute. Why?",
+      "choices": [
+        {
+          "id": "supply",
+          "label": "The coin's supply doubled"
+        },
+        {
+          "id": "volume",
+          "label": "Everyone in crypto sold at once"
+        },
+        {
+          "id": "thin",
+          "label": "Few buyers were waiting near the price"
+        }
+      ],
+      "answer": "thin",
+      "explain": "In a thin market the big sell ate through the few buyers, so each deal landed lower."
+    },
+    {
+      "kind": "choice",
+      "id": "q3",
+      "phase": "practise",
+      "prompt": "The best buy offer is 99 and the best sell offer is 101. What's the spread?",
+      "choices": [
+        {
+          "id": "2",
+          "label": "2"
+        },
+        {
+          "id": "99",
+          "label": "99"
+        },
+        {
+          "id": "200",
+          "label": "200"
+        }
+      ],
+      "answer": "2",
+      "explain": "Spread = best sell offer − best buy offer = 101 − 99 = 2."
+    },
+    {
+      "kind": "choice",
+      "id": "q4",
+      "phase": "practise",
+      "prompt": "Why can very low volume be a problem?",
+      "choices": [
+        {
+          "id": "down",
+          "label": "The coin can't go down"
+        },
+        {
+          "id": "hard",
+          "label": "It can be hard to sell without moving the price"
+        },
+        {
+          "id": "free",
+          "label": "Trading becomes free"
+        }
+      ],
+      "answer": "hard",
+      "explain": "Low volume usually means few buyers and sellers, so selling can push the price around."
+    },
+    {
+      "kind": "live",
+      "id": "live",
+      "phase": "conquer",
+      "challenge": "market-pulse",
+      "title": "Busy Markets",
+      "intro": "Real 24-hour volume for SOL, BTC and ETH from CoinGecko: volume is a clue to how liquid each market is."
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "id": "so-06-nfts",
+  "kind": "story",
+  "title": "NFTs",
+  "goal": "Explain what an NFT is, what you actually own, and how to avoid fake collections.",
+  "steps": [
+    {
+      "kind": "card",
+      "id": "c1",
+      "phase": "learn",
+      "title": "One-of-a-kind tokens",
+      "body": "An NFT is a non-fungible token: each one is unique, unlike SOL, where every coin is the same. NFTs are used for art, collectibles, game items and tickets.",
+      "art": "so.m6.card1"
+    },
+    {
+      "kind": "card",
+      "id": "c2",
+      "phase": "learn",
+      "title": "What you actually own",
+      "body": "You own the token in your wallet. The picture is usually stored elsewhere, and buying an NFT doesn't normally give you the copyright.",
+      "art": "so.m6.card2"
+    },
+    {
+      "kind": "card",
+      "id": "c3",
+      "phase": "learn",
+      "title": "Fake collections",
+      "body": "NFTs come in collections. Scammers copy popular art and names to make fakes. Check the verified collection or creator address, not just the picture.",
+      "art": "so.m6.card3"
+    },
+    {
+      "kind": "card",
+      "id": "c4",
+      "phase": "learn",
+      "title": "Worth what someone pays",
+      "body": "An NFT is only worth what someone will pay for it. Interest can fade, and selling can be slow or impossible.",
+      "art": "so.m6.card4"
+    },
+    {
+      "kind": "choice",
+      "id": "q1",
+      "phase": "practise",
+      "prompt": "What makes an NFT different from SOL?",
+      "choices": [
+        {
+          "id": "valuable",
+          "label": "It's always worth more"
+        },
+        {
+          "id": "unique",
+          "label": "Each NFT is unique"
+        },
+        {
+          "id": "cant",
+          "label": "It can't be sent"
+        }
+      ],
+      "answer": "unique",
+      "explain": "Every SOL is the same as any other. Each NFT is one of a kind."
+    },
+    {
+      "kind": "choice",
+      "id": "q2",
+      "phase": "practise",
+      "prompt": "You buy an NFT of a drawing. What do you usually own?",
+      "choices": [
+        {
+          "id": "copyright",
+          "label": "The full copyright"
+        },
+        {
+          "id": "wallet",
+          "label": "The artist's wallet"
+        },
+        {
+          "id": "token",
+          "label": "The token, not the copyright"
+        }
+      ],
+      "answer": "token",
+      "explain": "You own the token. Rights to the artwork usually stay with the creator."
+    },
+    {
+      "kind": "choice",
+      "id": "q3",
+      "phase": "practise",
+      "prompt": "A cheap NFT looks exactly like one from a famous collection. What do you check?",
+      "choices": [
+        {
+          "id": "address",
+          "label": "The verified collection or creator address"
+        },
+        {
+          "id": "picture",
+          "label": "How good the picture looks"
+        },
+        {
+          "id": "price",
+          "label": "That the price is low"
+        }
+      ],
+      "answer": "address",
+      "explain": "Pictures are easy to copy. The collection or creator address shows if it's real."
+    },
+    {
+      "kind": "choice",
+      "id": "q4",
+      "phase": "practise",
+      "prompt": "Can you always sell an NFT for what you paid?",
+      "choices": [
+        {
+          "id": "yes",
+          "label": "Yes, NFTs keep their value"
+        },
+        {
+          "id": "no",
+          "label": "No: it's only worth what someone will pay"
+        }
+      ],
+      "answer": "no",
+      "explain": "If interest fades, buyers disappear and prices can drop or vanish."
+    },
+    {
+      "kind": "live",
+      "id": "live",
+      "phase": "conquer",
+      "challenge": "coin-ranking",
+      "title": "SOL in the rankings",
+      "intro": "NFTs on Solana are usually priced in SOL: see where SOL really ranks today on CoinGecko."
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "id": "ws-02-address-key",
+  "kind": "story",
+  "title": "Address vs private key",
+  "goal": "Know which one is safe to share.",
+  "steps": [
+    {
+      "kind": "card",
+      "id": "c1",
+      "phase": "learn",
+      "title": "Your address: like an inbox",
+      "body": "Your public address is a long string of letters and numbers. People use it to send you crypto. It's safe to share, like an email address.",
+      "art": "ws.m2.card1"
+    },
+    {
+      "kind": "card",
+      "id": "c2",
+      "phase": "learn",
+      "title": "Your private key: the master key",
+      "body": "Your private key signs every transaction that moves your coins. Anyone who has it controls your wallet. Never share it.",
+      "art": "ws.m2.card2"
+    },
+    {
+      "kind": "card",
+      "id": "c3",
+      "phase": "learn",
+      "title": "They come as a pair",
+      "body": "Your address is made from your key, but nobody can work the key out from the address. That's why sharing the address is safe.",
+      "art": "ws.m2.card3"
+    },
+    {
+      "kind": "card",
+      "id": "c4",
+      "phase": "learn",
+      "title": "Addresses are public",
+      "body": "The blockchain is public. Anyone with your address can see its balance and history, but they can't move anything without the key.",
+      "art": "ws.m2.card4"
+    },
+    {
+      "kind": "choice",
+      "id": "q1",
+      "phase": "practise",
+      "prompt": "A friend wants to send you SOL. What do you give them?",
+      "choices": [
+        {
+          "id": "key",
+          "label": "Your private key"
+        },
+        {
+          "id": "password",
+          "label": "Your wallet password"
+        },
+        {
+          "id": "address",
+          "label": "Your public address"
+        }
+      ],
+      "answer": "address",
+      "explain": "The public address is for receiving. It's safe to share."
+    },
+    {
+      "kind": "choice",
+      "id": "q2",
+      "phase": "practise",
+      "prompt": "Someone has your private key. What can they do?",
+      "choices": [
+        {
+          "id": "move",
+          "label": "Move all your coins"
+        },
+        {
+          "id": "look",
+          "label": "Only look at your balance"
+        },
+        {
+          "id": "nothing",
+          "label": "Nothing at all"
+        }
+      ],
+      "answer": "move",
+      "explain": "The private key signs transactions, so whoever holds it controls the wallet."
+    },
+    {
+      "kind": "choice",
+      "id": "q3",
+      "phase": "practise",
+      "prompt": "Can someone work out your private key from your address?",
+      "choices": [
+        {
+          "id": "yes",
+          "label": "Yes, quite easily"
+        },
+        {
+          "id": "no",
+          "label": "No, it only works the other way"
+        }
+      ],
+      "answer": "no",
+      "explain": "The address is made from the key, not the other way round. That's why it's safe to share."
+    },
+    {
+      "kind": "choice",
+      "id": "q4",
+      "phase": "practise",
+      "prompt": "A stranger has your public address. What can they do?",
+      "choices": [
+        {
+          "id": "spend",
+          "label": "Spend your coins"
+        },
+        {
+          "id": "see",
+          "label": "See its balance and history"
+        },
+        {
+          "id": "change",
+          "label": "Change your private key"
+        }
+      ],
+      "answer": "see",
+      "explain": "The blockchain is public, so they can look, but they can't move anything without your key."
+    },
+    {
+      "kind": "live",
+      "id": "live",
+      "phase": "conquer",
+      "challenge": "market-pulse",
+      "title": "Value behind an address",
+      "intro": "Real 24h moves from CoinGecko: the coins at an address change value every day."
+    }
+  ]
+}

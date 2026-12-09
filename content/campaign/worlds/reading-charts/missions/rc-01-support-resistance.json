@@ -1,0 +1,265 @@
+{
+  "id": "rc-01-support-resistance",
+  "kind": "story",
+  "title": "Support and resistance",
+  "goal": "Find the floors and ceilings where price has turned before.",
+  "steps": [
+    {
+      "kind": "card",
+      "id": "c1",
+      "phase": "learn",
+      "title": "Floors and ceilings",
+      "body": "Support is a price level where falls have stopped before. Resistance is a level where rises have stopped before. Think of them as zones, not exact lines.",
+      "art": "rc.m1.card1",
+      "demo": {
+        "illustration": true,
+        "candles": [
+          [
+            102,
+            108,
+            100,
+            107
+          ],
+          [
+            107,
+            110,
+            104,
+            105
+          ],
+          [
+            105,
+            106,
+            100,
+            101
+          ],
+          [
+            101,
+            109,
+            100,
+            108
+          ],
+          [
+            108,
+            110,
+            105,
+            106
+          ],
+          [
+            106,
+            107,
+            100,
+            102
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "card",
+      "id": "c2",
+      "phase": "learn",
+      "title": "Why levels matter",
+      "body": "Many traders watch the same old highs and lows, so price often reacts near them. Often, not always: a level is a memory of the past, not a promise.",
+      "art": "rc.m1.card2"
+    },
+    {
+      "kind": "card",
+      "id": "c3",
+      "phase": "learn",
+      "title": "More touches, more attention",
+      "body": "A level that price turned at three times gets more attention than one touched once. But every new test can also wear a level down.",
+      "art": "rc.m1.card3"
+    },
+    {
+      "kind": "card",
+      "id": "c4",
+      "phase": "learn",
+      "title": "Roles can flip",
+      "body": "When price breaks above resistance, that old ceiling sometimes acts as a new floor. When support breaks, it can turn into a ceiling.",
+      "art": "rc.m1.card4",
+      "demo": {
+        "illustration": true,
+        "candles": [
+          [
+            104,
+            110,
+            103,
+            108
+          ],
+          [
+            108,
+            110,
+            105,
+            107
+          ],
+          [
+            107,
+            115,
+            106,
+            114
+          ],
+          [
+            114,
+            116,
+            111,
+            112
+          ],
+          [
+            112,
+            113,
+            110,
+            112
+          ],
+          [
+            112,
+            118,
+            111,
+            117
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "choice",
+      "id": "q1",
+      "phase": "practise",
+      "prompt": "Practice chart (an illustration). Price turned down near 110 three times. What is 110 on this chart?",
+      "choices": [
+        {
+          "id": "support",
+          "label": "Support"
+        },
+        {
+          "id": "resistance",
+          "label": "Resistance"
+        },
+        {
+          "id": "average",
+          "label": "A moving average"
+        }
+      ],
+      "answer": "resistance",
+      "explain": "Rises kept stopping near 110, so it acted as a ceiling: resistance.",
+      "chart": {
+        "illustration": true,
+        "candles": [
+          [
+            100,
+            106,
+            99,
+            105
+          ],
+          [
+            105,
+            110,
+            104,
+            106
+          ],
+          [
+            106,
+            107,
+            101,
+            102
+          ],
+          [
+            102,
+            110,
+            101,
+            108
+          ],
+          [
+            108,
+            109,
+            103,
+            104
+          ],
+          [
+            104,
+            110,
+            103,
+            107
+          ],
+          [
+            107,
+            108,
+            102,
+            103
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "choice",
+      "id": "q2",
+      "phase": "practise",
+      "prompt": "What is support?",
+      "choices": [
+        {
+          "id": "highest",
+          "label": "The highest price of the day"
+        },
+        {
+          "id": "never",
+          "label": "A price that can never be broken"
+        },
+        {
+          "id": "floor",
+          "label": "A level where falls have stopped before"
+        }
+      ],
+      "answer": "floor",
+      "explain": "Support is a floor made by past turning points. It can still break."
+    },
+    {
+      "kind": "choice",
+      "id": "q3",
+      "phase": "practise",
+      "prompt": "Price has bounced off the same support three times. What does that guarantee?",
+      "choices": [
+        {
+          "id": "nothing",
+          "label": "Nothing: it's a past pattern, and levels can break"
+        },
+        {
+          "id": "bounce",
+          "label": "A fourth bounce"
+        },
+        {
+          "id": "rise",
+          "label": "A rise to resistance"
+        }
+      ],
+      "answer": "nothing",
+      "explain": "Levels describe where price reacted before. Every test can also wear them down."
+    },
+    {
+      "kind": "choice",
+      "id": "q4",
+      "phase": "practise",
+      "prompt": "Price breaks above resistance at 50. What can 50 sometimes become?",
+      "choices": [
+        {
+          "id": "support",
+          "label": "A new support"
+        },
+        {
+          "id": "top",
+          "label": "The all-time top"
+        },
+        {
+          "id": "meaningless",
+          "label": "A level nobody watches"
+        }
+      ],
+      "answer": "support",
+      "explain": "Roles can flip: an old ceiling sometimes acts as a new floor."
+    },
+    {
+      "kind": "live",
+      "id": "live",
+      "phase": "conquer",
+      "challenge": "range-finder",
+      "title": "Find the range",
+      "intro": "Real daily candles from CoinGecko: spot the highest high, the lowest low, and where price sits between them."
+    }
+  ]
+}

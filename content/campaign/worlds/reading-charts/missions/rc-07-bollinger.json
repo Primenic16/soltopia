@@ -1,0 +1,189 @@
+{
+  "id": "rc-07-bollinger",
+  "kind": "story",
+  "title": "Bollinger Bands",
+  "goal": "See how bands around an average widen and squeeze with volatility.",
+  "steps": [
+    {
+      "kind": "card",
+      "id": "c1",
+      "phase": "learn",
+      "title": "An average with two bands",
+      "body": "Bollinger Bands draw a moving average, usually over 20 periods, with one band above and one below. The gap is set by how much price has been swinging.",
+      "art": "rc.m7.card1"
+    },
+    {
+      "kind": "card",
+      "id": "c2",
+      "phase": "learn",
+      "title": "Wide and narrow",
+      "body": "When price swings a lot, the bands widen. When price is calm, they squeeze together. They measure volatility, not direction.",
+      "art": "rc.m7.card2"
+    },
+    {
+      "kind": "card",
+      "id": "c3",
+      "phase": "learn",
+      "title": "Touching a band",
+      "body": "Price at the upper band is high compared with its recent average. In a strong trend, price can ride a band for days.",
+      "art": "rc.m7.card3"
+    },
+    {
+      "kind": "card",
+      "id": "c4",
+      "phase": "learn",
+      "title": "A squeeze is not a forecast",
+      "body": "A tight squeeze shows a quiet period. Quiet periods often end, but the bands never say when, or in which direction.",
+      "art": "rc.m7.card4"
+    },
+    {
+      "kind": "choice",
+      "id": "q1",
+      "phase": "practise",
+      "prompt": "Practice chart (an illustration). Where would Bollinger Bands be widest on this chart?",
+      "choices": [
+        {
+          "id": "left",
+          "label": "Around the calm candles on the left"
+        },
+        {
+          "id": "right",
+          "label": "Around the big swinging candles on the right"
+        },
+        {
+          "id": "same",
+          "label": "The same width everywhere"
+        }
+      ],
+      "answer": "right",
+      "explain": "Bigger swings mean higher volatility, so the bands spread wider.",
+      "chart": {
+        "illustration": true,
+        "candles": [
+          [
+            100,
+            101,
+            99,
+            100.5
+          ],
+          [
+            100.5,
+            101.5,
+            99.5,
+            100
+          ],
+          [
+            100,
+            101,
+            99,
+            100.8
+          ],
+          [
+            100.8,
+            101.5,
+            99.8,
+            100.2
+          ],
+          [
+            100.2,
+            107,
+            99,
+            106
+          ],
+          [
+            106,
+            108,
+            97,
+            98
+          ],
+          [
+            98,
+            105,
+            94,
+            104
+          ],
+          [
+            104,
+            110,
+            101,
+            102
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "choice",
+      "id": "q2",
+      "phase": "practise",
+      "prompt": "The bands have squeezed very tight. What does that tell you?",
+      "choices": [
+        {
+          "id": "up",
+          "label": "Price will jump up next"
+        },
+        {
+          "id": "down",
+          "label": "Price will drop next"
+        },
+        {
+          "id": "calm",
+          "label": "Price has been calm recently"
+        }
+      ],
+      "answer": "calm",
+      "explain": "A squeeze describes a quiet past. It doesn't say which way, or when, things change."
+    },
+    {
+      "kind": "choice",
+      "id": "q3",
+      "phase": "practise",
+      "prompt": "What sits in the middle of Bollinger Bands?",
+      "choices": [
+        {
+          "id": "ma",
+          "label": "A moving average"
+        },
+        {
+          "id": "rsi",
+          "label": "The RSI"
+        },
+        {
+          "id": "volume",
+          "label": "The trading volume"
+        }
+      ],
+      "answer": "ma",
+      "explain": "The middle line is a moving average; the bands are drawn around it."
+    },
+    {
+      "kind": "choice",
+      "id": "q4",
+      "phase": "practise",
+      "prompt": "Price touches the upper band. What does that mean?",
+      "choices": [
+        {
+          "id": "fall",
+          "label": "It must fall now"
+        },
+        {
+          "id": "high",
+          "label": "It's high compared with its recent average"
+        },
+        {
+          "id": "broken",
+          "label": "The indicator broke"
+        }
+      ],
+      "answer": "high",
+      "explain": "A touch is a description, not a signal. In strong trends price can ride the band."
+    },
+    {
+      "kind": "live",
+      "id": "live",
+      "phase": "conquer",
+      "challenge": "volatility-check",
+      "title": "Who swings the most?",
+      "intro": "Bands widen with volatility. Real BTC, ETH and SOL daily ranges from CoinGecko: which one swings the most?"
+    }
+  ]
+}

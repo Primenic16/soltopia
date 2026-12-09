@@ -1,0 +1,136 @@
+{
+  "id": "ws-04-custody",
+  "kind": "story",
+  "title": "Custodial vs self-custody",
+  "goal": "Explain \"not your keys, not your coins\".",
+  "steps": [
+    {
+      "kind": "card",
+      "id": "c1",
+      "phase": "learn",
+      "title": "Custodial: someone holds the keys",
+      "body": "When you keep crypto on an exchange, the exchange holds the keys. You log in with a password, and it moves coins for you.",
+      "art": "ws.m4.card1"
+    },
+    {
+      "kind": "card",
+      "id": "c2",
+      "phase": "learn",
+      "title": "Self-custody: you hold the keys",
+      "body": "With a self-custody wallet, only you have the keys and the seed phrase. Nobody can freeze your coins, but nobody can recover them for you either.",
+      "art": "ws.m4.card2"
+    },
+    {
+      "kind": "card",
+      "id": "c3",
+      "phase": "learn",
+      "title": "Not your keys, not your coins",
+      "body": "If a company holds the keys, you're trusting it. If it's hacked, goes bust or stops withdrawals, you may not get your coins back.",
+      "art": "ws.m4.card3"
+    },
+    {
+      "kind": "card",
+      "id": "c4",
+      "phase": "learn",
+      "title": "Pick your trade-off",
+      "body": "Custodial is easier and can reset a lost password. Self-custody gives full control and full responsibility. Hardware wallets keep self-custody keys offline.",
+      "art": "ws.m4.card4"
+    },
+    {
+      "kind": "choice",
+      "id": "q1",
+      "phase": "practise",
+      "prompt": "Your coins sit in an exchange account. Who holds the keys?",
+      "choices": [
+        {
+          "id": "you",
+          "label": "You do"
+        },
+        {
+          "id": "solana",
+          "label": "The Solana network"
+        },
+        {
+          "id": "exchange",
+          "label": "The exchange"
+        }
+      ],
+      "answer": "exchange",
+      "explain": "That's custodial: the exchange holds the keys and you trust it to move coins for you."
+    },
+    {
+      "kind": "choice",
+      "id": "q2",
+      "phase": "practise",
+      "prompt": "What does \"not your keys, not your coins\" mean?",
+      "choices": [
+        {
+          "id": "free",
+          "label": "Coins without keys are free to take"
+        },
+        {
+          "id": "trust",
+          "label": "If someone else holds the keys, you rely on them to get your coins"
+        },
+        {
+          "id": "lost",
+          "label": "Keys don't matter at all"
+        }
+      ],
+      "answer": "trust",
+      "explain": "When a company holds the keys, a hack, collapse or freeze can stop you reaching your coins."
+    },
+    {
+      "kind": "choice",
+      "id": "q3",
+      "phase": "practise",
+      "prompt": "You lose the seed phrase of your self-custody wallet. Who can restore it?",
+      "choices": [
+        {
+          "id": "nobody",
+          "label": "Nobody"
+        },
+        {
+          "id": "support",
+          "label": "The exchange's support team"
+        },
+        {
+          "id": "chain",
+          "label": "The blockchain"
+        }
+      ],
+      "answer": "nobody",
+      "explain": "Self-custody means full responsibility: there's no one to reset it for you."
+    },
+    {
+      "kind": "choice",
+      "id": "q4",
+      "phase": "practise",
+      "prompt": "Which keeps self-custody keys offline?",
+      "choices": [
+        {
+          "id": "exchange",
+          "label": "An exchange account"
+        },
+        {
+          "id": "hardware",
+          "label": "A hardware wallet"
+        },
+        {
+          "id": "bookmark",
+          "label": "A browser bookmark"
+        }
+      ],
+      "answer": "hardware",
+      "explain": "A hardware wallet stores the keys on a device that stays off the internet."
+    },
+    {
+      "kind": "live",
+      "id": "live",
+      "phase": "conquer",
+      "challenge": "global-market",
+      "title": "Who holds all this?",
+      "intro": "Real CoinGecko totals: every dollar of this market sits behind someone's keys, yours or a company's."
+    }
+  ]
+}

@@ -149,18 +149,23 @@ const loadReal = async () => {
   return r.value.index;
 };
 
-test("World 1 is Crypto Basics; a planned world doesn't block the live world after it", async () => {
+test("World 1 is Crypto Basics; the six worlds open in order, a planned world doesn't block", async () => {
   const c = await loadReal();
-  assert.equal(c.worlds[0].id, "crypto-basics");
+  assert.deepEqual(c.worlds.map((w) => w.id), ["crypto-basics", "wallets-safety", "market-fundamentals", "reading-charts", "risk-strategy", "solana-onchain"]);
   let u = computeUnlocks(c, fresh());
   assert.equal(u.worlds["crypto-basics"], "open");
   assert.equal(u.next?.id, "cb-01-money");
-  assert.equal(u.worlds["market-fundamentals"], "locked");
+  assert.equal(u.worlds["wallets-safety"], "locked");
   const p = applyPlacement(fresh(), "crypto-basics", "cb-mastery", { correct: 5, total: 5, conquered: true, stars: 3 }, "2026-12-09", new Date()).state;
   u = computeUnlocks(c, p);
+  assert.equal(u.worlds["wallets-safety"], "open");
+  assert.equal(u.worlds["market-fundamentals"], "locked");
+  assert.equal(u.next?.id, "ws-01-wallet");
+  // A world with no content yet shows as coming soon and doesn't block the one after it.
+  const planned = { ...c, worlds: c.worlds.map((w) => (w.id === "wallets-safety" ? { ...w, status: "planned" as const, missions: [], mastery: null } : w)) };
+  u = computeUnlocks(planned as typeof c, p);
   assert.equal(u.worlds["wallets-safety"], "coming-soon");
-  assert.equal(u.worlds["market-fundamentals"], "open", "Wallets and Safety has no content yet, so it doesn't block");
-  assert.equal(u.next?.id, "mf-01-supply-demand");
+  assert.equal(u.worlds["market-fundamentals"], "open");
 });
 
 test("skip test: pass completes the world, keeps missions open, pays mastery once", async () => {
