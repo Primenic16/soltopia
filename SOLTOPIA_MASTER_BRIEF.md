@@ -63,6 +63,13 @@ A **progression-based trading education adventure game** for young adults. It is
 - Role (confirmed by the project owner, 2026-12-09): mentor for World 4, Reading Charts. A chart is a blueprint of what buyers and sellers already did.
 - Character production: 5 of 9 (Sollie, Arnold, Ellie, Bernie, Kim).
 
+## 3f. Paul the chess master, Mentor 05: Risk and Strategy (locked 2026-12-09)
+
+- **Character master: `art/paul_official.webp`.** Silver hair, white beard and moustache, golden spectacles on a chain; cream linen suit with sleeves pushed up, navy floral waistcoat with a gold watch chain, white open-collar shirt, burgundy patterned scarf with fringes, gold knight pin on the lapel; brown belt, gold wristwatch, brown loafers. Signature accessory: a black chess knight.
+- Personality: wise, sophisticated, patient and strategically minded.
+- Role (locked by the project owner, 2026-12-09): mentor for World 5, Risk and Strategy.
+- Character production: 6 of 9 (Sollie, Arnold, Ellie, Bernie, Kim, Paul).
+
 ## 4. Story: The Lost Atlas
 
 - A continuous narrative: Sollie has lost the Atlas, and the player helps recover it.

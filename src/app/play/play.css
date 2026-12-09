@@ -443,6 +443,9 @@ a.ui-btn { text-decoration: none; text-align: center; }
 .mentor--lifeguard { --mentor-ring: #ff8f80; --mentor-bg: #fff0ee; }
 .mentor--boutique { --mentor-ring: #f2b544; --mentor-bg: #fff6e6; }
 .mentor--blueprint { --mentor-ring: #6f8fe0; --mentor-bg: #eef3ff; }
+.mentor--chess { --mentor-ring: #9b3349; --mentor-bg: #fbf3ea; }
+.mentor--chess .arnold__bubble { background: #fbf3ea; border-color: #c98a96; }
+.mentor--chess .arnold__bubble b { color: #8a2338; }
 .mentor--blueprint .arnold__bubble { background: #eef3ff; border-color: #8ea8ea; }
 .mentor--blueprint .arnold__bubble b { color: #2f4fb0; }
 @media (min-width: 600px) { .mentor .arnold__art { width: 120px; } .mentor--face .arnold__art { width: 72px; } }
