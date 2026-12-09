@@ -21,13 +21,13 @@ export const MENTORS: Record<string, Mentor> = {
   "crypto-basics": {
     // Ellie moved here from Market Fundamentals (project owner, 2026-12-09).
     name: "Ellie",
-    role: "Boutique owner, Crypto Basics mentor",
+    role: "Artist entrepreneur, Crypto Basics mentor",
     art: "ellie.idle",
     face: "ellie.face",
     tone: "boutique",
     lines: {
       // Placeholder lines until ChatGPT writes Ellie's new voice.
-      world: "I'm Ellie. I run a boutique, so money passes through my hands all day. Let's find out what crypto actually is, one coin at a time.",
+      world: "I'm Ellie. I make art and sell it myself, so I care how money works. Let's find out what crypto actually is, one coin at a time.",
       lesson: "Money is just an agreement. Let's see how crypto makes one.",
     },
   },

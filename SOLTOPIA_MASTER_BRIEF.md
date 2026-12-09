@@ -47,7 +47,7 @@ A **progression-based trading education adventure game** for young adults. It is
 ## 3c. Ellie, Mentor 01: Market Fundamentals (locked 2026-12-09)
 
 - **Official character master: `art/ellie_official.webp`.** Tropical floral jumpsuit, red sash, woven handbag, gold accessories, no hat. Black line art and bold cel shading, consistent with Sollie and Arnold.
-- Profession: fashion entrepreneur and boutique owner. Personality: charismatic, ambitious, stylish, business-savvy.
+- Profession: **artist entrepreneur** (changed from boutique owner by the owner, 2026-12-09). Personality: charismatic, ambitious, stylish, business-savvy.
 - Teaches: supply and demand, buying and selling, pricing, profit margins and market trends (the Market Fundamentals world).
 - Character production: 3 of 9 approved (Sollie, Arnold, Ellie).
 
@@ -93,7 +93,8 @@ A **progression-based trading education adventure game** for young adults. It is
 - The animal art is archived, not deleted: in-app files in `public/art/archive/v2/animal_cast_2026-12-09/`, masters in `art/source/`. The app shows placeholders until the new art is approved.
 - Superseded: "3g. All-animal cast", the animal looks in 3h, and the reaction brief `docs/CHATGPT_REACTIONS_BRIEF.md`.
 - **Nathalie is LOCKED** (project owner, 2026-12-09): master sheet `art/source/nathalie_sheet_master.webp`. Long wavy blonde hair with a red hibiscus, green eyes, tanned skin, gold hoops and bangles, red bead bracelet, shell necklace and anklet, white ribbed crop top, red floral open shirt worn off the shoulders, white shorts with a brown belt and a thigh pouch, red platform sandals. Five expressions: laughing, sulking, mocking, puzzled, smug. Her style sets the bar for the cast. HD 4x versions (full body 2328×6128) are in `art/source/nathalie_hd/`, for promo and video use. Final lock confirmed by the owner after the upscale (2026-12-09).
-- **Ellie** (World 1 mentor) in Nathalie's style, 2026-12-09: master sheet `art/source/ellie_sheet_master.webp`, HD in `art/source/ellie_hd/`. Long curly brown hair in a high ponytail, mint and purple bandana, yellow sunglasses on her head, triangle earrings, purple watch, white off-shoulder top, purple apron dungarees with a mint sash and a tablet pocket, cream cargo trousers, purple sneakers.
+- **Ellie** (World 1 mentor, now an **artist entrepreneur**, owner 2026-12-09) in Nathalie's style, 2026-12-09: master sheet `art/source/ellie_sheet_master.webp`, HD in `art/source/ellie_hd/`. Long curly brown hair in a high ponytail, mint and purple bandana, yellow sunglasses on her head, triangle earrings, purple watch, white off-shoulder top, purple apron dungarees with a mint sash and a tablet pocket, cream cargo trousers, purple sneakers.
+- **Ali** (World 3 mentor, fisherman) in Nathalie's style, 2026-12-09: master sheet `art/source/ali_sheet_master.webp`, HD in `art/source/ali_hd/`. Older (grey streak and grey beard), long black wavy hair, frayed straw hat with a blue band, blue hibiscus shirt open over a white tee, shell pendant, bead bracelet on his right wrist, watch on his left, tan cargo shorts, net bag of fish and a leather pouch at his hip, a striped towel, navy sandals.
 - **Sollie (dodo) and Arnold (gecko) stay as animal mascots** (project owner, 2026-12-09). They are the only animals: companion mascots next to the human cast. Their art is unchanged.
 
 ## 4. Story (project owner, 2026-12-09)
@@ -104,7 +105,7 @@ On the island, **Sollie guides you through 6 mentors**, one per world, to make y
 
 | World | Mentor |
 |---|---|
-| 1 Crypto Basics | Ellie, boutique owner |
+| 1 Crypto Basics | Ellie, artist entrepreneur |
 | 2 Wallets and Safety | Bernie, lifeguard |
 | 3 Market Fundamentals | Ali, fisherman |
 | 4 Reading Charts | Kim, architect |
