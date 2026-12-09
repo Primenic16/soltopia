@@ -1,6 +1,7 @@
 // World 1 real-data builders: answers come from the data; unclear data is skipped.
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { key, showsData } from "./answer.ts";
 import { buildCoinRanking, buildStablecoinPeg, buildSupplyCheck, type BasicsRow } from "../src/lib/market/basics.ts";
 
 const row = (id: string, name: string, price: number, cap: number, change: number, circ: number | null, max: number | null): BasicsRow => ({
@@ -20,7 +21,7 @@ test("coin ranking: right answers from the data, all carry CoinGecko data", () =
   const qs = buildCoinRanking(rows(), T);
   assert.equal(qs.length, 3);
   assert.equal(ans(qs[0] as never), "$900");
-  assert.equal(qs[1].answer, "bitcoin");
+  assert.equal(key(qs[1]), "Bitcoin>Ethereum>Solana");
   assert.equal(qs[2].answer, "tether", "the biggest $1 coin is bigger than SOL here");
   for (const q of qs) assert.equal(q.data?.provider, "CoinGecko");
 });
@@ -29,7 +30,7 @@ test("supply check: share bucket, the one capped coin, market cap maths", () => 
   const qs = buildSupplyCheck(rows(), T);
   const byId = Object.fromEntries(qs.map((q) => [q.id, q]));
   assert.equal(byId["supply-btc-share"].answer, "80to99"); // 94.8%
-  assert.equal(byId["supply-capped"].answer, "bitcoin");
+  assert.match(String(key(byId["supply-capped"])), /^Bitcoin=Capped at 21 million\|Ethereum=No cap/);
   assert.match(ans(byId["supply-cap-math"] as never), /77\.0 billion/);
 });
 
@@ -43,7 +44,7 @@ test("supply check skips unclear data", () => {
 
 test("stablecoin peg: holding $1, which is the stablecoin, which moved less", () => {
   const qs = buildStablecoinPeg(rows(), T);
-  assert.deepEqual(qs.map((q) => q.answer), ["yes", "usd-coin", "usd-coin"]);
+  assert.deepEqual(qs.map(key), ["yes", "usd-coin", "USDC"]);
   const off = rows();
   off[3].current_price = 0.97;
   assert.equal(buildStablecoinPeg(off, T)[0].answer, "no");

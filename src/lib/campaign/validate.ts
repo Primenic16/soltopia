@@ -2,7 +2,7 @@
 // same checks run in the app loader, in `npm run content:check` and in tests.
 // Every error names the file and the step, so content authors can fix it alone.
 import type { Candle } from "../market/candles.ts";
-import { LIVE_CHALLENGE_IDS, LIVE_FOCUS, type LiveChallengeId, type Mission, type Phase, type Step } from "../lesson/types.ts";
+import { isQuestion, LIVE_CHALLENGE_IDS, LIVE_FOCUS, type LiveChallengeId, type Mission, type Phase, type Step } from "../lesson/types.ts";
 import type { CampaignFile, CampaignIndex, MissionSummary, WorldFile, WorldSummary } from "./types.ts";
 
 export type Result<T> = { ok: true; value: T } | { ok: false; errors: string[] };
@@ -88,6 +88,36 @@ function parseStep(raw: unknown, where: string, errs: string[]): Step | null {
       if (!Number.isInteger(raw.answer) || (raw.answer as number) < 0 || (raw.answer as number) >= n) errs.push(`${at}: "answer" must be the index of a candle, 0 to ${n - 1} (0 is the leftmost)`);
       return { kind: "chart-pick", id: raw.id as string, phase: raw.phase as Phase, prompt: raw.prompt as string, chart: chart!, answer: raw.answer as number, explain: raw.explain as string };
     }
+    case "match":
+    case "order":
+    case "fill": {
+      if (!str(raw.prompt)) errs.push(`${at}: missing "prompt"`);
+      if (!str(raw.explain)) errs.push(`${at}: missing "explain" (shown after every answer)`);
+      const base = { id: raw.id as string, phase: raw.phase as Phase, prompt: raw.prompt as string, explain: raw.explain as string };
+      if (raw.kind === "match") {
+        const pairs = Array.isArray(raw.pairs) ? raw.pairs : [];
+        if (pairs.length < 2 || pairs.length > 5) errs.push(`${at}: a match needs 2 to 5 "pairs"`);
+        if (!pairs.every((p) => isObj(p) && str(p.left) && str(p.right))) errs.push(`${at}: every pair needs "left" and "right"`);
+        const rights = pairs.map((p) => (isObj(p) ? p.right : ""));
+        if (new Set(rights).size !== rights.length) errs.push(`${at}: the right-hand items must all be different`);
+        return { kind: "match", ...base, pairs: pairs as { left: string; right: string }[] };
+      }
+      if (raw.kind === "order") {
+        const items = Array.isArray(raw.items) ? raw.items : [];
+        if (items.length < 3 || items.length > 6 || !items.every(str)) errs.push(`${at}: "items" must be 3 to 6 texts, in the right order`);
+        if (new Set(items).size !== items.length) errs.push(`${at}: order items must all be different`);
+        const ends = Array.isArray(raw.ends) && raw.ends.length === 2 && raw.ends.every(str) ? (raw.ends as [string, string]) : undefined;
+        return { kind: "order", ...base, items: items as string[], ...(ends ? { ends } : {}) };
+      }
+      const text = str(raw.text) ? (raw.text as string) : "";
+      const blanks = text.split("___").length - 1;
+      const options = Array.isArray(raw.options) ? raw.options : [];
+      const answer = Array.isArray(raw.answer) ? raw.answer : [];
+      if (blanks < 1 || blanks > 3) errs.push(`${at}: "text" needs 1 to 3 blanks written as ___`);
+      if (!options.every(str) || options.length < 2 || options.length > 8) errs.push(`${at}: "options" must be 2 to 8 words`);
+      if (answer.length !== blanks || !answer.every((a) => options.includes(a))) errs.push(`${at}: "answer" must list one option per blank, in order`);
+      return { kind: "fill", ...base, text, options: options as string[], answer: answer as string[] };
+    }
     case "live": {
       if (!LIVE_CHALLENGE_IDS.includes(raw.challenge as never)) errs.push(`${at}: "challenge" must be one of ${LIVE_CHALLENGE_IDS.join(", ")}`);
       if (raw.phase !== "conquer") errs.push(`${at}: live steps belong to the "conquer" phase`);
@@ -97,7 +127,7 @@ function parseStep(raw: unknown, where: string, errs: string[]): Step | null {
       return { kind: "live", id: raw.id as string, phase: "conquer", challenge: raw.challenge as never, title: raw.title as string, intro: raw.intro as string, ...(typeof raw.focus === "string" ? { focus: raw.focus } : {}) };
     }
     default:
-      errs.push(`${at}: "kind" must be card, choice, chart-pick or live`);
+      errs.push(`${at}: "kind" must be card, choice, chart-pick, match, order, fill or live`);
       return null;
   }
 }
@@ -114,7 +144,7 @@ export function parseMission(raw: unknown, file: string, world: string): Result<
   const ids = steps.map((s) => s.id);
   const dup = ids.find((id, i) => ids.indexOf(id) !== i);
   if (dup) errs.push(`${file}: step id "${dup}" is used twice`);
-  if (!steps.some((s) => s.kind === "choice" || s.kind === "chart-pick" || s.kind === "live")) errs.push(`${file}: a mission needs at least one question or live step`);
+  if (!steps.some((s) => isQuestion(s) || s.kind === "live")) errs.push(`${file}: a mission needs at least one question or live step`);
   if (errs.length) return { ok: false, errors: errs };
   return { ok: true, value: { id: raw.id as string, world, kind: raw.kind as Mission["kind"], title: raw.title as string, goal: raw.goal as string, steps } };
 }
@@ -148,7 +178,7 @@ const summarize = (m: Mission, num: number): MissionSummary => ({
   num,
   title: m.title,
   goal: m.goal,
-  questions: m.steps.filter((s) => s.kind === "choice" || s.kind === "chart-pick").length,
+  questions: m.steps.filter(isQuestion).length,
   live: m.steps.filter((s) => s.kind === "live").length,
 });
 

@@ -146,3 +146,24 @@ It lists every problem with its file and step. Fix the problems and run it again
 ## Art slots
 
 Ids like `mf.m2.card1`, `market-fundamentals.node.3` and `market-fundamentals.mastery.node` are art slots. Known slots are listed in `src/content/assets.ts`. Unknown ids still show a labelled placeholder, so content never waits for art.
+
+## Tap exercises: match, order, fill
+
+Besides `choice` and `chart-pick`, a mission step can be one of these. Each needs `id`, `phase`, `prompt` (keep it short) and `explain`.
+
+```json
+{ "kind": "match", "id": "q1", "phase": "practise", "prompt": "Match each wallet to its network.", "explain": "…",
+  "pairs": [{ "left": "Phantom", "right": "Solana" }, { "left": "MetaMask", "right": "EVM" }] }
+
+{ "kind": "order", "id": "q2", "phase": "practise", "prompt": "Put the steps in order.", "explain": "…",
+  "items": ["First step", "Second step", "Third step"], "ends": ["First", "Last"] }
+
+{ "kind": "fill", "id": "q3", "phase": "practise", "prompt": "Fill the gaps.", "explain": "…",
+  "text": "A green candle closed ___ its open.", "options": ["above", "below"], "answer": ["above"] }
+```
+
+- `match`: 2 to 5 pairs, every right-hand item different. The right column is shuffled on screen.
+- `order`: 3 to 6 items, written in the right order. They are shuffled on screen. `ends` is optional.
+- `fill`: 1 to 3 blanks written `___`, 2 to 8 `options`, `answer` lists one option per blank.
+
+Live challenges also produce `bar-pick` (tap the right bar of a real bar chart) and charts drawn from real data (bars, a price line, a donut). Those are built from CoinGecko data only; they can't be authored.

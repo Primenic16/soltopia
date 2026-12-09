@@ -1,6 +1,7 @@
 // On-chain pool builders: pools found by token address, junk filtered, answers from the data.
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { key, showsData } from "./answer.ts";
 import { buildOnchainActivity, buildPoolCheck, cleanTrending, solUsdcPools, SOL_MINT, USDC_MINT, type Pool } from "../src/lib/market/onchain.ts";
 
 const T = "2026-12-09T12:00:00Z";
@@ -22,8 +23,8 @@ test("SOL/USDC pools are found by token address, not by name; one per DEX", () =
   assert.equal(real[2].liquidityUsd, 2.53e6, "biggest pool per DEX");
 
   const by = Object.fromEntries(buildPoolCheck(pools, T).map((q) => [q.id, q]));
-  assert.equal(by["pool-deepest"].answer, "orca");
-  assert.equal(by["pool-slippage"].answer, "orca");
+  assert.equal(key(by["pool-deepest"]), "Orca");
+  assert.equal(key(by["pool-slippage"]), "Orca/deeper");
   assert.equal(by["pool-turnover"], undefined, "71.4 / 14.85 = 4.8x sits near the 5x edge: skipped");
   const clear = pools.map((p) => (p.dex === "orca" && p.liquidityUsd === 14.85e6 ? { ...p, volume24hUsd: 30e6 } : p));
   assert.equal(buildPoolCheck(clear, T).find((q) => q.id === "pool-turnover")?.answer, "some", "30 / 14.85 = 2x");
@@ -57,8 +58,8 @@ test("on-chain activity: age count, busiest pool, buys vs sells", () => {
   ];
   const by = Object.fromEntries(buildOnchainActivity(pools, T).map((q) => [q.id, q]));
   assert.equal(by["chain-young"].answer, "2");
-  assert.equal(by["chain-busiest"].answer, "p2", "RUMORS");
-  assert.equal(by["chain-buys-sells"].answer, "buys", "CLAUDIA: 6,912 buys vs 6,107 sells");
+  assert.equal(key(by["chain-busiest"]), "RUMORS / SOL");
+  assert.equal(key(by["chain-buys-sells"]), "buys/sells", "CLAUDIA: 6,912 buys vs 6,107 sells");
   assert.match(by["chain-buys-sells"].prompt, /CLAUDIA/);
 });
 
@@ -66,6 +67,6 @@ test("every on-chain question shows its data", () => {
   const pools = [pool({ dex: "orca", liquidityUsd: 14.85e6, volume24hUsd: 30e6 }), pool({ dex: "raydium", liquidityUsd: 9.74e6 }), pool({ dex: "meteora", liquidityUsd: 2.53e6 })];
   const trending = ["A / SOL", "B / SOL", "C / SOL", "D / SOL"].map((name, i) => pool({ name, buys24h: 1000 * (i + 1) ** 2, sells24h: 700 * (i + 1) ** 2, createdAt: `2026-1${i % 2}-0${i + 1}T00:00:00Z` }));
   for (const q of [...buildPoolCheck(pools, T), ...buildOnchainActivity(trending, T)]) {
-    assert.ok(q.kind === "choice" && q.table && q.table.rows.length > 0, `${q.id} has a data table`);
+    assert.ok(showsData(q), `${q.id} shows its data`);
   }
 });

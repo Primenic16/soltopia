@@ -2,7 +2,7 @@
 // Pure functions: they take fetched data and return question steps whose
 // answers are computed from that data. If the data doesn't give a clear,
 // fair answer, the question is skipped rather than guessed.
-import type { ChoiceStep, ChartPickStep, DataSource, DataTable, QuestionStep } from "../lesson/types";
+import type { BarPickStep, ChoiceStep, ChartPickStep, DataSource, DataTable, FillStep, QuestionStep } from "../lesson/types";
 import {
   clearlyWidest,
   fmtPct,
@@ -41,25 +41,22 @@ export function buildMarketPulse(rows: MarketPulseRow[], fetchedAt: string): Que
   const ok = rows.filter((r) => r.price_change_percentage_24h !== null && Number.isFinite(r.price_change_percentage_24h));
   const out: QuestionStep[] = [];
   const data = src("/coins/markets", ok.map((r) => r.id).join(","), ok.map((r) => r.name).join(", "), fetchedAt);
-  const choices = ok.map((r) => ({ id: r.id, label: r.name }));
-
+  
   const sol = ok.find((r) => r.id === "solana");
   if (sol && Math.abs(sol.price_change_percentage_24h!) >= 0.05) {
     const up = sol.price_change_percentage_24h! > 0;
     out.push({
-      kind: "choice",
+      kind: "fill",
       id: "pulse-sol-direction",
       phase: "conquer",
-      prompt: `Live check: Solana costs $${fmtPrice(sol.current_price)} right now. Compared with 24 hours ago, is that higher or lower?`,
-      choices: [
-        { id: "higher", label: "Higher: buyers pushed harder" },
-        { id: "lower", label: "Lower: sellers pushed harder" },
-      ],
-      answer: up ? "higher" : "lower",
-      explain: `Solana moved ${fmtPct(sol.price_change_percentage_24h!)} in 24 hours. ${up ? "More demand than supply at the old price, so price rose." : "More supply than demand at the old price, so price fell."}`,
-      table: { columns: ["Solana", "Price"], rows: [{ cells: ["24 hours ago", `$${fmtPrice(sol.current_price / (1 + sol.price_change_percentage_24h! / 100))}`] }, { cells: ["Now", `$${fmtPrice(sol.current_price)}`] }], note: "24 hours ago is worked out from CoinGecko's 24h change." } satisfies DataTable,
+      prompt: "Solana, last 24 hours.",
+      text: "The price went ___, so ___ pushed harder.",
+      options: ["up", "down", "buyers", "sellers"],
+      answer: up ? ["up", "buyers"] : ["down", "sellers"],
+      explain: `${fmtPct(sol.price_change_percentage_24h!)} in 24 hours. ${up ? "More buyers than sellers." : "More sellers than buyers."}`,
+      visual: { type: "line", unit: "$", points: [{ label: "24h ago", value: sol.current_price / (1 + sol.price_change_percentage_24h! / 100) }, { label: "Now", value: sol.current_price }], note: "24h ago is worked out from CoinGecko's 24h change." },
       data: src("/coins/markets", "solana", "Solana", fetchedAt),
-    } satisfies ChoiceStep);
+    } satisfies FillStep);
   }
 
   if (ok.length >= 2) {
@@ -67,32 +64,31 @@ export function buildMarketPulse(rows: MarketPulseRow[], fetchedAt: string): Que
     const gap = Math.abs(byMove[0].price_change_percentage_24h!) - Math.abs(byMove[1].price_change_percentage_24h!);
     if (gap >= 0.25) {
       const lines = ok.map((r) => `${r.name} ${fmtPct(r.price_change_percentage_24h!)}`).join(" · ");
+      void lines;
       out.push({
-        kind: "choice",
+        kind: "bar-pick",
         id: "pulse-biggest-move",
         phase: "conquer",
-        prompt: "Which of these had the biggest price move in the last 24 hours, up or down?",
-        choices,
-        answer: byMove[0].id,
-        explain: `${lines}. The biggest swing was ${byMove[0].name}.`,
-        table: { columns: ["Coin", "Price", "24h change"], rows: ok.map((r) => ({ cells: [r.name, `$${fmtPrice(r.current_price)}`, fmtPct(r.price_change_percentage_24h!)], bar: rel(r.price_change_percentage_24h!, ok.map((x) => x.price_change_percentage_24h!)) })), note: "Bars show the size of the move, up or down." } satisfies DataTable,
+        prompt: "Tap the biggest 24h move, up or down.",
+        bars: ok.map((r) => ({ label: r.name, value: r.price_change_percentage_24h!, display: fmtPct(r.price_change_percentage_24h!) })),
+        answer: ok.indexOf(byMove[0]),
+        explain: `${byMove[0].name} swung the most.`,
         data,
-      } satisfies ChoiceStep);
+      } satisfies BarPickStep);
     }
 
     const byVol = [...ok].sort((a, b) => b.total_volume - a.total_volume);
     if (byVol[0].total_volume >= byVol[1].total_volume * 1.1) {
       out.push({
-        kind: "choice",
+        kind: "bar-pick",
         id: "pulse-most-volume",
         phase: "conquer",
-        prompt: "Volume is how much was traded. Which of these was traded the most in the last 24 hours?",
-        choices,
-        answer: byVol[0].id,
-        explain: `${byVol[0].name} had about $${(byVol[0].total_volume / 1e9).toFixed(1)} billion in 24h volume, the most of the three.`,
-        table: { columns: ["Coin", "Traded, 24h"], rows: ok.map((r) => ({ cells: [r.name, bn(r.total_volume)], bar: rel(r.total_volume, ok.map((x) => x.total_volume)) })), note: "24-hour trading volume in US dollars." } satisfies DataTable,
+        prompt: "Volume = money traded. Tap the most traded.",
+        bars: ok.map((r) => ({ label: r.name, value: r.total_volume, display: bn(r.total_volume) })),
+        answer: ok.indexOf(byVol[0]),
+        explain: `${byVol[0].name}: about $${(byVol[0].total_volume / 1e9).toFixed(1)} billion in 24h.`,
         data,
-      } satisfies ChoiceStep);
+      } satisfies BarPickStep);
     }
   }
   return out;
@@ -124,7 +120,7 @@ export function buildCandleReader(all: Candle[], coin: string, coinName: string,
       kind: "choice",
       id: "candle-kind",
       phase: "conquer",
-      prompt: `These are real ${candleSize} candles for a coin. Is the ringed candle bullish or bearish?`,
+      prompt: "The ringed candle is…",
       chart: { candles: cs, highlight: pick, illustration: false },
       choices: [
         { id: "bullish", label: "Bullish: it closed above its open" },
@@ -142,7 +138,7 @@ export function buildCandleReader(all: Candle[], coin: string, coinName: string,
       kind: "chart-pick",
       id: "candle-widest",
       phase: "conquer",
-      prompt: "Tap the candle with the biggest range: the longest distance from its high to its low, wicks included.",
+      prompt: "Tap the tallest candle, wicks included.",
       chart: { candles: cs, illustration: false },
       answer: w,
       explain: `That candle went from $${fmtPrice(cs[w].l)} to $${fmtPrice(cs[w].h)}, the widest swing on this chart.`,
@@ -157,7 +153,7 @@ export function buildCandleReader(all: Candle[], coin: string, coinName: string,
       kind: "choice",
       id: "candle-majority",
       phase: "conquer",
-      prompt: `Look at all ${cs.length} candles. Were most of them bullish or bearish?`,
+      prompt: "Most of these candles are…",
       chart: { candles: cs, illustration: false },
       choices: [
         { id: "bullish", label: "Mostly bullish" },
@@ -200,7 +196,7 @@ export function buildTrendSpotter(series: TrendSeries[]): QuestionStep[] {
       kind: "choice",
       id: "trend-read",
       phase: "conquer",
-      prompt: `A real coin over the last ${s.candles.length} days, coin name hidden. What is the trend?`,
+      prompt: "Real coin, name hidden. The trend?",
       chart: { candles: s.candles, illustration: false },
       choices: [
         { id: "up", label: "Uptrend: higher highs and higher lows" },
@@ -221,7 +217,7 @@ export function buildTrendSpotter(series: TrendSeries[]): QuestionStep[] {
       kind: "choice",
       id: "trend-end-vs-start",
       phase: "conquer",
-      prompt: "On this chart, did the price end higher or lower than where it started?",
+      prompt: "Did it end higher or lower than it started?",
       chart: { candles: s.candles, illustration: false },
       choices: [
         { id: "higher", label: "Higher" },

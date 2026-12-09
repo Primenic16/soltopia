@@ -502,3 +502,75 @@ a.ui-btn { text-decoration: none; text-align: center; }
 .card__links span { color: #3d2a57; font-size: 0.95rem; }
 .card__links small { color: var(--brand-purple); font-weight: 700; }
 @media (min-width: 900px) { .card__links { grid-template-columns: repeat(2, 1fr); } }
+
+/* ---------- real-data charts (bars, line, donut) ---------- */
+.viz { position: relative; margin: 0; padding: 30px 12px 12px; border-radius: 18px; background: #fff; box-shadow: 0 4px 0 #e3d9f1; }
+.viz__tag { position: absolute; top: 8px; left: 10px; font-size: 0.68rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; padding: 2px 8px; border-radius: 99px; background: #ddfcef; color: #0a7a4c; }
+.viz__note { margin: 8px 0 0; font-size: 0.78rem; color: var(--ink-soft); }
+.viz__svg { display: block; width: 100%; height: auto; }
+.viz__line { fill: none; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+.viz__line.is-up { stroke: #0fbf76; } .viz__line.is-down { stroke: #e5486e; }
+.viz__area.is-up { fill: rgba(15, 191, 118, 0.12); } .viz__area.is-down { fill: rgba(229, 72, 110, 0.1); }
+.viz__dot.is-up { fill: #0fbf76; } .viz__dot.is-down { fill: #e5486e; }
+
+.bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.bars__row { width: 100%; display: grid; grid-template-columns: minmax(70px, 30%) 1fr auto; align-items: center; gap: 10px; padding: 6px 4px; border: 0; background: none; font: inherit; color: var(--ink); text-align: left; border-radius: 12px; }
+button.bars__row { cursor: pointer; border: 2px solid #e3d9f1; background: #fff; padding: 10px 10px; box-shadow: 0 3px 0 #e3d9f1; }
+button.bars__row:active { transform: translateY(2px); box-shadow: 0 1px 0 #e3d9f1; }
+.bars__label { font-weight: 700; font-size: 0.92rem; line-height: 1.2; }
+.bars__track { position: relative; height: 16px; border-radius: 99px; background: #f3eefa; overflow: hidden; }
+.bars__fill { position: absolute; top: 0; bottom: 0; left: 0; border-radius: 99px; background: linear-gradient(90deg, #9945ff, #b77cff); }
+.bars--signed .bars__track::after { content: ""; position: absolute; left: 50%; top: -2px; bottom: -2px; width: 2px; background: #cbbde3; }
+.bars--signed .bars__fill { background: #0fbf76; }
+.bars--signed .bars__fill.is-neg { background: #e5486e; }
+.bars__value { font-weight: 800; font-size: 0.92rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bars li.is-right .bars__row { border-color: #0fbf76; background: #ddfcef; box-shadow: 0 3px 0 #0fbf76; }
+.bars li.is-wrong .bars__row { border-color: var(--wrong); background: #ffe9ee; box-shadow: 0 3px 0 var(--wrong); }
+.bars li.is-dim { opacity: 0.55; }
+
+.donut { display: grid; grid-template-columns: 130px 1fr; gap: 14px; align-items: center; }
+.donut__svg { width: 130px; height: 130px; }
+.donut__legend { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.donut__legend li { display: grid; grid-template-columns: 12px 1fr auto; gap: 8px; align-items: center; font-size: 0.92rem; }
+.donut__legend i { width: 12px; height: 12px; border-radius: 4px; }
+.donut__legend b { font-variant-numeric: tabular-nums; }
+
+/* ---------- tap exercises: match, order, fill ---------- */
+.tile, .chip {
+  font: inherit; font-weight: 700; color: var(--ink); cursor: pointer; border-radius: 14px;
+  border: 2px solid #e3d9f1; background: #fff; box-shadow: 0 3px 0 #e3d9f1; transition: transform 80ms ease, box-shadow 80ms ease;
+}
+.tile:active:not(:disabled), .chip:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 #e3d9f1; }
+.tile:disabled, .chip:disabled { cursor: default; }
+.tile { width: 100%; min-height: 54px; padding: 10px 12px; text-align: left; font-size: 0.95rem; line-height: 1.25; word-break: break-word; }
+.tile.is-selected { border: 2px dashed #1d1530; box-shadow: none; background: #fffbe6; transform: translateY(-2px); }
+.tile.pair-a { border-color: #9945ff; background: #f1e6ff; box-shadow: 0 3px 0 #9945ff; }
+.tile.pair-b { border-color: #0fbf76; background: #ddfcef; box-shadow: 0 3px 0 #0fbf76; }
+.tile.pair-c { border-color: #f29b13; background: #fff1d9; box-shadow: 0 3px 0 #f29b13; }
+.tile.pair-d { border-color: #e5486e; background: #ffe9ee; box-shadow: 0 3px 0 #e5486e; }
+.tile.pair-e { border-color: #2a9fd6; background: #e2f4fc; box-shadow: 0 3px 0 #2a9fd6; }
+.match { display: grid; gap: 12px; }
+.match__cols { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.match__cols ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; align-content: start; }
+
+.order { display: grid; gap: 12px; }
+.order__slots { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.order__slots li { display: grid; grid-template-columns: 30px 1fr; gap: 8px; align-items: center; }
+.order__n { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; background: var(--brand-purple); color: #fff; font-weight: 800; }
+.order__blank { min-height: 50px; display: flex; align-items: center; padding: 0 12px; border-radius: 14px; border: 2px dashed #d6c9ea; color: #a493c0; font-weight: 700; font-size: 0.85rem; }
+.tile.is-placed { min-height: 50px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.chip { padding: 10px 14px; font-size: 0.95rem; }
+.chip:disabled { opacity: 0.35; box-shadow: none; }
+
+.fill { display: grid; gap: 14px; }
+.fill__text { margin: 0; font-size: 1.2rem; line-height: 2.2; font-weight: 600; }
+.fill__blank {
+  display: inline-block; min-width: 92px; margin: 0 4px; padding: 2px 10px; vertical-align: baseline; font: inherit; font-weight: 800; line-height: 1.5;
+  border: 0; border-bottom: 3px solid var(--brand-purple); border-radius: 8px 8px 0 0; background: #f3eaff; color: var(--brand-purple); cursor: pointer;
+}
+.fill__blank.is-right { background: #ddfcef; color: #0a7a4c; border-color: #0fbf76; }
+.fill__blank.is-fixed { background: #fff1d9; color: #8a5300; border-color: #f29b13; }
+
+.play--twilight .viz, .play--twilight .tile, .play--twilight .chip, .play--twilight button.bars__row { background: var(--surface); color: inherit; border-color: var(--line); box-shadow: 0 3px 0 var(--shadow-c); }
+.play--twilight .bars__row, .play--twilight .bars__label { color: inherit; }

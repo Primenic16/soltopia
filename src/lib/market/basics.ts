@@ -1,7 +1,7 @@
 // Real-data "Conquer" questions for World 1 (Crypto Basics), all built from one
 // CoinGecko /coins/markets read. Pure: answers come from the data, and a
 // question is skipped when the data doesn't give a clear, fair answer.
-import type { ChoiceStep, DataSource, DataTable, QuestionStep } from "../lesson/types";
+import type { BarPickStep, ChoiceStep, DataSource, DataTable, MatchStep, OrderStep, QuestionStep } from "../lesson/types";
 import { fmtPct, fmtPrice } from "./candles.ts";
 
 export type BasicsRow = {
@@ -62,10 +62,10 @@ export function buildCoinRanking(all: BasicsRow[], fetchedAt: string): QuestionS
       kind: "choice",
       id: "rank-btc-slice",
       phase: "conquer",
-      prompt: `Live check: 1 Bitcoin costs ${usd(btc.current_price)} right now. You don't have to buy a whole one. What is 0.01 BTC worth?`,
+      prompt: `1 BTC = ${usd(btc.current_price)}. So 0.01 BTC = ?`,
       choices,
       answer,
-      explain: `0.01 × ${usd(btc.current_price)} = ${usd(btc.current_price * 0.01)}. Crypto splits into tiny pieces, like cents in a dollar.`,
+      explain: "Crypto splits into tiny pieces, like cents in a dollar.",
       data: one(btc, fetchedAt),
     } satisfies ChoiceStep);
   }
@@ -76,16 +76,16 @@ export function buildCoinRanking(all: BasicsRow[], fetchedAt: string): QuestionS
     const byCap = [...chains].sort((a, b) => b.market_cap - a.market_cap);
     if (byCap[0].market_cap >= byCap[1].market_cap * 1.1) {
       out.push({
-        kind: "choice",
+        kind: "order",
         id: "rank-biggest",
         phase: "conquer",
-        prompt: "Which of these has the biggest total value (market cap) right now?",
-        choices: chains.map((r) => ({ id: r.id, label: r.name })),
-        answer: byCap[0].id,
-        explain: `${byCap.map((r) => `${r.name} ${big(r.market_cap)}`).join(" · ")}. Market cap is the price of one coin times how many coins exist.`,
-        table: { columns: ["Coin", "Price", "Market cap"], rows: chains.map((r) => ({ cells: [r.name, usd(r.current_price), big(r.market_cap)], bar: rel(r.market_cap, chains.map((x) => x.market_cap)) })), note: "Bars show market cap." } satisfies DataTable,
+        prompt: "Biggest market cap first.",
+        items: byCap.map((r) => r.name),
+        ends: ["Biggest", "Smallest"],
+        explain: `${byCap.map((r) => `${r.name} ${big(r.market_cap)}`).join(" · ")}. Market cap = price × coins.`,
+        visual: { type: "bars", bars: chains.map((r) => ({ label: r.name, value: r.market_cap, display: big(r.market_cap) })), note: "Market cap" },
         data: src(chains, fetchedAt),
-      } satisfies ChoiceStep);
+      } satisfies OrderStep);
     }
   }
 
@@ -100,13 +100,13 @@ export function buildCoinRanking(all: BasicsRow[], fetchedAt: string): QuestionS
         kind: "choice",
         id: "rank-price-vs-cap",
         phase: "conquer",
-        prompt: `One ${sol.name} costs ${usd(sol.current_price)}. One ${stable.name} costs about ${usd(stable.current_price)}. Which has the bigger market cap?`,
+        prompt: "Price × coins. Which is bigger?",
         choices: [
           { id: sol.id, label: sol.name },
           { id: stable.id, label: stable.name },
         ],
         answer: bigger.id,
-        explain: `${sol.name}: ${big(sol.market_cap)}. ${stable.name}: ${big(stable.market_cap)}. ${bigger === stable ? "A cheap coin can still be huge if there are lots of them. Price alone doesn't tell you size." : "Here the pricier coin is also bigger, but always check supply too: price alone doesn't tell you size."}`,
+        explain: `${sol.name} ${big(sol.market_cap)} · ${stable.name} ${big(stable.market_cap)}. ${bigger === stable ? "Cheap coin, huge size." : "Price alone doesn't tell you size."}`,
         table: { columns: ["Coin", "Price", "Coins in circulation"], rows: [sol, stable].map((r) => ({ cells: [r.name, usd(r.current_price), r.circulating_supply ? count(r.circulating_supply) : "not listed"] })), note: "Market cap = price × coins in circulation." } satisfies DataTable,
         data: src([sol, stable], fetchedAt),
       } satisfies ChoiceStep);
@@ -137,11 +137,11 @@ export function buildSupplyCheck(all: BasicsRow[], fetchedAt: string): QuestionS
         kind: "choice",
         id: "supply-btc-share",
         phase: "conquer",
-        prompt: `There will only ever be ${count(btc.max_supply)} Bitcoin. How much of that is already in circulation?`,
+        prompt: `Only ${count(btc.max_supply)} BTC, ever. How much is out?`,
         choices: buckets.map(({ id, label }) => ({ id, label })),
         answer: hit.id,
-        explain: `${count(btc.circulating_supply)} of ${count(btc.max_supply)} are out: ${share.toFixed(1)}%. New Bitcoin keeps arriving more and more slowly until the cap is reached.`,
-        table: { columns: ["Bitcoin", "Coins"], rows: [{ cells: ["In circulation", count(btc.circulating_supply!)], bar: btc.circulating_supply! / btc.max_supply! }, { cells: ["Maximum ever", count(btc.max_supply!)], bar: 1 }] } satisfies DataTable,
+        explain: `${share.toFixed(1)}% is out. The rest arrives slower and slower.`,
+        visual: { type: "donut", slices: [{ label: "In circulation", value: btc.circulating_supply!, display: count(btc.circulating_supply!) }, { label: "Not out yet", value: btc.max_supply! - btc.circulating_supply!, display: count(btc.max_supply! - btc.circulating_supply!) }] },
         data: one(btc, fetchedAt),
       } satisfies ChoiceStep);
     }
@@ -152,19 +152,15 @@ export function buildSupplyCheck(all: BasicsRow[], fetchedAt: string): QuestionS
   const capped = chains.filter((r) => r.max_supply);
   if (chains.length >= 2 && capped.length === 1) {
     out.push({
-      kind: "choice",
+      kind: "match",
       id: "supply-capped",
       phase: "conquer",
-      prompt: "According to CoinGecko, which of these has a fixed maximum supply?",
-      choices: chains.map((r) => ({ id: r.id, label: r.name })),
-      answer: capped[0].id,
-      explain: `${capped[0].name} is capped at ${count(capped[0].max_supply!)} coins. ${chains
-        .filter((r) => r !== capped[0])
-        .map((r) => r.name)
-        .join(" and ")} have no fixed maximum listed.`,
-      table: { columns: ["Coin", "In circulation", "Maximum supply"], rows: chains.map((r) => ({ cells: [r.name, r.circulating_supply ? count(r.circulating_supply) : "not listed", r.max_supply ? count(r.max_supply) : "none listed"] })) } satisfies DataTable,
+      prompt: "Match each coin to its supply.",
+      pairs: chains.slice(0, 3).map((r) => ({ left: r.name, right: r.max_supply ? `Capped at ${count(r.max_supply)}` : `No cap · ${r.circulating_supply ? count(r.circulating_supply) : "?"} out` })),
+      explain: `Only ${capped[0].name} has a fixed maximum on CoinGecko.`,
+      visual: { type: "bars", bars: chains.slice(0, 3).map((r) => ({ label: r.name, value: r.circulating_supply ?? 0, display: r.circulating_supply ? count(r.circulating_supply) : "not listed" })), note: "Coins out right now" },
       data: src(chains, fetchedAt),
-    } satisfies ChoiceStep);
+    } satisfies MatchStep);
   }
 
   // 3. Market cap = price × circulating supply, for Solana.
@@ -178,7 +174,7 @@ export function buildSupplyCheck(all: BasicsRow[], fetchedAt: string): QuestionS
         kind: "choice",
         id: "supply-cap-math",
         phase: "conquer",
-        prompt: `Solana costs ${usd(sol.current_price)} and about ${count(sol.circulating_supply)} SOL are in circulation. Roughly what is its market cap?`,
+        prompt: `${usd(sol.current_price)} × ${count(sol.circulating_supply)} SOL ≈ ?`,
         choices,
         answer,
         explain: `${usd(sol.current_price)} × ${count(sol.circulating_supply)} ≈ ${big(sol.market_cap)}, which is what CoinGecko lists.`,
@@ -204,7 +200,7 @@ export function buildStablecoinPeg(all: BasicsRow[], fetchedAt: string): Questio
         kind: "choice",
         id: "peg-usdc",
         phase: "conquer",
-        prompt: `USDC is a stablecoin meant to stay at $1. It's at ${usd(usdc.current_price)} right now. Is that within one cent of $1?`,
+        prompt: `USDC is at ${usd(usdc.current_price)}. Within a cent of $1?`,
         choices: [
           { id: "yes", label: "Yes, it's holding its $1 peg" },
           { id: "no", label: "No, it's more than a cent away" },
@@ -228,10 +224,11 @@ export function buildStablecoinPeg(all: BasicsRow[], fetchedAt: string): Questio
       kind: "choice",
       id: "peg-which",
       phase: "conquer",
-      prompt: `Live prices: ${opts.map((r) => `${r.symbol.toUpperCase()} ${usd(r.current_price)}`).join(" · ")}. Which one is the stablecoin?`,
+      prompt: "Which one is the stablecoin?",
       choices: opts.map((r) => ({ id: r.id, label: r.name })),
       answer: stable.id,
-      explain: `${stable.name} sits right at about $1, by design. ${sol.name} and ${eth.name} float with buyers and sellers.`,
+      explain: `${stable.name} sits at about $1, by design.`,
+      visual: { type: "bars", bars: opts.map((r) => ({ label: r.symbol.toUpperCase(), value: r.current_price, display: usd(r.current_price) })), note: "Price right now" },
       data: src(opts, fetchedAt),
     } satisfies ChoiceStep);
   }
@@ -240,20 +237,17 @@ export function buildStablecoinPeg(all: BasicsRow[], fetchedAt: string): Questio
   if (stable && sol && stable.price_change_percentage_24h !== null && sol.price_change_percentage_24h !== null) {
     const s = Math.abs(stable.price_change_percentage_24h), v = Math.abs(sol.price_change_percentage_24h);
     if (v >= s + 0.3) {
+      const pair = [sol, stable];
       out.push({
-        kind: "choice",
+        kind: "bar-pick",
         id: "peg-calmer",
         phase: "conquer",
-        prompt: `Over the last 24 hours, which moved less: ${sol.name} or ${stable.name}?`,
-        choices: [
-          { id: sol.id, label: sol.name },
-          { id: stable.id, label: stable.name },
-        ],
-        answer: stable.id,
-        explain: `${sol.name} ${fmtPct(sol.price_change_percentage_24h)}, ${stable.name} ${fmtPct(stable.price_change_percentage_24h)}. Stablecoins are built not to move; most crypto moves a lot.`,
-        table: { columns: ["Coin", "Price", "24h change"], rows: [sol, stable].map((r) => ({ cells: [r.name, usd(r.current_price), fmtPct(r.price_change_percentage_24h!)], bar: rel(r.price_change_percentage_24h!, [sol.price_change_percentage_24h!, stable.price_change_percentage_24h!]) })), note: "Bars show the size of the move." } satisfies DataTable,
-        data: src([sol, stable], fetchedAt),
-      } satisfies ChoiceStep);
+        prompt: "Tap the calmer coin, last 24h.",
+        bars: pair.map((r) => ({ label: r.name, value: r.price_change_percentage_24h!, display: fmtPct(r.price_change_percentage_24h!) })),
+        answer: 1,
+        explain: "Stablecoins are built not to move.",
+        data: src(pair, fetchedAt),
+      } satisfies BarPickStep);
     }
   }
   return out;

@@ -1,6 +1,7 @@
 // World 2 and 6 topic builders: answers come from the data; unclear data is skipped.
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { key, showsData } from "./answer.ts";
 import {
   buildCategorySize,
   buildExchangeCheck,
@@ -38,8 +39,7 @@ test("address formats", () => {
 test("network check: the Solana address is the answer; counts networks", () => {
   const qs = buildNetworkCheck(usdc(), T);
   const by = Object.fromEntries(qs.map((q) => [q.id, q]));
-  assert.equal(by["net-which-solana"].answer, "solana");
-  assert.match(label(by["net-which-solana"] as never), /^EPjFWd…/);
+  assert.match(String(key(by["net-which-solana"])), /^EPjFWd…[^=]*=Solana\|0x[^=]*=EVM \(0x\)$/);
   assert.equal(by["net-0x-family"].answer, "evm");
   assert.equal(by["net-count"].answer, "few", "5 networks");
   assert.equal((by["net-count"] as { table: { rows: unknown[] } }).table.rows.length, 5, "every network listed");
@@ -55,7 +55,7 @@ test("network check: no Solana address, no Solana question", () => {
 test("token address: different per network, Solana for a base58 address, real one among look-alikes", () => {
   const qs = buildTokenAddress(usdc(), T);
   const by = Object.fromEntries(qs.map((q) => [q.id, q]));
-  assert.equal(by["addr-different"].answer, "different");
+  assert.equal(key(by["addr-different"]), "its own");
   assert.equal(by["addr-pick-network"].answer, "solana");
   const look = by["addr-lookalike"] as { choices: { id: string; label: string }[]; answer: string };
   assert.equal(look.answer, "real");
@@ -79,9 +79,8 @@ test("exchange check: most volume, oldest, and custody", () => {
   assert.ok(ids.includes("ex-custody"));
   const vol = qs.find((q) => q.id === "ex-volume");
   if (vol) {
-    const picked = (vol as { choices: { id: string }[] }).choices.map((c) => rows.find((r) => r.id === c.id)!);
-    const max = picked.reduce((a, b) => (b.trade_volume_24h_btc > a.trade_volume_24h_btc ? b : a));
-    assert.equal(vol.answer, max.id);
+    const bars = (vol as { bars: { value: number }[]; answer: number }).bars;
+    assert.equal(bars[(vol as { answer: number }).answer].value, Math.max(...bars.map((b) => b.value)));
   }
   assert.deepEqual(buildExchangeCheck(rows.slice(0, 2), T, "2026-12-09"), [], "too few exchanges: no questions");
 });
@@ -96,7 +95,7 @@ test("ticker check: shared ticker, the biggest real coin, check the address", ()
   const by = Object.fromEntries(buildTickerCheck("pepe", results, T).map((q) => [q.id, q]));
   assert.equal(by["tick-count"].answer, "more");
   assert.equal(by["tick-original"].answer, "pepe");
-  assert.equal(by["tick-safe"].answer, "address");
+  assert.match(String(key(by["tick-safe"])), /^Contract address=Proves the token/);
   for (const id of ["tick-count", "tick-original"]) assert.ok((by[id] as { table?: unknown }).table, id + " shows the search results");
   const rowsShown = (by["tick-count"] as { table: { rows: { cells: string[] }[] } }).table.rows;
   assert.equal(rowsShown.filter((r) => r.cells[1] === "PEPE").length, 2, "both PEPE tickers are visible");
@@ -113,8 +112,8 @@ test("hype check: distance from peak, count far below, biggest 7-day move", () =
   const by = Object.fromEntries(buildHypeCheck(rows, "Solana meme", "solana-meme-coins", T).map((q) => [q.id, q]));
   assert.equal(by["hype-ath"].answer, "far");
   assert.equal(by["hype-far-count"].answer, "4");
-  assert.equal(by["hype-7d"].answer, "pudgy-penguins");
-  for (const q of Object.values(by)) assert.ok((q as { table?: unknown }).table, q.id + " shows its data");
+  assert.equal(key(by["hype-7d"]), "Pudgy Penguins");
+  for (const q of Object.values(by)) assert.ok(showsData(q), q.id + " shows its data");
 });
 
 test("hype check: a value right at a bucket edge is skipped, not guessed", () => {
@@ -137,9 +136,9 @@ test("category size: bigger category and share bucket from real-shaped numbers",
   ];
   const qs = buildCategorySize(cats, "ecosystem", T);
   const by = Object.fromEntries(qs.map((q) => [q.id, q]));
-  assert.equal(by["cat-bigger-0"].answer, "stablecoins");
-  assert.ok((by["cat-bigger-0"] as { table?: unknown }).table, "category sizes shown");
-  assert.equal(by["cat-bigger-1"].answer, "decentralized-exchange");
+  assert.equal(key(by["cat-bigger-0"]), "bigger", "Stablecoins is bigger than DeFi");
+  assert.ok(showsData(by["cat-bigger-0"]), "category sizes shown");
+  assert.equal(key(by["cat-bigger-1"]), "Decentralized Exchange (DEX)");
   assert.equal(by["cat-share"], undefined, "1.66 / 17.67 = 9.4% sits too close to the 10% edge: skipped");
   const clear = cats.map((c) => (c.id === "solana-meme-coins" ? { ...c, market_cap: 0.9e9 } : c));
   assert.equal(buildCategorySize(clear, "ecosystem", T).find((q) => q.id === "cat-share")?.answer, "small", "0.9 / 17.67 = 5.1%");

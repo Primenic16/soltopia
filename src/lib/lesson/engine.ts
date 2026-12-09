@@ -1,6 +1,6 @@
 // Pure lesson engine: a queue of steps, answers, feedback and scoring.
 // No React, no storage, so it is easy to test and to reuse for every mission.
-import type { QuestionStep, Step } from "./types";
+import { isQuestion, type QuestionStep, type Step } from "./types.ts";
 
 export type Answer = string | number;
 
@@ -28,14 +28,31 @@ export function start(steps: Step[], opts: { retry?: boolean } = {}): LessonStat
 export const current = (s: LessonState): Step | undefined => s.queue[s.pos];
 export const finished = (s: LessonState) => s.pos >= s.queue.length;
 
+/** The answer string for match and order: item indices in the right order. */
+export const inOrder = (n: number) => Array.from({ length: n }, (_, i) => i).join(",");
+
 export function isCorrect(step: QuestionStep, given: Answer): boolean {
-  return step.kind === "chart-pick" ? Number(given) === step.answer : String(given) === step.answer;
+  switch (step.kind) {
+    case "chart-pick":
+    case "bar-pick":
+      return Number(given) === step.answer;
+    case "match":
+      // given: for each left item (in order), the index of the right item it was paired with
+      return String(given) === inOrder(step.pairs.length);
+    case "order":
+      // given: original item indices in the order the player tapped them
+      return String(given) === inOrder(step.items.length);
+    case "fill":
+      return String(given) === JSON.stringify(step.answer);
+    case "choice":
+      return String(given) === step.answer;
+  }
 }
 
 /** Answer the question on screen. Returns the new state with feedback filled in. */
 export function answer(s: LessonState, given: Answer): LessonState {
   const step = current(s);
-  if (!step || (step.kind !== "choice" && step.kind !== "chart-pick")) throw new Error("No question on screen");
+  if (!step || !isQuestion(step)) throw new Error("No question on screen");
   if (s.feedback) return s; // already answered; ignore double taps
   const correct = isCorrect(step, given);
   const firstTry = !s.attempts.some((a) => a.stepId === step.id);
@@ -54,7 +71,7 @@ export function answer(s: LessonState, given: Answer): LessonState {
 export function next(s: LessonState): LessonState {
   const step = current(s);
   if (!step) return s;
-  if ((step.kind === "choice" || step.kind === "chart-pick") && !s.feedback) throw new Error("Answer the question first");
+  if (isQuestion(step) && !s.feedback) throw new Error("Answer the question first");
   if (step.kind === "live") throw new Error("Load the live challenge first");
   return { ...s, pos: s.pos + 1, feedback: null };
 }

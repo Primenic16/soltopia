@@ -1,7 +1,7 @@
 // Real-data "Conquer" questions from complete daily candles (built from real
 // 4-hour CoinGecko OHLC) and from CoinGecko /global. Pure: answers come from the
 // data, and a question is skipped when the data doesn't give a clear answer.
-import type { ChoiceStep, DataSource, DataTable, QuestionStep } from "../lesson/types";
+import type { BarPickStep, ChoiceStep, DataSource, DataTable, QuestionStep, Visual } from "../lesson/types";
 import type { Candle } from "./candles.ts";
 import { fmtPct, fmtPrice } from "./candles.ts";
 
@@ -39,7 +39,7 @@ export function buildRangeFinder(series: DailySeries[]): QuestionStep[] {
       kind: "choice",
       id: "range-top",
       phase: "conquer",
-      prompt: `${s.coinName}, daily candles from ${span}. What was the highest price in that window, the level a resistance line would mark?`,
+      prompt: `${s.coinName}, ${span}. Highest price (resistance)?`,
       choices: shuffle([
         { id: "hi", label: usd(hi) },
         { id: "lo", label: usd(lo) },
@@ -54,7 +54,7 @@ export function buildRangeFinder(series: DailySeries[]): QuestionStep[] {
       kind: "choice",
       id: "range-bottom",
       phase: "conquer",
-      prompt: `Same ${s.coinName} window. What was the lowest price, the level a support line would mark?`,
+      prompt: "Lowest price (support)?",
       choices: shuffle([
         { id: "lo", label: usd(lo) },
         { id: "hi", label: usd(hi) },
@@ -73,7 +73,7 @@ export function buildRangeFinder(series: DailySeries[]): QuestionStep[] {
         kind: "choice",
         id: "range-where",
         phase: "conquer",
-        prompt: `The last close was ${usd(last.c)}. In the ${usd(lo)}–${usd(hi)} range, is that near the top (resistance) or near the bottom (support)?`,
+        prompt: `Last close ${usd(last.c)}. Near the top or the bottom?`,
         choices: [
           { id: "top", label: "Near the top, close to resistance" },
           { id: "bottom", label: "Near the bottom, close to support" },
@@ -102,7 +102,7 @@ export function buildMovingAverage(series: DailySeries[]): QuestionStep[] {
       kind: "choice",
       id: "ma-above",
       phase: "conquer",
-      prompt: `${s.coinName}'s average close over the last 7 days was ${usd(now)}. The latest daily close was ${usd(last.c)}. Is price above or below its 7-day average?`,
+      prompt: `${s.coinName}: 7-day average ${usd(now)}, last close ${usd(last.c)}.`,
       choices: [
         { id: "above", label: "Above the average" },
         { id: "below", label: "Below the average" },
@@ -118,7 +118,7 @@ export function buildMovingAverage(series: DailySeries[]): QuestionStep[] {
       kind: "choice",
       id: "ma-slope",
       phase: "conquer",
-      prompt: `Yesterday ${s.coinName}'s 7-day average was ${usd(before)}. Today it's ${usd(now)}. Is the average rising or falling?`,
+      prompt: `7-day average: ${usd(before)} yesterday → ${usd(now)} today.`,
       choices: [
         { id: "rising", label: "Rising" },
         { id: "falling", label: "Falling" },
@@ -146,19 +146,22 @@ export function buildVolatilityCheck(series: DailySeries[]): QuestionStep[] {
     const by = [...rows].sort((a, b) => b.avg - a.avg);
     if (by[0].avg >= by[1].avg * 1.1) {
       out.push({
-        kind: "choice",
+        kind: "bar-pick",
         id: "vol-most",
         phase: "conquer",
-        prompt: `Over the last ${by[0].n} days, which of these had the biggest average daily swing (high to low)?`,
-        choices: rows.map((r) => ({ id: r.s.coin, label: r.s.coinName })),
-        answer: by[0].s.coin,
-        explain: `${by.map((r) => `${r.s.coinName} ${r.avg.toFixed(1)}%`).join(" · ")} average daily range. Bigger swings mean more risk in both directions.`,
-        table: { columns: ["Coin", "Average daily swing"], rows: rows.map((r) => ({ cells: [r.s.coinName, `${r.avg.toFixed(1)}%`], bar: rel(r.avg, rows.map((x) => x.avg)) })), note: `Daily swing = (high − low) ÷ open, averaged over the last ${rows[0].n} UTC days.` } satisfies DataTable,
+        prompt: "Tap the wildest coin: biggest average daily swing.",
+        bars: rows.map((r) => ({ label: r.s.coinName, value: r.avg, display: `${r.avg.toFixed(1)}%` })),
+        answer: rows.indexOf(by[0]),
+        explain: "Bigger swings mean more risk, both ways.",
         data: { ...src(by[0].s), coin: rows.map((r) => r.s.coin).join(","), coinName: rows.map((r) => r.s.coinName).join(", ") },
-      } satisfies ChoiceStep);
+      } satisfies BarPickStep);
     }
   }
   const sol = rows.find((r) => r.s.coin === "solana") ?? rows[0];
+  const swingViz = (r: (typeof rows)[number]): Visual => {
+    const d = r.s.days.slice(-14);
+    return { type: "bars", bars: d.map((c) => ({ label: fmtDay(c.t), value: ((c.h - c.l) / c.o) * 100, display: `${(((c.h - c.l) / c.o) * 100).toFixed(1)}%` })), note: "Daily swing = (high − low) ÷ open" };
+  };
   const swingTable = (r: (typeof rows)[number]): DataTable => {
     const d = r.s.days.slice(-14);
     const sw = d.map((c) => ((c.h - c.l) / c.o) * 100);
@@ -181,11 +184,11 @@ export function buildVolatilityCheck(series: DailySeries[]): QuestionStep[] {
         kind: "choice",
         id: "vol-typical",
         phase: "conquer",
-        prompt: `On a typical day over the last ${sol.n} days, how far apart were ${sol.s.coinName}'s daily high and low?`,
+        prompt: `${sol.s.coinName}: a typical day's swing?`,
         choices: buckets.map(({ id, label }) => ({ id, label })),
         answer: hit.id,
         explain: `The average daily range was ${sol.avg.toFixed(1)}% of the price; the widest day was ${sol.max.toFixed(1)}%. Compare: a savings account doesn't move like that in a year.`,
-        table: swingTable(sol),
+        visual: swingViz(sol),
         data: src(sol.s),
       } satisfies ChoiceStep);
     }
@@ -201,11 +204,11 @@ export function buildVolatilityCheck(series: DailySeries[]): QuestionStep[] {
         kind: "choice",
         id: "vol-widest",
         phase: "conquer",
-        prompt: `And ${sol.s.coinName}'s single wildest day in those ${sol.n} days: how far apart were its high and low?`,
+        prompt: "And its wildest day?",
         choices: wide.map(({ id, label }) => ({ id, label })),
         answer: w.id,
         explain: `The widest day swung ${sol.max.toFixed(1)}% from low to high, against a typical ${sol.avg.toFixed(1)}%. Calm stretches can be broken by one wild day.`,
-        table: swingTable(sol),
+        visual: swingViz(sol),
         data: src(sol.s),
       } satisfies ChoiceStep);
     }
@@ -233,7 +236,7 @@ export function buildPercentChange(series: DailySeries[]): QuestionStep[] {
       kind: "choice",
       id: "pct-week",
       phase: "conquer",
-      prompt: `${s.coinName} closed at ${usd(from.c)} on ${fmtDay(from.t)} and at ${usd(to.c)} on ${fmtDay(to.t)} (UTC). What was the change over those 7 days?`,
+      prompt: `${s.coinName}: ${usd(from.c)} → ${usd(to.c)} in 7 days. The change?`,
       choices: buckets.map(({ id, label }) => ({ id, label })),
       answer: hit.id,
       explain: `(${usd(to.c)} − ${usd(from.c)}) ÷ ${usd(from.c)} = ${fmtPct(ch)}. Percent change lets you compare coins with very different prices.`,
@@ -247,7 +250,7 @@ export function buildPercentChange(series: DailySeries[]): QuestionStep[] {
       kind: "choice",
       id: "pct-hundred",
       phase: "conquer",
-      prompt: `Hypothetical maths, not advice: $100 of ${s.coinName} at the ${fmtDay(from.t)} close. What was it worth at the ${fmtDay(to.t)} close (before any fees)?`,
+      prompt: `Maths only, not advice: $100 of ${s.coinName} a week ago is now…`,
       choices: shuffle([
         { id: "right", label: `$${v.toFixed(2)}` },
         { id: "flip", label: `$${wrong.toFixed(2)}` },
@@ -273,14 +276,14 @@ export function buildGlobalMarket(g: GlobalData, fetchedAt: string): QuestionSte
       kind: "choice",
       id: "global-dominance",
       phase: "conquer",
-      prompt: "Bitcoin dominance is Bitcoin's share of the whole crypto market's value. Right now, is Bitcoin more or less than half of it?",
+      prompt: "Bitcoin's slice of the whole crypto market is…",
       choices: [
         { id: "more", label: "More than half" },
         { id: "less", label: "Less than half" },
       ],
       answer: more ? "more" : "less",
       explain: `Bitcoin dominance is ${g.btcDominance.toFixed(1)}%${g.ethDominance ? `; Ethereum is ${g.ethDominance.toFixed(1)}%` : ""}. Thousands of other coins share the rest.`,
-      table: { columns: ["Value", "Market cap"], rows: [{ cells: ["Whole crypto market", tn(T)], bar: 1 }, { cells: ["Bitcoin", tn((T * g.btcDominance) / 100)], bar: g.btcDominance / 100 }], note: "From CoinGecko /global." } satisfies DataTable,
+      visual: { type: "donut", slices: [{ label: "Bitcoin", value: g.btcDominance, display: tn((T * g.btcDominance) / 100) }, { label: "Everything else", value: 100 - g.btcDominance, display: tn((T * (100 - g.btcDominance)) / 100) }], note: "Whole crypto market, by value" },
       data,
     } satisfies ChoiceStep);
   }
@@ -292,11 +295,11 @@ export function buildGlobalMarket(g: GlobalData, fetchedAt: string): QuestionSte
       kind: "choice",
       id: "global-total",
       phase: "conquer",
-      prompt: "Roughly how much is the whole crypto market worth right now (total market cap)?",
+      prompt: "Add the slices. The whole market is worth…",
       choices: shuffle(opts.map((v, i) => ({ id: ["small", "right", "huge"][i], label: fmt(v) })), t),
       answer: "right",
       explain: `CoinGecko puts it at ${fmt(t)}${g.activeCryptos ? `, across ${g.activeCryptos.toLocaleString("en-US")} tracked cryptocurrencies` : ""}.`,
-      table: { columns: ["Part of the market", "Market cap"], rows: [{ cells: ["Bitcoin", tn((t * g.btcDominance) / 100)], bar: g.btcDominance / 100 }, ...(g.ethDominance ? [{ cells: ["Ethereum", tn((t * g.ethDominance) / 100)], bar: g.ethDominance / 100 }] : []), { cells: ["All other coins", tn((t * (100 - g.btcDominance - (g.ethDominance ?? 0))) / 100)], bar: (100 - g.btcDominance - (g.ethDominance ?? 0)) / 100 }], note: "Add the parts to get the whole market." } satisfies DataTable,
+      visual: { type: "donut", slices: [{ label: "Bitcoin", value: g.btcDominance, display: tn((t * g.btcDominance) / 100) }, ...(g.ethDominance ? [{ label: "Ethereum", value: g.ethDominance, display: tn((t * g.ethDominance) / 100) }] : []), { label: "All others", value: 100 - g.btcDominance - (g.ethDominance ?? 0), display: tn((t * (100 - g.btcDominance - (g.ethDominance ?? 0))) / 100) }] },
       data,
     } satisfies ChoiceStep);
   }
@@ -305,14 +308,14 @@ export function buildGlobalMarket(g: GlobalData, fetchedAt: string): QuestionSte
       kind: "choice",
       id: "global-24h",
       phase: "conquer",
-      prompt: "Over the last 24 hours, did the whole crypto market's value go up or down?",
+      prompt: "Whole crypto market, last 24h: up or down?",
       choices: [
         { id: "up", label: "Up" },
         { id: "down", label: "Down" },
       ],
       answer: g.change24h > 0 ? "up" : "down",
       explain: `Total market cap changed ${fmtPct(g.change24h)} in 24 hours. When most coins move the same way, the whole market moves.`,
-      table: { columns: ["Whole crypto market", "Market cap"], rows: [{ cells: ["24 hours ago", tn(T / (1 + g.change24h! / 100))] }, { cells: ["Now", tn(T)] }], note: "24 hours ago is worked out from CoinGecko's 24h change." } satisfies DataTable,
+      visual: { type: "bars", bars: [{ label: "24h ago", value: T / (1 + g.change24h! / 100), display: tn(T / (1 + g.change24h! / 100)) }, { label: "Now", value: T, display: tn(T) }], note: "24h ago is worked out from CoinGecko's 24h change." },
       data,
     } satisfies ChoiceStep);
   }

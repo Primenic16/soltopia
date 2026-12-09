@@ -1,6 +1,7 @@
 // Real-data builders from daily candles and /global: answers come from the data; unclear data is skipped.
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { key } from "./answer.ts";
 import { buildGlobalMarket, buildMovingAverage, buildPercentChange, buildRangeFinder, buildVolatilityCheck, type DailySeries } from "../src/lib/market/daily.ts";
 
 const DAY = 86_400_000;
@@ -42,7 +43,7 @@ test("moving average: flat prices ask nothing", () => {
 test("volatility: the coin with the widest daily ranges wins, clear gap required", () => {
   const flat = Array(14).fill(100);
   const qs = buildVolatilityCheck([series("bitcoin", flat, 2), series("ethereum", flat, 3), series("solana", flat, 6)]);
-  assert.equal(qs.find((q) => q.id === "vol-most")!.answer, "solana");
+  assert.equal(key(qs.find((q) => q.id === "vol-most")), "Solana");
   assert.equal(qs.find((q) => q.id === "vol-typical")!.answer, "3to8");
   assert.equal(qs.find((q) => q.id === "vol-widest")!.answer, "w10");
   const tie = buildVolatilityCheck([series("bitcoin", flat, 5), series("solana", flat, 5.1)]);

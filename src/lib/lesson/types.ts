@@ -42,7 +42,41 @@ export type ChoiceStep = {
   chart?: ChartSpec;
   /** The real numbers the question is about, shown above the answers so the player can read them. */
   table?: DataTable;
+  /** A real chart of the data (bars, line or donut), shown above the answers. */
+  visual?: Visual;
 };
+
+/**
+ * Charts drawn from real data for live questions. Values are raw numbers;
+ * `display` is the label printed on the chart.
+ */
+export type Visual =
+  | { type: "bars"; bars: { label: string; value: number; display: string }[]; note?: string }
+  | { type: "line"; points: { label: string; value: number }[]; unit: "$" | "%"; note?: string }
+  | { type: "donut"; slices: { label: string; value: number; display: string }[]; note?: string };
+
+/** Fields every question has. */
+type QuestionBase = {
+  id: string;
+  phase: Phase;
+  prompt: string;
+  explain: string;
+  data?: DataSource;
+  visual?: Visual;
+  table?: DataTable;
+};
+
+/** Tap a left item, then its partner on the right. `pairs` are the right pairings; the right column is shuffled on screen. */
+export type MatchStep = QuestionBase & { kind: "match"; pairs: { left: string; right: string }[]; answer?: never };
+
+/** Tap the items in the right order. `items` is the right order; they're shuffled on screen. */
+export type OrderStep = QuestionBase & { kind: "order"; items: string[]; /** e.g. "Biggest" … "Smallest" */ ends?: [string, string]; answer?: never };
+
+/** A sentence with blanks (`___`). Tap a word for each blank, in order. */
+export type FillStep = QuestionBase & { kind: "fill"; text: string; options: string[]; answer: string[] };
+
+/** Tap the right bar on a real bar chart. `answer` is the bar index. */
+export type BarPickStep = QuestionBase & { kind: "bar-pick"; bars: { label: string; value: number; display: string }[]; answer: number };
 
 /**
  * A small table of real data shown with a live question. `bar` (0 to 1) draws
@@ -112,7 +146,7 @@ export const LIVE_FOCUS: Partial<Record<LiveChallengeId, readonly string[]>> = {
   "category-size": ["ecosystem", "defi", "nft", "staking"],
 };
 
-export type QuestionStep = ChoiceStep | ChartPickStep;
+export type QuestionStep = ChoiceStep | ChartPickStep | MatchStep | OrderStep | FillStep | BarPickStep;
 export type Step = CardStep | QuestionStep | LiveStep;
 
 export type MissionKind = "story" | "mastery";
@@ -127,4 +161,5 @@ export type Mission = {
   steps: Step[];
 };
 
-export const isQuestion = (s: Step): s is QuestionStep => s.kind === "choice" || s.kind === "chart-pick";
+export const QUESTION_KINDS = ["choice", "chart-pick", "match", "order", "fill", "bar-pick"] as const;
+export const isQuestion = (s: Step): s is QuestionStep => (QUESTION_KINDS as readonly string[]).includes(s.kind);

@@ -2,8 +2,7 @@
 // from CoinGecko's on-chain Solana pool data. Pure: answers come from the data.
 // Pool names can be faked, so SOL/USDC pools are found by token address, and
 // trending pools pass strict filters before they reach a question.
-import type { ChoiceStep, DataSource, QuestionStep } from "../lesson/types";
-import type { DataTable } from "../lesson/types";
+import type { BarPickStep, ChoiceStep, DataSource, FillStep, QuestionStep } from "../lesson/types";
 
 export type Pool = {
   name: string;
@@ -57,42 +56,37 @@ export function buildPoolCheck(all: Pool[], fetchedAt: string): QuestionStep[] {
   const out: QuestionStep[] = [];
   if (pools.length < 2) return out;
   const data = src("/onchain/networks/solana/tokens/So111…1112/pools", "SOL/USDC", pools.map((p) => `SOL/USDC on ${dexName(p.dex)}`).join(", "), fetchedAt);
-  const byName = (xs: Pool[]) => [...xs].sort((a, b) => a.dex.localeCompare(b.dex));
+  const byName = [...pools].sort((a, b) => a.dex.localeCompare(b.dex));
   const deep = pools[0];
   const thin = pools[pools.length - 1];
-  const maxLiq = deep.liquidityUsd;
-  const poolTable: DataTable = {
-    columns: ["SOL/USDC pool", "Liquidity", "Traded, 24h"],
-    rows: pools.map((p) => ({ cells: [dexName(p.dex), usd(p.liquidityUsd), usd(p.volume24hUsd)], bar: p.liquidityUsd / maxLiq })),
-    note: "Liquidity is the money sitting in the pool. Bars show liquidity.",
-  };
+  const liqBars = (xs: Pool[]) => xs.map((p) => ({ label: dexName(p.dex), value: p.liquidityUsd, display: usd(p.liquidityUsd) }));
 
   if (deep.liquidityUsd >= pools[1].liquidityUsd * 1.2) {
     out.push({
-      kind: "choice",
+      kind: "bar-pick",
       id: "pool-deepest",
       phase: "conquer",
-      prompt: "SOL/USDC trades in a pool on each of these DEXs. Which pool holds the most money (liquidity) right now?",
-      choices: byName(pools).map((p) => ({ id: p.dex, label: dexName(p.dex) })),
-      answer: deep.dex,
-      explain: `${pools.map((p) => `${dexName(p.dex)} ${usd(p.liquidityUsd)}`).join(" · ")}. Same pair, different pools: each DEX has its own.`,
-      table: poolTable,
+      prompt: "Tap the deepest SOL/USDC pool.",
+      bars: liqBars(byName),
+      answer: byName.indexOf(deep),
+      explain: `${dexName(deep.dex)} holds the most: ${usd(deep.liquidityUsd)}. Each DEX has its own pool.`,
       data,
-    } satisfies ChoiceStep);
+    } satisfies BarPickStep);
   }
 
   if (deep.liquidityUsd >= thin.liquidityUsd * 1.5) {
     out.push({
-      kind: "choice",
+      kind: "fill",
       id: "pool-slippage",
       phase: "conquer",
-      prompt: `You swap $5,000 of USDC for SOL. Which pool should move the price less: ${dexName(deep.dex)} or ${dexName(thin.dex)}?`,
-      choices: byName([deep, thin]).map((p) => ({ id: p.dex, label: dexName(p.dex) })),
-      answer: deep.dex,
-      explain: `${dexName(deep.dex)} holds ${usd(deep.liquidityUsd)}, ${dexName(thin.dex)} ${usd(thin.liquidityUsd)}. Your swap is a smaller bite of the deeper pool, so the price slips less. Swap apps often split a trade across pools for this reason.`,
-      table: poolTable,
+      prompt: "You swap $5,000. Which pool moves the price less?",
+      text: "The ___ pool, because it's ___.",
+      options: [dexName(deep.dex), dexName(thin.dex), "deeper", "newer"],
+      answer: [dexName(deep.dex), "deeper"],
+      explain: "A deeper pool barely notices your swap, so the price slips less.",
+      visual: { type: "bars", bars: liqBars([deep, thin]), note: "Liquidity: money in the pool" },
       data,
-    } satisfies ChoiceStep);
+    } satisfies FillStep);
   }
 
   const turn = deep.volume24hUsd / deep.liquidityUsd;
@@ -101,15 +95,21 @@ export function buildPoolCheck(all: Pool[], fetchedAt: string): QuestionStep[] {
       kind: "choice",
       id: "pool-turnover",
       phase: "conquer",
-      prompt: `The SOL/USDC pool on ${dexName(deep.dex)} holds ${usd(deep.liquidityUsd)}. How much traded through it in the last 24 hours?`,
+      prompt: `${dexName(deep.dex)}'s pool: how many times did its money change hands today?`,
       choices: [
-        { id: "less", label: "Less than the pool holds" },
-        { id: "some", label: "1 to 5 times what it holds" },
-        { id: "lots", label: "More than 5 times what it holds" },
+        { id: "less", label: "Less than once" },
+        { id: "some", label: "1 to 5 times" },
+        { id: "lots", label: "More than 5 times" },
       ],
       answer: turn < 1 ? "less" : turn <= 5 ? "some" : "lots",
-      explain: `${usd(deep.volume24hUsd)} traded through ${usd(deep.liquidityUsd)}: about ${turn.toFixed(1)} times. The same money is swapped back and forth, and every swap pays the pool a small fee. That's what liquidity providers earn.`,
-      table: poolTable,
+      explain: `${usd(deep.volume24hUsd)} ÷ ${usd(deep.liquidityUsd)} ≈ ${turn.toFixed(1)}×. Every swap pays the pool a small fee.`,
+      visual: {
+        type: "bars",
+        bars: [
+          { label: "In the pool", value: deep.liquidityUsd, display: usd(deep.liquidityUsd) },
+          { label: "Traded, 24h", value: deep.volume24hUsd, display: usd(deep.volume24hUsd) },
+        ],
+      },
       data,
     } satisfies ChoiceStep);
   }
@@ -121,8 +121,9 @@ export function cleanTrending(pools: Pool[]): Pool[] {
   return pools.filter((p) => finite(p) && /^[\x20-\x7E]+$/.test(p.name) && p.liquidityUsd >= 10_000 && tx(p) >= 500 && p.createdAt !== null && Number.isFinite(Date.parse(p.createdAt)));
 }
 
-const age = (d: number) => (d < 1 ? "under a day old" : Math.floor(d) === 1 ? "1 day old" : `${Math.floor(d)} days old`);
 const ageDays = (p: Pool, now: string) => (Date.parse(now) - Date.parse(p.createdAt!)) / 86_400_000;
+const ageLabel = (d: number) => (d < 1 ? "< 1 day" : Math.floor(d) === 1 ? "1 day" : `${Math.floor(d)} days`);
+const n = (v: number) => v.toLocaleString("en-US");
 
 /** Reading on-chain activity: what trending pools show about age, trades and buys vs sells. */
 export function buildOnchainActivity(all: Pool[], fetchedAt: string): QuestionStep[] {
@@ -137,11 +138,11 @@ export function buildOnchainActivity(all: Pool[], fetchedAt: string): QuestionSt
       kind: "choice",
       id: "chain-young",
       phase: "conquer",
-      prompt: `Of the top ${pools.length} trending Solana pools right now, how many were created in the last 30 days?`,
-      choices: Array.from({ length: pools.length + 1 }, (_, n) => ({ id: String(n), label: String(n) })),
+      prompt: "How many of these trending pools are under 30 days old?",
+      choices: Array.from({ length: pools.length + 1 }, (_, k) => ({ id: String(k), label: String(k) })),
       answer: String(young),
-      explain: `${pools.map((p) => `${p.name}: ${age(ageDays(p, fetchedAt))}`).join(" · ")}. Trending often means brand new, and new pools have no track record.`,
-      table: { columns: ["Trending pool", "Pool age"], rows: pools.map((p) => ({ cells: [p.name, age(ageDays(p, fetchedAt))] })), note: "Age = time since the pool was created on-chain." } satisfies DataTable,
+      explain: `${young} of ${pools.length}. Trending often means brand new, with no track record.`,
+      visual: { type: "bars", bars: pools.map((p) => ({ label: p.name.replace(" / SOL", ""), value: Math.max(0.3, ageDays(p, fetchedAt)), display: ageLabel(ageDays(p, fetchedAt)) })), note: "Pool age" },
       data,
     } satisfies ChoiceStep);
   }
@@ -150,34 +151,37 @@ export function buildOnchainActivity(all: Pool[], fetchedAt: string): QuestionSt
   const ranked = [...top3].sort((a, b) => tx(b) - tx(a));
   if (tx(ranked[0]) >= tx(ranked[1]) * 1.2) {
     out.push({
-      kind: "choice",
+      kind: "bar-pick",
       id: "chain-busiest",
       phase: "conquer",
-      prompt: "Which of these trending pools had the most trades in the last 24 hours?",
-      choices: top3.map((p, i) => ({ id: `p${i}`, label: `${p.name} (${dexName(p.dex)})` })),
-      answer: `p${top3.indexOf(ranked[0])}`,
-      explain: `${ranked.map((p) => `${p.name}: ${tx(p).toLocaleString("en-US")} trades`).join(" · ")}. Every trade is public on the blockchain, so anyone can count them.`,
-      table: { columns: ["Trending pool", "Buys", "Sells", "Trades"], rows: top3.map((p) => ({ cells: [p.name, p.buys24h.toLocaleString("en-US"), p.sells24h.toLocaleString("en-US"), tx(p).toLocaleString("en-US")], bar: tx(p) / tx(ranked[0]) })), note: "Last 24 hours. Trades = buys + sells. Bars show trades." } satisfies DataTable,
+      prompt: "Tap the busiest pool today.",
+      bars: top3.map((p) => ({ label: p.name, value: tx(p), display: `${n(tx(p))} trades` })),
+      answer: top3.indexOf(ranked[0]),
+      explain: `${ranked[0].name}: ${n(tx(ranked[0]))} trades. Every trade is public on-chain.`,
       data,
-    } satisfies ChoiceStep);
+    } satisfies BarPickStep);
   }
 
   const pick = pools.find((p) => Math.abs(p.buys24h - p.sells24h) / Math.max(p.buys24h, p.sells24h) >= 0.08);
   if (pick) {
     out.push({
-      kind: "choice",
+      kind: "fill",
       id: "chain-buys-sells",
       phase: "conquer",
-      prompt: `In the ${pick.name} pool, were there more buys or more sells in the last 24 hours?`,
-      choices: [
-        { id: "buys", label: "More buys" },
-        { id: "sells", label: "More sells" },
-      ],
-      answer: pick.buys24h > pick.sells24h ? "buys" : "sells",
-      explain: `${pick.buys24h.toLocaleString("en-US")} buys and ${pick.sells24h.toLocaleString("en-US")} sells. This counts trades, not money: one big sell can outweigh many small buys, and bots can fake activity. It's a clue, not a signal to trade.`,
-      table: { columns: [pick.name, "Last 24h"], rows: [{ cells: ["Buys", pick.buys24h.toLocaleString("en-US")], bar: pick.buys24h / Math.max(pick.buys24h, pick.sells24h) }, { cells: ["Sells", pick.sells24h.toLocaleString("en-US")], bar: pick.sells24h / Math.max(pick.buys24h, pick.sells24h) }] } satisfies DataTable,
+      prompt: `${pick.name}, last 24 hours.`,
+      text: "There were more ___ than ___.",
+      options: ["buys", "sells"],
+      answer: pick.buys24h > pick.sells24h ? ["buys", "sells"] : ["sells", "buys"],
+      explain: "This counts trades, not money. One big sell can outweigh many small buys.",
+      visual: {
+        type: "bars",
+        bars: [
+          { label: "Buys", value: pick.buys24h, display: n(pick.buys24h) },
+          { label: "Sells", value: pick.sells24h, display: n(pick.sells24h) },
+        ],
+      },
       data,
-    } satisfies ChoiceStep);
+    } satisfies FillStep);
   }
   return out;
 }

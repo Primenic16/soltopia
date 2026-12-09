@@ -2,6 +2,7 @@
 // Candles below are hand-made test fixtures, never shown to players.
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { key, showsData } from "./answer.ts";
 import { answer, expandLive, next, score, start, current, finished } from "../src/lib/lesson/engine.ts";
 import type { Step, QuestionStep } from "../src/lib/lesson/types.ts";
 import { applyMissionResult, emptyProgression, migrate, dayBefore, liveStreak, REWARDS } from "../src/lib/progression.ts";
@@ -139,9 +140,9 @@ test("challenge builders: answers come from the data; unclear data is skipped", 
   ];
   const pulse = buildMarketPulse(rows, "2026-12-09T00:00:00Z");
   const byId = Object.fromEntries(pulse.map((s) => [s.id, s]));
-  assert.equal(byId["pulse-sol-direction"].answer, "higher");
-  assert.equal(byId["pulse-biggest-move"].answer, "solana");
-  assert.equal(byId["pulse-most-volume"].answer, "bitcoin");
+  assert.equal(key(byId["pulse-sol-direction"]), "up/buyers");
+  assert.equal(key(byId["pulse-biggest-move"]), "Solana");
+  assert.equal(key(byId["pulse-most-volume"]), "Bitcoin");
   assert.ok(pulse.every((s) => s.data?.provider === "CoinGecko"));
 
   const tie = rows.map((r) => ({ ...r, price_change_percentage_24h: 1.0, total_volume: 1e9 }));

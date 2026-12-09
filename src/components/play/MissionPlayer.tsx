@@ -1,12 +1,14 @@
 "use client";
 import type { Mentor } from "@/content/mentors";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import type { DataTable, Mission, Phase, QuestionStep, Step } from "@/lib/lesson/types";
+import { isQuestion, type DataTable, type Mission, type Phase, type QuestionStep, type Step } from "@/lib/lesson/types";
 import * as engine from "@/lib/lesson/engine";
 import type { RoastLevel } from "@/lib/progression";
 import { sollieLine } from "@/content/sollie";
 import { ARNOLD } from "@/content/arnold";
 import { CandleChart } from "@/components/chart/CandleChart";
+import { Bars, VisualView } from "@/components/chart/Visuals";
+import { FillView, MatchView, OrderView } from "@/components/play/Exercises";
 import { ArtSlot, ProgressBar, TactileButton } from "@/components/ui";
 
 const PHASE_LABEL: Record<Phase, string> = { learn: "Learn", practise: "Practise", conquer: "Conquer" };
@@ -77,7 +79,7 @@ export function MissionPlayer({
       <main className="mission__body" key={`${step.id}-${state.pos}`}>
         {step.kind === "card" && <CardView step={step} mentor={state.pos === 0 ? mentor : undefined} />}
         {step.kind === "live" && <LiveIntro step={step} live={live} onLoad={loadLive} />}
-        {(step.kind === "choice" || step.kind === "chart-pick") && <QuestionView step={step} state={state} onAnswer={give} />}
+        {isQuestion(step) && <QuestionView step={step} state={state} onAnswer={give} />}
       </main>
 
       {state.feedback && step.kind !== "card" && step.kind !== "live" && (
@@ -148,22 +150,32 @@ function LiveIntro({ step, live, onLoad }: { step: Extract<Step, { kind: "live" 
 
 function QuestionView({ step, state, onAnswer }: { step: QuestionStep; state: engine.LessonState; onAnswer: (v: string | number) => void }) {
   const answered = state.feedback;
-  const chart = step.kind === "chart-pick" ? step.chart : step.chart;
   return (
-    <article className="question">
+    <article className={`question question--${step.kind}`}>
       <h1 className="question__prompt">{step.prompt}</h1>
-      {chart && (
+      {(step.kind === "choice" || step.kind === "chart-pick") && step.chart && (
         <CandleChart
-          candles={chart.candles}
-          highlight={chart.highlight}
-          illustration={chart.illustration}
+          candles={step.chart.candles}
+          highlight={step.chart.highlight}
+          illustration={step.chart.illustration}
           onPick={step.kind === "chart-pick" && !answered ? onAnswer : undefined}
           picked={step.kind === "chart-pick" && answered ? Number(answered.given) : undefined}
           correct={step.kind === "chart-pick" && answered ? step.answer : undefined}
         />
       )}
-      {step.kind === "choice" && step.table && <DataTableView table={step.table} />}
+      {step.kind !== "chart-pick" && step.visual && <VisualView visual={step.visual} />}
+      {step.kind !== "chart-pick" && step.table && <DataTableView table={step.table} />}
       {step.kind === "chart-pick" && !answered && <p className="question__hint">Tap a candle on the chart.</p>}
+      {step.kind === "bar-pick" && (
+        <figure className="viz">
+          <span className="viz__tag">Real data</span>
+          <Bars bars={step.bars} onPick={answered ? undefined : onAnswer} picked={answered ? Number(answered.given) : undefined} correct={answered ? step.answer : undefined} />
+          {!answered && <figcaption className="viz__note">Tap a bar.</figcaption>}
+        </figure>
+      )}
+      {step.kind === "match" && <MatchView step={step} answered={answered} onAnswer={onAnswer} />}
+      {step.kind === "order" && <OrderView step={step} answered={answered} onAnswer={onAnswer} />}
+      {step.kind === "fill" && <FillView step={step} answered={answered} onAnswer={onAnswer} />}
       {step.kind === "choice" && (
         <div className="choices" role="group" aria-label="Answers">
           {step.choices.map((c) => {
