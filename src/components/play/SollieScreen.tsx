@@ -1,0 +1,130 @@
+"use client";
+// My Sollie: the companion profile. Sollie's greeting, roast intensity, the
+// player's preferences, stats and achievements. Layout is a functional
+// placeholder until the approved UI design lands.
+import type { ReactNode } from "react";
+import type { CampaignIndex } from "@/lib/campaign/types";
+import { DAILY_GOAL_XP, liveStreak, rivalTally } from "@/lib/progression";
+import { progression, today } from "@/lib/progressionStore";
+import { isEarned, type WorldMastery } from "@/lib/achievements";
+import { ACHIEVEMENTS } from "@/content/achievements";
+import { DAILY_GOALS, GOAL_LINES, GOALS, LEVELS, ROAST } from "@/content/onboarding";
+import { sollieGreeting } from "@/content/sollie";
+import { ArtSlot } from "@/components/ui";
+import { Hud, OptionList, PlayShell } from "./PlayShell";
+
+export function SollieScreen({ campaign }: { campaign: CampaignIndex }) {
+  const mastery: WorldMastery = Object.fromEntries(campaign.worlds.map((w) => [w.id, w.mastery?.id ?? null]));
+  const totalMissions = campaign.worlds.reduce((n, w) => n + w.missions.length + (w.mastery ? 1 : 0), 0);
+
+  return (
+    <PlayShell tone="twilight" tab="sollie">
+      {(p) => {
+        const streak = liveStreak(p, today());
+        const cleared = Object.keys(p.missions).length;
+        const tally = rivalTally(p);
+        const roast = ROAST.find((r) => r.id === p.profile.roast)!;
+        return (
+          <>
+            <Hud p={p} campaign={campaign} />
+            <div className="companion">
+              <section className="companion__hero" aria-label="Sollie">
+                <ArtSlot id="sollie.idle" className="companion__art" alt="Sollie the dodo" />
+                <div className="companion__bubble">
+                  <p className="companion__greet">“{sollieGreeting(p.profile.roast, { name: p.profile.name, streak, cleared })}”</p>
+                  {p.profile.goal && GOAL_LINES[p.profile.goal] && <p className="companion__goal">{GOAL_LINES[p.profile.goal]}</p>}
+                </div>
+              </section>
+
+              <section className="panel" aria-labelledby="roast-h">
+                <h2 id="roast-h">Roast intensity</h2>
+                <div className="segmented" role="radiogroup" aria-label="Roast intensity">
+                  {ROAST.map((r) => (
+                    <button key={r.id} type="button" role="radio" aria-checked={p.profile.roast === r.id} className={p.profile.roast === r.id ? "is-on" : ""} onClick={() => progression.setRoast(r.id)}>
+                      {r.label}
+                    </button>
+                  ))}
+                </div>
+                <p className="settings__sample">When you&apos;re wrong: “{roast.sample}”</p>
+              </section>
+
+              <section className="panel stats" aria-labelledby="stats-h">
+                <h2 id="stats-h">Your journey</h2>
+                <dl>
+                  <Stat k="XP" v={p.xp} />
+                  <Stat k="Day streak" v={streak} />
+                  <Stat k="Missions cleared" v={`${cleared}/${totalMissions}`} />
+                  <Stat k="Atlas fragments" v={p.ledger.fragments.length} />
+                  <Stat k="Rival record" v={`${tally.wins}W ${tally.losses}L ${tally.draws}D`} />
+                  <Stat k="Daily goal" v={`${DAILY_GOAL_XP[p.profile.dailyGoal]} XP`} />
+                </dl>
+              </section>
+
+              <section className="panel" aria-labelledby="achv-h">
+                <h2 id="achv-h">Achievements</h2>
+                <ul className="achv">
+                  {ACHIEVEMENTS.map((a) => {
+                    const earned = isEarned(a, p, mastery);
+                    return (
+                      <li key={a.id} className={earned ? "is-earned" : "is-locked"}>
+                        <ArtSlot id={a.art} className="achv__art" decorative />
+                        <div>
+                          <b>{a.title}</b>
+                          <span>{a.description}</span>
+                          {a.onchain && <span className="achv__chain">Can be recorded on Solana</span>}
+                        </div>
+                        <span className="achv__state">{earned ? "Earned" : "Locked"}</span>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </section>
+
+              <section className="panel" aria-labelledby="prefs-h">
+                <h2 id="prefs-h">About you</h2>
+                <label className="field">
+                  <span>Name</span>
+                  <input
+                    defaultValue={p.profile.name ?? ""}
+                    maxLength={24}
+                    placeholder="Your name (optional)"
+                    autoComplete="nickname"
+                    onBlur={(e) => progression.setProfile({ name: e.target.value.trim() || null })}
+                  />
+                </label>
+                <Pref title="Your goal">
+                  <OptionList items={GOALS} value={p.profile.goal as (typeof GOALS)[number]["id"] | null} onPick={(goal) => progression.setProfile({ goal })} />
+                </Pref>
+                <Pref title="Experience">
+                  <OptionList items={LEVELS} value={p.profile.level as (typeof LEVELS)[number]["id"] | null} onPick={(level) => progression.setProfile({ level })} />
+                </Pref>
+                <Pref title="Daily goal">
+                  <OptionList items={DAILY_GOALS} value={p.profile.dailyGoal} onPick={(dailyGoal) => progression.setProfile({ dailyGoal })} />
+                </Pref>
+              </section>
+
+            </div>
+          </>
+        );
+      }}
+    </PlayShell>
+  );
+}
+
+function Stat({ k, v }: { k: string; v: ReactNode }) {
+  return (
+    <div>
+      <dt>{k}</dt>
+      <dd>{v}</dd>
+    </div>
+  );
+}
+
+function Pref({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <details className="pref">
+      <summary>{title}</summary>
+      {children}
+    </details>
+  );
+}

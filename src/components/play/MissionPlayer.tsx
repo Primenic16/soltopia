@@ -91,7 +91,7 @@ export function MissionPlayer({
 
 function CardView({ step }: { step: Extract<Step, { kind: "card" }> }) {
   return (
-    <article className="card">
+    <article className="lesson-card">
       {step.demo ? (
         <CandleChart candles={step.demo.candles} labels={step.demo.labels} illustration />
       ) : (
@@ -105,7 +105,7 @@ function CardView({ step }: { step: Extract<Step, { kind: "card" }> }) {
 
 function LiveIntro({ step, live, onLoad }: { step: Extract<Step, { kind: "live" }>; live: LiveState; onLoad: () => void }) {
   return (
-    <article className="card card--live">
+    <article className="lesson-card lesson-card--live">
       <p className="card__eyebrow">Real market challenge</p>
       <h1 className="card__title">{step.title}</h1>
       <p className="card__text">{step.intro}</p>
