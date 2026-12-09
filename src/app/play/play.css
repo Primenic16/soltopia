@@ -665,3 +665,8 @@ button.bars__row:active { transform: translateY(2px); box-shadow: 0 1px 0 #e3d9f
 @media (prefers-reduced-motion: reduce) {
   .choice.is-right, .fill__blank.is-right, .choice.is-wrong, .feedback, .results .ui-stars svg, .results__lines li { animation: none; }
 }
+
+/* ---------- fonts: Luckiest Guy only for short punchy text; questions and long titles stay in Nunito Sans ---------- */
+.play h1, .play h2, .path__node, .path__start, .feedback__verdict, .gamenav__brand, .rival__vs b, .stats dd { font-weight: 400; letter-spacing: 0.02em; }
+.play .card__title, .play .question__prompt { font-family: var(--font-body), system-ui, sans-serif; font-weight: 900; letter-spacing: 0; }
+.ui-btn { font-family: var(--font-display), system-ui, sans-serif; font-weight: 400; font-size: 1.1rem; letter-spacing: 0.04em; }

@@ -29,6 +29,7 @@ body {
   background: var(--cream);
   color: var(--ink);
   font-family: var(--font-body), system-ui, sans-serif;
+  font-synthesis-weight: none;
   -webkit-tap-highlight-color: transparent;
 }
 img { max-width: none; }

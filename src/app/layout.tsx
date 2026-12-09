@@ -1,9 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Fredoka, Nunito } from "next/font/google";
+import { Luckiest_Guy, Nunito_Sans } from "next/font/google";
 import "./globals.css";
 
-const display = Fredoka({ variable: "--font-display", subsets: ["latin"], weight: ["500", "600", "700"] });
-const body = Nunito({ variable: "--font-body", subsets: ["latin"], weight: ["500", "700", "800"] });
+// Owner's pick (2026-12-09, concept board "Q"): Luckiest Guy for titles and buttons, Nunito Sans for reading. Both free (Google Fonts).
+const display = Luckiest_Guy({ variable: "--font-display", subsets: ["latin"], weight: "400" });
+const body = Nunito_Sans({ variable: "--font-body", subsets: ["latin"], weight: ["500", "700", "800", "900"] });
 
 export const metadata: Metadata = {
   title: "Soltopia",
