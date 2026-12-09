@@ -15,7 +15,7 @@ Target campaign: 6 worlds × 10 story missions + 1 mastery challenge each (66 mi
 ## campaign.json
 
 ```json
-{ "version": 1, "title": "The Lost Atlas", "worlds": ["market-fundamentals", "world-2", "world-3", "world-4", "world-5", "world-6"] }
+{ "version": 1, "title": "The Lost Atlas", "worlds": ["crypto-basics", "wallets-safety", "market-fundamentals", "reading-charts", "risk-strategy", "solana-onchain"] }
 ```
 
 To rename a world slot, rename its folder, its `id` in `world.json` and its entry here.

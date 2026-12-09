@@ -64,12 +64,16 @@ The three Market Fundamentals missions are the **first implementation milestone,
 | Daily Rival Challenges | Repeatable, every day |
 
 - **Progressive difficulty** from complete beginner to advanced market knowledge.
-- World 1 is **Market Fundamentals**. Its first three missions are:
-  1. Supply, demand and price movements
-  2. Understanding candlesticks
-  3. Identifying market trends
-- **Worlds 2–6, their titles and the remaining missions are for ChatGPT to propose and the project owner to approve.** Until then they are "planned" slots in the app.
-- Unlocks: missions open one at a time; the mastery challenge opens when all 10 story missions in its world are cleared; clearing the mastery opens the next world.
+- **Curriculum v2 (project owner decision, 2026-12-09): start from zero.** The world order, titles and every mission's learning goal are in [docs/CURRICULUM_V2.md](docs/CURRICULUM_V2.md), modelled on Binance Academy, Coinbase Learn and Coin Bureau: concepts → safety → markets → charts → risk → ecosystem.
+  1. Crypto Basics (what money, crypto and a blockchain are)
+  2. Wallets and Safety
+  3. Market Fundamentals (missions 1–3 and the mastery are built)
+  4. Reading Charts
+  5. Risk and Strategy
+  6. Solana and On-chain
+- ChatGPT writes each mission's cards, questions and lines from that plan; the project owner approves.
+- **Skip tests:** every world's mastery challenge can be taken early as a skip test (no retries, 80% first-try plus the real-data step). A pass completes the world; a fail can be retaken the next day. Players who say at onboarding that they're not brand new are offered it on the map.
+- Unlocks: missions open one at a time; the mastery challenge opens when all 10 story missions in its world are cleared; clearing the mastery (or passing the skip test) opens the next world. Worlds with no content yet show as coming soon and don't block the worlds after them.
 
 ### Every mission: Learn → Practise → Conquer
 

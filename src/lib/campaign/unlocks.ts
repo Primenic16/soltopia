@@ -1,11 +1,14 @@
 // Unlock rules for any campaign size. Pure: derived from the campaign index and
 // the player's progression, never stored, so adding missions can't corrupt saves.
-//  - World 1 is open. World N opens when world N-1 is complete.
+//  - The first live world is open. A live world opens when the live world
+//    before it is complete. "planned" worlds (no content yet) are shown as
+//    coming soon and never open, and they don't block the worlds after them.
+//  - Passing a world's skip test clears its mastery, so the world is complete;
+//    its story missions then all stay open to play in any order.
 //  - A world is complete when its mastery challenge is cleared
 //    (or, if it has none, when all its story missions are cleared).
 //  - Inside an open world, story missions open in order.
 //  - The mastery challenge opens when every story mission in the world is cleared.
-//  - "planned" worlds are shown as coming soon and never open.
 import type { ProgressionState } from "../progression.ts";
 import type { CampaignIndex, MissionSummary, WorldSummary } from "./types.ts";
 
@@ -39,16 +42,18 @@ export function computeUnlocks(c: CampaignIndex, p: ProgressionState): Unlocks {
 
     let prevDone = true;
     for (const m of w.missions) {
-      missions[m.id] = cleared(p, m.id) ? "done" : open && prevDone ? "open" : "locked";
+      missions[m.id] = cleared(p, m.id) ? "done" : open && (prevDone || complete) ? "open" : "locked";
       prevDone = cleared(p, m.id);
-      if (!next && missions[m.id] === "open") next = m;
+      // A world finished by its skip test doesn't hold up "Continue".
+      if (!next && !complete && missions[m.id] === "open") next = m;
     }
     if (w.mastery) {
       const allStory = w.missions.every((m) => cleared(p, m.id));
       missions[w.mastery.id] = cleared(p, w.mastery.id) ? "done" : open && allStory ? "open" : "locked";
       if (!next && missions[w.mastery.id] === "open") next = w.mastery;
     }
-    prevComplete = open && complete;
+    // Planned worlds are skipped over: they neither open nor block.
+    if (w.status === "live") prevComplete = open && complete;
   }
   return { worlds, missions, next };
 }

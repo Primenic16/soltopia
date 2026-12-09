@@ -2,11 +2,11 @@
   "version": 1,
   "title": "The Lost Atlas",
   "worlds": [
+    "crypto-basics",
+    "wallets-safety",
     "market-fundamentals",
-    "world-2",
-    "world-3",
-    "world-4",
-    "world-5",
-    "world-6"
+    "reading-charts",
+    "risk-strategy",
+    "solana-onchain"
   ]
 }

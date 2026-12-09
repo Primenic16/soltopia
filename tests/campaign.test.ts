@@ -51,7 +51,7 @@ test("full campaign: 66 missions unlock strictly in order, world by world", () =
   assert.equal(p.ledger.fragments.length, 66, "one fragment per mission, never twice");
 });
 
-test("mastery gates the next world; planned worlds never open", () => {
+test("mastery gates the next world; planned worlds never open and are skipped over", () => {
   const c = bigCampaign();
   c.worlds[2].status = "planned";
   let p = emptyProgression();
@@ -65,8 +65,9 @@ test("mastery gates the next world; planned worlds never open", () => {
   u = computeUnlocks(c, p);
   assert.equal(u.worlds.w2, "complete");
   assert.equal(u.worlds.w3, "coming-soon");
-  assert.equal(u.worlds.w4, "locked");
-  assert.equal(u.next, null);
+  assert.equal(u.worlds.w4, "open", "a planned world doesn't block the live world after it");
+  assert.equal(u.next?.world, "w4");
+  assert.equal(u.worlds.w5, "locked");
 });
 
 test("progress survives content growing (new missions appended later)", () => {
@@ -136,4 +137,45 @@ test("index build catches missing, misfiled and unlisted missions", () => {
 test("worlds can't take the ids of app screens", () => {
   const r = parseWorld({ id: "rival", status: "live", title: "W", blurb: "b", missions: ["x"], mastery: null }, "w.json", "rival");
   assert.ok(!r.ok && /reserved/.test(r.errors.join()));
+});
+
+// ---------- curriculum v2: planned worlds don't block, skip tests ----------
+import { applyPlacement, canTakePlacement, emptyProgression as fresh, PLACEMENT_PASS } from "../src/lib/progression.ts";
+import { readContent } from "../src/lib/campaign/readContent.ts";
+import { join } from "node:path";
+const loadReal = async () => {
+  const r = await readContent(join(import.meta.dirname, "..", "content", "campaign"));
+  if (!r.ok) throw new Error(r.errors.join("; "));
+  return r.value.index;
+};
+
+test("planned worlds before a live world don't block it", async () => {
+  const c = await loadReal();
+  assert.equal(c.worlds[0].id, "crypto-basics");
+  const u = computeUnlocks(c, fresh());
+  assert.equal(u.worlds["crypto-basics"], "coming-soon");
+  assert.equal(u.worlds["market-fundamentals"], "open");
+  assert.equal(u.next?.id, "mf-01-supply-demand");
+});
+
+test("skip test: pass completes the world, keeps missions open, pays mastery once", async () => {
+  const c = await loadReal();
+  const day = "2026-12-09", now = new Date("2026-12-09T10:00:00Z");
+  const fail = applyPlacement(fresh(), "market-fundamentals", "mf-mastery", { correct: 3, total: 5, conquered: true, stars: 1 }, day, now);
+  assert.equal(fail.passed, false);
+  assert.equal(fail.state.xp, 0);
+  assert.equal(canTakePlacement(fail.state, "market-fundamentals", day), false, "one try a day");
+  assert.equal(canTakePlacement(fail.state, "market-fundamentals", "2026-12-10"), true);
+  const noLive = applyPlacement(fresh(), "market-fundamentals", "mf-mastery", { correct: 5, total: 5, conquered: false, stars: 3 }, day, now);
+  assert.equal(noLive.passed, false, "the real-data step is required");
+
+  const pass = applyPlacement(fail.state, "market-fundamentals", "mf-mastery", { correct: 4, total: 5, conquered: true, stars: 2 }, "2026-12-10", now);
+  assert.ok(4 / 5 >= PLACEMENT_PASS && pass.passed);
+  assert.ok(pass.state.xp > 0);
+  const u = computeUnlocks(c, pass.state);
+  assert.equal(u.worlds["market-fundamentals"], "complete");
+  for (const id of ["mf-01-supply-demand", "mf-02-candlesticks", "mf-03-trends"]) assert.equal(u.missions[id], "open");
+  assert.notEqual(u.next?.world, "market-fundamentals", "Continue skips a placed-out world");
+  const again = applyPlacement(pass.state, "market-fundamentals", "mf-mastery", { correct: 5, total: 5, conquered: true, stars: 3 }, "2026-12-11", now);
+  assert.equal(again.state.xp, pass.state.xp, "no double pay");
 });

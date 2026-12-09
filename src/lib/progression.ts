@@ -60,9 +60,16 @@ export type ProgressionState = {
   wallet: { address: string; name: string } | null;
   /** On-chain proofs by achievement id. Earning itself is derived (see achievements.ts). */
   proofs: Record<string, ChainProof>;
+  /** Skip-test (placement) results by world id: the latest attempt; a pass is final. */
+  placement: Record<string, PlacementRecord>;
   /** Onboarding answers and settings */
   profile: Profile;
 };
+
+/** A world's skip test: its mastery challenge played with no retries. */
+export type PlacementRecord = { day: string; passed: boolean; correct: number; total: number; at: string };
+/** Share of questions that must be right on the first try to skip a world. */
+export const PLACEMENT_PASS = 0.8;
 
 export type RoastLevel = "gentle" | "cheeky" | "savage";
 
@@ -87,6 +94,7 @@ export function emptyProgression(): ProgressionState {
     rival: {},
     wallet: null,
     proofs: {},
+    placement: {},
     profile: { name: null, goal: null, level: null, roast: "cheeky", dailyGoal: "regular", onboarded: false, createdAt: null },
   };
 }
@@ -236,7 +244,46 @@ export function migrate(raw: unknown): ProgressionState {
     rival: r.rival ?? {},
     wallet: r.wallet ?? null,
     proofs: r.proofs ?? {},
+    placement: r.placement ?? {},
     profile: { ...base.profile, ...(r.profile ?? {}) },
     version: PROGRESSION_VERSION,
   };
+}
+
+// ---------- skip tests (placement) ----------
+
+export type PlacementScore = { correct: number; total: number; conquered: boolean; stars: 1 | 2 | 3 };
+
+export const placementPassed = (s: PlacementScore) => s.total > 0 && s.correct / s.total >= PLACEMENT_PASS && s.conquered;
+
+/** A world's skip test can be taken if it hasn't been passed and wasn't already failed today. */
+export function canTakePlacement(p: ProgressionState, worldId: string, today: string): boolean {
+  const r = p.placement[worldId];
+  return !r || (!r.passed && r.day !== today);
+}
+
+/**
+ * Records a skip-test attempt. A pass also clears the world's mastery challenge
+ * (paying its rewards once, like a normal clear), which completes the world and
+ * opens the next one. A fail changes nothing else.
+ */
+export function applyPlacement(
+  prev: ProgressionState,
+  worldId: string,
+  masteryId: string,
+  score: PlacementScore,
+  today: string,
+  now: Date,
+): { state: ProgressionState; passed: boolean; award: Award | null } {
+  if (!canTakePlacement(prev, worldId, today)) return { state: prev, passed: Boolean(prev.placement[worldId]?.passed), award: null };
+  const passed = placementPassed(score);
+  const record: PlacementRecord = { day: today, passed, correct: score.correct, total: score.total, at: now.toISOString() };
+  let state: ProgressionState = { ...prev, placement: { ...prev.placement, [worldId]: record } };
+  let award: Award | null = null;
+  if (passed) {
+    const r = applyMissionResult(state, { missionId: masteryId, stars: score.stars, conquered: score.conquered }, now, today);
+    state = { ...r.state, placement: state.placement };
+    award = r.award;
+  }
+  return { state, passed, award };
 }

@@ -427,3 +427,10 @@ a.ui-btn { text-decoration: none; text-align: center; }
 .feedback__data { display: flex; gap: 10px; align-items: center; }
 .arnold__face { width: 44px; flex: none; }
 @media (min-width: 600px) { .arnold__art { width: 104px; } }
+
+/* ---------- skip test ---------- */
+.skip { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin: 4px 0 14px; padding: 12px 14px; border-radius: 16px; background: #fff; border: 2px dashed rgba(153, 69, 255, 0.4); }
+.skip p { margin: 0; flex: 1 1 200px; }
+.skip--done { border-style: solid; border-color: #b9f3d8; background: #eafff5; }
+.placement .rival__facts { text-align: left; }
+.placement .linkish { display: inline-block; margin-top: 12px; }

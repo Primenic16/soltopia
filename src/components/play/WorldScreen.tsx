@@ -3,6 +3,8 @@
 import Link from "next/link";
 import type { CampaignIndex, MissionSummary } from "@/lib/campaign/types";
 import { computeUnlocks, type MissionLock } from "@/lib/campaign/unlocks";
+import { canTakePlacement } from "@/lib/progression";
+import { localDay } from "@/lib/progressionStore";
 import { ArtSlot, Stars } from "@/components/ui";
 import { Hud, PlayShell } from "./PlayShell";
 import { missionHref } from "./CampaignMap";
@@ -60,6 +62,23 @@ export function WorldScreen({ campaign, worldId }: { campaign: CampaignIndex; wo
               <h1 className="territory__title">{w.title}</h1>
               <p className="territory__blurb">{w.blurb}</p>
               {w.art.diorama && <ArtSlot id={w.art.diorama} className="territory__diorama" />}
+              {u.worlds[w.id] === "open" && w.mastery && (
+                <div className="skip">
+                  {canTakePlacement(p, w.id, localDay()) ? (
+                    <>
+                      <p>
+                        <b>Already know this?</b> Pass the skip test to jump to the next world.
+                      </p>
+                      <Link className="ui-btn ui-btn--ghost" href={`/play/${w.id}/test`}>
+                        Take the skip test
+                      </Link>
+                    </>
+                  ) : (
+                    <p>You took the skip test today. You can try again tomorrow.</p>
+                  )}
+                </div>
+              )}
+              {p.placement[w.id]?.passed && <p className="skip skip--done">You skipped this world with the skip test. Its missions are open any time.</p>}
               <ol className="missions">
                 {w.missions.map((m) => node(m, u.missions[m.id]))}
                 {w.mastery && node(w.mastery, u.missions[w.mastery.id])}

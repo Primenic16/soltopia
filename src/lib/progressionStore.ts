@@ -4,11 +4,13 @@
 import { useSyncExternalStore } from "react";
 import {
   applyMissionResult,
+  applyPlacement,
   applyRivalResult,
   emptyProgression,
   migrate,
   type ChainProof,
   type MissionResult,
+  type PlacementScore,
   type ProgressionState,
   type RoastLevel,
 } from "./progression";
@@ -65,7 +67,7 @@ export function useProgression(): ProgressionState {
   );
 }
 
-const localDay = () => new Date().toLocaleDateString("en-CA"); // YYYY-MM-DD
+export const localDay = () => new Date().toLocaleDateString("en-CA"); // YYYY-MM-DD
 
 export const progression = {
   /** Re-reads storage first so a stale tab cannot double-pay. */
@@ -81,6 +83,13 @@ export const progression = {
     const { state, award } = applyRivalResult(load(), rivalDay, localDay(), score, total, rivalScore, new Date());
     save(state);
     return award;
+  },
+  /** Records a world skip test; a pass clears the world's mastery. */
+  placement(worldId: string, masteryId: string, score: PlacementScore) {
+    loaded = false;
+    const r = applyPlacement(load(), worldId, masteryId, score, localDay(), new Date());
+    save(r.state);
+    return r;
   },
   setProfile(p: Partial<ProgressionState["profile"]>) {
     const s = load();
