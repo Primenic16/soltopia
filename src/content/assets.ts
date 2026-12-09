@@ -26,7 +26,7 @@ export const ASSETS: Record<string, AssetSlot> = Object.fromEntries(
     slot("rival.portrait", "Daily Rival character portrait", 1),
 
     // Island and territory
-    slot("island.map", "Island map, twilight menu version", 16 / 10),
+    slot("island.map", "Island map (menu)", 16 / 10),
     slot("mf.diorama", "Market Fundamentals diorama (tropical daylight)", 16 / 10),
     // Mission markers follow "<world-id>.node.<n>" and "<world-id>.mastery.node";
     // unknown ids still render a labelled placeholder, so new worlds need no code.

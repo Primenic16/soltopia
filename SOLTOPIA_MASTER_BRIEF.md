@@ -26,7 +26,7 @@ A **progression-based trading education adventure game** for young adults. It is
 - **Premium illustrated 2.5D artwork.**
 - Brand colours: **Solana purple and mint**.
 - **Tropical daylight** for adventure environments (missions, dioramas).
-- **Mysterious twilight** for menus and competitive modes (map, results, Daily Rival).
+- **UI colours (project owner decision, 2026-12-09):** pale mint and light backgrounds across the app, **purple buttons** and calls to action, dark ink text. Mint is kept for "correct" feedback. This replaces the earlier "mysterious twilight for menus and competitive modes"; twilight can return as an illustration mood in art, not as the UI background.
 - **Nintendo-inspired game menu** with a **Duolingo-inspired tactile UI**: chunky pressable buttons, instant feedback.
 
 ## 3. Sollie
