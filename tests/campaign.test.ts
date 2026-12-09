@@ -132,3 +132,8 @@ test("index build catches missing, misfiled and unlisted missions", () => {
   assert.match(all, /x-02\.json is missing/);
   assert.match(all, /x-09\.json is not listed/);
 });
+
+test("worlds can't take the ids of app screens", () => {
+  const r = parseWorld({ id: "rival", status: "live", title: "W", blurb: "b", missions: ["x"], mastery: null }, "w.json", "rival");
+  assert.ok(!r.ok && /reserved/.test(r.errors.join()));
+});

@@ -106,3 +106,5 @@ export const progression = {
 };
 
 export const today = localDay;
+/** The Daily Rival day: the UTC date, so everyone gets the same puzzle on the same day. */
+export const rivalDay = () => new Date().toISOString().slice(0, 10);

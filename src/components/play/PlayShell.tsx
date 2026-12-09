@@ -5,18 +5,69 @@ import Link from "next/link";
 import { useEffect, useState, type ReactNode } from "react";
 import { DAILY_GOAL_XP, liveStreak, xpToday, type DailyGoal, type ProgressionState, type RoastLevel } from "@/lib/progression";
 import { DAILY_GOALS, GOALS, LEVELS, ONBOARDING_COPY, ROAST } from "@/content/onboarding";
-import { progression, today, useProgression } from "@/lib/progressionStore";
+import { progression, rivalDay, today, useProgression } from "@/lib/progressionStore";
 import type { CampaignIndex } from "@/lib/campaign/types";
 import { ArtSlot, StatPill, TactileButton } from "@/components/ui";
 
-/** "twilight" for menus and competitive modes, "day" for adventure missions. */
-export function PlayShell({ tone, children }: { tone: "twilight" | "day"; children: (p: ProgressionState) => ReactNode }) {
+export type Tab = "adventure" | "rival" | "sollie";
+
+/**
+ * "twilight" for menus and competitive modes, "day" for adventure missions.
+ * Pass `tab` to show the main game navigation (left out inside missions).
+ */
+export function PlayShell({ tone, tab, children }: { tone: "twilight" | "day"; tab?: Tab; children: (p: ProgressionState) => ReactNode }) {
   const p = useProgression();
   const [hydrated, setHydrated] = useState(false);
   useEffect(() => setHydrated(true), []);
   if (!hydrated) return <div className={`play play--${tone}`} aria-busy="true" />;
   if (!p.profile.onboarded) return <Onboarding />;
-  return <div className={`play play--${tone}`}>{children(p)}</div>;
+  if (!tab) return <div className={`play play--${tone}`}>{children(p)}</div>;
+  return (
+    <div className={`play play--${tone} play--nav`}>
+      <GameNav tab={tab} p={p} />
+      <div className="play__main">{children(p)}</div>
+    </div>
+  );
+}
+
+const TABS: { id: Tab; href: string; label: string; icon: ReactNode }[] = [
+  {
+    id: "adventure",
+    href: "/play",
+    label: "Adventure",
+    icon: <path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14" />,
+  },
+  {
+    id: "rival",
+    href: "/play/rival",
+    label: "Daily Rival",
+    icon: <path d="M13 2L4 14h7l-1 8 9-12h-7z" />,
+  },
+  {
+    id: "sollie",
+    href: "/play/sollie",
+    label: "My Sollie",
+    icon: <path d="M12 21c-4.4 0-8-3-8-7.5C4 8 7.6 3 12 3s8 5 8 10.5C20 18 16.4 21 12 21zM9 10h.01M15 10h.01M10 15c1.2.8 2.8.8 4 0" />,
+  },
+];
+
+/** Main game navigation: bottom bar on phones, side rail on desktop. Icons are placeholders until the UI design lands. */
+export function GameNav({ tab, p }: { tab: Tab; p: ProgressionState }) {
+  const rivalPending = !p.rival[rivalDay()];
+  return (
+    <nav className="gamenav" aria-label="Main">
+      <span className="gamenav__brand">Soltopia</span>
+      {TABS.map((t) => (
+        <Link key={t.id} href={t.href} className={`gamenav__tab ${t.id === tab ? "is-active" : ""}`} aria-current={t.id === tab ? "page" : undefined}>
+          <svg viewBox="0 0 24 24" aria-hidden className="gamenav__icon">
+            {t.icon}
+          </svg>
+          <span>{t.label}</span>
+          {t.id === "rival" && rivalPending && <i className="gamenav__dot" aria-label="Today's challenge is waiting" />}
+        </Link>
+      ))}
+    </nav>
+  );
 }
 
 /** Today's XP against the daily goal picked at onboarding. */

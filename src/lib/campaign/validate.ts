@@ -8,6 +8,8 @@ import type { CampaignFile, CampaignIndex, MissionSummary, WorldFile, WorldSumma
 export type Result<T> = { ok: true; value: T } | { ok: false; errors: string[] };
 
 const ID = /^[a-z0-9][a-z0-9-]{0,63}$/;
+/** /play/<these> are app screens, so no world may use them as its id. */
+export const RESERVED_WORLD_IDS = ["rival", "sollie", "api"];
 const PHASES: Phase[] = ["learn", "practise", "conquer"];
 const isObj = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
 const str = (v: unknown): v is string => typeof v === "string" && v.trim().length > 0;
@@ -118,6 +120,7 @@ export function parseWorld(raw: unknown, file: string, folderId: string): Result
   const errs: string[] = [];
   if (!isObj(raw)) return { ok: false, errors: [`${file}: not a JSON object`] };
   if (raw.id !== folderId) errs.push(`${file}: "id" must match its folder name "${folderId}"`);
+  if (RESERVED_WORLD_IDS.includes(folderId)) errs.push(`${file}: "${folderId}" is reserved for an app screen; pick another world id`);
   if (raw.status !== "live" && raw.status !== "planned") errs.push(`${file}: "status" must be "live" or "planned"`);
   if (!str(raw.title) || !str(raw.blurb)) errs.push(`${file}: needs "title" and "blurb"`);
   if (!Array.isArray(raw.missions) || !raw.missions.every(str)) errs.push(`${file}: "missions" must be a list of mission ids, in play order`);

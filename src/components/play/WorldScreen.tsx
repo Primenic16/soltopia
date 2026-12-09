@@ -10,7 +10,7 @@ import { missionHref } from "./CampaignMap";
 export function WorldScreen({ campaign, worldId }: { campaign: CampaignIndex; worldId: string }) {
   const w = campaign.worlds.find((x) => x.id === worldId)!;
   return (
-    <PlayShell tone="twilight">
+    <PlayShell tone="twilight" tab="adventure">
       {(p) => {
         const u = computeUnlocks(campaign, p);
         if (u.worlds[w.id] !== "open" && u.worlds[w.id] !== "complete") {

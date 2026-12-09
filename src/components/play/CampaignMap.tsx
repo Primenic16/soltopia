@@ -11,7 +11,7 @@ export const missionHref = (world: string, id: string) => `/play/${world}/${id}`
 
 export function CampaignMap({ campaign }: { campaign: CampaignIndex }) {
   return (
-    <PlayShell tone="twilight">
+    <PlayShell tone="twilight" tab="adventure">
       {(p) => {
         const u = computeUnlocks(campaign, p);
         return (
