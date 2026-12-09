@@ -36,3 +36,12 @@ test("old saves without an age migrate to adult = null", () => {
   delete old.profile.adult;
   assert.equal(migrate(old).profile.adult, null);
 });
+
+const MILD = /\b(damn|hell|crap|bloody)\b/i;
+const STRONG = /(fuck|shit|bitch|\bass\b|asshole|bastard|\bdick|cunt|piss|wank|twat|bollocks|prick)/i;
+
+test("Gentle and Cheeky are clean; Savage swears mildly at most", () => {
+  for (const l of [...R.GENTLE_WRONG, ...R.GENTLE_RIGHT, ...R.CHEEKY_WRONG, ...R.CHEEKY_RIGHT]) assert.doesNotMatch(l, MILD, l);
+  for (const l of all) assert.doesNotMatch(l, STRONG, l);
+  assert.ok(R.SAVAGE_WRONG.some((l) => MILD.test(l)), "Savage should have some mild swearing");
+});

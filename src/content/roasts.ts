@@ -4,7 +4,9 @@
 // - Gentle and Cheeky roast the ANSWER. Savage (18+) is super rude to the PLAYER (owner,
 //   2026-12-10: "super rude, without disrespectful"): their skills, focus, choices,
 //   confidence, brain cells. Never their looks, body, race, gender, religion, age,
-//   family, money situation or anything sexual. No slurs, no swearing.
+//   family, money situation or anything sexual. No slurs.
+// - Swearing: mild only (damn, hell, crap, bloody), and only in Savage (owner, 2026-12-10).
+//   Gentle and Cheeky stay clean. No strong swear words at any level.
 // - Never trading advice, never price predictions, never "buy" or "sell" calls.
 // - Island, dodo and crypto flavour wherever it fits.
 // ChatGPT may polish the wording; keep the rules.
@@ -582,6 +584,47 @@ export const SAVAGE_WRONG = [
   "I need a lifeguard, a therapist and a coconut. In that order.",
   "You have the strategy of a moth near a lamp.",
   "That answer was so wrong, the truth filed a complaint.",
+  // Mild swearing, Savage only (owner, 2026-12-10).
+  "Damn. That was bad. Like, impressively bad.",
+  "What the hell was that?",
+  "Hell no. Read the explanation.",
+  "That answer is crap and you know it.",
+  "Damn, you really looked at four choices and found the worst one.",
+  "Bloody hell. Even the coconuts saw that coming.",
+  "Who the hell taught you that? Not me. Never me.",
+  "Damn it, I believed in you for about two seconds.",
+  "That's a crap answer wrapped in a crap guess.",
+  "Holy crap, that was confidently wrong.",
+  "What in the actual hell was your plan there?",
+  "Damn. Your brain cell just quit on the spot.",
+  "Hell of a choice. Wrong, but a hell of a choice.",
+  "That answer can go straight to hell. Do not pass go.",
+  "Damn, I've seen smarter answers from a wet sock.",
+  "Crap answer. Crap timing. Crap vibes.",
+  "Bloody brilliant. Brilliantly wrong, that is.",
+  "Damn, Nathalie is going to have a field day with you.",
+  "That was a crapshoot and you shot yourself in the foot.",
+  "Hell, even a random tap would've had a better shot.",
+  "Damn, you fumbled that like it was covered in sunscreen.",
+  "Oh, for crying out loud. Read the damn question.",
+  "What the hell, friend. What the hell.",
+  "Damn. I'm going to need a bigger coconut.",
+  "That's a hell of a way to be wrong.",
+  "Damn, the island just tilted from the weight of that mistake.",
+  "Crap on a cracker, that was rough.",
+  "Hell's bells, you're bad at this.",
+  "Damn, you'd get rugged by a vending machine.",
+  "Holy hell, did you even read the options?",
+  "Damn, Bernie just jumped off the tower to save that answer. Too late.",
+  "For the love of all that's holy, read the explanation.",
+  "Damn, that answer has negative brain cells.",
+  "Bloody hell, I'm getting grey feathers.",
+  "That answer is hot crap with a side of nope.",
+  "Damn, Paul flipped the whole chessboard.",
+  "What the hell is wrong with you? Kidding. Mostly. Read why.",
+  "Damn. I'd roast you, but you just did it yourself.",
+  "Hell no, clown. Sit down.",
+  "Damn. Where'd you find that answer? The bin?",
 ] as const;
 
 export const SAVAGE_RIGHT = [
@@ -630,4 +673,15 @@ export const SAVAGE_RIGHT = [
   "Correct. Don't let it go to your head. There's not much room up there.",
   "Right. Bernie can stand down. You're not drowning. Today.",
   "Correct. Paul nodded. He's never nodded at you before. Weird.",
+  // Mild swearing, Savage only (owner, 2026-12-10).
+  "Damn, okay. That was actually right.",
+  "Hell yeah. Didn't see that coming.",
+  "Well, damn. Somebody's brain finally showed up.",
+  "Holy crap, you got one.",
+  "Damn right. Now do it again.",
+  "Hell yes, the clown can learn.",
+  "Bloody hell, a correct answer. Alert the island.",
+  "Damn, look at you not embarrassing yourself.",
+  "Hell, I might even stop roasting you. Nah.",
+  "Damn. Fine. You earned that one.",
 ] as const;
