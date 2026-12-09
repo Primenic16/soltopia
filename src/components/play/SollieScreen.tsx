@@ -13,6 +13,7 @@ import { sollieGreeting } from "@/content/sollie";
 import { ArtSlot } from "@/components/ui";
 import { Hud, OptionList, PlayShell } from "./PlayShell";
 import { WalletPanel } from "./WalletPanel";
+import { SavePanel } from "./SavePanel";
 
 export function SollieScreen({ campaign }: { campaign: CampaignIndex }) {
   const mastery: WorldMastery = Object.fromEntries(campaign.worlds.map((w) => [w.id, w.mastery?.id ?? null]));
@@ -104,6 +105,8 @@ export function SollieScreen({ campaign }: { campaign: CampaignIndex }) {
                   <OptionList items={DAILY_GOALS} value={p.profile.dailyGoal} onPick={(dailyGoal) => progression.setProfile({ dailyGoal })} />
                 </Pref>
               </section>
+
+              <SavePanel p={p} />
 
             </div>
           </>

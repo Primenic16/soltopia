@@ -326,3 +326,6 @@ a.ui-btn { text-decoration: none; text-align: center; }
 .wallet__list img { border-radius: 4px; }
 .wallet__achv { display: grid; gap: 6px; padding: 10px; border-radius: 12px; background: rgba(255, 255, 255, 0.06); font-size: 0.9rem; }
 .wallet__error { margin: 0; padding: 10px; border-radius: 12px; background: rgba(255, 107, 139, 0.15); color: #ffd3dd; font-size: 0.9rem; }
+.save__row { display: flex; gap: 10px; flex-wrap: wrap; }
+.save__code { width: 100%; padding: 10px; border-radius: 12px; border: 2px solid rgba(255, 255, 255, 0.2); background: rgba(255, 255, 255, 0.06); color: inherit; font: 0.8rem/1.4 ui-monospace, monospace; word-break: break-all; resize: vertical; }
+.save__ok { margin: 0; padding: 10px; border-radius: 12px; background: rgba(20, 241, 149, 0.12); color: #c9ffe6; font-size: 0.9rem; }

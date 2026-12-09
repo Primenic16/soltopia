@@ -117,8 +117,11 @@ function Onboarding() {
   const [roast, setRoast] = useState<RoastLevel>("cheeky");
   const [step, setStep] = useState(0);
   const STEPS = 5;
-  const finish = () =>
-    progression.setProfile({ name: name.trim() || null, goal, level, roast, dailyGoal: dailyGoal ?? "regular", onboarded: true, createdAt: new Date().toISOString() });
+  const finish = () => {
+    // Ask the browser to keep our save through storage clean-ups (granted silently or ignored).
+    void navigator.storage?.persist?.().catch(() => {});
+    return progression.setProfile({ name: name.trim() || null, goal, level, roast, dailyGoal: dailyGoal ?? "regular", onboarded: true, createdAt: new Date().toISOString() });
+  };
 
   const nav = (canGo: boolean, last = false) => (
     <div className="onboard__nav">
