@@ -11,6 +11,7 @@ import os, subprocess, sys, tempfile
 from collections import deque
 import numpy as np
 from PIL import Image
+Image.MAX_IMAGE_PIXELS = None
 
 sheet, name, exprs = sys.argv[1], sys.argv[2], sys.argv[3].split(",")
 x0 = int(sys.argv[4]) if len(sys.argv) > 4 else None

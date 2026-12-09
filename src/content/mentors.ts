@@ -68,7 +68,7 @@ export const MENTORS: Record<string, Mentor> = {
     role: "Architect, Reading Charts mentor",
     art: "kim.idle",
     face: "kim.face",
-    moods: { hello: "kim.face", think: "kim.face", cheer: "kim.face", wrong: "kim.face", proud: "kim.face" },
+    moods: { hello: "kim.wink", think: "kim.thinking", cheer: "kim.happy", wrong: "kim.worried", proud: "kim.proud" },
     tone: "blueprint",
     lines: {
       world: "I'm Kim, the island's architect. A chart is a blueprint of what buyers and sellers already did. Learn to read the lines and you'll see the structure.",
