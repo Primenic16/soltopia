@@ -31,7 +31,7 @@ A **progression-based trading education adventure game** for young adults. It is
 
 ## 3. Sollie
 
-- **The Sollie design must be preserved.** No redesign. **Official character master (locked 2026-12-09): `art/sollie_official.png`** (soft 3D clay style, waving). It is an artistic benchmark for the whole cast. The app still shows the earlier flat sticker art (`art/sollie_main.webp`, in-app `public/art/sollie.webp` and the six reactions in `public/art/reactions/sollie_*.webp`) until matching official reactions exist.
+- **The Sollie design must be preserved.** No redesign. **Official character master (locked 2026-12-09): `art/sollie_official.png`** (cartoon sticker style with bold black outlines, waving; replaced the 3D clay version, now `art/archive/sollie_official_clay_v1.png`). It is an artistic benchmark for the whole cast. The app still shows the earlier flat sticker art (`art/sollie_main.webp`, in-app `public/art/sollie.webp` and the six reactions in `public/art/reactions/sollie_*.webp`) until matching official reactions exist.
 - Personality: **mischievous, sarcastic and entertaining**.
 - **Adjustable roasting intensity**, chosen at onboarding and changeable later. The engine has three levels: Gentle, Cheeky and Savage.
 - Roasts tease the answer. They never target the player's money, looks or intelligence, and they never give trading advice.
