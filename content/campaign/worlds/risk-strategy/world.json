@@ -4,6 +4,7 @@
   "title": "Risk and Strategy",
   "blurb": "Position size, diversification, DCA, emotions and building your own rules. Never advice.",
   "art": {
+    "diorama": "rs.diorama",
     "fragment": "atlas.fragment"
   },
   "missions": [

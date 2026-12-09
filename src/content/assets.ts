@@ -40,8 +40,14 @@ export const ASSETS: Record<string, AssetSlot> = Object.fromEntries(
     slot("rival.portrait", "Nathalie, your rival (Daily Rival), portrait", 1),
 
     // Island and territory
-    slot("island.map", "Island map (menu)", 16 / 10),
-    slot("mf.diorama", "Market Fundamentals diorama (tropical daylight)", 16 / 10),
+    slot("island.map", "Soltopia island map, anime style (menu)", 16 / 10),
+    // World backgrounds, anime style, no characters, no text (brief: docs/CHATGPT_BACKGROUNDS_BRIEF.md)
+    slot("cb.diorama", "Crypto Basics: Ellie's boutique street, island market district", 16 / 10),
+    slot("ws.diorama", "Wallets and Safety: Bernie's beach and lifeguard tower", 16 / 10),
+    slot("mf.diorama", "Market Fundamentals: Ali's harbour fish market at morning", 16 / 10),
+    slot("rc.diorama", "Reading Charts: Kim's architecture studio over the city", 16 / 10),
+    slot("rs.diorama", "Risk and Strategy: Paul's chess garden on the cliffs", 16 / 10),
+    slot("so.diorama", "Solana and On-chain: Flint's neon tech district at dusk", 16 / 10),
     // Mission markers follow "<world-id>.node.<n>" and "<world-id>.mastery.node";
     // unknown ids still render a labelled placeholder, so new worlds need no code.
     ...Array.from({ length: 10 }, (_, i) => slot(`market-fundamentals.node.${i + 1}`, `Market Fundamentals mission ${i + 1} marker`, 1)),

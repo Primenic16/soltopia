@@ -4,6 +4,7 @@
   "title": "Solana and On-chain",
   "blurb": "Staking, DeFi, DEXs, tokens, memecoin risk, NFTs and on-chain activity.",
   "art": {
+    "diorama": "so.diorama",
     "fragment": "atlas.fragment"
   },
   "missions": [
