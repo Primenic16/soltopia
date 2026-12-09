@@ -418,3 +418,12 @@ a.ui-btn { text-decoration: none; text-align: center; }
 .mission__phase { box-shadow: 0 2px 0 var(--shadow-c); }
 .feedback { color: var(--ink); }
 .rival__tag { display: inline-block; white-space: nowrap; margin: 2px 0 0 0; }
+
+/* ---------- Arnold the Gekko (real-data guide) ---------- */
+.arnold { display: flex; align-items: flex-end; gap: 10px; }
+.arnold__art { width: 84px; flex: none; }
+.arnold__bubble { position: relative; margin: 0 0 8px; padding: 10px 12px; border-radius: 16px; background: #f2ffd6; border: 2px solid #b9e25a; color: var(--ink); font-size: 0.92rem; line-height: 1.35; }
+.arnold__bubble b { display: block; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; color: #3f7a12; }
+.feedback__data { display: flex; gap: 10px; align-items: center; }
+.arnold__face { width: 44px; flex: none; }
+@media (min-width: 600px) { .arnold__art { width: 104px; } }

@@ -18,7 +18,8 @@ export const ASSETS: Record<string, AssetSlot> = Object.fromEntries(
   [
     // Brand and character (existing approved Sollie art is reused until the new set lands)
     slot("brand.logo", "Soltopia logo", 3),
-    slot("sollie.idle", "Sollie, idle", 1, "/art/sollie.webp"),
+    slot("sollie.idle", "Sollie, official master (2026-12-09)", 492 / 720, "/art/v2/sollie.webp"),
+    slot("arnold.idle", "Arnold the Gekko, official master (2026-12-09)", 591 / 720, "/art/v2/arnold.webp"),
     slot("sollie.correct", "Sollie reacting: right answer", 1, "/art/reactions/sollie_correct.webp"),
     slot("sollie.wrong", "Sollie reacting: wrong answer", 1, "/art/reactions/sollie_wrong.webp"),
     slot("sollie.levelup", "Sollie celebrating a cleared mission", 1, "/art/reactions/sollie_levelup.webp"),

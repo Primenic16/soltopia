@@ -4,6 +4,7 @@ import type { Mission, Phase, QuestionStep, Step } from "@/lib/lesson/types";
 import * as engine from "@/lib/lesson/engine";
 import type { RoastLevel } from "@/lib/progression";
 import { sollieLine } from "@/content/sollie";
+import { ARNOLD } from "@/content/arnold";
 import { CandleChart } from "@/components/chart/CandleChart";
 import { ArtSlot, ProgressBar, TactileButton } from "@/components/ui";
 
@@ -109,6 +110,7 @@ function LiveIntro({ step, live, onLoad }: { step: Extract<Step, { kind: "live" 
       <p className="card__eyebrow">Real market challenge</p>
       <h1 className="card__title">{step.title}</h1>
       <p className="card__text">{step.intro}</p>
+      <ArnoldSays line={ARNOLD.lines.liveIntro} />
       {live.status === "error" ? (
         <div className="live-error" role="alert">
           <p>
@@ -180,14 +182,30 @@ function Feedback({ step, correct, explain, roast, onNext }: { step: QuestionSte
       </div>
       <p className="feedback__explain">{explain}</p>
       {step.data && (
-        <p className="feedback__source">
-          Real data: CoinGecko {step.data.endpoint}
-          {step.data.candleSize ? `, ${step.data.candleSize} candles` : ""}, fetched {when}.
-        </p>
+        <div className="feedback__data">
+          <ArtSlot id={ARNOLD.art} className="arnold__face" decorative />
+          <p className="feedback__source">
+            <b>{ARNOLD.name}:</b> {ARNOLD.lines.liveLoaded} Real data: CoinGecko {step.data.endpoint}
+            {step.data.candleSize ? `, ${step.data.candleSize} candles` : ""}, fetched {when}.
+          </p>
+        </div>
       )}
       <TactileButton big tone={correct ? "mint" : "danger"} onClick={onNext} autoFocus>
         Continue
       </TactileButton>
     </section>
+  );
+}
+
+/** Arnold the Gekko next to a short line, shown wherever real market data is on screen. */
+export function ArnoldSays({ line }: { line: string }) {
+  return (
+    <div className="arnold">
+      <ArtSlot id={ARNOLD.art} className="arnold__art" alt={`${ARNOLD.name} the gecko, ${ARNOLD.role.toLowerCase()}`} />
+      <p className="arnold__bubble">
+        <b>{ARNOLD.name}</b>
+        {line}
+      </p>
+    </div>
   );
 }

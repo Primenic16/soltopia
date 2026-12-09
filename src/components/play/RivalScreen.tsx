@@ -10,7 +10,8 @@ import { progression } from "@/lib/progressionStore";
 import { RIVAL } from "@/content/rival";
 import { ArtSlot, TactileButton } from "@/components/ui";
 import { Hud, PlayShell } from "./PlayShell";
-import { MissionPlayer } from "./MissionPlayer";
+import { ArnoldSays, MissionPlayer } from "./MissionPlayer";
+import { ARNOLD } from "@/content/arnold";
 
 type RivalData = { day: string; steps: QuestionStep[]; rivalCorrect: boolean[]; rivalScore: number; window: { from: string; to: string } };
 type Load = { status: "loading" } | { status: "error"; message: string } | { status: "ready"; data: RivalData };
@@ -190,6 +191,7 @@ export function RivalScreen({ campaign }: { campaign: CampaignIndex }) {
                   Play today&apos;s challenge
                 </TactileButton>
               )}
+              <ArnoldSays line={ARNOLD.lines.rival} />
               <ul className="rival__facts">
                 <li>{d.steps.length} questions from real CoinGecko data: daily candles from {fmtDay(d.window.from)} to {fmtDay(d.window.to)} (UTC).</li>
                 <li>Everyone gets the same questions today. Your first finished run is your official score.</li>
