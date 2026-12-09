@@ -23,7 +23,7 @@ export const ASSETS: Record<string, AssetSlot> = Object.fromEntries(
     slot("ellie.idle", "Ellie the deer, Crypto Basics mentor (2026-12-09, all-animal cast; old human Ellie in public/art/archive/v2)", 564 / 720, "/art/v2/ellie.webp"),
     slot("paul.idle", "Paul the chess master, Risk and Strategy mentor (2026-12-09)", 304 / 720, "/art/v2/paul.webp"),
     slot("paul.face", "Paul, face only", 1, "/art/v2/paul_face.webp"),
-    slot("kim.idle", "Kim the architect, Reading Charts mentor (2026-12-09)", 351 / 720, "/art/v2/kim.webp"),
+    slot("kim.idle", "Kim the red panda architect, Reading Charts mentor (2026-12-09; human Kim archived in public/art/archive/v2)", 603 / 720, "/art/v2/kim.webp"),
     slot("kim.face", "Kim, face only", 1, "/art/v2/kim_face.webp"),
     slot("ellie.face", "Ellie, face only", 1, "/art/v2/ellie_face.webp"),
     slot("ali.idle", "Ali the otter, fisherman, Market Fundamentals mentor (official master locked 2026-12-09)", 523 / 720, "/art/v2/ali.webp"),

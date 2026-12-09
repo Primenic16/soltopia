@@ -1,9 +1,9 @@
 # Soltopia: 4 reactions per character (brief for ChatGPT)
 
-Cast: **Sollie** (dodo), **Arnold** (gecko), **Ellie** (deer), **Bernie** (turtle), **Ali** (otter).
-Kim and Paul are left out until their animal versions are approved.
+Cast: **Sollie** (dodo), **Arnold** (gecko), **Ellie** (deer), **Bernie** (turtle), **Ali** (otter), **Kim** (red panda).
+Paul is left out until his animal version is approved.
 
-Four reactions each: **happy, sad, confused, encouraging**. That makes 20 images.
+Four reactions each: **happy, sad, confused, encouraging**. That makes 24 images.
 
 ## How to run it
 
@@ -70,6 +70,15 @@ Fisherman. Straw hat with hibiscus, floral bandana, olive vest, blue shorts, bas
 - `ali_sad.png` — Ali the otter looking into his empty woven basket, ears and whiskers drooping, rod resting on his shoulder.
 - `ali_confused.png` — Ali the otter scratching under his straw hat, rod tangled loosely around him, one eyebrow up.
 - `ali_encouraging.png` — Ali the otter tipping his straw hat to the viewer with a friendly smile, rod held upright in the other hand.
+
+## Kim the red panda · master: `refs/kim.png`
+
+Architect. Purple goggles on her head, pencil behind her ear, purple bandana, tan utility vest, olive cargo trousers, boots, blueprint roll, blueprint tablet.
+
+- `kim_happy.png` — Kim the red panda holding her blueprint tablet up proudly with both hands, striped tail swishing up, big open smile.
+- `kim_sad.png` — Kim the red panda holding a crumpled blueprint roll that sags in her hand, goggles slipped down her forehead, small frown, tail low.
+- `kim_confused.png` — Kim the red panda turning her blueprint tablet sideways to look at it, pencil tapping her chin, one eyebrow raised.
+- `kim_encouraging.png` — Kim the red panda pointing her pencil at the viewer with a confident smile, blueprint roll tucked under her arm.
 
 ---
 

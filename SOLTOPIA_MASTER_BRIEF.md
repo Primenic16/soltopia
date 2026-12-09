@@ -74,6 +74,7 @@ A **progression-based trading education adventure game** for young adults. It is
 
 - The project owner moved the whole cast to animals, every character drawn at about the same size.
 - **Ellie** is now a deer (master `art/source/ellie_deer_master.webp`). Her old human art is archived in `public/art/archive/v2/`.
+- **Kim** is now a red panda architect (master `art/source/kim_redpanda_master.webp`): purple goggles, pencil behind the ear, gold earring, purple bandana, cream shirt, tan utility vest, olive cargo trousers, brown boots, tool pouch with ruler and set square, blueprint roll and a blueprint tablet. Human Kim is archived.
 - **Bernie V2** (style benchmark): master `art/source/bernie_v2_master.webp`, now in the app. V1 is archived in `public/art/archive/v2/`.
 
 ## 3h. Ali the otter, Market Fundamentals mentor (official master locked 2026-12-09)
