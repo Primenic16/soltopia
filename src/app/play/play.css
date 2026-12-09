@@ -575,3 +575,7 @@ button.bars__row:active { transform: translateY(2px); box-shadow: 0 1px 0 #e3d9f
 
 .play--twilight .viz, .play--twilight .tile, .play--twilight .chip, .play--twilight button.bars__row { background: var(--surface); color: inherit; border-color: var(--line); box-shadow: 0 3px 0 var(--shadow-c); }
 .play--twilight .bars__row, .play--twilight .bars__label { color: inherit; }
+
+.mentor--fisher { --mentor-ring: #4d7fc4; --mentor-bg: #eef5ff; }
+.mentor--fisher .arnold__bubble { background: #eef5ff; border-color: #7fa6dc; }
+.mentor--fisher .arnold__bubble b { color: #2a5a9e; }

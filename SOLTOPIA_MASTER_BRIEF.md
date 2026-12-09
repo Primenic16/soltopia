@@ -70,6 +70,18 @@ A **progression-based trading education adventure game** for young adults. It is
 - Role (locked by the project owner, 2026-12-09): mentor for World 5, Risk and Strategy.
 - Character production: 6 of 9 (Sollie, Arnold, Ellie, Bernie, Kim, Paul).
 
+## 3g. All-animal cast (2026-12-09)
+
+- The project owner moved the whole cast to animals, every character drawn at about the same size.
+- **Ellie** is now a deer (master `art/source/ellie_deer_master.webp`). Her old human art is archived in `public/art/archive/v2/`.
+- **Bernie V2**: a new turtle master is approved as a style benchmark. Its file has not been added to the project yet.
+
+## 3h. Ali the otter, Market Fundamentals mentor (official master locked 2026-12-09)
+
+- **Official character master: `art/source/ali_otter_master.webp`.** Straw hat, red hibiscus, floral bandana, olive fishing vest, blue shorts and woven basket. Art style follows the Sollie, Arnold and Bernie V2 benchmark.
+- Profession: fisherman. Chapter 3: Market Fundamentals. **This replaces Ellie as that world's mentor (section 3c).** Ellie's new role is not decided yet.
+- Ali's app lines are placeholders until ChatGPT writes his voice.
+
 ## 4. Story: The Lost Atlas
 
 - A continuous narrative: Sollie has lost the Atlas, and the player helps recover it.

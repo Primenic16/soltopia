@@ -26,6 +26,8 @@ export const ASSETS: Record<string, AssetSlot> = Object.fromEntries(
     slot("kim.idle", "Kim the architect, Reading Charts mentor (2026-12-09)", 351 / 720, "/art/v2/kim.webp"),
     slot("kim.face", "Kim, face only", 1, "/art/v2/kim_face.webp"),
     slot("ellie.face", "Ellie, face only", 1, "/art/v2/ellie_face.webp"),
+    slot("ali.idle", "Ali the otter, fisherman, Market Fundamentals mentor (official master locked 2026-12-09)", 523 / 720, "/art/v2/ali.webp"),
+    slot("ali.face", "Ali, face only", 1, "/art/v2/ali_face.webp"),
     slot("bernie.face", "Bernie, face only", 1, "/art/v2/bernie_face.webp"),
     slot("bernie.idle", "Bernie the lifeguard, Wallets and Safety mentor (2026-12-09)", 470 / 720, "/art/v2/bernie.webp"),
     slot("sollie.correct", "Sollie reacting: right answer", 1, "/art/reactions/sollie_correct.webp"),

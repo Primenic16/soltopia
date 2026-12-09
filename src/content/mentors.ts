@@ -8,7 +8,7 @@ export type Mentor = {
   /** Head-and-shoulders crop, for compact spots like lesson cards. */
   face: string;
   /** Bubble colours, so each mentor reads as their own voice next to Arnold. */
-  tone: "lifeguard" | "boutique" | "blueprint" | "chess";
+  tone: "lifeguard" | "boutique" | "fisher" | "blueprint" | "chess";
   lines: {
     /** On the world screen. */
     world: string;
@@ -30,14 +30,16 @@ export const MENTORS: Record<string, Mentor> = {
     },
   },
   "market-fundamentals": {
-    name: "Ellie",
-    role: "Boutique owner, Market Fundamentals mentor",
-    art: "ellie.idle",
-    face: "ellie.face",
-    tone: "boutique",
+    // Ali replaced Ellie here (project owner, 2026-12-09). Ellie's art is still in assets.ts.
+    name: "Ali",
+    role: "Fisherman, Market Fundamentals mentor",
+    art: "ali.idle",
+    face: "ali.face",
+    tone: "fisher",
     lines: {
-      world: "I'm Ellie. I run a boutique, so I know why a dress sells out at $60 and sits on the rail at $90. Markets work the same way. Let's read them.",
-      lesson: "Buyers, sellers, price. Same story in my shop as on the chart.",
+      // Placeholder lines until ChatGPT writes Ali's voice.
+      world: "I'm Ali. I sell my catch at the harbour every morning. Lots of fish and few buyers? Prices drop. Markets work the same way. Let's read them.",
+      lesson: "Buyers, sellers, price. Same story at my fish stall as on the chart.",
     },
   },
   "reading-charts": {
