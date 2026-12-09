@@ -8,7 +8,7 @@ import type { CampaignIndex } from "@/lib/campaign/types";
 import { rivalTally, type RivalAward } from "@/lib/progression";
 import { progression } from "@/lib/progressionStore";
 import { RIVAL } from "@/content/rival";
-import { ArtSlot, TactileButton } from "@/components/ui";
+import { ArtSlot, TactileButton, Tape } from "@/components/ui";
 import { Hud, PlayShell } from "./PlayShell";
 import { ArnoldSays, MissionPlayer } from "./MissionPlayer";
 import { PopIn } from "./Motion";
@@ -106,6 +106,7 @@ export function RivalScreen({ campaign }: { campaign: CampaignIndex }) {
             <>
               {header}
               <section className="rival rival--results">
+                {outcome && <Tape as="h2" tone={outcome === "win" ? "gold" : outcome === "draw" ? "mint" : "pink"}>{outcome === "win" ? "You win!" : outcome === "draw" ? "Draw!" : "She wins!"}</Tape>}
                 <p className="territory__eyebrow">Daily Rival · {fmtDay(d.day)}</p>
                 <h1 className="territory__title">{outcome === "win" ? `You beat ${RIVAL.name}!` : outcome === "draw" ? "It's a draw" : `${RIVAL.name} wins today`}</h1>
                 <div className="rival__vs">

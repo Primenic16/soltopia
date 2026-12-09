@@ -7,8 +7,17 @@ import { AnimatePresence, motion, useReducedMotion, type TargetAndTransition, ty
 import { ArtSlot } from "@/components/ui";
 import type { Mood } from "@/content/mentors";
 
-/** Anyone who reacts on screen: a world mentor or Nathalie. */
-export type Reactor = { name: string; moods: Record<Mood, string> };
+/** Anyone who reacts on screen: a world mentor or Nathalie. `quips` are their short bubble lines. */
+export type Reactor = { name: string; moods: Record<Mood, string>; quips?: Partial<Record<Mood, string>> };
+
+/** Placeholder bubble lines until ChatGPT writes each mentor's voice. Encouraging, never advice. */
+const DEFAULT_QUIPS: Record<Mood, string> = {
+  hello: "Let's go!",
+  think: "Take your time.",
+  cheer: "Nice one!",
+  wrong: "Close. Read why below.",
+  proud: "Proud of you!",
+};
 
 const MOOD_WORD: Record<Mood, string> = { hello: "says hello", think: "is thinking", cheer: "is cheering", wrong: "reacts", proud: "is proud of you" };
 
@@ -63,5 +72,18 @@ export function PopIn({ children, delay = 0, className = "" }: { children: React
     >
       {children}
     </motion.div>
+  );
+}
+
+/** The reacting face with a comic speech bubble beside it: "Ali: Take your time." */
+export function ReactBubble({ who, mood }: { who: Reactor; mood: Mood }) {
+  const line = who.quips?.[mood] ?? DEFAULT_QUIPS[mood];
+  return (
+    <div className="react-bubble">
+      <MoodFace who={who} mood={mood} className="react-bubble__face" />
+      <p className="react-bubble__say" aria-live="polite">
+        <b>{who.name}:</b> {line}
+      </p>
+    </div>
   );
 }

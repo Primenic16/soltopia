@@ -56,6 +56,21 @@ export function StatPill({ icon, value, label }: { icon: string; value: ReactNod
  * Shows approved art for a slot, or a labelled placeholder with the same shape.
  * Placeholders are deliberate: they mark where the upcoming artwork goes.
  */
+/** A yellow "tape" banner with burst lines for big moments (Correct!, Mission cleared!). */
+export function Tape({ children, tone = "gold", as: Tag = "p" }: { children: ReactNode; tone?: "gold" | "mint" | "pink"; as?: "p" | "h1" | "h2" }) {
+  return (
+    <Tag className={`tape tape--${tone}`}>
+      <span className="tape__burst is-left" aria-hidden>
+        <i /> <i /> <i />
+      </span>
+      <span className="tape__band">{children}</span>
+      <span className="tape__burst is-right" aria-hidden>
+        <i /> <i /> <i />
+      </span>
+    </Tag>
+  );
+}
+
 /** The Soltopia wordmark: Luckiest Guy, thick comic outline, Solana purple-to-mint fill. Text, so it stays sharp at any size. */
 export function Logo({ className = "", size = "md" }: { className?: string; size?: "sm" | "md" | "lg" }) {
   return (

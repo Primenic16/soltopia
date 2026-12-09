@@ -11,7 +11,7 @@ import { progression } from "@/lib/progressionStore";
 import type { CampaignIndex } from "@/lib/campaign/types";
 import { computeUnlocks, missionAfter } from "@/lib/campaign/unlocks";
 import { play } from "@/lib/sound";
-import { ArtSlot, Stars } from "@/components/ui";
+import { ArtSlot, Stars, Tape } from "@/components/ui";
 import { PlayShell } from "./PlayShell";
 import { MissionPlayer } from "./MissionPlayer";
 import { MoodFace, PopIn } from "./Motion";
@@ -54,6 +54,7 @@ export function MissionRoute({ campaign, mission }: { campaign: CampaignIndex; m
         const nextOpen = next && u.missions[next.id] !== "locked";
         return (
           <section className="results">
+            <Tape as="h2">{mission.kind === "mastery" ? "World mastered!" : "Mission cleared!"}</Tape>
             <div className="results__cast">
               <PopIn className="results__sollie">
                 <ArtSlot id="sollie.levelup" alt="Sollie celebrating" />

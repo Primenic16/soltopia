@@ -11,6 +11,8 @@ export const RIVAL = {
   react: { win: "rival.sulk", loss: "rival.laugh", draw: "rival.confused" },
   /** During the duel she reacts to YOUR answers: smug while you think, sulks when you're right, laughs when you miss. */
   moods: { hello: "rival.smug", think: "rival.smug", cheer: "rival.sulk", wrong: "rival.laugh", proud: "rival.mock" },
+  /** Her bubble lines during the duel (placeholders until ChatGPT writes her voice). */
+  quips: { hello: "Try to keep up.", think: "Tick tock. I'm already done.", cheer: "Hmph. Lucky guess.", wrong: "Ha! Called it.", proud: "Not bad. For you." },
   intro: "Same questions as you, same real market data. Try to keep up.",
   lines: {
     win: "Okay. You got lucky. Don't get used to it.",

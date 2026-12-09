@@ -9,6 +9,7 @@ import { progression, rivalDay, today, useProgression } from "@/lib/progressionS
 import type { CampaignIndex } from "@/lib/campaign/types";
 import { ArtSlot, StatPill, TactileButton, Logo } from "@/components/ui";
 import { installSounds } from "@/lib/sound";
+import { IslandBackdrop } from "./IslandBackdrop";
 
 export type Tab = "adventure" | "rival" | "sollie";
 
@@ -23,11 +24,23 @@ export function PlayShell({ tone, tab, children }: { tone: "twilight" | "day"; t
     installSounds();
     setHydrated(true);
   }, []);
-  if (!hydrated) return <div className={`play play--${tone}`} aria-busy="true" />;
+  if (!hydrated)
+    return (
+      <div className={`play play--${tone}`} aria-busy="true">
+        <IslandBackdrop tone={tone} />
+      </div>
+    );
   if (!p.profile.onboarded) return <Onboarding />;
-  if (!tab) return <div className={`play play--${tone}`}>{children(p)}</div>;
+  if (!tab)
+    return (
+      <div className={`play play--${tone}`}>
+        <IslandBackdrop tone={tone} />
+        {children(p)}
+      </div>
+    );
   return (
     <div className={`play play--${tone} play--nav`}>
+      <IslandBackdrop tone={tone} />
       <GameNav tab={tab} p={p} />
       <div className="play__main">{children(p)}</div>
     </div>
@@ -142,6 +155,7 @@ function Onboarding() {
 
   return (
     <div className="play play--twilight">
+      <IslandBackdrop tone="twilight" />
       <section className="onboard" aria-label="Set up your player">
         <div className="onboard__dots" aria-label={`Step ${step + 1} of ${STEPS}`}>
           {Array.from({ length: STEPS }, (_, i) => (

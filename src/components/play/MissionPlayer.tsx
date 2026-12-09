@@ -9,9 +9,9 @@ import { ARNOLD } from "@/content/arnold";
 import { CandleChart } from "@/components/chart/CandleChart";
 import { Bars, VisualView } from "@/components/chart/Visuals";
 import { FillView, MatchView, OrderView } from "@/components/play/Exercises";
-import { ArtSlot, ProgressBar, SoundToggle, TactileButton } from "@/components/ui";
+import { ArtSlot, ProgressBar, SoundToggle, TactileButton, Tape } from "@/components/ui";
 import { play } from "@/lib/sound";
-import { MoodFace, type Reactor } from "./Motion";
+import { MoodFace, ReactBubble, type Reactor } from "./Motion";
 
 const PHASE_LABEL: Record<Phase, string> = { learn: "Learn", practise: "Practise", conquer: "Conquer" };
 
@@ -165,10 +165,8 @@ function QuestionView({ step, state, onAnswer, reactor }: { step: QuestionStep; 
   const answered = state.feedback;
   return (
     <article className={`question question--${step.kind}`}>
-      <div className={`question__head${reactor ? " has-face" : ""}`}>
-        <h1 className="question__prompt">{step.prompt}</h1>
-        {reactor && <MoodFace who={reactor} mood={answered ? (answered.correct ? "cheer" : "wrong") : "think"} className="question__face" />}
-      </div>
+      {reactor && <ReactBubble who={reactor} mood={answered ? (answered.correct ? "cheer" : "wrong") : "think"} />}
+      <h1 className="question__prompt">{step.prompt}</h1>
       {(step.kind === "choice" || step.kind === "chart-pick") && step.chart && (
         <CandleChart
           candles={step.chart.candles}
@@ -259,7 +257,7 @@ function Feedback({ step, correct, explain, roast, onNext }: { step: QuestionSte
       <div className="feedback__head">
         <ArtSlot id={correct ? "sollie.correct" : "sollie.wrong"} className="feedback__sollie" decorative />
         <div>
-          <p className="feedback__verdict">{correct ? "Correct" : "Not quite"}</p>
+          <Tape tone={correct ? "mint" : "pink"}>{correct ? "Correct!" : "Not quite!"}</Tape>
           <p className="feedback__line">“{line}”</p>
         </div>
       </div>
