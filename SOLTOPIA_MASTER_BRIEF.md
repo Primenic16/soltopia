@@ -31,11 +31,18 @@ A **progression-based trading education adventure game** for young adults. It is
 
 ## 3. Sollie
 
-- **The original Sollie design must be preserved.** No redesign. The approved art is `art/sollie_main.webp` (flat cartoon sticker style with dark plum outlines), and the in-app copy is `public/art/sollie.webp` plus the six reactions in `public/art/reactions/sollie_*.webp`.
+- **The Sollie design must be preserved.** No redesign. **Official character master (locked 2026-12-09): `art/sollie_official.png`** (soft 3D clay style, waving). It is an artistic benchmark for the whole cast. The app still shows the earlier flat sticker art (`art/sollie_main.webp`, in-app `public/art/sollie.webp` and the six reactions in `public/art/reactions/sollie_*.webp`) until matching official reactions exist.
 - Personality: **mischievous, sarcastic and entertaining**.
 - **Adjustable roasting intensity**, chosen at onboarding and changeable later. The engine has three levels: Gentle, Cheeky and Savage.
 - Roasts tease the answer. They never target the player's money, looks or intelligence, and they never give trading advice.
 - **Personal Sollie companion profile**: the player's relationship with Sollie (name, goal, level, roast setting, progress).
+
+## 3b. Arnold the Gekko (locked 2026-12-09)
+
+- **Official character master: `art/arnold_official.webp`.** Green gecko, purple vest, white shirt, cargo shorts, sandals, holding a chart tablet. Second artistic benchmark (2 of 9 characters locked).
+- Role: market data specialist in Soltopia's fictional world. He appears when real market data is retrieved from the CoinGecko API and helps players read charts and market moves.
+- Personality: friendly, knowledgeable, analytical; the counterbalance to Sollie's roasting.
+- **Pending: CoinGecko's permission for the mascot link.** Until it is granted, don't present Arnold as CoinGecko's own mascot in the app, and keep the "Data powered by CoinGecko" attribution separate from him.
 
 ## 4. Story: The Lost Atlas
 
