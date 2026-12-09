@@ -105,7 +105,7 @@ export function RivalScreen({ campaign }: { campaign: CampaignIndex }) {
               {header}
               <section className="rival rival--results">
                 <p className="territory__eyebrow">Daily Rival · {fmtDay(d.day)}</p>
-                <h1 className="territory__title">{outcome === "win" ? "You beat the rival!" : outcome === "draw" ? "It's a draw" : "The rival wins today"}</h1>
+                <h1 className="territory__title">{outcome === "win" ? `You beat ${RIVAL.name}!` : outcome === "draw" ? "It's a draw" : `${RIVAL.name} wins today`}</h1>
                 <div className="rival__vs">
                   <div>
                     <span>You</span>
@@ -122,6 +122,7 @@ export function RivalScreen({ campaign }: { campaign: CampaignIndex }) {
                     </b>
                   </div>
                 </div>
+                {outcome && <ArtSlot id={RIVAL.react[outcome]} className="rival__react" alt={`${RIVAL.name} reacting`} />}
                 <p className="rival__line">“{outcome ? RIVAL.lines[outcome] : RIVAL.intro}”</p>
                 <ol className="rival__table" aria-label="Question by question">
                   {d.steps.map((s, i) => {
@@ -130,7 +131,7 @@ export function RivalScreen({ campaign }: { campaign: CampaignIndex }) {
                       <li key={s.id}>
                         <span>Q{i + 1}</span>
                         <span className={mine ? "is-right" : "is-wrong"}>You {mine ? "✓" : "✗"}</span>
-                        <span className={d.rivalCorrect[i] ? "is-right" : "is-wrong"}>Rival {d.rivalCorrect[i] ? "✓" : "✗"}</span>
+                        <span className={d.rivalCorrect[i] ? "is-right" : "is-wrong"}>{RIVAL.name} {d.rivalCorrect[i] ? "✓" : "✗"}</span>
                       </li>
                     );
                   })}
@@ -179,8 +180,8 @@ export function RivalScreen({ campaign }: { campaign: CampaignIndex }) {
               {official ? (
                 <div className="rival__done">
                   <p>
-                    <b>Today: you {official.score}, rival {official.rivalScore}.</b>{" "}
-                    {official.outcome === "win" ? "You won." : official.outcome === "draw" ? "A draw." : "The rival won."} Come back tomorrow for new questions.
+                    <b>Today: you {official.score}, {RIVAL.name} {official.rivalScore}.</b>{" "}
+                    {official.outcome === "win" ? "You won." : official.outcome === "draw" ? "A draw." : `${RIVAL.name} won.`} Come back tomorrow for new questions.
                   </p>
                   <TactileButton big tone="ghost" onClick={() => setView({ kind: "playing", run: Date.now() })}>
                     Practice today&apos;s set (no XP)

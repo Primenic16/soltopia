@@ -7,6 +7,8 @@
 export const RIVAL = {
   name: "Nathalie",
   art: "rival.portrait",
+  /** Her face on the results screen, by outcome for the player. */
+  react: { win: "rival.sulk", loss: "rival.laugh", draw: "rival.confused" },
   intro: "Same questions as you, same real market data. Try to keep up.",
   lines: {
     win: "Okay. You got lucky. Don't get used to it.",

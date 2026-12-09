@@ -92,6 +92,7 @@ A **progression-based trading education adventure game** for young adults. It is
 - **Nathalie**, the rival, is an anime character too.
 - The animal art is archived, not deleted: in-app files in `public/art/archive/v2/animal_cast_2026-12-09/`, masters in `art/source/`. The app shows placeholders until the anime art is approved.
 - Superseded: "3g. All-animal cast", the animal looks in 3h, and the reaction brief `docs/CHATGPT_REACTIONS_BRIEF.md`.
+- **Nathalie is LOCKED** (project owner, 2026-12-09): master sheet `art/source/nathalie_sheet_master.webp`. Long wavy blonde hair with a red hibiscus, green eyes, tanned skin, gold hoops and bangles, red bead bracelet, shell necklace and anklet, white ribbed crop top, red floral open shirt worn off the shoulders, white shorts with a brown belt and a thigh pouch, red platform sandals. Five expressions: laughing, sulking, mocking, puzzled, smug. Her style sets the bar for the cast.
 - **Sollie (dodo) and Arnold (gecko) stay as animal mascots** (project owner, 2026-12-09). They are the only animals: companion mascots next to an anime cast. Their art is unchanged.
 
 ## 4. Story (project owner, 2026-12-09)

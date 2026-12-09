@@ -37,7 +37,13 @@ export const ASSETS: Record<string, AssetSlot> = Object.fromEntries(
     slot("sollie.wrong", "Sollie reacting: wrong answer", 1, "/art/reactions/sollie_wrong.webp"),
     slot("sollie.levelup", "Sollie celebrating a cleared mission", 1, "/art/reactions/sollie_levelup.webp"),
     slot("sollie.hint", "Sollie giving a tip", 1, "/art/reactions/sollie_hint.webp"),
-    slot("rival.portrait", "Nathalie, your rival (Daily Rival), portrait", 1),
+    slot("rival.portrait", "Nathalie, your rival (Daily Rival), portrait (locked 2026-12-09)", 1, "/art/v2/nathalie/face.webp"),
+    slot("rival.full", "Nathalie, full body, pointing at you", 274 / 720, "/art/v2/nathalie/full.webp"),
+    slot("rival.laugh", "Nathalie laughing: she beat you", 384 / 245, "/art/v2/nathalie/laugh.webp"),
+    slot("rival.sulk", "Nathalie sulking: you beat her", 384 / 234, "/art/v2/nathalie/sulk.webp"),
+    slot("rival.mock", "Nathalie mocking, tongue out", 384 / 228, "/art/v2/nathalie/mock.webp"),
+    slot("rival.confused", "Nathalie puzzled: a draw", 384 / 222, "/art/v2/nathalie/confused.webp"),
+    slot("rival.smug", "Nathalie smug, arms crossed", 384 / 294, "/art/v2/nathalie/smug.webp"),
 
     // Island and territory
     slot("island.map", "Soltopia island map, anime style (menu)", 16 / 10),
