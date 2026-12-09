@@ -1,6 +1,6 @@
 # Soltopia curriculum v2: start from zero
 
-Set by the project owner on 2026-12-09. It replaces the World 1 plan in the master brief: Soltopia no longer opens on supply and demand. A complete beginner starts with "What is money?" and "What is crypto?", the way Binance Academy, Coinbase Learn and Coin Bureau do. Players who already know a world can pass its **skip test** and move on.
+Set by the project owner on 2026-12-09 and **approved by the project owner on 2026-12-09** ("perfect curriculum"). It replaces the World 1 plan in the master brief: Soltopia no longer opens on supply and demand. A complete beginner starts with "What is money?" and "What is crypto?", the way Binance Academy, Coinbase Learn and Coin Bureau do. Players who already know a world can pass its **skip test** and move on.
 
 **Who writes what.** This file fixes the order, the titles and each mission's learning goal. ChatGPT writes the cards, questions, explanations and Sollie/Arnold lines in the content format ([CONTENT_FORMAT.md](CONTENT_FORMAT.md)). The project owner approves.
 
