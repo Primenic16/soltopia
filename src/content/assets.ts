@@ -20,7 +20,7 @@ export const ASSETS: Record<string, AssetSlot> = Object.fromEntries(
     slot("brand.logo", "Soltopia logo", 3),
     slot("sollie.idle", "Sollie, official master (2026-12-09)", 492 / 720, "/art/v2/sollie.webp"),
     slot("arnold.idle", "Arnold the Gekko, official master (2026-12-09)", 591 / 720, "/art/v2/arnold.webp"),
-    slot("ellie.idle", "Ellie, artist entrepreneur, Crypto Basics mentor (Nathalie style, 2026-12-09)", 280 / 720, "/art/v2/ellie/full.webp"),
+    slot("ellie.idle", "Ellie, artist entrepreneur, Crypto Basics mentor (Nathalie style, 2026-12-09)", 279 / 720, "/art/v2/ellie/full.webp"),
     slot("paul.idle", "Paul, chess master, Risk & Strategy mentor (Nathalie style, 2026-12-09)", 266 / 720, "/art/v2/paul/full.webp"),
     slot("paul.face", "Paul, face", 1, "/art/v2/paul/face.webp"),
     slot("paul.happy", "Paul laughing", 384 / 267, "/art/v2/paul/happy.webp"),
