@@ -455,3 +455,19 @@ a.ui-btn { text-decoration: none; text-align: center; }
 .skip--done { border-style: solid; border-color: #b9f3d8; background: #eafff5; }
 .placement .rival__facts { text-align: left; }
 .placement .linkish { display: inline-block; margin-top: 12px; }
+
+/* ---------- desktop pass (2026-12-09) ---------- */
+/* World cards on the map: every card in a row is the same height. */
+.missions--worlds > li { display: grid; }
+.missions--worlds > li > .mission-node { height: 100%; }
+/* Missions on a big screen: a wider column, larger type, and the content sits a little lower
+   so it isn't glued to the top edge with a big empty area below. */
+@media (min-width: 900px) and (min-height: 700px) {
+  .mission { max-width: 760px; padding-top: 4vh; min-height: calc(100dvh - 40px - 4vh); }
+  .mission__top { margin-bottom: 28px; }
+  .card__title, .question__prompt { font-size: 2rem; }
+  .card__text { font-size: 1.2rem; }
+  .choice { font-size: 1.1rem; padding-top: 18px; padding-bottom: 18px; }
+  .lesson-card, .question { gap: 18px; }
+  .card__art { max-height: 46vh; }
+}
