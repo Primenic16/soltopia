@@ -8,9 +8,9 @@ We're starting the **backgrounds** for Soltopia: 7 images.
 
 ## Style lock (applies to every background)
 
-- **Anime background art**, like the painted backgrounds of an anime film:
-  - detailed and bright
-  - soft light, clean shapes
+- **The same cartoon style as Nathalie** (the locked rival sheet):
+  - clean bold outlines, flat bright colours, light cel shading
+  - a little more detail than the characters, but never so much that the characters on top get lost
 - **The island:** tropical, a little futuristic. It's a crypto hub where everything is bought and sold with crypto.
   - Show that with small touches: tap-to-pay terminals, holographic price boards, glowing stalls.
   - No real logos and no readable text.
@@ -37,7 +37,7 @@ We're starting the **backgrounds** for Soltopia: 7 images.
 
 - No people, no animals and no text anywhere.
 - Main subject in the middle, calm lower third.
-- Same anime background style as the first approved one. Once I approve **one**, match all the others to it.
+- Same style as the first approved one. Once I approve **one**, match all the others to it.
 
 ## Order
 

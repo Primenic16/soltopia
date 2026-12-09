@@ -20,19 +20,19 @@ export const ASSETS: Record<string, AssetSlot> = Object.fromEntries(
     slot("brand.logo", "Soltopia logo", 3),
     slot("sollie.idle", "Sollie, official master (2026-12-09)", 492 / 720, "/art/v2/sollie.webp"),
     slot("arnold.idle", "Arnold the Gekko, official master (2026-12-09)", 591 / 720, "/art/v2/arnold.webp"),
-    slot("ellie.idle", "Ellie, anime redesign pending (animal art archived 2026-12-09)", 3 / 4),
-    slot("paul.idle", "Paul, anime redesign pending (animal art archived 2026-12-09)", 3 / 4),
-    slot("paul.face", "Paul, anime redesign pending (animal art archived 2026-12-09) face", 1),
-    slot("kim.idle", "Kim, anime redesign pending (animal art archived 2026-12-09)", 3 / 4),
-    slot("kim.face", "Kim, anime redesign pending (animal art archived 2026-12-09) face", 1),
-    slot("ellie.face", "Ellie, anime redesign pending (animal art archived 2026-12-09) face", 1),
-    slot("ali.idle", "Ali, anime redesign pending (animal art archived 2026-12-09)", 3 / 4),
-    slot("ali.face", "Ali, anime redesign pending (animal art archived 2026-12-09) face", 1),
-    // 2026-12-09: art direction locked as anime; the animal mentors are archived in public/art/archive/v2/animal_cast_2026-12-09.
-    slot("flint.idle", "Flint, anime redesign pending", 3 / 4),
-    slot("flint.face", "Flint, anime redesign pending face", 1),
-    slot("bernie.face", "Bernie, anime redesign pending (animal art archived 2026-12-09) face", 1),
-    slot("bernie.idle", "Bernie, anime redesign pending (animal art archived 2026-12-09)", 3 / 4),
+    slot("ellie.idle", "Ellie, redesign pending (Nathalie's style) (animal art archived 2026-12-09)", 3 / 4),
+    slot("paul.idle", "Paul, redesign pending (Nathalie's style) (animal art archived 2026-12-09)", 3 / 4),
+    slot("paul.face", "Paul, redesign pending (Nathalie's style) (animal art archived 2026-12-09) face", 1),
+    slot("kim.idle", "Kim, redesign pending (Nathalie's style) (animal art archived 2026-12-09)", 3 / 4),
+    slot("kim.face", "Kim, redesign pending (Nathalie's style) (animal art archived 2026-12-09) face", 1),
+    slot("ellie.face", "Ellie, redesign pending (Nathalie's style) (animal art archived 2026-12-09) face", 1),
+    slot("ali.idle", "Ali, redesign pending (Nathalie's style) (animal art archived 2026-12-09)", 3 / 4),
+    slot("ali.face", "Ali, redesign pending (Nathalie's style) (animal art archived 2026-12-09) face", 1),
+    // 2026-12-09: art direction: human cast in Nathalie's style; the animal mentors are archived in public/art/archive/v2/animal_cast_2026-12-09.
+    slot("flint.idle", "Flint, redesign pending (Nathalie's style)", 3 / 4),
+    slot("flint.face", "Flint, redesign pending (Nathalie's style) face", 1),
+    slot("bernie.face", "Bernie, redesign pending (Nathalie's style) (animal art archived 2026-12-09) face", 1),
+    slot("bernie.idle", "Bernie, redesign pending (Nathalie's style) (animal art archived 2026-12-09)", 3 / 4),
     slot("sollie.correct", "Sollie reacting: right answer", 1, "/art/reactions/sollie_correct.webp"),
     slot("sollie.wrong", "Sollie reacting: wrong answer", 1, "/art/reactions/sollie_wrong.webp"),
     slot("sollie.levelup", "Sollie celebrating a cleared mission", 1, "/art/reactions/sollie_levelup.webp"),
@@ -46,8 +46,8 @@ export const ASSETS: Record<string, AssetSlot> = Object.fromEntries(
     slot("rival.smug", "Nathalie smug, arms crossed", 384 / 294, "/art/v2/nathalie/smug.webp"),
 
     // Island and territory
-    slot("island.map", "Soltopia island map, anime style (menu)", 16 / 10),
-    // World backgrounds, anime style, no characters, no text (brief: docs/CHATGPT_BACKGROUNDS_BRIEF.md)
+    slot("island.map", "Soltopia island map (menu)", 16 / 10),
+    // World backgrounds, Nathalie's cartoon style, no characters, no text (brief: docs/CHATGPT_BACKGROUNDS_BRIEF.md)
     slot("cb.diorama", "Crypto Basics: Ellie's boutique street, island market district", 16 / 10),
     slot("ws.diorama", "Wallets and Safety: Bernie's beach and lifeguard tower", 16 / 10),
     slot("mf.diorama", "Market Fundamentals: Ali's harbour fish market at morning", 16 / 10),

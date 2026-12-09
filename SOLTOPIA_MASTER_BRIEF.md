@@ -85,15 +85,15 @@ A **progression-based trading education adventure game** for young adults. It is
 - Profession: fisherman. Chapter 3: Market Fundamentals. **This replaces Ellie as that world's mentor (section 3c).** Ellie moved to World 1, Crypto Basics (project owner, 2026-12-09); her lines there are placeholders too.
 - Ali's app lines are placeholders until ChatGPT writes his voice.
 
-## 3i. Art direction: ANIME (locked by the project owner, 2026-12-09)
+## 3i. Art direction: human cast in Nathalie's style (locked by the project owner, 2026-12-09)
 
-- **The whole cast is anime.** All the animal mentors are removed. The owner found the animal cast looked like a kids' story; Soltopia is for young adults.
-- The six mentors keep their names, worlds and professions (3h above and the table in section 4), and are redesigned as anime characters.
-- **Nathalie**, the rival, is an anime character too.
-- The animal art is archived, not deleted: in-app files in `public/art/archive/v2/animal_cast_2026-12-09/`, masters in `art/source/`. The app shows placeholders until the anime art is approved.
+- **Style benchmark: Nathalie** (`art/source/nathalie_sheet_master.webp`). Bold cartoon with attitude: thick clean outlines, flat bright colours, light cel shading, big expressive faces, young-adult proportions. First briefed as "anime"; the owner then chose to match Nathalie exactly. Every human character follows her style.
+- **The whole cast is human.** All the animal mentors are removed. The owner found the animal cast looked like a kids' story; Soltopia is for young adults.
+- The six mentors keep their names, worlds and professions (3h above and the table in section 4), and are redesigned as human characters in Nathalie's style.
+- The animal art is archived, not deleted: in-app files in `public/art/archive/v2/animal_cast_2026-12-09/`, masters in `art/source/`. The app shows placeholders until the new art is approved.
 - Superseded: "3g. All-animal cast", the animal looks in 3h, and the reaction brief `docs/CHATGPT_REACTIONS_BRIEF.md`.
 - **Nathalie is LOCKED** (project owner, 2026-12-09): master sheet `art/source/nathalie_sheet_master.webp`. Long wavy blonde hair with a red hibiscus, green eyes, tanned skin, gold hoops and bangles, red bead bracelet, shell necklace and anklet, white ribbed crop top, red floral open shirt worn off the shoulders, white shorts with a brown belt and a thigh pouch, red platform sandals. Five expressions: laughing, sulking, mocking, puzzled, smug. Her style sets the bar for the cast.
-- **Sollie (dodo) and Arnold (gecko) stay as animal mascots** (project owner, 2026-12-09). They are the only animals: companion mascots next to an anime cast. Their art is unchanged.
+- **Sollie (dodo) and Arnold (gecko) stay as animal mascots** (project owner, 2026-12-09). They are the only animals: companion mascots next to the human cast. Their art is unchanged.
 
 ## 4. Story (project owner, 2026-12-09)
 
