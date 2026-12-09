@@ -119,14 +119,6 @@
       ],
       "answer": "scam",
       "explain": "No bot can guarantee profit. Guaranteed returns are a classic scam promise."
-    },
-    {
-      "kind": "live",
-      "id": "live",
-      "phase": "conquer",
-      "challenge": "trend-spotter",
-      "title": "Read it like an agent",
-      "intro": "An agent reads charts as data: read the same real daily candles yourself and call the trend."
     }
   ]
 }

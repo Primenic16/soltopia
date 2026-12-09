@@ -123,14 +123,6 @@
       ],
       "answer": "habit",
       "explain": "Spotting a repeated mistake is exactly what a journal is for."
-    },
-    {
-      "kind": "live",
-      "id": "live",
-      "phase": "conquer",
-      "challenge": "candle-reader",
-      "title": "Practice on real candles",
-      "intro": "Real 30-minute SOL candles from CoinGecko: the same kind of data you'd read while paper trading."
     }
   ]
 }

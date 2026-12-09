@@ -119,14 +119,6 @@
       ],
       "answer": "see",
       "explain": "The blockchain is public, so they can look, but they can't move anything without your key."
-    },
-    {
-      "kind": "live",
-      "id": "live",
-      "phase": "conquer",
-      "challenge": "market-pulse",
-      "title": "Value behind an address",
-      "intro": "Real 24h moves from CoinGecko: the coins at an address change value every day."
     }
   ]
 }

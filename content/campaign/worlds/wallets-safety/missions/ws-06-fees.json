@@ -123,14 +123,6 @@
       ],
       "answer": "total",
       "explain": "Both fees cost you, so check the total before you confirm."
-    },
-    {
-      "kind": "live",
-      "id": "live",
-      "phase": "conquer",
-      "challenge": "market-pulse",
-      "title": "Fees in real money",
-      "intro": "Real 24h moves from CoinGecko: a fee paid in SOL is worth more or less in dollars as SOL moves."
     }
   ]
 }

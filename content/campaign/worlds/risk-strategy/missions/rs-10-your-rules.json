@@ -119,14 +119,6 @@
       ],
       "answer": "never",
       "explain": "Tips from strangers are often hype, or even scams. A rule stops you acting on them."
-    },
-    {
-      "kind": "live",
-      "id": "live",
-      "phase": "conquer",
-      "challenge": "range-finder",
-      "title": "Rules meet real data",
-      "intro": "Real 14-day candles from CoinGecko: practise reading the price levels a written rule might refer to."
     }
   ]
 }

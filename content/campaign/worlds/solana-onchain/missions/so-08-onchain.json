@@ -119,14 +119,6 @@
       ],
       "answer": "moved",
       "explain": "Explorers show public transaction details. Seed phrases are never on-chain."
-    },
-    {
-      "kind": "live",
-      "id": "live",
-      "phase": "conquer",
-      "challenge": "global-market",
-      "title": "The whole market",
-      "intro": "An explorer shows one wallet at a time; CoinGecko adds everything up: read the real size of the whole crypto market."
     }
   ]
 }

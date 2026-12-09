@@ -123,14 +123,6 @@
       ],
       "answer": "usually",
       "explain": "There's no company to call. Double-check addresses before sending."
-    },
-    {
-      "kind": "live",
-      "id": "live",
-      "phase": "conquer",
-      "challenge": "coin-ranking",
-      "title": "No company, real value",
-      "intro": "These networks have no head office, yet people value them. Real numbers from CoinGecko."
     }
   ]
 }

@@ -123,14 +123,6 @@
       ],
       "answer": "measure",
       "explain": "Prices use money as a measuring stick for value."
-    },
-    {
-      "kind": "live",
-      "id": "live",
-      "phase": "conquer",
-      "challenge": "coin-ranking",
-      "title": "Money, online",
-      "intro": "Real prices from CoinGecko. See what digital money costs in dollars right now."
     }
   ]
 }

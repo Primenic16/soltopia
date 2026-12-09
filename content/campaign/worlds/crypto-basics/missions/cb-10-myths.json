@@ -115,14 +115,6 @@
       ],
       "answer": "learn",
       "explain": "Learning first is the best protection."
-    },
-    {
-      "kind": "live",
-      "id": "live",
-      "phase": "conquer",
-      "challenge": "market-pulse",
-      "title": "How jumpy is it?",
-      "intro": "Real 24-hour moves from CoinGecko. See how much prices swing in a single day."
     }
   ]
 }

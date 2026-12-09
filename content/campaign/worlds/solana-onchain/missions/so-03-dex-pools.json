@@ -119,14 +119,6 @@
       ],
       "answer": "lp",
       "explain": "When prices move, a provider's share of the pool can be worth less than if they'd just held the tokens."
-    },
-    {
-      "kind": "live",
-      "id": "live",
-      "phase": "conquer",
-      "challenge": "market-pulse",
-      "title": "Pool prices, real market",
-      "intro": "Pool prices follow the wider market: see SOL's, BTC's and ETH's real 24-hour moves and volume from CoinGecko."
     }
   ]
 }

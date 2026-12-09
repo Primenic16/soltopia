@@ -123,14 +123,6 @@
       ],
       "answer": "nobody",
       "explain": "Only the keys can move the coins. Without them or a backup, nobody can help."
-    },
-    {
-      "kind": "live",
-      "id": "live",
-      "phase": "conquer",
-      "challenge": "coin-ranking",
-      "title": "What your keys protect",
-      "intro": "Real prices from CoinGecko: this is the value a wallet's keys can control."
     }
   ]
 }

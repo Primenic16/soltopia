@@ -119,14 +119,6 @@
       ],
       "answer": "yes",
       "explain": "Payments and addresses are public. That's why you never share private keys, even though addresses are visible."
-    },
-    {
-      "kind": "live",
-      "id": "live",
-      "phase": "conquer",
-      "challenge": "market-pulse",
-      "title": "Busy chains",
-      "intro": "Every trade adds records somewhere. Real 24-hour activity from CoinGecko."
     }
   ]
 }

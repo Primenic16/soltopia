@@ -123,14 +123,6 @@
       ],
       "answer": "leave",
       "explain": "Never type your seed phrase into a website. Even part of it helps a thief."
-    },
-    {
-      "kind": "live",
-      "id": "live",
-      "phase": "conquer",
-      "challenge": "coin-ranking",
-      "title": "What a leak would cost",
-      "intro": "Real prices from CoinGecko: this is the kind of value a leaked seed phrase hands to a thief."
     }
   ]
 }
