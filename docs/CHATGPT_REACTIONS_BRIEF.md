@@ -1,8 +1,8 @@
 # Soltopia: 4 reactions per character (brief for ChatGPT)
 
-Cast: **Sollie** (dodo), **Arnold** (gecko), **Ellie** (deer), **Bernie** (turtle), **Ali** (otter), **Kim** (red panda), **Paul** (owl).
+Cast: **Sollie** (dodo), **Arnold** (gecko), **Ellie** (deer), **Bernie** (turtle), **Ali** (otter), **Kim** (red panda), **Paul** (owl), **Flint** (cat).
 
-Four reactions each: **happy, sad, confused, encouraging**. That makes 28 images.
+Four reactions each: **happy, sad, confused, encouraging**. That makes 32 images.
 
 ## How to run it
 
@@ -87,6 +87,15 @@ Chess master. Calm, wise, thinks three moves ahead. Straw hat with a chequered b
 - `paul_sad.png` — Paul the owl holding a toppled gold chess king in his open wing, feathers drooping, glasses slipping down his beak, small frown.
 - `paul_confused.png` — Paul the owl with his head turned sideways the way owls do, one wing pushing his glasses up, eyebrows tufts raised.
 - `paul_encouraging.png` — Paul the owl tipping his straw hat to the viewer with one wing and holding a gold knight piece forward with the other, warm smile.
+
+## Flint the cat · master: `refs/flint.png`
+
+Solana and On-chain explorer. Cool, quick, tech-savvy. Grey tabby cat with a striped tail. Purple sunglasses pushed up on his head, black headphones with cyan rings round his neck, black hoodie jacket with purple and neon cyan trim, white tee, dark cargo shorts with a belt, cyan smartwatch, purple and cyan sneakers, glowing cyan chart tablet.
+
+- `flint_happy.png` — Flint the cat jumping with both fists up, glowing tablet in one hand, tail curled high, big grin.
+- `flint_sad.png` — Flint the cat with ears flat and sunglasses slipped down over his eyes, tablet screen dark and lowered, small frown.
+- `flint_confused.png` — Flint the cat tapping his smartwatch with one finger, head tilted, one ear up and one down, tail in a question-mark curl.
+- `flint_encouraging.png` — Flint the cat pointing at the viewer with a wink, headphones on one ear, glowing tablet held out.
 
 ---
 

@@ -8,7 +8,7 @@ export type Mentor = {
   /** Head-and-shoulders crop, for compact spots like lesson cards. */
   face: string;
   /** Bubble colours, so each mentor reads as their own voice next to Arnold. */
-  tone: "lifeguard" | "boutique" | "fisher" | "blueprint" | "chess";
+  tone: "lifeguard" | "boutique" | "fisher" | "blueprint" | "chess" | "neon";
   lines: {
     /** On the world screen. */
     world: string;
@@ -75,6 +75,19 @@ export const MENTORS: Record<string, Mentor> = {
     lines: {
       world: "I'm Paul. In chess, the player who protects his pieces outlasts the one who chases every capture. Markets reward the same patience. Let's plan before we move.",
       lesson: "Think three moves ahead, and know what you can afford to lose.",
+    },
+  },
+  "solana-onchain": {
+    // Flint the cat, World 6 mentor (project owner, 2026-12-09).
+    name: "Flint",
+    role: "On-chain explorer, Solana and On-chain mentor",
+    art: "flint.idle",
+    face: "flint.face",
+    tone: "neon",
+    lines: {
+      // Placeholder lines until ChatGPT writes Flint's voice.
+      world: "I'm Flint. Everything on Solana leaves a public trail. Staking, swaps, tokens, all of it. Let's learn to read it.",
+      lesson: "On-chain, nothing is hidden. You just have to know where to look.",
     },
   },
 };

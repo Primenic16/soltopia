@@ -28,6 +28,9 @@ export const ASSETS: Record<string, AssetSlot> = Object.fromEntries(
     slot("ellie.face", "Ellie, face only", 1, "/art/v2/ellie_face.webp"),
     slot("ali.idle", "Ali the otter, fisherman, Market Fundamentals mentor (official master locked 2026-12-09)", 523 / 720, "/art/v2/ali.webp"),
     slot("ali.face", "Ali, face only", 1, "/art/v2/ali_face.webp"),
+    // Flint: approved 2026-12-09; art file not saved yet. Add file paths when it lands.
+    slot("flint.idle", "Flint the cat, Solana and On-chain mentor", 3 / 4),
+    slot("flint.face", "Flint, face only", 1),
     slot("bernie.face", "Bernie, face only", 1, "/art/v2/bernie_face.webp"),
     slot("bernie.idle", "Bernie the turtle lifeguard V2, Wallets and Safety mentor (2026-12-09; V1 archived in public/art/archive/v2)", 598 / 720, "/art/v2/bernie.webp"),
     slot("sollie.correct", "Sollie reacting: right answer", 1, "/art/reactions/sollie_correct.webp"),
