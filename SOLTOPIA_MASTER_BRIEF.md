@@ -74,7 +74,7 @@ A **progression-based trading education adventure game** for young adults. It is
 
 - The project owner moved the whole cast to animals, every character drawn at about the same size.
 - **Ellie** is now a deer (master `art/source/ellie_deer_master.webp`). Her old human art is archived in `public/art/archive/v2/`.
-- **Bernie V2**: a new turtle master is approved as a style benchmark. Its file has not been added to the project yet.
+- **Bernie V2** (style benchmark): master `art/source/bernie_v2_master.webp`, now in the app. V1 is archived in `public/art/archive/v2/`.
 
 ## 3h. Ali the otter, Market Fundamentals mentor (official master locked 2026-12-09)
 
