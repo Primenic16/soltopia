@@ -114,6 +114,9 @@ The server replaces this step with questions built from **real CoinGecko data**.
 | `market-pulse` | 24h price change and volume, SOL/BTC/ETH | direction, biggest move, most traded |
 | `candle-reader` | last 12 real 30-minute SOL candles | bullish/bearish, widest range, majority |
 | `trend-spotter` | ~29 daily candles (built from real 4-hour data), name hidden | up/down/sideways by the stated rule, end vs start |
+| `coin-ranking` | price and market cap of BTC, ETH, SOL, USDC, USDT | value of 0.01 BTC, biggest market cap, a $1 coin vs a pricier one |
+| `supply-check` | circulating and max supply | share of the 21M Bitcoin already out, which coin has a cap, market cap = price × supply |
+| `stablecoin-peg` | USDC/USDT price and 24h change | is USDC within a cent of $1, which coin is the stablecoin, which moved less |
 
 New challenge types need engineering (ask Claude); once built, any mission can use them by id.
 

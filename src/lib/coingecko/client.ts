@@ -64,6 +64,9 @@ export type MarketRow = {
   market_cap: number;
   total_volume: number;
   price_change_percentage_24h: number | null;
+  market_cap_rank: number | null;
+  circulating_supply: number | null;
+  max_supply: number | null;
   last_updated: string;
 };
 
@@ -85,6 +88,9 @@ export async function getMarkets(ids: string[], vsCurrency = "usd"): Promise<Mar
     market_cap: r.market_cap,
     total_volume: r.total_volume,
     price_change_percentage_24h: r.price_change_percentage_24h,
+    market_cap_rank: r.market_cap_rank ?? null,
+    circulating_supply: r.circulating_supply ?? null,
+    max_supply: r.max_supply ?? null,
     last_updated: r.last_updated,
   }));
 }

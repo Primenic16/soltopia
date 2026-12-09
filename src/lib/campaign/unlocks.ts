@@ -36,7 +36,10 @@ export function computeUnlocks(c: CampaignIndex, p: ProgressionState): Unlocks {
   let prevComplete = true;
 
   for (const w of c.worlds) {
-    const open: boolean = w.status === "live" && prevComplete;
+    // A world the player already has progress in stays open even if a world was
+    // added before it later (e.g. Crypto Basics, added 2026-12-09).
+    const started = [...w.missions, ...(w.mastery ? [w.mastery] : [])].some((m) => cleared(p, m.id));
+    const open: boolean = w.status === "live" && (prevComplete || started);
     const complete = worldComplete(w, p);
     worlds[w.id] = w.status !== "live" ? "coming-soon" : !open ? "locked" : complete ? "complete" : "open";
 

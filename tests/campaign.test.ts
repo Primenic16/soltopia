@@ -149,33 +149,50 @@ const loadReal = async () => {
   return r.value.index;
 };
 
-test("planned worlds before a live world don't block it", async () => {
+test("World 1 is Crypto Basics; a planned world doesn't block the live world after it", async () => {
   const c = await loadReal();
   assert.equal(c.worlds[0].id, "crypto-basics");
-  const u = computeUnlocks(c, fresh());
-  assert.equal(u.worlds["crypto-basics"], "coming-soon");
-  assert.equal(u.worlds["market-fundamentals"], "open");
+  let u = computeUnlocks(c, fresh());
+  assert.equal(u.worlds["crypto-basics"], "open");
+  assert.equal(u.next?.id, "cb-01-money");
+  assert.equal(u.worlds["market-fundamentals"], "locked");
+  const p = applyPlacement(fresh(), "crypto-basics", "cb-mastery", { correct: 5, total: 5, conquered: true, stars: 3 }, "2026-12-09", new Date()).state;
+  u = computeUnlocks(c, p);
+  assert.equal(u.worlds["wallets-safety"], "coming-soon");
+  assert.equal(u.worlds["market-fundamentals"], "open", "Wallets and Safety has no content yet, so it doesn't block");
   assert.equal(u.next?.id, "mf-01-supply-demand");
 });
 
 test("skip test: pass completes the world, keeps missions open, pays mastery once", async () => {
   const c = await loadReal();
+  const W = "crypto-basics", M = "cb-mastery";
   const day = "2026-12-09", now = new Date("2026-12-09T10:00:00Z");
-  const fail = applyPlacement(fresh(), "market-fundamentals", "mf-mastery", { correct: 3, total: 5, conquered: true, stars: 1 }, day, now);
+  const fail = applyPlacement(fresh(), W, M, { correct: 3, total: 5, conquered: true, stars: 1 }, day, now);
   assert.equal(fail.passed, false);
   assert.equal(fail.state.xp, 0);
-  assert.equal(canTakePlacement(fail.state, "market-fundamentals", day), false, "one try a day");
-  assert.equal(canTakePlacement(fail.state, "market-fundamentals", "2026-12-10"), true);
-  const noLive = applyPlacement(fresh(), "market-fundamentals", "mf-mastery", { correct: 5, total: 5, conquered: false, stars: 3 }, day, now);
+  assert.equal(canTakePlacement(fail.state, W, day), false, "one try a day");
+  assert.equal(canTakePlacement(fail.state, W, "2026-12-10"), true);
+  const noLive = applyPlacement(fresh(), W, M, { correct: 5, total: 5, conquered: false, stars: 3 }, day, now);
   assert.equal(noLive.passed, false, "the real-data step is required");
 
-  const pass = applyPlacement(fail.state, "market-fundamentals", "mf-mastery", { correct: 4, total: 5, conquered: true, stars: 2 }, "2026-12-10", now);
+  const pass = applyPlacement(fail.state, W, M, { correct: 4, total: 5, conquered: true, stars: 2 }, "2026-12-10", now);
   assert.ok(4 / 5 >= PLACEMENT_PASS && pass.passed);
   assert.ok(pass.state.xp > 0);
   const u = computeUnlocks(c, pass.state);
-  assert.equal(u.worlds["market-fundamentals"], "complete");
-  for (const id of ["mf-01-supply-demand", "mf-02-candlesticks", "mf-03-trends"]) assert.equal(u.missions[id], "open");
-  assert.notEqual(u.next?.world, "market-fundamentals", "Continue skips a placed-out world");
-  const again = applyPlacement(pass.state, "market-fundamentals", "mf-mastery", { correct: 5, total: 5, conquered: true, stars: 3 }, "2026-12-11", now);
+  assert.equal(u.worlds[W], "complete");
+  for (const m of c.worlds[0].missions) assert.equal(u.missions[m.id], "open");
+  assert.notEqual(u.next?.world, W, "Continue skips a placed-out world");
+  const again = applyPlacement(pass.state, W, M, { correct: 5, total: 5, conquered: true, stars: 3 }, "2026-12-11", now);
   assert.equal(again.state.xp, pass.state.xp, "no double pay");
+});
+
+test("a world added in front doesn't lock out progress players already have", async () => {
+  const c = await loadReal();
+  let p = fresh();
+  p = applyMissionResult(p, { missionId: "mf-01-supply-demand", stars: 3, conquered: true }, new Date(), "2026-12-08").state;
+  const u = computeUnlocks(c, p);
+  assert.equal(u.worlds["crypto-basics"], "open");
+  assert.equal(u.worlds["market-fundamentals"], "open");
+  assert.equal(u.missions["mf-02-candlesticks"], "open");
+  assert.equal(u.next?.id, "cb-01-money", "Continue still points at the first unfinished world");
 });

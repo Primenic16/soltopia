@@ -1,8 +1,22 @@
 {
   "id": "crypto-basics",
-  "status": "planned",
+  "status": "live",
   "title": "Crypto Basics",
   "blurb": "What money is, what crypto is, how a blockchain works, and Solana's place in it.",
-  "missions": [],
-  "mastery": null
+  "art": {
+    "fragment": "atlas.fragment"
+  },
+  "missions": [
+    "cb-01-money",
+    "cb-02-what-is-crypto",
+    "cb-03-blockchain",
+    "cb-04-decentralisation",
+    "cb-05-bitcoin",
+    "cb-06-ethereum",
+    "cb-07-solana",
+    "cb-08-coins-tokens",
+    "cb-09-market-cap",
+    "cb-10-myths"
+  ],
+  "mastery": "cb-mastery"
 }

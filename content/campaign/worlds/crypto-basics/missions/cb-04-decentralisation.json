@@ -1,0 +1,136 @@
+{
+  "id": "cb-04-decentralisation",
+  "kind": "story",
+  "title": "Who runs it?",
+  "goal": "Explain decentralisation: many computers instead of one company.",
+  "steps": [
+    {
+      "kind": "card",
+      "id": "c1",
+      "phase": "learn",
+      "title": "No boss in the middle",
+      "body": "Decentralised means no single company or person is in charge. Many independent computers, called nodes, run the network together.",
+      "art": "cb.m4.card1"
+    },
+    {
+      "kind": "card",
+      "id": "c2",
+      "phase": "learn",
+      "title": "Validators check the work",
+      "body": "Some computers check new payments and add blocks. On Solana they're called validators. They follow the same rules, so they agree.",
+      "art": "cb.m4.card2"
+    },
+    {
+      "kind": "card",
+      "id": "c3",
+      "phase": "learn",
+      "title": "Why it matters",
+      "body": "If one computer goes down or cheats, the others keep going. There's no single switch that turns the network off.",
+      "art": "cb.m4.card3"
+    },
+    {
+      "kind": "card",
+      "id": "c4",
+      "phase": "learn",
+      "title": "The trade-off",
+      "body": "With no company in charge, there's also no help desk that can undo your mistake. If you send crypto to the wrong place, it's usually gone.",
+      "art": "cb.m4.card4"
+    },
+    {
+      "kind": "choice",
+      "id": "q1",
+      "phase": "practise",
+      "prompt": "What does 'decentralised' mean?",
+      "choices": [
+        {
+          "id": "free",
+          "label": "Always free to use"
+        },
+        {
+          "id": "many",
+          "label": "Run by many computers, no single boss"
+        },
+        {
+          "id": "fast",
+          "label": "Very fast"
+        }
+      ],
+      "answer": "many",
+      "explain": "Many independent computers share the job."
+    },
+    {
+      "kind": "choice",
+      "id": "q2",
+      "phase": "practise",
+      "prompt": "What do Solana's validators do?",
+      "choices": [
+        {
+          "id": "support",
+          "label": "Answer customer support"
+        },
+        {
+          "id": "print",
+          "label": "Print new money for free"
+        },
+        {
+          "id": "check",
+          "label": "Check payments and add new blocks"
+        }
+      ],
+      "answer": "check",
+      "explain": "Validators check that payments follow the rules and record them."
+    },
+    {
+      "kind": "choice",
+      "id": "q3",
+      "phase": "practise",
+      "prompt": "One node goes offline. What happens to the network?",
+      "choices": [
+        {
+          "id": "deleted",
+          "label": "All coins are deleted"
+        },
+        {
+          "id": "stops",
+          "label": "Everything stops"
+        },
+        {
+          "id": "continues",
+          "label": "The others keep it running"
+        }
+      ],
+      "answer": "continues",
+      "explain": "No single point of failure: the rest carry on."
+    },
+    {
+      "kind": "choice",
+      "id": "q4",
+      "phase": "practise",
+      "prompt": "You send crypto to the wrong address. Who can undo it?",
+      "choices": [
+        {
+          "id": "usually",
+          "label": "Usually nobody"
+        },
+        {
+          "id": "network",
+          "label": "The network's support team"
+        },
+        {
+          "id": "bank",
+          "label": "Your bank"
+        }
+      ],
+      "answer": "usually",
+      "explain": "There's no company to call. Double-check addresses before sending."
+    },
+    {
+      "kind": "live",
+      "id": "live",
+      "phase": "conquer",
+      "challenge": "coin-ranking",
+      "title": "No company, real value",
+      "intro": "These networks have no head office, yet people value them. Real numbers from CoinGecko."
+    }
+  ]
+}

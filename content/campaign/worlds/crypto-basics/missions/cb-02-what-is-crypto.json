@@ -1,0 +1,132 @@
+{
+  "id": "cb-02-what-is-crypto",
+  "kind": "story",
+  "title": "What is cryptocurrency?",
+  "goal": "Explain crypto as digital money that runs without a bank.",
+  "steps": [
+    {
+      "kind": "card",
+      "id": "c1",
+      "phase": "learn",
+      "title": "Digital money, no bank needed",
+      "body": "A cryptocurrency is digital money that people send to each other over the internet. Instead of a bank, a network of computers keeps the record.",
+      "art": "cb.m2.card1"
+    },
+    {
+      "kind": "card",
+      "id": "c2",
+      "phase": "learn",
+      "title": "Why 'crypto'",
+      "body": "It's named after cryptography: maths that locks things so only the right person can open them. It's what proves a payment is really yours.",
+      "art": "cb.m2.card2"
+    },
+    {
+      "kind": "card",
+      "id": "c3",
+      "phase": "learn",
+      "title": "Thousands of them",
+      "body": "Bitcoin came first in 2009. Now there are thousands of cryptocurrencies, from big ones like Ethereum and Solana to tiny experiments.",
+      "art": "cb.m2.card3"
+    },
+    {
+      "kind": "card",
+      "id": "c4",
+      "phase": "learn",
+      "title": "Prices move a lot",
+      "body": "A crypto's price is set by buyers and sellers, all day, every day. It can rise or fall fast. Nobody promises its value.",
+      "art": "cb.m2.card4"
+    },
+    {
+      "kind": "choice",
+      "id": "q1",
+      "phase": "practise",
+      "prompt": "In crypto, who keeps the record of who owns what?",
+      "choices": [
+        {
+          "id": "network",
+          "label": "A network of computers"
+        },
+        {
+          "id": "app",
+          "label": "The app you use"
+        },
+        {
+          "id": "bank",
+          "label": "One bank"
+        }
+      ],
+      "answer": "network",
+      "explain": "A shared network keeps the record, so no single bank is needed."
+    },
+    {
+      "kind": "choice",
+      "id": "q2",
+      "phase": "practise",
+      "prompt": "What does the 'crypto' in cryptocurrency come from?",
+      "choices": [
+        {
+          "id": "cryptic",
+          "label": "Being hard to understand"
+        },
+        {
+          "id": "crypt",
+          "label": "A secret vault"
+        },
+        {
+          "id": "cryptography",
+          "label": "Cryptography, maths that locks information"
+        }
+      ],
+      "answer": "cryptography",
+      "explain": "Cryptography proves who owns what and that a payment is real."
+    },
+    {
+      "kind": "choice",
+      "id": "q3",
+      "phase": "practise",
+      "prompt": "Which was the first cryptocurrency?",
+      "choices": [
+        {
+          "id": "btc",
+          "label": "Bitcoin"
+        },
+        {
+          "id": "eth",
+          "label": "Ethereum"
+        },
+        {
+          "id": "sol",
+          "label": "Solana"
+        }
+      ],
+      "answer": "btc",
+      "explain": "Bitcoin launched in 2009. The others came later."
+    },
+    {
+      "kind": "choice",
+      "id": "q4",
+      "phase": "practise",
+      "prompt": "Is a cryptocurrency's price guaranteed?",
+      "choices": [
+        {
+          "id": "yes",
+          "label": "Yes, the creators fix it"
+        },
+        {
+          "id": "no",
+          "label": "No, buyers and sellers set it"
+        }
+      ],
+      "answer": "no",
+      "explain": "Prices move with every trade. Nobody guarantees them."
+    },
+    {
+      "kind": "live",
+      "id": "live",
+      "phase": "conquer",
+      "challenge": "coin-ranking",
+      "title": "The big three",
+      "intro": "Real market sizes from CoinGecko: which crypto is biggest right now?"
+    }
+  ]
+}

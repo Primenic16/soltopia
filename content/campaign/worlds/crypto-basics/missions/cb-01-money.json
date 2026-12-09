@@ -1,0 +1,136 @@
+{
+  "id": "cb-01-money",
+  "kind": "story",
+  "title": "What is money?",
+  "goal": "Say what money does and who issues it today.",
+  "steps": [
+    {
+      "kind": "card",
+      "id": "c1",
+      "phase": "learn",
+      "title": "Money is a shared agreement",
+      "body": "Money is anything people agree to accept in exchange for things. Shells, gold, paper notes and numbers in a bank app have all done the job.",
+      "art": "cb.m1.card1"
+    },
+    {
+      "kind": "card",
+      "id": "c2",
+      "phase": "learn",
+      "title": "Three jobs",
+      "body": "Money does three jobs: you swap it for things, you save it for later, and you use it to measure what things are worth.",
+      "art": "cb.m1.card2"
+    },
+    {
+      "kind": "card",
+      "id": "c3",
+      "phase": "learn",
+      "title": "Who runs today's money",
+      "body": "Today's money is issued by central banks and kept by commercial banks. When you pay by card, banks update their records to move it.",
+      "art": "cb.m1.card3"
+    },
+    {
+      "kind": "card",
+      "id": "c4",
+      "phase": "learn",
+      "title": "The question crypto asks",
+      "body": "What if money could move between people online without a bank in the middle keeping the record? That's the idea behind crypto.",
+      "art": "cb.m1.card4"
+    },
+    {
+      "kind": "choice",
+      "id": "q1",
+      "phase": "practise",
+      "prompt": "Which of these is one of money's three jobs?",
+      "choices": [
+        {
+          "id": "grow",
+          "label": "Growing in value by itself"
+        },
+        {
+          "id": "swap",
+          "label": "Swapping it for things you want"
+        },
+        {
+          "id": "vote",
+          "label": "Voting in elections"
+        }
+      ],
+      "answer": "swap",
+      "explain": "Money lets you swap, save and measure value. It doesn't promise to grow."
+    },
+    {
+      "kind": "choice",
+      "id": "q2",
+      "phase": "practise",
+      "prompt": "When you pay by card, who updates the records that move your money?",
+      "choices": [
+        {
+          "id": "shop",
+          "label": "Only the shop"
+        },
+        {
+          "id": "nobody",
+          "label": "Nobody, it moves by itself"
+        },
+        {
+          "id": "banks",
+          "label": "Banks"
+        }
+      ],
+      "answer": "banks",
+      "explain": "Banks keep the records. Crypto asks whether a shared record could do that job instead."
+    },
+    {
+      "kind": "choice",
+      "id": "q3",
+      "phase": "practise",
+      "prompt": "Why could shells work as money on some islands?",
+      "choices": [
+        {
+          "id": "rare",
+          "label": "Shells are always valuable"
+        },
+        {
+          "id": "agree",
+          "label": "People agreed to accept them"
+        },
+        {
+          "id": "law",
+          "label": "A law said so everywhere"
+        }
+      ],
+      "answer": "agree",
+      "explain": "Money works because people agree to accept it."
+    },
+    {
+      "kind": "choice",
+      "id": "q4",
+      "phase": "practise",
+      "prompt": "A price tag says $20. Which job of money is that?",
+      "choices": [
+        {
+          "id": "measure",
+          "label": "Measuring what something is worth"
+        },
+        {
+          "id": "swap",
+          "label": "Swapping"
+        },
+        {
+          "id": "save",
+          "label": "Saving for later"
+        }
+      ],
+      "answer": "measure",
+      "explain": "Prices use money as a measuring stick for value."
+    },
+    {
+      "kind": "live",
+      "id": "live",
+      "phase": "conquer",
+      "challenge": "coin-ranking",
+      "title": "Money, online",
+      "intro": "Real prices from CoinGecko. See what digital money costs in dollars right now."
+    }
+  ]
+}

@@ -92,5 +92,8 @@ Worlds 4–6 keep the one-line topics until ChatGPT writes their tables. Their o
 
 ## Build status (2026-12-09)
 
-- World order and titles are in `content/campaign/`. Only Market Fundamentals has missions so far; the others show as coming soon and, until they have content, don't block the worlds after them, so the built missions stay playable.
+- **World 1, Crypto Basics: drafted by Claude at the project owner's request, waiting for the owner's approval.** All 10 missions and the mastery are in `content/campaign/worlds/crypto-basics/` (4 cards, 4 practice questions and a real-data step each). ChatGPT may rewrite the wording and add Sollie's voice; the learning goals stay.
+- Real-data steps used in World 1 (three new challenge types were built for it): money → `coin-ranking`, crypto → `coin-ranking`, blockchain → `market-pulse`, decentralisation → `coin-ranking`, Bitcoin → `supply-check`, Ethereum → `coin-ranking`, Solana → `market-pulse`, stablecoins → `stablecoin-peg`, market cap → `supply-check`, myths → `market-pulse`, mastery → `supply-check` + `stablecoin-peg`.
+- Wallets and Safety and worlds 4–6 have no missions yet: they show as coming soon and don't block the worlds after them.
+- Players who already had Market Fundamentals progress keep access to it.
 - Skip tests work for every world that has a mastery challenge.

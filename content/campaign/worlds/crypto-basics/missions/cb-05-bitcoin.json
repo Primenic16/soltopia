@@ -1,0 +1,132 @@
+{
+  "id": "cb-05-bitcoin",
+  "kind": "story",
+  "title": "Bitcoin, the first one",
+  "goal": "Explain why Bitcoin exists and why its supply is fixed.",
+  "steps": [
+    {
+      "kind": "card",
+      "id": "c1",
+      "phase": "learn",
+      "title": "Born in 2009",
+      "body": "Bitcoin was launched in 2009 by someone using the name Satoshi Nakamoto. The goal: money people can send directly, without a bank.",
+      "art": "cb.m5.card1"
+    },
+    {
+      "kind": "card",
+      "id": "c2",
+      "phase": "learn",
+      "title": "Only 21 million",
+      "body": "The rules say there will never be more than 21 million bitcoin. New ones are released slower and slower over time.",
+      "art": "cb.m5.card2"
+    },
+    {
+      "kind": "card",
+      "id": "c3",
+      "phase": "learn",
+      "title": "Mining",
+      "body": "Bitcoin's network is secured by miners: computers that compete to add the next block and earn new bitcoin for it.",
+      "art": "cb.m5.card3"
+    },
+    {
+      "kind": "card",
+      "id": "c4",
+      "phase": "learn",
+      "title": "Small pieces",
+      "body": "One bitcoin splits into 100 million pieces called satoshis. You can own a tiny slice.",
+      "art": "cb.m5.card4"
+    },
+    {
+      "kind": "choice",
+      "id": "q1",
+      "phase": "practise",
+      "prompt": "What is the maximum number of bitcoin that will ever exist?",
+      "choices": [
+        {
+          "id": "none",
+          "label": "There is no limit"
+        },
+        {
+          "id": "21m",
+          "label": "21 million"
+        },
+        {
+          "id": "100m",
+          "label": "100 million"
+        }
+      ],
+      "answer": "21m",
+      "explain": "Bitcoin's rules cap the supply at 21 million."
+    },
+    {
+      "kind": "choice",
+      "id": "q2",
+      "phase": "practise",
+      "prompt": "Who launched Bitcoin?",
+      "choices": [
+        {
+          "id": "gov",
+          "label": "A government"
+        },
+        {
+          "id": "bank",
+          "label": "A big bank"
+        },
+        {
+          "id": "satoshi",
+          "label": "Someone using the name Satoshi Nakamoto"
+        }
+      ],
+      "answer": "satoshi",
+      "explain": "Bitcoin was published by Satoshi Nakamoto. Nobody knows for sure who that is."
+    },
+    {
+      "kind": "choice",
+      "id": "q3",
+      "phase": "practise",
+      "prompt": "Do you have to buy a whole bitcoin?",
+      "choices": [
+        {
+          "id": "no",
+          "label": "No, it splits into tiny pieces"
+        },
+        {
+          "id": "yes",
+          "label": "Yes, only whole coins"
+        }
+      ],
+      "answer": "no",
+      "explain": "1 bitcoin = 100 million satoshis."
+    },
+    {
+      "kind": "choice",
+      "id": "q4",
+      "phase": "practise",
+      "prompt": "What do Bitcoin miners do?",
+      "choices": [
+        {
+          "id": "secure",
+          "label": "Compete to add blocks and secure the network"
+        },
+        {
+          "id": "dig",
+          "label": "Dig up digital gold in the ground"
+        },
+        {
+          "id": "sell",
+          "label": "Run the exchanges"
+        }
+      ],
+      "answer": "secure",
+      "explain": "Miners add blocks and get new bitcoin as a reward."
+    },
+    {
+      "kind": "live",
+      "id": "live",
+      "phase": "conquer",
+      "challenge": "supply-check",
+      "title": "Counting the coins",
+      "intro": "Real supply numbers from CoinGecko: how much of the 21 million is already out?"
+    }
+  ]
+}

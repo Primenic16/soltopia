@@ -80,7 +80,7 @@ export type LiveStep = {
 };
 
 /** Real-data challenges the server can build. Add one here + in /api/challenge to use it in any mission. */
-export const LIVE_CHALLENGE_IDS = ["market-pulse", "candle-reader", "trend-spotter"] as const;
+export const LIVE_CHALLENGE_IDS = ["market-pulse", "candle-reader", "trend-spotter", "coin-ranking", "supply-check", "stablecoin-peg"] as const;
 export type LiveChallengeId = (typeof LIVE_CHALLENGE_IDS)[number];
 
 export type QuestionStep = ChoiceStep | ChartPickStep;

@@ -1,0 +1,128 @@
+{
+  "id": "cb-08-coins-tokens",
+  "kind": "story",
+  "title": "Coins, tokens and stablecoins",
+  "goal": "Tell a coin from a token and explain a $1 stablecoin.",
+  "steps": [
+    {
+      "kind": "card",
+      "id": "c1",
+      "phase": "learn",
+      "title": "Coins",
+      "body": "A coin is the native money of its own blockchain: BTC on Bitcoin, ETH on Ethereum, SOL on Solana.",
+      "art": "cb.m8.card1"
+    },
+    {
+      "kind": "card",
+      "id": "c2",
+      "phase": "learn",
+      "title": "Tokens",
+      "body": "A token lives on someone else's blockchain. Thousands of tokens run on Ethereum and Solana, made with smart contracts.",
+      "art": "cb.m8.card2"
+    },
+    {
+      "kind": "card",
+      "id": "c3",
+      "phase": "learn",
+      "title": "Stablecoins",
+      "body": "A stablecoin is a token built to stay at a fixed price, usually $1. USDC and USDT are the biggest. They're backed by reserves like dollars.",
+      "art": "cb.m8.card3"
+    },
+    {
+      "kind": "card",
+      "id": "c4",
+      "phase": "learn",
+      "title": "Stable isn't risk-free",
+      "body": "A stablecoin depends on its issuer really holding the reserves. If trust breaks, it can slip below $1.",
+      "art": "cb.m8.card4"
+    },
+    {
+      "kind": "choice",
+      "id": "q1",
+      "phase": "practise",
+      "prompt": "SOL on Solana is a...",
+      "choices": [
+        {
+          "id": "token",
+          "label": "Token on another chain"
+        },
+        {
+          "id": "stable",
+          "label": "Stablecoin"
+        },
+        {
+          "id": "coin",
+          "label": "Coin: the chain's own money"
+        }
+      ],
+      "answer": "coin",
+      "explain": "SOL is native to Solana, so it's a coin."
+    },
+    {
+      "kind": "choice",
+      "id": "q2",
+      "phase": "practise",
+      "prompt": "What is a stablecoin designed to do?",
+      "choices": [
+        {
+          "id": "peg",
+          "label": "Stay at a fixed price, usually $1"
+        },
+        {
+          "id": "grow",
+          "label": "Grow quickly"
+        },
+        {
+          "id": "vanish",
+          "label": "Disappear after a year"
+        }
+      ],
+      "answer": "peg",
+      "explain": "Stablecoins aim to hold a steady price."
+    },
+    {
+      "kind": "choice",
+      "id": "q3",
+      "phase": "practise",
+      "prompt": "USDC runs on Ethereum and Solana. Is it a coin or a token?",
+      "choices": [
+        {
+          "id": "coin",
+          "label": "A coin"
+        },
+        {
+          "id": "token",
+          "label": "A token"
+        }
+      ],
+      "answer": "token",
+      "explain": "It lives on other chains, so it's a token."
+    },
+    {
+      "kind": "choice",
+      "id": "q4",
+      "phase": "practise",
+      "prompt": "Can a stablecoin ever lose its $1 price?",
+      "choices": [
+        {
+          "id": "yes",
+          "label": "Yes, if trust in its reserves breaks"
+        },
+        {
+          "id": "never",
+          "label": "Never, it's guaranteed"
+        }
+      ],
+      "answer": "yes",
+      "explain": "Stable is the goal, not a guarantee."
+    },
+    {
+      "kind": "live",
+      "id": "live",
+      "phase": "conquer",
+      "challenge": "stablecoin-peg",
+      "title": "Holding the peg",
+      "intro": "Real stablecoin prices from CoinGecko: are they holding $1 right now?"
+    }
+  ]
+}

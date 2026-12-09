@@ -2,9 +2,10 @@ import { CoinGeckoError } from "@/lib/coingecko/client";
 import { coinGeckoPlan } from "@/lib/coingecko/config";
 import { buildCandleReader, buildMarketPulse, buildTrendSpotter, combineByUtcDay, type TrendSeries } from "@/lib/market/challenges";
 import { cachedMarkets, cachedOhlc } from "@/lib/market/data";
-import type { LiveChallengeId, QuestionStep } from "@/lib/lesson/types";
+import { BASICS_COINS, buildCoinRanking, buildStablecoinPeg, buildSupplyCheck } from "@/lib/market/basics";
+import { LIVE_CHALLENGE_IDS, type LiveChallengeId, type QuestionStep } from "@/lib/lesson/types";
 
-// GET /api/challenge?id=market-pulse|candle-reader|trend-spotter
+// GET /api/challenge?id=<one of LIVE_CHALLENGE_IDS>
 // Builds the real-data "Conquer" questions on the server from cached CoinGecko
 // data. If CoinGecko can't be reached we return an error: we never fill in
 // made-up numbers. (Answers travel with the questions; fine for a practice
@@ -39,10 +40,17 @@ async function build(id: LiveChallengeId): Promise<QuestionStep[]> {
       }
       return buildTrendSpotter(series);
     }
+    case "coin-ranking":
+    case "supply-check":
+    case "stablecoin-peg": {
+      const { rows, fetchedAt } = await cachedMarkets(BASICS_COINS);
+      const build = id === "coin-ranking" ? buildCoinRanking : id === "supply-check" ? buildSupplyCheck : buildStablecoinPeg;
+      return build(rows, fetchedAt);
+    }
   }
 }
 
-const IDS: LiveChallengeId[] = ["market-pulse", "candle-reader", "trend-spotter"];
+const IDS: readonly LiveChallengeId[] = LIVE_CHALLENGE_IDS;
 
 export async function GET(request: Request) {
   const id = new URL(request.url).searchParams.get("id") as LiveChallengeId | null;

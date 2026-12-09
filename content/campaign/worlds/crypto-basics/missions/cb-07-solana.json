@@ -1,0 +1,136 @@
+{
+  "id": "cb-07-solana",
+  "kind": "story",
+  "title": "Solana, Soltopia's home",
+  "goal": "Explain what makes Solana fast and cheap.",
+  "steps": [
+    {
+      "kind": "card",
+      "id": "c1",
+      "phase": "learn",
+      "title": "Built for speed",
+      "body": "Solana launched in 2020. It's designed to handle thousands of transactions a second, with blocks every fraction of a second.",
+      "art": "cb.m7.card1"
+    },
+    {
+      "kind": "card",
+      "id": "c2",
+      "phase": "learn",
+      "title": "Tiny fees",
+      "body": "A normal Solana transaction costs a tiny fraction of a cent. That makes small payments and games practical.",
+      "art": "cb.m7.card2"
+    },
+    {
+      "kind": "card",
+      "id": "c3",
+      "phase": "learn",
+      "title": "SOL",
+      "body": "Solana's coin is SOL. You pay fees in SOL, and validators lock up SOL (called staking) to help secure the network.",
+      "art": "cb.m7.card3"
+    },
+    {
+      "kind": "card",
+      "id": "c4",
+      "phase": "learn",
+      "title": "Smart contracts too",
+      "body": "Like Ethereum, Solana runs programs. Its apps include exchanges, NFTs and games. Soltopia records achievements on Solana's test network.",
+      "art": "cb.m7.card4"
+    },
+    {
+      "kind": "choice",
+      "id": "q1",
+      "phase": "practise",
+      "prompt": "What is Solana known for?",
+      "choices": [
+        {
+          "id": "fast",
+          "label": "Fast, cheap transactions"
+        },
+        {
+          "id": "first",
+          "label": "Being the first crypto"
+        },
+        {
+          "id": "cap",
+          "label": "A 21 million coin cap"
+        }
+      ],
+      "answer": "fast",
+      "explain": "Speed and low fees are Solana's big ideas."
+    },
+    {
+      "kind": "choice",
+      "id": "q2",
+      "phase": "practise",
+      "prompt": "What is Solana's coin called?",
+      "choices": [
+        {
+          "id": "sol",
+          "label": "SOL"
+        },
+        {
+          "id": "sun",
+          "label": "SUN"
+        },
+        {
+          "id": "sola",
+          "label": "SOLA"
+        }
+      ],
+      "answer": "sol",
+      "explain": "SOL pays for fees and is staked by validators."
+    },
+    {
+      "kind": "choice",
+      "id": "q3",
+      "phase": "practise",
+      "prompt": "What does staking SOL do?",
+      "choices": [
+        {
+          "id": "secure",
+          "label": "Helps secure the network"
+        },
+        {
+          "id": "delete",
+          "label": "Deletes old blocks"
+        },
+        {
+          "id": "print",
+          "label": "Prints free SOL"
+        }
+      ],
+      "answer": "secure",
+      "explain": "Validators stake SOL as a promise to follow the rules."
+    },
+    {
+      "kind": "choice",
+      "id": "q4",
+      "phase": "practise",
+      "prompt": "Why do low fees matter?",
+      "choices": [
+        {
+          "id": "rich",
+          "label": "They make everyone rich"
+        },
+        {
+          "id": "safe",
+          "label": "They make scams impossible"
+        },
+        {
+          "id": "small",
+          "label": "Small payments and games become practical"
+        }
+      ],
+      "answer": "small",
+      "explain": "If each action costs almost nothing, tiny payments make sense. Low fees don't stop scams."
+    },
+    {
+      "kind": "live",
+      "id": "live",
+      "phase": "conquer",
+      "challenge": "market-pulse",
+      "title": "SOL today",
+      "intro": "Real SOL, BTC and ETH numbers from CoinGecko for the last 24 hours."
+    }
+  ]
+}

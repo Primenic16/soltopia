@@ -1,0 +1,136 @@
+{
+  "id": "cb-06-ethereum",
+  "kind": "story",
+  "title": "Ethereum and smart contracts",
+  "goal": "Explain programs that run on a blockchain.",
+  "steps": [
+    {
+      "kind": "card",
+      "id": "c1",
+      "phase": "learn",
+      "title": "A blockchain that runs programs",
+      "body": "Ethereum launched in 2015. As well as payments, it can run small programs called smart contracts.",
+      "art": "cb.m6.card1"
+    },
+    {
+      "kind": "card",
+      "id": "c2",
+      "phase": "learn",
+      "title": "Smart contracts",
+      "body": "A smart contract is code that runs exactly as written, by itself. Example: 'when two people both pay in, swap their tokens'.",
+      "art": "cb.m6.card2"
+    },
+    {
+      "kind": "card",
+      "id": "c3",
+      "phase": "learn",
+      "title": "Apps on top",
+      "body": "Many apps are built from smart contracts: exchanges, games, lending. People call them dapps (decentralised apps).",
+      "art": "cb.m6.card3"
+    },
+    {
+      "kind": "card",
+      "id": "c4",
+      "phase": "learn",
+      "title": "Gas",
+      "body": "Running code costs a fee called gas, paid in Ethereum's coin, ETH. Busy times can make gas expensive.",
+      "art": "cb.m6.card4"
+    },
+    {
+      "kind": "choice",
+      "id": "q1",
+      "phase": "practise",
+      "prompt": "What makes Ethereum different from Bitcoin?",
+      "choices": [
+        {
+          "id": "older",
+          "label": "It's older"
+        },
+        {
+          "id": "programs",
+          "label": "It runs programs called smart contracts"
+        },
+        {
+          "id": "bank",
+          "label": "It's run by a bank"
+        }
+      ],
+      "answer": "programs",
+      "explain": "Ethereum added programmable smart contracts."
+    },
+    {
+      "kind": "choice",
+      "id": "q2",
+      "phase": "practise",
+      "prompt": "What is a smart contract?",
+      "choices": [
+        {
+          "id": "code",
+          "label": "Code that runs exactly as written on a blockchain"
+        },
+        {
+          "id": "paper",
+          "label": "A paper contract with a lawyer"
+        },
+        {
+          "id": "ai",
+          "label": "An AI that makes deals"
+        }
+      ],
+      "answer": "code",
+      "explain": "It's a program that runs on the blockchain by itself."
+    },
+    {
+      "kind": "choice",
+      "id": "q3",
+      "phase": "practise",
+      "prompt": "What is gas on Ethereum?",
+      "choices": [
+        {
+          "id": "fuel",
+          "label": "Fuel for miners' cars"
+        },
+        {
+          "id": "coin",
+          "label": "A separate coin you mine"
+        },
+        {
+          "id": "fee",
+          "label": "The fee to run transactions and code"
+        }
+      ],
+      "answer": "fee",
+      "explain": "Gas is the fee, paid in ETH."
+    },
+    {
+      "kind": "choice",
+      "id": "q4",
+      "phase": "practise",
+      "prompt": "What's a dapp?",
+      "choices": [
+        {
+          "id": "app",
+          "label": "An app built on a blockchain"
+        },
+        {
+          "id": "bug",
+          "label": "A software bug"
+        },
+        {
+          "id": "wallet",
+          "label": "A type of bank account"
+        }
+      ],
+      "answer": "app",
+      "explain": "Decentralised apps run on smart contracts."
+    },
+    {
+      "kind": "live",
+      "id": "live",
+      "phase": "conquer",
+      "challenge": "coin-ranking",
+      "title": "Ethereum vs Bitcoin",
+      "intro": "Real market sizes from CoinGecko: how do the big chains compare?"
+    }
+  ]
+}

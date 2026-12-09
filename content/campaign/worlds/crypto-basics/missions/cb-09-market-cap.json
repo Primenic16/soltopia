@@ -1,0 +1,128 @@
+{
+  "id": "cb-09-market-cap",
+  "kind": "story",
+  "title": "Price, supply and market cap",
+  "goal": "Work out market cap and see why price alone misleads.",
+  "steps": [
+    {
+      "kind": "card",
+      "id": "c1",
+      "phase": "learn",
+      "title": "Price is one coin",
+      "body": "A price tells you what one coin costs. On its own, it doesn't tell you how big the whole thing is.",
+      "art": "cb.m9.card1"
+    },
+    {
+      "kind": "card",
+      "id": "c2",
+      "phase": "learn",
+      "title": "Supply",
+      "body": "Circulating supply is how many coins exist and can be traded right now.",
+      "art": "cb.m9.card2"
+    },
+    {
+      "kind": "card",
+      "id": "c3",
+      "phase": "learn",
+      "title": "Market cap",
+      "body": "Market cap = price × circulating supply. It's the total value of all the coins out there.",
+      "art": "cb.m9.card3"
+    },
+    {
+      "kind": "card",
+      "id": "c4",
+      "phase": "learn",
+      "title": "Cheap isn't small",
+      "body": "A $1 coin with 100 billion coins is bigger than a $1,000 coin with 1 million coins. Compare market caps, not prices.",
+      "art": "cb.m9.card4"
+    },
+    {
+      "kind": "choice",
+      "id": "q1",
+      "phase": "practise",
+      "prompt": "How do you work out market cap?",
+      "choices": [
+        {
+          "id": "plus",
+          "label": "Price + supply"
+        },
+        {
+          "id": "x",
+          "label": "Price × circulating supply"
+        },
+        {
+          "id": "price",
+          "label": "It's just the price"
+        }
+      ],
+      "answer": "x",
+      "explain": "Multiply the price of one coin by how many are out there."
+    },
+    {
+      "kind": "choice",
+      "id": "q2",
+      "phase": "practise",
+      "prompt": "Coin A: $1 with 50 billion coins. Coin B: $500 with 1 million coins. Which has the bigger market cap?",
+      "choices": [
+        {
+          "id": "b",
+          "label": "Coin B ($500 million)"
+        },
+        {
+          "id": "a",
+          "label": "Coin A ($50 billion)"
+        }
+      ],
+      "answer": "a",
+      "explain": "$1 × 50 billion = $50 billion. $500 × 1 million = $500 million."
+    },
+    {
+      "kind": "choice",
+      "id": "q3",
+      "phase": "practise",
+      "prompt": "A coin costs $0.001. Does that make it cheap to own the whole network?",
+      "choices": [
+        {
+          "id": "no",
+          "label": "No, check the supply first"
+        },
+        {
+          "id": "yes",
+          "label": "Yes, a low price means a small network"
+        }
+      ],
+      "answer": "no",
+      "explain": "A tiny price times a huge supply can still be enormous."
+    },
+    {
+      "kind": "choice",
+      "id": "q4",
+      "phase": "practise",
+      "prompt": "What does circulating supply mean?",
+      "choices": [
+        {
+          "id": "now",
+          "label": "Coins that exist and can be traded now"
+        },
+        {
+          "id": "max",
+          "label": "The most that will ever exist"
+        },
+        {
+          "id": "sold",
+          "label": "Coins sold today"
+        }
+      ],
+      "answer": "now",
+      "explain": "Max supply is the ceiling; circulating is what's out today."
+    },
+    {
+      "kind": "live",
+      "id": "live",
+      "phase": "conquer",
+      "challenge": "supply-check",
+      "title": "Do the maths",
+      "intro": "Real price and supply from CoinGecko. Work out the market cap yourself."
+    }
+  ]
+}
