@@ -10,6 +10,7 @@ import type { Award } from "@/lib/progression";
 import { progression } from "@/lib/progressionStore";
 import type { CampaignIndex } from "@/lib/campaign/types";
 import { computeUnlocks, missionAfter } from "@/lib/campaign/unlocks";
+import { play } from "@/lib/sound";
 import { ArtSlot, Stars } from "@/components/ui";
 import { PlayShell } from "./PlayShell";
 import { MissionPlayer } from "./MissionPlayer";
@@ -23,8 +24,11 @@ export function MissionRoute({ campaign, mission }: { campaign: CampaignIndex; m
   const [run, setRun] = useState(0);
   const world = campaign.worlds.find((w) => w.id === mission.world)!;
   const onDone = useCallback(
-    (score: Score) => setDone({ score, award: progression.complete({ missionId: mission.id, stars: score.stars, conquered: score.conquered }) }),
-    [mission.id],
+    (score: Score) => {
+      setDone({ score, award: progression.complete({ missionId: mission.id, stars: score.stars, conquered: score.conquered }) });
+      play(mission.kind === "mastery" ? "levelup" : "clear");
+    },
+    [mission.id, mission.kind],
   );
 
   return (

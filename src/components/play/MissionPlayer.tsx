@@ -9,7 +9,8 @@ import { ARNOLD } from "@/content/arnold";
 import { CandleChart } from "@/components/chart/CandleChart";
 import { Bars, VisualView } from "@/components/chart/Visuals";
 import { FillView, MatchView, OrderView } from "@/components/play/Exercises";
-import { ArtSlot, ProgressBar, TactileButton } from "@/components/ui";
+import { ArtSlot, ProgressBar, SoundToggle, TactileButton } from "@/components/ui";
+import { play } from "@/lib/sound";
 
 const PHASE_LABEL: Record<Phase, string> = { learn: "Learn", practise: "Practise", conquer: "Conquer" };
 
@@ -48,10 +49,17 @@ export function MissionPlayer({
       if (!res.ok) throw new Error(body?.error ?? "Live data unavailable");
       setState((prev) => engine.expandLive(prev, body.steps as QuestionStep[]));
       setLive({ status: "idle" });
+      play("data");
     } catch (e) {
       setLive({ status: "error", message: e instanceof Error ? e.message : "Live data unavailable" });
     }
   }, [state]);
+
+  // Answer sound, once per answer.
+  const fb = state.feedback;
+  useEffect(() => {
+    if (fb) play(fb.correct ? "correct" : "wrong");
+  }, [fb]);
 
   const reported = useRef(false);
   useEffect(() => {
@@ -74,6 +82,7 @@ export function MissionPlayer({
         </TactileButton>
         <ProgressBar value={engine.progressRatio(state)} label="Mission progress" />
         <span className={`mission__phase is-${step.phase}`}>{PHASE_LABEL[step.phase]}</span>
+        <SoundToggle className="mission__sound" />
       </header>
 
       <main className="mission__body" key={`${step.id}-${state.pos}`}>
@@ -187,6 +196,7 @@ function QuestionView({ step, state, onAnswer }: { step: QuestionStep; state: en
                 type="button"
                 className={`choice ${isRight ? "is-right" : ""} ${isGiven && !answered.correct ? "is-wrong" : ""}`}
                 disabled={Boolean(answered)}
+                data-sfx="none" // the answer sound plays instead
                 onClick={() => onAnswer(c.id)}
               >
                 {c.label}

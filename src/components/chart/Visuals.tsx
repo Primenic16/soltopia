@@ -49,7 +49,7 @@ export function Bars({
         return (
           <li key={i} className={state}>
             {onPick ? (
-              <button type="button" className="bars__row" onClick={() => onPick(i)}>
+              <button type="button" className="bars__row" data-sfx="none" onClick={() => onPick(i)}>
                 {inner}
               </button>
             ) : (

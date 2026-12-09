@@ -1,14 +1,37 @@
 "use client";
 // Reusable UI primitives for the redesign. Visual tokens live in src/app/play/play.css
 // (prefixed .ui-), so ChatGPT's approved design can restyle them in one place.
-import type { ButtonHTMLAttributes, ReactNode } from "react";
+import { useEffect, useState, type ButtonHTMLAttributes, type ReactNode } from "react";
 import { asset } from "@/content/assets";
+import { isMuted, onMuteChange, setMuted } from "@/lib/sound";
 
 type Tone = "primary" | "mint" | "ghost" | "danger";
 
 /** Chunky, pressable button with a raised edge (Duolingo-style tactile feel). */
 export function TactileButton({ tone = "primary", big, className = "", ...rest }: ButtonHTMLAttributes<HTMLButtonElement> & { tone?: Tone; big?: boolean }) {
   return <button type="button" {...rest} className={`ui-btn ui-btn--${tone} ${big ? "ui-btn--big" : ""} ${className}`} />;
+}
+
+/** Sound on/off. The choice is saved on this device. */
+export function SoundToggle({ className = "", withLabel }: { className?: string; withLabel?: boolean }) {
+  const [muted, set] = useState(false);
+  useEffect(() => {
+    set(isMuted());
+    return onMuteChange(() => set(isMuted()));
+  }, []);
+  return (
+    <button
+      type="button"
+      className={`ui-btn ui-btn--ghost sound-toggle ${className}`}
+      aria-pressed={!muted}
+      aria-label={muted ? "Sound is off. Turn sound on" : "Sound is on. Turn sound off"}
+      data-sfx={muted ? "none" : "tap"}
+      onClick={() => setMuted(!muted)}
+    >
+      <span aria-hidden="true">{muted ? "🔇" : "🔊"}</span>
+      {withLabel && <span>{muted ? "Sound off" : "Sound on"}</span>}
+    </button>
+  );
 }
 
 export function ProgressBar({ value, label }: { value: number; label: string }) {

@@ -8,6 +8,7 @@ import { DAILY_GOALS, GOALS, LEVELS, ONBOARDING_COPY, ROAST } from "@/content/on
 import { progression, rivalDay, today, useProgression } from "@/lib/progressionStore";
 import type { CampaignIndex } from "@/lib/campaign/types";
 import { ArtSlot, StatPill, TactileButton } from "@/components/ui";
+import { installSounds } from "@/lib/sound";
 
 export type Tab = "adventure" | "rival" | "sollie";
 
@@ -18,7 +19,10 @@ export type Tab = "adventure" | "rival" | "sollie";
 export function PlayShell({ tone, tab, children }: { tone: "twilight" | "day"; tab?: Tab; children: (p: ProgressionState) => ReactNode }) {
   const p = useProgression();
   const [hydrated, setHydrated] = useState(false);
-  useEffect(() => setHydrated(true), []);
+  useEffect(() => {
+    installSounds();
+    setHydrated(true);
+  }, []);
   if (!hydrated) return <div className={`play play--${tone}`} aria-busy="true" />;
   if (!p.profile.onboarded) return <Onboarding />;
   if (!tab) return <div className={`play play--${tone}`}>{children(p)}</div>;

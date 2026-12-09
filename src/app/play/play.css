@@ -579,3 +579,7 @@ button.bars__row:active { transform: translateY(2px); box-shadow: 0 1px 0 #e3d9f
 .mentor--fisher { --mentor-ring: #4d7fc4; --mentor-bg: #eef5ff; }
 .mentor--fisher .arnold__bubble { background: #eef5ff; border-color: #7fa6dc; }
 .mentor--fisher .arnold__bubble b { color: #2a5a9e; }
+
+/* Sound on/off (src/lib/sound.ts) */
+.sound-toggle { min-width: 44px; min-height: 44px; padding: 6px 10px; display: inline-flex; align-items: center; gap: 8px; font-size: 1.1rem; }
+.mission__sound { padding: 4px 8px; min-height: 40px; min-width: 40px; }

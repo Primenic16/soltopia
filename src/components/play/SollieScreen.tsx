@@ -10,7 +10,7 @@ import { isEarned, type WorldMastery } from "@/lib/achievements";
 import { ACHIEVEMENTS } from "@/content/achievements";
 import { DAILY_GOALS, GOAL_LINES, GOALS, LEVELS, ROAST } from "@/content/onboarding";
 import { sollieGreeting } from "@/content/sollie";
-import { ArtSlot } from "@/components/ui";
+import { ArtSlot, SoundToggle } from "@/components/ui";
 import { Hud, OptionList, PlayShell } from "./PlayShell";
 import { WalletPanel } from "./WalletPanel";
 import { SavePanel } from "./SavePanel";
@@ -48,6 +48,11 @@ export function SollieScreen({ campaign }: { campaign: CampaignIndex }) {
                   ))}
                 </div>
                 <p className="settings__sample">When you&apos;re wrong: “{roast.sample}”</p>
+              </section>
+
+              <section className="panel" aria-labelledby="sound-h">
+                <h2 id="sound-h">Sound</h2>
+                <SoundToggle withLabel />
               </section>
 
               <section className="panel stats" aria-labelledby="stats-h">

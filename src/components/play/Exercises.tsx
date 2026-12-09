@@ -78,7 +78,7 @@ export function MatchView({ step, answered, onAnswer }: { step: MatchStep; answe
         </ul>
       </div>
       {!answered && (
-        <TactileButton big disabled={!done} onClick={() => onAnswer(link.join(","))}>
+        <TactileButton big data-sfx="none" disabled={!done} onClick={() => onAnswer(link.join(","))}>
           Check
         </TactileButton>
       )}
@@ -119,7 +119,7 @@ export function OrderView({ step, answered, onAnswer }: { step: OrderStep; answe
               </button>
             ))}
           </div>
-          <TactileButton big disabled={!done} onClick={() => onAnswer(picked.join(","))}>
+          <TactileButton big data-sfx="none" disabled={!done} onClick={() => onAnswer(picked.join(","))}>
             Check
           </TactileButton>
         </>
@@ -161,7 +161,7 @@ export function FillView({ step, answered, onAnswer }: { step: FillStep; answere
               </button>
             ))}
           </div>
-          <TactileButton big disabled={!done} onClick={() => onAnswer(JSON.stringify(fill))}>
+          <TactileButton big data-sfx="none" disabled={!done} onClick={() => onAnswer(JSON.stringify(fill))}>
             Check
           </TactileButton>
         </>
