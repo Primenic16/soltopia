@@ -9,7 +9,7 @@
       "id": "c1",
       "phase": "learn",
       "title": "A momentum gauge",
-      "body": "RSI, the Relative Strength Index, compares recent gains with recent losses, usually over 14 periods. It turns them into a number from 0 to 100.",
+      "body": "RSI (Relative Strength Index) compares recent gains with losses, usually over 14 periods, scored 0 to 100.",
       "art": "rc.m6.card1"
     },
     {
@@ -17,7 +17,7 @@
       "id": "c2",
       "phase": "learn",
       "title": "70 and 30",
-      "body": "Above 70 is often called overbought: recent gains were strong. Below 30 is often called oversold: recent losses were strong. These are labels, not instructions.",
+      "body": "Above 70, often called overbought: strong recent gains. Below 30, oversold: strong recent losses. Labels, not instructions.",
       "art": "rc.m6.card2"
     },
     {
@@ -25,7 +25,7 @@
       "id": "c3",
       "phase": "learn",
       "title": "It can stay there",
-      "body": "In a strong trend, RSI can stay above 70 or below 30 for a long time while price keeps moving the same way.",
+      "body": "In a strong trend, RSI can stay above 70 or below 30 for a long time.",
       "art": "rc.m6.card3"
     },
     {
@@ -33,58 +33,51 @@
       "id": "c4",
       "phase": "learn",
       "title": "Never alone",
-      "body": "RSI is built only from past prices. It describes how strongly price moved, not what it will do next, so it is never a reason to act on its own.",
+      "body": "RSI uses only past prices: how strongly price moved, not what's next. Never a reason to act alone.",
       "art": "rc.m6.card4"
     },
     {
-      "kind": "choice",
+      "kind": "fill",
       "id": "q1",
       "phase": "practise",
-      "prompt": "RSI always reads between...",
-      "choices": [
-        {
-          "id": "price",
-          "label": "Zero and the coin's price"
-        },
-        {
-          "id": "minus",
-          "label": "-1 and 1"
-        },
-        {
-          "id": "100",
-          "label": "0 and 100"
-        }
+      "prompt": "Fill the gap.",
+      "explain": "RSI is scaled from 0 to 100.",
+      "text": "RSI always reads between 0 and ___.",
+      "options": [
+        "100",
+        "1",
+        "the coin's price"
       ],
-      "answer": "100",
-      "explain": "RSI is scaled from 0 to 100."
+      "answer": [
+        "100"
+      ]
     },
     {
-      "kind": "choice",
+      "kind": "match",
       "id": "q2",
       "phase": "practise",
-      "prompt": "A coin's RSI is 78. What does that describe?",
-      "choices": [
+      "prompt": "Match each RSI fact.",
+      "explain": "High RSI means strong past gains; it doesn't say what's next.",
+      "pairs": [
         {
-          "id": "gains",
-          "label": "Recent gains were strong"
+          "left": "Above 70",
+          "right": "Strong recent gains (overbought)"
         },
         {
-          "id": "fall",
-          "label": "Price will fall soon"
+          "left": "Below 30",
+          "right": "Strong recent losses (oversold)"
         },
         {
-          "id": "act",
-          "label": "A must-act moment"
+          "left": "Usual lookback",
+          "right": "14 periods"
         }
-      ],
-      "answer": "gains",
-      "explain": "Above 70 means strong recent gains. It doesn't say what comes next."
+      ]
     },
     {
       "kind": "choice",
       "id": "q3",
       "phase": "practise",
-      "prompt": "Practice chart (an illustration). After a run like this, mostly gains and one small dip, where would RSI most likely sit?",
+      "prompt": "Practice chart: mostly gains, one small dip. Where would RSI sit?",
       "choices": [
         {
           "id": "low",
@@ -100,7 +93,7 @@
         }
       ],
       "answer": "high",
-      "explain": "Gains far outweigh losses here, so RSI would read high.",
+      "explain": "Gains far outweigh losses, so RSI reads high.",
       "chart": {
         "illustration": true,
         "candles": [
@@ -161,11 +154,11 @@
         },
         {
           "id": "no",
-          "label": "No: it only describes past losses, and trends can continue"
+          "label": "No, trends can continue"
         }
       ],
       "answer": "no",
-      "explain": "RSI can stay low for a long time. One indicator is never enough."
+      "explain": "RSI can stay low a long time. One indicator is never enough."
     },
     {
       "kind": "live",

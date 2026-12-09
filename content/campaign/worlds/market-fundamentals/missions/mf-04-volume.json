@@ -9,7 +9,7 @@
       "id": "c1",
       "phase": "learn",
       "title": "What volume measures",
-      "body": "Volume is how much of a coin was traded in a period, often counted in dollars. Every trade has a buyer and a seller, so volume counts deals, not just buyers.",
+      "body": "Volume: how much traded in a period, often in dollars. It counts deals, not just buyers.",
       "art": "mf.m4.card1"
     },
     {
@@ -17,7 +17,7 @@
       "id": "c2",
       "phase": "learn",
       "title": "Volume bars",
-      "body": "Charts often show volume as bars under the candles, one bar per candle. A tall bar means a busy period. A short bar means a quiet one.",
+      "body": "Volume bars sit under the candles, one per candle. Tall bar: busy. Short bar: quiet.",
       "art": "mf.m4.card2"
     },
     {
@@ -25,7 +25,7 @@
       "id": "c3",
       "phase": "learn",
       "title": "Strong moves have crowds",
-      "body": "A big price move on high volume had many traders behind it. The same move on low volume had only a few, so it tells you less.",
+      "body": "Big move, high volume: many traders behind it. Low volume: few traders, so it says less.",
       "art": "mf.m4.card3"
     },
     {
@@ -33,58 +33,51 @@
       "id": "c4",
       "phase": "learn",
       "title": "Busy is not a direction",
-      "body": "High volume tells you a period was busy, not which way price goes next. Always read it together with the candle.",
+      "body": "High volume means busy, not which way price goes next. Read it with the candle.",
       "art": "mf.m4.card4"
     },
     {
-      "kind": "choice",
+      "kind": "match",
       "id": "q1",
       "phase": "practise",
-      "prompt": "What does volume measure?",
-      "choices": [
+      "prompt": "Match each term to its meaning.",
+      "explain": "Volume is how much traded; bar height shows how busy.",
+      "pairs": [
         {
-          "id": "price",
-          "label": "How high the price is"
+          "left": "Volume",
+          "right": "How much was traded"
         },
         {
-          "id": "traded",
-          "label": "How much was traded in a period"
+          "left": "Tall volume bar",
+          "right": "A busy period"
         },
         {
-          "id": "supply",
-          "label": "How many coins exist"
+          "left": "Short volume bar",
+          "right": "A quiet period"
         }
-      ],
-      "answer": "traded",
-      "explain": "Volume counts how much changed hands in that period. Price and supply are different numbers."
+      ]
     },
     {
-      "kind": "choice",
+      "kind": "fill",
       "id": "q2",
       "phase": "practise",
-      "prompt": "Price jumps 8% on very low volume. What can you say?",
-      "choices": [
-        {
-          "id": "few",
-          "label": "Only a few traders were behind the move"
-        },
-        {
-          "id": "crowd",
-          "label": "A huge crowd pushed it up"
-        },
-        {
-          "id": "last",
-          "label": "The move is sure to last"
-        }
+      "prompt": "Fill the gap.",
+      "explain": "Low volume means few trades, so the move says less.",
+      "text": "Price jumps 8% on low volume: ___ traders were behind it.",
+      "options": [
+        "few",
+        "many",
+        "all"
       ],
-      "answer": "few",
-      "explain": "Low volume means few trades. The move had little behind it, so it says less."
+      "answer": [
+        "few"
+      ]
     },
     {
       "kind": "choice",
       "id": "q3",
       "phase": "practise",
-      "prompt": "Two coins both rose 5% today. Coin A traded far more than usual; coin B traded less than usual. Which move had more traders behind it?",
+      "prompt": "Both rose 5%. A traded more than usual, B less. More traders behind?",
       "choices": [
         {
           "id": "b",
@@ -100,17 +93,17 @@
         }
       ],
       "answer": "a",
-      "explain": "Coin A's rise came with much higher volume, so many more trades were behind it."
+      "explain": "Coin A's rise came with much higher volume."
     },
     {
       "kind": "choice",
       "id": "q4",
       "phase": "practise",
-      "prompt": "A day with record volume ends with a big red candle. What does the volume tell you?",
+      "prompt": "Record volume, big red candle. What does volume tell you?",
       "choices": [
         {
           "id": "bounce",
-          "label": "Price will bounce tomorrow"
+          "label": "Price bounces tomorrow"
         },
         {
           "id": "nobody",
@@ -122,7 +115,7 @@
         }
       ],
       "answer": "busy",
-      "explain": "Volume shows how busy the period was. It doesn't tell you what happens next."
+      "explain": "Volume shows how busy it was, not what comes next."
     },
     {
       "kind": "live",

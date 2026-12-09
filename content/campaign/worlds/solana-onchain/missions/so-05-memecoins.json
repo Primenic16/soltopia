@@ -9,7 +9,7 @@
       "id": "c1",
       "phase": "learn",
       "title": "Coins built on a joke",
-      "body": "A memecoin is a token based on a meme, a joke or a trend. Most have no product, profits or use behind them: their price runs on attention.",
+      "body": "A memecoin is built on a meme, joke or trend. No product or profits: attention drives price.",
       "art": "so.m5.card1"
     },
     {
@@ -17,7 +17,7 @@
       "id": "c2",
       "phase": "learn",
       "title": "Hype moves the price",
-      "body": "Memecoin prices can jump or crash in minutes on social posts. The big wins you hear about are rare. The many losers go quiet.",
+      "body": "Social posts can spike or crash prices in minutes. Big wins are rare; losers go quiet.",
       "art": "so.m5.card2"
     },
     {
@@ -25,7 +25,7 @@
       "id": "c3",
       "phase": "learn",
       "title": "Rug pulls",
-      "body": "In a rug pull, the creators sell their huge pile or pull the pool's liquidity, and the price collapses. Holders are left with tokens nobody will buy.",
+      "body": "In a rug pull, creators dump their pile or pull liquidity. Price collapses; holders can't sell.",
       "art": "so.m5.card3"
     },
     {
@@ -33,58 +33,51 @@
       "id": "c4",
       "phase": "learn",
       "title": "Most go to zero",
-      "body": "Most memecoins end up losing almost all their value. Any money in one is money you could lose completely. This is a lesson in risk, not a tip.",
+      "body": "Most memecoins lose almost all value. You could lose everything. This is risk, not a tip.",
       "art": "so.m5.card4"
     },
     {
-      "kind": "choice",
+      "kind": "match",
       "id": "q1",
       "phase": "practise",
-      "prompt": "What usually drives a memecoin's price?",
-      "choices": [
+      "prompt": "Match the memecoin facts.",
+      "explain": "Memecoins run on attention, and most fade to near zero.",
+      "pairs": [
         {
-          "id": "gov",
-          "label": "A government guarantee"
+          "left": "Memecoin",
+          "right": "A token based on a joke or trend"
         },
         {
-          "id": "profits",
-          "label": "Company profits"
+          "left": "Price driver",
+          "right": "Attention and hype"
         },
         {
-          "id": "hype",
-          "label": "Attention and hype"
+          "left": "Most memecoins",
+          "right": "Lose almost all their value"
         }
-      ],
-      "answer": "hype",
-      "explain": "Most memecoins have nothing behind them except attention, so hype moves the price."
+      ]
     },
     {
-      "kind": "choice",
+      "kind": "order",
       "id": "q2",
       "phase": "practise",
-      "prompt": "The creators pull the pool's liquidity and the price crashes. What is that called?",
-      "choices": [
-        {
-          "id": "rug",
-          "label": "A rug pull"
-        },
-        {
-          "id": "stake",
-          "label": "Staking"
-        },
-        {
-          "id": "airdrop",
-          "label": "An airdrop"
-        }
+      "prompt": "A rug pull. Put it in order.",
+      "explain": "Pulling liquidity crashes the price and strands holders.",
+      "items": [
+        "Creators pull the pool's liquidity",
+        "The price collapses",
+        "Holders can't sell their tokens"
       ],
-      "answer": "rug",
-      "explain": "Pulling liquidity or dumping a big pile on holders is a rug pull."
+      "ends": [
+        "First",
+        "Last"
+      ]
     },
     {
       "kind": "choice",
       "id": "q3",
       "phase": "practise",
-      "prompt": "A friend says: \"This memecoin can't lose.\" What's true?",
+      "prompt": "\"This memecoin can't lose.\" What's true?",
       "choices": [
         {
           "id": "safe",
@@ -92,33 +85,33 @@
         },
         {
           "id": "zero",
-          "label": "Most memecoins lose almost all their value"
+          "label": "Most lose almost all value"
         }
       ],
       "answer": "zero",
-      "explain": "Nothing is a sure thing, and memecoins are among the riskiest tokens."
+      "explain": "Nothing is sure, and memecoins are among the riskiest tokens."
     },
     {
       "kind": "choice",
       "id": "q4",
       "phase": "practise",
-      "prompt": "Why do you mostly hear about memecoin winners?",
+      "prompt": "Why do you mostly hear about winners?",
       "choices": [
         {
           "id": "none",
-          "label": "Because there are no losers"
+          "label": "There are no losers"
         },
         {
           "id": "quiet",
-          "label": "The many losers go quiet, so rare winners stand out"
+          "label": "Losers go quiet"
         },
         {
           "id": "law",
-          "label": "Losing is not allowed"
+          "label": "Losing isn't allowed"
         }
       ],
       "answer": "quiet",
-      "explain": "You only hear the success stories, which makes winning look far more common than it is."
+      "explain": "Only success stories get told, so winning looks more common."
     },
     {
       "kind": "live",

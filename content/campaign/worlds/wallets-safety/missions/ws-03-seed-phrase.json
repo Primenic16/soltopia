@@ -9,7 +9,7 @@
       "id": "c1",
       "phase": "learn",
       "title": "Your wallet's backup words",
-      "body": "When you create a wallet, it shows a seed phrase, usually 12 or 24 words. Those words can rebuild all your keys on any device.",
+      "body": "Your seed phrase, usually 12 or 24 words, rebuilds all your keys on any device.",
       "art": "ws.m3.card1"
     },
     {
@@ -17,7 +17,7 @@
       "id": "c2",
       "phase": "learn",
       "title": "Seed phrase = full control",
-      "body": "Whoever has your seed phrase controls every coin in that wallet. They don't need your phone or your password.",
+      "body": "Whoever has your seed phrase controls every coin in the wallet. No phone or password needed.",
       "art": "ws.m3.card2"
     },
     {
@@ -25,7 +25,7 @@
       "id": "c3",
       "phase": "learn",
       "title": "Never share, never type it in",
-      "body": "Never share your seed phrase with anyone. Never type it into a website, a chat or a form. No real support team will ever ask for it.",
+      "body": "Never share your seed phrase. Never type it into a website, chat or form. Real support never asks.",
       "art": "ws.m3.card3"
     },
     {
@@ -33,88 +33,86 @@
       "id": "c4",
       "phase": "learn",
       "title": "Store it offline",
-      "body": "Write it on paper or metal and keep it somewhere safe and private. Don't keep it in screenshots, notes apps, email or cloud storage.",
+      "body": "Write it on paper or metal; keep it safe and private. No screenshots, notes apps, email or cloud.",
       "art": "ws.m3.card4"
     },
     {
-      "kind": "choice",
+      "kind": "match",
       "id": "q1",
       "phase": "practise",
-      "prompt": "How long is a seed phrase, usually?",
-      "choices": [
+      "prompt": "Match each to the right fact.",
+      "explain": "12 or 24 words rebuild every key, so guard them. Support never asks.",
+      "pairs": [
         {
-          "id": "pin",
-          "label": "A 4-digit PIN"
+          "left": "Seed phrase length",
+          "right": "Usually 12 or 24 words"
         },
         {
-          "id": "words",
-          "label": "12 or 24 words"
+          "left": "Whoever has your seed phrase",
+          "right": "Controls every coin"
         },
         {
-          "id": "one",
-          "label": "One secret word"
+          "left": "Where to write it",
+          "right": "Paper or metal"
+        },
+        {
+          "left": "Real support",
+          "right": "Never asks for it"
         }
-      ],
-      "answer": "words",
-      "explain": "Most wallets use 12 or 24 words, and those words can rebuild every key."
+      ]
     },
     {
       "kind": "choice",
       "id": "q2",
       "phase": "practise",
-      "prompt": "A \"wallet support\" agent in a chat asks for your seed phrase to fix a bug. What is this?",
+      "prompt": "Chat \"support\" asks for your seed phrase to fix a bug.",
       "choices": [
         {
           "id": "scam",
-          "label": "A scam: real support never asks for it"
+          "label": "A scam: real support never asks"
         },
         {
           "id": "normal",
-          "label": "Normal: support needs it to help"
+          "label": "Normal: support needs it"
         },
         {
           "id": "fine",
-          "label": "Fine, if they seem friendly"
+          "label": "Fine, if they're friendly"
         }
       ],
       "answer": "scam",
-      "explain": "No real support team ever asks for your seed phrase. Anyone who does is trying to take your coins."
+      "explain": "No real support asks for your seed phrase. Anyone who does wants your coins."
     },
     {
-      "kind": "choice",
+      "kind": "fill",
       "id": "q3",
       "phase": "practise",
-      "prompt": "Where should your seed phrase live?",
-      "choices": [
-        {
-          "id": "screenshot",
-          "label": "A screenshot in your photos"
-        },
-        {
-          "id": "cloud",
-          "label": "A notes app that syncs to the cloud"
-        },
-        {
-          "id": "paper",
-          "label": "On paper, stored safely offline"
-        }
+      "prompt": "Fill the gap.",
+      "explain": "Offline storage keeps it from hackers. Photos, notes and cloud files can leak.",
+      "text": "Keep your seed phrase on ___, stored safely offline.",
+      "options": [
+        "paper",
+        "a screenshot",
+        "cloud notes",
+        "email"
       ],
-      "answer": "paper",
-      "explain": "Offline storage keeps it away from hackers. Photos, notes and cloud files can leak."
+      "answer": [
+        "paper"
+      ]
     },
     {
       "kind": "choice",
       "id": "q4",
       "phase": "practise",
-      "prompt": "A website says: \"Enter your seed phrase to claim your reward.\" What do you do?",
+      "prompt": "A site says: \"Enter your seed phrase to claim a reward.\"",
       "choices": [
         {
           "id": "leave",
-          "label": "Close it and never type it in"
+          "label": "Close it, never type it"
         },
         {
           "id": "enter",
-          "label": "Enter it quickly before the reward ends"
+          "label": "Enter it before it ends"
         },
         {
           "id": "half",
@@ -122,7 +120,7 @@
         }
       ],
       "answer": "leave",
-      "explain": "Never type your seed phrase into a website. Even part of it helps a thief."
+      "explain": "Never type your seed phrase into a website. Even part helps a thief."
     }
   ]
 }

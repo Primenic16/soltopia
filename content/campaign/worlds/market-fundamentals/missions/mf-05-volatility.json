@@ -9,7 +9,7 @@
       "id": "c1",
       "phase": "learn",
       "title": "What volatility means",
-      "body": "Volatility is how much and how fast a price swings. A calm coin moves a little each day. A jumpy coin can swing a lot in hours.",
+      "body": "Volatility: how much and how fast price swings. Calm coins move a little, jumpy coins a lot.",
       "art": "mf.m5.card1",
       "demo": {
         "illustration": true,
@@ -58,7 +58,7 @@
       "id": "c2",
       "phase": "learn",
       "title": "Measure it with range",
-      "body": "One simple measure is a day's range, high minus low, as a percentage of price. Average that over 14 days to see how big a typical day's swing is.",
+      "body": "One measure: high minus low, as a % of price. Average 14 days for a typical day.",
       "art": "mf.m5.card2"
     },
     {
@@ -66,7 +66,7 @@
       "id": "c3",
       "phase": "learn",
       "title": "Size changes the swing",
-      "body": "Smaller, less traded coins are usually more volatile than big ones like Bitcoin. Stablecoins aim for almost no volatility at all.",
+      "body": "Small, less traded coins usually swing more than big ones like Bitcoin. Stablecoins aim for almost none.",
       "art": "mf.m5.card3"
     },
     {
@@ -74,14 +74,14 @@
       "id": "c4",
       "phase": "learn",
       "title": "Jumpy cuts both ways",
-      "body": "High volatility means bigger rises and bigger drops. It measures risk, not a promise of profit.",
+      "body": "High volatility means bigger rises and bigger drops. It measures risk. It doesn't promise profit.",
       "art": "mf.m5.card4"
     },
     {
       "kind": "choice",
       "id": "q1",
       "phase": "practise",
-      "prompt": "Coin A's typical day swings 1%. Coin B's typical day swings 12%. Which is more volatile?",
+      "prompt": "A swings 1% a day, B swings 12%. More volatile?",
       "choices": [
         {
           "id": "a",
@@ -93,43 +93,37 @@
         },
         {
           "id": "same",
-          "label": "They're the same"
+          "label": "The same"
         }
       ],
       "answer": "b",
-      "explain": "Coin B's typical swing is far bigger, so it's more volatile."
+      "explain": "Coin B's typical swing is far bigger."
     },
     {
-      "kind": "choice",
+      "kind": "fill",
       "id": "q2",
       "phase": "practise",
-      "prompt": "Example: a day's high is 110 and its low is 90, on a price of about 100. How big was that day's swing?",
-      "choices": [
-        {
-          "id": "110",
-          "label": "110%"
-        },
-        {
-          "id": "10",
-          "label": "10%"
-        },
-        {
-          "id": "20",
-          "label": "20%"
-        }
+      "prompt": "Fill the gap.",
+      "explain": "High minus low is 20. 20 out of 100 is 20%.",
+      "text": "High 110, low 90, price about 100: a ___ range.",
+      "options": [
+        "20%",
+        "10%",
+        "110%"
       ],
-      "answer": "20",
-      "explain": "High minus low is 20. 20 out of 100 is a 20% range."
+      "answer": [
+        "20%"
+      ]
     },
     {
       "kind": "choice",
       "id": "q3",
       "phase": "practise",
-      "prompt": "Practice chart (an illustration). Is this coin calm or jumpy?",
+      "prompt": "Practice chart (an illustration). Calm or jumpy?",
       "choices": [
         {
           "id": "jumpy",
-          "label": "Jumpy: big swings every candle"
+          "label": "Jumpy: big swings"
         },
         {
           "id": "calm",
@@ -141,7 +135,7 @@
         }
       ],
       "answer": "jumpy",
-      "explain": "Every candle has a wide range from high to low. That's a volatile coin.",
+      "explain": "Every candle has a wide range: a volatile coin.",
       "chart": {
         "illustration": true,
         "candles": [
@@ -185,26 +179,20 @@
       }
     },
     {
-      "kind": "choice",
+      "kind": "order",
       "id": "q4",
       "phase": "practise",
-      "prompt": "Which is true about a very volatile coin?",
-      "choices": [
-        {
-          "id": "safer",
-          "label": "It's safer than a calm coin"
-        },
-        {
-          "id": "small",
-          "label": "Its swings are small"
-        },
-        {
-          "id": "both",
-          "label": "Its rises and its drops can both be big"
-        }
+      "prompt": "Order by usual volatility, calmest first.",
+      "explain": "Stablecoins aim for almost none; small coins usually swing most.",
+      "items": [
+        "A stablecoin",
+        "Bitcoin",
+        "A small, less traded coin"
       ],
-      "answer": "both",
-      "explain": "Volatility works both ways: big swings up also mean big swings down."
+      "ends": [
+        "Calmest",
+        "Jumpiest"
+      ]
     },
     {
       "kind": "live",

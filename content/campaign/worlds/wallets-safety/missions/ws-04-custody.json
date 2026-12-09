@@ -9,7 +9,7 @@
       "id": "c1",
       "phase": "learn",
       "title": "Custodial: someone holds the keys",
-      "body": "When you keep crypto on an exchange, the exchange holds the keys. You log in with a password, and it moves coins for you.",
+      "body": "On an exchange, the exchange holds the keys. You log in with a password; it moves coins.",
       "art": "ws.m4.card1"
     },
     {
@@ -17,7 +17,7 @@
       "id": "c2",
       "phase": "learn",
       "title": "Self-custody: you hold the keys",
-      "body": "With a self-custody wallet, only you have the keys and the seed phrase. Nobody can freeze your coins, but nobody can recover them for you either.",
+      "body": "Only you have the keys and seed phrase. Nobody can freeze your coins, or recover them for you.",
       "art": "ws.m4.card2"
     },
     {
@@ -25,7 +25,7 @@
       "id": "c3",
       "phase": "learn",
       "title": "Not your keys, not your coins",
-      "body": "If a company holds the keys, you're trusting it. If it's hacked, goes bust or stops withdrawals, you may not get your coins back.",
+      "body": "A company holding your keys means trust. A hack, bust or withdrawal freeze can cost your coins.",
       "art": "ws.m4.card3"
     },
     {
@@ -33,30 +33,29 @@
       "id": "c4",
       "phase": "learn",
       "title": "Pick your trade-off",
-      "body": "Custodial is easier and can reset a lost password. Self-custody gives full control and full responsibility. Hardware wallets keep self-custody keys offline.",
+      "body": "Custodial: easier, can reset passwords. Self-custody: full control, full responsibility. Hardware wallets keep keys offline.",
       "art": "ws.m4.card4"
     },
     {
-      "kind": "choice",
+      "kind": "match",
       "id": "q1",
       "phase": "practise",
-      "prompt": "Your coins sit in an exchange account. Who holds the keys?",
-      "choices": [
+      "prompt": "Match each to who holds the keys.",
+      "explain": "Exchanges hold keys for you. Self-custody keys are yours; hardware keeps them offline.",
+      "pairs": [
         {
-          "id": "you",
-          "label": "You do"
+          "left": "Custodial (exchange)",
+          "right": "The exchange holds the keys"
         },
         {
-          "id": "solana",
-          "label": "The Solana network"
+          "left": "Self-custody",
+          "right": "You hold the keys and seed phrase"
         },
         {
-          "id": "exchange",
-          "label": "The exchange"
+          "left": "Hardware wallet",
+          "right": "Keeps self-custody keys offline"
         }
-      ],
-      "answer": "exchange",
-      "explain": "That's custodial: the exchange holds the keys and you trust it to move coins for you."
+      ]
     },
     {
       "kind": "choice",
@@ -66,25 +65,25 @@
       "choices": [
         {
           "id": "free",
-          "label": "Coins without keys are free to take"
+          "label": "Keyless coins are free to take"
         },
         {
           "id": "trust",
-          "label": "If someone else holds the keys, you rely on them to get your coins"
+          "label": "Others hold keys, so you rely on them"
         },
         {
           "id": "lost",
-          "label": "Keys don't matter at all"
+          "label": "Keys don't matter"
         }
       ],
       "answer": "trust",
-      "explain": "When a company holds the keys, a hack, collapse or freeze can stop you reaching your coins."
+      "explain": "If a company holds your keys, a hack or freeze can block your coins."
     },
     {
       "kind": "choice",
       "id": "q3",
       "phase": "practise",
-      "prompt": "You lose the seed phrase of your self-custody wallet. Who can restore it?",
+      "prompt": "You lose your self-custody seed phrase. Who can restore it?",
       "choices": [
         {
           "id": "nobody",
@@ -92,7 +91,7 @@
         },
         {
           "id": "support",
-          "label": "The exchange's support team"
+          "label": "Exchange support"
         },
         {
           "id": "chain",
@@ -100,29 +99,23 @@
         }
       ],
       "answer": "nobody",
-      "explain": "Self-custody means full responsibility: there's no one to reset it for you."
+      "explain": "Self-custody means full responsibility: nobody can reset it for you."
     },
     {
-      "kind": "choice",
+      "kind": "fill",
       "id": "q4",
       "phase": "practise",
-      "prompt": "Which keeps self-custody keys offline?",
-      "choices": [
-        {
-          "id": "exchange",
-          "label": "An exchange account"
-        },
-        {
-          "id": "hardware",
-          "label": "A hardware wallet"
-        },
-        {
-          "id": "bookmark",
-          "label": "A browser bookmark"
-        }
+      "prompt": "Fill the gap.",
+      "explain": "A custodial account can reset a lost password. Self-custody can't.",
+      "text": "Custodial is easier: it can reset a lost ___.",
+      "options": [
+        "password",
+        "seed phrase",
+        "blockchain"
       ],
-      "answer": "hardware",
-      "explain": "A hardware wallet stores the keys on a device that stays off the internet."
+      "answer": [
+        "password"
+      ]
     },
     {
       "kind": "live",

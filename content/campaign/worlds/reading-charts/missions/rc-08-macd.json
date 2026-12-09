@@ -9,7 +9,7 @@
       "id": "c1",
       "phase": "learn",
       "title": "Two averages",
-      "body": "MACD, short for Moving Average Convergence Divergence, starts with a fast average of price, usually 12 periods, and a slow one, usually 26 periods.",
+      "body": "MACD (Moving Average Convergence Divergence) uses a fast average, usually 12 periods, and a slow one, usually 26.",
       "art": "rc.m8.card1"
     },
     {
@@ -17,7 +17,7 @@
       "id": "c2",
       "phase": "learn",
       "title": "The gap is the line",
-      "body": "The MACD line is the fast average minus the slow one. Above zero, recent prices sit above the longer average. Below zero, the opposite.",
+      "body": "MACD line = fast minus slow. Above zero, recent prices are above the longer average; below, under it.",
       "art": "rc.m8.card2"
     },
     {
@@ -25,7 +25,7 @@
       "id": "c3",
       "phase": "learn",
       "title": "Signal line and bars",
-      "body": "A signal line, an average of the MACD line itself, is drawn on top. Bars show the gap between the two lines growing or shrinking.",
+      "body": "Signal line: an average of the MACD line, drawn on top. Bars show their gap growing or shrinking.",
       "art": "rc.m8.card3"
     },
     {
@@ -33,7 +33,7 @@
       "id": "c4",
       "phase": "learn",
       "title": "Late by design",
-      "body": "MACD is built from averages, so it reacts after price moves. In sideways markets its lines cross back and forth. It describes; it doesn't predict.",
+      "body": "Made of averages, MACD reacts after price. In sideways markets its lines keep crossing. It doesn't predict.",
       "art": "rc.m8.card4",
       "demo": {
         "illustration": true,
@@ -78,70 +78,67 @@
       }
     },
     {
-      "kind": "choice",
+      "kind": "fill",
       "id": "q1",
       "phase": "practise",
-      "prompt": "The fast average is 105 and the slow average is 100. What is the MACD line?",
-      "choices": [
-        {
-          "id": "minus5",
-          "label": "-5"
-        },
-        {
-          "id": "205",
-          "label": "205"
-        },
-        {
-          "id": "plus5",
-          "label": "+5"
-        }
+      "prompt": "Fill the gap.",
+      "explain": "Fast minus slow: 105 - 100 = +5.",
+      "text": "Fast average 105, slow average 100. The MACD line is ___.",
+      "options": [
+        "+5",
+        "-5",
+        "205"
       ],
-      "answer": "plus5",
-      "explain": "Fast minus slow: 105 - 100 = +5."
+      "answer": [
+        "+5"
+      ]
     },
     {
-      "kind": "choice",
+      "kind": "match",
       "id": "q2",
       "phase": "practise",
-      "prompt": "The MACD line is below zero. What does that mean?",
-      "choices": [
+      "prompt": "Match each MACD part to its meaning.",
+      "explain": "MACD is built entirely from averages.",
+      "pairs": [
         {
-          "id": "fast",
-          "label": "The fast average is below the slow one"
+          "left": "MACD line",
+          "right": "Fast average minus slow"
         },
         {
-          "id": "crash",
-          "label": "Price is about to crash"
+          "left": "Signal line",
+          "right": "Average of the MACD line"
         },
         {
-          "id": "broken",
-          "label": "The coin has no buyers"
+          "left": "Bars",
+          "right": "Gap between the two lines"
+        },
+        {
+          "left": "Below zero",
+          "right": "Fast average under the slow one"
         }
-      ],
-      "answer": "fast",
-      "explain": "Below zero just means recent prices sit under the longer average."
+      ]
     },
     {
       "kind": "choice",
       "id": "q3",
       "phase": "practise",
-      "prompt": "Practice chart (an illustration). In a choppy sideways market like this, what tends to happen to MACD crossings?",
+      "prompt": "Practice chart: in a choppy sideways market, MACD crossings...",
       "choices": [
         {
           "id": "perfect",
-          "label": "They become very reliable"
+          "label": "Become very reliable"
         },
         {
           "id": "flip",
-          "label": "They flip back and forth often"
+          "label": "Flip back and forth often"
         },
         {
           "id": "vanish",
-          "label": "They disappear"
+          "label": "Disappear"
         }
       ],
       "answer": "flip",
-      "explain": "With no trend, the averages keep crossing, so crossings mean little here.",
+      "explain": "With no trend, the averages keep crossing, so crossings mean little.",
       "chart": {
         "illustration": true,
         "candles": [
@@ -192,7 +189,7 @@
       "choices": [
         {
           "id": "averages",
-          "label": "It's built from averages of past prices"
+          "label": "It's built from past averages"
         },
         {
           "id": "delay",

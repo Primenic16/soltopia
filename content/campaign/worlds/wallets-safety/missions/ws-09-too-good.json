@@ -9,7 +9,7 @@
       "id": "c1",
       "phase": "learn",
       "title": "No guaranteed returns",
-      "body": "Crypto prices swing up and down. Anyone promising guaranteed or huge fixed returns, like \"double your money in a week\", is lying or doesn't understand the risk.",
+      "body": "Prices swing. Anyone promising guaranteed returns, like \"double your money in a week\", is lying or misjudging risk.",
       "art": "ws.m9.card1"
     },
     {
@@ -17,7 +17,7 @@
       "id": "c2",
       "phase": "learn",
       "title": "What a rug pull is",
-      "body": "In a rug pull, a team launches a token, attracts buyers, then takes the money and vanishes. Warning signs: an anonymous team, and liquidity that isn't locked, so they can pull it out anytime.",
+      "body": "A team launches a token, then takes the money and vanishes. Warning signs: anonymous team, unlocked liquidity.",
       "art": "ws.m9.card2"
     },
     {
@@ -25,7 +25,7 @@
       "id": "c3",
       "phase": "learn",
       "title": "Pump and dump",
-      "body": "A group hypes a tiny coin so its price and volume spike suddenly, then sells to the late buyers. A sudden volume spike on a tiny coin is a warning sign.",
+      "body": "A group hypes a tiny coin, then dumps on late buyers. A sudden volume spike is a warning.",
       "art": "ws.m9.card3"
     },
     {
@@ -33,14 +33,14 @@
       "id": "c4",
       "phase": "learn",
       "title": "Pressure is a red flag",
-      "body": "\"Buy now before it's too late!\" is a pressure tactic. Honest projects don't need you to rush. If you feel rushed, slow down.",
+      "body": "\"Buy now before it's too late!\" is pressure. Honest projects don't rush you. Feel rushed? Slow down.",
       "art": "ws.m9.card4"
     },
     {
       "kind": "choice",
       "id": "q1",
       "phase": "practise",
-      "prompt": "A project promises 5% a day, guaranteed. What's the right reaction?",
+      "prompt": "A project promises 5% a day, guaranteed. Your reaction?",
       "choices": [
         {
           "id": "great",
@@ -52,73 +52,64 @@
         },
         {
           "id": "flag",
-          "label": "A red flag: nobody can guarantee returns"
+          "label": "Red flag: nobody can guarantee returns"
         }
       ],
       "answer": "flag",
-      "explain": "Prices swing both ways, so guaranteed returns are a sign of a scam."
+      "explain": "Prices swing both ways, so guaranteed returns are a scam sign."
     },
     {
-      "kind": "choice",
+      "kind": "match",
       "id": "q2",
       "phase": "practise",
-      "prompt": "Rug or legit? Anonymous team, liquidity not locked, promises of 100x.",
-      "choices": [
+      "prompt": "Match each sign to its warning.",
+      "explain": "Unlocked liquidity, hype spikes and rushing you are all red flags.",
+      "pairs": [
         {
-          "id": "rug",
-          "label": "Strong rug pull warning signs"
+          "left": "Anonymous team, liquidity not locked",
+          "right": "Rug pull warning signs"
         },
         {
-          "id": "legit",
-          "label": "Looks legit"
+          "left": "Tiny coin's volume jumps 50x amid hype",
+          "right": "Possible pump and dump"
         },
         {
-          "id": "chain",
-          "label": "Can't be a scam, it's on a blockchain"
+          "left": "\"Buy in 10 minutes or miss out!\"",
+          "right": "Pressure tactic"
         }
-      ],
-      "answer": "rug",
-      "explain": "An anonymous team plus unlocked liquidity means they could take the money and vanish."
+      ]
     },
     {
-      "kind": "choice",
+      "kind": "order",
       "id": "q3",
       "phase": "practise",
-      "prompt": "Rug or legit? A tiny coin's volume jumps 50 times in an hour while group chats hype it.",
-      "choices": [
-        {
-          "id": "winner",
-          "label": "A sure winner"
-        },
-        {
-          "id": "pump",
-          "label": "A possible pump and dump"
-        },
-        {
-          "id": "stable",
-          "label": "A sign it's a stablecoin"
-        }
+      "prompt": "Put a rug pull in order.",
+      "explain": "A rug pull ends with the team taking the money and vanishing.",
+      "items": [
+        "A team launches a token",
+        "Buyers come in",
+        "The team takes the money and vanishes"
       ],
-      "answer": "pump",
-      "explain": "A sudden volume spike on a tiny coin, plus hype, is a pump-and-dump warning sign."
+      "ends": [
+        "First",
+        "Last"
+      ]
     },
     {
-      "kind": "choice",
+      "kind": "fill",
       "id": "q4",
       "phase": "practise",
-      "prompt": "Rug or legit? A channel says: \"Buy in the next 10 minutes or miss out forever!\"",
-      "choices": [
-        {
-          "id": "good",
-          "label": "A sign it's a good project"
-        },
-        {
-          "id": "pressure",
-          "label": "A pressure tactic: a red flag"
-        }
+      "prompt": "Fill the gap.",
+      "explain": "Rushing you is a pressure tactic. Honest projects don't need it.",
+      "text": "If you feel ___, slow down.",
+      "options": [
+        "rushed",
+        "calm",
+        "bored"
       ],
-      "answer": "pressure",
-      "explain": "Rushing you is a pressure tactic. Honest projects don't need it."
+      "answer": [
+        "rushed"
+      ]
     },
     {
       "kind": "live",

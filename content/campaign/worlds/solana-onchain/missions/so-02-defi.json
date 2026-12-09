@@ -9,7 +9,7 @@
       "id": "c1",
       "phase": "learn",
       "title": "Finance without a bank",
-      "body": "DeFi means decentralised finance: lending, borrowing and swapping done by smart contracts on a blockchain, not by a bank.",
+      "body": "DeFi is decentralised finance: lending, borrowing and swapping by smart contracts, not banks.",
       "art": "so.m2.card1"
     },
     {
@@ -17,7 +17,7 @@
       "id": "c2",
       "phase": "learn",
       "title": "Smart contracts do the work",
-      "body": "A smart contract is a program on the chain that follows its code automatically. It's open all day, every day, and anyone with a wallet can use it.",
+      "body": "A smart contract is a program on the chain. It runs automatically, all day, for any wallet.",
       "art": "so.m2.card2"
     },
     {
@@ -25,7 +25,7 @@
       "id": "c3",
       "phase": "learn",
       "title": "Lending and borrowing",
-      "body": "Lenders put tokens into a pool and may earn interest. Borrowers lock up collateral worth more than their loan. If the collateral's price falls too far, it can be sold off to repay the loan.",
+      "body": "Lenders pool tokens and may earn interest. Borrowers lock bigger collateral; if it falls too far, it's sold.",
       "art": "so.m2.card3"
     },
     {
@@ -33,58 +33,47 @@
       "id": "c4",
       "phase": "learn",
       "title": "Code can fail",
-      "body": "If a smart contract has a bug, attackers can drain it, and there's usually no bank to refund you. Audits help, but they aren't a guarantee.",
+      "body": "A buggy contract can be drained, usually with no refund. Audits help but guarantee nothing.",
       "art": "so.m2.card4"
     },
     {
-      "kind": "choice",
+      "kind": "fill",
       "id": "q1",
       "phase": "practise",
-      "prompt": "Who runs a DeFi lending app?",
-      "choices": [
-        {
-          "id": "manager",
-          "label": "A bank manager"
-        },
-        {
-          "id": "gov",
-          "label": "The government"
-        },
-        {
-          "id": "contracts",
-          "label": "Smart contracts on a blockchain"
-        }
+      "prompt": "Who runs DeFi?",
+      "explain": "DeFi swaps the bank for programs that follow their code.",
+      "text": "A DeFi lending app is run by ___ on a blockchain.",
+      "options": [
+        "smart contracts",
+        "a bank manager",
+        "the government"
       ],
-      "answer": "contracts",
-      "explain": "DeFi replaces the bank with programs on the chain that follow their code."
+      "answer": [
+        "smart contracts"
+      ]
     },
     {
-      "kind": "choice",
+      "kind": "order",
       "id": "q2",
       "phase": "practise",
-      "prompt": "Why does a DeFi borrower lock up collateral?",
-      "choices": [
-        {
-          "id": "gift",
-          "label": "As a gift to the app"
-        },
-        {
-          "id": "back",
-          "label": "To back the loan in case it isn't repaid"
-        },
-        {
-          "id": "nft",
-          "label": "To get a free NFT"
-        }
+      "prompt": "A loan's collateral falls. Put it in order.",
+      "explain": "Collateral protects lenders: if it drops too far, it's sold to repay.",
+      "items": [
+        "Borrower locks up collateral",
+        "Collateral's price falls too far",
+        "Collateral is sold off",
+        "The loan is repaid"
       ],
-      "answer": "back",
-      "explain": "Collateral protects lenders: if its value drops too far, it's sold off to repay the loan."
+      "ends": [
+        "First",
+        "Last"
+      ]
     },
     {
       "kind": "choice",
       "id": "q3",
       "phase": "practise",
-      "prompt": "A DeFi app is drained through a code bug. Who refunds you?",
+      "prompt": "A bug drains a DeFi app. Who refunds you?",
       "choices": [
         {
           "id": "nobody",
@@ -100,25 +89,25 @@
         }
       ],
       "answer": "nobody",
-      "explain": "There's no bank behind DeFi, so losses from a bug usually aren't refunded."
+      "explain": "No bank stands behind DeFi, so bug losses usually aren't refunded."
     },
     {
       "kind": "choice",
       "id": "q4",
       "phase": "practise",
-      "prompt": "An app says: \"Audited, so 100% safe.\" Is that right?",
+      "prompt": "\"Audited, so 100% safe.\" True?",
       "choices": [
         {
           "id": "yes",
-          "label": "Yes, an audit means no bugs"
+          "label": "Yes, no bugs"
         },
         {
           "id": "no",
-          "label": "No: audits help but aren't a guarantee"
+          "label": "No, audits aren't a guarantee"
         }
       ],
       "answer": "no",
-      "explain": "Audits lower the risk of bugs, but audited contracts have still been hacked."
+      "explain": "Audits lower bug risk, but audited contracts have still been hacked."
     },
     {
       "kind": "live",

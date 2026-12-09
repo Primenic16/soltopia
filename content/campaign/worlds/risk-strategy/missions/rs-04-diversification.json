@@ -9,7 +9,7 @@
       "id": "c1",
       "phase": "learn",
       "title": "Not all eggs in one basket",
-      "body": "Diversification means spreading money across different things, so one bad result doesn't sink everything.",
+      "body": "Diversification means spreading money across different things, so one bad result can't sink everything.",
       "art": "rs.m4.card1"
     },
     {
@@ -17,7 +17,7 @@
       "id": "c2",
       "phase": "learn",
       "title": "It only helps if they differ",
-      "body": "Spreading only helps when things don't all move the same way. Ten things that rise and fall together act like one.",
+      "body": "Spreading helps only if things move differently. Ten that move together act like one.",
       "art": "rs.m4.card2"
     },
     {
@@ -25,7 +25,7 @@
       "id": "c3",
       "phase": "learn",
       "title": "Crypto often moves together",
-      "body": "Many coins tend to follow Bitcoin's lead. On a bad day for the crypto market, most coins often fall at the same time.",
+      "body": "Many coins follow Bitcoin. On bad crypto days, most coins often fall together.",
       "art": "rs.m4.card3"
     },
     {
@@ -33,7 +33,7 @@
       "id": "c4",
       "phase": "learn",
       "title": "Many coins isn't safety",
-      "body": "Holding five coins can feel safe, but if they all drop together you lose on all five. Diversification reduces risk; it never removes it.",
+      "body": "If five coins drop together, you lose on all five. Diversifying reduces risk; it never removes it.",
       "art": "rs.m4.card4"
     },
     {
@@ -44,11 +44,11 @@
       "choices": [
         {
           "id": "one",
-          "label": "Putting everything in one coin"
+          "label": "Everything in one coin"
         },
         {
           "id": "spread",
-          "label": "Spreading money across different things"
+          "label": "Spreading money across things"
         },
         {
           "id": "often",
@@ -56,31 +56,34 @@
         }
       ],
       "answer": "spread",
-      "explain": "Diversification is spreading money so one bad result doesn't sink everything."
+      "explain": "Spreading money means one bad result can't sink everything."
     },
     {
-      "kind": "choice",
+      "kind": "match",
       "id": "q2",
       "phase": "practise",
-      "prompt": "You hold 10 coins that all move with Bitcoin. How diversified are you?",
-      "choices": [
+      "prompt": "Match each pair.",
+      "explain": "Coins moving together act like one, so spreading helps less.",
+      "pairs": [
         {
-          "id": "little",
-          "label": "Not much: they act like one"
+          "left": "10 coins that move with Bitcoin",
+          "right": "They act like one"
         },
         {
-          "id": "very",
-          "label": "Very: it's 10 coins"
+          "left": "A bad day for crypto",
+          "right": "Most coins fall together"
+        },
+        {
+          "left": "Diversification",
+          "right": "Spreading money across things"
         }
-      ],
-      "answer": "little",
-      "explain": "Spreading only helps when things move differently. Ten coins moving together behave like one."
+      ]
     },
     {
       "kind": "choice",
       "id": "q3",
       "phase": "practise",
-      "prompt": "On a bad day for the whole crypto market, what often happens?",
+      "prompt": "A bad day for the whole crypto market. What often happens?",
       "choices": [
         {
           "id": "random",
@@ -96,29 +99,23 @@
         }
       ],
       "answer": "together",
-      "explain": "Many coins follow Bitcoin, so they often fall at the same time."
+      "explain": "Many coins follow Bitcoin, so they often fall at once."
     },
     {
-      "kind": "choice",
+      "kind": "fill",
       "id": "q4",
       "phase": "practise",
-      "prompt": "Diversification...",
-      "choices": [
-        {
-          "id": "reduces",
-          "label": "Reduces risk but never removes it"
-        },
-        {
-          "id": "removes",
-          "label": "Removes all risk"
-        },
-        {
-          "id": "profit",
-          "label": "Guarantees a profit"
-        }
+      "prompt": "Fill the gap.",
+      "explain": "Spreading money lowers risk; nothing makes it disappear.",
+      "text": "Diversification ___ risk, but it never ___ it.",
+      "options": [
+        "reduces",
+        "removes"
       ],
-      "answer": "reduces",
-      "explain": "Spreading money lowers risk; nothing makes it disappear."
+      "answer": [
+        "reduces",
+        "removes"
+      ]
     },
     {
       "kind": "live",

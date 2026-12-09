@@ -9,7 +9,7 @@
       "id": "c1",
       "phase": "learn",
       "title": "Coins",
-      "body": "A coin is the native money of its own blockchain: BTC on Bitcoin, ETH on Ethereum, SOL on Solana.",
+      "body": "A coin is a blockchain's own money: BTC on Bitcoin, ETH on Ethereum, SOL on Solana.",
       "art": "cb.m8.card1"
     },
     {
@@ -17,7 +17,7 @@
       "id": "c2",
       "phase": "learn",
       "title": "Tokens",
-      "body": "A token lives on someone else's blockchain. Thousands of tokens run on Ethereum and Solana, made with smart contracts.",
+      "body": "A token lives on someone else's blockchain. Thousands run on Ethereum and Solana, via smart contracts.",
       "art": "cb.m8.card2"
     },
     {
@@ -25,7 +25,7 @@
       "id": "c3",
       "phase": "learn",
       "title": "Stablecoins",
-      "body": "A stablecoin is a token built to stay at a fixed price, usually $1. USDC and USDT are the biggest. They're backed by reserves like dollars.",
+      "body": "Tokens built to hold a fixed price, usually $1, backed by reserves like dollars. Biggest: USDC, USDT.",
       "art": "cb.m8.card3"
     },
     {
@@ -33,30 +33,29 @@
       "id": "c4",
       "phase": "learn",
       "title": "Stable isn't risk-free",
-      "body": "A stablecoin depends on its issuer really holding the reserves. If trust breaks, it can slip below $1.",
+      "body": "It relies on the issuer really holding reserves. If trust breaks, it can slip below $1.",
       "art": "cb.m8.card4"
     },
     {
-      "kind": "choice",
+      "kind": "match",
       "id": "q1",
       "phase": "practise",
-      "prompt": "SOL on Solana is a...",
-      "choices": [
+      "prompt": "Match each coin to its own blockchain.",
+      "explain": "A coin is native money of its own chain.",
+      "pairs": [
         {
-          "id": "token",
-          "label": "Token on another chain"
+          "left": "BTC",
+          "right": "Bitcoin"
         },
         {
-          "id": "stable",
-          "label": "Stablecoin"
+          "left": "ETH",
+          "right": "Ethereum"
         },
         {
-          "id": "coin",
-          "label": "Coin: the chain's own money"
+          "left": "SOL",
+          "right": "Solana"
         }
-      ],
-      "answer": "coin",
-      "explain": "SOL is native to Solana, so it's a coin."
+      ]
     },
     {
       "kind": "choice",
@@ -66,7 +65,7 @@
       "choices": [
         {
           "id": "peg",
-          "label": "Stay at a fixed price, usually $1"
+          "label": "Stay at a fixed price"
         },
         {
           "id": "grow",
@@ -74,39 +73,36 @@
         },
         {
           "id": "vanish",
-          "label": "Disappear after a year"
+          "label": "Vanish after a year"
         }
       ],
       "answer": "peg",
-      "explain": "Stablecoins aim to hold a steady price."
+      "explain": "Stablecoins aim to hold a steady price, usually $1."
     },
     {
-      "kind": "choice",
+      "kind": "fill",
       "id": "q3",
       "phase": "practise",
-      "prompt": "USDC runs on Ethereum and Solana. Is it a coin or a token?",
-      "choices": [
-        {
-          "id": "coin",
-          "label": "A coin"
-        },
-        {
-          "id": "token",
-          "label": "A token"
-        }
+      "prompt": "Fill the gap.",
+      "explain": "It lives on other chains, so it's a token.",
+      "text": "USDC runs on Ethereum and Solana, so it's a ___.",
+      "options": [
+        "coin",
+        "token"
       ],
-      "answer": "token",
-      "explain": "It lives on other chains, so it's a token."
+      "answer": [
+        "token"
+      ]
     },
     {
       "kind": "choice",
       "id": "q4",
       "phase": "practise",
-      "prompt": "Can a stablecoin ever lose its $1 price?",
+      "prompt": "Can a stablecoin lose its $1 price?",
       "choices": [
         {
           "id": "yes",
-          "label": "Yes, if trust in its reserves breaks"
+          "label": "Yes, if trust breaks"
         },
         {
           "id": "never",

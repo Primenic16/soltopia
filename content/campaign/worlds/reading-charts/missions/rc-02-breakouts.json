@@ -9,7 +9,7 @@
       "id": "c1",
       "phase": "learn",
       "title": "The breakout",
-      "body": "A breakout is when price closes beyond support or resistance after a range. It shows the range has ended, at least for now.",
+      "body": "A breakout: price closes beyond support or resistance after a range. The range has ended, for now.",
       "art": "rc.m2.card1",
       "demo": {
         "illustration": true,
@@ -58,7 +58,7 @@
       "id": "c2",
       "phase": "learn",
       "title": "The fakeout",
-      "body": "Sometimes price pokes past a level, then falls straight back inside. That is a fakeout, also called a false breakout.",
+      "body": "Price pokes past a level, then falls straight back inside. That's a fakeout, or false breakout.",
       "art": "rc.m2.card2",
       "demo": {
         "illustration": true,
@@ -107,7 +107,7 @@
       "id": "c3",
       "phase": "learn",
       "title": "Closes beat wicks",
-      "body": "A wick above resistance that closes back inside is weak evidence. A full close above the level says more, which is why many readers wait for the close.",
+      "body": "A wick past the level that closes back inside is weak. A full close says more.",
       "art": "rc.m2.card3"
     },
     {
@@ -115,14 +115,14 @@
       "id": "c4",
       "phase": "learn",
       "title": "Volume, then patience",
-      "body": "A breakout on high trading volume shows many people took part. Even then it can fail. A breakout describes what happened, not what comes next.",
+      "body": "High volume means many people took part. It can still fail. It describes the past, not what's next.",
       "art": "rc.m2.card4"
     },
     {
       "kind": "chart-pick",
       "id": "q1",
       "phase": "practise",
-      "prompt": "Practice chart (an illustration). Price ranged under 110. Tap the first candle that closed above 110.",
+      "prompt": "Practice chart: tap the first candle that closed above 110.",
       "chart": {
         "illustration": true,
         "candles": [
@@ -165,13 +165,13 @@
         ]
       },
       "answer": 4,
-      "explain": "The fifth candle closed at 114, above the 110 ceiling. The earlier candles touched 110 at most, then closed below it."
+      "explain": "The fifth candle closed at 114; earlier ones closed below 110."
     },
     {
       "kind": "choice",
       "id": "q2",
       "phase": "practise",
-      "prompt": "Practice chart (an illustration). The ringed candle went up to 113, then closed at 107, back under 110. What is it?",
+      "prompt": "Practice chart: the ringed candle hit 113, then closed at 107. What is it?",
       "choices": [
         {
           "id": "breakout",
@@ -187,7 +187,7 @@
         }
       ],
       "answer": "fakeout",
-      "explain": "It poked above the level but closed back inside the range, the classic fakeout shape.",
+      "explain": "It poked above 110 but closed back inside: a classic fakeout.",
       "chart": {
         "illustration": true,
         "candles": [
@@ -226,44 +226,41 @@
       }
     },
     {
-      "kind": "choice",
+      "kind": "fill",
       "id": "q3",
       "phase": "practise",
-      "prompt": "Which is stronger evidence of a breakout above resistance?",
-      "choices": [
-        {
-          "id": "wick",
-          "label": "A wick above it that closes back inside"
-        },
-        {
-          "id": "close",
-          "label": "A full close above it"
-        }
+      "prompt": "Fill the gap.",
+      "explain": "A close shows price held there; a wick alone was rejected.",
+      "text": "Stronger breakout evidence: a full ___ above resistance.",
+      "options": [
+        "close",
+        "wick",
+        "poke"
       ],
-      "answer": "close",
-      "explain": "A close above the level shows price held there for the whole period. A wick alone was rejected."
+      "answer": [
+        "close"
+      ]
     },
     {
-      "kind": "choice",
+      "kind": "match",
       "id": "q4",
       "phase": "practise",
-      "prompt": "A breakout happened on very high volume. What does that tell you?",
-      "choices": [
+      "prompt": "Match each term to its meaning.",
+      "explain": "Breakouts close beyond a level; fakeouts fall back inside.",
+      "pairs": [
         {
-          "id": "rise",
-          "label": "Price will keep rising"
+          "left": "Breakout",
+          "right": "Price closes beyond a level after a range"
         },
         {
-          "id": "safe",
-          "label": "It can't turn into a fakeout"
+          "left": "Fakeout",
+          "right": "Price pokes past a level, then falls back inside"
         },
         {
-          "id": "many",
-          "label": "Many people took part, but it can still fail"
+          "left": "High volume",
+          "right": "Many people took part"
         }
-      ],
-      "answer": "many",
-      "explain": "Volume adds weight to what happened. It says nothing certain about what happens next."
+      ]
     },
     {
       "kind": "live",

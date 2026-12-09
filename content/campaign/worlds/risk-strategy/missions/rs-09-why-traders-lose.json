@@ -9,7 +9,7 @@
       "id": "c1",
       "phase": "learn",
       "title": "Fees add up",
-      "body": "Every trade has costs. Example: a $1,000 account pays $2 per trade and makes 100 trades. That's $200 in fees, 20% of the account, before any wins or losses.",
+      "body": "Every trade costs. $2 per trade × 100 trades = $200: 20% of a $1,000 account.",
       "art": "rs.m9.card1"
     },
     {
@@ -17,7 +17,7 @@
       "id": "c2",
       "phase": "learn",
       "title": "Overtrading and no plan",
-      "body": "Trading too often, sometimes just out of boredom, piles up fees and mistakes. Trading without written rules turns every decision into a guess.",
+      "body": "Overtrading, even from boredom, piles up fees and mistakes. Without written rules, each decision is a guess.",
       "art": "rs.m9.card2"
     },
     {
@@ -25,7 +25,7 @@
       "id": "c3",
       "phase": "learn",
       "title": "Leverage and emotions",
-      "body": "Leverage turns small moves into big losses. Fear, greed and revenge trading push people to break their own rules.",
+      "body": "Leverage turns small moves into big losses. Fear, greed and revenge trading break people's rules.",
       "art": "rs.m9.card3"
     },
     {
@@ -33,52 +33,45 @@
       "id": "c4",
       "phase": "learn",
       "title": "The odds are tough",
-      "body": "Studies of frequent traders often find that most of them lose money over time. Knowing why is the first step to protecting yourself.",
+      "body": "Studies often find most frequent traders lose money over time. Knowing why helps protect you.",
       "art": "rs.m9.card4"
     },
     {
-      "kind": "choice",
+      "kind": "fill",
       "id": "q1",
       "phase": "practise",
-      "prompt": "Example: you pay $3 per trade and make 50 trades. How much do you pay in fees?",
-      "choices": [
-        {
-          "id": "53",
-          "label": "$53"
-        },
-        {
-          "id": "150",
-          "label": "$150"
-        },
-        {
-          "id": "15",
-          "label": "$15"
-        }
+      "prompt": "Fill the gap.",
+      "explain": "$3 × 50 = $150.",
+      "text": "$3 per trade × 50 trades = ___ in fees.",
+      "options": [
+        "$53",
+        "$150",
+        "$15"
       ],
-      "answer": "150",
-      "explain": "$3 × 50 = $150."
+      "answer": [
+        "$150"
+      ]
     },
     {
-      "kind": "choice",
+      "kind": "match",
       "id": "q2",
       "phase": "practise",
-      "prompt": "Which habit piles up fees and mistakes fastest?",
-      "choices": [
+      "prompt": "Match each pair.",
+      "explain": "More trades mean more fees and more chances for mistakes.",
+      "pairs": [
         {
-          "id": "journal",
-          "label": "Keeping a journal"
+          "left": "Overtrading",
+          "right": "Piles up fees and mistakes"
         },
         {
-          "id": "rules",
-          "label": "Having written rules"
+          "left": "No written rules",
+          "right": "Every decision is a guess"
         },
         {
-          "id": "over",
-          "label": "Overtrading"
+          "left": "Leverage",
+          "right": "Small moves become big losses"
         }
-      ],
-      "answer": "over",
-      "explain": "More trades mean more fees and more chances to make mistakes."
+      ]
     },
     {
       "kind": "choice",
@@ -104,13 +97,13 @@
         }
       ],
       "answer": "plan",
-      "explain": "Fees, leverage and emotions cost traders money. A written plan helps protect against them."
+      "explain": "Fees, leverage and emotions cost money; a written plan protects."
     },
     {
       "kind": "choice",
       "id": "q4",
       "phase": "practise",
-      "prompt": "Example: a $500 account pays $50 in fees in a month. What share of the account is that?",
+      "prompt": "$500 account pays $50 in monthly fees. What share?",
       "choices": [
         {
           "id": "5",

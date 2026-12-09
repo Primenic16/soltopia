@@ -9,7 +9,7 @@
       "id": "c1",
       "phase": "learn",
       "title": "Phishing: fake look-alikes",
-      "body": "Scammers copy real websites and apps with tiny changes to the address. Use bookmarks or type known addresses yourself. Don't trust links in messages or ads.",
+      "body": "Copycat sites and apps tweak the address slightly. Use bookmarks or type it. Skip message and ad links.",
       "art": "ws.m8.card1"
     },
     {
@@ -17,7 +17,7 @@
       "id": "c2",
       "phase": "learn",
       "title": "Fake support",
-      "body": "Scammers pose as support in DMs, comments and chats. Real support doesn't message you first and never asks for your seed phrase or private key.",
+      "body": "Fakes lurk in DMs, comments, chats. Real support never DMs first or asks for seed phrases or keys.",
       "art": "ws.m8.card2"
     },
     {
@@ -25,7 +25,7 @@
       "id": "c3",
       "phase": "learn",
       "title": "Giveaways that take",
-      "body": "\"Send 1 SOL, get 2 back\" is always a scam. Fake celebrity and project giveaways simply keep whatever you send.",
+      "body": "\"Send 1 SOL, get 2 back\" is always a scam. Fake celebrity or project giveaways keep it all.",
       "art": "ws.m8.card3"
     },
     {
@@ -33,36 +33,39 @@
       "id": "c4",
       "phase": "learn",
       "title": "Read before you sign",
-      "body": "Connecting your wallet to a site is one step. Signing is another: a bad approval can let a site drain your tokens. Only sign on sites you trust.",
+      "body": "Connecting isn't signing. A bad approval can let a site drain your tokens. Only sign on trusted sites.",
       "art": "ws.m8.card4"
     },
     {
-      "kind": "choice",
+      "kind": "match",
       "id": "q1",
       "phase": "practise",
-      "prompt": "A \"support\" account messages you first, offering to fix your wallet. What's most likely?",
-      "choices": [
+      "prompt": "Match each red flag to the scam.",
+      "explain": "Each is a classic trick: phishing, fake support, fake giveaway, bad approval.",
+      "pairs": [
         {
-          "id": "help",
-          "label": "Real help from the team"
+          "left": "\"Support\" messages you first",
+          "right": "Fake support"
         },
         {
-          "id": "scam",
-          "label": "A scam"
+          "left": "Site address has one extra letter",
+          "right": "Phishing"
         },
         {
-          "id": "bonus",
-          "label": "A reward for being a user"
+          "left": "\"Send 1 SOL, get 2 back\"",
+          "right": "Fake giveaway"
+        },
+        {
+          "left": "Unknown site asks you to sign",
+          "right": "Could drain your tokens"
         }
-      ],
-      "answer": "scam",
-      "explain": "Real support doesn't message you first. This is a classic fake-support scam."
+      ]
     },
     {
       "kind": "choice",
       "id": "q2",
       "phase": "practise",
-      "prompt": "A link in a message opens a site that looks like your wallet's, but the address has one extra letter. What do you do?",
+      "prompt": "A message link opens a look-alike site with one extra letter.",
       "choices": [
         {
           "id": "use",
@@ -70,47 +73,41 @@
         },
         {
           "id": "seed",
-          "label": "Enter your seed phrase to check it's real"
+          "label": "Enter your seed phrase to check"
         },
         {
           "id": "leave",
-          "label": "Close it and open the real site from your bookmark"
+          "label": "Close it; use your bookmark"
         }
       ],
       "answer": "leave",
-      "explain": "A tiny change in the address is a sign of phishing. Bookmarks take you to the real site."
+      "explain": "A tiny address change means phishing. Bookmarks take you to the real site."
     },
     {
-      "kind": "choice",
+      "kind": "fill",
       "id": "q3",
       "phase": "practise",
-      "prompt": "\"Send 1 SOL to this address and get 2 SOL back!\" What is this?",
-      "choices": [
-        {
-          "id": "scam",
-          "label": "A scam that keeps what you send"
-        },
-        {
-          "id": "deal",
-          "label": "A lucky deal"
-        },
-        {
-          "id": "fee",
-          "label": "A normal network fee"
-        }
+      "prompt": "Fill the gap.",
+      "explain": "Giveaways that ask you to send first always keep the money.",
+      "text": "Giveaways that ask you to send first always ___ what you send.",
+      "options": [
+        "keep",
+        "double",
+        "return"
       ],
-      "answer": "scam",
-      "explain": "Giveaways that ask you to send first always keep the money."
+      "answer": [
+        "keep"
+      ]
     },
     {
       "kind": "choice",
       "id": "q4",
       "phase": "practise",
-      "prompt": "A site you've never used asks you to sign an approval to \"claim a reward\". What's the safe move?",
+      "prompt": "A new site asks you to sign to \"claim a reward\".",
       "choices": [
         {
           "id": "sign",
-          "label": "Sign it quickly before the reward ends"
+          "label": "Sign it before the reward ends"
         },
         {
           "id": "close",
@@ -118,7 +115,7 @@
         }
       ],
       "answer": "close",
-      "explain": "A bad approval can let a site drain your tokens. Only sign on sites you trust."
+      "explain": "A bad approval can drain your tokens. Only sign on sites you trust."
     },
     {
       "kind": "live",

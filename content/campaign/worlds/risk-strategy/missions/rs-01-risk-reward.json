@@ -9,7 +9,7 @@
       "id": "c1",
       "phase": "learn",
       "title": "Every trade has two sides",
-      "body": "Risk is what you could lose. Reward is what you hope to gain. Only the risk can be decided in advance; the reward is never certain.",
+      "body": "Risk is what you could lose. Reward is your hoped-for gain. Only risk can be set in advance.",
       "art": "rs.m1.card1"
     },
     {
@@ -17,7 +17,7 @@
       "id": "c2",
       "phase": "learn",
       "title": "Bigger reward, bigger risk",
-      "body": "Things that could rise a lot can usually fall a lot too. A big possible gain almost always comes with a big possible loss.",
+      "body": "Things that can rise a lot can usually fall a lot too.",
       "art": "rs.m1.card2"
     },
     {
@@ -25,7 +25,7 @@
       "id": "c3",
       "phase": "learn",
       "title": "The risk/reward ratio",
-      "body": "Example: you plan to risk $10 while aiming for $30. That's a 1:3 risk/reward. It's a way to compare plans, not a promise that the $30 will come.",
+      "body": "Risking $10 while aiming for $30 is 1:3 risk/reward. It compares plans; it's no promise.",
       "art": "rs.m1.card3"
     },
     {
@@ -33,40 +33,34 @@
       "id": "c4",
       "phase": "learn",
       "title": "Losses are hard to undo",
-      "body": "Example: $100 falls 50% to $50. To get back to $100 it must rise 100%, not 50%. The bigger the loss, the harder the climb back.",
+      "body": "$100 falls 50% to $50. Back to $100 needs +100%, not 50%. Big losses are hard to undo.",
       "art": "rs.m1.card4"
     },
     {
-      "kind": "choice",
+      "kind": "fill",
       "id": "q1",
       "phase": "practise",
-      "prompt": "Example: you plan to risk $20 while aiming for $60. What's the risk/reward?",
-      "choices": [
-        {
-          "id": "1-2",
-          "label": "1:2"
-        },
-        {
-          "id": "1-3",
-          "label": "1:3"
-        },
-        {
-          "id": "3-1",
-          "label": "3:1"
-        }
+      "prompt": "Fill the gap.",
+      "explain": "$60 is three times $20, so it's 1:3.",
+      "text": "Risk $20, aim for $60. That's ___ risk/reward.",
+      "options": [
+        "1:2",
+        "1:3",
+        "3:1"
       ],
-      "answer": "1-3",
-      "explain": "$60 is three times $20, so it's 1:3: one part risk for three parts hoped-for reward."
+      "answer": [
+        "1:3"
+      ]
     },
     {
       "kind": "choice",
       "id": "q2",
       "phase": "practise",
-      "prompt": "A coin could double in a week. What does that usually tell you?",
+      "prompt": "A coin could double in a week. What else is likely?",
       "choices": [
         {
           "id": "safe",
-          "label": "It's a safe coin"
+          "label": "It's safe"
         },
         {
           "id": "certain",
@@ -74,7 +68,7 @@
         },
         {
           "id": "both",
-          "label": "It could also fall a lot"
+          "label": "It could fall a lot too"
         }
       ],
       "answer": "both",
@@ -84,7 +78,7 @@
       "kind": "choice",
       "id": "q3",
       "phase": "practise",
-      "prompt": "Example: $200 falls 50% to $100. What rise gets it back to $200?",
+      "prompt": "$200 falls 50% to $100. What rise gets it back?",
       "choices": [
         {
           "id": "100",
@@ -100,25 +94,28 @@
         }
       ],
       "answer": "100",
-      "explain": "$100 has to double to reach $200, and doubling is a 100% rise."
+      "explain": "$100 must double to reach $200: a 100% rise."
     },
     {
-      "kind": "choice",
+      "kind": "match",
       "id": "q4",
       "phase": "practise",
-      "prompt": "Does a 1:3 risk/reward mean you will make three times what you risk?",
-      "choices": [
+      "prompt": "Match each pair.",
+      "explain": "A ratio is a plan; nothing guarantees the gain.",
+      "pairs": [
         {
-          "id": "yes",
-          "label": "Yes, that's the deal"
+          "left": "Risk",
+          "right": "What you could lose"
         },
         {
-          "id": "no",
-          "label": "No, it's a plan, not a promise"
+          "left": "Reward",
+          "right": "What you hope to gain"
+        },
+        {
+          "left": "1:3 risk/reward",
+          "right": "A plan, not a promise"
         }
-      ],
-      "answer": "no",
-      "explain": "The ratio compares a plan's possible loss and hoped-for gain. Nothing guarantees the gain."
+      ]
     },
     {
       "kind": "live",

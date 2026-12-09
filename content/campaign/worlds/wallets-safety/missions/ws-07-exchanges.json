@@ -9,7 +9,7 @@
       "id": "c1",
       "phase": "learn",
       "title": "CEX: a company in the middle",
-      "body": "A centralised exchange (CEX) is run by a company. You open an account, usually prove who you are, and it holds your coins while they're there.",
+      "body": "A CEX (centralised exchange) is run by a company. It usually checks your ID and holds your coins.",
       "art": "ws.m7.card1"
     },
     {
@@ -17,7 +17,7 @@
       "id": "c2",
       "phase": "learn",
       "title": "DEX: trading from your wallet",
-      "body": "A decentralised exchange (DEX) is a program on the blockchain. You connect your own wallet and swap tokens directly, keeping your keys.",
+      "body": "A DEX (decentralised exchange) is a blockchain program. You swap from your own wallet and keep your keys.",
       "art": "ws.m7.card2"
     },
     {
@@ -25,7 +25,7 @@
       "id": "c3",
       "phase": "learn",
       "title": "Each has trade-offs",
-      "body": "A CEX is easy and has support, but you trust the company. A DEX gives you control, but mistakes are yours, and anyone can list a token, scams included.",
+      "body": "CEX: easy, has support, needs trust. DEX: your control, your mistakes, and anyone can list tokens, scams included.",
       "art": "ws.m7.card3"
     },
     {
@@ -33,26 +33,29 @@
       "id": "c4",
       "phase": "learn",
       "title": "Volume shows activity",
-      "body": "Volume is how much was traded in a time period. High volume means lots of trading activity. It doesn't tell you whether a coin is good or safe.",
+      "body": "Volume is the amount traded in a period. High volume shows activity, not quality or safety.",
       "art": "ws.m7.card4"
     },
     {
-      "kind": "choice",
+      "kind": "match",
       "id": "q1",
       "phase": "practise",
-      "prompt": "Which kind of exchange holds your coins for you?",
-      "choices": [
+      "prompt": "Match each term to its meaning.",
+      "explain": "A CEX holds your coins; a DEX is a program; volume measures trading.",
+      "pairs": [
         {
-          "id": "dex",
-          "label": "A DEX"
+          "left": "CEX",
+          "right": "A company that holds your coins"
         },
         {
-          "id": "cex",
-          "label": "A CEX"
+          "left": "DEX",
+          "right": "A program on the blockchain"
+        },
+        {
+          "left": "Volume",
+          "right": "How much was traded in a period"
         }
-      ],
-      "answer": "cex",
-      "explain": "A centralised exchange is custodial: the company holds the keys."
+      ]
     },
     {
       "kind": "choice",
@@ -74,29 +77,23 @@
         }
       ],
       "answer": "you",
-      "explain": "You swap straight from your own wallet, so the keys stay with you."
+      "explain": "You swap from your own wallet, so the keys stay with you."
     },
     {
-      "kind": "choice",
+      "kind": "fill",
       "id": "q3",
       "phase": "practise",
-      "prompt": "Why be careful with unknown tokens on a DEX?",
-      "choices": [
-        {
-          "id": "anyone",
-          "label": "Anyone can list a token, scams included"
-        },
-        {
-          "id": "checked",
-          "label": "They're all checked, so no reason"
-        },
-        {
-          "id": "fees",
-          "label": "DEX tokens have no fees"
-        }
+      "prompt": "Fill the gap.",
+      "explain": "DEXs don't vet tokens, so scam tokens can sit next to real ones.",
+      "text": "On a DEX, ___ can list a token, scams included.",
+      "options": [
+        "anyone",
+        "only staff",
+        "nobody"
       ],
-      "answer": "anyone",
-      "explain": "DEXs don't vet tokens, so fake and scam tokens can appear next to real ones."
+      "answer": [
+        "anyone"
+      ]
     },
     {
       "kind": "choice",

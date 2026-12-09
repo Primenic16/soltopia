@@ -9,7 +9,7 @@
       "id": "c1",
       "phase": "learn",
       "title": "Market cap recap",
-      "body": "Market cap is price times circulating supply. It's the total value of all the coins out there, not the price of one.",
+      "body": "Market cap is price × circulating supply: the value of all coins, not one.",
       "art": "mf.m7.card1"
     },
     {
@@ -17,7 +17,7 @@
       "id": "c2",
       "phase": "learn",
       "title": "Price alone misleads",
-      "body": "A coin at $0.01 isn't automatically cheap, and one at $1,000 isn't automatically expensive. A tiny price with a huge supply can still mean a huge market cap.",
+      "body": "$0.01 isn't automatically cheap, nor $1,000 expensive. Tiny price plus huge supply can mean huge cap.",
       "art": "mf.m7.card2"
     },
     {
@@ -25,7 +25,7 @@
       "id": "c3",
       "phase": "learn",
       "title": "Large caps and small caps",
-      "body": "Large caps like Bitcoin and Ethereum are worth a lot in total and trade busily. Small caps are worth far less and usually swing much more.",
+      "body": "Large caps like Bitcoin and Ethereum are big and busy. Small caps are smaller and usually swing more.",
       "art": "mf.m7.card3"
     },
     {
@@ -33,36 +33,30 @@
       "id": "c4",
       "phase": "learn",
       "title": "Moving a big ship",
-      "body": "It takes far more money to move a large cap by 10% than a small cap. That's one reason small caps tend to jump around more.",
+      "body": "Moving a large cap 10% takes far more money. That's one reason small caps jump more.",
       "art": "mf.m7.card4"
     },
     {
-      "kind": "choice",
+      "kind": "fill",
       "id": "q1",
       "phase": "practise",
-      "prompt": "Example: a coin costs $2 and 50 million are in circulation. What's its market cap?",
-      "choices": [
-        {
-          "id": "25m",
-          "label": "$25 million"
-        },
-        {
-          "id": "100m",
-          "label": "$100 million"
-        },
-        {
-          "id": "52m",
-          "label": "$52 million"
-        }
+      "prompt": "Fill the gap.",
+      "explain": "Market cap = price × supply = $2 × 50 million.",
+      "text": "$2 × 50 million coins = a ___ market cap.",
+      "options": [
+        "$100 million",
+        "$25 million",
+        "$52 million"
       ],
-      "answer": "100m",
-      "explain": "Market cap = price × supply = $2 × 50 million = $100 million."
+      "answer": [
+        "$100 million"
+      ]
     },
     {
       "kind": "choice",
       "id": "q2",
       "phase": "practise",
-      "prompt": "Coin A costs $0.05. Coin B costs $500. Which has the bigger market cap?",
+      "prompt": "A costs $0.05, B costs $500. Bigger market cap?",
       "choices": [
         {
           "id": "a",
@@ -74,39 +68,38 @@
         },
         {
           "id": "cant",
-          "label": "Can't tell without the supply"
+          "label": "Can't tell without supply"
         }
       ],
       "answer": "cant",
-      "explain": "Price alone isn't enough. Market cap needs price × supply."
+      "explain": "Price alone isn't enough. You need price × supply."
     },
     {
-      "kind": "choice",
+      "kind": "match",
       "id": "q3",
       "phase": "practise",
-      "prompt": "Which usually swings more in a day?",
-      "choices": [
+      "prompt": "Match each term to its fact.",
+      "explain": "Small caps take less money to move, so they swing more.",
+      "pairs": [
         {
-          "id": "small",
-          "label": "A small cap"
+          "left": "Market cap",
+          "right": "Price × circulating supply"
         },
         {
-          "id": "large",
-          "label": "A large cap"
+          "left": "Large cap",
+          "right": "Takes far more money to move"
         },
         {
-          "id": "same",
-          "label": "They always swing the same"
+          "left": "Small cap",
+          "right": "Usually swings more"
         }
-      ],
-      "answer": "small",
-      "explain": "Small caps take less money to move, so they usually swing more."
+      ]
     },
     {
       "kind": "choice",
       "id": "q4",
       "phase": "practise",
-      "prompt": "Coin X: price $10, supply 1 million. Coin Y: price $1, supply 100 million. Which is the larger cap?",
+      "prompt": "X: $10 × 1 million. Y: $1 × 100 million. Larger cap?",
       "choices": [
         {
           "id": "equal",
@@ -122,7 +115,7 @@
         }
       ],
       "answer": "y",
-      "explain": "X is $10 million. Y is $100 million. The cheaper coin is the bigger one."
+      "explain": "X is $10 million, Y is $100 million."
     },
     {
       "kind": "live",

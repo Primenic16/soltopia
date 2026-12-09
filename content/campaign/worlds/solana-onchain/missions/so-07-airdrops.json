@@ -9,7 +9,7 @@
       "id": "c1",
       "phase": "learn",
       "title": "Free tokens, sometimes real",
-      "body": "An airdrop is when a project sends tokens to many wallets, often to reward early users. Some real projects do this.",
+      "body": "An airdrop sends tokens to many wallets, often rewarding early users. Some are real.",
       "art": "so.m7.card1"
     },
     {
@@ -17,7 +17,7 @@
       "id": "c2",
       "phase": "learn",
       "title": "Tokens you didn't ask for",
-      "body": "Anyone can send any token to your wallet address. A strange token showing up doesn't mean it's real or worth anything. Often it's bait: leave it alone.",
+      "body": "Anyone can send you tokens. A strange one proves nothing and is often bait: leave it.",
       "art": "so.m7.card2"
     },
     {
@@ -25,7 +25,7 @@
       "id": "c3",
       "phase": "learn",
       "title": "The malicious link",
-      "body": "Scam airdrops say \"claim your reward\" and send you to a website. That site asks you to sign a transaction that can drain your wallet.",
+      "body": "Scam airdrops say \"claim your reward\" and link a site. Signing there can drain your wallet.",
       "art": "so.m7.card3"
     },
     {
@@ -33,36 +33,31 @@
       "id": "c4",
       "phase": "learn",
       "title": "Read before you sign",
-      "body": "Your wallet asks you to approve every transaction. Read what it will do. If you didn't expect it or don't understand it, reject it. Never type your seed phrase into any site.",
+      "body": "Read every transaction you approve. Unexpected or unclear? Reject it. Never type your seed phrase anywhere.",
       "art": "so.m7.card4"
     },
     {
-      "kind": "choice",
+      "kind": "order",
       "id": "q1",
       "phase": "practise",
-      "prompt": "An unknown token appears in your wallet with the message \"Claim $500 at this link\". What do you do?",
-      "choices": [
-        {
-          "id": "click",
-          "label": "Click the link to claim"
-        },
-        {
-          "id": "leave",
-          "label": "Leave it alone and don't visit the link"
-        },
-        {
-          "id": "send",
-          "label": "Send it to a friend"
-        }
+      "prompt": "How a scam airdrop works. Put it in order.",
+      "explain": "Unasked-for tokens with claim links are bait: leave them alone.",
+      "items": [
+        "A strange token lands in your wallet",
+        "It says \"claim your reward\" at a link",
+        "The site asks you to sign",
+        "The signature drains your wallet"
       ],
-      "answer": "leave",
-      "explain": "Unasked-for tokens with claim links are a classic bait. Ignoring them is safe."
+      "ends": [
+        "First",
+        "Last"
+      ]
     },
     {
       "kind": "choice",
       "id": "q2",
       "phase": "practise",
-      "prompt": "A claim site asks you to approve a transaction you don't understand. What do you do?",
+      "prompt": "A claim site asks you to sign something unclear.",
       "choices": [
         {
           "id": "reject",
@@ -70,35 +65,33 @@
         },
         {
           "id": "approve",
-          "label": "Approve it fast before it expires"
+          "label": "Approve it fast"
         }
       ],
       "answer": "reject",
-      "explain": "If you don't understand what you're signing, don't sign. Rushing you is a scam trick."
+      "explain": "Don't sign what you don't understand. Rushing you is a scam trick."
     },
     {
-      "kind": "choice",
+      "kind": "fill",
       "id": "q3",
       "phase": "practise",
-      "prompt": "Can signing one malicious transaction empty your wallet?",
-      "choices": [
-        {
-          "id": "no",
-          "label": "No, wallets block all bad transactions"
-        },
-        {
-          "id": "yes",
-          "label": "Yes, it can drain your wallet"
-        }
+      "prompt": "What can one bad signature do?",
+      "explain": "A signed transaction does what it says, even sending everything away.",
+      "text": "Signing one malicious transaction can ___ your wallet.",
+      "options": [
+        "drain",
+        "protect",
+        "verify"
       ],
-      "answer": "yes",
-      "explain": "A signed transaction does what it says, even if that's sending everything away."
+      "answer": [
+        "drain"
+      ]
     },
     {
       "kind": "choice",
       "id": "q4",
       "phase": "practise",
-      "prompt": "An airdrop site asks for your seed phrase to \"verify your wallet\". What do you do?",
+      "prompt": "An airdrop site wants your seed phrase. What do you do?",
       "choices": [
         {
           "id": "type",
@@ -106,11 +99,11 @@
         },
         {
           "id": "half",
-          "label": "Type in only half of it"
+          "label": "Type in half"
         },
         {
           "id": "close",
-          "label": "Never: close the site, it's a scam"
+          "label": "Close the site: scam"
         }
       ],
       "answer": "close",

@@ -8,16 +8,16 @@
       "kind": "card",
       "id": "c1",
       "phase": "learn",
-      "title": "Your address: like an inbox",
-      "body": "Your public address is a long string of letters and numbers. People use it to send you crypto. It's safe to share, like an email address.",
+      "title": "Address: like an inbox",
+      "body": "Your public address is a long code people send crypto to. Safe to share, like an email address.",
       "art": "ws.m2.card1"
     },
     {
       "kind": "card",
       "id": "c2",
       "phase": "learn",
-      "title": "Your private key: the master key",
-      "body": "Your private key signs every transaction that moves your coins. Anyone who has it controls your wallet. Never share it.",
+      "title": "Private key: the master key",
+      "body": "Your private key signs every transaction. Whoever has it controls your wallet. Never share it.",
       "art": "ws.m2.card2"
     },
     {
@@ -25,7 +25,7 @@
       "id": "c3",
       "phase": "learn",
       "title": "They come as a pair",
-      "body": "Your address is made from your key, but nobody can work the key out from the address. That's why sharing the address is safe.",
+      "body": "Your address is made from your key. Nobody can work the key out from the address.",
       "art": "ws.m2.card3"
     },
     {
@@ -33,14 +33,14 @@
       "id": "c4",
       "phase": "learn",
       "title": "Addresses are public",
-      "body": "The blockchain is public. Anyone with your address can see its balance and history, but they can't move anything without the key.",
+      "body": "Anyone with your address can see its balance and history. Without the key, they can't move anything.",
       "art": "ws.m2.card4"
     },
     {
       "kind": "choice",
       "id": "q1",
       "phase": "practise",
-      "prompt": "A friend wants to send you SOL. What do you give them?",
+      "prompt": "A friend wants to send you SOL. What do you give?",
       "choices": [
         {
           "id": "key",
@@ -56,53 +56,50 @@
         }
       ],
       "answer": "address",
-      "explain": "The public address is for receiving. It's safe to share."
+      "explain": "Your public address is for receiving. It's safe to share."
     },
     {
-      "kind": "choice",
+      "kind": "match",
       "id": "q2",
       "phase": "practise",
-      "prompt": "Someone has your private key. What can they do?",
-      "choices": [
+      "prompt": "Match each to the right fact.",
+      "explain": "Share the address, never the key. The blockchain is public.",
+      "pairs": [
         {
-          "id": "move",
-          "label": "Move all your coins"
+          "left": "Public address",
+          "right": "Safe to share, for receiving"
         },
         {
-          "id": "look",
-          "label": "Only look at your balance"
+          "left": "Private key",
+          "right": "Signs transactions, never share"
         },
         {
-          "id": "nothing",
-          "label": "Nothing at all"
+          "left": "Blockchain",
+          "right": "Public: anyone can see balances"
         }
-      ],
-      "answer": "move",
-      "explain": "The private key signs transactions, so whoever holds it controls the wallet."
+      ]
     },
     {
-      "kind": "choice",
+      "kind": "fill",
       "id": "q3",
       "phase": "practise",
-      "prompt": "Can someone work out your private key from your address?",
-      "choices": [
-        {
-          "id": "yes",
-          "label": "Yes, quite easily"
-        },
-        {
-          "id": "no",
-          "label": "No, it only works the other way"
-        }
+      "prompt": "Fill the gap.",
+      "explain": "The address comes from the key, never the other way round.",
+      "text": "Your address is made from your ___. Nobody can work it out backwards.",
+      "options": [
+        "private key",
+        "balance",
+        "email"
       ],
-      "answer": "no",
-      "explain": "The address is made from the key, not the other way round. That's why it's safe to share."
+      "answer": [
+        "private key"
+      ]
     },
     {
       "kind": "choice",
       "id": "q4",
       "phase": "practise",
-      "prompt": "A stranger has your public address. What can they do?",
+      "prompt": "A stranger has your address. What can they do?",
       "choices": [
         {
           "id": "spend",
@@ -110,7 +107,7 @@
         },
         {
           "id": "see",
-          "label": "See its balance and history"
+          "label": "See balance and history"
         },
         {
           "id": "change",
@@ -118,7 +115,7 @@
         }
       ],
       "answer": "see",
-      "explain": "The blockchain is public, so they can look, but they can't move anything without your key."
+      "explain": "The chain is public: they can look, but can't move anything."
     }
   ]
 }

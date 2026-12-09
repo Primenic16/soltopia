@@ -9,7 +9,7 @@
       "id": "c1",
       "phase": "learn",
       "title": "Guard the secrets",
-      "body": "Your seed phrase and private key: never share them, never type them into a website or chat. Keep the seed phrase offline.",
+      "body": "Seed phrase, private key: never share them or type them into a website or chat. Seed stays offline.",
       "art": "ws.m10.card1"
     },
     {
@@ -17,7 +17,7 @@
       "id": "c2",
       "phase": "learn",
       "title": "Check before you send",
-      "body": "Paste the address and check its start and end. Check the network matches. Keep a little SOL for fees. Sends usually can't be undone.",
+      "body": "Paste, check start and end. Match the network. Keep some SOL for fees. Sends usually can't be undone.",
       "art": "ws.m10.card2"
     },
     {
@@ -25,7 +25,7 @@
       "id": "c3",
       "phase": "learn",
       "title": "Know who holds the keys",
-      "body": "On an exchange, the company holds them. In self-custody, you do. Many people keep a small everyday hot wallet and store the rest offline.",
+      "body": "Exchange: the company holds them. Self-custody: you do. Many keep a small hot wallet, the rest offline.",
       "art": "ws.m10.card3"
     },
     {
@@ -33,58 +33,51 @@
       "id": "c4",
       "phase": "learn",
       "title": "Slow down with offers",
-      "body": "Ignore DMs from \"support\", unknown links and giveaways. Guaranteed returns and pressure to buy fast are red flags. When in doubt, don't click.",
+      "body": "Ignore \"support\" DMs, unknown links, giveaways. Guaranteed returns and pressure are red flags. In doubt, don't click.",
       "art": "ws.m10.card4"
     },
     {
-      "kind": "choice",
+      "kind": "match",
       "id": "q1",
       "phase": "practise",
-      "prompt": "Which checks belong before every send?",
-      "choices": [
+      "prompt": "Match each to the checklist rule.",
+      "explain": "Check address and network, know who holds keys, and walk from guarantees.",
+      "pairs": [
         {
-          "id": "amount",
-          "label": "Only the amount"
+          "left": "Before every send",
+          "right": "Check address start, end and network"
         },
         {
-          "id": "none",
-          "label": "None, sends can be undone"
+          "left": "Exchange account",
+          "right": "The company holds the keys"
         },
         {
-          "id": "checks",
-          "label": "The address's start and end, and the network"
+          "left": "Guaranteed returns",
+          "right": "A red flag"
         }
-      ],
-      "answer": "checks",
-      "explain": "The address and network must be right, because sends usually can't be undone."
+      ]
     },
     {
-      "kind": "choice",
+      "kind": "fill",
       "id": "q2",
       "phase": "practise",
-      "prompt": "Where should your seed phrase live?",
-      "choices": [
-        {
-          "id": "offline",
-          "label": "Written down and stored offline"
-        },
-        {
-          "id": "chat",
-          "label": "In a chat with a friend, just in case"
-        },
-        {
-          "id": "email",
-          "label": "In your email drafts"
-        }
+      "prompt": "Fill the gap.",
+      "explain": "Offline storage keeps it away from hackers and leaks.",
+      "text": "Keep your seed phrase written down and stored ___.",
+      "options": [
+        "offline",
+        "in email drafts",
+        "in a chat"
       ],
-      "answer": "offline",
-      "explain": "Offline storage keeps it away from hackers and leaks."
+      "answer": [
+        "offline"
+      ]
     },
     {
       "kind": "choice",
       "id": "q3",
       "phase": "practise",
-      "prompt": "Someone in a chat offers a guaranteed 20% a week if you send them USDC. What does the checklist say?",
+      "prompt": "A chat stranger offers a guaranteed 20% a week for your USDC.",
       "choices": [
         {
           "id": "test",
@@ -92,7 +85,7 @@
         },
         {
           "id": "walk",
-          "label": "Walk away: guaranteed returns are a red flag"
+          "label": "Walk away: it's a red flag"
         },
         {
           "id": "proof",
@@ -106,7 +99,7 @@
       "kind": "choice",
       "id": "q4",
       "phase": "practise",
-      "prompt": "You want to send USDC on Solana. What else does your wallet need?",
+      "prompt": "Sending USDC on Solana. What else does your wallet need?",
       "choices": [
         {
           "id": "seed2",

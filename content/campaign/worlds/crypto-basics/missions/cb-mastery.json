@@ -8,8 +8,8 @@
       "kind": "card",
       "id": "c1",
       "phase": "learn",
-      "title": "Crypto Basics: the big check",
-      "body": "Everything from this world in one go: money, crypto, blockchains, Bitcoin, Ethereum, Solana, stablecoins and market cap.",
+      "title": "The big check",
+      "body": "Everything from this world: money, crypto, blockchains, Bitcoin, Ethereum, Solana, stablecoins, market cap.",
       "art": "cb.mastery.card1"
     },
     {
@@ -28,61 +28,54 @@
         },
         {
           "id": "network",
-          "label": "A network of computers sharing one record"
+          "label": "A network of computers"
         }
       ],
       "answer": "network",
       "explain": "A shared, decentralised record replaces the bank."
     },
     {
-      "kind": "choice",
+      "kind": "order",
       "id": "mq2",
       "phase": "practise",
-      "prompt": "Why is changing an old block so hard?",
-      "choices": [
-        {
-          "id": "law",
-          "label": "It's illegal"
-        },
-        {
-          "id": "password",
-          "label": "It has a password"
-        },
-        {
-          "id": "links",
-          "label": "Later blocks link to it and other copies disagree"
-        }
+      "prompt": "Someone edits an old block. Put what happens in order.",
+      "explain": "The chain of links plus thousands of copies protect the past.",
+      "items": [
+        "An old block is changed",
+        "The links after it break",
+        "Every other copy disagrees"
       ],
-      "answer": "links",
-      "explain": "The chain of links plus thousands of copies protect the past."
+      "ends": [
+        "First",
+        "Last"
+      ]
     },
     {
-      "kind": "choice",
+      "kind": "match",
       "id": "mq3",
       "phase": "practise",
-      "prompt": "Which one has a 21 million maximum supply?",
-      "choices": [
+      "prompt": "Match each one to its fact.",
+      "explain": "Bitcoin caps at 21 million; stablecoins aim for $1.",
+      "pairs": [
         {
-          "id": "btc",
-          "label": "Bitcoin"
+          "left": "Bitcoin",
+          "right": "21 million maximum supply"
         },
         {
-          "id": "usdc",
-          "label": "USDC"
+          "left": "Stablecoin",
+          "right": "Usually stays at $1"
         },
         {
-          "id": "sol",
-          "label": "Solana"
+          "left": "Market cap",
+          "right": "Price × circulating supply"
         }
-      ],
-      "answer": "btc",
-      "explain": "Bitcoin's rules cap it at 21 million."
+      ]
     },
     {
       "kind": "choice",
       "id": "mq4",
       "phase": "practise",
-      "prompt": "Coin X costs $2 with 10 billion coins out. What's its market cap?",
+      "prompt": "Coin X: $2, 10 billion coins out. Market cap?",
       "choices": [
         {
           "id": "20b",
@@ -101,26 +94,20 @@
       "explain": "$2 × 10 billion = $20 billion."
     },
     {
-      "kind": "choice",
+      "kind": "fill",
       "id": "mq5",
       "phase": "practise",
-      "prompt": "A stablecoin is usually designed to...",
-      "choices": [
-        {
-          "id": "double",
-          "label": "Double every year"
-        },
-        {
-          "id": "track",
-          "label": "Track Bitcoin"
-        },
-        {
-          "id": "1",
-          "label": "Stay at $1"
-        }
+      "prompt": "Fill the gap.",
+      "explain": "Most stablecoins aim to hold $1.",
+      "text": "A stablecoin is usually designed to stay at ___.",
+      "options": [
+        "$1",
+        "Bitcoin's price",
+        "double"
       ],
-      "answer": "1",
-      "explain": "Most stablecoins aim to hold $1."
+      "answer": [
+        "$1"
+      ]
     },
     {
       "kind": "live",

@@ -9,7 +9,7 @@
       "id": "c1",
       "phase": "learn",
       "title": "Swing points",
-      "body": "A swing high is a peak with lower highs on both sides. A swing low is a dip with higher lows on both sides. Trends are read from these points.",
+      "body": "Swing high: a peak between lower highs. Swing low: a dip between higher lows. Trends come from these.",
       "art": "rc.m3.card1",
       "demo": {
         "illustration": true,
@@ -58,7 +58,7 @@
       "id": "c2",
       "phase": "learn",
       "title": "Up and down structure",
-      "body": "Higher highs plus higher lows make an uptrend. Lower highs plus lower lows make a downtrend. Each new swing is compared with the last one.",
+      "body": "Higher highs and higher lows: uptrend. Lower highs and lower lows: downtrend. Compare each swing with the last.",
       "art": "rc.m3.card2"
     },
     {
@@ -66,7 +66,7 @@
       "id": "c3",
       "phase": "learn",
       "title": "The first crack",
-      "body": "In an uptrend, the first lower low shows the pattern has changed. It is a change in what already happened, not a forecast.",
+      "body": "In an uptrend, the first lower low shows the pattern changed. That's past fact, not a forecast.",
       "art": "rc.m3.card3"
     },
     {
@@ -74,14 +74,14 @@
       "id": "c4",
       "phase": "learn",
       "title": "When points disagree",
-      "body": "Higher highs with lower lows means price is swinging wider. When the swings disagree, call it unclear instead of forcing a trend.",
+      "body": "Higher highs with lower lows means wider swings. When swings disagree, call it unclear.",
       "art": "rc.m3.card4"
     },
     {
       "kind": "choice",
       "id": "q1",
       "phase": "practise",
-      "prompt": "Practice chart (an illustration). Look at the peaks and the dips. Which trend does this chart show?",
+      "prompt": "Practice chart: look at the peaks and dips. Which trend?",
       "choices": [
         {
           "id": "down",
@@ -97,7 +97,7 @@
         }
       ],
       "answer": "up",
-      "explain": "Each peak is higher than the last and each dip stops above the last dip: higher highs and higher lows.",
+      "explain": "Higher highs and higher lows: an uptrend.",
       "chart": {
         "illustration": true,
         "candles": [
@@ -150,7 +150,7 @@
       "kind": "chart-pick",
       "id": "q2",
       "phase": "practise",
-      "prompt": "Practice chart (an illustration). Each dip held above the one before, until one candle broke the pattern. Tap the first candle that makes a lower low.",
+      "prompt": "Practice chart: tap the first candle that makes a lower low.",
       "chart": {
         "illustration": true,
         "candles": [
@@ -199,13 +199,13 @@
         ]
       },
       "answer": 5,
-      "explain": "The sixth candle dipped to 103, below the last dip at 104. That's the first lower low, the first crack in the uptrend."
+      "explain": "The sixth candle dipped to 103, below the last dip at 104."
     },
     {
       "kind": "choice",
       "id": "q3",
       "phase": "practise",
-      "prompt": "Practice chart (an illustration). Lower highs and lower lows, like this. What is it?",
+      "prompt": "Practice chart: lower highs and lower lows. What is it?",
       "choices": [
         {
           "id": "up",
@@ -265,26 +265,25 @@
       }
     },
     {
-      "kind": "choice",
+      "kind": "match",
       "id": "q4",
       "phase": "practise",
-      "prompt": "The highs keep getting higher, but the lows keep getting lower. What's the honest reading?",
-      "choices": [
+      "prompt": "Match each swing pattern to its reading.",
+      "explain": "Highs and lows that agree make a trend; disagreement means unclear.",
+      "pairs": [
         {
-          "id": "unclear",
-          "label": "Swings are getting wider; no clear trend"
+          "left": "Higher highs, higher lows",
+          "right": "Uptrend"
         },
         {
-          "id": "up",
-          "label": "A strong uptrend"
+          "left": "Lower highs, lower lows",
+          "right": "Downtrend"
         },
         {
-          "id": "down",
-          "label": "A strong downtrend"
+          "left": "Higher highs, lower lows",
+          "right": "Unclear"
         }
-      ],
-      "answer": "unclear",
-      "explain": "The highs and lows disagree, so neither trend fits. Call it unclear."
+      ]
     },
     {
       "kind": "live",

@@ -9,7 +9,7 @@
       "id": "c1",
       "phase": "learn",
       "title": "Total market cap",
-      "body": "Add up the market caps of every coin and you get the total crypto market cap. It shows whether the whole market grew or shrank.",
+      "body": "Total market cap adds up every coin's market cap. It shows if the market grew or shrank.",
       "art": "mf.m9.card1"
     },
     {
@@ -17,7 +17,7 @@
       "id": "c2",
       "phase": "learn",
       "title": "Bitcoin dominance",
-      "body": "Bitcoin dominance is Bitcoin's share of the total market cap. If Bitcoin is 50 of every 100 dollars in crypto, dominance is 50%.",
+      "body": "Bitcoin dominance is Bitcoin's share of total market cap. 50 of every 100 crypto dollars = 50%.",
       "art": "mf.m9.card2"
     },
     {
@@ -25,7 +25,7 @@
       "id": "c3",
       "phase": "learn",
       "title": "Reading dominance",
-      "body": "Rising dominance means Bitcoin grew faster than the rest, or fell less. Falling dominance means other coins gained share.",
+      "body": "Rising dominance: Bitcoin grew faster or fell less than the rest. Falling: other coins gained share.",
       "art": "mf.m9.card3"
     },
     {
@@ -33,36 +33,30 @@
       "id": "c4",
       "phase": "learn",
       "title": "The tide lifts most boats",
-      "body": "Many coins move in the same direction as the whole market. Check the market's 24h change before blaming or praising one coin.",
+      "body": "Many coins move with the whole market. Check its 24h change before judging one coin.",
       "art": "mf.m9.card4"
     },
     {
-      "kind": "choice",
+      "kind": "fill",
       "id": "q1",
       "phase": "practise",
-      "prompt": "What is the total crypto market cap?",
-      "choices": [
-        {
-          "id": "btc",
-          "label": "Bitcoin's price"
-        },
-        {
-          "id": "sum",
-          "label": "Every coin's market cap added up"
-        },
-        {
-          "id": "count",
-          "label": "The number of coins that exist"
-        }
+      "prompt": "Fill the gap.",
+      "explain": "Dominance is Bitcoin's slice of the total market cap.",
+      "text": "Bitcoin dominance is Bitcoin's ___ of the total market cap.",
+      "options": [
+        "share",
+        "price",
+        "supply"
       ],
-      "answer": "sum",
-      "explain": "Total market cap adds up the market caps of all coins."
+      "answer": [
+        "share"
+      ]
     },
     {
       "kind": "choice",
       "id": "q2",
       "phase": "practise",
-      "prompt": "Example numbers: the whole market is worth 1,000 billion dollars and Bitcoin is 600 billion of it. What's Bitcoin dominance?",
+      "prompt": "Market is 1,000 billion, Bitcoin 600 billion. Dominance?",
       "choices": [
         {
           "id": "40",
@@ -81,40 +75,39 @@
       "explain": "600 out of 1,000 is 60%."
     },
     {
-      "kind": "choice",
+      "kind": "match",
       "id": "q3",
       "phase": "practise",
-      "prompt": "Bitcoin dominance falls while the total market cap stays flat. What happened?",
-      "choices": [
+      "prompt": "Match each to its meaning.",
+      "explain": "Dominance tracks Bitcoin's slice; the total adds up all coins.",
+      "pairs": [
         {
-          "id": "others",
-          "label": "Other coins gained share"
+          "left": "Total market cap",
+          "right": "Every coin's cap added up"
         },
         {
-          "id": "btc",
-          "label": "Bitcoin gained share"
+          "left": "Dominance rises",
+          "right": "Bitcoin grew faster or fell less"
         },
         {
-          "id": "double",
-          "label": "The market doubled"
+          "left": "Dominance falls",
+          "right": "Other coins gained share"
         }
-      ],
-      "answer": "others",
-      "explain": "Bitcoin's slice of an unchanged pie got smaller, so other coins' slices got bigger."
+      ]
     },
     {
       "kind": "choice",
       "id": "q4",
       "phase": "practise",
-      "prompt": "SOL fell 3% today. The whole market fell 3% too. What's the fairest reading?",
+      "prompt": "SOL fell 3%, the whole market fell 3%. Fairest reading?",
       "choices": [
         {
           "id": "sol",
-          "label": "Something went wrong only with SOL"
+          "label": "Something wrong with SOL"
         },
         {
           "id": "tide",
-          "label": "SOL moved with the whole market"
+          "label": "SOL moved with the market"
         },
         {
           "id": "next",
@@ -122,7 +115,7 @@
         }
       ],
       "answer": "tide",
-      "explain": "SOL fell about as much as the market, so it mostly moved with the tide."
+      "explain": "SOL fell about as much as the market: it moved with the tide."
     },
     {
       "kind": "live",

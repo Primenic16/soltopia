@@ -8,8 +8,8 @@
       "kind": "card",
       "id": "c1",
       "phase": "learn",
-      "title": "A blockchain that runs programs",
-      "body": "Ethereum launched in 2015. As well as payments, it can run small programs called smart contracts.",
+      "title": "Runs programs",
+      "body": "Ethereum launched in 2015. Besides payments, it runs small programs called smart contracts.",
       "art": "cb.m6.card1"
     },
     {
@@ -17,7 +17,7 @@
       "id": "c2",
       "phase": "learn",
       "title": "Smart contracts",
-      "body": "A smart contract is code that runs exactly as written, by itself. Example: 'when two people both pay in, swap their tokens'.",
+      "body": "Code that runs exactly as written, by itself. Example: 'when both pay in, swap their tokens'.",
       "art": "cb.m6.card2"
     },
     {
@@ -25,7 +25,7 @@
       "id": "c3",
       "phase": "learn",
       "title": "Apps on top",
-      "body": "Many apps are built from smart contracts: exchanges, games, lending. People call them dapps (decentralised apps).",
+      "body": "Apps built from smart contracts, like exchanges, games and lending, are called dapps (decentralised apps).",
       "art": "cb.m6.card3"
     },
     {
@@ -33,7 +33,7 @@
       "id": "c4",
       "phase": "learn",
       "title": "Gas",
-      "body": "Running code costs a fee called gas, paid in Ethereum's coin, ETH. Busy times can make gas expensive.",
+      "body": "Running code costs a fee called gas, paid in ETH. Busy times can make gas expensive.",
       "art": "cb.m6.card4"
     },
     {
@@ -48,59 +48,52 @@
         },
         {
           "id": "programs",
-          "label": "It runs programs called smart contracts"
+          "label": "It runs smart contracts"
         },
         {
           "id": "bank",
-          "label": "It's run by a bank"
+          "label": "A bank runs it"
         }
       ],
       "answer": "programs",
       "explain": "Ethereum added programmable smart contracts."
     },
     {
-      "kind": "choice",
+      "kind": "match",
       "id": "q2",
       "phase": "practise",
-      "prompt": "What is a smart contract?",
-      "choices": [
+      "prompt": "Match each Ethereum word.",
+      "explain": "Smart contracts are code; dapps are built from them; ETH is the coin.",
+      "pairs": [
         {
-          "id": "code",
-          "label": "Code that runs exactly as written on a blockchain"
+          "left": "Smart contract",
+          "right": "Code that runs exactly as written"
         },
         {
-          "id": "paper",
-          "label": "A paper contract with a lawyer"
+          "left": "Dapp",
+          "right": "An app built from smart contracts"
         },
         {
-          "id": "ai",
-          "label": "An AI that makes deals"
+          "left": "ETH",
+          "right": "Ethereum's coin"
         }
-      ],
-      "answer": "code",
-      "explain": "It's a program that runs on the blockchain by itself."
+      ]
     },
     {
-      "kind": "choice",
+      "kind": "fill",
       "id": "q3",
       "phase": "practise",
-      "prompt": "What is gas on Ethereum?",
-      "choices": [
-        {
-          "id": "fuel",
-          "label": "Fuel for miners' cars"
-        },
-        {
-          "id": "coin",
-          "label": "A separate coin you mine"
-        },
-        {
-          "id": "fee",
-          "label": "The fee to run transactions and code"
-        }
+      "prompt": "Fill the gap.",
+      "explain": "Gas is the fee, paid in ETH.",
+      "text": "Running code costs a ___ called gas.",
+      "options": [
+        "fee",
+        "coin",
+        "block"
       ],
-      "answer": "fee",
-      "explain": "Gas is the fee, paid in ETH."
+      "answer": [
+        "fee"
+      ]
     },
     {
       "kind": "choice",
@@ -110,7 +103,7 @@
       "choices": [
         {
           "id": "app",
-          "label": "An app built on a blockchain"
+          "label": "An app on a blockchain"
         },
         {
           "id": "bug",
@@ -118,7 +111,7 @@
         },
         {
           "id": "wallet",
-          "label": "A type of bank account"
+          "label": "A bank account"
         }
       ],
       "answer": "app",

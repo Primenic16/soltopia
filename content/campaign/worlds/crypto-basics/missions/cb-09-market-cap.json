@@ -9,7 +9,7 @@
       "id": "c1",
       "phase": "learn",
       "title": "Price is one coin",
-      "body": "A price tells you what one coin costs. On its own, it doesn't tell you how big the whole thing is.",
+      "body": "A price is what one coin costs. Alone, it doesn't show how big the whole thing is.",
       "art": "cb.m9.card1"
     },
     {
@@ -25,7 +25,7 @@
       "id": "c3",
       "phase": "learn",
       "title": "Market cap",
-      "body": "Market cap = price × circulating supply. It's the total value of all the coins out there.",
+      "body": "Market cap = price × circulating supply. It's the total value of all coins out there.",
       "art": "cb.m9.card3"
     },
     {
@@ -33,7 +33,7 @@
       "id": "c4",
       "phase": "learn",
       "title": "Cheap isn't small",
-      "body": "A $1 coin with 100 billion coins is bigger than a $1,000 coin with 1 million coins. Compare market caps, not prices.",
+      "body": "$1 × 100 billion coins beats $1,000 × 1 million coins. Compare market caps, not prices.",
       "art": "cb.m9.card4"
     },
     {
@@ -52,69 +52,71 @@
         },
         {
           "id": "price",
-          "label": "It's just the price"
+          "label": "Just the price"
         }
       ],
       "answer": "x",
-      "explain": "Multiply the price of one coin by how many are out there."
+      "explain": "Multiply one coin's price by how many are out."
     },
     {
-      "kind": "choice",
+      "kind": "order",
       "id": "q2",
       "phase": "practise",
-      "prompt": "Coin A: $1 with 50 billion coins. Coin B: $500 with 1 million coins. Which has the bigger market cap?",
-      "choices": [
-        {
-          "id": "b",
-          "label": "Coin B ($500 million)"
-        },
-        {
-          "id": "a",
-          "label": "Coin A ($50 billion)"
-        }
+      "prompt": "Rank by market cap, biggest first.",
+      "explain": "Multiply price by coins: $100 billion, $50 billion, $1 billion, $500 million.",
+      "items": [
+        "$1 coin, 100 billion coins",
+        "$1 coin, 50 billion coins",
+        "$1,000 coin, 1 million coins",
+        "$500 coin, 1 million coins"
       ],
-      "answer": "a",
-      "explain": "$1 × 50 billion = $50 billion. $500 × 1 million = $500 million."
+      "ends": [
+        "Biggest",
+        "Smallest"
+      ]
     },
     {
       "kind": "choice",
       "id": "q3",
       "phase": "practise",
-      "prompt": "A coin costs $0.001. Does that make it cheap to own the whole network?",
+      "prompt": "A coin costs $0.001. Is the whole network cheap?",
       "choices": [
         {
           "id": "no",
-          "label": "No, check the supply first"
+          "label": "No, check the supply"
         },
         {
           "id": "yes",
-          "label": "Yes, a low price means a small network"
+          "label": "Yes, low price, small network"
         }
       ],
       "answer": "no",
       "explain": "A tiny price times a huge supply can still be enormous."
     },
     {
-      "kind": "choice",
+      "kind": "match",
       "id": "q4",
       "phase": "practise",
-      "prompt": "What does circulating supply mean?",
-      "choices": [
+      "prompt": "Match each term to its meaning.",
+      "explain": "Max supply is the ceiling; circulating is what's out today.",
+      "pairs": [
         {
-          "id": "now",
-          "label": "Coins that exist and can be traded now"
+          "left": "Price",
+          "right": "What one coin costs"
         },
         {
-          "id": "max",
-          "label": "The most that will ever exist"
+          "left": "Circulating supply",
+          "right": "Coins that can be traded now"
         },
         {
-          "id": "sold",
-          "label": "Coins sold today"
+          "left": "Max supply",
+          "right": "The most that will ever exist"
+        },
+        {
+          "left": "Market cap",
+          "right": "Price × circulating supply"
         }
-      ],
-      "answer": "now",
-      "explain": "Max supply is the ceiling; circulating is what's out today."
+      ]
     },
     {
       "kind": "live",

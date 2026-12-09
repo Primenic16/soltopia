@@ -9,7 +9,7 @@
       "id": "c1",
       "phase": "learn",
       "title": "Myth: guaranteed profit",
-      "body": "Nobody can promise crypto will go up. Anyone who guarantees profit is either wrong or trying to scam you.",
+      "body": "Nobody can promise crypto goes up. Anyone guaranteeing profit is wrong or trying to scam you.",
       "art": "cb.m10.card1"
     },
     {
@@ -17,7 +17,7 @@
       "id": "c2",
       "phase": "learn",
       "title": "Myth: it's anonymous",
-      "body": "Public blockchains show every payment. Exchanges know who you are. Crypto is more traceable than cash.",
+      "body": "Public blockchains show every payment. Exchanges know who you are. It's more traceable than cash.",
       "art": "cb.m10.card2"
     },
     {
@@ -25,7 +25,7 @@
       "id": "c3",
       "phase": "learn",
       "title": "Myth: it only goes up",
-      "body": "Big coins have dropped more than half their value many times. Prices swing hard in both directions.",
+      "body": "Big coins have lost over half their value many times. Prices swing hard both ways.",
       "art": "cb.m10.card3"
     },
     {
@@ -33,44 +33,43 @@
       "id": "c4",
       "phase": "learn",
       "title": "Learn first",
-      "body": "The safest first step is what you're doing now: learn how it works, practise with no money, and never invest more than you can afford to lose.",
+      "body": "Safest start: learn first, practise with no money, never invest more than you can afford to lose.",
       "art": "cb.m10.card4"
     },
     {
-      "kind": "choice",
+      "kind": "match",
       "id": "q1",
       "phase": "practise",
-      "prompt": "Someone promises you'll double your money in crypto. What's this?",
-      "choices": [
+      "prompt": "Match each myth to the truth.",
+      "explain": "Profit isn't guaranteed, payments are public, prices swing both ways.",
+      "pairs": [
         {
-          "id": "deal",
-          "label": "A good deal"
+          "left": "Guaranteed profit",
+          "right": "A red flag for scams"
         },
         {
-          "id": "redflag",
-          "label": "A red flag: nobody can promise profit"
+          "left": "It's anonymous",
+          "right": "Every payment is public"
         },
         {
-          "id": "normal",
-          "label": "Normal in crypto"
+          "left": "It only goes up",
+          "right": "Big coins have halved many times"
         }
-      ],
-      "answer": "redflag",
-      "explain": "Guaranteed returns are a classic scam sign."
+      ]
     },
     {
       "kind": "choice",
       "id": "q2",
       "phase": "practise",
-      "prompt": "Are payments on public blockchains anonymous?",
+      "prompt": "Are public blockchain payments anonymous?",
       "choices": [
         {
           "id": "yes",
-          "label": "Yes, totally untraceable"
+          "label": "Yes, untraceable"
         },
         {
           "id": "no",
-          "label": "No, they're visible to anyone"
+          "label": "No, anyone can see them"
         }
       ],
       "answer": "no",
@@ -88,33 +87,27 @@
         },
         {
           "id": "yes",
-          "label": "Yes, it has happened many times"
+          "label": "Yes, many times"
         }
       ],
       "answer": "yes",
-      "explain": "Volatility is part of crypto, even for the biggest coins."
+      "explain": "Big swings happen, even for the biggest coins."
     },
     {
-      "kind": "choice",
+      "kind": "fill",
       "id": "q4",
       "phase": "practise",
-      "prompt": "What's a sensible first step?",
-      "choices": [
-        {
-          "id": "learn",
-          "label": "Learn and practise without money"
-        },
-        {
-          "id": "tip",
-          "label": "Follow a tip from a stranger"
-        },
-        {
-          "id": "borrow",
-          "label": "Borrow money to buy fast"
-        }
+      "prompt": "Fill the gap.",
+      "explain": "Learning first is the best protection.",
+      "text": "Never invest more than you can afford to ___.",
+      "options": [
+        "lose",
+        "borrow",
+        "double"
       ],
-      "answer": "learn",
-      "explain": "Learning first is the best protection."
+      "answer": [
+        "lose"
+      ]
     }
   ]
 }

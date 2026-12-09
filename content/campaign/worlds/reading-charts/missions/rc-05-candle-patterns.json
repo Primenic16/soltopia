@@ -9,7 +9,7 @@
       "id": "c1",
       "phase": "learn",
       "title": "Doji: a tie",
-      "body": "A doji opens and closes at almost the same price, so its body is a thin line. Buyers and sellers ended the period roughly even.",
+      "body": "Open and close almost equal, so the body is a thin line. Buyers and sellers ended roughly even.",
       "art": "rc.m5.card1",
       "demo": {
         "illustration": true,
@@ -28,7 +28,7 @@
       "id": "c2",
       "phase": "learn",
       "title": "Hammer: a long lower tail",
-      "body": "A hammer has a small body near the top and a lower wick at least twice the body. Sellers pushed price down, then buyers pushed it back up.",
+      "body": "Small body near the top, lower wick at least twice the body. Sellers pushed down, buyers pushed back.",
       "art": "rc.m5.card2",
       "demo": {
         "illustration": true,
@@ -59,7 +59,7 @@
       "id": "c3",
       "phase": "learn",
       "title": "Engulfing: a takeover",
-      "body": "A bullish engulfing is a bullish candle whose body fully covers the previous bearish body. A bearish engulfing is the mirror image.",
+      "body": "Bullish engulfing: a bullish body fully covers the previous bearish body. Bearish engulfing is the mirror.",
       "art": "rc.m5.card3",
       "demo": {
         "illustration": true,
@@ -90,14 +90,14 @@
       "id": "c4",
       "phase": "learn",
       "title": "Context decides",
-      "body": "A pattern means more near support or resistance, after a clear move. On its own it is one period's story, not a signal to act on.",
+      "body": "Patterns mean more near support or resistance, after a clear move. Alone, they're no signal to act.",
       "art": "rc.m5.card4"
     },
     {
       "kind": "chart-pick",
       "id": "q1",
       "phase": "practise",
-      "prompt": "Practice chart (an illustration). Tap the doji.",
+      "prompt": "Practice chart: tap the doji.",
       "chart": {
         "illustration": true,
         "candles": [
@@ -128,13 +128,13 @@
         ]
       },
       "answer": 1,
-      "explain": "The second candle opened at 105 and closed at 105.2: almost no body, so it's a doji."
+      "explain": "The second candle opened at 105, closed at 105.2: almost no body."
     },
     {
       "kind": "chart-pick",
       "id": "q2",
       "phase": "practise",
-      "prompt": "Practice chart (an illustration). Price has been falling. Tap the hammer.",
+      "prompt": "Practice chart: price has been falling. Tap the hammer.",
       "chart": {
         "illustration": true,
         "candles": [
@@ -171,13 +171,13 @@
         ]
       },
       "answer": 4,
-      "explain": "The last candle has a tiny body near its top and a long lower wick: sellers pushed down, buyers pushed back."
+      "explain": "The last candle: tiny body on top, long lower wick."
     },
     {
       "kind": "choice",
       "id": "q3",
       "phase": "practise",
-      "prompt": "Practice chart (an illustration). The ringed candle and the one before it form which pattern?",
+      "prompt": "Practice chart: the ringed candle and the one before form which pattern?",
       "choices": [
         {
           "id": "doji",
@@ -193,7 +193,7 @@
         }
       ],
       "answer": "engulfing",
-      "explain": "The ringed bullish body (101 to 108) fully covers the previous bearish body (106 to 102).",
+      "explain": "The bullish body (101 to 108) covers the bearish body (106 to 102).",
       "chart": {
         "illustration": true,
         "candles": [
@@ -226,26 +226,20 @@
       }
     },
     {
-      "kind": "choice",
+      "kind": "fill",
       "id": "q4",
       "phase": "practise",
-      "prompt": "A hammer appears in the middle of a range, far from any level. How much should it count?",
-      "choices": [
-        {
-          "id": "little",
-          "label": "Little: patterns need context"
-        },
-        {
-          "id": "lot",
-          "label": "A lot: hammers always work"
-        },
-        {
-          "id": "signal",
-          "label": "It's a clear signal to act"
-        }
+      "prompt": "Fill the gap.",
+      "explain": "Patterns mean more at key levels after a clear move.",
+      "text": "A hammer far from any level counts for ___. Patterns need context.",
+      "options": [
+        "little",
+        "a lot",
+        "everything"
       ],
-      "answer": "little",
-      "explain": "Patterns mean more at key levels after a clear move. Alone, they're one candle's story."
+      "answer": [
+        "little"
+      ]
     },
     {
       "kind": "live",

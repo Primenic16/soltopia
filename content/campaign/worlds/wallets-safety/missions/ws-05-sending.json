@@ -9,7 +9,7 @@
       "id": "c1",
       "phase": "learn",
       "title": "Copy, paste, check",
-      "body": "Copy and paste an address, never type it. Then check that the first and last few characters match. Some malware swaps addresses you copy.",
+      "body": "Paste addresses, never type them. Check the first and last characters. Some malware swaps copied addresses.",
       "art": "ws.m5.card1"
     },
     {
@@ -17,7 +17,7 @@
       "id": "c2",
       "phase": "learn",
       "title": "Match the network",
-      "body": "Coins and tokens live on specific chains. Before sending, check the network matches on both sides, for example Solana to Solana. A mismatch can lose the funds.",
+      "body": "Tokens live on specific chains. Check the network matches both sides, like Solana to Solana. Mismatches lose funds.",
       "art": "ws.m5.card2"
     },
     {
@@ -25,7 +25,7 @@
       "id": "c3",
       "phase": "learn",
       "title": "No undo button",
-      "body": "On Solana, a sent transaction usually can't be reversed. If it goes to the wrong address, nobody can pull it back.",
+      "body": "A Solana send usually can't be reversed. Wrong address? Nobody can pull it back.",
       "art": "ws.m5.card3"
     },
     {
@@ -33,36 +33,30 @@
       "id": "c4",
       "phase": "learn",
       "title": "Test first, then confirm",
-      "body": "For a big amount, send a small test first. Once the transaction is confirmed, you can look it up on a block explorer, a public website that shows the chain.",
+      "body": "Big amount? Send a small test first. Confirmed sends show on a block explorer, a public chain website.",
       "art": "ws.m5.card4"
     },
     {
-      "kind": "choice",
+      "kind": "fill",
       "id": "q1",
       "phase": "practise",
-      "prompt": "How should you enter someone's address?",
-      "choices": [
-        {
-          "id": "type",
-          "label": "Type it from memory"
-        },
-        {
-          "id": "paste",
-          "label": "Copy and paste it, then check the start and end"
-        },
-        {
-          "id": "guess",
-          "label": "Type the first few characters only"
-        }
+      "prompt": "Fill the gap.",
+      "explain": "Pasting avoids typos; checking the start and end catches swapped addresses.",
+      "text": "Some ___ swaps addresses you copy, so check the start and end.",
+      "options": [
+        "malware",
+        "validators",
+        "networks"
       ],
-      "answer": "paste",
-      "explain": "Pasting avoids typos, and checking the start and end catches swapped addresses."
+      "answer": [
+        "malware"
+      ]
     },
     {
       "kind": "choice",
       "id": "q2",
       "phase": "practise",
-      "prompt": "You sent SOL to the wrong address on Solana. Can it be reversed?",
+      "prompt": "You sent SOL to a wrong address. Can it be reversed?",
       "choices": [
         {
           "id": "call",
@@ -70,7 +64,7 @@
         },
         {
           "id": "wait",
-          "label": "Yes, it undoes itself after 24 hours"
+          "label": "Yes, after 24 hours"
         },
         {
           "id": "no",
@@ -78,13 +72,13 @@
         }
       ],
       "answer": "no",
-      "explain": "Solana transactions usually can't be reversed, so the checks come before you send."
+      "explain": "Solana sends usually can't be reversed, so check before you send."
     },
     {
       "kind": "choice",
       "id": "q3",
       "phase": "practise",
-      "prompt": "You're moving USDC from an exchange to your Solana wallet. The exchange's network picker says Ethereum. What do you do?",
+      "prompt": "Moving USDC to your Solana wallet; the exchange picker says Ethereum.",
       "choices": [
         {
           "id": "send",
@@ -92,37 +86,32 @@
         },
         {
           "id": "switch",
-          "label": "Switch to the Solana network first"
+          "label": "Switch to Solana first"
         },
         {
           "id": "any",
-          "label": "Pick any network, they all connect"
+          "label": "Any network, they all connect"
         }
       ],
       "answer": "switch",
-      "explain": "The network must match on both sides. A mismatch can lose the funds."
+      "explain": "The network must match on both sides. A mismatch can lose funds."
     },
     {
-      "kind": "choice",
+      "kind": "order",
       "id": "q4",
       "phase": "practise",
-      "prompt": "You're sending a large amount to a new address. What's a sensible first step?",
-      "choices": [
-        {
-          "id": "test",
-          "label": "Send a small test amount first"
-        },
-        {
-          "id": "all",
-          "label": "Send everything at once to save time"
-        },
-        {
-          "id": "skip",
-          "label": "Skip the checks if the address looks familiar"
-        }
+      "prompt": "Big send to a new address: put the steps in order.",
+      "explain": "Check the address, then a small test proves it before the big send.",
+      "items": [
+        "Paste the address",
+        "Check its first and last characters",
+        "Send a small test amount",
+        "Send the big amount"
       ],
-      "answer": "test",
-      "explain": "A small test proves the address and network are right before the big send."
+      "ends": [
+        "First",
+        "Last"
+      ]
     },
     {
       "kind": "live",

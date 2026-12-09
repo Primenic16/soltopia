@@ -9,7 +9,7 @@
       "id": "c1",
       "phase": "learn",
       "title": "Born in 2009",
-      "body": "Bitcoin was launched in 2009 by someone using the name Satoshi Nakamoto. The goal: money people can send directly, without a bank.",
+      "body": "Someone using the name Satoshi Nakamoto launched Bitcoin in 2009: money sent directly, no bank.",
       "art": "cb.m5.card1"
     },
     {
@@ -17,7 +17,7 @@
       "id": "c2",
       "phase": "learn",
       "title": "Only 21 million",
-      "body": "The rules say there will never be more than 21 million bitcoin. New ones are released slower and slower over time.",
+      "body": "There will never be more than 21 million bitcoin. New ones come slower and slower.",
       "art": "cb.m5.card2"
     },
     {
@@ -25,7 +25,7 @@
       "id": "c3",
       "phase": "learn",
       "title": "Mining",
-      "body": "Bitcoin's network is secured by miners: computers that compete to add the next block and earn new bitcoin for it.",
+      "body": "Miners secure Bitcoin: computers competing to add the next block and earn new bitcoin.",
       "art": "cb.m5.card3"
     },
     {
@@ -33,30 +33,29 @@
       "id": "c4",
       "phase": "learn",
       "title": "Small pieces",
-      "body": "One bitcoin splits into 100 million pieces called satoshis. You can own a tiny slice.",
+      "body": "One bitcoin splits into 100 million satoshis. You can own a tiny slice.",
       "art": "cb.m5.card4"
     },
     {
-      "kind": "choice",
+      "kind": "match",
       "id": "q1",
       "phase": "practise",
-      "prompt": "What is the maximum number of bitcoin that will ever exist?",
-      "choices": [
+      "prompt": "Match each Bitcoin fact.",
+      "explain": "Launched 2009, capped at 21 million, secured by miners.",
+      "pairs": [
         {
-          "id": "none",
-          "label": "There is no limit"
+          "left": "2009",
+          "right": "Bitcoin launched"
         },
         {
-          "id": "21m",
-          "label": "21 million"
+          "left": "21 million",
+          "right": "Most bitcoin that will ever exist"
         },
         {
-          "id": "100m",
-          "label": "100 million"
+          "left": "Miners",
+          "right": "Add blocks, earn new bitcoin"
         }
-      ],
-      "answer": "21m",
-      "explain": "Bitcoin's rules cap the supply at 21 million."
+      ]
     },
     {
       "kind": "choice",
@@ -74,29 +73,27 @@
         },
         {
           "id": "satoshi",
-          "label": "Someone using the name Satoshi Nakamoto"
+          "label": "Someone called Satoshi Nakamoto"
         }
       ],
       "answer": "satoshi",
-      "explain": "Bitcoin was published by Satoshi Nakamoto. Nobody knows for sure who that is."
+      "explain": "Satoshi Nakamoto is a name; nobody knows for sure who."
     },
     {
-      "kind": "choice",
+      "kind": "fill",
       "id": "q3",
       "phase": "practise",
-      "prompt": "Do you have to buy a whole bitcoin?",
-      "choices": [
-        {
-          "id": "no",
-          "label": "No, it splits into tiny pieces"
-        },
-        {
-          "id": "yes",
-          "label": "Yes, only whole coins"
-        }
+      "prompt": "Fill the gap.",
+      "explain": "You don't need a whole coin: 1 bitcoin = 100 million satoshis.",
+      "text": "One bitcoin splits into 100 million ___.",
+      "options": [
+        "satoshis",
+        "miners",
+        "blocks"
       ],
-      "answer": "no",
-      "explain": "1 bitcoin = 100 million satoshis."
+      "answer": [
+        "satoshis"
+      ]
     },
     {
       "kind": "choice",
@@ -106,19 +103,19 @@
       "choices": [
         {
           "id": "secure",
-          "label": "Compete to add blocks and secure the network"
+          "label": "Add blocks, secure the network"
         },
         {
           "id": "dig",
-          "label": "Dig up digital gold in the ground"
+          "label": "Dig digital gold"
         },
         {
           "id": "sell",
-          "label": "Run the exchanges"
+          "label": "Run exchanges"
         }
       ],
       "answer": "secure",
-      "explain": "Miners add blocks and get new bitcoin as a reward."
+      "explain": "Miners add blocks and earn new bitcoin."
     },
     {
       "kind": "live",

@@ -9,7 +9,7 @@
       "id": "c1",
       "phase": "learn",
       "title": "SOL does a job",
-      "body": "SOL is Solana's own coin. It pays network fees, and it can be staked to help secure the network.",
+      "body": "SOL is Solana's coin. It pays fees and can be staked to secure the network.",
       "art": "so.m1.card1"
     },
     {
@@ -17,7 +17,7 @@
       "id": "c2",
       "phase": "learn",
       "title": "Validators run the network",
-      "body": "Validators are computers that check transactions and add new blocks. More SOL staked with a validator gives it more weight, and it earns rewards for doing the job well.",
+      "body": "Validator computers check transactions and add blocks. More stake gives more weight; good work earns rewards.",
       "art": "so.m1.card2"
     },
     {
@@ -25,7 +25,7 @@
       "id": "c3",
       "phase": "learn",
       "title": "Delegating your stake",
-      "body": "You don't need to run a validator yourself. You can delegate SOL to one from your wallet. The SOL stays yours: the validator can't spend it, but it keeps a commission from the rewards.",
+      "body": "No need to run one: delegate SOL from your wallet. It stays yours; the validator takes a commission.",
       "art": "so.m1.card3"
     },
     {
@@ -33,36 +33,39 @@
       "id": "c4",
       "phase": "learn",
       "title": "Rewards vary, unstaking waits",
-      "body": "Staking rewards change over time and aren't guaranteed, and SOL's price can still fall. Unstaking isn't instant: you wait for the current epoch to end, usually a few days.",
+      "body": "Rewards vary and aren't guaranteed. SOL's price can fall. Unstaking waits for the epoch to end: days.",
       "art": "so.m1.card4"
     },
     {
-      "kind": "choice",
+      "kind": "match",
       "id": "q1",
       "phase": "practise",
-      "prompt": "What does a validator do?",
-      "choices": [
+      "prompt": "Match each word to its meaning.",
+      "explain": "Validators run the network; delegated SOL stays yours.",
+      "pairs": [
         {
-          "id": "seed",
-          "label": "Keeps your seed phrase safe"
+          "left": "Validator",
+          "right": "Checks transactions, adds blocks"
         },
         {
-          "id": "check",
-          "label": "Checks transactions and adds blocks"
+          "left": "Delegating",
+          "right": "Lending stake weight; SOL stays yours"
         },
         {
-          "id": "price",
-          "label": "Sets the price of SOL"
+          "left": "Commission",
+          "right": "The validator's cut of rewards"
+        },
+        {
+          "left": "Unstaking",
+          "right": "Waits for the epoch to end"
         }
-      ],
-      "answer": "check",
-      "explain": "Validators do the work of running the network: checking transactions and adding blocks."
+      ]
     },
     {
       "kind": "choice",
       "id": "q2",
       "phase": "practise",
-      "prompt": "You delegate SOL to a validator. Who can spend that SOL?",
+      "prompt": "You delegate SOL. Who can spend it?",
       "choices": [
         {
           "id": "validator",
@@ -70,39 +73,38 @@
         },
         {
           "id": "anyone",
-          "label": "Anyone on the network"
+          "label": "Anyone"
         },
         {
           "id": "you",
-          "label": "Only you: it's still your SOL"
+          "label": "Only you"
         }
       ],
       "answer": "you",
-      "explain": "Delegating lends your weight to a validator, not your coins. The SOL stays in your control."
+      "explain": "Delegating lends weight, not coins. The SOL stays yours."
     },
     {
-      "kind": "choice",
+      "kind": "fill",
       "id": "q3",
       "phase": "practise",
-      "prompt": "A website promises \"guaranteed high staking rewards, every day\". What is that?",
-      "choices": [
-        {
-          "id": "red",
-          "label": "A red flag: real rewards vary"
-        },
-        {
-          "id": "normal",
-          "label": "Normal for staking"
-        }
+      "prompt": "A site promises guaranteed rewards. Why is that a red flag?",
+      "explain": "Real rewards vary, so a guarantee is a warning sign.",
+      "text": "Staking rewards ___ over time and are never ___.",
+      "options": [
+        "change",
+        "guaranteed",
+        "stay fixed"
       ],
-      "answer": "red",
-      "explain": "Staking rewards change over time and are never guaranteed. A guarantee is a warning sign."
+      "answer": [
+        "change",
+        "guaranteed"
+      ]
     },
     {
       "kind": "choice",
       "id": "q4",
       "phase": "practise",
-      "prompt": "You unstake your SOL today. When can you use it?",
+      "prompt": "You unstake today. When can you use it?",
       "choices": [
         {
           "id": "now",
@@ -114,11 +116,11 @@
         },
         {
           "id": "epoch",
-          "label": "After the current epoch ends, usually a few days"
+          "label": "After the epoch ends (days)"
         }
       ],
       "answer": "epoch",
-      "explain": "Unstaking has a waiting time: the SOL unlocks once the current epoch ends."
+      "explain": "Unstaked SOL unlocks once the current epoch ends."
     },
     {
       "kind": "live",

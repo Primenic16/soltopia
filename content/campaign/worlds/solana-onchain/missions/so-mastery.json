@@ -9,7 +9,7 @@
       "id": "c1",
       "phase": "learn",
       "title": "Solana and On-chain: the big check",
-      "body": "Everything from this world in one go: staking, DeFi, pools, tokens, memecoins, NFTs, airdrops, explorers, AI agents and the ecosystem.",
+      "body": "Everything from this world: staking, DeFi, pools, tokens, memecoins, NFTs, airdrops, explorers, AI agents, ecosystem.",
       "art": "so.mastery.card1"
     },
     {
@@ -20,11 +20,11 @@
       "choices": [
         {
           "id": "instant",
-          "label": "It's back in your wallet instantly"
+          "label": "Back instantly"
         },
         {
           "id": "wait",
-          "label": "You wait for the epoch to end, usually a few days"
+          "label": "Wait for the epoch (days)"
         },
         {
           "id": "lost",
@@ -32,75 +32,72 @@
         }
       ],
       "answer": "wait",
-      "explain": "Unstaking takes time: the SOL unlocks after the current epoch."
+      "explain": "Unstaked SOL unlocks after the current epoch."
     },
     {
-      "kind": "choice",
+      "kind": "match",
       "id": "mq2",
       "phase": "practise",
-      "prompt": "You swap a large amount in a small pool and get a worse price than expected. That's...",
-      "choices": [
+      "prompt": "Match each word to its meaning.",
+      "explain": "Four words from this world, each with its own meaning.",
+      "pairs": [
         {
-          "id": "slip",
-          "label": "Slippage"
+          "left": "Slippage",
+          "right": "Worse price from a big swap, small pool"
         },
         {
-          "id": "rug",
-          "label": "A rug pull"
+          "left": "Rug pull",
+          "right": "Creators pull liquidity, price crashes"
         },
         {
-          "id": "airdrop",
-          "label": "An airdrop"
+          "left": "Airdrop",
+          "right": "Tokens sent to many wallets"
+        },
+        {
+          "left": "Validator",
+          "right": "Checks transactions, adds blocks"
         }
-      ],
-      "answer": "slip",
-      "explain": "Big swaps move a small pool's price against you: that gap is slippage."
+      ]
     },
     {
-      "kind": "choice",
+      "kind": "fill",
       "id": "mq3",
       "phase": "practise",
-      "prompt": "Two tokens share a name. Which detail tells you which is real?",
-      "choices": [
-        {
-          "id": "logo",
-          "label": "The logo"
-        },
-        {
-          "id": "hype",
-          "label": "How much people talk about it"
-        },
-        {
-          "id": "mint",
-          "label": "The mint address, checked against official sources"
-        }
+      "prompt": "Two tokens share a name.",
+      "explain": "Names and logos can be copied; mint addresses are unique.",
+      "text": "To find the real one, check the ___ address.",
+      "options": [
+        "mint",
+        "logo",
+        "seed"
       ],
-      "answer": "mint",
-      "explain": "Names and logos can be copied; mint addresses are unique."
+      "answer": [
+        "mint"
+      ]
     },
     {
       "kind": "choice",
       "id": "mq4",
       "phase": "practise",
-      "prompt": "A surprise token's website asks you to sign a transaction to \"claim\" it. What's safest?",
+      "prompt": "A surprise token's site asks you to sign. Safest?",
       "choices": [
         {
           "id": "sign",
-          "label": "Sign it to claim"
+          "label": "Sign to claim"
         },
         {
           "id": "reject",
-          "label": "Reject it and leave the token alone"
+          "label": "Reject, leave it alone"
         }
       ],
       "answer": "reject",
-      "explain": "Malicious transactions can drain a wallet. Never sign what you didn't expect."
+      "explain": "Malicious transactions can drain a wallet. Don't sign the unexpected."
     },
     {
       "kind": "choice",
       "id": "mq5",
       "phase": "practise",
-      "prompt": "Which setup for a trading AI agent is safest?",
+      "prompt": "Safest setup for a trading AI agent?",
       "choices": [
         {
           "id": "seed",
@@ -108,19 +105,19 @@
         },
         {
           "id": "unlimited",
-          "label": "Unlimited access to your main wallet"
+          "label": "Unlimited main-wallet access"
         },
         {
           "id": "small",
-          "label": "A separate wallet, a small amount and spending limits"
+          "label": "Small separate wallet, limits"
         },
         {
           "id": "promise",
-          "label": "A bot that promises daily profit"
+          "label": "A bot promising daily profit"
         }
       ],
       "answer": "small",
-      "explain": "Limits keep the risk small, and nobody can promise profit."
+      "explain": "Limits keep risk small, and nobody can promise profit."
     },
     {
       "kind": "live",

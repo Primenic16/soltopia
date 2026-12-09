@@ -9,13 +9,18 @@
       "id": "m2-c1",
       "phase": "learn",
       "title": "One candle, one time period",
-      "body": "A candle sums up every trade in one time slot, like 30 minutes or one day. It shows four prices: open, high, low and close.",
+      "body": "A candle sums up one time slot, like 30 minutes or a day: open, high, low, close.",
       "art": "mf.m2.card1",
       "demo": {
         "illustration": true,
         "labels": true,
         "candles": [
-          [100, 112, 95, 108]
+          [
+            100,
+            112,
+            95,
+            108
+          ]
         ]
       }
     },
@@ -24,13 +29,23 @@
       "id": "m2-c2",
       "phase": "learn",
       "title": "The body",
-      "body": "The thick part runs from the open to the close. Close above open is bullish, drawn green. Close below open is bearish, drawn red.",
+      "body": "The body runs open to close. Close above open: bullish, green. Below: bearish, red.",
       "art": "mf.m2.card2",
       "demo": {
         "illustration": true,
         "candles": [
-          [100, 106, 98, 105],
-          [105, 107, 97, 99]
+          [
+            100,
+            106,
+            98,
+            105
+          ],
+          [
+            105,
+            107,
+            97,
+            99
+          ]
         ]
       }
     },
@@ -39,13 +54,23 @@
       "id": "m2-c3",
       "phase": "learn",
       "title": "The wicks",
-      "body": "The thin lines show how far price reached. The top of the upper wick is the high; the bottom of the lower wick is the low.",
+      "body": "Wicks show how far price reached. Upper wick top is the high. Lower wick bottom is the low.",
       "art": "mf.m2.card3",
       "demo": {
         "illustration": true,
         "candles": [
-          [100, 115, 99, 102],
-          [102, 103, 88, 101]
+          [
+            100,
+            115,
+            99,
+            102
+          ],
+          [
+            102,
+            103,
+            88,
+            101
+          ]
         ]
       }
     },
@@ -54,48 +79,44 @@
       "id": "m2-c4",
       "phase": "learn",
       "title": "Range",
-      "body": "High minus low is the candle's range: how wide price swung in that period, wicks included. Big ranges mean a busy, jumpy period.",
+      "body": "Range is high minus low, wicks included. Big ranges mean a busy, jumpy period.",
       "art": "mf.m2.card4"
     },
     {
-      "kind": "choice",
+      "kind": "fill",
       "id": "m2-q1",
       "phase": "practise",
-      "prompt": "A candle opens at 50 and closes at 46. What is it?",
-      "choices": [
-        {
-          "id": "bullish",
-          "label": "Bullish"
-        },
-        {
-          "id": "bearish",
-          "label": "Bearish"
-        }
+      "prompt": "Fill the gap.",
+      "explain": "It closed below its open, so it's bearish.",
+      "text": "Opens at 50, closes at 46: a ___ candle.",
+      "options": [
+        "bullish",
+        "bearish"
       ],
-      "answer": "bearish",
-      "explain": "It closed below where it opened, so it's bearish."
+      "answer": [
+        "bearish"
+      ]
     },
     {
-      "kind": "choice",
+      "kind": "match",
       "id": "m2-q2",
       "phase": "practise",
-      "prompt": "What does the top of the upper wick show?",
-      "choices": [
+      "prompt": "Match each part of a candle.",
+      "explain": "Wick ends are the extremes; the body spans open to close.",
+      "pairs": [
         {
-          "id": "open",
-          "label": "The open"
+          "left": "Top of the upper wick",
+          "right": "The high"
         },
         {
-          "id": "high",
-          "label": "The highest price in that period"
+          "left": "Bottom of the lower wick",
+          "right": "The low"
         },
         {
-          "id": "close",
-          "label": "The close"
+          "left": "The body",
+          "right": "Open to close"
         }
-      ],
-      "answer": "high",
-      "explain": "Wicks show the extremes. The top of the upper wick is the high."
+      ]
     },
     {
       "kind": "chart-pick",
@@ -105,10 +126,30 @@
       "chart": {
         "illustration": true,
         "candles": [
-          [105, 106, 99, 100],
-          [100, 101, 95, 96],
-          [96, 104, 95, 103],
-          [103, 104, 97, 98]
+          [
+            105,
+            106,
+            99,
+            100
+          ],
+          [
+            100,
+            101,
+            95,
+            96
+          ],
+          [
+            96,
+            104,
+            95,
+            103
+          ],
+          [
+            103,
+            104,
+            97,
+            98
+          ]
         ]
       },
       "answer": 2,
@@ -118,7 +159,7 @@
       "kind": "choice",
       "id": "m2-q4",
       "phase": "practise",
-      "prompt": "A candle has high 120 and low 90. What is its range?",
+      "prompt": "High 120, low 90. What's the range?",
       "choices": [
         {
           "id": "30",

@@ -9,7 +9,7 @@
       "id": "c1",
       "phase": "learn",
       "title": "One-of-a-kind tokens",
-      "body": "An NFT is a non-fungible token: each one is unique, unlike SOL, where every coin is the same. NFTs are used for art, collectibles, game items and tickets.",
+      "body": "Each NFT is unique; every SOL is the same. NFTs are art, collectibles, game items, tickets.",
       "art": "so.m6.card1"
     },
     {
@@ -17,7 +17,7 @@
       "id": "c2",
       "phase": "learn",
       "title": "What you actually own",
-      "body": "You own the token in your wallet. The picture is usually stored elsewhere, and buying an NFT doesn't normally give you the copyright.",
+      "body": "You own the token. The picture usually lives elsewhere, and you usually don't get copyright.",
       "art": "so.m6.card2"
     },
     {
@@ -25,7 +25,7 @@
       "id": "c3",
       "phase": "learn",
       "title": "Fake collections",
-      "body": "NFTs come in collections. Scammers copy popular art and names to make fakes. Check the verified collection or creator address, not just the picture.",
+      "body": "Scammers copy popular collections. Check the verified collection or creator address, not just the picture.",
       "art": "so.m6.card3"
     },
     {
@@ -33,92 +33,86 @@
       "id": "c4",
       "phase": "learn",
       "title": "Worth what someone pays",
-      "body": "An NFT is only worth what someone will pay for it. Interest can fade, and selling can be slow or impossible.",
+      "body": "An NFT is worth what someone pays. Interest can fade; selling can be slow or impossible.",
       "art": "so.m6.card4"
     },
     {
-      "kind": "choice",
+      "kind": "match",
       "id": "q1",
       "phase": "practise",
-      "prompt": "What makes an NFT different from SOL?",
-      "choices": [
+      "prompt": "Match each to what's true.",
+      "explain": "Every SOL is alike; each NFT is one of a kind.",
+      "pairs": [
         {
-          "id": "valuable",
-          "label": "It's always worth more"
+          "left": "An NFT",
+          "right": "Each one is unique"
         },
         {
-          "id": "unique",
-          "label": "Each NFT is unique"
+          "left": "A SOL coin",
+          "right": "Every one is the same"
         },
         {
-          "id": "cant",
-          "label": "It can't be sent"
+          "left": "The NFT's picture",
+          "right": "Usually stored elsewhere"
         }
-      ],
-      "answer": "unique",
-      "explain": "Every SOL is the same as any other. Each NFT is one of a kind."
+      ]
     },
     {
-      "kind": "choice",
+      "kind": "fill",
       "id": "q2",
       "phase": "practise",
-      "prompt": "You buy an NFT of a drawing. What do you usually own?",
-      "choices": [
-        {
-          "id": "copyright",
-          "label": "The full copyright"
-        },
-        {
-          "id": "wallet",
-          "label": "The artist's wallet"
-        },
-        {
-          "id": "token",
-          "label": "The token, not the copyright"
-        }
+      "prompt": "You buy an NFT of a drawing.",
+      "explain": "You own the token; art rights usually stay with the creator.",
+      "text": "You own the ___, usually not the ___.",
+      "options": [
+        "token",
+        "copyright",
+        "artist's wallet"
       ],
-      "answer": "token",
-      "explain": "You own the token. Rights to the artwork usually stay with the creator."
+      "answer": [
+        "token",
+        "copyright"
+      ]
     },
     {
       "kind": "choice",
       "id": "q3",
       "phase": "practise",
-      "prompt": "A cheap NFT looks exactly like one from a famous collection. What do you check?",
+      "prompt": "A cheap copy of a famous NFT. What do you check?",
       "choices": [
         {
           "id": "address",
-          "label": "The verified collection or creator address"
+          "label": "The verified creator address"
         },
         {
           "id": "picture",
-          "label": "How good the picture looks"
+          "label": "How good it looks"
         },
         {
           "id": "price",
-          "label": "That the price is low"
+          "label": "That it's cheap"
         }
       ],
       "answer": "address",
-      "explain": "Pictures are easy to copy. The collection or creator address shows if it's real."
+      "explain": "Pictures copy easily. The collection or creator address shows what's real."
     },
     {
       "kind": "choice",
       "id": "q4",
       "phase": "practise",
-      "prompt": "Can you always sell an NFT for what you paid?",
+      "prompt": "Can you always resell an NFT for what you paid?",
       "choices": [
         {
           "id": "yes",
-          "label": "Yes, NFTs keep their value"
+          "label": "Yes, NFTs keep value"
         },
         {
           "id": "no",
-          "label": "No: it's only worth what someone will pay"
+          "label": "No, only what buyers pay"
         }
       ],
       "answer": "no",
-      "explain": "If interest fades, buyers disappear and prices can drop or vanish."
+      "explain": "If interest fades, buyers vanish and prices can drop."
     },
     {
       "kind": "live",

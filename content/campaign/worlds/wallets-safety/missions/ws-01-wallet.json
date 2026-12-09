@@ -8,8 +8,8 @@
       "kind": "card",
       "id": "c1",
       "phase": "learn",
-      "title": "Your coins live on the chain",
-      "body": "Your crypto isn't stored inside your phone. It's recorded on the blockchain, the shared record that the whole network keeps.",
+      "title": "Coins live on the chain",
+      "body": "Your crypto isn't in your phone. It's recorded on the blockchain, the network's shared record.",
       "art": "ws.m1.card1"
     },
     {
@@ -17,7 +17,7 @@
       "id": "c2",
       "phase": "learn",
       "title": "A wallet holds keys",
-      "body": "A crypto wallet is an app or device that holds your keys. The keys prove the coins at your address are yours and let you move them.",
+      "body": "A wallet (app or device) holds your keys. They prove your coins are yours and move them.",
       "art": "ws.m1.card2"
     },
     {
@@ -25,7 +25,7 @@
       "id": "c3",
       "phase": "learn",
       "title": "Hot and cold wallets",
-      "body": "A hot wallet is an app on an online phone or computer. A cold wallet, like a hardware wallet, keeps the keys offline, away from hackers.",
+      "body": "Hot wallet: an app on an online device. Cold wallet, like hardware: keys offline, away from hackers.",
       "art": "ws.m1.card3"
     },
     {
@@ -33,44 +33,47 @@
       "id": "c4",
       "phase": "learn",
       "title": "Lose the backup, lose access",
-      "body": "If your phone breaks, your coins are still on the chain. With your wallet's backup you can restore it on a new device. Without it, nobody can get them back.",
+      "body": "Broken phone? Coins stay on-chain. A backup restores the wallet elsewhere. No backup? Nobody can get them back.",
       "art": "ws.m1.card4"
     },
     {
-      "kind": "choice",
+      "kind": "match",
       "id": "q1",
       "phase": "practise",
-      "prompt": "What does a crypto wallet really hold?",
-      "choices": [
+      "prompt": "Match each to what it does.",
+      "explain": "Coins sit on the blockchain. Keys prove they're yours. Cold wallets keep keys offline.",
+      "pairs": [
         {
-          "id": "coins",
-          "label": "The coins themselves"
+          "left": "Blockchain",
+          "right": "Records your coins"
         },
         {
-          "id": "keys",
-          "label": "The keys that control your coins"
+          "left": "Keys",
+          "right": "Prove the coins are yours"
         },
         {
-          "id": "bank",
-          "label": "A bank account"
+          "left": "Hot wallet",
+          "right": "An app on an online device"
+        },
+        {
+          "left": "Cold wallet",
+          "right": "Keeps keys offline"
         }
-      ],
-      "answer": "keys",
-      "explain": "The coins are recorded on the blockchain. The wallet holds the keys that prove they're yours."
+      ]
     },
     {
       "kind": "choice",
       "id": "q2",
       "phase": "practise",
-      "prompt": "Your phone falls in a lake. Where are your coins now?",
+      "prompt": "Your phone falls in a lake. Where are your coins?",
       "choices": [
         {
           "id": "lake",
-          "label": "At the bottom of the lake"
+          "label": "In the lake"
         },
         {
           "id": "app",
-          "label": "Inside the wallet company's office"
+          "label": "At the wallet company"
         },
         {
           "id": "chain",
@@ -78,39 +81,32 @@
         }
       ],
       "answer": "chain",
-      "explain": "Coins never live on the phone. They stay on the blockchain, and a backup lets you reach them again."
+      "explain": "Coins live on the blockchain. A backup lets you reach them again."
     },
     {
-      "kind": "choice",
+      "kind": "fill",
       "id": "q3",
       "phase": "practise",
-      "prompt": "Which kind of wallet keeps your keys offline?",
-      "choices": [
-        {
-          "id": "hardware",
-          "label": "A hardware wallet"
-        },
-        {
-          "id": "hot",
-          "label": "A phone app that's always online"
-        },
-        {
-          "id": "tab",
-          "label": "A browser tab"
-        }
+      "prompt": "Fill the gap.",
+      "explain": "A hardware wallet is a cold wallet: keys stay off the internet.",
+      "text": "A hardware wallet is a ___ wallet. It keeps your keys offline.",
+      "options": [
+        "cold",
+        "hot"
       ],
-      "answer": "hardware",
-      "explain": "A hardware wallet is a cold wallet: it keeps the keys off the internet."
+      "answer": [
+        "cold"
+      ]
     },
     {
       "kind": "choice",
       "id": "q4",
       "phase": "practise",
-      "prompt": "You lost your keys and have no backup. Who can get your coins back?",
+      "prompt": "No keys, no backup. Who can get your coins back?",
       "choices": [
         {
           "id": "company",
-          "label": "The wallet app's company"
+          "label": "The wallet company"
         },
         {
           "id": "nobody",
@@ -122,7 +118,7 @@
         }
       ],
       "answer": "nobody",
-      "explain": "Only the keys can move the coins. Without them or a backup, nobody can help."
+      "explain": "Only keys move coins. Without them or a backup, nobody can help."
     }
   ]
 }

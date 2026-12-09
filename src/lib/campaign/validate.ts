@@ -98,6 +98,8 @@ function parseStep(raw: unknown, where: string, errs: string[]): Step | null {
         const pairs = Array.isArray(raw.pairs) ? raw.pairs : [];
         if (pairs.length < 2 || pairs.length > 5) errs.push(`${at}: a match needs 2 to 5 "pairs"`);
         if (!pairs.every((p) => isObj(p) && str(p.left) && str(p.right))) errs.push(`${at}: every pair needs "left" and "right"`);
+        const lefts = pairs.map((p) => (isObj(p) ? p.left : ""));
+        if (new Set(lefts).size !== lefts.length) errs.push(`${at}: the left-hand items must all be different`);
         const rights = pairs.map((p) => (isObj(p) ? p.right : ""));
         if (new Set(rights).size !== rights.length) errs.push(`${at}: the right-hand items must all be different`);
         return { kind: "match", ...base, pairs: pairs as { left: string; right: string }[] };
@@ -116,6 +118,8 @@ function parseStep(raw: unknown, where: string, errs: string[]): Step | null {
       if (blanks < 1 || blanks > 3) errs.push(`${at}: "text" needs 1 to 3 blanks written as ___`);
       if (!options.every(str) || options.length < 2 || options.length > 8) errs.push(`${at}: "options" must be 2 to 8 words`);
       if (answer.length !== blanks || !answer.every((a) => options.includes(a))) errs.push(`${at}: "answer" must list one option per blank, in order`);
+      if (new Set(answer).size !== answer.length) errs.push(`${at}: each option can fill only one blank; use different words`);
+      if (new Set(options).size !== options.length) errs.push(`${at}: "options" must all be different`);
       return { kind: "fill", ...base, text, options: options as string[], answer: answer as string[] };
     }
     case "live": {

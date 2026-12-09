@@ -9,7 +9,7 @@
       "id": "c1",
       "phase": "learn",
       "title": "FOMO",
-      "body": "FOMO is fear of missing out. A price shoots up, everyone talks about it, and you rush in without a plan, after much of the move already happened.",
+      "body": "FOMO: fear of missing out. A price soars, everyone talks, you rush in late without a plan.",
       "art": "rs.m7.card1"
     },
     {
@@ -17,7 +17,7 @@
       "id": "c2",
       "phase": "learn",
       "title": "Panic selling",
-      "body": "When prices drop fast, fear shouts \"get out now\". Selling in a panic means acting on feelings instead of the plan you made earlier.",
+      "body": "Prices drop fast and fear shouts \"get out now\". Panic selling follows feelings, not your plan.",
       "art": "rs.m7.card2"
     },
     {
@@ -25,7 +25,7 @@
       "id": "c3",
       "phase": "learn",
       "title": "Revenge trading",
-      "body": "After a loss, wanting to win it back fast leads to bigger, rushed trades. One loss can quickly turn into several.",
+      "body": "After a loss, chasing it back leads to bigger, rushed trades. One loss becomes several.",
       "art": "rs.m7.card3"
     },
     {
@@ -33,14 +33,14 @@
       "id": "c4",
       "phase": "learn",
       "title": "The fix: plan and pause",
-      "body": "Write your plan before you start. When you feel a rush of fear or excitement, stop and wait before doing anything.",
+      "body": "Write your plan first. Feel a rush of fear or excitement? Stop and wait.",
       "art": "rs.m7.card4"
     },
     {
       "kind": "choice",
       "id": "q1",
       "phase": "practise",
-      "prompt": "A coin jumped 40% today and everyone online is excited. You feel you must get in now. What is this?",
+      "prompt": "A coin jumped 40%, everyone's excited, you must get in. What's this?",
       "choices": [
         {
           "id": "dca",
@@ -59,70 +59,58 @@
       "explain": "Rushing in because others are excited is fear of missing out."
     },
     {
-      "kind": "choice",
+      "kind": "match",
       "id": "q2",
       "phase": "practise",
-      "prompt": "You lost $50 and instantly want a bigger trade to win it back. What's this called?",
-      "choices": [
+      "prompt": "Match each pair.",
+      "explain": "Each one is a feeling taking over from the plan.",
+      "pairs": [
         {
-          "id": "revenge",
-          "label": "Revenge trading"
+          "left": "FOMO",
+          "right": "Rushing in because others are excited"
         },
         {
-          "id": "paper",
-          "label": "Paper trading"
+          "left": "Revenge trading",
+          "right": "Bigger trades to win back a loss"
         },
         {
-          "id": "dca",
-          "label": "Dollar-cost averaging"
+          "left": "Panic selling",
+          "right": "Selling on fear, not your plan"
         }
-      ],
-      "answer": "revenge",
-      "explain": "Chasing a loss with bigger, rushed trades is revenge trading."
+      ]
     },
     {
-      "kind": "choice",
+      "kind": "fill",
       "id": "q3",
       "phase": "practise",
-      "prompt": "Prices fall fast and you want to get out of everything without checking your plan. What's driving you?",
-      "choices": [
-        {
-          "id": "plan",
-          "label": "Your written plan"
-        },
-        {
-          "id": "patience",
-          "label": "Patience"
-        },
-        {
-          "id": "panic",
-          "label": "Fear and panic"
-        }
+      "prompt": "Fill the gap.",
+      "explain": "Acting on fear instead of your plan is panic selling.",
+      "text": "Panic selling means acting on ___ instead of your plan.",
+      "options": [
+        "feelings",
+        "patience",
+        "rules"
       ],
-      "answer": "panic",
-      "explain": "Acting on fear instead of your plan is panic selling."
+      "answer": [
+        "feelings"
+      ]
     },
     {
-      "kind": "choice",
+      "kind": "order",
       "id": "q4",
       "phase": "practise",
-      "prompt": "What's the best first move when you feel strong fear or greed?",
-      "choices": [
-        {
-          "id": "fast",
-          "label": "Act fast before it's too late"
-        },
-        {
-          "id": "double",
-          "label": "Make your trade bigger"
-        },
-        {
-          "id": "pause",
-          "label": "Pause and check your written plan"
-        }
+      "prompt": "Put the steps in order.",
+      "explain": "A pause lets the feeling pass so your plan decides.",
+      "items": [
+        "Write your plan",
+        "Feel a rush of fear or greed",
+        "Pause and wait",
+        "Check your written plan"
       ],
-      "answer": "pause",
-      "explain": "A pause lets the feeling pass so your plan, not your mood, decides."
+      "ends": [
+        "First",
+        "Last"
+      ]
     },
     {
       "kind": "live",

@@ -9,7 +9,7 @@
       "id": "c1",
       "phase": "learn",
       "title": "Wallets are the front door",
-      "body": "Wallet apps, such as Phantom or Solflare, hold your keys and connect you to Solana apps. Every app you use asks your wallet to approve what it does.",
+      "body": "Wallets like Phantom or Solflare hold your keys and connect you to apps, which ask approval.",
       "art": "so.m10.card1"
     },
     {
@@ -17,7 +17,7 @@
       "id": "c2",
       "phase": "learn",
       "title": "Swapping and lending",
-      "body": "DEXs let you swap tokens, and aggregators like Jupiter search many pools for a good route. Lending apps let you lend and borrow.",
+      "body": "DEXs swap tokens; aggregators like Jupiter search many pools for routes. Lending apps lend and borrow.",
       "art": "so.m10.card2"
     },
     {
@@ -25,7 +25,7 @@
       "id": "c3",
       "phase": "learn",
       "title": "Stablecoins power DeFi",
-      "body": "Stablecoins like USDC are the dollars of DeFi. They're used in swaps, loans and payments because their price aims to stay at $1.",
+      "body": "Stablecoins like USDC, the dollars of DeFi, aim to stay at $1. Used in swaps, loans, payments.",
       "art": "so.m10.card3"
     },
     {
@@ -33,52 +33,45 @@
       "id": "c4",
       "phase": "learn",
       "title": "NFTs and payments",
-      "body": "Solana also hosts NFT marketplaces and payment apps, helped by fast confirmations and small fees. Every app adds its own risk, so check it before you connect.",
+      "body": "Fast, cheap Solana hosts NFT marketplaces and payment apps. Each app adds risk: check before connecting.",
       "art": "so.m10.card4"
     },
     {
-      "kind": "choice",
+      "kind": "match",
       "id": "q1",
       "phase": "practise",
-      "prompt": "What connects you to Solana apps?",
-      "choices": [
+      "prompt": "Place each name on the map.",
+      "explain": "Wallets connect you, aggregators route swaps, stablecoins hold steady.",
+      "pairs": [
         {
-          "id": "search",
-          "label": "A search engine"
+          "left": "Phantom",
+          "right": "A wallet app"
         },
         {
-          "id": "wallet",
-          "label": "A wallet app"
+          "left": "Jupiter",
+          "right": "A swap aggregator"
         },
         {
-          "id": "nft",
-          "label": "An NFT"
+          "left": "USDC",
+          "right": "A stablecoin"
         }
-      ],
-      "answer": "wallet",
-      "explain": "Your wallet holds your keys and approves what each app does."
+      ]
     },
     {
-      "kind": "choice",
+      "kind": "fill",
       "id": "q2",
       "phase": "practise",
-      "prompt": "What does a swap aggregator do?",
-      "choices": [
-        {
-          "id": "seed",
-          "label": "Stores your seed phrase"
-        },
-        {
-          "id": "mint",
-          "label": "Mints new NFTs"
-        },
-        {
-          "id": "route",
-          "label": "Searches many pools for a good swap route"
-        }
+      "prompt": "What does an aggregator do?",
+      "explain": "Aggregators compare pools so your swap finds a good route.",
+      "text": "A swap aggregator searches many ___ for a good route.",
+      "options": [
+        "pools",
+        "wallets",
+        "NFTs"
       ],
-      "answer": "route",
-      "explain": "Aggregators compare pools so your swap can find a good route."
+      "answer": [
+        "pools"
+      ]
     },
     {
       "kind": "choice",
@@ -88,37 +81,37 @@
       "choices": [
         {
           "id": "steady",
-          "label": "Their price aims to stay at $1"
+          "label": "Price aims to stay at $1"
         },
         {
           "id": "grow",
-          "label": "They're guaranteed to grow"
+          "label": "Guaranteed to grow"
         },
         {
           "id": "free",
-          "label": "They're free to make for anyone"
+          "label": "Free for anyone to make"
         }
       ],
       "answer": "steady",
-      "explain": "A steady price makes stablecoins handy for swaps, loans and payments."
+      "explain": "A steady price suits swaps, loans and payments."
     },
     {
       "kind": "choice",
       "id": "q4",
       "phase": "practise",
-      "prompt": "You find a new Solana app. What do you do before connecting your wallet?",
+      "prompt": "A new Solana app. Before connecting your wallet?",
       "choices": [
         {
           "id": "fast",
-          "label": "Connect at once and approve everything"
+          "label": "Connect, approve everything"
         },
         {
           "id": "check",
-          "label": "Check it's the real app and read what you sign"
+          "label": "Check it's real, read approvals"
         }
       ],
       "answer": "check",
-      "explain": "Each app adds risk. Checking first and reading each approval keeps you safe."
+      "explain": "Each app adds risk. Check it and read every approval."
     },
     {
       "kind": "live",

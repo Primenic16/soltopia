@@ -9,7 +9,7 @@
       "id": "c1",
       "phase": "learn",
       "title": "Money you could lose",
-      "body": "Only put in money you could lose completely without hurting your life. Rent, food, bills and emergency savings stay out.",
+      "body": "Only risk money you could lose completely without harm. Rent, food, bills and emergency savings stay out.",
       "art": "rs.m3.card1"
     },
     {
@@ -17,7 +17,7 @@
       "id": "c2",
       "phase": "learn",
       "title": "Never borrow to invest",
-      "body": "Borrowed money must be paid back even if what you bought falls to zero. You can end up owing more than you ever had.",
+      "body": "Borrowed money must be repaid even if your buy hits zero. You can owe more than you had.",
       "art": "rs.m3.card2"
     },
     {
@@ -25,7 +25,7 @@
       "id": "c3",
       "phase": "learn",
       "title": "Leverage multiplies both ways",
-      "body": "Leverage means trading with borrowed money on top of your own. Example: at 10x, a 10% price move becomes a 100% move on your own money, up or down.",
+      "body": "Leverage adds borrowed money to yours. At 10x, a 10% move moves your money 100%, up or down.",
       "art": "rs.m3.card3"
     },
     {
@@ -33,7 +33,7 @@
       "id": "c4",
       "phase": "learn",
       "title": "Wiped out fast",
-      "body": "With leverage, a small move against you can wipe out your whole stake. Example: at 10x, a 10% fall can erase all of your money in the trade.",
+      "body": "A small move against leveraged money can wipe out your stake. At 10x, a 10% fall can.",
       "art": "rs.m3.card4"
     },
     {
@@ -48,51 +48,45 @@
         },
         {
           "id": "spare",
-          "label": "Money you could lose without hurting your life"
+          "label": "Money you could lose safely"
         },
         {
           "id": "emergency",
-          "label": "Your emergency savings"
+          "label": "Emergency savings"
         }
       ],
       "answer": "spare",
-      "explain": "Only money you could lose completely, without harming your daily life, belongs at risk."
+      "explain": "Only money you could lose without harming your life belongs at risk."
     },
     {
-      "kind": "choice",
+      "kind": "fill",
       "id": "q2",
       "phase": "practise",
-      "prompt": "Example: you trade $100 at 5x leverage and the price falls 10%. How much of your $100 is lost?",
-      "choices": [
-        {
-          "id": "5",
-          "label": "$5"
-        },
-        {
-          "id": "10",
-          "label": "$10"
-        },
-        {
-          "id": "50",
-          "label": "$50"
-        }
+      "prompt": "Fill the gap.",
+      "explain": "5 × 10% = 50% of your money, which is $50.",
+      "text": "$100 at 5x leverage, price falls 10%. You lose ___.",
+      "options": [
+        "$5",
+        "$10",
+        "$50"
       ],
-      "answer": "50",
-      "explain": "5 × 10% = 50% of your own money, and 50% of $100 is $50."
+      "answer": [
+        "$50"
+      ]
     },
     {
       "kind": "choice",
       "id": "q3",
       "phase": "practise",
-      "prompt": "You borrow $500 to invest and it falls to zero. What happens?",
+      "prompt": "You borrow $500 to invest; it falls to zero. Then?",
       "choices": [
         {
           "id": "owe",
-          "label": "You still owe the $500"
+          "label": "You still owe $500"
         },
         {
           "id": "gone",
-          "label": "The debt disappears too"
+          "label": "The debt disappears"
         },
         {
           "id": "lender",
@@ -100,29 +94,28 @@
         }
       ],
       "answer": "owe",
-      "explain": "A loan has to be repaid whatever happens to what you bought with it."
+      "explain": "A loan must be repaid whatever happens to what you bought."
     },
     {
-      "kind": "choice",
+      "kind": "match",
       "id": "q4",
       "phase": "practise",
-      "prompt": "Leverage multiplies...",
-      "choices": [
+      "prompt": "Match each pair.",
+      "explain": "Leverage makes every move bigger, in both directions.",
+      "pairs": [
         {
-          "id": "gains",
-          "label": "Only gains"
+          "left": "Leverage",
+          "right": "Multiplies gains and losses"
         },
         {
-          "id": "losses",
-          "label": "Only losses"
+          "left": "Borrowed money",
+          "right": "Must be repaid, even at zero"
         },
         {
-          "id": "both",
-          "label": "Both gains and losses"
+          "left": "Money you could lose",
+          "right": "The only money to risk"
         }
-      ],
-      "answer": "both",
-      "explain": "Leverage makes every move bigger, in both directions."
+      ]
     },
     {
       "kind": "live",

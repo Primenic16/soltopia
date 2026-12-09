@@ -9,7 +9,7 @@
       "id": "c1",
       "phase": "learn",
       "title": "Every network charges a fee",
-      "body": "Every transaction pays a small network fee. It goes to the computers, called validators, that process and record it.",
+      "body": "Every transaction pays a small fee to validators, the computers that process and record it.",
       "art": "ws.m6.card1"
     },
     {
@@ -17,7 +17,7 @@
       "id": "c2",
       "phase": "learn",
       "title": "Paid in the chain's coin",
-      "body": "Fees are paid in the chain's own coin: SOL on Solana, ETH on Ethereum. Even to send USDC on Solana, you need a little SOL for the fee.",
+      "body": "Fees use the chain's coin: SOL on Solana, ETH on Ethereum. USDC sends on Solana need some SOL.",
       "art": "ws.m6.card2"
     },
     {
@@ -25,7 +25,7 @@
       "id": "c3",
       "phase": "learn",
       "title": "Why Solana's fees are small",
-      "body": "Solana is built to handle lots of transactions quickly, so its fees are usually tiny, often a fraction of a cent. On busy networks, fees can rise when demand is high.",
+      "body": "Solana handles lots of transactions fast, so fees are usually tiny. Fees can rise when networks get busy.",
       "art": "ws.m6.card3"
     },
     {
@@ -33,40 +33,39 @@
       "id": "c4",
       "phase": "learn",
       "title": "Check the total",
-      "body": "A fee is a cost, even when it's small. Exchanges may add their own withdrawal fee on top. Check the total before you confirm.",
+      "body": "Fees are a cost, even small ones. Exchanges may add a withdrawal fee. Check the total first.",
       "art": "ws.m6.card4"
     },
     {
-      "kind": "choice",
+      "kind": "match",
       "id": "q1",
       "phase": "practise",
-      "prompt": "Who receives network fees?",
-      "choices": [
+      "prompt": "Match each to its role in fees.",
+      "explain": "Validators get the fees, paid in each chain's own coin.",
+      "pairs": [
         {
-          "id": "receiver",
-          "label": "The person you're sending to"
+          "left": "Validators",
+          "right": "Receive network fees"
         },
         {
-          "id": "validators",
-          "label": "The validators that process transactions"
+          "left": "SOL",
+          "right": "Pays fees on Solana"
         },
         {
-          "id": "bank",
-          "label": "Your bank"
+          "left": "ETH",
+          "right": "Pays fees on Ethereum"
         }
-      ],
-      "answer": "validators",
-      "explain": "Fees pay the computers that process and record transactions."
+      ]
     },
     {
       "kind": "choice",
       "id": "q2",
       "phase": "practise",
-      "prompt": "You want to send USDC on Solana, but your wallet has zero SOL. What's the problem?",
+      "prompt": "Sending USDC on Solana with zero SOL. What's the problem?",
       "choices": [
         {
           "id": "fee",
-          "label": "There's no SOL to pay the fee"
+          "label": "No SOL to pay the fee"
         },
         {
           "id": "none",
@@ -74,39 +73,33 @@
         },
         {
           "id": "usdc",
-          "label": "USDC can never move on Solana"
+          "label": "USDC can't move on Solana"
         }
       ],
       "answer": "fee",
-      "explain": "Fees on Solana are paid in SOL, even when you send a token like USDC."
+      "explain": "Fees on Solana are paid in SOL, even when you send USDC."
     },
     {
-      "kind": "choice",
+      "kind": "fill",
       "id": "q3",
       "phase": "practise",
-      "prompt": "A network gets very busy. What can happen to its fees?",
-      "choices": [
-        {
-          "id": "zero",
-          "label": "They drop to zero"
-        },
-        {
-          "id": "dollars",
-          "label": "They switch to being paid in dollars"
-        },
-        {
-          "id": "rise",
-          "label": "They can go up"
-        }
+      "prompt": "Fill the gap.",
+      "explain": "When lots of people want space at once, fees can rise.",
+      "text": "When a network gets very busy, its fees can ___.",
+      "options": [
+        "rise",
+        "drop to zero",
+        "switch to dollars"
       ],
-      "answer": "rise",
-      "explain": "When lots of people want space at once, fees can rise."
+      "answer": [
+        "rise"
+      ]
     },
     {
       "kind": "choice",
       "id": "q4",
       "phase": "practise",
-      "prompt": "An exchange shows a withdrawal fee and a network fee. What should you look at?",
+      "prompt": "Withdrawal fee plus network fee. What do you check?",
       "choices": [
         {
           "id": "network",

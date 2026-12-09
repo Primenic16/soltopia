@@ -9,7 +9,7 @@
       "id": "c1",
       "phase": "learn",
       "title": "The chain is public",
-      "body": "Every Solana transaction is recorded on a public chain. Anyone can look it up with a block explorer, such as Solana Explorer or Solscan. Addresses aren't names, but what they do is visible.",
+      "body": "Every Solana transaction is public. Explorers like Solana Explorer or Solscan show it. Addresses aren't names.",
       "art": "so.m8.card1"
     },
     {
@@ -17,7 +17,7 @@
       "id": "c2",
       "phase": "learn",
       "title": "Reading a transaction",
-      "body": "An explorer shows a transaction's signature, the wallets involved, what moved, the fee, and whether it succeeded or failed.",
+      "body": "An explorer shows the signature, wallets, what moved, the fee, and success or failure.",
       "art": "so.m8.card2"
     },
     {
@@ -25,7 +25,7 @@
       "id": "c3",
       "phase": "learn",
       "title": "Holders",
-      "body": "Look up a token and you can see its biggest holders. If a few wallets hold most of the supply, selling by just one of them could move the price a lot.",
+      "body": "Explorers show a token's top holders. If a few hold most, one sale can move the price.",
       "art": "so.m8.card3"
     },
     {
@@ -33,62 +33,56 @@
       "id": "c4",
       "phase": "learn",
       "title": "Watching whales",
-      "body": "A whale is a wallet holding a huge amount. A big transfer can mean many things, like moving coins between their own wallets. It's information, not a signal to copy.",
+      "body": "Whales hold huge amounts. Big moves may be between their own wallets. It's info, not a signal.",
       "art": "so.m8.card4"
     },
     {
-      "kind": "choice",
+      "kind": "fill",
       "id": "q1",
       "phase": "practise",
-      "prompt": "Which tool lets you look up a Solana transaction?",
-      "choices": [
-        {
-          "id": "weather",
-          "label": "A weather app"
-        },
-        {
-          "id": "seed",
-          "label": "Your seed phrase"
-        },
-        {
-          "id": "explorer",
-          "label": "A block explorer like Solscan"
-        }
+      "prompt": "Looking up a transaction.",
+      "explain": "Block explorers read the public chain and show every transaction.",
+      "text": "To look up a Solana transaction, use a ___ like Solscan.",
+      "options": [
+        "block explorer",
+        "seed phrase",
+        "weather app"
       ],
-      "answer": "explorer",
-      "explain": "Block explorers read the public chain and show every transaction."
+      "answer": [
+        "block explorer"
+      ]
     },
     {
       "kind": "choice",
       "id": "q2",
       "phase": "practise",
-      "prompt": "Three wallets hold most of a token's supply. Why does that matter?",
+      "prompt": "Three wallets hold most of a token. Why care?",
       "choices": [
         {
           "id": "safe",
-          "label": "It proves the token is safe"
+          "label": "It proves it's safe"
         },
         {
           "id": "dump",
-          "label": "If one sells, the price could fall a lot"
+          "label": "One sale could drop the price"
         },
         {
           "id": "nothing",
-          "label": "It doesn't matter at all"
+          "label": "It doesn't matter"
         }
       ],
       "answer": "dump",
-      "explain": "When supply is concentrated, a few holders can move the price hard."
+      "explain": "Concentrated supply lets a few holders move the price hard."
     },
     {
       "kind": "choice",
       "id": "q3",
       "phase": "practise",
-      "prompt": "A whale moves a lot of SOL. What do you know for sure?",
+      "prompt": "A whale moves lots of SOL. What's certain?",
       "choices": [
         {
           "id": "up",
-          "label": "The price will go up"
+          "label": "The price will rise"
         },
         {
           "id": "crash",
@@ -96,29 +90,32 @@
         },
         {
           "id": "transfer",
-          "label": "A transfer happened; the reason isn't certain"
+          "label": "Only that a transfer happened"
         }
       ],
       "answer": "transfer",
-      "explain": "The chain shows what moved, not why. Big transfers have many possible reasons."
+      "explain": "The chain shows what moved, not why."
     },
     {
-      "kind": "choice",
+      "kind": "match",
       "id": "q4",
       "phase": "practise",
-      "prompt": "What can an explorer show about a transaction?",
-      "choices": [
+      "prompt": "Match each to what's true.",
+      "explain": "Explorers show public details; seed phrases are never on-chain.",
+      "pairs": [
         {
-          "id": "moved",
-          "label": "What moved and whether it succeeded"
+          "left": "Block explorer",
+          "right": "Shows public transaction details"
         },
         {
-          "id": "seed",
-          "label": "The sender's seed phrase"
+          "left": "Whale",
+          "right": "A wallet holding a huge amount"
+        },
+        {
+          "left": "Seed phrase",
+          "right": "Never on-chain"
         }
-      ],
-      "answer": "moved",
-      "explain": "Explorers show public transaction details. Seed phrases are never on-chain."
+      ]
     },
     {
       "kind": "live",

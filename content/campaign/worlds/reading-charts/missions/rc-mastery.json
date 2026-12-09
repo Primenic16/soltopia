@@ -9,14 +9,14 @@
       "id": "c1",
       "phase": "learn",
       "title": "Reading Charts: the big check",
-      "body": "Everything from this world in one go: levels, breakouts, trends, averages, candle patterns, RSI, Bollinger Bands, MACD and percent change. Remember: every one of them describes the past.",
+      "body": "Levels, breakouts, trends, averages, candle patterns, RSI, Bollinger Bands, MACD and percent change. All describe the past.",
       "art": "rc.mastery.card1"
     },
     {
       "kind": "choice",
       "id": "mq1",
       "phase": "practise",
-      "prompt": "Practice chart (an illustration). Price kept stopping its falls near 100. What is 100 here?",
+      "prompt": "Practice chart: falls kept stopping near 100. What is 100?",
       "choices": [
         {
           "id": "res",
@@ -32,7 +32,7 @@
         }
       ],
       "answer": "sup",
-      "explain": "Falls kept stopping there, so it acted as a floor: support.",
+      "explain": "Falls kept stopping there: a floor, so support.",
       "chart": {
         "illustration": true,
         "candles": [
@@ -73,7 +73,7 @@
       "kind": "chart-pick",
       "id": "mq2",
       "phase": "practise",
-      "prompt": "Practice chart (an illustration). Tap the bearish engulfing candle.",
+      "prompt": "Practice chart: tap the bearish engulfing candle.",
       "chart": {
         "illustration": true,
         "candles": [
@@ -104,29 +104,23 @@
         ]
       },
       "answer": 2,
-      "explain": "The third candle is bearish and its body (109 to 103) fully covers the previous bullish body (104 to 108)."
+      "explain": "The third candle's bearish body (109 to 103) covers the bullish one (104 to 108)."
     },
     {
-      "kind": "choice",
+      "kind": "fill",
       "id": "mq3",
       "phase": "practise",
-      "prompt": "Price closes above resistance on high volume. What do you know for sure?",
-      "choices": [
-        {
-          "id": "rise",
-          "label": "Price will keep rising"
-        },
-        {
-          "id": "fake",
-          "label": "It was a fakeout"
-        },
-        {
-          "id": "bo",
-          "label": "A breakout happened, and it can still fail"
-        }
+      "prompt": "Fill the gap.",
+      "explain": "A close above the level is a breakout. Nothing guarantees what's next.",
+      "text": "Price closes above resistance on high volume. That's a ___, and it can still fail.",
+      "options": [
+        "breakout",
+        "fakeout",
+        "guarantee"
       ],
-      "answer": "bo",
-      "explain": "A close above the level is a breakout. Nothing guarantees what comes next."
+      "answer": [
+        "breakout"
+      ]
     },
     {
       "kind": "choice",
@@ -152,25 +146,24 @@
         }
       ],
       "answer": "none",
-      "explain": "They're all built from past prices. They describe, they don't predict."
+      "explain": "All are built from past prices. They describe, not predict."
     },
     {
-      "kind": "choice",
+      "kind": "match",
       "id": "mq5",
       "phase": "practise",
-      "prompt": "Coin A went from 20 to 25. Coin B went from 400 to 440. Which rose more in percent?",
-      "choices": [
+      "prompt": "Match each coin to its percent rise.",
+      "explain": "A: 5 / 20 = +25%. B: 40 / 400 = +10%.",
+      "pairs": [
         {
-          "id": "a",
-          "label": "Coin A"
+          "left": "Coin A: 20 to 25",
+          "right": "+25%"
         },
         {
-          "id": "b",
-          "label": "Coin B"
+          "left": "Coin B: 400 to 440",
+          "right": "+10%"
         }
-      ],
-      "answer": "a",
-      "explain": "A: 5 / 20 = +25%. B: 40 / 400 = +10%."
+      ]
     },
     {
       "kind": "live",

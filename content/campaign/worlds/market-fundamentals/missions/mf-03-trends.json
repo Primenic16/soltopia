@@ -9,17 +9,47 @@
       "id": "m3-c1",
       "phase": "learn",
       "title": "Uptrend",
-      "body": "Price keeps making higher highs and higher lows. Each dip stops above the last one.",
+      "body": "Higher highs and higher lows. Each dip stops above the last one.",
       "art": "mf.m3.card1",
       "demo": {
         "illustration": true,
         "candles": [
-          [100, 104, 99, 103],
-          [103, 108, 101, 106],
-          [106, 107, 102, 104],
-          [104, 112, 103, 111],
-          [111, 113, 106, 108],
-          [108, 117, 107, 116]
+          [
+            100,
+            104,
+            99,
+            103
+          ],
+          [
+            103,
+            108,
+            101,
+            106
+          ],
+          [
+            106,
+            107,
+            102,
+            104
+          ],
+          [
+            104,
+            112,
+            103,
+            111
+          ],
+          [
+            111,
+            113,
+            106,
+            108
+          ],
+          [
+            108,
+            117,
+            107,
+            116
+          ]
         ]
       }
     },
@@ -28,17 +58,47 @@
       "id": "m3-c2",
       "phase": "learn",
       "title": "Downtrend",
-      "body": "Price keeps making lower highs and lower lows. Each bounce stops below the last one.",
+      "body": "Lower highs and lower lows. Each bounce stops below the last one.",
       "art": "mf.m3.card2",
       "demo": {
         "illustration": true,
         "candles": [
-          [116, 117, 111, 112],
-          [112, 114, 106, 107],
-          [107, 110, 105, 109],
-          [109, 110, 100, 101],
-          [101, 105, 100, 104],
-          [104, 105, 95, 96]
+          [
+            116,
+            117,
+            111,
+            112
+          ],
+          [
+            112,
+            114,
+            106,
+            107
+          ],
+          [
+            107,
+            110,
+            105,
+            109
+          ],
+          [
+            109,
+            110,
+            100,
+            101
+          ],
+          [
+            101,
+            105,
+            100,
+            104
+          ],
+          [
+            104,
+            105,
+            95,
+            96
+          ]
         ]
       }
     },
@@ -47,17 +107,47 @@
       "id": "m3-c3",
       "phase": "learn",
       "title": "Sideways",
-      "body": "Price bounces between a ceiling and a floor without going anywhere. No trend is also a reading.",
+      "body": "Price bounces between a ceiling and a floor. No trend is also a reading.",
       "art": "mf.m3.card3",
       "demo": {
         "illustration": true,
         "candles": [
-          [100, 104, 99, 103],
-          [103, 105, 98, 99],
-          [99, 104, 98, 103],
-          [103, 105, 99, 100],
-          [100, 104, 98, 102],
-          [102, 105, 99, 100]
+          [
+            100,
+            104,
+            99,
+            103
+          ],
+          [
+            103,
+            105,
+            98,
+            99
+          ],
+          [
+            99,
+            104,
+            98,
+            103
+          ],
+          [
+            103,
+            105,
+            99,
+            100
+          ],
+          [
+            100,
+            104,
+            98,
+            102
+          ],
+          [
+            102,
+            105,
+            99,
+            100
+          ]
         ]
       }
     },
@@ -66,30 +156,29 @@
       "id": "m3-c4",
       "phase": "learn",
       "title": "Zoom matters",
-      "body": "The same coin can trend up on a daily chart and down on a 30-minute chart. Always say which timeframe you're reading.",
+      "body": "A coin can trend up on the daily chart, down on the 30-minute. Name your timeframe.",
       "art": "mf.m3.card4"
     },
     {
-      "kind": "choice",
+      "kind": "match",
       "id": "m3-q1",
       "phase": "practise",
-      "prompt": "Each high is higher than the last, and each low is higher than the last. Which trend is that?",
-      "choices": [
+      "prompt": "Match each pattern to its trend.",
+      "explain": "Highs and lows rising, falling, or stuck in a range.",
+      "pairs": [
         {
-          "id": "up",
-          "label": "Uptrend"
+          "left": "Higher highs, higher lows",
+          "right": "Uptrend"
         },
         {
-          "id": "down",
-          "label": "Downtrend"
+          "left": "Lower highs, lower lows",
+          "right": "Downtrend"
         },
         {
-          "id": "sideways",
-          "label": "Sideways"
+          "left": "Stuck between floor and ceiling",
+          "right": "Sideways"
         }
-      ],
-      "answer": "up",
-      "explain": "Higher highs and higher lows define an uptrend."
+      ]
     },
     {
       "kind": "choice",
@@ -99,12 +188,42 @@
       "chart": {
         "illustration": true,
         "candles": [
-          [116, 117, 111, 112],
-          [112, 114, 106, 107],
-          [107, 110, 105, 109],
-          [109, 110, 100, 101],
-          [101, 105, 100, 104],
-          [104, 105, 95, 96]
+          [
+            116,
+            117,
+            111,
+            112
+          ],
+          [
+            112,
+            114,
+            106,
+            107
+          ],
+          [
+            107,
+            110,
+            105,
+            109
+          ],
+          [
+            109,
+            110,
+            100,
+            101
+          ],
+          [
+            101,
+            105,
+            100,
+            104
+          ],
+          [
+            104,
+            105,
+            95,
+            96
+          ]
         ]
       },
       "choices": [
@@ -125,32 +244,26 @@
       "explain": "Lower highs and lower lows: a downtrend."
     },
     {
-      "kind": "choice",
+      "kind": "fill",
       "id": "m3-q3",
       "phase": "practise",
-      "prompt": "Price has bounced between 98 and 105 for weeks. What do we call that?",
-      "choices": [
-        {
-          "id": "up",
-          "label": "Uptrend"
-        },
-        {
-          "id": "down",
-          "label": "Downtrend"
-        },
-        {
-          "id": "sideways",
-          "label": "Sideways range"
-        }
+      "prompt": "Fill the gap.",
+      "explain": "Stuck between a floor and a ceiling: a sideways range.",
+      "text": "Stuck between 98 and 105 for weeks? That's a ___ range.",
+      "options": [
+        "sideways",
+        "rising",
+        "falling"
       ],
-      "answer": "sideways",
-      "explain": "Stuck between a floor and a ceiling: a sideways range."
+      "answer": [
+        "sideways"
+      ]
     },
     {
       "kind": "choice",
       "id": "m3-q4",
       "phase": "practise",
-      "prompt": "A coin is in a daily uptrend but just fell for two hours. Is the daily uptrend broken?",
+      "prompt": "Daily uptrend, but a two-hour drop. Is the daily trend broken?",
       "choices": [
         {
           "id": "yes",
@@ -158,11 +271,11 @@
         },
         {
           "id": "no",
-          "label": "Not necessarily: different timeframe"
+          "label": "Not necessarily"
         }
       ],
       "answer": "no",
-      "explain": "A short dip on a small timeframe doesn't break a daily trend by itself. Check the timeframe you trade on."
+      "explain": "A short dip on a small timeframe doesn't break a daily trend."
     },
     {
       "kind": "live",

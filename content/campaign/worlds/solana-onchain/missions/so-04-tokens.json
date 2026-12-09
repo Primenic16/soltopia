@@ -9,7 +9,7 @@
       "id": "c1",
       "phase": "learn",
       "title": "Tokens on Solana",
-      "body": "Most tokens on Solana are SPL tokens, made with Solana's standard token program. USDC on Solana is one. One wallet can hold many different tokens.",
+      "body": "Most Solana tokens, like USDC, use the standard SPL token program. A wallet holds many.",
       "art": "so.m4.card1"
     },
     {
@@ -17,7 +17,7 @@
       "id": "c2",
       "phase": "learn",
       "title": "The mint address",
-      "body": "Every SPL token has a mint address: a unique ID that says exactly which token it is. Two tokens can share a name, but never a mint address.",
+      "body": "Each SPL token has a mint address, its unique ID. Names can repeat; mint addresses can't.",
       "art": "so.m4.card2"
     },
     {
@@ -25,7 +25,7 @@
       "id": "c3",
       "phase": "learn",
       "title": "Anyone can make a token",
-      "body": "Creating a token on Solana is cheap and quick. Anyone can do it, and they can give it any name or logo, even a famous one.",
+      "body": "Making a Solana token is cheap and quick. Anyone can, with any name or logo.",
       "art": "so.m4.card3"
     },
     {
@@ -33,58 +33,57 @@
       "id": "c4",
       "phase": "learn",
       "title": "Check the address, not the name",
-      "body": "Fake tokens copy the names and logos of real ones. Before you swap, compare the mint address with the project's official site or a trusted explorer.",
+      "body": "Fakes copy names and logos. Before swapping, check the mint with the official site or a trusted explorer.",
       "art": "so.m4.card4"
     },
     {
-      "kind": "choice",
+      "kind": "match",
       "id": "q1",
       "phase": "practise",
-      "prompt": "What is a token's mint address?",
-      "choices": [
+      "prompt": "Match each word to its meaning.",
+      "explain": "Names repeat; the mint address identifies exactly one token.",
+      "pairs": [
         {
-          "id": "price",
-          "label": "Its current price"
+          "left": "Mint address",
+          "right": "A token's unique ID"
         },
         {
-          "id": "seed",
-          "label": "The creator's seed phrase"
+          "left": "SPL token",
+          "right": "Made with Solana's token program"
         },
         {
-          "id": "id",
-          "label": "Its unique ID on Solana"
+          "left": "Name and logo",
+          "right": "Easy for anyone to copy"
         }
-      ],
-      "answer": "id",
-      "explain": "The mint address identifies exactly one token. Names can repeat; mint addresses can't."
+      ]
     },
     {
       "kind": "choice",
       "id": "q2",
       "phase": "practise",
-      "prompt": "Two tokens are both called \"USDC\". How do you find the real one?",
+      "prompt": "Two tokens called \"USDC\". How do you find the real one?",
       "choices": [
         {
           "id": "logo",
-          "label": "Pick the nicer logo"
+          "label": "The nicer logo"
         },
         {
           "id": "mint",
-          "label": "Check the mint address against official sources"
+          "label": "Check the mint address"
         },
         {
           "id": "cheap",
-          "label": "Pick the cheaper one"
+          "label": "The cheaper one"
         }
       ],
       "answer": "mint",
-      "explain": "Names and logos are easy to copy. The mint address is the reliable check."
+      "explain": "Names and logos copy easily. The mint address is the check."
     },
     {
       "kind": "choice",
       "id": "q3",
       "phase": "practise",
-      "prompt": "Who can create a new token on Solana?",
+      "prompt": "Who can create a Solana token?",
       "choices": [
         {
           "id": "anyone",
@@ -100,25 +99,25 @@
         }
       ],
       "answer": "anyone",
-      "explain": "Making a token is open to anyone, which is why fakes are common."
+      "explain": "Anyone can make a token, which is why fakes are common."
     },
     {
-      "kind": "choice",
+      "kind": "fill",
       "id": "q4",
       "phase": "practise",
-      "prompt": "Can someone give a new token a famous name and logo?",
-      "choices": [
-        {
-          "id": "no",
-          "label": "No, the chain blocks copies"
-        },
-        {
-          "id": "yes",
-          "label": "Yes, names and logos are easy to copy"
-        }
+      "prompt": "How do you spot a copycat token?",
+      "explain": "Nothing stops a copycat name, so check the mint address.",
+      "text": "Names and logos are easy to ___, so check the ___ address.",
+      "options": [
+        "copy",
+        "mint",
+        "lock",
+        "price"
       ],
-      "answer": "yes",
-      "explain": "Nothing stops a copycat name. That's why you check the mint address."
+      "answer": [
+        "copy",
+        "mint"
+      ]
     },
     {
       "kind": "live",

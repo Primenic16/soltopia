@@ -9,7 +9,7 @@
       "id": "c1",
       "phase": "learn",
       "title": "Trend first",
-      "body": "Start with the big picture. Higher highs and lows, lower ones, or sideways? Then check a longer timeframe too.",
+      "body": "Start big: higher highs and lows, lower ones, or sideways? Then check a longer timeframe.",
       "art": "rc.m10.card1"
     },
     {
@@ -17,7 +17,7 @@
       "id": "c2",
       "phase": "learn",
       "title": "Levels next",
-      "body": "Mark the support and resistance that price has reacted to before. Note where the latest price sits between them.",
+      "body": "Mark support and resistance price reacted to before. Note where price sits between them.",
       "art": "rc.m10.card2"
     },
     {
@@ -25,7 +25,7 @@
       "id": "c3",
       "phase": "learn",
       "title": "Volume and timeframe",
-      "body": "Check whether volume was high or low during the move. Say which timeframe you're reading: a 30-minute chart and a daily chart can disagree.",
+      "body": "Was volume high or low during the move? Name your timeframe: 30-minute and daily charts can disagree.",
       "art": "rc.m10.card3"
     },
     {
@@ -33,44 +33,38 @@
       "id": "c4",
       "phase": "learn",
       "title": "No single signal",
-      "body": "One candle, one cross or one RSI number is never enough. Look for several things that agree, and remember: all of it describes the past.",
+      "body": "One candle, cross or RSI reading is never enough. Look for several that agree. All describe the past.",
       "art": "rc.m10.card4"
     },
     {
-      "kind": "choice",
+      "kind": "order",
       "id": "q1",
       "phase": "practise",
-      "prompt": "What comes first on the chart checklist?",
-      "choices": [
-        {
-          "id": "candle",
-          "label": "The last candle's shape"
-        },
-        {
-          "id": "rsi",
-          "label": "The RSI number"
-        },
-        {
-          "id": "trend",
-          "label": "The trend"
-        }
+      "prompt": "Put the checklist in order.",
+      "explain": "Start with the big picture, then zoom into details.",
+      "items": [
+        "The trend",
+        "Support and resistance levels",
+        "Volume and timeframe"
       ],
-      "answer": "trend",
-      "explain": "Start with the big picture, then zoom into details."
+      "ends": [
+        "First",
+        "Last"
+      ]
     },
     {
       "kind": "choice",
       "id": "q2",
       "phase": "practise",
-      "prompt": "Practice chart (an illustration). The last candle is a hammer, but the chart shows lower highs and lower lows. What's the careful reading?",
+      "prompt": "Practice chart: a hammer, but lower highs and lower lows. Careful reading?",
       "choices": [
         {
           "id": "still",
-          "label": "Still a downtrend; one hammer isn't enough"
+          "label": "Still a downtrend"
         },
         {
           "id": "reversed",
-          "label": "The trend has reversed up"
+          "label": "The trend reversed up"
         },
         {
           "id": "cancel",
@@ -78,7 +72,7 @@
         }
       ],
       "answer": "still",
-      "explain": "The structure is still down. One candle is one piece of evidence, not a verdict.",
+      "explain": "The structure is still down. One candle isn't a verdict.",
       "chart": {
         "illustration": true,
         "candles": [
@@ -116,32 +110,26 @@
       }
     },
     {
-      "kind": "choice",
+      "kind": "fill",
       "id": "q3",
       "phase": "practise",
-      "prompt": "A daily chart trends up, and a 30-minute chart trends down. Which is right?",
-      "choices": [
-        {
-          "id": "daily",
-          "label": "Only the daily"
-        },
-        {
-          "id": "both",
-          "label": "Both, on different timeframes"
-        },
-        {
-          "id": "neither",
-          "label": "Neither, charts are random"
-        }
+      "prompt": "Fill the gap.",
+      "explain": "Timeframes can disagree. Always say which one you read.",
+      "text": "A daily chart trends up, a 30-minute chart trends down. Both can be right: timeframes can ___.",
+      "options": [
+        "disagree",
+        "never differ",
+        "be random"
       ],
-      "answer": "both",
-      "explain": "Timeframes can disagree. Always say which one you're reading."
+      "answer": [
+        "disagree"
+      ]
     },
     {
       "kind": "choice",
       "id": "q4",
       "phase": "practise",
-      "prompt": "How many signals should a careful chart reader rely on?",
+      "prompt": "How many signals should a careful reader rely on?",
       "choices": [
         {
           "id": "one",
@@ -153,11 +141,11 @@
         },
         {
           "id": "several",
-          "label": "Several that agree, never one alone"
+          "label": "Several that agree"
         }
       ],
       "answer": "several",
-      "explain": "Combine trend, levels, volume and timeframe. Even then, it's a description, not a prediction."
+      "explain": "Combine trend, levels, volume and timeframe. Still a description, not a prediction."
     },
     {
       "kind": "live",

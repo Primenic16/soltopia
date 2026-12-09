@@ -9,21 +9,24 @@
       "id": "mfx-c1",
       "phase": "learn",
       "title": "Mastery challenge",
-      "body": "No new lessons here. A mix of everything from this world, then two real market reads. Clear it to open the next world.",
+      "body": "Everything from this world, then two real market reads. Clear it to open the next world.",
       "art": "mf.mastery.card1"
     },
     {
-      "kind": "choice",
+      "kind": "fill",
       "id": "mfx-q1",
       "phase": "practise",
-      "prompt": "Sellers outnumber buyers at today's price. What tends to happen?",
-      "choices": [
-        { "id": "up", "label": "Price rises" },
-        { "id": "down", "label": "Price falls" },
-        { "id": "same", "label": "Price is locked" }
+      "prompt": "Fill the gap.",
+      "explain": "More supply than demand: sellers accept lower prices.",
+      "text": "Sellers outnumber buyers, so price tends to ___.",
+      "options": [
+        "fall",
+        "rise",
+        "stay locked"
       ],
-      "answer": "down",
-      "explain": "More supply than demand: sellers accept lower prices to get filled."
+      "answer": [
+        "fall"
+      ]
     },
     {
       "kind": "chart-pick",
@@ -33,40 +36,77 @@
       "chart": {
         "illustration": true,
         "candles": [
-          [100, 104, 99, 103],
-          [103, 106, 102, 105],
-          [105, 106, 98, 99],
-          [99, 103, 98, 102]
+          [
+            100,
+            104,
+            99,
+            103
+          ],
+          [
+            103,
+            106,
+            102,
+            105
+          ],
+          [
+            105,
+            106,
+            98,
+            99
+          ],
+          [
+            99,
+            103,
+            98,
+            102
+          ]
         ]
       },
       "answer": 2,
       "explain": "The third candle opened at 105 and closed at 99: close below open, so it's bearish."
     },
     {
-      "kind": "choice",
+      "kind": "match",
       "id": "mfx-q3",
       "phase": "practise",
-      "prompt": "A candle's high is 80 and its low is 74. Its open is 75 and close is 79. What's its range?",
-      "choices": [
-        { "id": "4", "label": "4" },
-        { "id": "6", "label": "6" },
-        { "id": "5", "label": "5" }
-      ],
-      "answer": "6",
-      "explain": "Range is high minus low, wicks included: 80 − 74 = 6. Open to close (4) is only the body."
+      "prompt": "Match each candle part to its meaning.",
+      "explain": "Range is high minus low, wicks included; the body is open to close.",
+      "pairs": [
+        {
+          "left": "High minus low",
+          "right": "The range"
+        },
+        {
+          "left": "Open to close",
+          "right": "The body"
+        },
+        {
+          "left": "Top of the upper wick",
+          "right": "The high"
+        }
+      ]
     },
     {
       "kind": "choice",
       "id": "mfx-q4",
       "phase": "practise",
-      "prompt": "Lower highs and lower lows, over and over. What are you looking at?",
+      "prompt": "Lower highs and lower lows, again and again. What's that?",
       "choices": [
-        { "id": "up", "label": "Uptrend" },
-        { "id": "down", "label": "Downtrend" },
-        { "id": "sideways", "label": "Sideways" }
+        {
+          "id": "up",
+          "label": "Uptrend"
+        },
+        {
+          "id": "down",
+          "label": "Downtrend"
+        },
+        {
+          "id": "sideways",
+          "label": "Sideways"
+        }
       ],
       "answer": "down",
-      "explain": "Each bounce and each dip lands lower than the last: a downtrend."
+      "explain": "Each bounce and dip lands lower: a downtrend."
     },
     {
       "kind": "live",

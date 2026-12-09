@@ -9,7 +9,7 @@
       "id": "c1",
       "phase": "learn",
       "title": "What liquidity means",
-      "body": "Liquidity is how easily you can buy or sell without moving the price. A liquid market has lots of buyers and sellers waiting at nearby prices.",
+      "body": "Liquidity: how easily you buy or sell without moving price. Liquid markets have many orders nearby.",
       "art": "mf.m8.card1"
     },
     {
@@ -17,7 +17,7 @@
       "id": "c2",
       "phase": "learn",
       "title": "Thin markets jump",
-      "body": "In a thin market, few orders wait near the price. One big order eats through them, and the price leaps or drops in seconds.",
+      "body": "Thin markets have few orders near the price. One big order eats them; price jumps in seconds.",
       "art": "mf.m8.card2"
     },
     {
@@ -25,7 +25,7 @@
       "id": "c3",
       "phase": "learn",
       "title": "The spread",
-      "body": "The gap between the best price a buyer offers and the best price a seller asks is the spread. Liquid markets have small spreads. Thin ones have wide spreads that cost you on every trade.",
+      "body": "The spread is the gap between best buy and best sell offers. Liquid: small. Thin: wide, costly.",
       "art": "mf.m8.card3"
     },
     {
@@ -33,70 +33,67 @@
       "id": "c4",
       "phase": "learn",
       "title": "Volume hints at liquidity",
-      "body": "Busy markets with high volume are usually more liquid. A coin with very low volume can be hard to sell when you want to.",
+      "body": "High-volume markets are usually more liquid. Very low volume can make selling hard.",
       "art": "mf.m8.card4"
     },
     {
-      "kind": "choice",
+      "kind": "match",
       "id": "q1",
       "phase": "practise",
-      "prompt": "Which market is more liquid?",
-      "choices": [
+      "prompt": "Match each term to its meaning.",
+      "explain": "Many orders near the price make a market liquid.",
+      "pairs": [
         {
-          "id": "thin",
-          "label": "A few orders, far apart in price"
+          "left": "Liquid market",
+          "right": "Many orders near the price"
         },
         {
-          "id": "deep",
-          "label": "Many buyers and sellers at close prices"
+          "left": "Thin market",
+          "right": "Few orders, far apart"
+        },
+        {
+          "left": "Spread",
+          "right": "Gap between best buy and sell"
         }
-      ],
-      "answer": "deep",
-      "explain": "Lots of orders close to the price make it easy to trade without moving it."
+      ]
     },
     {
       "kind": "choice",
       "id": "q2",
       "phase": "practise",
-      "prompt": "Someone sells a large amount of a tiny coin and the price drops 20% in a minute. Why?",
+      "prompt": "A big sell drops a tiny coin 20% in a minute. Why?",
       "choices": [
         {
           "id": "supply",
-          "label": "The coin's supply doubled"
+          "label": "Supply doubled"
         },
         {
           "id": "volume",
-          "label": "Everyone in crypto sold at once"
+          "label": "Everyone sold at once"
         },
         {
           "id": "thin",
-          "label": "Few buyers were waiting near the price"
+          "label": "Few buyers near the price"
         }
       ],
       "answer": "thin",
-      "explain": "In a thin market the big sell ate through the few buyers, so each deal landed lower."
+      "explain": "The big sell ate through the few buyers waiting."
     },
     {
-      "kind": "choice",
+      "kind": "fill",
       "id": "q3",
       "phase": "practise",
-      "prompt": "The best buy offer is 99 and the best sell offer is 101. What's the spread?",
-      "choices": [
-        {
-          "id": "2",
-          "label": "2"
-        },
-        {
-          "id": "99",
-          "label": "99"
-        },
-        {
-          "id": "200",
-          "label": "200"
-        }
+      "prompt": "Fill the gap.",
+      "explain": "Spread = 101 − 99 = 2.",
+      "text": "Best buy 99, best sell 101: the spread is ___.",
+      "options": [
+        "2",
+        "99",
+        "200"
       ],
-      "answer": "2",
-      "explain": "Spread = best sell offer − best buy offer = 101 − 99 = 2."
+      "answer": [
+        "2"
+      ]
     },
     {
       "kind": "choice",
@@ -106,11 +103,11 @@
       "choices": [
         {
           "id": "down",
-          "label": "The coin can't go down"
+          "label": "Coin can't go down"
         },
         {
           "id": "hard",
-          "label": "It can be hard to sell without moving the price"
+          "label": "Hard to sell without moving price"
         },
         {
           "id": "free",
@@ -118,7 +115,7 @@
         }
       ],
       "answer": "hard",
-      "explain": "Low volume usually means few buyers and sellers, so selling can push the price around."
+      "explain": "Few buyers and sellers, so selling can push the price."
     },
     {
       "kind": "live",

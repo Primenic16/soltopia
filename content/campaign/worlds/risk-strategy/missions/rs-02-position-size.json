@@ -9,7 +9,7 @@
       "id": "c1",
       "phase": "learn",
       "title": "What position size means",
-      "body": "Position size is how much money you put into one idea. It decides how much a single mistake can cost you.",
+      "body": "Position size is how much you put into one idea. It sets what one mistake costs.",
       "art": "rs.m2.card1"
     },
     {
@@ -17,7 +17,7 @@
       "id": "c2",
       "phase": "learn",
       "title": "A small, fixed share",
-      "body": "Many careful traders limit the risk on any one idea to a small fixed share of their money, such as 1% or 2%. Then no single mistake does much damage.",
+      "body": "Careful traders often limit risk per idea to a small fixed share, like 1% or 2%.",
       "art": "rs.m2.card2"
     },
     {
@@ -25,7 +25,7 @@
       "id": "c3",
       "phase": "learn",
       "title": "The simple maths",
-      "body": "Example: you have $1,000 and limit risk to 2% per idea. 2% of $1,000 is $1,000 × 0.02 = $20. That's the most you plan to lose on that idea.",
+      "body": "$1,000 with 2% risk per idea: $1,000 × 0.02 = $20. That's your planned maximum loss.",
       "art": "rs.m2.card3"
     },
     {
@@ -33,36 +33,30 @@
       "id": "c4",
       "phase": "learn",
       "title": "Why small shares protect you",
-      "body": "Example: ten losses in a row at 2% each still leave you over 80% of your money. At 20% each, only about 11% would be left.",
+      "body": "Ten 2% losses in a row leave over 80%. Ten 20% losses leave about 11%.",
       "art": "rs.m2.card4"
     },
     {
-      "kind": "choice",
+      "kind": "fill",
       "id": "q1",
       "phase": "practise",
-      "prompt": "Example: you have $500 and limit risk to 1% per idea. What's the most you plan to lose?",
-      "choices": [
-        {
-          "id": "50",
-          "label": "$50"
-        },
-        {
-          "id": "5",
-          "label": "$5"
-        },
-        {
-          "id": "half",
-          "label": "$0.50"
-        }
+      "prompt": "Fill the gap.",
+      "explain": "1% of $500 is $500 × 0.01 = $5.",
+      "text": "You have $500 and risk 1% per idea. Most you plan to lose: ___.",
+      "options": [
+        "$50",
+        "$5",
+        "$0.50"
       ],
-      "answer": "5",
-      "explain": "1% of $500 is $500 × 0.01 = $5."
+      "answer": [
+        "$5"
+      ]
     },
     {
       "kind": "choice",
       "id": "q2",
       "phase": "practise",
-      "prompt": "Example: you have $2,000 and plan to risk $40 on one idea. What share is that?",
+      "prompt": "$2,000 account, $40 risked on one idea. What share?",
       "choices": [
         {
           "id": "20",
@@ -88,37 +82,36 @@
       "choices": [
         {
           "id": "damage",
-          "label": "So one mistake can't do much damage"
+          "label": "One mistake can't do much damage"
         },
         {
           "id": "win",
-          "label": "Because small trades always win"
+          "label": "Small trades always win"
         },
         {
           "id": "fees",
-          "label": "Because it removes all fees"
+          "label": "It removes all fees"
         }
       ],
       "answer": "damage",
-      "explain": "A small fixed share keeps any single loss small, so you can survive a run of mistakes."
+      "explain": "Small shares keep each loss small, so you survive a losing run."
     },
     {
-      "kind": "choice",
+      "kind": "match",
       "id": "q4",
       "phase": "practise",
-      "prompt": "Ten losses in a row. Which leaves you more money?",
-      "choices": [
+      "prompt": "Match each pair.",
+      "explain": "At 2% you keep over 80%; at 20% only about 11%.",
+      "pairs": [
         {
-          "id": "20",
-          "label": "Risking 20% each time"
+          "left": "Ten losses at 2% each",
+          "right": "Over 80% left"
         },
         {
-          "id": "2",
-          "label": "Risking 2% each time"
+          "left": "Ten losses at 20% each",
+          "right": "About 11% left"
         }
-      ],
-      "answer": "2",
-      "explain": "At 2% you keep over 80%; at 20% you keep only about 11%."
+      ]
     },
     {
       "kind": "live",

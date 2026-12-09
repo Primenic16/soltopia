@@ -9,7 +9,7 @@
       "id": "c1",
       "phase": "learn",
       "title": "Why write rules",
-      "body": "Rules made while calm protect you from decisions made while excited or scared. If a rule isn't written down, it's easy to bend.",
+      "body": "Rules made while calm protect you from excited or scared decisions. Unwritten rules bend easily.",
       "art": "rs.m10.card1"
     },
     {
@@ -17,7 +17,7 @@
       "id": "c2",
       "phase": "learn",
       "title": "What rules cover",
-      "body": "Good rules answer: how much money in total, how much risk per idea, where the exit is, and when to stop for the day.",
+      "body": "Good rules cover: total money, risk per idea, your exit, and when to stop for the day.",
       "art": "rs.m10.card2"
     },
     {
@@ -25,7 +25,7 @@
       "id": "c3",
       "phase": "learn",
       "title": "Rules about yourself",
-      "body": "Add rules for your feelings too. Example: no new trade on the same day as a big loss; never act on a tip from a stranger online.",
+      "body": "Add rules for feelings. Example: no new trade on a big-loss day; never act on strangers' tips.",
       "art": "rs.m10.card3"
     },
     {
@@ -33,36 +33,31 @@
       "id": "c4",
       "phase": "learn",
       "title": "Follow, review, adjust",
-      "body": "Follow your rules every time, even when it's boring. Review them with your journal, and change them only while calm, never mid-trade.",
+      "body": "Follow your rules every time, even when boring. Review with your journal. Change them only while calm.",
       "art": "rs.m10.card4"
     },
     {
-      "kind": "choice",
+      "kind": "order",
       "id": "q1",
       "phase": "practise",
-      "prompt": "When should you write your rules?",
-      "choices": [
-        {
-          "id": "calm",
-          "label": "While calm, before trading"
-        },
-        {
-          "id": "move",
-          "label": "During a big price move"
-        },
-        {
-          "id": "loss",
-          "label": "Right after a loss"
-        }
+      "prompt": "Put the steps in order.",
+      "explain": "Rules are made, and changed, only with a clear head.",
+      "items": [
+        "Write your rules while calm",
+        "Follow them every time",
+        "Review them with your journal",
+        "Adjust them while calm"
       ],
-      "answer": "calm",
-      "explain": "Rules work best when made with a clear head, before money is on the line."
+      "ends": [
+        "First",
+        "Last"
+      ]
     },
     {
       "kind": "choice",
       "id": "q2",
       "phase": "practise",
-      "prompt": "Which of these is a clear, written rule?",
+      "prompt": "Which is a clear, written rule?",
       "choices": [
         {
           "id": "gut",
@@ -74,35 +69,33 @@
         },
         {
           "id": "1pc",
-          "label": "Example: risk at most 1% of my money per idea"
+          "label": "Risk at most 1% per idea"
         }
       ],
       "answer": "1pc",
-      "explain": "A clear rule is specific enough that you can tell whether you followed it."
+      "explain": "A clear rule lets you tell whether you followed it."
     },
     {
-      "kind": "choice",
+      "kind": "fill",
       "id": "q3",
       "phase": "practise",
-      "prompt": "You're mid-trade and want to move your stop further away. What do your rules say?",
-      "choices": [
-        {
-          "id": "plan",
-          "label": "Stick to the plan; review rules later while calm"
-        },
-        {
-          "id": "feel",
-          "label": "Move it: feelings know best"
-        }
+      "prompt": "Fill the gap.",
+      "explain": "Rules change only while calm, never in the middle of a trade.",
+      "text": "Mid-trade, stick to the plan. Change your rules only while ___.",
+      "options": [
+        "calm",
+        "mid-trade",
+        "after a loss"
       ],
-      "answer": "plan",
-      "explain": "Rules change only while calm, never in the middle of a trade."
+      "answer": [
+        "calm"
+      ]
     },
     {
       "kind": "choice",
       "id": "q4",
       "phase": "practise",
-      "prompt": "A stranger online says a coin is \"about to explode\". What does a good personal rule say?",
+      "prompt": "A stranger says a coin is \"about to explode\". Your rule?",
       "choices": [
         {
           "id": "quick",
@@ -110,7 +103,7 @@
         },
         {
           "id": "never",
-          "label": "Never act on tips from strangers"
+          "label": "Never act on strangers' tips"
         },
         {
           "id": "double",
@@ -118,7 +111,7 @@
         }
       ],
       "answer": "never",
-      "explain": "Tips from strangers are often hype, or even scams. A rule stops you acting on them."
+      "explain": "Strangers' tips are often hype or scams; a rule stops you."
     }
   ]
 }

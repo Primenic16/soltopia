@@ -9,7 +9,7 @@
       "id": "c1",
       "phase": "learn",
       "title": "What an AI agent is",
-      "body": "An AI agent is a program that uses an AI model to take steps on its own: read data, decide, and use tools, within the limits you set.",
+      "body": "An AI agent uses an AI model to act alone: read data, decide, use tools, within limits.",
       "art": "so.m9.card1"
     },
     {
@@ -17,7 +17,7 @@
       "id": "c2",
       "phase": "learn",
       "title": "Agents read market data",
-      "body": "An agent can fetch prices through an API, like CoinGecko's. It reads the same numbers you can, so it's only as good as its data and its instructions.",
+      "body": "Agents fetch prices via APIs, like CoinGecko's. They're only as good as their data and instructions.",
       "art": "so.m9.card2"
     },
     {
@@ -25,7 +25,7 @@
       "id": "c3",
       "phase": "learn",
       "title": "Set limits, keep your keys",
-      "body": "Never give an agent your seed phrase or unlimited wallet permission. Use a separate wallet with a small amount, spending limits, and approvals you review.",
+      "body": "No seed phrase or unlimited access for agents. Use a small separate wallet, spending limits, reviewed approvals.",
       "art": "so.m9.card3"
     },
     {
@@ -33,80 +33,81 @@
       "id": "c4",
       "phase": "learn",
       "title": "Fake AI trading bots",
-      "body": "Scams sell \"AI bots\" that promise guaranteed or daily profits. No bot can promise profit. A promise like that, or a request for your seed phrase, means scam.",
+      "body": "No bot can promise profit. Guaranteed daily profits or seed phrase requests mean scam.",
       "art": "so.m9.card4"
     },
     {
-      "kind": "choice",
+      "kind": "fill",
       "id": "q1",
       "phase": "practise",
-      "prompt": "Where can an AI agent get crypto prices?",
-      "choices": [
-        {
-          "id": "guess",
-          "label": "It makes them up"
-        },
-        {
-          "id": "api",
-          "label": "From a data API, like CoinGecko's"
-        },
-        {
-          "id": "seed",
-          "label": "From your seed phrase"
-        }
+      "prompt": "Where do agents get prices?",
+      "explain": "Agents read the same API numbers you can look up.",
+      "text": "An agent gets crypto prices from a data ___, like CoinGecko's.",
+      "options": [
+        "API",
+        "seed phrase",
+        "guess"
       ],
-      "answer": "api",
-      "explain": "Agents read data through APIs, the same numbers you can look up yourself."
+      "answer": [
+        "API"
+      ]
     },
     {
       "kind": "choice",
       "id": "q2",
       "phase": "practise",
-      "prompt": "An agent's setup page asks for your seed phrase. What do you do?",
+      "prompt": "An agent's setup asks for your seed phrase.",
       "choices": [
         {
           "id": "give",
-          "label": "Give it: it's only a bot"
+          "label": "Give it: it's a bot"
         },
         {
           "id": "once",
-          "label": "Share it once, then change it"
+          "label": "Share once, then change it"
         },
         {
           "id": "refuse",
-          "label": "Refuse: never share your seed phrase"
+          "label": "Refuse, always"
         }
       ],
       "answer": "refuse",
-      "explain": "Your seed phrase controls everything in the wallet. No agent or app should ever get it."
+      "explain": "Your seed phrase controls the whole wallet. No agent should get it."
     },
     {
-      "kind": "choice",
+      "kind": "match",
       "id": "q3",
       "phase": "practise",
-      "prompt": "What's a safer way to let an agent act for you?",
-      "choices": [
+      "prompt": "Keep an agent on a short leash. Match them up.",
+      "explain": "Limits cap damage; promised profit means scam.",
+      "pairs": [
         {
-          "id": "limits",
-          "label": "A separate wallet, a small amount and spending limits"
+          "left": "Seed phrase",
+          "right": "Never give it to an agent"
         },
         {
-          "id": "main",
-          "label": "Your main wallet with unlimited permission"
+          "left": "Separate wallet",
+          "right": "Holds only a small amount"
+        },
+        {
+          "left": "Spending limits",
+          "right": "Cap the damage of mistakes"
+        },
+        {
+          "left": "Guaranteed daily profit",
+          "right": "A scam warning sign"
         }
-      ],
-      "answer": "limits",
-      "explain": "Limits cap the damage if the agent makes a mistake or gets tricked."
+      ]
     },
     {
       "kind": "choice",
       "id": "q4",
       "phase": "practise",
-      "prompt": "An ad says: \"Our AI bot guarantees 3% profit every day.\" What is that?",
+      "prompt": "\"Our AI bot guarantees 3% daily profit.\" What is it?",
       "choices": [
         {
           "id": "trust",
-          "label": "Trustworthy, because it's AI"
+          "label": "Trustworthy: it's AI"
         },
         {
           "id": "scam",
@@ -114,11 +115,11 @@
         },
         {
           "id": "normal",
-          "label": "A normal bot feature"
+          "label": "A normal feature"
         }
       ],
       "answer": "scam",
-      "explain": "No bot can guarantee profit. Guaranteed returns are a classic scam promise."
+      "explain": "No bot can guarantee profit. That's a classic scam promise."
     }
   ]
 }

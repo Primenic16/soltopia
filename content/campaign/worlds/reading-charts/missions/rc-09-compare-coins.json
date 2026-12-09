@@ -9,7 +9,7 @@
       "id": "c1",
       "phase": "learn",
       "title": "Dollars don't compare",
-      "body": "A $1 move is huge for a $10 coin and tiny for a $1,000 coin. To compare coins fairly, use percent change instead.",
+      "body": "$1 is huge for a $10 coin, tiny for a $1,000 coin. Compare coins by percent change.",
       "art": "rc.m9.card1"
     },
     {
@@ -17,7 +17,7 @@
       "id": "c2",
       "phase": "learn",
       "title": "The formula",
-      "body": "Percent change = (new - old) / old x 100. From 50 to 60 is a change of 10, and 10 / 50 = 0.2, so +20%.",
+      "body": "(new - old) / old x 100 gives percent change. 50 to 60: 10 / 50 = +20%.",
       "art": "rc.m9.card2"
     },
     {
@@ -25,7 +25,7 @@
       "id": "c3",
       "phase": "learn",
       "title": "Same window",
-      "body": "Compare both coins over the same period, like the same 7 days. Mixing timeframes makes the comparison meaningless.",
+      "body": "Compare both coins over the same period, like the same 7 days. Mixed timeframes mean nothing.",
       "art": "rc.m9.card3"
     },
     {
@@ -33,36 +33,30 @@
       "id": "c4",
       "phase": "learn",
       "title": "Ups and downs aren't equal",
-      "body": "Down 50% then up 50% leaves you at 75% of the start. And a coin that rose most last week tells you about last week only.",
+      "body": "Down 50% then up 50% leaves 75%. Last week's biggest riser only tells you about last week.",
       "art": "rc.m9.card4"
     },
     {
-      "kind": "choice",
+      "kind": "order",
       "id": "q1",
       "phase": "practise",
-      "prompt": "Coin A went from 10 to 12. Coin B went from 200 to 220. Which rose more in percent?",
-      "choices": [
-        {
-          "id": "b",
-          "label": "Coin B"
-        },
-        {
-          "id": "a",
-          "label": "Coin A"
-        },
-        {
-          "id": "same",
-          "label": "The same"
-        }
+      "prompt": "Put the percent change steps in order.",
+      "explain": "Percent change = (new - old) / old x 100.",
+      "items": [
+        "Subtract: new - old",
+        "Divide by the old price",
+        "Multiply by 100"
       ],
-      "answer": "a",
-      "explain": "A rose 2 on 10 (+20%). B rose 20 on 200 (+10%)."
+      "ends": [
+        "First",
+        "Last"
+      ]
     },
     {
       "kind": "choice",
       "id": "q2",
       "phase": "practise",
-      "prompt": "Practice chart (an illustration). Price opened at 80 and the last candle closed at 60. What is the percent change?",
+      "prompt": "Practice chart: opened at 80, last close 60. Percent change?",
       "choices": [
         {
           "id": "minus20",
@@ -78,7 +72,7 @@
         }
       ],
       "answer": "minus25",
-      "explain": "(60 - 80) / 80 = -20 / 80 = -25%.",
+      "explain": "(60 - 80) / 80 = -25%.",
       "chart": {
         "illustration": true,
         "candles": [
@@ -116,36 +110,30 @@
       }
     },
     {
-      "kind": "choice",
+      "kind": "fill",
       "id": "q3",
       "phase": "practise",
-      "prompt": "An example $100 falls 50%, then rises 50%. Where does it end?",
-      "choices": [
-        {
-          "id": "75",
-          "label": "$75"
-        },
-        {
-          "id": "100",
-          "label": "$100"
-        },
-        {
-          "id": "125",
-          "label": "$125"
-        }
+      "prompt": "Fill the gap.",
+      "explain": "Down 50% leaves $50; up 50% of $50 adds $25.",
+      "text": "An example $100 falls 50%, then rises 50%. It ends at ___.",
+      "options": [
+        "$75",
+        "$100",
+        "$125"
       ],
-      "answer": "75",
-      "explain": "Down 50% leaves $50. Up 50% of $50 adds $25: $75."
+      "answer": [
+        "$75"
+      ]
     },
     {
       "kind": "choice",
       "id": "q4",
       "phase": "practise",
-      "prompt": "Coin A rose more than coin B last week. What does that tell you?",
+      "prompt": "Coin A rose more than B last week. What does that tell you?",
       "choices": [
         {
           "id": "next",
-          "label": "A will rise more next week too"
+          "label": "A will rise more next week"
         },
         {
           "id": "better",
@@ -153,11 +141,11 @@
         },
         {
           "id": "past",
-          "label": "How they moved last week, nothing more"
+          "label": "Last week's moves, nothing more"
         }
       ],
       "answer": "past",
-      "explain": "Percent change compares the past. It isn't a forecast or a recommendation."
+      "explain": "Percent change compares the past. It's no forecast or recommendation."
     },
     {
       "kind": "live",

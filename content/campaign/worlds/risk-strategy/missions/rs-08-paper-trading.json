@@ -9,7 +9,7 @@
       "id": "c1",
       "phase": "learn",
       "title": "Paper trading",
-      "body": "Paper trading means practising with pretend money on real prices. You learn how it feels and what goes wrong, without losing anything.",
+      "body": "Paper trading: practising with pretend money on real prices. Learn what goes wrong, losing nothing.",
       "art": "rs.m8.card1"
     },
     {
@@ -17,7 +17,7 @@
       "id": "c2",
       "phase": "learn",
       "title": "Its limits",
-      "body": "Pretend money doesn't scare you like real money. Fees and slippage are easy to forget, so paper results can look better than real ones would.",
+      "body": "Pretend money doesn't scare you. Fees and slippage get forgotten, so paper results can look better.",
       "art": "rs.m8.card2"
     },
     {
@@ -25,7 +25,7 @@
       "id": "c3",
       "phase": "learn",
       "title": "Keep a journal",
-      "body": "For every practice trade, write down why you entered, your stop, how you exited and how you felt. Notes are more honest than memory.",
+      "body": "For each practice trade, note why you entered, your stop, your exit and feelings. Notes beat memory.",
       "art": "rs.m8.card3"
     },
     {
@@ -33,7 +33,7 @@
       "id": "c4",
       "phase": "learn",
       "title": "Review and learn",
-      "body": "Read your journal regularly. Look for repeated mistakes, like ignoring stops or rushing in. Finding one bad habit is worth more than one win.",
+      "body": "Reread your journal. Spot repeated mistakes, like ignoring stops. One bad habit found beats one win.",
       "art": "rs.m8.card4"
     },
     {
@@ -44,69 +44,62 @@
       "choices": [
         {
           "id": "borrow",
-          "label": "Trading with borrowed money"
+          "label": "Trading borrowed money"
         },
         {
           "id": "copy",
-          "label": "Copying someone else's trades"
+          "label": "Copying others' trades"
         },
         {
           "id": "pretend",
-          "label": "Practising with pretend money on real prices"
+          "label": "Pretend money, real prices"
         }
       ],
       "answer": "pretend",
-      "explain": "Paper trading uses real prices but pretend money, so nothing is lost."
+      "explain": "Real prices, pretend money, so nothing is lost."
     },
     {
-      "kind": "choice",
+      "kind": "fill",
       "id": "q2",
       "phase": "practise",
-      "prompt": "Why can paper results look better than real ones?",
-      "choices": [
-        {
-          "id": "fake",
-          "label": "Paper trading uses fake prices"
-        },
-        {
-          "id": "fear",
-          "label": "Pretend money brings no real fear, and fees get forgotten"
-        },
-        {
-          "id": "closed",
-          "label": "Real markets close at night"
-        }
+      "prompt": "Fill the gap.",
+      "explain": "Without real fear or fees, practice looks easier than reality.",
+      "text": "Paper results can look better: no real ___, and fees get forgotten.",
+      "options": [
+        "fear",
+        "prices",
+        "markets"
       ],
-      "answer": "fear",
-      "explain": "Without real fear, fees or slippage, practice can look easier than the real thing."
+      "answer": [
+        "fear"
+      ]
     },
     {
-      "kind": "choice",
+      "kind": "match",
       "id": "q3",
       "phase": "practise",
-      "prompt": "Which belongs in a trading journal?",
-      "choices": [
+      "prompt": "Match each pair.",
+      "explain": "A journal records reasons, plans and feelings, losses included.",
+      "pairs": [
         {
-          "id": "why",
-          "label": "Why you entered, your stop and how you felt"
+          "left": "Paper trading",
+          "right": "Pretend money, real prices"
         },
         {
-          "id": "wins",
-          "label": "Only your wins"
+          "left": "Trading journal",
+          "right": "Why you entered, your stop, feelings"
         },
         {
-          "id": "nothing",
-          "label": "Nothing: memory is enough"
+          "left": "Journal review",
+          "right": "Spot repeated mistakes"
         }
-      ],
-      "answer": "why",
-      "explain": "A journal records reasons, plans and feelings, losses included."
+      ]
     },
     {
       "kind": "choice",
       "id": "q4",
       "phase": "practise",
-      "prompt": "Your journal shows you ignored your stop five times. What's the useful lesson?",
+      "prompt": "You ignored your stop five times. What's the lesson?",
       "choices": [
         {
           "id": "pointless",
@@ -114,15 +107,15 @@
         },
         {
           "id": "more",
-          "label": "Trade more to make up for it"
+          "label": "Trade more to make up"
         },
         {
           "id": "habit",
-          "label": "It's a repeated habit to fix"
+          "label": "A repeated habit to fix"
         }
       ],
       "answer": "habit",
-      "explain": "Spotting a repeated mistake is exactly what a journal is for."
+      "explain": "Spotting a repeated mistake is what a journal is for."
     }
   ]
 }

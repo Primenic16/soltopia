@@ -9,7 +9,7 @@
       "id": "c1",
       "phase": "learn",
       "title": "Profit in a shop",
-      "body": "A boutique buys a dress for $40 and sells it for $60. The $20 difference is profit. Crypto maths works the same: sell price minus buy price.",
+      "body": "A shop buys a dress at $40, sells at $60: $20 profit. Crypto too: sell minus buy.",
       "art": "mf.m11.card1"
     },
     {
@@ -17,7 +17,7 @@
       "id": "c2",
       "phase": "learn",
       "title": "Profit and loss",
-      "body": "Sell for less than you paid and the difference is a loss. Until you sell, a gain or loss is only on paper and can still change.",
+      "body": "Sell below what you paid: a loss. Unsold gains or losses are on paper and can change.",
       "art": "mf.m11.card2"
     },
     {
@@ -25,7 +25,7 @@
       "id": "c3",
       "phase": "learn",
       "title": "Percentage gain",
-      "body": "Percentage gain = profit ÷ buy price × 100. Buy at $40, sell at $60: a $20 profit on $40 is 50%.",
+      "body": "% gain = profit ÷ buy price × 100. $20 profit on a $40 buy is 50%.",
       "art": "mf.m11.card3"
     },
     {
@@ -33,36 +33,30 @@
       "id": "c4",
       "phase": "learn",
       "title": "Fees eat into profit",
-      "body": "Shops pay rent; traders pay fees on each buy and each sell. A $20 gain with $3 in fees leaves $17. On small trades, fees alone can turn a gain into a loss.",
+      "body": "Fees hit every buy and sell. $20 gain, $3 fees: $17. Fees can flip small gains to losses.",
       "art": "mf.m11.card4"
     },
     {
-      "kind": "choice",
+      "kind": "fill",
       "id": "q1",
       "phase": "practise",
-      "prompt": "You buy a coin for $50 and sell it for $65. What's your profit, before fees?",
-      "choices": [
-        {
-          "id": "115",
-          "label": "$115"
-        },
-        {
-          "id": "15",
-          "label": "$15"
-        },
-        {
-          "id": "65",
-          "label": "$65"
-        }
+      "prompt": "Fill the gap.",
+      "explain": "Profit = $65 − $50 = $15.",
+      "text": "Buy at $50, sell at $65: profit before fees is ___.",
+      "options": [
+        "$15",
+        "$115",
+        "$65"
       ],
-      "answer": "15",
-      "explain": "Profit = sell price − buy price = $65 − $50 = $15."
+      "answer": [
+        "$15"
+      ]
     },
     {
       "kind": "choice",
       "id": "q2",
       "phase": "practise",
-      "prompt": "You buy at $80 and sell at $60. What's the result?",
+      "prompt": "Buy at $80, sell at $60. Result?",
       "choices": [
         {
           "id": "loss",
@@ -78,35 +72,29 @@
         }
       ],
       "answer": "loss",
-      "explain": "You sold for less than you paid: $60 − $80 = −$20, a loss."
+      "explain": "You sold for less than you paid: a $20 loss."
     },
     {
-      "kind": "choice",
+      "kind": "order",
       "id": "q3",
       "phase": "practise",
-      "prompt": "You buy at $200 and sell at $250. What's your percentage gain?",
-      "choices": [
-        {
-          "id": "50",
-          "label": "50%"
-        },
-        {
-          "id": "20",
-          "label": "20%"
-        },
-        {
-          "id": "25",
-          "label": "25%"
-        }
+      "prompt": "Put the percentage-gain steps in order.",
+      "explain": "Buy $200, sell $250: $50 ÷ $200 × 100 = 25%.",
+      "items": [
+        "Sell price minus buy price",
+        "Divide by the buy price",
+        "Multiply by 100"
       ],
-      "answer": "25",
-      "explain": "Profit is $50. Divide by the buy price, $200, then × 100: 25%."
+      "ends": [
+        "First",
+        "Last"
+      ]
     },
     {
       "kind": "choice",
       "id": "q4",
       "phase": "practise",
-      "prompt": "A trade gains $10, but you pay $4 in fees in total. What do you actually keep?",
+      "prompt": "A trade gains $10, with $4 in fees. What do you keep?",
       "choices": [
         {
           "id": "14",

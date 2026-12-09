@@ -9,7 +9,7 @@
       "id": "c1",
       "phase": "learn",
       "title": "Price and 24h change",
-      "body": "A coin page starts with the price and its percentage change over 24 hours. The change compares now with the same time yesterday.",
+      "body": "A coin page starts with price and 24h change: now versus the same time yesterday.",
       "art": "mf.m10.card1"
     },
     {
@@ -17,7 +17,7 @@
       "id": "c2",
       "phase": "learn",
       "title": "Market cap and volume",
-      "body": "Next come market cap, price times circulating supply, and 24h volume. Together they show how big and how busy the coin is.",
+      "body": "Then market cap (price × circulating supply) and 24h volume: how big and how busy.",
       "art": "mf.m10.card2"
     },
     {
@@ -25,7 +25,7 @@
       "id": "c3",
       "phase": "learn",
       "title": "Supply lines",
-      "body": "Circulating supply is how many coins are out now. Max supply is the hard cap, if there is one. Some coins have no max supply at all.",
+      "body": "Circulating supply: coins out now. Max supply: the hard cap, if any. Some coins have none.",
       "art": "mf.m10.card3"
     },
     {
@@ -33,7 +33,7 @@
       "id": "c4",
       "phase": "learn",
       "title": "The chart and its range",
-      "body": "The chart shows recent highs and lows. Note the timeframe, where price sits in its range, and how jumpy the candles are.",
+      "body": "The chart shows recent highs and lows. Note timeframe, where price sits, and how jumpy.",
       "art": "mf.m10.card4",
       "demo": {
         "illustration": true,
@@ -84,54 +84,57 @@
       }
     },
     {
-      "kind": "choice",
+      "kind": "match",
       "id": "q1",
       "phase": "practise",
-      "prompt": "Which number tells you how busy trading was today?",
-      "choices": [
+      "prompt": "Match each number to what it tells you.",
+      "explain": "Each number on a coin page answers a different question.",
+      "pairs": [
         {
-          "id": "max",
-          "label": "Max supply"
+          "left": "24h volume",
+          "right": "How busy trading was"
         },
         {
-          "id": "price",
-          "label": "Price"
+          "left": "24h change",
+          "right": "Now versus 24 hours ago"
         },
         {
-          "id": "vol",
-          "label": "24h volume"
+          "left": "Circulating supply",
+          "right": "Coins out now"
+        },
+        {
+          "left": "Max supply",
+          "right": "The hard cap, if any"
         }
-      ],
-      "answer": "vol",
-      "explain": "24h volume is how much was traded in the last 24 hours."
+      ]
     },
     {
       "kind": "choice",
       "id": "q2",
       "phase": "practise",
-      "prompt": "A coin page shows +5% for 24h. What does that mean?",
+      "prompt": "A coin page shows +5% for 24h. Meaning?",
       "choices": [
         {
           "id": "past",
-          "label": "Price is 5% higher than 24 hours ago"
+          "label": "5% higher than 24h ago"
         },
         {
           "id": "future",
-          "label": "Price will rise 5% today"
+          "label": "Will rise 5% today"
         },
         {
           "id": "sold",
-          "label": "5% of the coins were sold"
+          "label": "5% of coins were sold"
         }
       ],
       "answer": "past",
-      "explain": "The 24h change looks back: it compares now with 24 hours ago."
+      "explain": "The 24h change looks back, comparing now with 24 hours ago."
     },
     {
       "kind": "choice",
       "id": "q3",
       "phase": "practise",
-      "prompt": "Practice chart (an illustration). Is the last close near the top or the bottom of this range?",
+      "prompt": "Practice chart (an illustration). Last close near the top or bottom?",
       "choices": [
         {
           "id": "bottom",
@@ -147,7 +150,7 @@
         }
       ],
       "answer": "top",
-      "explain": "The range runs from about 90 to 110. The last close, 108, sits near the top.",
+      "explain": "Range is about 90 to 110; the last close, 108, is near the top.",
       "chart": {
         "illustration": true,
         "candles": [
@@ -197,26 +200,20 @@
       }
     },
     {
-      "kind": "choice",
+      "kind": "fill",
       "id": "q4",
       "phase": "practise",
-      "prompt": "A coin page shows 'Max supply: none'. What does that mean?",
-      "choices": [
-        {
-          "id": "zero",
-          "label": "It has zero coins"
-        },
-        {
-          "id": "trade",
-          "label": "It can't be traded"
-        },
-        {
-          "id": "nocap",
-          "label": "There's no hard cap on the total"
-        }
+      "prompt": "Fill the gap.",
+      "explain": "No max supply means no fixed limit on total coins.",
+      "text": "'Max supply: none' means no ___ limit on how many coins can ever exist.",
+      "options": [
+        "fixed",
+        "price",
+        "volume"
       ],
-      "answer": "nocap",
-      "explain": "No max supply means there's no fixed limit on how many coins can ever exist."
+      "answer": [
+        "fixed"
+      ]
     },
     {
       "kind": "live",

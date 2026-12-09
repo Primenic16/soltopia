@@ -9,7 +9,7 @@
       "id": "c1",
       "phase": "learn",
       "title": "No boss in the middle",
-      "body": "Decentralised means no single company or person is in charge. Many independent computers, called nodes, run the network together.",
+      "body": "Decentralised means no single boss. Many independent computers, called nodes, run the network together.",
       "art": "cb.m4.card1"
     },
     {
@@ -17,7 +17,7 @@
       "id": "c2",
       "phase": "learn",
       "title": "Validators check the work",
-      "body": "Some computers check new payments and add blocks. On Solana they're called validators. They follow the same rules, so they agree.",
+      "body": "Some computers check payments and add blocks. On Solana they're validators. Same rules, so they agree.",
       "art": "cb.m4.card2"
     },
     {
@@ -25,7 +25,7 @@
       "id": "c3",
       "phase": "learn",
       "title": "Why it matters",
-      "body": "If one computer goes down or cheats, the others keep going. There's no single switch that turns the network off.",
+      "body": "If one computer fails or cheats, the rest keep going. There's no single off switch.",
       "art": "cb.m4.card3"
     },
     {
@@ -33,30 +33,29 @@
       "id": "c4",
       "phase": "learn",
       "title": "The trade-off",
-      "body": "With no company in charge, there's also no help desk that can undo your mistake. If you send crypto to the wrong place, it's usually gone.",
+      "body": "No company means no help desk to undo mistakes. Crypto sent wrongly is usually gone.",
       "art": "cb.m4.card4"
     },
     {
-      "kind": "choice",
+      "kind": "match",
       "id": "q1",
       "phase": "practise",
-      "prompt": "What does 'decentralised' mean?",
-      "choices": [
+      "prompt": "Match each word to its meaning.",
+      "explain": "Many independent computers share the job; validators check it.",
+      "pairs": [
         {
-          "id": "free",
-          "label": "Always free to use"
+          "left": "Decentralised",
+          "right": "No single boss in charge"
         },
         {
-          "id": "many",
-          "label": "Run by many computers, no single boss"
+          "left": "Nodes",
+          "right": "Computers that run the network"
         },
         {
-          "id": "fast",
-          "label": "Very fast"
+          "left": "Validators",
+          "right": "Check payments and add blocks"
         }
-      ],
-      "answer": "many",
-      "explain": "Many independent computers share the job."
+      ]
     },
     {
       "kind": "choice",
@@ -66,29 +65,29 @@
       "choices": [
         {
           "id": "support",
-          "label": "Answer customer support"
+          "label": "Customer support"
         },
         {
           "id": "print",
-          "label": "Print new money for free"
+          "label": "Print free money"
         },
         {
           "id": "check",
-          "label": "Check payments and add new blocks"
+          "label": "Check payments, add blocks"
         }
       ],
       "answer": "check",
-      "explain": "Validators check that payments follow the rules and record them."
+      "explain": "Validators check payments follow the rules, then record them."
     },
     {
       "kind": "choice",
       "id": "q3",
       "phase": "practise",
-      "prompt": "One node goes offline. What happens to the network?",
+      "prompt": "One node goes offline. What happens?",
       "choices": [
         {
           "id": "deleted",
-          "label": "All coins are deleted"
+          "label": "All coins deleted"
         },
         {
           "id": "stops",
@@ -96,33 +95,27 @@
         },
         {
           "id": "continues",
-          "label": "The others keep it running"
+          "label": "The others keep going"
         }
       ],
       "answer": "continues",
       "explain": "No single point of failure: the rest carry on."
     },
     {
-      "kind": "choice",
+      "kind": "fill",
       "id": "q4",
       "phase": "practise",
-      "prompt": "You send crypto to the wrong address. Who can undo it?",
-      "choices": [
-        {
-          "id": "usually",
-          "label": "Usually nobody"
-        },
-        {
-          "id": "network",
-          "label": "The network's support team"
-        },
-        {
-          "id": "bank",
-          "label": "Your bank"
-        }
+      "prompt": "Fill the gap.",
+      "explain": "There's no company to call. Double-check addresses before sending.",
+      "text": "Send crypto to the wrong address and ___ can usually undo it.",
+      "options": [
+        "nobody",
+        "your bank",
+        "support"
       ],
-      "answer": "usually",
-      "explain": "There's no company to call. Double-check addresses before sending."
+      "answer": [
+        "nobody"
+      ]
     }
   ]
 }

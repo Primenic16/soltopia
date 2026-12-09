@@ -9,7 +9,7 @@
       "id": "c1",
       "phase": "learn",
       "title": "Floors and ceilings",
-      "body": "Support is a price level where falls have stopped before. Resistance is a level where rises have stopped before. Think of them as zones, not exact lines.",
+      "body": "Support: a level where falls stopped before. Resistance: where rises stopped before. Treat them as zones.",
       "art": "rc.m1.card1",
       "demo": {
         "illustration": true,
@@ -58,7 +58,7 @@
       "id": "c2",
       "phase": "learn",
       "title": "Why levels matter",
-      "body": "Many traders watch the same old highs and lows, so price often reacts near them. Often, not always: a level is a memory of the past, not a promise.",
+      "body": "Many traders watch old highs and lows, so price often reacts there. Often, not always.",
       "art": "rc.m1.card2"
     },
     {
@@ -66,7 +66,7 @@
       "id": "c3",
       "phase": "learn",
       "title": "More touches, more attention",
-      "body": "A level that price turned at three times gets more attention than one touched once. But every new test can also wear a level down.",
+      "body": "Three touches draw more attention than one. But every new test can wear a level down.",
       "art": "rc.m1.card3"
     },
     {
@@ -74,7 +74,7 @@
       "id": "c4",
       "phase": "learn",
       "title": "Roles can flip",
-      "body": "When price breaks above resistance, that old ceiling sometimes acts as a new floor. When support breaks, it can turn into a ceiling.",
+      "body": "Broken resistance sometimes acts as a new floor. Broken support can turn into a ceiling.",
       "art": "rc.m1.card4",
       "demo": {
         "illustration": true,
@@ -122,7 +122,7 @@
       "kind": "choice",
       "id": "q1",
       "phase": "practise",
-      "prompt": "Practice chart (an illustration). Price turned down near 110 three times. What is 110 on this chart?",
+      "prompt": "Practice chart: price turned down near 110 three times. What is 110?",
       "choices": [
         {
           "id": "support",
@@ -138,7 +138,7 @@
         }
       ],
       "answer": "resistance",
-      "explain": "Rises kept stopping near 110, so it acted as a ceiling: resistance.",
+      "explain": "Rises kept stopping near 110: a ceiling, so resistance.",
       "chart": {
         "illustration": true,
         "candles": [
@@ -188,36 +188,35 @@
       }
     },
     {
-      "kind": "choice",
+      "kind": "match",
       "id": "q2",
       "phase": "practise",
-      "prompt": "What is support?",
-      "choices": [
+      "prompt": "Match each term to its meaning.",
+      "explain": "Support is a past floor, resistance a past ceiling.",
+      "pairs": [
         {
-          "id": "highest",
-          "label": "The highest price of the day"
+          "left": "Support",
+          "right": "Where falls stopped before"
         },
         {
-          "id": "never",
-          "label": "A price that can never be broken"
+          "left": "Resistance",
+          "right": "Where rises stopped before"
         },
         {
-          "id": "floor",
-          "label": "A level where falls have stopped before"
+          "left": "A level touched many times",
+          "right": "Gets more attention"
         }
-      ],
-      "answer": "floor",
-      "explain": "Support is a floor made by past turning points. It can still break."
+      ]
     },
     {
       "kind": "choice",
       "id": "q3",
       "phase": "practise",
-      "prompt": "Price has bounced off the same support three times. What does that guarantee?",
+      "prompt": "Support held three times. What does that guarantee?",
       "choices": [
         {
           "id": "nothing",
-          "label": "Nothing: it's a past pattern, and levels can break"
+          "label": "Nothing: levels can break"
         },
         {
           "id": "bounce",
@@ -229,29 +228,23 @@
         }
       ],
       "answer": "nothing",
-      "explain": "Levels describe where price reacted before. Every test can also wear them down."
+      "explain": "Levels show past reactions, and every test can wear them down."
     },
     {
-      "kind": "choice",
+      "kind": "fill",
       "id": "q4",
       "phase": "practise",
-      "prompt": "Price breaks above resistance at 50. What can 50 sometimes become?",
-      "choices": [
-        {
-          "id": "support",
-          "label": "A new support"
-        },
-        {
-          "id": "top",
-          "label": "The all-time top"
-        },
-        {
-          "id": "meaningless",
-          "label": "A level nobody watches"
-        }
+      "prompt": "Fill the gap.",
+      "explain": "Roles can flip: an old ceiling can act as a new floor.",
+      "text": "Price breaks above resistance. That old ceiling can sometimes become new ___.",
+      "options": [
+        "support",
+        "resistance",
+        "an all-time top"
       ],
-      "answer": "support",
-      "explain": "Roles can flip: an old ceiling sometimes acts as a new floor."
+      "answer": [
+        "support"
+      ]
     },
     {
       "kind": "live",

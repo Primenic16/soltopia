@@ -8,8 +8,8 @@
       "kind": "card",
       "id": "c1",
       "phase": "learn",
-      "title": "Digital money, no bank needed",
-      "body": "A cryptocurrency is digital money that people send to each other over the internet. Instead of a bank, a network of computers keeps the record.",
+      "title": "Digital money, no bank",
+      "body": "Crypto is digital money sent online. A network of computers keeps the record, not a bank.",
       "art": "cb.m2.card1"
     },
     {
@@ -17,7 +17,7 @@
       "id": "c2",
       "phase": "learn",
       "title": "Why 'crypto'",
-      "body": "It's named after cryptography: maths that locks things so only the right person can open them. It's what proves a payment is really yours.",
+      "body": "From cryptography: maths that locks things for the right person. It proves a payment is yours.",
       "art": "cb.m2.card2"
     },
     {
@@ -25,7 +25,7 @@
       "id": "c3",
       "phase": "learn",
       "title": "Thousands of them",
-      "body": "Bitcoin came first in 2009. Now there are thousands of cryptocurrencies, from big ones like Ethereum and Solana to tiny experiments.",
+      "body": "Bitcoin came first, in 2009. Now there are thousands: big ones like Ethereum and Solana, tiny experiments.",
       "art": "cb.m2.card3"
     },
     {
@@ -33,52 +33,45 @@
       "id": "c4",
       "phase": "learn",
       "title": "Prices move a lot",
-      "body": "A crypto's price is set by buyers and sellers, all day, every day. It can rise or fall fast. Nobody promises its value.",
+      "body": "Buyers and sellers set the price nonstop. It can rise or fall fast. Nobody promises its value.",
       "art": "cb.m2.card4"
     },
     {
-      "kind": "choice",
+      "kind": "match",
       "id": "q1",
       "phase": "practise",
-      "prompt": "In crypto, who keeps the record of who owns what?",
-      "choices": [
+      "prompt": "Match who does what in crypto.",
+      "explain": "A network keeps the record; buyers and sellers set the price.",
+      "pairs": [
         {
-          "id": "network",
-          "label": "A network of computers"
+          "left": "Keeps the record",
+          "right": "A network of computers"
         },
         {
-          "id": "app",
-          "label": "The app you use"
+          "left": "Sets the price",
+          "right": "Buyers and sellers"
         },
         {
-          "id": "bank",
-          "label": "One bank"
+          "left": "Proves a payment is yours",
+          "right": "Cryptography"
         }
-      ],
-      "answer": "network",
-      "explain": "A shared network keeps the record, so no single bank is needed."
+      ]
     },
     {
-      "kind": "choice",
+      "kind": "fill",
       "id": "q2",
       "phase": "practise",
-      "prompt": "What does the 'crypto' in cryptocurrency come from?",
-      "choices": [
-        {
-          "id": "cryptic",
-          "label": "Being hard to understand"
-        },
-        {
-          "id": "crypt",
-          "label": "A secret vault"
-        },
-        {
-          "id": "cryptography",
-          "label": "Cryptography, maths that locks information"
-        }
+      "prompt": "Fill the gap.",
+      "explain": "Cryptography is maths that locks information.",
+      "text": "'Crypto' comes from cryptography: maths that ___ information.",
+      "options": [
+        "locks",
+        "deletes",
+        "speeds up"
       ],
-      "answer": "cryptography",
-      "explain": "Cryptography proves who owns what and that a payment is real."
+      "answer": [
+        "locks"
+      ]
     },
     {
       "kind": "choice",
@@ -100,17 +93,17 @@
         }
       ],
       "answer": "btc",
-      "explain": "Bitcoin launched in 2009. The others came later."
+      "explain": "Bitcoin launched first, in 2009."
     },
     {
       "kind": "choice",
       "id": "q4",
       "phase": "practise",
-      "prompt": "Is a cryptocurrency's price guaranteed?",
+      "prompt": "Is a crypto's price guaranteed?",
       "choices": [
         {
           "id": "yes",
-          "label": "Yes, the creators fix it"
+          "label": "Yes, creators fix it"
         },
         {
           "id": "no",

@@ -8,8 +8,8 @@
       "kind": "card",
       "id": "c1",
       "phase": "learn",
-      "title": "An average of recent closes",
-      "body": "A 7-day moving average adds the last 7 daily closes and divides by 7. Each new day, the oldest close drops out and the newest joins.",
+      "title": "A 7-day moving average",
+      "body": "Add the last 7 daily closes, divide by 7. Daily, the oldest drops out and the newest joins.",
       "art": "rc.m4.card1"
     },
     {
@@ -17,7 +17,7 @@
       "id": "c2",
       "phase": "learn",
       "title": "Smoothing the noise",
-      "body": "The average moves more slowly than price. It smooths out jumpy days so the general direction is easier to see. A longer average is smoother still.",
+      "body": "The average moves slower than price, smoothing jumpy days. Longer averages are smoother still.",
       "art": "rc.m4.card2"
     },
     {
@@ -25,7 +25,7 @@
       "id": "c3",
       "phase": "learn",
       "title": "Above or below",
-      "body": "Price above a rising average fits an uptrend. Price below a falling average fits a downtrend. Price crossing it back and forth fits no clear trend.",
+      "body": "Above a rising average: uptrend. Below a falling one: downtrend. Crossing back and forth: no clear trend.",
       "art": "rc.m4.card3",
       "demo": {
         "illustration": true,
@@ -80,14 +80,14 @@
       "id": "c4",
       "phase": "learn",
       "title": "Always late",
-      "body": "An average is built only from past closes, so it always lags behind price. It describes where price has been, not where it is going.",
+      "body": "Made from past closes, an average always lags. It shows where price was, not where it's going.",
       "art": "rc.m4.card4"
     },
     {
       "kind": "choice",
       "id": "q1",
       "phase": "practise",
-      "prompt": "Practice chart (an illustration). These five candles closed at 100, 102, 104, 106 and 108. What is the 5-candle average of the closes?",
+      "prompt": "Practice chart: closes of 100, 102, 104, 106, 108. What's the average?",
       "choices": [
         {
           "id": "108",
@@ -103,7 +103,7 @@
         }
       ],
       "answer": "104",
-      "explain": "Add the closes (520) and divide by 5: 104.",
+      "explain": "520 divided by 5 is 104.",
       "chart": {
         "illustration": true,
         "candles": [
@@ -141,48 +141,41 @@
       }
     },
     {
-      "kind": "choice",
+      "kind": "order",
       "id": "q2",
       "phase": "practise",
-      "prompt": "Why does a 30-day average move more slowly than a 7-day average?",
-      "choices": [
-        {
-          "id": "more",
-          "label": "Each new close is one of 30, so it changes the average less"
-        },
-        {
-          "id": "broken",
-          "label": "The 30-day average is broken"
-        },
-        {
-          "id": "price",
-          "label": "It uses a different price"
-        }
+      "prompt": "Order from jumpiest to smoothest.",
+      "explain": "Averages move slower than price, and longer ones are smoother.",
+      "items": [
+        "Daily price",
+        "7-day average",
+        "30-day average"
       ],
-      "answer": "more",
-      "explain": "More days in the average means each new close carries less weight."
+      "ends": [
+        "Jumpiest",
+        "Smoothest"
+      ]
     },
     {
-      "kind": "choice",
+      "kind": "match",
       "id": "q3",
       "phase": "practise",
-      "prompt": "Price is above its moving average, and the average is rising. Which reading fits?",
-      "choices": [
+      "prompt": "Match where price sits to the reading.",
+      "explain": "These describe the past, not the future.",
+      "pairs": [
         {
-          "id": "down",
-          "label": "A downtrend"
+          "left": "Above a rising average",
+          "right": "Uptrend"
         },
         {
-          "id": "up",
-          "label": "An uptrend"
+          "left": "Below a falling average",
+          "right": "Downtrend"
         },
         {
-          "id": "none",
-          "label": "No trend at all"
+          "left": "Crossing back and forth",
+          "right": "No clear trend"
         }
-      ],
-      "answer": "up",
-      "explain": "Price above a rising average fits an uptrend, as a description of the past."
+      ]
     },
     {
       "kind": "choice",
@@ -192,15 +185,15 @@
       "choices": [
         {
           "id": "yes",
-          "label": "Yes, price always returns to it"
+          "label": "Yes, price returns to it"
         },
         {
           "id": "no",
-          "label": "No, it's built from past closes and lags"
+          "label": "No, it lags past closes"
         }
       ],
       "answer": "no",
-      "explain": "Averages describe where price has been. No indicator predicts the future."
+      "explain": "Averages describe the past. No indicator predicts the future."
     },
     {
       "kind": "live",

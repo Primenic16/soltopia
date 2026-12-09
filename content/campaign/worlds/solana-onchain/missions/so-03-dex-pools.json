@@ -9,7 +9,7 @@
       "id": "c1",
       "phase": "learn",
       "title": "A DEX: swap from your wallet",
-      "body": "A decentralised exchange (DEX) lets you swap tokens straight from your wallet. No company holds your funds while you trade.",
+      "body": "A DEX (decentralised exchange) swaps tokens from your wallet. No company holds your funds.",
       "art": "so.m3.card1"
     },
     {
@@ -17,7 +17,7 @@
       "id": "c2",
       "phase": "learn",
       "title": "Swapping against a pool",
-      "body": "Many DEXs use liquidity pools: a pot of two tokens, like SOL and USDC. You put one token in and take the other out. The price follows the balance of the pot.",
+      "body": "Many DEXs use pools of two tokens, like SOL/USDC. Swap one for the other; balance sets price.",
       "art": "so.m3.card2"
     },
     {
@@ -25,7 +25,7 @@
       "id": "c3",
       "phase": "learn",
       "title": "Liquidity providers",
-      "body": "People who add both tokens to a pool are liquidity providers. They earn a share of the swap fees. If prices move a lot, they can end up worse off than just holding: that's impermanent loss.",
+      "body": "Providers add both tokens and earn swap fees. Big price moves can leave them worse off: impermanent loss.",
       "art": "so.m3.card3"
     },
     {
@@ -33,30 +33,29 @@
       "id": "c4",
       "phase": "learn",
       "title": "Slippage",
-      "body": "A big swap in a small pool moves the price against you. The gap between the price you expected and the price you got is slippage. Your slippage setting caps how much you accept.",
+      "body": "Big swaps in small pools move the price. Expected vs got is slippage; your setting caps it.",
       "art": "so.m3.card4"
     },
     {
-      "kind": "choice",
+      "kind": "match",
       "id": "q1",
       "phase": "practise",
-      "prompt": "On a DEX, what do you swap against?",
-      "choices": [
+      "prompt": "Match each word to its meaning.",
+      "explain": "You swap against a pool that providers fill.",
+      "pairs": [
         {
-          "id": "cashier",
-          "label": "A bank cashier"
+          "left": "DEX",
+          "right": "Swap from your own wallet"
         },
         {
-          "id": "site",
-          "label": "The CoinGecko website"
+          "left": "Liquidity pool",
+          "right": "A pot of two tokens"
         },
         {
-          "id": "pool",
-          "label": "A liquidity pool of two tokens"
+          "left": "Liquidity provider",
+          "right": "Adds both tokens to a pool"
         }
-      ],
-      "answer": "pool",
-      "explain": "On most DEXs you trade with a pool: put one token in, take the other out."
+      ]
     },
     {
       "kind": "choice",
@@ -66,7 +65,7 @@
       "choices": [
         {
           "id": "fees",
-          "label": "A share of the swap fees"
+          "label": "A share of swap fees"
         },
         {
           "id": "profit",
@@ -74,35 +73,34 @@
         },
         {
           "id": "free",
-          "label": "Free SOL from Solana"
+          "label": "Free SOL"
         }
       ],
       "answer": "fees",
-      "explain": "Providers earn fees from swaps, but they also carry risks like impermanent loss."
+      "explain": "Providers earn swap fees but risk impermanent loss."
     },
     {
-      "kind": "choice",
+      "kind": "order",
       "id": "q3",
       "phase": "practise",
-      "prompt": "You make a very big swap in a tiny pool. What is likely?",
-      "choices": [
-        {
-          "id": "none",
-          "label": "No effect on the price"
-        },
-        {
-          "id": "slip",
-          "label": "More slippage: a worse price"
-        }
+      "prompt": "A big swap hits a tiny pool. Put it in order.",
+      "explain": "A big swap shifts a small pool, so the price moves against you.",
+      "items": [
+        "You swap a lot into a small pool",
+        "The pool's balance shifts a lot",
+        "The price moves against you",
+        "You get a worse price: slippage"
       ],
-      "answer": "slip",
-      "explain": "A big swap shifts a small pool's balance a lot, so the price moves against you."
+      "ends": [
+        "First",
+        "Last"
+      ]
     },
     {
       "kind": "choice",
       "id": "q4",
       "phase": "practise",
-      "prompt": "What is impermanent loss, in simple terms?",
+      "prompt": "What is impermanent loss?",
       "choices": [
         {
           "id": "seed",
@@ -110,15 +108,15 @@
         },
         {
           "id": "lp",
-          "label": "A provider ending up worse off than just holding"
+          "label": "Provider worse off than holding"
         },
         {
           "id": "closed",
-          "label": "The DEX closing for the night"
+          "label": "The DEX closing"
         }
       ],
       "answer": "lp",
-      "explain": "When prices move, a provider's share of the pool can be worth less than if they'd just held the tokens."
+      "explain": "When prices move, a pool share can be worth less than holding."
     },
     {
       "kind": "live",

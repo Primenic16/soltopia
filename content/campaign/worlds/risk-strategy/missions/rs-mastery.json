@@ -8,37 +8,31 @@
       "kind": "card",
       "id": "c1",
       "phase": "learn",
-      "title": "Risk and Strategy: the big check",
-      "body": "Everything from this world in one go: risk vs reward, position size, affordable loss, diversification, DCA, stops, emotions, journals and your own rules.",
+      "title": "The big check",
+      "body": "Everything in one go: risk/reward, size, affordable loss, diversification, DCA, stops, emotions, journals, rules.",
       "art": "rs.mastery.card1"
     },
     {
-      "kind": "choice",
+      "kind": "fill",
       "id": "mq1",
       "phase": "practise",
-      "prompt": "Example: you have $3,000 and limit risk to 1% per idea. What's the most you plan to lose?",
-      "choices": [
-        {
-          "id": "300",
-          "label": "$300"
-        },
-        {
-          "id": "30",
-          "label": "$30"
-        },
-        {
-          "id": "3",
-          "label": "$3"
-        }
+      "prompt": "Fill the gap.",
+      "explain": "1% of $3,000 is $3,000 × 0.01 = $30.",
+      "text": "You have $3,000 and risk 1% per idea. Most you plan to lose: ___.",
+      "options": [
+        "$300",
+        "$30",
+        "$3"
       ],
-      "answer": "30",
-      "explain": "1% of $3,000 is $3,000 × 0.01 = $30."
+      "answer": [
+        "$30"
+      ]
     },
     {
       "kind": "choice",
       "id": "mq2",
       "phase": "practise",
-      "prompt": "Example: you trade $200 at 10x leverage and the price moves 5% against you. How much do you lose?",
+      "prompt": "$200 at 10x leverage, price moves 5% against you. Loss?",
       "choices": [
         {
           "id": "10",
@@ -54,35 +48,34 @@
         }
       ],
       "answer": "100",
-      "explain": "10 × 5% = 50% of your own money, and 50% of $200 is $100."
+      "explain": "10 × 5% = 50% of your money: $100."
     },
     {
-      "kind": "choice",
+      "kind": "match",
       "id": "mq3",
       "phase": "practise",
-      "prompt": "Example: DCA of $90 at $3, then $90 at $9. What's your average price per unit?",
-      "choices": [
+      "prompt": "Match each pair.",
+      "explain": "$180 ÷ 40 units = $4.50 each.",
+      "pairs": [
         {
-          "id": "4.5",
-          "label": "$4.50"
+          "left": "$90 at $3",
+          "right": "30 units"
         },
         {
-          "id": "6",
-          "label": "$6"
+          "left": "$90 at $9",
+          "right": "10 units"
         },
         {
-          "id": "3",
-          "label": "$3"
+          "left": "$180 for 40 units",
+          "right": "$4.50 each"
         }
-      ],
-      "answer": "4.5",
-      "explain": "$90 ÷ $3 = 30 units and $90 ÷ $9 = 10 units. $180 ÷ 40 units = $4.50 each."
+      ]
     },
     {
       "kind": "choice",
       "id": "mq4",
       "phase": "practise",
-      "prompt": "Why can holding eight different coins still be risky?",
+      "prompt": "Why can eight different coins still be risky?",
       "choices": [
         {
           "id": "fees",
@@ -90,11 +83,11 @@
         },
         {
           "id": "together",
-          "label": "Crypto coins often move together"
+          "label": "Coins often move together"
         },
         {
           "id": "safe",
-          "label": "It isn't risky at all"
+          "label": "It isn't risky"
         }
       ],
       "answer": "together",
@@ -104,7 +97,7 @@
       "kind": "choice",
       "id": "mq5",
       "phase": "practise",
-      "prompt": "After a big loss you want a quick, bigger trade to win it back. What's happening, and what helps?",
+      "prompt": "After a big loss you want a bigger trade. What helps?",
       "choices": [
         {
           "id": "smart",
@@ -116,11 +109,11 @@
         },
         {
           "id": "revenge",
-          "label": "Revenge trading: pause and check your rules"
+          "label": "Revenge trading: pause, check rules"
         }
       ],
       "answer": "revenge",
-      "explain": "Chasing a loss is revenge trading. A pause and your written rules stop it."
+      "explain": "Chasing a loss is revenge trading; a pause and your rules stop it."
     },
     {
       "kind": "live",

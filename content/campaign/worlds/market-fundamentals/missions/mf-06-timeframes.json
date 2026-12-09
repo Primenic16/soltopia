@@ -9,7 +9,7 @@
       "id": "c1",
       "phase": "learn",
       "title": "One coin, many zooms",
-      "body": "A candle can cover any time slot: 30 minutes, 4 hours, a day or a week. That slot is the chart's timeframe.",
+      "body": "A candle can cover 30 minutes, 4 hours, a day or a week. That's the timeframe.",
       "art": "mf.m6.card1"
     },
     {
@@ -17,7 +17,7 @@
       "id": "c2",
       "phase": "learn",
       "title": "Small candles build big ones",
-      "body": "Six 4-hour candles make one daily candle. The day opens at the first open and closes at the last close. Its high and low are the extremes of all six.",
+      "body": "Six 4-hour candles make one day: first open, last close, highest high, lowest low.",
       "art": "mf.m6.card2",
       "demo": {
         "illustration": true,
@@ -66,7 +66,7 @@
       "id": "c3",
       "phase": "learn",
       "title": "Small frames are noisy",
-      "body": "Short timeframes show every wiggle. Longer timeframes smooth the wiggles out and show the main direction.",
+      "body": "Short timeframes show every wiggle. Longer ones smooth them out and show the main direction.",
       "art": "mf.m6.card3"
     },
     {
@@ -74,36 +74,30 @@
       "id": "c4",
       "phase": "learn",
       "title": "Check two timeframes",
-      "body": "A coin can look like it's falling on the 4-hour chart while the daily chart still trends up. Read both, and always say which one you mean.",
+      "body": "A coin can fall on the 4-hour chart yet trend up daily. Read both; say which.",
       "art": "mf.m6.card4"
     },
     {
-      "kind": "choice",
+      "kind": "fill",
       "id": "q1",
       "phase": "practise",
-      "prompt": "How many 4-hour candles make one daily candle?",
-      "choices": [
-        {
-          "id": "6",
-          "label": "6"
-        },
-        {
-          "id": "4",
-          "label": "4"
-        },
-        {
-          "id": "24",
-          "label": "24"
-        }
+      "prompt": "Fill the gap.",
+      "explain": "24 hours ÷ 4 = 6 candles.",
+      "text": "A day has 24 hours, so ___ 4-hour candles make one daily candle.",
+      "options": [
+        "6",
+        "4",
+        "24"
       ],
-      "answer": "6",
-      "explain": "A day has 24 hours. 24 ÷ 4 = 6 candles."
+      "answer": [
+        "6"
+      ]
     },
     {
       "kind": "choice",
       "id": "q2",
       "phase": "practise",
-      "prompt": "Practice chart (an illustration). These six 4-hour candles make one day. What is that day's high?",
+      "prompt": "Practice chart (an illustration). Six 4-hour candles. The day's high?",
       "choices": [
         {
           "id": "104",
@@ -119,7 +113,7 @@
         }
       ],
       "answer": "110",
-      "explain": "The daily high is the highest point of all six candles: the fourth candle reached 110.",
+      "explain": "The daily high is the top of all six: the fourth reached 110.",
       "chart": {
         "illustration": true,
         "candles": [
@@ -163,32 +157,27 @@
       }
     },
     {
-      "kind": "choice",
+      "kind": "order",
       "id": "q3",
       "phase": "practise",
-      "prompt": "The 30-minute chart is all over the place. Where do you look for the main direction?",
-      "choices": [
-        {
-          "id": "next",
-          "label": "The next 30-minute candle"
-        },
-        {
-          "id": "longer",
-          "label": "A longer timeframe, like daily"
-        },
-        {
-          "id": "1m",
-          "label": "A 1-minute chart"
-        }
+      "prompt": "Order from noisiest to smoothest.",
+      "explain": "Longer timeframes smooth out the wiggles.",
+      "items": [
+        "30 minutes",
+        "4 hours",
+        "1 day",
+        "1 week"
       ],
-      "answer": "longer",
-      "explain": "Longer timeframes smooth out the noise and show the main direction."
+      "ends": [
+        "Noisiest",
+        "Smoothest"
+      ]
     },
     {
       "kind": "choice",
       "id": "q4",
       "phase": "practise",
-      "prompt": "You say SOL is going up; a friend says it's going down. How could you both be right?",
+      "prompt": "You say SOL is rising, a friend says falling. Both right?",
       "choices": [
         {
           "id": "lying",
@@ -200,11 +189,11 @@
         },
         {
           "id": "frames",
-          "label": "You're reading different timeframes"
+          "label": "Different timeframes"
         }
       ],
       "answer": "frames",
-      "explain": "The same coin can trend one way on a daily chart and the other way on a short one."
+      "explain": "A coin can trend differently on daily and short charts."
     },
     {
       "kind": "live",

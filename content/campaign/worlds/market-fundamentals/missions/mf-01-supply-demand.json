@@ -9,7 +9,7 @@
       "id": "m1-c1",
       "phase": "learn",
       "title": "A price is a meeting point",
-      "body": "A price is simply the last deal between a buyer and a seller. Nobody sets it. It moves every time a new trade happens at a different level.",
+      "body": "Price is the last deal between buyer and seller. Nobody sets it. New trades move it.",
       "art": "mf.m1.card1"
     },
     {
@@ -17,7 +17,7 @@
       "id": "m1-c2",
       "phase": "learn",
       "title": "Demand pulls up",
-      "body": "When more people want to buy than sell at today's price, buyers have to offer more to get filled. Each deal lands a little higher, so the price climbs.",
+      "body": "More buyers than sellers? Buyers offer more to get filled, so price climbs.",
       "art": "mf.m1.card2"
     },
     {
@@ -25,7 +25,7 @@
       "id": "m1-c3",
       "phase": "learn",
       "title": "Supply pushes down",
-      "body": "When more people want to sell than buy, sellers accept less to get out. Each deal lands lower, so the price drops.",
+      "body": "More sellers than buyers? Sellers accept less to get out, so price drops.",
       "art": "mf.m1.card3"
     },
     {
@@ -33,88 +33,80 @@
       "id": "m1-c4",
       "phase": "learn",
       "title": "Volume shows how busy it is",
-      "body": "Volume is how much was traded in a period. A move with big volume had lots of people behind it. A move with tiny volume can fade fast.",
+      "body": "Volume is how much traded in a period. High-volume moves had crowds; low-volume moves can fade.",
       "art": "mf.m1.card4"
     },
     {
-      "kind": "choice",
+      "kind": "order",
       "id": "m1-q1",
       "phase": "practise",
-      "prompt": "Lots of people suddenly want to buy, but few want to sell. What usually happens to the price?",
-      "choices": [
-        {
-          "id": "up",
-          "label": "It tends to rise"
-        },
-        {
-          "id": "down",
-          "label": "It tends to fall"
-        },
-        {
-          "id": "same",
-          "label": "Nothing changes"
-        }
+      "prompt": "Put the steps in order.",
+      "explain": "More demand than supply pushes each deal higher.",
+      "items": [
+        "More buyers than sellers",
+        "Buyers offer more to get filled",
+        "Each deal lands a little higher",
+        "The price climbs"
       ],
-      "answer": "up",
-      "explain": "More demand than supply: buyers bid higher to get filled, so the price rises."
+      "ends": [
+        "First",
+        "Last"
+      ]
     },
     {
-      "kind": "choice",
+      "kind": "fill",
       "id": "m1-q2",
       "phase": "practise",
-      "prompt": "Who decides the price of a coin on an open market?",
-      "choices": [
-        {
-          "id": "company",
-          "label": "The company behind it"
-        },
-        {
-          "id": "trades",
-          "label": "Buyers and sellers, trade by trade"
-        },
-        {
-          "id": "exchange",
-          "label": "The exchange's staff"
-        }
+      "prompt": "Fill the gap.",
+      "explain": "Price is simply the last deal struck. It changes with every trade.",
+      "text": "Price is the last ___ between a buyer and a seller.",
+      "options": [
+        "deal",
+        "company",
+        "rule"
       ],
-      "answer": "trades",
-      "explain": "Price is the last deal struck between a buyer and a seller. It changes with every new trade."
+      "answer": [
+        "deal"
+      ]
     },
     {
       "kind": "choice",
       "id": "m1-q3",
       "phase": "practise",
-      "prompt": "A price jumps 8% on very low volume. What's the careful reading?",
+      "prompt": "Price jumps 8% on very low volume. Careful reading?",
       "choices": [
         {
           "id": "strong",
-          "label": "A strong move, lots of people agree"
+          "label": "Strong move, many agree"
         },
         {
           "id": "weak",
-          "label": "Few trades behind it, so it may not hold"
+          "label": "Few trades, may not hold"
         }
       ],
       "answer": "weak",
-      "explain": "Low volume means few people took part. Moves without volume often fade."
+      "explain": "Low volume means few took part, so the move may fade."
     },
     {
-      "kind": "choice",
+      "kind": "match",
       "id": "m1-q4",
       "phase": "practise",
-      "prompt": "Many holders rush to sell at once. Which way does that push the price?",
-      "choices": [
+      "prompt": "Match each situation to what price tends to do.",
+      "explain": "Demand pushes price up, supply pushes it down, thin moves can fade.",
+      "pairs": [
         {
-          "id": "up",
-          "label": "Up"
+          "left": "More buyers than sellers",
+          "right": "Price climbs"
         },
         {
-          "id": "down",
-          "label": "Down"
+          "left": "Many holders rush to sell",
+          "right": "Price drops"
+        },
+        {
+          "left": "Big move on tiny volume",
+          "right": "May fade fast"
         }
-      ],
-      "answer": "down",
-      "explain": "More supply than demand: sellers accept lower prices to get out, so the price falls."
+      ]
     },
     {
       "kind": "live",

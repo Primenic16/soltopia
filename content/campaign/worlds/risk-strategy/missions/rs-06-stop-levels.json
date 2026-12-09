@@ -9,7 +9,7 @@
       "id": "c1",
       "phase": "learn",
       "title": "Plan the exit first",
-      "body": "Before entering, decide the price at which you'd admit you were wrong and get out. Deciding while calm beats deciding in a panic.",
+      "body": "Before entering, decide the price where you'd admit you're wrong. Calm choices beat panic ones.",
       "art": "rs.m6.card1"
     },
     {
@@ -17,7 +17,7 @@
       "id": "c2",
       "phase": "learn",
       "title": "What a stop level is",
-      "body": "A stop level is that exit price. Example: you enter at $100 and set your stop at $95. Your planned loss is $5 per unit, which is 5%.",
+      "body": "A stop level is that exit price. Enter at $100, stop at $95: planned loss $5, or 5%.",
       "art": "rs.m6.card2"
     },
     {
@@ -25,7 +25,7 @@
       "id": "c3",
       "phase": "learn",
       "title": "Stops set your size",
-      "body": "Example: you plan to risk $20 and your stop is $5 below your entry. $20 ÷ $5 = 4 units. Your risk and your stop decide the size.",
+      "body": "Risk $20, stop $5 below entry: $20 ÷ $5 = 4 units. Risk and stop set size.",
       "art": "rs.m6.card3"
     },
     {
@@ -33,58 +33,46 @@
       "id": "c4",
       "phase": "learn",
       "title": "Slippage",
-      "body": "In fast markets the price can jump straight past your stop, so you get out at a worse price. A stop limits a loss; it can't promise an exact one.",
+      "body": "Fast markets can jump past your stop, giving a worse exit. A stop limits loss; it's not exact.",
       "art": "rs.m6.card4"
     },
     {
-      "kind": "choice",
+      "kind": "order",
       "id": "q1",
       "phase": "practise",
-      "prompt": "When is the best time to decide your exit?",
-      "choices": [
-        {
-          "id": "after",
-          "label": "After it has fallen a lot"
-        },
-        {
-          "id": "before",
-          "label": "Before you enter"
-        },
-        {
-          "id": "never",
-          "label": "Never: just wait and see"
-        }
+      "prompt": "Put the steps in order.",
+      "explain": "Plan the exit while calm, before you enter.",
+      "items": [
+        "Decide your exit price",
+        "Enter the trade",
+        "Exit if the price hits your stop"
       ],
-      "answer": "before",
-      "explain": "Exits planned while calm are easier to follow than ones made in a panic."
+      "ends": [
+        "First",
+        "Last"
+      ]
     },
     {
-      "kind": "choice",
+      "kind": "fill",
       "id": "q2",
       "phase": "practise",
-      "prompt": "Example: you enter at $50 with a stop at $45. What's your planned loss per unit?",
-      "choices": [
-        {
-          "id": "45",
-          "label": "$45"
-        },
-        {
-          "id": "5-5",
-          "label": "$5, which is 5%"
-        },
-        {
-          "id": "5-10",
-          "label": "$5, which is 10%"
-        }
+      "prompt": "Fill the gap.",
+      "explain": "$50 − $45 = $5, and $5 is 10% of $50.",
+      "text": "Enter at $50, stop at $45. You risk $5 per unit, which is ___.",
+      "options": [
+        "5%",
+        "10%",
+        "45%"
       ],
-      "answer": "5-10",
-      "explain": "$50 − $45 = $5, and $5 is 10% of $50."
+      "answer": [
+        "10%"
+      ]
     },
     {
       "kind": "choice",
       "id": "q3",
       "phase": "practise",
-      "prompt": "Example: you plan to risk $30 and your stop is $3 below your entry. How many units?",
+      "prompt": "Risk $30, stop $3 below entry. How many units?",
       "choices": [
         {
           "id": "10",
@@ -103,26 +91,25 @@
       "explain": "$30 ÷ $3 = 10 units."
     },
     {
-      "kind": "choice",
+      "kind": "match",
       "id": "q4",
       "phase": "practise",
-      "prompt": "The price jumps straight past your stop and you exit at a worse price. What's that called?",
-      "choices": [
+      "prompt": "Match each pair.",
+      "explain": "Slippage is a worse exit because the market moved too fast.",
+      "pairs": [
         {
-          "id": "lev",
-          "label": "Leverage"
+          "left": "Stop level",
+          "right": "Your planned exit price"
         },
         {
-          "id": "div",
-          "label": "Diversification"
+          "left": "Slippage",
+          "right": "Price jumps past your stop"
         },
         {
-          "id": "slip",
-          "label": "Slippage"
+          "left": "Risk ÷ stop distance",
+          "right": "Number of units"
         }
-      ],
-      "answer": "slip",
-      "explain": "Slippage is getting a worse price than planned because the market moved too fast."
+      ]
     },
     {
       "kind": "live",

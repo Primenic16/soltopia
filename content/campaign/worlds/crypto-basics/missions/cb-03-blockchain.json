@@ -8,8 +8,8 @@
       "kind": "card",
       "id": "c1",
       "phase": "learn",
-      "title": "A record book everyone shares",
-      "body": "A blockchain is a record book of payments. Thousands of computers each keep their own copy, and they all have to agree on what's in it.",
+      "title": "A shared record book",
+      "body": "A blockchain is a record book of payments. Thousands of computers keep copies that must agree.",
       "art": "cb.m3.card1"
     },
     {
@@ -17,7 +17,7 @@
       "id": "c2",
       "phase": "learn",
       "title": "Pages called blocks",
-      "body": "New payments are grouped into a block, like a page. Each block points to the one before it, so the pages form a chain.",
+      "body": "Payments are grouped into blocks, like pages. Each block points to the one before: a chain.",
       "art": "cb.m3.card2"
     },
     {
@@ -25,7 +25,7 @@
       "id": "c3",
       "phase": "learn",
       "title": "Hard to change the past",
-      "body": "Changing an old block would break the links after it, and every other copy would disagree. So the past is very hard to rewrite.",
+      "body": "Change an old block: later links break and other copies disagree. The past is very hard to rewrite.",
       "art": "cb.m3.card3"
     },
     {
@@ -33,58 +33,46 @@
       "id": "c4",
       "phase": "learn",
       "title": "Anyone can look",
-      "body": "On public blockchains like Bitcoin and Solana, anyone can read the records. Addresses are visible, even if names aren't.",
+      "body": "On public blockchains like Bitcoin and Solana, anyone can read records. Addresses show, names don't.",
       "art": "cb.m3.card4"
     },
     {
-      "kind": "choice",
+      "kind": "fill",
       "id": "q1",
       "phase": "practise",
-      "prompt": "In a blockchain, what is a block?",
-      "choices": [
-        {
-          "id": "lock",
-          "label": "A password"
-        },
-        {
-          "id": "coin",
-          "label": "A single coin"
-        },
-        {
-          "id": "page",
-          "label": "A group of payments, like a page"
-        }
+      "prompt": "Fill the gap.",
+      "explain": "A block bundles recent payments, like a page in a book.",
+      "text": "A block is a group of ___, like a page.",
+      "options": [
+        "payments",
+        "passwords",
+        "coins"
       ],
-      "answer": "page",
-      "explain": "A block bundles recent payments together, like a page in a book."
+      "answer": [
+        "payments"
+      ]
     },
     {
-      "kind": "choice",
+      "kind": "order",
       "id": "q2",
       "phase": "practise",
-      "prompt": "Why is it hard to change an old block?",
-      "choices": [
-        {
-          "id": "law",
-          "label": "It's against the law"
-        },
-        {
-          "id": "hidden",
-          "label": "Old blocks are hidden"
-        },
-        {
-          "id": "links",
-          "label": "Later blocks link to it and every copy would disagree"
-        }
+      "prompt": "Someone edits an old block. Put what happens in order.",
+      "explain": "Change one block and the chain breaks on every honest copy.",
+      "items": [
+        "An old block is changed",
+        "The links after it break",
+        "Every other copy disagrees"
       ],
-      "answer": "links",
-      "explain": "Each block points to the one before. Change one and the chain breaks on every honest copy."
+      "ends": [
+        "First",
+        "Last"
+      ]
     },
     {
       "kind": "choice",
       "id": "q3",
       "phase": "practise",
-      "prompt": "Who keeps a copy of a public blockchain?",
+      "prompt": "Who keeps copies of a public blockchain?",
       "choices": [
         {
           "id": "you",
@@ -100,25 +88,25 @@
         }
       ],
       "answer": "many",
-      "explain": "Many copies is what makes the record hard to fake."
+      "explain": "Many copies make the record hard to fake."
     },
     {
       "kind": "choice",
       "id": "q4",
       "phase": "practise",
-      "prompt": "On a public blockchain, can people see payments?",
+      "prompt": "Can people see payments on a public blockchain?",
       "choices": [
         {
           "id": "yes",
-          "label": "Yes, the records are public"
+          "label": "Yes, records are public"
         },
         {
           "id": "no",
-          "label": "No, everything is secret"
+          "label": "No, all secret"
         }
       ],
       "answer": "yes",
-      "explain": "Payments and addresses are public. That's why you never share private keys, even though addresses are visible."
+      "explain": "Payments and addresses are public. Never share private keys."
     }
   ]
 }

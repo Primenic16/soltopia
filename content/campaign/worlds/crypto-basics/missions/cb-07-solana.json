@@ -9,7 +9,7 @@
       "id": "c1",
       "phase": "learn",
       "title": "Built for speed",
-      "body": "Solana launched in 2020. It's designed to handle thousands of transactions a second, with blocks every fraction of a second.",
+      "body": "Solana launched in 2020. It's built for thousands of transactions a second, with sub-second blocks.",
       "art": "cb.m7.card1"
     },
     {
@@ -17,7 +17,7 @@
       "id": "c2",
       "phase": "learn",
       "title": "Tiny fees",
-      "body": "A normal Solana transaction costs a tiny fraction of a cent. That makes small payments and games practical.",
+      "body": "A normal transaction costs a tiny fraction of a cent. Small payments and games become practical.",
       "art": "cb.m7.card2"
     },
     {
@@ -25,7 +25,7 @@
       "id": "c3",
       "phase": "learn",
       "title": "SOL",
-      "body": "Solana's coin is SOL. You pay fees in SOL, and validators lock up SOL (called staking) to help secure the network.",
+      "body": "SOL is Solana's coin. It pays fees. Validators stake (lock up) SOL to help secure the network.",
       "art": "cb.m7.card3"
     },
     {
@@ -33,7 +33,7 @@
       "id": "c4",
       "phase": "learn",
       "title": "Smart contracts too",
-      "body": "Like Ethereum, Solana runs programs. Its apps include exchanges, NFTs and games. Soltopia records achievements on Solana's test network.",
+      "body": "Like Ethereum, Solana runs programs: exchanges, NFTs, games. Soltopia records achievements on its test network.",
       "art": "cb.m7.card4"
     },
     {
@@ -52,55 +52,48 @@
         },
         {
           "id": "cap",
-          "label": "A 21 million coin cap"
+          "label": "A 21 million cap"
         }
       ],
       "answer": "fast",
       "explain": "Speed and low fees are Solana's big ideas."
     },
     {
-      "kind": "choice",
+      "kind": "fill",
       "id": "q2",
       "phase": "practise",
-      "prompt": "What is Solana's coin called?",
-      "choices": [
-        {
-          "id": "sol",
-          "label": "SOL"
-        },
-        {
-          "id": "sun",
-          "label": "SUN"
-        },
-        {
-          "id": "sola",
-          "label": "SOLA"
-        }
+      "prompt": "Fill the gap.",
+      "explain": "SOL pays fees and is staked by validators.",
+      "text": "Solana's coin is called ___.",
+      "options": [
+        "SOL",
+        "SUN",
+        "SOLA"
       ],
-      "answer": "sol",
-      "explain": "SOL pays for fees and is staked by validators."
+      "answer": [
+        "SOL"
+      ]
     },
     {
-      "kind": "choice",
+      "kind": "match",
       "id": "q3",
       "phase": "practise",
-      "prompt": "What does staking SOL do?",
-      "choices": [
+      "prompt": "Match each Solana fact.",
+      "explain": "Solana: launched 2020, tiny fees, staking helps security.",
+      "pairs": [
         {
-          "id": "secure",
-          "label": "Helps secure the network"
+          "left": "Launched",
+          "right": "2020"
         },
         {
-          "id": "delete",
-          "label": "Deletes old blocks"
+          "left": "A normal fee",
+          "right": "A tiny fraction of a cent"
         },
         {
-          "id": "print",
-          "label": "Prints free SOL"
+          "left": "Staking",
+          "right": "Locking up SOL to secure the network"
         }
-      ],
-      "answer": "secure",
-      "explain": "Validators stake SOL as a promise to follow the rules."
+      ]
     },
     {
       "kind": "choice",
@@ -114,15 +107,15 @@
         },
         {
           "id": "safe",
-          "label": "They make scams impossible"
+          "label": "They stop scams"
         },
         {
           "id": "small",
-          "label": "Small payments and games become practical"
+          "label": "Small payments become practical"
         }
       ],
       "answer": "small",
-      "explain": "If each action costs almost nothing, tiny payments make sense. Low fees don't stop scams."
+      "explain": "Tiny costs make tiny payments sensible. Low fees don't stop scams."
     },
     {
       "kind": "live",

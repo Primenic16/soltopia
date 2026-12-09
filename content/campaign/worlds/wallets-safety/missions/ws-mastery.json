@@ -8,41 +8,40 @@
       "kind": "card",
       "id": "c1",
       "phase": "learn",
-      "title": "Wallets and Safety: the big check",
+      "title": "The big check",
       "body": "Everything from this world in one go: wallets, keys, seed phrases, custody, sending, fees, exchanges and scams.",
       "art": "ws.mastery.card1"
     },
     {
-      "kind": "choice",
+      "kind": "match",
       "id": "mq1",
       "phase": "practise",
-      "prompt": "Which one is safe to share?",
-      "choices": [
+      "prompt": "Match each to what it does.",
+      "explain": "Share only your address. The private key and seed phrase give full control.",
+      "pairs": [
         {
-          "id": "seed",
-          "label": "Your seed phrase"
+          "left": "Public address",
+          "right": "Safe to share, for receiving"
         },
         {
-          "id": "key",
-          "label": "Your private key"
+          "left": "Private key",
+          "right": "Signs your transactions"
         },
         {
-          "id": "address",
-          "label": "Your public address"
+          "left": "Seed phrase",
+          "right": "Rebuilds all your keys"
         }
-      ],
-      "answer": "address",
-      "explain": "Your public address is for receiving. The seed phrase and private key give full control."
+      ]
     },
     {
       "kind": "choice",
       "id": "mq2",
       "phase": "practise",
-      "prompt": "A \"support agent\" asks for your 24 words to unlock your wallet. What do you do?",
+      "prompt": "\"Support\" asks for your 24 words to unlock your wallet.",
       "choices": [
         {
           "id": "refuse",
-          "label": "Refuse: real support never asks for them"
+          "label": "Refuse: real support never asks"
         },
         {
           "id": "half",
@@ -64,11 +63,11 @@
       "choices": [
         {
           "id": "self",
-          "label": "Self-custody: you hold the keys"
+          "label": "Self-custody: you hold keys"
         },
         {
           "id": "custodial",
-          "label": "Custodial: the exchange holds the keys"
+          "label": "Custodial: exchange holds keys"
         },
         {
           "id": "offline",
@@ -82,7 +81,7 @@
       "kind": "choice",
       "id": "mq4",
       "phase": "practise",
-      "prompt": "You're about to send, but the network doesn't match the receiving wallet. What do you do?",
+      "prompt": "The network doesn't match the receiving wallet. What now?",
       "choices": [
         {
           "id": "send",
@@ -90,37 +89,31 @@
         },
         {
           "id": "stop",
-          "label": "Stop and pick the matching network"
+          "label": "Stop; pick the matching network"
         },
         {
           "id": "fee",
-          "label": "Pay a bigger fee so it arrives"
+          "label": "Pay a bigger fee"
         }
       ],
       "answer": "stop",
-      "explain": "A network mismatch can lose the funds, and sends usually can't be undone."
+      "explain": "A mismatch can lose funds, and sends usually can't be undone."
     },
     {
-      "kind": "choice",
+      "kind": "fill",
       "id": "mq5",
       "phase": "practise",
-      "prompt": "On Solana, network fees are paid in...",
-      "choices": [
-        {
-          "id": "usdc",
-          "label": "USDC"
-        },
-        {
-          "id": "dollars",
-          "label": "Dollars from your bank"
-        },
-        {
-          "id": "sol",
-          "label": "SOL"
-        }
+      "prompt": "Fill the gap.",
+      "explain": "Each network's fees are paid in its own coin: SOL on Solana.",
+      "text": "On Solana, network fees are paid in ___.",
+      "options": [
+        "SOL",
+        "USDC",
+        "dollars"
       ],
-      "answer": "sol",
-      "explain": "Each network's fees are paid in its own coin: SOL on Solana."
+      "answer": [
+        "SOL"
+      ]
     },
     {
       "kind": "live",

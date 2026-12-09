@@ -9,7 +9,7 @@
       "id": "c1",
       "phase": "learn",
       "title": "Same amount, regular times",
-      "body": "Dollar-cost averaging (DCA) means putting in the same amount at regular times, like $50 each week, whatever the price.",
+      "body": "Dollar-cost averaging (DCA): the same amount at regular times, like $50 weekly, whatever the price.",
       "art": "rs.m5.card1"
     },
     {
@@ -17,7 +17,7 @@
       "id": "c2",
       "phase": "learn",
       "title": "More units when cheaper",
-      "body": "A fixed amount gets more units when the price is low and fewer when it's high. Example: $100 gets 10 units at $10, or 5 units at $20.",
+      "body": "A fixed amount buys more units when cheap. $100 gets 10 units at $10, 5 at $20.",
       "art": "rs.m5.card2"
     },
     {
@@ -25,7 +25,7 @@
       "id": "c3",
       "phase": "learn",
       "title": "Working out the average",
-      "body": "Example: $100 at $10 gets 10 units; $100 at $20 gets 5. That's $200 for 15 units, about $13.33 each, not $15.",
+      "body": "$100 at $10 buys 10 units; at $20, 5. So $200 buys 15: about $13.33 each, not $15.",
       "art": "rs.m5.card3"
     },
     {
@@ -33,7 +33,7 @@
       "id": "c4",
       "phase": "learn",
       "title": "A method, not a promise",
-      "body": "DCA takes away the stress of picking one moment. It doesn't stop losses: if the price keeps falling, everything you put in loses value.",
+      "body": "DCA removes the stress of timing. It can't stop losses if the price keeps falling.",
       "art": "rs.m5.card4"
     },
     {
@@ -44,63 +44,56 @@
       "choices": [
         {
           "id": "feel",
-          "label": "Everything at once when it feels right"
+          "label": "All at once when it feels right"
         },
         {
           "id": "rising",
-          "label": "Putting money in only when the price is rising"
+          "label": "Only when the price rises"
         },
         {
           "id": "regular",
-          "label": "The same amount at regular times"
+          "label": "Same amount at regular times"
         }
       ],
       "answer": "regular",
       "explain": "DCA is a fixed amount on a fixed schedule, whatever the price."
     },
     {
-      "kind": "choice",
+      "kind": "match",
       "id": "q2",
       "phase": "practise",
-      "prompt": "Example: you put in $60 when the price is $20. How many units do you get?",
-      "choices": [
+      "prompt": "Match each pair.",
+      "explain": "Units = amount ÷ price. $60 ÷ $20 = 3.",
+      "pairs": [
         {
-          "id": "3",
-          "label": "3"
+          "left": "$60 at $20",
+          "right": "3 units"
         },
         {
-          "id": "20",
-          "label": "20"
+          "left": "$100 at $10",
+          "right": "10 units"
         },
         {
-          "id": "1200",
-          "label": "1,200"
+          "left": "$100 at $20",
+          "right": "5 units"
         }
-      ],
-      "answer": "3",
-      "explain": "$60 ÷ $20 = 3 units."
+      ]
     },
     {
-      "kind": "choice",
+      "kind": "fill",
       "id": "q3",
       "phase": "practise",
-      "prompt": "Example: $100 at $5, then $100 at $20. What's your average price per unit?",
-      "choices": [
-        {
-          "id": "12.5",
-          "label": "$12.50"
-        },
-        {
-          "id": "8",
-          "label": "$8"
-        },
-        {
-          "id": "25",
-          "label": "$25"
-        }
+      "prompt": "Fill the gap.",
+      "explain": "20 units + 5 units = 25 for $200, so $8 each.",
+      "text": "$100 at $5, then $100 at $20. Average price per unit: ___.",
+      "options": [
+        "$12.50",
+        "$8",
+        "$25"
       ],
-      "answer": "8",
-      "explain": "$100 ÷ $5 = 20 units and $100 ÷ $20 = 5 units. $200 ÷ 25 units = $8 each."
+      "answer": [
+        "$8"
+      ]
     },
     {
       "kind": "choice",
@@ -110,15 +103,15 @@
       "choices": [
         {
           "id": "no",
-          "label": "No: if the price keeps falling you still lose"
+          "label": "No: falling prices still lose"
         },
         {
           "id": "yes",
-          "label": "Yes, if you wait long enough"
+          "label": "Yes, if you wait"
         }
       ],
       "answer": "no",
-      "explain": "DCA is a way to spread out timing. It can't stop a falling price from causing losses."
+      "explain": "DCA spreads out timing; it can't stop a falling price."
     },
     {
       "kind": "live",
