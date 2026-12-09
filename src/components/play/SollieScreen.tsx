@@ -12,6 +12,7 @@ import { DAILY_GOALS, GOAL_LINES, GOALS, LEVELS, ROAST } from "@/content/onboard
 import { sollieGreeting } from "@/content/sollie";
 import { ArtSlot } from "@/components/ui";
 import { Hud, OptionList, PlayShell } from "./PlayShell";
+import { WalletPanel } from "./WalletPanel";
 
 export function SollieScreen({ campaign }: { campaign: CampaignIndex }) {
   const mastery: WorldMastery = Object.fromEntries(campaign.worlds.map((w) => [w.id, w.mastery?.id ?? null]));
@@ -78,6 +79,7 @@ export function SollieScreen({ campaign }: { campaign: CampaignIndex }) {
                     );
                   })}
                 </ul>
+                <WalletPanel p={p} mastery={mastery} />
               </section>
 
               <section className="panel" aria-labelledby="prefs-h">

@@ -313,3 +313,16 @@ a.ui-btn { text-decoration: none; text-align: center; }
   .companion__hero { grid-template-columns: 110px 1fr; }
   .stats dl { grid-template-columns: repeat(2, 1fr); }
 }
+
+/* ---------- wallet ---------- */
+.wallet { display: grid; gap: 10px; margin-top: 4px; padding: 14px; border-radius: 14px; border: 1px dashed rgba(20, 241, 149, 0.4); }
+.wallet h3 { margin: 0; font-size: 1rem; }
+.wallet__note { margin: 0; font-size: 0.88rem; color: #cdbbe9; }
+.wallet a, .linkish { color: var(--brand-mint); }
+.linkish { padding: 0; border: 0; background: none; font: inherit; text-decoration: underline; cursor: pointer; }
+.wallet__row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.wallet__row code { color: var(--brand-mint); }
+.wallet__list { display: flex; gap: 8px; flex-wrap: wrap; }
+.wallet__list img { border-radius: 4px; }
+.wallet__achv { display: grid; gap: 6px; padding: 10px; border-radius: 12px; background: rgba(255, 255, 255, 0.06); font-size: 0.9rem; }
+.wallet__error { margin: 0; padding: 10px; border-radius: 12px; background: rgba(255, 107, 139, 0.15); color: #ffd3dd; font-size: 0.9rem; }
