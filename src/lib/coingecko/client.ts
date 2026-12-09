@@ -1,0 +1,79 @@
+import "server-only";
+import { coinGeckoConfig } from "./config";
+
+export class CoinGeckoError extends Error {
+  constructor(
+    message: string,
+    public status: number,
+  ) {
+    super(message);
+    this.name = "CoinGeckoError";
+  }
+}
+
+type Params = Record<string, string | number | boolean | undefined>;
+
+/**
+ * Server-side GET to CoinGecko. Adds the key header, times out after 10 s,
+ * and turns failures into errors that never contain the key or headers.
+ */
+export async function cgGet<T>(path: string, params: Params = {}): Promise<T> {
+  const { baseUrl, headers, plan } = coinGeckoConfig();
+  const url = new URL(baseUrl + (path.startsWith("/") ? path : `/${path}`));
+  for (const [k, v] of Object.entries(params)) {
+    if (v !== undefined) url.searchParams.set(k, String(v));
+  }
+
+  let res: Response;
+  try {
+    res = await fetch(url, { headers, signal: AbortSignal.timeout(10_000), cache: "no-store" });
+  } catch {
+    throw new CoinGeckoError(`CoinGecko unreachable (${path})`, 502);
+  }
+
+  if (!res.ok) {
+    const hint =
+      res.status === 401 || res.status === 403 || res.status === 400
+        ? " Check COINGECKO_API_KEY and COINGECKO_API_PLAN."
+        : res.status === 429
+          ? " Rate limited."
+          : "";
+    throw new CoinGeckoError(`CoinGecko ${res.status} on ${path} (plan: ${plan}).${hint}`, res.status);
+  }
+  return (await res.json()) as T;
+}
+
+/** Row of /coins/markets, trimmed to the fields we use. */
+export type MarketRow = {
+  id: string;
+  symbol: string;
+  name: string;
+  image: string;
+  current_price: number;
+  market_cap: number;
+  total_volume: number;
+  price_change_percentage_24h: number | null;
+  last_updated: string;
+};
+
+export async function getMarkets(ids: string[], vsCurrency = "usd"): Promise<MarketRow[]> {
+  const rows = await cgGet<MarketRow[]>("/coins/markets", {
+    vs_currency: vsCurrency,
+    ids: ids.join(","),
+    order: "market_cap_desc",
+    per_page: Math.min(ids.length, 250),
+    page: 1,
+    sparkline: false,
+  });
+  return rows.map((r) => ({
+    id: r.id,
+    symbol: r.symbol,
+    name: r.name,
+    image: r.image,
+    current_price: r.current_price,
+    market_cap: r.market_cap,
+    total_volume: r.total_volume,
+    price_change_percentage_24h: r.price_change_percentage_24h,
+    last_updated: r.last_updated,
+  }));
+}
