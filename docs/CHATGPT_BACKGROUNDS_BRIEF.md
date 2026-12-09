@@ -31,7 +31,7 @@ We're starting the **backgrounds** for Soltopia: 7 images.
 | `bg_world3_market_fundamentals.png` | World 3, Ali's district | A harbour fish market at early morning: wooden stalls, ice crates, boats, nets, a floating holographic price board with no numbers |
 | `bg_world4_reading_charts.png` | World 4, Kim's district | An architect's open-air studio above the city: drafting tables, rolled blueprints, scaffolding, towers whose silhouettes rise and fall like a chart |
 | `bg_world5_risk_strategy.png` | World 5, Paul's district | A garden on a cliff with a giant chessboard floor, stone pieces, shade trees and the sea below. Calm and strategic |
-| `bg_world6_solana_onchain.png` | World 6, Flint's district | A neon tech district at dusk: glowing purple and mint light trails like blocks linking in a chain, server towers, screens and palm trees with LED strips |
+| `bg_world6_solana_onchain.png` | World 6, Ravi's district | A neon tech district at dusk: glowing purple and mint light trails like blocks linking in a chain, server towers, screens and palm trees with LED strips |
 
 ## Check each image before saving
 

@@ -44,8 +44,13 @@ export const ASSETS: Record<string, AssetSlot> = Object.fromEntries(
     slot("ali.worried", "Ali worried", 384 / 230, "/art/v2/ali/worried.webp"),
     slot("ali.welcome", "Ali welcoming you", 384 / 283, "/art/v2/ali/welcome.webp"),
     // 2026-12-09: art direction: human cast in Nathalie's style; the animal mentors are archived in public/art/archive/v2/animal_cast_2026-12-09.
-    slot("flint.idle", "Flint, redesign pending (Nathalie's style)", 3 / 4),
-    slot("flint.face", "Flint, redesign pending (Nathalie's style) face", 1),
+    slot("ravi.idle", "Ravi, on-chain explorer, Solana and On-chain mentor (Nathalie style, 2026-12-09; replaces Flint)", 234 / 720, "/art/v2/ravi/full.webp"),
+    slot("ravi.face", "Ravi, face", 1, "/art/v2/ravi/face.webp"),
+    slot("ravi.happy", "Ravi cheering", 384 / 291, "/art/v2/ravi/happy.webp"),
+    slot("ravi.thinking", "Ravi thinking", 384 / 307, "/art/v2/ravi/thinking.webp"),
+    slot("ravi.idea", "Ravi with an idea", 384 / 274, "/art/v2/ravi/idea.webp"),
+    slot("ravi.focused", "Ravi focused on his laptop", 384 / 242, "/art/v2/ravi/focused.webp"),
+    slot("ravi.shocked", "Ravi shocked", 384 / 333, "/art/v2/ravi/shocked.webp"),
     slot("bernie.face", "Bernie, face", 1, "/art/v2/bernie/face.webp"),
     slot("bernie.happy", "Bernie cheering", 384 / 229, "/art/v2/bernie/happy.webp"),
     slot("bernie.thinking", "Bernie thinking", 384 / 190, "/art/v2/bernie/thinking.webp"),
@@ -73,7 +78,7 @@ export const ASSETS: Record<string, AssetSlot> = Object.fromEntries(
     slot("mf.diorama", "Market Fundamentals: Ali's harbour fish market at morning", 16 / 10),
     slot("rc.diorama", "Reading Charts: Kim's architecture studio over the city", 16 / 10),
     slot("rs.diorama", "Risk and Strategy: Paul's chess garden on the cliffs", 16 / 10),
-    slot("so.diorama", "Solana and On-chain: Flint's neon tech district at dusk", 16 / 10),
+    slot("so.diorama", "Solana and On-chain: Ravi's neon tech district at dusk", 16 / 10),
     // Mission markers follow "<world-id>.node.<n>" and "<world-id>.mastery.node";
     // unknown ids still render a labelled placeholder, so new worlds need no code.
     ...Array.from({ length: 10 }, (_, i) => slot(`market-fundamentals.node.${i + 1}`, `Market Fundamentals mission ${i + 1} marker`, 1)),

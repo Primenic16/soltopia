@@ -78,15 +78,15 @@ export const MENTORS: Record<string, Mentor> = {
     },
   },
   "solana-onchain": {
-    // Flint the cat, World 6 mentor (project owner, 2026-12-09).
-    name: "Flint",
+    // Ravi, World 6 mentor; replaced Flint the cat (project owner, 2026-12-09).
+    name: "Ravi",
     role: "On-chain explorer, Solana and On-chain mentor",
-    art: "flint.idle",
-    face: "flint.face",
+    art: "ravi.idle",
+    face: "ravi.face",
     tone: "neon",
     lines: {
-      // Placeholder lines until ChatGPT writes Flint's voice.
-      world: "I'm Flint. Everything on Solana leaves a public trail. Staking, swaps, tokens, all of it. Let's learn to read it.",
+      // Placeholder lines until ChatGPT writes Ravi's voice.
+      world: "I'm Ravi. Everything on Solana leaves a public trail. Staking, swaps, tokens, all of it. Let's learn to read it.",
       lesson: "On-chain, nothing is hidden. You just have to know where to look.",
     },
   },
