@@ -1,0 +1,31 @@
+// World mentors: one character teaches each world (project owner's cast, 2026-12-09).
+// WORKING COPY: ChatGPT owns their final lines; the project owner approves.
+// A world without an entry simply shows no mentor.
+export type Mentor = {
+  name: string;
+  role: string;
+  art: string;
+  /** Bubble colours, so each mentor reads as their own voice next to Arnold. */
+  tone: "lifeguard" | "boutique";
+  lines: {
+    /** On the world screen. */
+    world: string;
+    /** On the first lesson card of each mission in the world. */
+    lesson: string;
+  };
+};
+
+export const MENTORS: Record<string, Mentor> = {
+  "wallets-safety": {
+    name: "Bernie",
+    role: "Lifeguard, Wallets and Safety mentor",
+    art: "bernie.idle",
+    tone: "lifeguard",
+    lines: {
+      world: "I'm Bernie, your lifeguard. Out here the sharks want your seed phrase. Stick with me and you'll spot them first.",
+      lesson: "Whistle's ready. If anything here looks fishy, it probably is.",
+    },
+  },
+};
+
+export const mentorFor = (worldId: string): Mentor | undefined => MENTORS[worldId];

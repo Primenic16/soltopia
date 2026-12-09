@@ -8,6 +8,8 @@ import { localDay } from "@/lib/progressionStore";
 import { ArtSlot, Stars } from "@/components/ui";
 import { Hud, PlayShell } from "./PlayShell";
 import { missionHref } from "./CampaignMap";
+import { MentorSays } from "./MissionPlayer";
+import { mentorFor } from "@/content/mentors";
 
 export function WorldScreen({ campaign, worldId }: { campaign: CampaignIndex; worldId: string }) {
   const w = campaign.worlds.find((x) => x.id === worldId)!;
@@ -61,6 +63,7 @@ export function WorldScreen({ campaign, worldId }: { campaign: CampaignIndex; wo
               <p className="territory__eyebrow">World {w.num}</p>
               <h1 className="territory__title">{w.title}</h1>
               <p className="territory__blurb">{w.blurb}</p>
+              {mentorFor(w.id) && <MentorSays mentor={mentorFor(w.id)!} line={mentorFor(w.id)!.lines.world} />}
               {w.art.diorama && <ArtSlot id={w.art.diorama} className="territory__diorama" />}
               {u.worlds[w.id] === "open" && w.mastery && (
                 <div className="skip">

@@ -1,4 +1,5 @@
 "use client";
+import type { Mentor } from "@/content/mentors";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Mission, Phase, QuestionStep, Step } from "@/lib/lesson/types";
 import * as engine from "@/lib/lesson/engine";
@@ -19,6 +20,7 @@ export function MissionPlayer({
   onDone,
   retry = true,
   exitLabel = "Leave mission",
+  mentor,
 }: {
   mission: Mission;
   roast: RoastLevel;
@@ -27,6 +29,8 @@ export function MissionPlayer({
   /** Bring missed questions back once (lessons). Off for the Daily Rival. */
   retry?: boolean;
   exitLabel?: string;
+  /** The world's mentor opens the mission on its first lesson card. */
+  mentor?: Mentor;
 }) {
   const [state, setState] = useState(() => engine.start(mission.steps, { retry }));
   const [live, setLive] = useState<LiveState>({ status: "idle" });
@@ -71,7 +75,7 @@ export function MissionPlayer({
       </header>
 
       <main className="mission__body" key={`${step.id}-${state.pos}`}>
-        {step.kind === "card" && <CardView step={step} />}
+        {step.kind === "card" && <CardView step={step} mentor={state.pos === 0 ? mentor : undefined} />}
         {step.kind === "live" && <LiveIntro step={step} live={live} onLoad={loadLive} />}
         {(step.kind === "choice" || step.kind === "chart-pick") && <QuestionView step={step} state={state} onAnswer={give} />}
       </main>
@@ -90,7 +94,7 @@ export function MissionPlayer({
   );
 }
 
-function CardView({ step }: { step: Extract<Step, { kind: "card" }> }) {
+function CardView({ step, mentor }: { step: Extract<Step, { kind: "card" }>; mentor?: Mentor }) {
   return (
     <article className="lesson-card">
       {step.demo ? (
@@ -100,6 +104,7 @@ function CardView({ step }: { step: Extract<Step, { kind: "card" }> }) {
       )}
       <h1 className="card__title">{step.title}</h1>
       <p className="card__text">{step.body}</p>
+      {mentor && <MentorSays mentor={mentor} line={mentor.lines.lesson} />}
     </article>
   );
 }
@@ -198,6 +203,18 @@ function Feedback({ step, correct, explain, roast, onNext }: { step: QuestionSte
 }
 
 /** Arnold the Gekko next to a short line, shown wherever real market data is on screen. */
+export function MentorSays({ mentor, line }: { mentor: Mentor; line: string }) {
+  return (
+    <div className={`arnold mentor mentor--${mentor.tone}`}>
+      <ArtSlot id={mentor.art} className="arnold__art" alt={`${mentor.name}, ${mentor.role.toLowerCase()}`} />
+      <p className="arnold__bubble">
+        <b>{mentor.name}</b>
+        {line}
+      </p>
+    </div>
+  );
+}
+
 export function ArnoldSays({ line }: { line: string }) {
   return (
     <div className="arnold">

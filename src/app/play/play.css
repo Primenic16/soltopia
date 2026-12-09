@@ -426,6 +426,12 @@ a.ui-btn { text-decoration: none; text-align: center; }
 .arnold__bubble b { display: block; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; color: #3f7a12; }
 .feedback__data { display: flex; gap: 10px; align-items: center; }
 .arnold__face { width: 44px; flex: none; }
+/* World mentors reuse Arnold's layout with their own bubble colours. */
+.mentor { margin: 12px 0; }
+.mentor--lifeguard .arnold__bubble { background: #fff0ee; border-color: #ff8f80; }
+.mentor--lifeguard .arnold__bubble b { color: #c8281a; }
+.mentor--boutique .arnold__bubble { background: #fff6e6; border-color: #f2b544; }
+.mentor--boutique .arnold__bubble b { color: #a85a00; }
 @media (min-width: 600px) { .arnold__art { width: 104px; } }
 
 /* ---------- skip test ---------- */

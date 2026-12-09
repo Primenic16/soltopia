@@ -1,5 +1,6 @@
 "use client";
 // Plays any mission from content, then shows the rewards and the way on.
+import { mentorFor } from "@/content/mentors";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useState } from "react";
@@ -42,7 +43,7 @@ export function MissionRoute({ campaign, mission }: { campaign: CampaignIndex; m
           );
         }
         if (!done) {
-          return <MissionPlayer key={run} mission={mission} roast={p.profile.roast} onExit={() => router.push(`/play/${world.id}`)} onDone={onDone} />;
+          return <MissionPlayer key={run} mission={mission} mentor={mentorFor(world.id)} roast={p.profile.roast} onExit={() => router.push(`/play/${world.id}`)} onDone={onDone} />;
         }
         const next = missionAfter(campaign, mission.id);
         const nextOpen = next && u.missions[next.id] !== "locked";
