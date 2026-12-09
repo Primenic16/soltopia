@@ -85,12 +85,39 @@ A **progression-based trading education adventure game** for young adults. It is
 - Profession: fisherman. Chapter 3: Market Fundamentals. **This replaces Ellie as that world's mentor (section 3c).** Ellie moved to World 1, Crypto Basics (project owner, 2026-12-09); her lines there are placeholders too.
 - Ali's app lines are placeholders until ChatGPT writes his voice.
 
-## 4. Story: The Lost Atlas
+## 3i. Art direction: ANIME (locked by the project owner, 2026-12-09)
 
-- A continuous narrative: Sollie has lost the Atlas, and the player helps recover it.
-- Clearing missions earns **Atlas fragments**.
-- An **island map with locations unlocked in sequence**. Each world is a location shown as a **diorama** with structured mission progression.
-- **No character movement engine.** Navigation is menus, the map and dioramas.
+- **The whole cast is anime.** All the animal mentors are removed. The owner found the animal cast looked like a kids' story; Soltopia is for young adults.
+- The six mentors keep their names, worlds and professions (3h above and the table in section 4), and are redesigned as anime characters.
+- **Nathalie**, the rival, is an anime character too.
+- The animal art is archived, not deleted: in-app files in `public/art/archive/v2/animal_cast_2026-12-09/`, masters in `art/source/`. The app shows placeholders until the anime art is approved.
+- Superseded: "3g. All-animal cast", the animal looks in 3h, and the reaction brief `docs/CHATGPT_REACTIONS_BRIEF.md`.
+- **Still to decide:** Sollie (dodo) and Arnold (gecko).
+
+## 4. Story (project owner, 2026-12-09)
+
+**You suck at crypto.** Then you meet **Sollie the dodo**, who roasts you and tells you to travel to **Soltopia**: an island where everything is bought and sold with crypto, everyone is crypto native, and it's a huge crypto hub.
+
+On the island, **Sollie guides you through 6 mentors**, one per world, to make you crypto native:
+
+| World | Mentor |
+|---|---|
+| 1 Crypto Basics | Ellie, boutique owner |
+| 2 Wallets and Safety | Bernie, lifeguard |
+| 3 Market Fundamentals | Ali, fisherman |
+| 4 Reading Charts | Kim, architect |
+| 5 Risk and Strategy | Paul, chess master |
+| 6 Solana and On-chain | Flint, on-chain explorer |
+
+**Nathalie, your long-term rival, is on the island too.** She wants to be crypto fluent as much as you do, but she's arrogant, cocky and mocks you all the time. **You have to surpass her.**
+
+- Nathalie is the face of the **Daily Rival Challenge**. She's a fictional character, never presented as a real online player.
+- She can also turn up in the story: on the world screens, after a mastery challenge, or when you pass her.
+- Navigation stays menus, the map and dioramas. **No character movement engine.**
+
+**Open questions (project owner decides):**
+- **Atlas fragments.** The earlier story (Sollie lost "The Lost Atlas"; missions earn fragments) is still in the app as the fragment counter and reward. Keep it as a collectible, or replace it with something that fits the new story?
+- **Sollie and Arnold** in the anime direction: do they stay animals (a dodo and a gecko as mascot companions), or change too?
 
 ## 5. Campaign: 6 worlds, 60 story missions
 

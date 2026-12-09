@@ -1,13 +1,16 @@
-// The fictional Daily Rival. PLACEHOLDER: ChatGPT designs the rival character,
-// name and voice; the project owner approves. The rival is a fictional
-// benchmark, never presented as a real online player.
+// The Daily Rival: Nathalie (story locked by the project owner, 2026-12-09).
+// Your long-term rival on Soltopia: arrogant, cocky, mocks you all the time, and wants
+// to be crypto fluent as much as you do. She is a fictional benchmark, never presented
+// as a real online player. Art slot is a placeholder until her design is approved.
+// Lines are placeholders until ChatGPT writes her voice; she teases, never insults the
+// player's money, looks or intelligence, and never gives trading advice.
 export const RIVAL = {
-  name: "The Rival",
+  name: "Nathalie",
   art: "rival.portrait",
-  intro: "Same questions as everyone today, from real market data. Beat my score.",
+  intro: "Same questions as you, same real market data. Try to keep up.",
   lines: {
-    win: "Fine. You got me today. Same time tomorrow.",
-    loss: "Better luck tomorrow. I'll be here.",
-    draw: "A tie. Neither of us is happy about it.",
+    win: "Okay. You got lucky. Don't get used to it.",
+    loss: "Was that your best? Cute. See you tomorrow.",
+    draw: "A tie? Ugh. I'll fix that tomorrow.",
   },
 } as const;

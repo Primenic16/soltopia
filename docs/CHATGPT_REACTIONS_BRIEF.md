@@ -1,3 +1,5 @@
+> **SUPERSEDED 2026-12-09:** the art direction is now anime and the animal mentors are archived. Kept for reference only.
+
 # Soltopia: 4 reactions per character (brief for ChatGPT)
 
 Cast: **Sollie** (dodo), **Arnold** (gecko), **Ellie** (deer), **Bernie** (turtle), **Ali** (otter), **Kim** (red panda), **Paul** (owl), **Flint** (cat).
