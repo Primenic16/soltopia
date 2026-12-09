@@ -51,6 +51,12 @@ A **progression-based trading education adventure game** for young adults. It is
 - Teaches: supply and demand, buying and selling, pricing, profit margins and market trends (the Market Fundamentals world).
 - Character production: 3 of 9 approved (Sollie, Arnold, Ellie).
 
+## 3d. Bernie the lifeguard (added 2026-12-09)
+
+- **Character master: `art/bernie_official.webp`.** A sea turtle lifeguard: red lifeguard shorts with white stripe, whistle on a black cord, red rescue buoy with rope, red wristband, belt pouch. Black line art and bold cel shading, consistent with Sollie, Arnold and Ellie.
+- Role: not yet confirmed by the project owner. Natural fit: mentor for World 2, Wallets and Safety (a lifeguard keeps you safe).
+- Character production: 4 of 9 (Sollie, Arnold, Ellie, Bernie).
+
 ## 4. Story: The Lost Atlas
 
 - A continuous narrative: Sollie has lost the Atlas, and the player helps recover it.
