@@ -1,3 +1,5 @@
+> **LEGACY: superseded on 2026-12-09.** This is the original (pre-sprint) creative direction: the Mauritius-shaped island, five lands with teachers, leagues and gifts. It is kept for reference only. The approved direction is [SOLTOPIA_MASTER_BRIEF.md](../../SOLTOPIA_MASTER_BRIEF.md). Where they differ, the master brief wins. Do not send this file to ChatGPT as the current brief.
+
 # Soltopia: project brief (paste this whole file into ChatGPT)
 
 You are joining the team building **Soltopia**. Read this brief first. It explains what the app is, how it looks, who the characters are, and the rules we never break. When I ask you for something later (art, copy, ideas, lesson text), follow this brief.

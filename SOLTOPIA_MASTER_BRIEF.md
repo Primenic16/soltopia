@@ -1,0 +1,112 @@
+# Soltopia: master brief
+
+**Status:** approved direction, effective 2026-12-09. This is the single source of truth for what Soltopia is.
+**Replaces:** the original brief, now archived at [docs/legacy/SOLTOPIA_BRIEF_FOR_CHATGPT_v1.md](docs/legacy/SOLTOPIA_BRIEF_FOR_CHATGPT_v1.md) (Mauritius-shaped island, five lands with teachers, leagues and gifts). Where anything in the repo disagrees with this brief, this brief wins.
+
+Paste this whole file into ChatGPT when briefing it.
+
+---
+
+## 1. Team and decisions
+
+| Who | Role |
+|---|---|
+| The project owner | Final decision-maker. Approves art, content and direction. |
+| ChatGPT | Creative direction, artwork, UI design, curriculum, educational content, questions, feedback, Sollie dialogue. |
+| Claude | Lead software engineer: engine, data, APIs, progression, integration. |
+
+Claude does not redesign Sollie, generate final artwork or write the final curriculum. ChatGPT does not change engineering rules (data, keys, wallet).
+
+## 2. What Soltopia is
+
+A **progression-based trading education adventure game** for young adults. It is inspired by Nintendo game interfaces, Duolingo and CodyCross, with its own identity.
+
+- Next.js responsive web app (phone and desktop).
+- An **original fictional tropical island** with subtle futuristic elements. (Not Mauritius-shaped; that was the old direction.)
+- **Premium illustrated 2.5D artwork.**
+- Brand colours: **Solana purple and mint**.
+- **Tropical daylight** for adventure environments (missions, dioramas).
+- **Mysterious twilight** for menus and competitive modes (map, results, Daily Rival).
+- **Nintendo-inspired game menu** with a **Duolingo-inspired tactile UI**: chunky pressable buttons, instant feedback.
+
+## 3. Sollie
+
+- **The original Sollie design must be preserved.** No redesign. The approved art is `art/sollie_main.webp` (flat cartoon sticker style with dark plum outlines), and the in-app copy is `public/art/sollie.webp` plus the six reactions in `public/art/reactions/sollie_*.webp`.
+- Personality: **mischievous, sarcastic and entertaining**.
+- **Adjustable roasting intensity**, chosen at onboarding and changeable later. The engine has three levels: Gentle, Cheeky and Savage.
+- Roasts tease the answer. They never target the player's money, looks or intelligence, and they never give trading advice.
+- **Personal Sollie companion profile**: the player's relationship with Sollie (name, goal, level, roast setting, progress).
+
+## 4. Story: The Lost Atlas
+
+- A continuous narrative: Sollie has lost the Atlas, and the player helps recover it.
+- Clearing missions earns **Atlas fragments**.
+- An **island map with locations unlocked in sequence**. Each world is a location shown as a **diorama** with structured mission progression.
+- **No character movement engine.** Navigation is menus, the map and dioramas.
+
+## 5. Campaign: 6 worlds, 60 story missions
+
+The three Market Fundamentals missions are the **first implementation milestone, not the whole game**. The target is a substantial campaign that takes players **several weeks** to complete.
+
+| | Count |
+|---|---|
+| Worlds | 6 |
+| Story missions per world | 10 |
+| Story missions in total | 60 |
+| Territory mastery challenges | 6 (one per world) |
+| Daily Rival Challenges | Repeatable, every day |
+
+- **Progressive difficulty** from complete beginner to advanced market knowledge.
+- World 1 is **Market Fundamentals**. Its first three missions are:
+  1. Supply, demand and price movements
+  2. Understanding candlesticks
+  3. Identifying market trends
+- **Worlds 2–6, their titles and the remaining missions are for ChatGPT to propose and the project owner to approve.** Until then they are "planned" slots in the app.
+- Unlocks: missions open one at a time; the mastery challenge opens when all 10 story missions in its world are cleared; clearing the mastery opens the next world.
+
+### Every mission: Learn → Practise → Conquer
+
+1. **Learn**: short teaching cards.
+2. **Practise**: interactive questions (multiple choice, tap-the-candle) with immediate feedback and an explanation every time.
+3. **Conquer**: a challenge using **real CoinGecko market data**.
+
+Content is data, not code: every mission is a JSON file. ChatGPT writes missions in the format in [docs/CONTENT_FORMAT.md](docs/CONTENT_FORMAT.md), and `npm run content:check` validates them.
+
+## 6. Rewards and modes
+
+- **XP, streaks, Atlas fragments** and **Solana achievements**.
+- First-clear rewards are paid **once**. Replays pay practice XP only.
+- **Daily Rival Challenge**: real CoinGecko data, against a **fictional rival character**. It is not simulated real online players and has no multiplayer.
+- **Personalised onboarding**: name, goal, experience level, roast intensity.
+
+## 7. Hard rules
+
+- **Never invent market data or present synthetic data as real.** Hand-made example charts are always labelled "Illustration". Real charts come only from CoinGecko and show their source and fetch time. If live data fails, the app says so and never fills in fake numbers.
+- **Never expose API keys or wallet secrets.** Keys live only in `.env.local` or the host's environment settings, never in chat, code or commits.
+- **No trading advice and no price predictions.** Practice only; no real money.
+- **Out of scope for the sprint:** real-money trading, token economies, multiplayer infrastructure, movement engines, complex inventory systems.
+- **Preserve all existing artwork and code.** Nothing is deleted; superseded material is archived.
+
+## 8. Hackathon milestone vs full game
+
+- **Hackathon milestone:** World 1 (Market Fundamentals) fully playable end to end, with real data, rewards and a mastery challenge. One complete experience beats many unfinished features.
+- **Then:** scale content across Worlds 2–6 with the same engine and no new UI components per mission.
+- The hackathon demo must not limit the campaign design. Build for the full 6-world game.
+
+## 9. Existing material
+
+- **Kept:** Sollie (approved, unchanged). Original artwork of the other characters and lands stays in `art/` and `public/art/`.
+- **Undecided:** whether the earlier supporting cast (Pennie, Shelly, Professor Mochi, Zuzu, Pip, Bandit, Ravi, Teo, Bruno) has a role in the new direction. The project owner decides.
+- **Superseded docs** (old direction, reference only): `docs/legacy/SOLTOPIA_BRIEF_FOR_CHATGPT_v1.md`. Also from the old direction: `CURRICULUM.md`, `STRUCTURE.md`, `GAME_ASSETS.md`, `CHARACTERS_CHATGPT.md`, `PROPS_CHATGPT.md`.
+
+## 10. Where things are (engineering)
+
+| What | Where |
+|---|---|
+| Redesign code | branch `redesign` |
+| Playable game | `/play` → world → mission |
+| Campaign content | `content/campaign/` |
+| Content format for ChatGPT | `docs/CONTENT_FORMAT.md` |
+| Art slots (placeholders until art is approved) | `src/content/assets.ts` |
+| Real-data challenges | `/api/challenge`, `src/lib/market/challenges.ts` |
+| Old island app (kept) | `/` |
