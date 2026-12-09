@@ -442,6 +442,9 @@ a.ui-btn { text-decoration: none; text-align: center; }
 .mentor--face .arnold__art { width: 64px; border-radius: 50%; border: 3px solid var(--mentor-ring, #fff); background: var(--mentor-bg, #fff); }
 .mentor--lifeguard { --mentor-ring: #ff8f80; --mentor-bg: #fff0ee; }
 .mentor--boutique { --mentor-ring: #f2b544; --mentor-bg: #fff6e6; }
+.mentor--blueprint { --mentor-ring: #6f8fe0; --mentor-bg: #eef3ff; }
+.mentor--blueprint .arnold__bubble { background: #eef3ff; border-color: #8ea8ea; }
+.mentor--blueprint .arnold__bubble b { color: #2f4fb0; }
 @media (min-width: 600px) { .mentor .arnold__art { width: 120px; } .mentor--face .arnold__art { width: 72px; } }
 .mentor--lifeguard .arnold__bubble { background: #fff0ee; border-color: #ff8f80; }
 .mentor--lifeguard .arnold__bubble b { color: #c8281a; }
@@ -470,6 +473,8 @@ a.ui-btn { text-decoration: none; text-align: center; }
   .choice { font-size: 1.1rem; padding-top: 18px; padding-bottom: 18px; }
   .lesson-card, .question { gap: 18px; }
   .card__art { max-height: 46vh; }
+  /* Example charts on lesson cards stay short enough that the text and the mentor fit above the button. */
+  .lesson-card .chart__svg { display: block; width: 100%; max-height: 32vh; }
 }
 
 /* Official links on a lesson card (real wallets etc.). */

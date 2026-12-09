@@ -8,7 +8,7 @@ export type Mentor = {
   /** Head-and-shoulders crop, for compact spots like lesson cards. */
   face: string;
   /** Bubble colours, so each mentor reads as their own voice next to Arnold. */
-  tone: "lifeguard" | "boutique";
+  tone: "lifeguard" | "boutique" | "blueprint";
   lines: {
     /** On the world screen. */
     world: string;
@@ -38,6 +38,17 @@ export const MENTORS: Record<string, Mentor> = {
     lines: {
       world: "I'm Ellie. I run a boutique, so I know why a dress sells out at $60 and sits on the rail at $90. Markets work the same way. Let's read them.",
       lesson: "Buyers, sellers, price. Same story in my shop as on the chart.",
+    },
+  },
+  "reading-charts": {
+    name: "Kim",
+    role: "Architect, Reading Charts mentor",
+    art: "kim.idle",
+    face: "kim.face",
+    tone: "blueprint",
+    lines: {
+      world: "I'm Kim, the island's architect. A chart is a blueprint of what buyers and sellers already did. Learn to read the lines and you'll see the structure.",
+      lesson: "Every candle is a brick. Let's see what they build.",
     },
   },
 };

@@ -57,6 +57,12 @@ A **progression-based trading education adventure game** for young adults. It is
 - Role (confirmed by the project owner, 2026-12-09): mentor for World 2, Wallets and Safety: wallets, keys, seed phrases, scams and rug pulls. A lifeguard keeps you safe in the water; Bernie keeps your wallet safe.
 - Character production: 4 of 9 (Sollie, Arnold, Ellie, Bernie).
 
+## 3e. Kim the architect, Mentor 04: Reading Charts (2026-12-09)
+
+- **Character master: `art/kim_official.png`.** Architect: black hair in a high bun with gold hair sticks, sunglasses on her head and a yellow hibiscus; gold earrings; cream shirt with sleeves rolled, yellow utility vest, compass pendant; red patterned sash; olive cargo trousers rolled at the ankle, brown boots; tool pouch with pens and a tape measure; blueprint rolls under one arm, a set square in the other hand; black watch. Same line art and cel shading as the cast.
+- Role (confirmed by the project owner, 2026-12-09): mentor for World 4, Reading Charts. A chart is a blueprint of what buyers and sellers already did.
+- Character production: 5 of 9 (Sollie, Arnold, Ellie, Bernie, Kim).
+
 ## 4. Story: The Lost Atlas
 
 - A continuous narrative: Sollie has lost the Atlas, and the player helps recover it.
