@@ -1,7 +1,7 @@
 "use client";
 import type { Mentor } from "@/content/mentors";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import type { Mission, Phase, QuestionStep, Step } from "@/lib/lesson/types";
+import type { DataTable, Mission, Phase, QuestionStep, Step } from "@/lib/lesson/types";
 import * as engine from "@/lib/lesson/engine";
 import type { RoastLevel } from "@/lib/progression";
 import { sollieLine } from "@/content/sollie";
@@ -162,6 +162,7 @@ function QuestionView({ step, state, onAnswer }: { step: QuestionStep; state: en
           correct={step.kind === "chart-pick" && answered ? step.answer : undefined}
         />
       )}
+      {step.kind === "choice" && step.table && <DataTableView table={step.table} />}
       {step.kind === "chart-pick" && !answered && <p className="question__hint">Tap a candle on the chart.</p>}
       {step.kind === "choice" && (
         <div className="choices" role="group" aria-label="Answers">
@@ -183,6 +184,41 @@ function QuestionView({ step, state, onAnswer }: { step: QuestionStep; state: en
         </div>
       )}
     </article>
+  );
+}
+
+function DataTableView({ table }: { table: DataTable }) {
+  const cols = table.columns.length;
+  return (
+    <figure className="datatable">
+      <table>
+        <thead>
+          <tr>
+            {table.columns.map((c, i) => (
+              <th key={i} scope="col">
+                {c}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {table.rows.map((r, i) => (
+            <tr key={i}>
+              {r.cells.map((c, j) => (
+                <td key={j}>
+                  {c}
+                  {j === 0 && r.bar !== undefined && (
+                    <span className="datatable__bar" aria-hidden style={{ width: `${Math.max(2, Math.min(1, r.bar) * 100)}%` }} />
+                  )}
+                </td>
+              ))}
+              {r.cells.length < cols && <td colSpan={cols - r.cells.length} />}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      {table.note && <figcaption className="datatable__note">{table.note}</figcaption>}
+    </figure>
   );
 }
 

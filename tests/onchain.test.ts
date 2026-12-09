@@ -61,3 +61,11 @@ test("on-chain activity: age count, busiest pool, buys vs sells", () => {
   assert.equal(by["chain-buys-sells"].answer, "buys", "CLAUDIA: 6,912 buys vs 6,107 sells");
   assert.match(by["chain-buys-sells"].prompt, /CLAUDIA/);
 });
+
+test("every on-chain question shows its data", () => {
+  const pools = [pool({ dex: "orca", liquidityUsd: 14.85e6, volume24hUsd: 30e6 }), pool({ dex: "raydium", liquidityUsd: 9.74e6 }), pool({ dex: "meteora", liquidityUsd: 2.53e6 })];
+  const trending = ["A / SOL", "B / SOL", "C / SOL", "D / SOL"].map((name, i) => pool({ name, buys24h: 1000 * (i + 1) ** 2, sells24h: 700 * (i + 1) ** 2, createdAt: `2026-1${i % 2}-0${i + 1}T00:00:00Z` }));
+  for (const q of [...buildPoolCheck(pools, T), ...buildOnchainActivity(trending, T)]) {
+    assert.ok(q.kind === "choice" && q.table && q.table.rows.length > 0, `${q.id} has a data table`);
+  }
+});

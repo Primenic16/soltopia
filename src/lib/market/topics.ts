@@ -4,6 +4,9 @@
 // clear, fair answer. Nothing here invents a number.
 import type { ChoiceStep, DataSource, QuestionStep } from "../lesson/types";
 import { fmtPct } from "./candles.ts";
+import type { DataTable } from "../lesson/types";
+/** Bar length 0..1 relative to the biggest value. */
+const rel = (v: number, all: number[]) => { const m = Math.max(...all.map(Math.abs)); return m > 0 ? Math.abs(v) / m : 0; };
 
 const src = (endpoint: string, coin: string, coinName: string, fetchedAt: string): DataSource => ({ provider: "CoinGecko", endpoint, coin, coinName, fetchedAt });
 const big = (v: number) => (v >= 1e12 ? `$${(v / 1e12).toFixed(2)} trillion` : v >= 1e9 ? `$${(v / 1e9).toFixed(1)} billion` : `$${(v / 1e6).toFixed(0)} million`);
@@ -84,6 +87,7 @@ export function buildNetworkCheck(c: CoinPlatforms, fetchedAt: string): Question
       ],
       answer: bucket,
       explain: `CoinGecko lists ${nets.length}: ${named}${nets.length > 6 ? " and more" : ""}. Same coin, a different address on each network, so always pick the right network when you send.`,
+      table: { columns: ["Network", "Token address"], rows: nets.slice(0, 8).map((n) => ({ cells: [netName(n), short(c.platforms[n])] })), note: nets.length > 8 ? `First 8 shown, plus ${nets.length - 8} more networks on CoinGecko.` : `Every ${c.name} token address listed on CoinGecko.` } satisfies DataTable,
       data,
     } satisfies ChoiceStep);
   }
@@ -167,6 +171,12 @@ export function buildExchangeCheck(all: ExchangeRow[], fetchedAt: string, day: s
   const three = [0, 3, 6].map((i) => rows[(k + i) % rows.length]).filter((r, i, xs) => xs.indexOf(r) === i);
   if (three.length < 3) return [];
   const data = src("/exchanges", three.map((r) => r.id).join(","), three.map((r) => r.name).join(", "), fetchedAt);
+  const vols = three.map((r) => r.trade_volume_24h_btc!);
+  const exTable: DataTable = {
+    columns: ["Exchange", "Since", "Traded, 24h"],
+    rows: three.map((r) => ({ cells: [r.name, r.year_established ? String(r.year_established) : "not listed", `${Math.round(r.trade_volume_24h_btc!).toLocaleString("en-US")} BTC`], bar: rel(r.trade_volume_24h_btc!, vols) })),
+    note: "Volume in BTC traded. Bars show volume.",
+  };
 
   const byVol = [...three].sort((a, b) => b.trade_volume_24h_btc! - a.trade_volume_24h_btc!);
   if (byVol[0].trade_volume_24h_btc! >= byVol[1].trade_volume_24h_btc! * 1.1) {
@@ -175,6 +185,7 @@ export function buildExchangeCheck(all: ExchangeRow[], fetchedAt: string, day: s
       prompt: "Which of these exchanges traded the most in the last 24 hours?",
       choices: three.map((r) => ({ id: r.id, label: r.name })), answer: byVol[0].id,
       explain: `${byVol.map((r) => `${r.name} ${Math.round(r.trade_volume_24h_btc!).toLocaleString("en-US")} BTC`).join(" · ")}. More volume usually means more liquidity: easier to buy and sell near the shown price.`,
+      table: exTable,
       data,
     } satisfies ChoiceStep);
   }
@@ -188,6 +199,7 @@ export function buildExchangeCheck(all: ExchangeRow[], fetchedAt: string, day: s
         prompt: "Which of these exchanges has been running the longest?",
         choices: three.map((r) => ({ id: r.id, label: r.name })), answer: byAge[0].id,
         explain: `${byAge.map((r) => `${r.name} since ${r.year_established}`).join(" · ")}. A long record helps, but no exchange is risk-free: it still holds your keys.`,
+        table: exTable,
         data,
       } satisfies ChoiceStep);
     }
@@ -222,6 +234,14 @@ export function buildTickerCheck(query: string, results: SearchCoin[], fetchedAt
   const sym = top.symbol.toUpperCase();
   const same = results.filter((r) => r.symbol.toUpperCase() === sym);
   const data = src(`/search?query=${query}`, top.id, top.name, fetchedAt);
+  const others2 = ranked.filter((r) => r.id !== top.id).slice(0, 2);
+  const shown = [...new Set([top, ...others2, ...same, ...results])].slice(0, Math.max(8, 1 + others2.length + same.length));
+  shown.sort((a, b) => (a.market_cap_rank ?? 1e9) - (b.market_cap_rank ?? 1e9));
+  const tickTable: DataTable = {
+    columns: ["Coin", "Ticker", "Rank"],
+    rows: shown.map((r) => ({ cells: [r.name, r.symbol.toUpperCase(), r.market_cap_rank ? `#${r.market_cap_rank}` : "unranked"] })),
+    note: `CoinGecko search for "${query}": ${results.length >= 25 ? "25 or more" : results.length} results, ${shown.length} shown. Rank is by market cap; #1 is the biggest.`,
+  };
 
   if (same.length >= 2) {
     out.push({
@@ -233,6 +253,7 @@ export function buildTickerCheck(query: string, results: SearchCoin[], fetchedAt
       ],
       answer: "more",
       explain: `Searching "${query}" finds ${same.length} coins with the ticker ${sym}: ${same.slice(0, 4).map((r) => r.name).join(", ")}. A ticker isn't unique, so check the token's address.`,
+      table: tickTable,
       data,
     } satisfies ChoiceStep);
   }
@@ -245,6 +266,7 @@ export function buildTickerCheck(query: string, results: SearchCoin[], fetchedAt
       prompt: `Searching "${query}" on CoinGecko finds ${results.length >= 25 ? "25 or more" : results.length} coins. Which of these has the biggest market cap?`,
       choices: opts, answer: top.id,
       explain: `${[top, ...others].map((r) => `${r.name}: rank #${r.market_cap_rank}`).join(" · ")}. Copycats borrow famous names. The real one is found by its rank and its contract address, not its name.`,
+      table: tickTable,
       data,
     } satisfies ChoiceStep);
   }
@@ -276,6 +298,11 @@ export function buildHypeCheck(all: HypeRow[], categoryName: string, category: s
   if (rows.length < 3) return [];
   const out: QuestionStep[] = [];
   const data = src(`/coins/markets?category=${category}`, rows.map((r) => r.id).join(","), rows.map((r) => r.name).join(", "), fetchedAt);
+  const hypeTable: DataTable = {
+    columns: ["Coin", "Below its peak", "7 days"],
+    rows: rows.map((r) => ({ cells: [r.name, `${Math.abs(r.ath_change_percentage!).toFixed(1)}%`, Number.isFinite(r.price_change_percentage_7d_in_currency ?? NaN) ? fmtPct(r.price_change_percentage_7d_in_currency!) : "no data"], bar: Math.abs(r.ath_change_percentage!) / 100 })),
+    note: `Biggest ${categoryName} coins on CoinGecko by market cap. Bars show how far below the all-time high.`,
+  };
 
   const lead = rows[0];
   const ath = lead.ath_change_percentage!;
@@ -291,6 +318,7 @@ export function buildHypeCheck(all: HypeRow[], categoryName: string, category: s
       ],
       answer: athBucket(ath),
       explain: `${lead.name} is ${Math.abs(ath).toFixed(1)}% below its all-time high. Buying at the peak of the hype can mean a long way down.`,
+      table: hypeTable,
       data,
     } satisfies ChoiceStep);
   }
@@ -304,6 +332,7 @@ export function buildHypeCheck(all: HypeRow[], categoryName: string, category: s
       choices: [0, 1, 2, 3, 4].map((n) => ({ id: String(n), label: String(n) })),
       answer: String(far),
       explain: `${four.map((r) => `${r.name} ${r.ath_change_percentage!.toFixed(0)}%`).join(" · ")}. Hype fades: most coins never get back to their peak.`,
+      table: hypeTable,
       data,
     } satisfies ChoiceStep);
   }
@@ -317,6 +346,7 @@ export function buildHypeCheck(all: HypeRow[], categoryName: string, category: s
         prompt: "Which of these moved the most over the last 7 days, up or down?",
         choices: moved.map((r) => ({ id: r.id, label: r.name })), answer: byMove[0].id,
         explain: `${byMove.map((r) => `${r.name} ${fmtPct(r.price_change_percentage_7d_in_currency!)}`).join(" · ")}. Swings this size in one week are normal for ${categoryName} coins: they can cut your money fast.`,
+        table: hypeTable,
         data,
       } satisfies ChoiceStep);
     }
@@ -353,6 +383,7 @@ export function buildCategorySize(all: CategoryRow[], focus: string, fetchedAt: 
       prompt: `Which category is bigger right now by total market cap: ${A.name} or ${B.name}?`,
       choices: [{ id: A.id, label: A.name }, { id: B.id, label: B.name }], answer: hi.id,
       explain: `${hi.name}: ${big(hi.market_cap!)}. ${lo.name}: ${big(lo.market_cap!)}. That's about ${(hi.market_cap! / lo.market_cap!).toFixed(1)} times bigger.`,
+      table: { columns: ["Category", "Market cap"], rows: [A, B].map((x) => ({ cells: [x.name, big(x.market_cap!)], bar: rel(x.market_cap!, [A.market_cap!, B.market_cap!]) })), note: "Total value of all coins in each category, from CoinGecko." } satisfies DataTable,
       data: src("/coins/categories", `${A.id},${B.id}`, `${A.name}, ${B.name}`, fetchedAt),
     } satisfies ChoiceStep);
   });
@@ -373,6 +404,7 @@ export function buildCategorySize(all: CategoryRow[], focus: string, fetchedAt: 
           ],
           answer: pct < 10 ? "small" : pct <= 50 ? "mid" : "large",
           explain: `${big(P.market_cap!)} out of ${big(W.market_cap!)} is ${pct.toFixed(1)}%. Categories on CoinGecko overlap, so a coin can sit in more than one.`,
+          table: { columns: ["Category", "Market cap"], rows: [W, P].map((x) => ({ cells: [x.name, big(x.market_cap!)], bar: rel(x.market_cap!, [W.market_cap!, P.market_cap!]) })), note: "From CoinGecko categories." } satisfies DataTable,
           data: src("/coins/categories", `${P.id},${W.id}`, `${P.name}, ${W.name}`, fetchedAt),
         } satisfies ChoiceStep);
       }

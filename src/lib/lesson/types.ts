@@ -40,6 +40,19 @@ export type ChoiceStep = {
   data?: DataSource;
   /** Optional chart shown above the question (real candles for live questions). */
   chart?: ChartSpec;
+  /** The real numbers the question is about, shown above the answers so the player can read them. */
+  table?: DataTable;
+};
+
+/**
+ * A small table of real data shown with a live question. `bar` (0 to 1) draws
+ * a bar under the row so sizes can be compared at a glance.
+ */
+export type DataTable = {
+  columns: string[];
+  rows: { cells: string[]; bar?: number }[];
+  /** Short line under the table, e.g. where the data is from or what the bars show. */
+  note?: string;
 };
 
 /** Tap a candle on the chart. `answer` is the candle index. */

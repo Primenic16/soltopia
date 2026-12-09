@@ -1,7 +1,7 @@
 // Real-data "Conquer" questions for World 1 (Crypto Basics), all built from one
 // CoinGecko /coins/markets read. Pure: answers come from the data, and a
 // question is skipped when the data doesn't give a clear, fair answer.
-import type { ChoiceStep, DataSource, QuestionStep } from "../lesson/types";
+import type { ChoiceStep, DataSource, DataTable, QuestionStep } from "../lesson/types";
 import { fmtPct, fmtPrice } from "./candles.ts";
 
 export type BasicsRow = {
@@ -35,6 +35,8 @@ const trim = (s: string) => s.replace(/\.?0+$/, "");
 const count = (v: number) => (v >= 1e9 ? `${trim((v / 1e9).toFixed(2))} billion` : `${trim((v / 1e6).toFixed(2))} million`);
 const valid = (rows: BasicsRow[]) => rows.filter((r) => Number.isFinite(r.current_price) && r.current_price > 0 && Number.isFinite(r.market_cap) && r.market_cap > 0);
 const find = (rows: BasicsRow[], id: string) => rows.find((r) => r.id === id);
+/** Bar length 0..1 relative to the biggest value. */
+const rel = (v: number, all: number[]) => { const m = Math.max(...all.map(Math.abs)); return m > 0 ? Math.abs(v) / m : 0; };
 
 /**
  * Four options a power of ten apart, so only one is plausible. The list is
@@ -81,6 +83,7 @@ export function buildCoinRanking(all: BasicsRow[], fetchedAt: string): QuestionS
         choices: chains.map((r) => ({ id: r.id, label: r.name })),
         answer: byCap[0].id,
         explain: `${byCap.map((r) => `${r.name} ${big(r.market_cap)}`).join(" · ")}. Market cap is the price of one coin times how many coins exist.`,
+        table: { columns: ["Coin", "Price", "Market cap"], rows: chains.map((r) => ({ cells: [r.name, usd(r.current_price), big(r.market_cap)], bar: rel(r.market_cap, chains.map((x) => x.market_cap)) })), note: "Bars show market cap." } satisfies DataTable,
         data: src(chains, fetchedAt),
       } satisfies ChoiceStep);
     }
@@ -104,6 +107,7 @@ export function buildCoinRanking(all: BasicsRow[], fetchedAt: string): QuestionS
         ],
         answer: bigger.id,
         explain: `${sol.name}: ${big(sol.market_cap)}. ${stable.name}: ${big(stable.market_cap)}. ${bigger === stable ? "A cheap coin can still be huge if there are lots of them. Price alone doesn't tell you size." : "Here the pricier coin is also bigger, but always check supply too: price alone doesn't tell you size."}`,
+        table: { columns: ["Coin", "Price", "Coins in circulation"], rows: [sol, stable].map((r) => ({ cells: [r.name, usd(r.current_price), r.circulating_supply ? count(r.circulating_supply) : "not listed"] })), note: "Market cap = price × coins in circulation." } satisfies DataTable,
         data: src([sol, stable], fetchedAt),
       } satisfies ChoiceStep);
     }
@@ -137,6 +141,7 @@ export function buildSupplyCheck(all: BasicsRow[], fetchedAt: string): QuestionS
         choices: buckets.map(({ id, label }) => ({ id, label })),
         answer: hit.id,
         explain: `${count(btc.circulating_supply)} of ${count(btc.max_supply)} are out: ${share.toFixed(1)}%. New Bitcoin keeps arriving more and more slowly until the cap is reached.`,
+        table: { columns: ["Bitcoin", "Coins"], rows: [{ cells: ["In circulation", count(btc.circulating_supply!)], bar: btc.circulating_supply! / btc.max_supply! }, { cells: ["Maximum ever", count(btc.max_supply!)], bar: 1 }] } satisfies DataTable,
         data: one(btc, fetchedAt),
       } satisfies ChoiceStep);
     }
@@ -157,6 +162,7 @@ export function buildSupplyCheck(all: BasicsRow[], fetchedAt: string): QuestionS
         .filter((r) => r !== capped[0])
         .map((r) => r.name)
         .join(" and ")} have no fixed maximum listed.`,
+      table: { columns: ["Coin", "In circulation", "Maximum supply"], rows: chains.map((r) => ({ cells: [r.name, r.circulating_supply ? count(r.circulating_supply) : "not listed", r.max_supply ? count(r.max_supply) : "none listed"] })) } satisfies DataTable,
       data: src(chains, fetchedAt),
     } satisfies ChoiceStep);
   }
@@ -245,6 +251,7 @@ export function buildStablecoinPeg(all: BasicsRow[], fetchedAt: string): Questio
         ],
         answer: stable.id,
         explain: `${sol.name} ${fmtPct(sol.price_change_percentage_24h)}, ${stable.name} ${fmtPct(stable.price_change_percentage_24h)}. Stablecoins are built not to move; most crypto moves a lot.`,
+        table: { columns: ["Coin", "Price", "24h change"], rows: [sol, stable].map((r) => ({ cells: [r.name, usd(r.current_price), fmtPct(r.price_change_percentage_24h!)], bar: rel(r.price_change_percentage_24h!, [sol.price_change_percentage_24h!, stable.price_change_percentage_24h!]) })), note: "Bars show the size of the move." } satisfies DataTable,
         data: src([sol, stable], fetchedAt),
       } satisfies ChoiceStep);
     }

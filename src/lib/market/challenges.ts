@@ -2,7 +2,7 @@
 // Pure functions: they take fetched data and return question steps whose
 // answers are computed from that data. If the data doesn't give a clear,
 // fair answer, the question is skipped rather than guessed.
-import type { ChoiceStep, ChartPickStep, DataSource, QuestionStep } from "../lesson/types";
+import type { ChoiceStep, ChartPickStep, DataSource, DataTable, QuestionStep } from "../lesson/types";
 import {
   clearlyWidest,
   fmtPct,
@@ -32,6 +32,10 @@ const src = (endpoint: string, coin: string, coinName: string, fetchedAt: string
   ...(candleSize ? { candleSize } : {}),
 });
 
+/** Bar length 0..1 relative to the biggest value. */
+const rel = (v: number, all: number[]) => { const m = Math.max(...all.map(Math.abs)); return m > 0 ? Math.abs(v) / m : 0; };
+const bn = (v: number) => (v >= 1e9 ? `$${(v / 1e9).toFixed(1)} billion` : `$${(v / 1e6).toFixed(0)} million`);
+
 /** Mission 1: supply, demand and price movements, using today's 24h numbers. */
 export function buildMarketPulse(rows: MarketPulseRow[], fetchedAt: string): QuestionStep[] {
   const ok = rows.filter((r) => r.price_change_percentage_24h !== null && Number.isFinite(r.price_change_percentage_24h));
@@ -53,6 +57,7 @@ export function buildMarketPulse(rows: MarketPulseRow[], fetchedAt: string): Que
       ],
       answer: up ? "higher" : "lower",
       explain: `Solana moved ${fmtPct(sol.price_change_percentage_24h!)} in 24 hours. ${up ? "More demand than supply at the old price, so price rose." : "More supply than demand at the old price, so price fell."}`,
+      table: { columns: ["Solana", "Price"], rows: [{ cells: ["24 hours ago", `$${fmtPrice(sol.current_price / (1 + sol.price_change_percentage_24h! / 100))}`] }, { cells: ["Now", `$${fmtPrice(sol.current_price)}`] }], note: "24 hours ago is worked out from CoinGecko's 24h change." } satisfies DataTable,
       data: src("/coins/markets", "solana", "Solana", fetchedAt),
     } satisfies ChoiceStep);
   }
@@ -70,6 +75,7 @@ export function buildMarketPulse(rows: MarketPulseRow[], fetchedAt: string): Que
         choices,
         answer: byMove[0].id,
         explain: `${lines}. The biggest swing was ${byMove[0].name}.`,
+        table: { columns: ["Coin", "Price", "24h change"], rows: ok.map((r) => ({ cells: [r.name, `$${fmtPrice(r.current_price)}`, fmtPct(r.price_change_percentage_24h!)], bar: rel(r.price_change_percentage_24h!, ok.map((x) => x.price_change_percentage_24h!)) })), note: "Bars show the size of the move, up or down." } satisfies DataTable,
         data,
       } satisfies ChoiceStep);
     }
@@ -84,6 +90,7 @@ export function buildMarketPulse(rows: MarketPulseRow[], fetchedAt: string): Que
         choices,
         answer: byVol[0].id,
         explain: `${byVol[0].name} had about $${(byVol[0].total_volume / 1e9).toFixed(1)} billion in 24h volume, the most of the three.`,
+        table: { columns: ["Coin", "Traded, 24h"], rows: ok.map((r) => ({ cells: [r.name, bn(r.total_volume)], bar: rel(r.total_volume, ok.map((x) => x.total_volume)) })), note: "24-hour trading volume in US dollars." } satisfies DataTable,
         data,
       } satisfies ChoiceStep);
     }

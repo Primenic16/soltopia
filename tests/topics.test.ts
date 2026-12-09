@@ -42,6 +42,7 @@ test("network check: the Solana address is the answer; counts networks", () => {
   assert.match(label(by["net-which-solana"] as never), /^EPjFWd…/);
   assert.equal(by["net-0x-family"].answer, "evm");
   assert.equal(by["net-count"].answer, "few", "5 networks");
+  assert.equal((by["net-count"] as { table: { rows: unknown[] } }).table.rows.length, 5, "every network listed");
   for (const q of qs) assert.equal(q.data?.endpoint, "/coins/usd-coin");
 });
 
@@ -96,6 +97,9 @@ test("ticker check: shared ticker, the biggest real coin, check the address", ()
   assert.equal(by["tick-count"].answer, "more");
   assert.equal(by["tick-original"].answer, "pepe");
   assert.equal(by["tick-safe"].answer, "address");
+  for (const id of ["tick-count", "tick-original"]) assert.ok((by[id] as { table?: unknown }).table, id + " shows the search results");
+  const rowsShown = (by["tick-count"] as { table: { rows: { cells: string[] }[] } }).table.rows;
+  assert.equal(rowsShown.filter((r) => r.cells[1] === "PEPE").length, 2, "both PEPE tickers are visible");
   assert.equal(buildTickerCheck("pepe", [], T).length, 0);
 });
 
@@ -110,6 +114,7 @@ test("hype check: distance from peak, count far below, biggest 7-day move", () =
   assert.equal(by["hype-ath"].answer, "far");
   assert.equal(by["hype-far-count"].answer, "4");
   assert.equal(by["hype-7d"].answer, "pudgy-penguins");
+  for (const q of Object.values(by)) assert.ok((q as { table?: unknown }).table, q.id + " shows its data");
 });
 
 test("hype check: a value right at a bucket edge is skipped, not guessed", () => {
@@ -133,6 +138,7 @@ test("category size: bigger category and share bucket from real-shaped numbers",
   const qs = buildCategorySize(cats, "ecosystem", T);
   const by = Object.fromEntries(qs.map((q) => [q.id, q]));
   assert.equal(by["cat-bigger-0"].answer, "stablecoins");
+  assert.ok((by["cat-bigger-0"] as { table?: unknown }).table, "category sizes shown");
   assert.equal(by["cat-bigger-1"].answer, "decentralized-exchange");
   assert.equal(by["cat-share"], undefined, "1.66 / 17.67 = 9.4% sits too close to the 10% edge: skipped");
   const clear = cats.map((c) => (c.id === "solana-meme-coins" ? { ...c, market_cap: 0.9e9 } : c));

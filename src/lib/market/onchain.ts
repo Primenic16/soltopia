@@ -3,6 +3,7 @@
 // Pool names can be faked, so SOL/USDC pools are found by token address, and
 // trending pools pass strict filters before they reach a question.
 import type { ChoiceStep, DataSource, QuestionStep } from "../lesson/types";
+import type { DataTable } from "../lesson/types";
 
 export type Pool = {
   name: string;
@@ -59,6 +60,12 @@ export function buildPoolCheck(all: Pool[], fetchedAt: string): QuestionStep[] {
   const byName = (xs: Pool[]) => [...xs].sort((a, b) => a.dex.localeCompare(b.dex));
   const deep = pools[0];
   const thin = pools[pools.length - 1];
+  const maxLiq = deep.liquidityUsd;
+  const poolTable: DataTable = {
+    columns: ["SOL/USDC pool", "Liquidity", "Traded, 24h"],
+    rows: pools.map((p) => ({ cells: [dexName(p.dex), usd(p.liquidityUsd), usd(p.volume24hUsd)], bar: p.liquidityUsd / maxLiq })),
+    note: "Liquidity is the money sitting in the pool. Bars show liquidity.",
+  };
 
   if (deep.liquidityUsd >= pools[1].liquidityUsd * 1.2) {
     out.push({
@@ -69,6 +76,7 @@ export function buildPoolCheck(all: Pool[], fetchedAt: string): QuestionStep[] {
       choices: byName(pools).map((p) => ({ id: p.dex, label: dexName(p.dex) })),
       answer: deep.dex,
       explain: `${pools.map((p) => `${dexName(p.dex)} ${usd(p.liquidityUsd)}`).join(" · ")}. Same pair, different pools: each DEX has its own.`,
+      table: poolTable,
       data,
     } satisfies ChoiceStep);
   }
@@ -82,6 +90,7 @@ export function buildPoolCheck(all: Pool[], fetchedAt: string): QuestionStep[] {
       choices: byName([deep, thin]).map((p) => ({ id: p.dex, label: dexName(p.dex) })),
       answer: deep.dex,
       explain: `${dexName(deep.dex)} holds ${usd(deep.liquidityUsd)}, ${dexName(thin.dex)} ${usd(thin.liquidityUsd)}. Your swap is a smaller bite of the deeper pool, so the price slips less. Swap apps often split a trade across pools for this reason.`,
+      table: poolTable,
       data,
     } satisfies ChoiceStep);
   }
@@ -100,6 +109,7 @@ export function buildPoolCheck(all: Pool[], fetchedAt: string): QuestionStep[] {
       ],
       answer: turn < 1 ? "less" : turn <= 5 ? "some" : "lots",
       explain: `${usd(deep.volume24hUsd)} traded through ${usd(deep.liquidityUsd)}: about ${turn.toFixed(1)} times. The same money is swapped back and forth, and every swap pays the pool a small fee. That's what liquidity providers earn.`,
+      table: poolTable,
       data,
     } satisfies ChoiceStep);
   }
@@ -131,6 +141,7 @@ export function buildOnchainActivity(all: Pool[], fetchedAt: string): QuestionSt
       choices: Array.from({ length: pools.length + 1 }, (_, n) => ({ id: String(n), label: String(n) })),
       answer: String(young),
       explain: `${pools.map((p) => `${p.name}: ${age(ageDays(p, fetchedAt))}`).join(" · ")}. Trending often means brand new, and new pools have no track record.`,
+      table: { columns: ["Trending pool", "Pool age"], rows: pools.map((p) => ({ cells: [p.name, age(ageDays(p, fetchedAt))] })), note: "Age = time since the pool was created on-chain." } satisfies DataTable,
       data,
     } satisfies ChoiceStep);
   }
@@ -146,6 +157,7 @@ export function buildOnchainActivity(all: Pool[], fetchedAt: string): QuestionSt
       choices: top3.map((p, i) => ({ id: `p${i}`, label: `${p.name} (${dexName(p.dex)})` })),
       answer: `p${top3.indexOf(ranked[0])}`,
       explain: `${ranked.map((p) => `${p.name}: ${tx(p).toLocaleString("en-US")} trades`).join(" · ")}. Every trade is public on the blockchain, so anyone can count them.`,
+      table: { columns: ["Trending pool", "Buys", "Sells", "Trades"], rows: top3.map((p) => ({ cells: [p.name, p.buys24h.toLocaleString("en-US"), p.sells24h.toLocaleString("en-US"), tx(p).toLocaleString("en-US")], bar: tx(p) / tx(ranked[0]) })), note: "Last 24 hours. Trades = buys + sells. Bars show trades." } satisfies DataTable,
       data,
     } satisfies ChoiceStep);
   }
@@ -163,6 +175,7 @@ export function buildOnchainActivity(all: Pool[], fetchedAt: string): QuestionSt
       ],
       answer: pick.buys24h > pick.sells24h ? "buys" : "sells",
       explain: `${pick.buys24h.toLocaleString("en-US")} buys and ${pick.sells24h.toLocaleString("en-US")} sells. This counts trades, not money: one big sell can outweigh many small buys, and bots can fake activity. It's a clue, not a signal to trade.`,
+      table: { columns: [pick.name, "Last 24h"], rows: [{ cells: ["Buys", pick.buys24h.toLocaleString("en-US")], bar: pick.buys24h / Math.max(pick.buys24h, pick.sells24h) }, { cells: ["Sells", pick.sells24h.toLocaleString("en-US")], bar: pick.sells24h / Math.max(pick.buys24h, pick.sells24h) }] } satisfies DataTable,
       data,
     } satisfies ChoiceStep);
   }

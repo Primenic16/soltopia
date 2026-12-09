@@ -1,7 +1,7 @@
 // Real-data "Conquer" questions from complete daily candles (built from real
 // 4-hour CoinGecko OHLC) and from CoinGecko /global. Pure: answers come from the
 // data, and a question is skipped when the data doesn't give a clear answer.
-import type { ChoiceStep, DataSource, QuestionStep } from "../lesson/types";
+import type { ChoiceStep, DataSource, DataTable, QuestionStep } from "../lesson/types";
 import type { Candle } from "./candles.ts";
 import { fmtPct, fmtPrice } from "./candles.ts";
 
@@ -21,6 +21,8 @@ const fmtDay = (t: number) => new Date(t - 1).toLocaleDateString("en-GB", { day:
 const pct = (a: number, b: number) => ((b - a) / a) * 100;
 /** Pick the series to ask about: the first one with enough days. */
 const pick = (series: DailySeries[], need: number) => series.find((s) => s.days.length >= need);
+/** Bar length 0..1 relative to the biggest value. */
+const rel = (v: number, all: number[]) => { const m = Math.max(...all.map(Math.abs)); return m > 0 ? Math.abs(v) / m : 0; };
 
 /** Support and resistance as the highest high and lowest low of the last 14 days. */
 export function buildRangeFinder(series: DailySeries[]): QuestionStep[] {
@@ -45,6 +47,7 @@ export function buildRangeFinder(series: DailySeries[]): QuestionStep[] {
       ], hi),
       answer: "hi",
       explain: `The top was ${usd(hi)} on ${fmtDay(hiDay.t)}. The bottom was ${usd(lo)} on ${fmtDay(loDay.t)}. Those two levels frame the range.`,
+      chart: { candles: d, illustration: false },
       data: src(s),
     } satisfies ChoiceStep);
     out.push({
@@ -59,6 +62,7 @@ export function buildRangeFinder(series: DailySeries[]): QuestionStep[] {
       ], lo),
       answer: "lo",
       explain: `The bottom was ${usd(lo)} on ${fmtDay(loDay.t)}. Support is just where buyers stepped in before; it can break.`,
+      chart: { candles: d, illustration: false },
       data: src(s),
     } satisfies ChoiceStep);
     // Where in the range did it close? Only ask outside the blurry middle.
@@ -149,11 +153,21 @@ export function buildVolatilityCheck(series: DailySeries[]): QuestionStep[] {
         choices: rows.map((r) => ({ id: r.s.coin, label: r.s.coinName })),
         answer: by[0].s.coin,
         explain: `${by.map((r) => `${r.s.coinName} ${r.avg.toFixed(1)}%`).join(" · ")} average daily range. Bigger swings mean more risk in both directions.`,
+        table: { columns: ["Coin", "Average daily swing"], rows: rows.map((r) => ({ cells: [r.s.coinName, `${r.avg.toFixed(1)}%`], bar: rel(r.avg, rows.map((x) => x.avg)) })), note: `Daily swing = (high − low) ÷ open, averaged over the last ${rows[0].n} UTC days.` } satisfies DataTable,
         data: { ...src(by[0].s), coin: rows.map((r) => r.s.coin).join(","), coinName: rows.map((r) => r.s.coinName).join(", ") },
       } satisfies ChoiceStep);
     }
   }
   const sol = rows.find((r) => r.s.coin === "solana") ?? rows[0];
+  const swingTable = (r: (typeof rows)[number]): DataTable => {
+    const d = r.s.days.slice(-14);
+    const sw = d.map((c) => ((c.h - c.l) / c.o) * 100);
+    return {
+      columns: [`${r.s.coinName}, day`, "High", "Low", "Swing"],
+      rows: d.map((c, i) => ({ cells: [fmtDay(c.t), usd(c.h), usd(c.l), `${sw[i].toFixed(1)}%`], bar: sw[i] / Math.max(...sw) })),
+      note: "Swing = (high − low) ÷ open. Bars show the swing.",
+    };
+  };
   if (sol) {
     const buckets = [
       { id: "lt1", label: "Less than 1%", lo: 0, hi: 1 },
@@ -171,6 +185,7 @@ export function buildVolatilityCheck(series: DailySeries[]): QuestionStep[] {
         choices: buckets.map(({ id, label }) => ({ id, label })),
         answer: hit.id,
         explain: `The average daily range was ${sol.avg.toFixed(1)}% of the price; the widest day was ${sol.max.toFixed(1)}%. Compare: a savings account doesn't move like that in a year.`,
+        table: swingTable(sol),
         data: src(sol.s),
       } satisfies ChoiceStep);
     }
@@ -190,6 +205,7 @@ export function buildVolatilityCheck(series: DailySeries[]): QuestionStep[] {
         choices: wide.map(({ id, label }) => ({ id, label })),
         answer: w.id,
         explain: `The widest day swung ${sol.max.toFixed(1)}% from low to high, against a typical ${sol.avg.toFixed(1)}%. Calm stretches can be broken by one wild day.`,
+        table: swingTable(sol),
         data: src(sol.s),
       } satisfies ChoiceStep);
     }
@@ -248,6 +264,8 @@ export function buildPercentChange(series: DailySeries[]): QuestionStep[] {
 /** The whole market from CoinGecko /global. */
 export function buildGlobalMarket(g: GlobalData, fetchedAt: string): QuestionStep[] {
   const data: DataSource = { provider: "CoinGecko", endpoint: "/global", coin: "global", coinName: "Whole crypto market", fetchedAt };
+  const tn = (v: number) => (v >= 1e12 ? `$${(v / 1e12).toFixed(2)} trillion` : v >= 1e9 ? `$${(v / 1e9).toFixed(1)} billion` : `$${(v / 1e6).toFixed(0)} million`);
+  const T = g.totalMarketCapUsd;
   const out: QuestionStep[] = [];
   if (Number.isFinite(g.btcDominance) && Math.abs(g.btcDominance - 50) >= 2) {
     const more = g.btcDominance > 50;
@@ -262,6 +280,7 @@ export function buildGlobalMarket(g: GlobalData, fetchedAt: string): QuestionSte
       ],
       answer: more ? "more" : "less",
       explain: `Bitcoin dominance is ${g.btcDominance.toFixed(1)}%${g.ethDominance ? `; Ethereum is ${g.ethDominance.toFixed(1)}%` : ""}. Thousands of other coins share the rest.`,
+      table: { columns: ["Value", "Market cap"], rows: [{ cells: ["Whole crypto market", tn(T)], bar: 1 }, { cells: ["Bitcoin", tn((T * g.btcDominance) / 100)], bar: g.btcDominance / 100 }], note: "From CoinGecko /global." } satisfies DataTable,
       data,
     } satisfies ChoiceStep);
   }
@@ -277,6 +296,7 @@ export function buildGlobalMarket(g: GlobalData, fetchedAt: string): QuestionSte
       choices: shuffle(opts.map((v, i) => ({ id: ["small", "right", "huge"][i], label: fmt(v) })), t),
       answer: "right",
       explain: `CoinGecko puts it at ${fmt(t)}${g.activeCryptos ? `, across ${g.activeCryptos.toLocaleString("en-US")} tracked cryptocurrencies` : ""}.`,
+      table: { columns: ["Part of the market", "Market cap"], rows: [{ cells: ["Bitcoin", tn((t * g.btcDominance) / 100)], bar: g.btcDominance / 100 }, ...(g.ethDominance ? [{ cells: ["Ethereum", tn((t * g.ethDominance) / 100)], bar: g.ethDominance / 100 }] : []), { cells: ["All other coins", tn((t * (100 - g.btcDominance - (g.ethDominance ?? 0))) / 100)], bar: (100 - g.btcDominance - (g.ethDominance ?? 0)) / 100 }], note: "Add the parts to get the whole market." } satisfies DataTable,
       data,
     } satisfies ChoiceStep);
   }
@@ -292,6 +312,7 @@ export function buildGlobalMarket(g: GlobalData, fetchedAt: string): QuestionSte
       ],
       answer: g.change24h > 0 ? "up" : "down",
       explain: `Total market cap changed ${fmtPct(g.change24h)} in 24 hours. When most coins move the same way, the whole market moves.`,
+      table: { columns: ["Whole crypto market", "Market cap"], rows: [{ cells: ["24 hours ago", tn(T / (1 + g.change24h! / 100))] }, { cells: ["Now", tn(T)] }], note: "24 hours ago is worked out from CoinGecko's 24h change." } satisfies DataTable,
       data,
     } satisfies ChoiceStep);
   }
