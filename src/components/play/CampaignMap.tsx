@@ -5,7 +5,7 @@ import Link from "next/link";
 import type { CampaignIndex } from "@/lib/campaign/types";
 import { computeUnlocks } from "@/lib/campaign/unlocks";
 import { ArtSlot } from "@/components/ui";
-import { Hud, PlayShell, RoastSettings } from "./PlayShell";
+import { Hud, PlayShell } from "./PlayShell";
 
 export const missionHref = (world: string, id: string) => `/play/${world}/${id}`;
 
@@ -61,7 +61,6 @@ export function CampaignMap({ campaign }: { campaign: CampaignIndex }) {
                 })}
               </ol>
             </section>
-            <RoastSettings roast={p.profile.roast} />
           </>
         );
       }}

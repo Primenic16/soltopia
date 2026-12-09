@@ -4,14 +4,18 @@
 import { useSyncExternalStore } from "react";
 import {
   applyMissionResult,
+  applyRivalResult,
   emptyProgression,
   migrate,
+  type ChainProof,
   type MissionResult,
   type ProgressionState,
   type RoastLevel,
 } from "./progression";
 
-const KEY = "soltopia.progression.v2";
+const KEY = "soltopia.save.v3";
+/** Earlier save key; read once and upgraded so nobody loses progress. */
+const LEGACY_KEYS = ["soltopia.progression.v2"];
 const SERVER: ProgressionState = emptyProgression();
 
 let cache: ProgressionState = SERVER;
@@ -22,7 +26,7 @@ function load(): ProgressionState {
   if (loaded) return cache;
   loaded = true;
   try {
-    const raw = localStorage.getItem(KEY);
+    const raw = localStorage.getItem(KEY) ?? LEGACY_KEYS.map((k) => localStorage.getItem(k)).find(Boolean) ?? null;
     cache = raw ? migrate(JSON.parse(raw)) : emptyProgression();
   } catch {
     cache = emptyProgression();
@@ -71,9 +75,27 @@ export const progression = {
     save(state);
     return award;
   },
+  /** Records the day's rival run; only the first finished run of a day counts. */
+  rival(rivalDay: string, score: number, total: number, rivalScore: number) {
+    loaded = false;
+    const { state, award } = applyRivalResult(load(), rivalDay, localDay(), score, total, rivalScore, new Date());
+    save(state);
+    return award;
+  },
   setProfile(p: Partial<ProgressionState["profile"]>) {
     const s = load();
     save({ ...s, profile: { ...s.profile, ...p } });
+  },
+  setWallet(wallet: ProgressionState["wallet"]) {
+    save({ ...load(), wallet });
+  },
+  addProof(id: string, proof: ChainProof) {
+    const s = load();
+    save({ ...s, proofs: { ...s.proofs, [id]: proof } });
+  },
+  /** Replaces the whole save (used by backup import). Input is migrated first. */
+  replace(next: unknown) {
+    save(migrate(next));
   },
   setRoast(roast: RoastLevel) {
     this.setProfile({ roast });

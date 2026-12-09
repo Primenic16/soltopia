@@ -211,3 +211,15 @@ a.ui-btn { text-decoration: none; text-align: center; }
   .missions--worlds { grid-template-columns: repeat(3, 1fr); }
   .missions--worlds .mission-node { grid-template-columns: 1fr; text-align: center; justify-items: center; }
 }
+
+/* ---------- onboarding v2 ---------- */
+.onboard__dots { display: flex; gap: 6px; }
+.onboard__dots span { width: 28px; height: 6px; border-radius: 99px; background: rgba(255, 255, 255, 0.18); }
+.onboard__dots span.is-on { background: var(--brand-mint); }
+.onboard__nav { width: 100%; display: flex; gap: 10px; }
+.onboard__nav .ui-btn--ghost { flex: none; }
+.ui-daily { padding-left: 4px; }
+.ui-daily__ring { width: 26px; height: 26px; transform: rotate(-90deg); }
+.ui-daily__ring circle { fill: none; stroke: rgba(255, 255, 255, 0.15); stroke-width: 4; }
+.ui-daily__ring .is-fill { stroke: var(--gold); stroke-linecap: round; transition: stroke-dasharray 300ms ease; }
+.ui-daily.is-met .ui-daily__ring .is-fill { stroke: var(--brand-mint); }

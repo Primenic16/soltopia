@@ -3,7 +3,8 @@
 // runs onboarding once, and draws the HUD. Works for any campaign size.
 import Link from "next/link";
 import { useEffect, useState, type ReactNode } from "react";
-import { liveStreak, type ProgressionState, type RoastLevel } from "@/lib/progression";
+import { DAILY_GOAL_XP, liveStreak, xpToday, type DailyGoal, type ProgressionState, type RoastLevel } from "@/lib/progression";
+import { DAILY_GOALS, GOALS, LEVELS, ONBOARDING_COPY, ROAST } from "@/content/onboarding";
 import { progression, today, useProgression } from "@/lib/progressionStore";
 import type { CampaignIndex } from "@/lib/campaign/types";
 import { ArtSlot, StatPill, TactileButton } from "@/components/ui";
@@ -18,6 +19,24 @@ export function PlayShell({ tone, children }: { tone: "twilight" | "day"; childr
   return <div className={`play play--${tone}`}>{children(p)}</div>;
 }
 
+/** Today's XP against the daily goal picked at onboarding. */
+export function DailyMeter({ p }: { p: ProgressionState }) {
+  const goal = DAILY_GOAL_XP[p.profile.dailyGoal];
+  const got = xpToday(p, today());
+  const pct = Math.min(1, got / goal);
+  return (
+    <span className={`ui-pill ui-daily ${got >= goal ? "is-met" : ""}`} title={`Daily goal: ${got} of ${goal} XP today`} aria-label={`Daily goal: ${got} of ${goal} XP today`}>
+      <svg viewBox="0 0 36 36" className="ui-daily__ring" aria-hidden>
+        <circle cx="18" cy="18" r="15" />
+        <circle cx="18" cy="18" r="15" strokeDasharray={`${pct * 94.2} 94.2`} className="is-fill" />
+      </svg>
+      <b>
+        {got}/{goal}
+      </b>
+    </span>
+  );
+}
+
 export function Hud({ p, campaign, back }: { p: ProgressionState; campaign: CampaignIndex; back?: { href: string; label: string } }) {
   const total = campaign.worlds.reduce((n, w) => n + w.missions.length + (w.mastery ? 1 : 0), 0);
   return (
@@ -30,6 +49,7 @@ export function Hud({ p, campaign, back }: { p: ProgressionState; campaign: Camp
         <ArtSlot id="brand.logo" className="hud__logo" />
       )}
       <div className="hud__stats">
+        <DailyMeter p={p} />
         <StatPill icon="icon.xp" value={p.xp} label="XP" />
         <StatPill icon="icon.streak" value={liveStreak(p, today())} label="Day streak" />
         <StatPill icon="atlas.fragment" value={`${p.ledger.fragments.length}/${total}`} label="Atlas fragments found" />
@@ -38,91 +58,93 @@ export function Hud({ p, campaign, back }: { p: ProgressionState; campaign: Camp
   );
 }
 
-export const ROAST: { id: RoastLevel; label: string; sample: string }[] = [
-  { id: "gentle", label: "Gentle", sample: "Close. Have a look at why." },
-  { id: "cheeky", label: "Cheeky", sample: "Bold choice. Wrong, but bold." },
-  { id: "savage", label: "Savage", sample: "I've seen coconuts read charts better." },
-];
-
-export function RoastSettings({ roast }: { roast: RoastLevel }) {
-  return (
-    <section className="settings" aria-label="Sollie settings">
-      <h2>Sollie&apos;s roast level</h2>
-      <div className="segmented" role="radiogroup" aria-label="Roast level">
-        {ROAST.map((r) => (
-          <button key={r.id} type="button" role="radio" aria-checked={roast === r.id} className={roast === r.id ? "is-on" : ""} onClick={() => progression.setRoast(r.id)}>
-            {r.label}
-          </button>
-        ))}
-      </div>
-      <p className="settings__sample">“{ROAST.find((r) => r.id === roast)?.sample}”</p>
-    </section>
-  );
-}
-
-const GOALS = ["Understand how crypto prices move", "Read charts with confidence", "Avoid beginner mistakes"];
-const LEVELS = [
-  { id: "new", label: "Brand new" },
-  { id: "some", label: "I've bought a coin before" },
-  { id: "charts", label: "I've looked at charts" },
-];
-
 function Onboarding() {
   const [name, setName] = useState("");
   const [goal, setGoal] = useState<string | null>(null);
   const [level, setLevel] = useState<string | null>(null);
+  const [dailyGoal, setDailyGoal] = useState<DailyGoal | null>(null);
   const [roast, setRoast] = useState<RoastLevel>("cheeky");
   const [step, setStep] = useState(0);
-  const finish = () => progression.setProfile({ name: name.trim() || null, goal, level, roast, onboarded: true });
+  const STEPS = 5;
+  const finish = () =>
+    progression.setProfile({ name: name.trim() || null, goal, level, roast, dailyGoal: dailyGoal ?? "regular", onboarded: true, createdAt: new Date().toISOString() });
 
-  const pick = <T extends string>(items: { id: T; label: string; sub?: string }[], value: T | null, set: (v: T) => void) => (
-    <div className="choices">
-      {items.map((it) => (
-        <button key={it.id} type="button" className={`choice ${value === it.id ? "is-selected" : ""}`} onClick={() => set(it.id)} aria-pressed={value === it.id}>
-          <b>{it.label}</b>
-          {it.sub && <span className="choice__sub">“{it.sub}”</span>}
-        </button>
-      ))}
+  const nav = (canGo: boolean, last = false) => (
+    <div className="onboard__nav">
+      {step > 0 && (
+        <TactileButton tone="ghost" onClick={() => setStep(step - 1)}>
+          Back
+        </TactileButton>
+      )}
+      <TactileButton big tone={last ? "mint" : "primary"} disabled={!canGo} onClick={() => (last ? finish() : setStep(step + 1))}>
+        {last ? "Let's go" : "Next"}
+      </TactileButton>
     </div>
   );
 
   return (
     <div className="play play--twilight">
-      <section className="onboard">
+      <section className="onboard" aria-label="Set up your player">
+        <div className="onboard__dots" aria-label={`Step ${step + 1} of ${STEPS}`}>
+          {Array.from({ length: STEPS }, (_, i) => (
+            <span key={i} className={i <= step ? "is-on" : ""} />
+          ))}
+        </div>
         <ArtSlot id="sollie.idle" className="onboard__sollie" alt="Sollie the dodo" />
         {step === 0 && (
           <>
-            <h1>I&apos;m Sollie. I lost my Atlas. You&apos;re helping me find it.</h1>
+            <h1>{ONBOARDING_COPY.intro}</h1>
             <label className="field">
-              <span>What should I call you?</span>
+              <span>{ONBOARDING_COPY.askName}</span>
               <input value={name} onChange={(e) => setName(e.target.value)} maxLength={24} placeholder="Your name (optional)" autoComplete="nickname" />
             </label>
-            <TactileButton big onClick={() => setStep(1)}>Next</TactileButton>
+            {nav(true)}
           </>
         )}
         {step === 1 && (
           <>
-            <h1>What do you want out of this{name.trim() ? `, ${name.trim()}` : ""}?</h1>
-            {pick(GOALS.map((g) => ({ id: g, label: g })), goal, setGoal)}
-            <TactileButton big onClick={() => setStep(2)} disabled={!goal}>Next</TactileButton>
+            <h1>{ONBOARDING_COPY.askGoal(name.trim() || null)}</h1>
+            <OptionList items={GOALS} value={goal} onPick={setGoal} />
+            {nav(Boolean(goal))}
           </>
         )}
         {step === 2 && (
           <>
-            <h1>How much do you know already?</h1>
-            {pick(LEVELS, level, setLevel)}
-            <TactileButton big onClick={() => setStep(3)} disabled={!level}>Next</TactileButton>
+            <h1>{ONBOARDING_COPY.askLevel}</h1>
+            <OptionList items={LEVELS} value={level} onPick={setLevel} />
+            {nav(Boolean(level))}
           </>
         )}
         {step === 3 && (
           <>
-            <h1>How hard should I roast you when you&apos;re wrong?</h1>
-            {pick(ROAST.map((r) => ({ id: r.id, label: r.label, sub: r.sample })), roast, setRoast)}
-            <TactileButton big tone="mint" onClick={finish}>Let&apos;s go</TactileButton>
+            <h1>{ONBOARDING_COPY.askDaily}</h1>
+            <OptionList items={DAILY_GOALS} value={dailyGoal} onPick={setDailyGoal} />
+            {nav(Boolean(dailyGoal))}
           </>
         )}
-        <p className="onboard__note">Practice only: no real money, no trading advice.</p>
+        {step === 4 && (
+          <>
+            <h1>{ONBOARDING_COPY.askRoast}</h1>
+            <OptionList items={ROAST.map((r) => ({ id: r.id, label: r.label, sub: `“${r.sample}”` }))} value={roast} onPick={setRoast} />
+            {nav(true, true)}
+          </>
+        )}
+        <p className="onboard__note">{ONBOARDING_COPY.done}</p>
       </section>
+    </div>
+  );
+}
+
+/** Big tappable single-choice list (onboarding and profile). */
+export function OptionList<T extends string>({ items, value, onPick }: { items: readonly { id: T; label: string; sub?: string }[]; value: T | null; onPick: (v: T) => void }) {
+  return (
+    <div className="choices" role="radiogroup">
+      {items.map((it) => (
+        <button key={it.id} type="button" role="radio" aria-checked={value === it.id} className={`choice ${value === it.id ? "is-selected" : ""}`} onClick={() => onPick(it.id)}>
+          <b>{it.label}</b>
+          {it.sub && <span className="choice__sub">{it.sub}</span>}
+        </button>
+      ))}
     </div>
   );
 }

@@ -2,7 +2,7 @@
 // Rewards go through a ledger keyed by mission, so replaying a mission can
 // never pay its first-completion reward twice. Storage lives in progressionStore.ts.
 
-export const PROGRESSION_VERSION = 2;
+export const PROGRESSION_VERSION = 3;
 
 export type MissionRecord = {
   /** Best stars ever reached (1..3) */
@@ -25,16 +25,43 @@ export type Ledger = {
   conquerPaid: string[];
 };
 
+export type DailyGoal = "casual" | "regular" | "serious";
+export const DAILY_GOAL_XP: Record<DailyGoal, number> = { casual: 20, regular: 50, serious: 100 };
+
+export type Profile = {
+  name: string | null;
+  goal: string | null;
+  level: string | null;
+  roast: RoastLevel;
+  dailyGoal: DailyGoal;
+  onboarded: boolean;
+  createdAt: string | null;
+};
+
+/** One day's Daily Rival result. Only the first finished run of a day counts. */
+export type RivalRecord = { score: number; total: number; rivalScore: number; outcome: "win" | "loss" | "draw"; at: string };
+
+/** A wallet-signed on-chain record of an achievement (Solana devnet memo). */
+export type ChainProof = { wallet: string; signature: string; cluster: "devnet"; memo: string; verifiedAt: string | null };
+
 export type ProgressionState = {
   version: number;
   xp: number;
   streak: number;
-  /** Local date YYYY-MM-DD of the last completed mission */
+  /** Local date YYYY-MM-DD of the last activity (mission or rival) */
   lastDay: string | null;
+  /** XP earned on `today.day`, for the daily goal */
+  today: { day: string | null; xp: number };
   missions: Record<string, MissionRecord>;
   ledger: Ledger;
+  /** Daily Rival results by rival day (UTC date YYYY-MM-DD: the same puzzle for everyone) */
+  rival: Record<string, RivalRecord>;
+  /** Optional Solana wallet the player connected (public address only) */
+  wallet: { address: string; name: string } | null;
+  /** On-chain proofs by achievement id. Earning itself is derived (see achievements.ts). */
+  proofs: Record<string, ChainProof>;
   /** Onboarding answers and settings */
-  profile: { name: string | null; goal: string | null; level: string | null; roast: RoastLevel; onboarded: boolean };
+  profile: Profile;
 };
 
 export type RoastLevel = "gentle" | "cheeky" | "savage";
@@ -44,6 +71,8 @@ export const REWARDS = {
   perStarXp: 10,
   conquerXp: 20,
   replayXp: 5,
+  rivalPlayXp: 15,
+  rivalWinXp: 25,
 } as const;
 
 export function emptyProgression(): ProgressionState {
@@ -52,9 +81,13 @@ export function emptyProgression(): ProgressionState {
     xp: 0,
     streak: 0,
     lastDay: null,
+    today: { day: null, xp: 0 },
     missions: {},
     ledger: { firstClear: [], starsPaid: {}, fragments: [], conquerPaid: [] },
-    profile: { name: null, goal: null, level: null, roast: "cheeky", onboarded: false },
+    rival: {},
+    wallet: null,
+    proofs: {},
+    profile: { name: null, goal: null, level: null, roast: "cheeky", dailyGoal: "regular", onboarded: false, createdAt: null },
   };
 }
 
@@ -126,8 +159,6 @@ export function applyMissionResult(
   const fragment = !ledger.fragments.includes(id);
   if (fragment) ledger.fragments.push(id);
 
-  let streak = prev.streak;
-  if (prev.lastDay !== today) streak = prev.lastDay === dayBefore(today) ? prev.streak + 1 : 1;
 
   const old = prev.missions[id];
   const iso = now.toISOString();
@@ -140,15 +171,42 @@ export function applyMissionResult(
   };
 
   const xp = lines.reduce((a, l) => a + l.xp, 0);
-  const state: ProgressionState = {
-    ...prev,
-    xp: prev.xp + xp,
-    streak,
-    lastDay: today,
-    missions: { ...prev.missions, [id]: record },
-    ledger,
+  const state: ProgressionState = { ...touchDay(prev, today, xp), missions: { ...prev.missions, [id]: record }, ledger };
+  return { state, award: { xp, fragment, firstClear, newBestStars, conquerBonus, streakAfter: state.streak, lines } };
+}
+
+/** Counts activity on `today`: adds XP, moves the streak (+1 on a new day, reset after a gap). */
+export function touchDay(prev: ProgressionState, today: string, xp: number): ProgressionState {
+  const streak = prev.lastDay === today ? prev.streak : prev.lastDay === dayBefore(today) ? prev.streak + 1 : 1;
+  const todayXp = prev.today.day === today ? prev.today.xp + xp : xp;
+  return { ...prev, xp: prev.xp + xp, streak, lastDay: today, today: { day: today, xp: todayXp } };
+}
+
+/** XP earned today (0 if the stored day is not today). */
+export const xpToday = (s: ProgressionState, today: string) => (s.today.day === today ? s.today.xp : 0);
+
+export type RivalAward = { counted: boolean; outcome: RivalRecord["outcome"]; xp: number; lines: { label: string; xp: number }[] };
+
+/**
+ * Records a Daily Rival run. The first finished run of a day is the official
+ * result and pays XP once; later runs that day are practice (no XP, not recorded).
+ */
+export function applyRivalResult(prev: ProgressionState, rivalDay: string, today: string, score: number, total: number, rivalScore: number, now: Date): { state: ProgressionState; award: RivalAward } {
+  const outcome: RivalRecord["outcome"] = score > rivalScore ? "win" : score < rivalScore ? "loss" : "draw";
+  if (prev.rival[rivalDay]) return { state: prev, award: { counted: false, outcome, xp: 0, lines: [] } };
+  const lines: { label: string; xp: number }[] = [{ label: "Daily Rival played", xp: REWARDS.rivalPlayXp }];
+  if (outcome === "win") lines.push({ label: "Beat the rival", xp: REWARDS.rivalWinXp });
+  const xp = lines.reduce((a, l) => a + l.xp, 0);
+  const state = touchDay(prev, today, xp);
+  return {
+    state: { ...state, rival: { ...prev.rival, [rivalDay]: { score, total, rivalScore, outcome, at: now.toISOString() } } },
+    award: { counted: true, outcome, xp, lines },
   };
-  return { state, award: { xp, fragment, firstClear, newBestStars, conquerBonus, streakAfter: streak, lines } };
+}
+
+export function rivalTally(s: ProgressionState) {
+  const r = Object.values(s.rival);
+  return { played: r.length, wins: r.filter((x) => x.outcome === "win").length, losses: r.filter((x) => x.outcome === "loss").length, draws: r.filter((x) => x.outcome === "draw").length };
 }
 
 /** Streak shown today: 0 if the last mission was before yesterday. */
@@ -157,17 +215,28 @@ export function liveStreak(state: ProgressionState, today: string): number {
   return state.lastDay === today || state.lastDay === dayBefore(today) ? state.streak : 0;
 }
 
-/** Repairs or upgrades whatever was in storage. Unknown junk becomes a fresh state. */
+/**
+ * Repairs or upgrades whatever was in storage. Older versions are upgraded
+ * (never wiped); unknown junk becomes a fresh state.
+ */
 export function migrate(raw: unknown): ProgressionState {
   const base = emptyProgression();
   if (!raw || typeof raw !== "object") return base;
   const r = raw as Partial<ProgressionState>;
-  if (r.version !== PROGRESSION_VERSION) return base;
+  if (typeof r.version !== "number" || r.version < 2 || r.version > PROGRESSION_VERSION) return base;
+  // v2 → v3: new fields get defaults; XP, missions, ledger and profile carry over.
   return {
     ...base,
-    ...r,
-    ledger: { ...base.ledger, ...(r.ledger ?? {}) },
-    profile: { ...base.profile, ...(r.profile ?? {}) },
+    xp: typeof r.xp === "number" ? r.xp : 0,
+    streak: typeof r.streak === "number" ? r.streak : 0,
+    lastDay: typeof r.lastDay === "string" ? r.lastDay : null,
+    today: r.today && typeof r.today.xp === "number" ? r.today : base.today,
     missions: r.missions ?? {},
+    ledger: { ...base.ledger, ...(r.ledger ?? {}) },
+    rival: r.rival ?? {},
+    wallet: r.wallet ?? null,
+    proofs: r.proofs ?? {},
+    profile: { ...base.profile, ...(r.profile ?? {}) },
+    version: PROGRESSION_VERSION,
   };
 }
