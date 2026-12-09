@@ -1,0 +1,178 @@
+"use client";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import type { Mission, Phase, QuestionStep, Step } from "@/lib/lesson/types";
+import * as engine from "@/lib/lesson/engine";
+import type { RoastLevel } from "@/lib/progression";
+import { sollieLine } from "@/content/sollie";
+import { CandleChart } from "@/components/chart/CandleChart";
+import { ArtSlot, ProgressBar, TactileButton } from "@/components/ui";
+
+const PHASE_LABEL: Record<Phase, string> = { learn: "Learn", practise: "Practise", conquer: "Conquer" };
+
+type LiveState = { status: "idle" | "loading" | "error"; message?: string };
+
+export function MissionPlayer({ mission, roast, onExit, onDone }: { mission: Mission; roast: RoastLevel; onExit: () => void; onDone: (s: engine.Score) => void }) {
+  const [state, setState] = useState(() => engine.start(mission.steps));
+  const [live, setLive] = useState<LiveState>({ status: "idle" });
+  const step = engine.current(state);
+
+  const loadLive = useCallback(async () => {
+    const s = engine.current(state);
+    if (!s || s.kind !== "live") return;
+    setLive({ status: "loading" });
+    try {
+      const res = await fetch(`/api/challenge?id=${s.challenge}`, { cache: "no-store" });
+      const body = await res.json();
+      if (!res.ok) throw new Error(body?.error ?? "Live data unavailable");
+      setState((prev) => engine.expandLive(prev, body.steps as QuestionStep[]));
+      setLive({ status: "idle" });
+    } catch (e) {
+      setLive({ status: "error", message: e instanceof Error ? e.message : "Live data unavailable" });
+    }
+  }, [state]);
+
+  const reported = useRef(false);
+  useEffect(() => {
+    if (!reported.current && engine.finished(state)) {
+      reported.current = true; // report once, even if React re-runs the effect
+      onDone(engine.score(state));
+    }
+  }, [state, onDone]);
+
+  const advance = () => setState((s) => engine.next(s));
+  const give = (v: string | number) => setState((s) => engine.answer(s, v));
+
+  if (!step) return null;
+
+  return (
+    <div className="mission" data-phase={step.phase}>
+      <header className="mission__top">
+        <TactileButton tone="ghost" onClick={onExit} aria-label="Leave mission" className="mission__close">
+          ✕
+        </TactileButton>
+        <ProgressBar value={engine.progressRatio(state)} label="Mission progress" />
+        <span className={`mission__phase is-${step.phase}`}>{PHASE_LABEL[step.phase]}</span>
+      </header>
+
+      <main className="mission__body" key={`${step.id}-${state.pos}`}>
+        {step.kind === "card" && <CardView step={step} />}
+        {step.kind === "live" && <LiveIntro step={step} live={live} onLoad={loadLive} />}
+        {(step.kind === "choice" || step.kind === "chart-pick") && <QuestionView step={step} state={state} onAnswer={give} />}
+      </main>
+
+      {state.feedback && step.kind !== "card" && step.kind !== "live" && (
+        <Feedback step={step} correct={state.feedback.correct} explain={state.feedback.explain} roast={roast} onNext={advance} />
+      )}
+      {step.kind === "card" && (
+        <footer className="mission__foot">
+          <TactileButton big onClick={advance} autoFocus>
+            Got it
+          </TactileButton>
+        </footer>
+      )}
+    </div>
+  );
+}
+
+function CardView({ step }: { step: Extract<Step, { kind: "card" }> }) {
+  return (
+    <article className="card">
+      {step.demo ? (
+        <CandleChart candles={step.demo.candles} labels={step.demo.labels} illustration />
+      ) : (
+        step.art && <ArtSlot id={step.art} className="card__art" />
+      )}
+      <h1 className="card__title">{step.title}</h1>
+      <p className="card__text">{step.body}</p>
+    </article>
+  );
+}
+
+function LiveIntro({ step, live, onLoad }: { step: Extract<Step, { kind: "live" }>; live: LiveState; onLoad: () => void }) {
+  return (
+    <article className="card card--live">
+      <p className="card__eyebrow">Real market challenge</p>
+      <h1 className="card__title">{step.title}</h1>
+      <p className="card__text">{step.intro}</p>
+      {live.status === "error" ? (
+        <div className="live-error" role="alert">
+          <p>
+            <b>Live data didn&apos;t load.</b> {live.message} We never swap in made-up numbers, so this challenge waits for real data.
+          </p>
+          <TactileButton onClick={onLoad}>Try again</TactileButton>
+        </div>
+      ) : (
+        <TactileButton big tone="mint" onClick={onLoad} disabled={live.status === "loading"} autoFocus>
+          {live.status === "loading" ? "Fetching live data…" : "Load the real market"}
+        </TactileButton>
+      )}
+      <p className="card__source">Data powered by <a href="https://www.coingecko.com" target="_blank" rel="noreferrer">CoinGecko</a></p>
+    </article>
+  );
+}
+
+function QuestionView({ step, state, onAnswer }: { step: QuestionStep; state: engine.LessonState; onAnswer: (v: string | number) => void }) {
+  const answered = state.feedback;
+  const chart = step.kind === "chart-pick" ? step.chart : step.chart;
+  return (
+    <article className="question">
+      <h1 className="question__prompt">{step.prompt}</h1>
+      {chart && (
+        <CandleChart
+          candles={chart.candles}
+          highlight={chart.highlight}
+          illustration={chart.illustration}
+          onPick={step.kind === "chart-pick" && !answered ? onAnswer : undefined}
+          picked={step.kind === "chart-pick" && answered ? Number(answered.given) : undefined}
+          correct={step.kind === "chart-pick" && answered ? step.answer : undefined}
+        />
+      )}
+      {step.kind === "chart-pick" && !answered && <p className="question__hint">Tap a candle on the chart.</p>}
+      {step.kind === "choice" && (
+        <div className="choices" role="group" aria-label="Answers">
+          {step.choices.map((c) => {
+            const isGiven = answered && answered.given === c.id;
+            const isRight = answered && c.id === step.answer;
+            return (
+              <button
+                key={c.id}
+                type="button"
+                className={`choice ${isRight ? "is-right" : ""} ${isGiven && !answered.correct ? "is-wrong" : ""}`}
+                disabled={Boolean(answered)}
+                onClick={() => onAnswer(c.id)}
+              >
+                {c.label}
+              </button>
+            );
+          })}
+        </div>
+      )}
+    </article>
+  );
+}
+
+function Feedback({ step, correct, explain, roast, onNext }: { step: QuestionStep; correct: boolean; explain: string; roast: RoastLevel; onNext: () => void }) {
+  const line = useMemo(() => sollieLine(roast, correct, step.id), [roast, correct, step.id]);
+  const when = step.data ? new Date(step.data.fetchedAt).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" }) : null;
+  return (
+    <section className={`feedback ${correct ? "is-right" : "is-wrong"}`} role="status" aria-live="polite">
+      <div className="feedback__head">
+        <ArtSlot id={correct ? "sollie.correct" : "sollie.wrong"} className="feedback__sollie" decorative />
+        <div>
+          <p className="feedback__verdict">{correct ? "Correct" : "Not quite"}</p>
+          <p className="feedback__line">“{line}”</p>
+        </div>
+      </div>
+      <p className="feedback__explain">{explain}</p>
+      {step.data && (
+        <p className="feedback__source">
+          Real data: CoinGecko {step.data.endpoint}
+          {step.data.candleSize ? `, ${step.data.candleSize} candles` : ""}, fetched {when}.
+        </p>
+      )}
+      <TactileButton big tone={correct ? "mint" : "danger"} onClick={onNext} autoFocus>
+        Continue
+      </TactileButton>
+    </section>
+  );
+}

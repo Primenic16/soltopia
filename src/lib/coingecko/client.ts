@@ -43,6 +43,17 @@ export async function cgGet<T>(path: string, params: Params = {}): Promise<T> {
   return (await res.json()) as T;
 }
 
+/**
+ * /coins/{id}/ohlc. Candle size is chosen by CoinGecko from `days`
+ * (measured 2026-12-09 on the keyless API): 1 day = 30-minute candles,
+ * 7 and 30 days = 4-hour candles, 90+ days = 4-day candles. Daily candles
+ * (`interval=daily`, `/ohlc/range`) need a paid plan.
+ */
+export type OhlcDays = 1 | 7 | 14 | 30;
+export async function getOhlcRows(id: string, days: OhlcDays, vsCurrency = "usd"): Promise<unknown> {
+  return cgGet<unknown>(`/coins/${encodeURIComponent(id)}/ohlc`, { vs_currency: vsCurrency, days });
+}
+
 /** Row of /coins/markets, trimmed to the fields we use. */
 export type MarketRow = {
   id: string;

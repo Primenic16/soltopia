@@ -6,7 +6,10 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "cg:check": "node --env-file-if-exists=.env.local scripts/cg-check.mjs"
+    "cg:check": "node --env-file-if-exists=.env.local scripts/cg-check.mjs",
+    "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test tests/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "content:check": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test tests/content.test.ts"
   },
   "dependencies": {
     "next": "16.5.1",

@@ -1,0 +1,105 @@
+"use client";
+// Plays any mission from content, then shows the rewards and the way on.
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useCallback, useState } from "react";
+import type { Mission } from "@/lib/lesson/types";
+import type { Score } from "@/lib/lesson/engine";
+import type { Award } from "@/lib/progression";
+import { progression } from "@/lib/progressionStore";
+import type { CampaignIndex } from "@/lib/campaign/types";
+import { computeUnlocks, missionAfter } from "@/lib/campaign/unlocks";
+import { ArtSlot, Stars } from "@/components/ui";
+import { PlayShell } from "./PlayShell";
+import { MissionPlayer } from "./MissionPlayer";
+import { missionHref } from "./CampaignMap";
+
+type Done = { score: Score; award: Award };
+
+export function MissionRoute({ campaign, mission }: { campaign: CampaignIndex; mission: Mission }) {
+  const router = useRouter();
+  const [done, setDone] = useState<Done | null>(null);
+  const [run, setRun] = useState(0);
+  const world = campaign.worlds.find((w) => w.id === mission.world)!;
+  const onDone = useCallback(
+    (score: Score) => setDone({ score, award: progression.complete({ missionId: mission.id, stars: score.stars, conquered: score.conquered }) }),
+    [mission.id],
+  );
+
+  return (
+    <PlayShell tone={done ? "twilight" : "day"}>
+      {(p) => {
+        const u = computeUnlocks(campaign, p);
+        if (!done && u.missions[mission.id] === "locked") {
+          return (
+            <section className="results">
+              <h1>{mission.title}</h1>
+              <p className="results__score">This one is still locked. Clear the missions before it first.</p>
+              <Link className="ui-btn ui-btn--mint ui-btn--big" href={`/play/${world.id}`}>
+                Back to {world.title}
+              </Link>
+            </section>
+          );
+        }
+        if (!done) {
+          return <MissionPlayer key={run} mission={mission} roast={p.profile.roast} onExit={() => router.push(`/play/${world.id}`)} onDone={onDone} />;
+        }
+        const next = missionAfter(campaign, mission.id);
+        const nextOpen = next && u.missions[next.id] !== "locked";
+        return (
+          <section className="results">
+            <ArtSlot id="sollie.levelup" className="results__sollie" alt="Sollie celebrating" />
+            <p className="territory__eyebrow">{mission.kind === "mastery" ? "Mastery challenge" : world.title}</p>
+            <h1>{mission.title}</h1>
+            <Stars n={done.score.stars} />
+            <p className="results__score">
+              {done.score.correct} of {done.score.total} right on the first try
+            </p>
+            <ul className="results__lines">
+              {done.award.lines.map((l) => (
+                <li key={l.label}>
+                  <span>{l.label}</span>
+                  <b>+{l.xp} XP</b>
+                </li>
+              ))}
+            </ul>
+            {done.award.fragment && (
+              <div className="results__fragment">
+                <ArtSlot id={world.art.fragment ?? "atlas.fragment"} className="results__fragment-art" decorative />
+                <p>
+                  <b>Atlas fragment found.</b> One more piece of The Lost Atlas.
+                </p>
+              </div>
+            )}
+            {mission.kind === "mastery" && u.worlds[world.id] === "complete" && (
+              <p className="results__note">
+                <b>{world.title} complete.</b> {next ? "The next world is open." : "That's the whole map so far."}
+              </p>
+            )}
+            {!done.award.firstClear && <p className="results__note">Replays pay practice XP only. First-clear rewards are paid once.</p>}
+            <div className="results__actions">
+              {next && nextOpen && (
+                <Link className="ui-btn ui-btn--mint ui-btn--big" href={missionHref(next.world, next.id)}>
+                  Next: {next.title}
+                </Link>
+              )}
+              <button
+                type="button"
+                className="ui-btn ui-btn--ghost ui-btn--big"
+                onClick={() => {
+                  setDone(null);
+                  setRun((r) => r + 1);
+                }}
+              >
+                Play again
+              </button>
+              <Link className="ui-btn ui-btn--ghost ui-btn--big" href={`/play/${world.id}`}>
+                Back to {world.title}
+              </Link>
+            </div>
+          </section>
+        );
+      }}
+    </PlayShell>
+  );
+}

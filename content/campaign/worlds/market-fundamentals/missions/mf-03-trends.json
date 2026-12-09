@@ -1,0 +1,176 @@
+{
+  "id": "mf-03-trends",
+  "kind": "story",
+  "title": "Identifying market trends",
+  "goal": "Tell an uptrend, a downtrend and a sideways market apart.",
+  "steps": [
+    {
+      "kind": "card",
+      "id": "m3-c1",
+      "phase": "learn",
+      "title": "Uptrend",
+      "body": "Price keeps making higher highs and higher lows. Each dip stops above the last one.",
+      "art": "mf.m3.card1",
+      "demo": {
+        "illustration": true,
+        "candles": [
+          [100, 104, 99, 103],
+          [103, 108, 101, 106],
+          [106, 107, 102, 104],
+          [104, 112, 103, 111],
+          [111, 113, 106, 108],
+          [108, 117, 107, 116]
+        ]
+      }
+    },
+    {
+      "kind": "card",
+      "id": "m3-c2",
+      "phase": "learn",
+      "title": "Downtrend",
+      "body": "Price keeps making lower highs and lower lows. Each bounce stops below the last one.",
+      "art": "mf.m3.card2",
+      "demo": {
+        "illustration": true,
+        "candles": [
+          [116, 117, 111, 112],
+          [112, 114, 106, 107],
+          [107, 110, 105, 109],
+          [109, 110, 100, 101],
+          [101, 105, 100, 104],
+          [104, 105, 95, 96]
+        ]
+      }
+    },
+    {
+      "kind": "card",
+      "id": "m3-c3",
+      "phase": "learn",
+      "title": "Sideways",
+      "body": "Price bounces between a ceiling and a floor without going anywhere. No trend is also a reading.",
+      "art": "mf.m3.card3",
+      "demo": {
+        "illustration": true,
+        "candles": [
+          [100, 104, 99, 103],
+          [103, 105, 98, 99],
+          [99, 104, 98, 103],
+          [103, 105, 99, 100],
+          [100, 104, 98, 102],
+          [102, 105, 99, 100]
+        ]
+      }
+    },
+    {
+      "kind": "card",
+      "id": "m3-c4",
+      "phase": "learn",
+      "title": "Zoom matters",
+      "body": "The same coin can trend up on a daily chart and down on a 30-minute chart. Always say which timeframe you're reading.",
+      "art": "mf.m3.card4"
+    },
+    {
+      "kind": "choice",
+      "id": "m3-q1",
+      "phase": "practise",
+      "prompt": "Each high is higher than the last, and each low is higher than the last. Which trend is that?",
+      "choices": [
+        {
+          "id": "up",
+          "label": "Uptrend"
+        },
+        {
+          "id": "down",
+          "label": "Downtrend"
+        },
+        {
+          "id": "sideways",
+          "label": "Sideways"
+        }
+      ],
+      "answer": "up",
+      "explain": "Higher highs and higher lows define an uptrend."
+    },
+    {
+      "kind": "choice",
+      "id": "m3-q2",
+      "phase": "practise",
+      "prompt": "Practice chart (an illustration). What's the trend?",
+      "chart": {
+        "illustration": true,
+        "candles": [
+          [116, 117, 111, 112],
+          [112, 114, 106, 107],
+          [107, 110, 105, 109],
+          [109, 110, 100, 101],
+          [101, 105, 100, 104],
+          [104, 105, 95, 96]
+        ]
+      },
+      "choices": [
+        {
+          "id": "up",
+          "label": "Uptrend"
+        },
+        {
+          "id": "down",
+          "label": "Downtrend"
+        },
+        {
+          "id": "sideways",
+          "label": "Sideways"
+        }
+      ],
+      "answer": "down",
+      "explain": "Lower highs and lower lows: a downtrend."
+    },
+    {
+      "kind": "choice",
+      "id": "m3-q3",
+      "phase": "practise",
+      "prompt": "Price has bounced between 98 and 105 for weeks. What do we call that?",
+      "choices": [
+        {
+          "id": "up",
+          "label": "Uptrend"
+        },
+        {
+          "id": "down",
+          "label": "Downtrend"
+        },
+        {
+          "id": "sideways",
+          "label": "Sideways range"
+        }
+      ],
+      "answer": "sideways",
+      "explain": "Stuck between a floor and a ceiling: a sideways range."
+    },
+    {
+      "kind": "choice",
+      "id": "m3-q4",
+      "phase": "practise",
+      "prompt": "A coin is in a daily uptrend but just fell for two hours. Is the daily uptrend broken?",
+      "choices": [
+        {
+          "id": "yes",
+          "label": "Yes, it's over"
+        },
+        {
+          "id": "no",
+          "label": "Not necessarily: different timeframe"
+        }
+      ],
+      "answer": "no",
+      "explain": "A short dip on a small timeframe doesn't break a daily trend by itself. Check the timeframe you trade on."
+    },
+    {
+      "kind": "live",
+      "id": "m3-live",
+      "phase": "conquer",
+      "challenge": "trend-spotter",
+      "title": "Trend Spotter",
+      "intro": "A real 30-day chart from CoinGecko, coin name hidden. Call the trend."
+    }
+  ]
+}

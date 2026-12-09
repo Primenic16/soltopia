@@ -1,0 +1,128 @@
+{
+  "id": "mf-01-supply-demand",
+  "kind": "story",
+  "title": "Supply, demand and price",
+  "goal": "Explain why a price goes up or down.",
+  "steps": [
+    {
+      "kind": "card",
+      "id": "m1-c1",
+      "phase": "learn",
+      "title": "A price is a meeting point",
+      "body": "A price is simply the last deal between a buyer and a seller. Nobody sets it. It moves every time a new trade happens at a different level.",
+      "art": "mf.m1.card1"
+    },
+    {
+      "kind": "card",
+      "id": "m1-c2",
+      "phase": "learn",
+      "title": "Demand pulls up",
+      "body": "When more people want to buy than sell at today's price, buyers have to offer more to get filled. Each deal lands a little higher, so the price climbs.",
+      "art": "mf.m1.card2"
+    },
+    {
+      "kind": "card",
+      "id": "m1-c3",
+      "phase": "learn",
+      "title": "Supply pushes down",
+      "body": "When more people want to sell than buy, sellers accept less to get out. Each deal lands lower, so the price drops.",
+      "art": "mf.m1.card3"
+    },
+    {
+      "kind": "card",
+      "id": "m1-c4",
+      "phase": "learn",
+      "title": "Volume shows how busy it is",
+      "body": "Volume is how much was traded in a period. A move with big volume had lots of people behind it. A move with tiny volume can fade fast.",
+      "art": "mf.m1.card4"
+    },
+    {
+      "kind": "choice",
+      "id": "m1-q1",
+      "phase": "practise",
+      "prompt": "Lots of people suddenly want to buy, but few want to sell. What usually happens to the price?",
+      "choices": [
+        {
+          "id": "up",
+          "label": "It tends to rise"
+        },
+        {
+          "id": "down",
+          "label": "It tends to fall"
+        },
+        {
+          "id": "same",
+          "label": "Nothing changes"
+        }
+      ],
+      "answer": "up",
+      "explain": "More demand than supply: buyers bid higher to get filled, so the price rises."
+    },
+    {
+      "kind": "choice",
+      "id": "m1-q2",
+      "phase": "practise",
+      "prompt": "Who decides the price of a coin on an open market?",
+      "choices": [
+        {
+          "id": "company",
+          "label": "The company behind it"
+        },
+        {
+          "id": "trades",
+          "label": "Buyers and sellers, trade by trade"
+        },
+        {
+          "id": "exchange",
+          "label": "The exchange's staff"
+        }
+      ],
+      "answer": "trades",
+      "explain": "Price is the last deal struck between a buyer and a seller. It changes with every new trade."
+    },
+    {
+      "kind": "choice",
+      "id": "m1-q3",
+      "phase": "practise",
+      "prompt": "A price jumps 8% on very low volume. What's the careful reading?",
+      "choices": [
+        {
+          "id": "strong",
+          "label": "A strong move, lots of people agree"
+        },
+        {
+          "id": "weak",
+          "label": "Few trades behind it, so it may not hold"
+        }
+      ],
+      "answer": "weak",
+      "explain": "Low volume means few people took part. Moves without volume often fade."
+    },
+    {
+      "kind": "choice",
+      "id": "m1-q4",
+      "phase": "practise",
+      "prompt": "Many holders rush to sell at once. Which way does that push the price?",
+      "choices": [
+        {
+          "id": "up",
+          "label": "Up"
+        },
+        {
+          "id": "down",
+          "label": "Down"
+        }
+      ],
+      "answer": "down",
+      "explain": "More supply than demand: sellers accept lower prices to get out, so the price falls."
+    },
+    {
+      "kind": "live",
+      "id": "m1-live",
+      "phase": "conquer",
+      "challenge": "market-pulse",
+      "title": "Market Pulse",
+      "intro": "Real prices from CoinGecko, right now. Read what buyers and sellers did in the last 24 hours."
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+// Lesson engine data model. Mission content lives in JSON files under
+// content/campaign (see docs/CONTENT_FORMAT.md); src/lib/campaign/validate.ts
+// checks those files and turns them into these types. No UI code per mission.
+import type { Candle } from "../market/candles";
+
+export type Phase = "learn" | "practise" | "conquer";
+
+export type Choice = { id: string; label: string };
+
+/** A teaching card: text plus an optional art slot (filled when approved art arrives). */
+export type CardStep = {
+  kind: "card";
+  id: string;
+  phase: Phase;
+  title: string;
+  body: string;
+  /** Asset id from src/content/assets.ts. Shows a placeholder until the file exists. */
+  art?: string;
+  /** Optional small chart drawn from data on the card (e.g. a labelled candle). */
+  demo?: CandleDemo;
+};
+
+/** A drawn example candle for teaching. Clearly marked as an illustration in the UI. */
+export type CandleDemo = { illustration: true; candles: Candle[]; labels?: boolean };
+
+/** Multiple choice. */
+export type ChoiceStep = {
+  kind: "choice";
+  id: string;
+  phase: Phase;
+  prompt: string;
+  choices: Choice[];
+  answer: string;
+  explain: string;
+  /** Present on questions built from live CoinGecko data. */
+  data?: DataSource;
+  /** Optional chart shown above the question (real candles for live questions). */
+  chart?: ChartSpec;
+};
+
+/** Tap a candle on the chart. `answer` is the candle index. */
+export type ChartPickStep = {
+  kind: "chart-pick";
+  id: string;
+  phase: Phase;
+  prompt: string;
+  chart: ChartSpec;
+  answer: number;
+  explain: string;
+  data?: DataSource;
+};
+
+export type ChartSpec = {
+  candles: Candle[];
+  /** Index of a candle to ring on the chart. */
+  highlight?: number;
+  /** True for hand-made teaching examples, false for real market data. */
+  illustration: boolean;
+};
+
+/** Where a live question's numbers came from. Shown to the player. */
+export type DataSource = {
+  provider: "CoinGecko";
+  endpoint: string;
+  coin: string;
+  coinName: string;
+  candleSize?: string;
+  /** ISO time the server fetched the data. */
+  fetchedAt: string;
+};
+
+/** Placeholder for the real-data challenge. The player swaps it for live steps fetched from /api/challenge. */
+export type LiveStep = {
+  kind: "live";
+  id: string;
+  phase: "conquer";
+  challenge: LiveChallengeId;
+  title: string;
+  intro: string;
+};
+
+/** Real-data challenges the server can build. Add one here + in /api/challenge to use it in any mission. */
+export const LIVE_CHALLENGE_IDS = ["market-pulse", "candle-reader", "trend-spotter"] as const;
+export type LiveChallengeId = (typeof LIVE_CHALLENGE_IDS)[number];
+
+export type QuestionStep = ChoiceStep | ChartPickStep;
+export type Step = CardStep | QuestionStep | LiveStep;
+
+export type MissionKind = "story" | "mastery";
+
+export type Mission = {
+  id: string;
+  /** World id this mission belongs to (set by the loader from the folder). */
+  world: string;
+  kind: MissionKind;
+  title: string;
+  goal: string;
+  steps: Step[];
+};
+
+export const isQuestion = (s: Step): s is QuestionStep => s.kind === "choice" || s.kind === "chart-pick";

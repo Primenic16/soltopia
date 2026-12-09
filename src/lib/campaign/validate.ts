@@ -1,0 +1,173 @@
+// Checks content files and turns them into engine types. Pure (no fs), so the
+// same checks run in the app loader, in `npm run content:check` and in tests.
+// Every error names the file and the step, so content authors can fix it alone.
+import type { Candle } from "../market/candles.ts";
+import { LIVE_CHALLENGE_IDS, type Mission, type Phase, type Step } from "../lesson/types.ts";
+import type { CampaignFile, CampaignIndex, MissionSummary, WorldFile, WorldSummary } from "./types.ts";
+
+export type Result<T> = { ok: true; value: T } | { ok: false; errors: string[] };
+
+const ID = /^[a-z0-9][a-z0-9-]{0,63}$/;
+const PHASES: Phase[] = ["learn", "practise", "conquer"];
+const isObj = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
+const str = (v: unknown): v is string => typeof v === "string" && v.trim().length > 0;
+
+/** Authored candles are [open, high, low, close]; also accepts {o,h,l,c}. */
+function parseCandles(raw: unknown, where: string, errs: string[]): Candle[] {
+  if (!Array.isArray(raw) || raw.length === 0) {
+    errs.push(`${where}: candles must be a non-empty list of [open, high, low, close]`);
+    return [];
+  }
+  return raw.map((r, i) => {
+    const [o, h, l, c] = Array.isArray(r) ? r : isObj(r) ? [r.o, r.h, r.l, r.c] : [];
+    const nums = [o, h, l, c].every((n) => typeof n === "number" && Number.isFinite(n));
+    if (!nums) errs.push(`${where}: candle ${i + 1} must be four numbers [open, high, low, close]`);
+    else if ((h as number) < Math.max(o as number, c as number) || (l as number) > Math.min(o as number, c as number))
+      errs.push(`${where}: candle ${i + 1} is impossible (high must be ≥ open/close, low ≤ open/close)`);
+    return { t: i, o: o as number, h: h as number, l: l as number, c: c as number };
+  });
+}
+
+function parseStep(raw: unknown, where: string, errs: string[]): Step | null {
+  if (!isObj(raw)) {
+    errs.push(`${where}: must be an object`);
+    return null;
+  }
+  const at = `${where} (${String(raw.id ?? "no id")})`;
+  if (!str(raw.id)) errs.push(`${where}: missing "id"`);
+  if (!PHASES.includes(raw.phase as Phase)) errs.push(`${at}: "phase" must be learn, practise or conquer`);
+  if ("data" in raw) errs.push(`${at}: "data" is set by the server for live questions only; authored content can't claim to be market data`);
+
+  switch (raw.kind) {
+    case "card": {
+      if (!str(raw.title) || !str(raw.body)) errs.push(`${at}: a card needs "title" and "body"`);
+      let demo;
+      if (raw.demo !== undefined) {
+        if (!isObj(raw.demo) || raw.demo.illustration !== true) errs.push(`${at}: "demo" must have "illustration": true`);
+        else demo = { illustration: true as const, labels: raw.demo.labels === true, candles: parseCandles(raw.demo.candles, at, errs) };
+      }
+      return { kind: "card", id: raw.id as string, phase: raw.phase as Phase, title: raw.title as string, body: raw.body as string, ...(str(raw.art) ? { art: raw.art } : {}), ...(demo ? { demo } : {}) };
+    }
+    case "choice":
+    case "chart-pick": {
+      if (!str(raw.prompt)) errs.push(`${at}: missing "prompt"`);
+      if (!str(raw.explain)) errs.push(`${at}: missing "explain" (shown after every answer)`);
+      let chart;
+      if (raw.chart !== undefined || raw.kind === "chart-pick") {
+        if (!isObj(raw.chart)) errs.push(`${at}: missing "chart"`);
+        else {
+          if (raw.chart.illustration !== true) errs.push(`${at}: authored charts must have "illustration": true (real charts come from live steps)`);
+          const candles = parseCandles(raw.chart.candles, at, errs);
+          const hl = raw.chart.highlight;
+          if (hl !== undefined && (!Number.isInteger(hl) || (hl as number) < 0 || (hl as number) >= candles.length)) errs.push(`${at}: "highlight" must be a candle index from 0 to ${candles.length - 1}`);
+          chart = { illustration: true, candles, ...(hl !== undefined ? { highlight: hl as number } : {}) };
+        }
+      }
+      if (raw.kind === "choice") {
+        const choices = Array.isArray(raw.choices) ? raw.choices : [];
+        const ids = choices.map((c) => (isObj(c) ? c.id : undefined));
+        if (choices.length < 2 || choices.length > 5) errs.push(`${at}: needs 2 to 5 "choices"`);
+        if (!choices.every((c) => isObj(c) && str(c.id) && str(c.label))) errs.push(`${at}: every choice needs "id" and "label"`);
+        if (new Set(ids).size !== ids.length) errs.push(`${at}: choice ids must be unique`);
+        if (!ids.includes(raw.answer)) errs.push(`${at}: "answer" must be one of the choice ids (${ids.join(", ")})`);
+        return { kind: "choice", id: raw.id as string, phase: raw.phase as Phase, prompt: raw.prompt as string, choices: choices as { id: string; label: string }[], answer: raw.answer as string, explain: raw.explain as string, ...(chart ? { chart } : {}) };
+      }
+      const n = chart?.candles.length ?? 0;
+      if (!Number.isInteger(raw.answer) || (raw.answer as number) < 0 || (raw.answer as number) >= n) errs.push(`${at}: "answer" must be the index of a candle, 0 to ${n - 1} (0 is the leftmost)`);
+      return { kind: "chart-pick", id: raw.id as string, phase: raw.phase as Phase, prompt: raw.prompt as string, chart: chart!, answer: raw.answer as number, explain: raw.explain as string };
+    }
+    case "live": {
+      if (!LIVE_CHALLENGE_IDS.includes(raw.challenge as never)) errs.push(`${at}: "challenge" must be one of ${LIVE_CHALLENGE_IDS.join(", ")}`);
+      if (raw.phase !== "conquer") errs.push(`${at}: live steps belong to the "conquer" phase`);
+      if (!str(raw.title) || !str(raw.intro)) errs.push(`${at}: a live step needs "title" and "intro"`);
+      return { kind: "live", id: raw.id as string, phase: "conquer", challenge: raw.challenge as never, title: raw.title as string, intro: raw.intro as string };
+    }
+    default:
+      errs.push(`${at}: "kind" must be card, choice, chart-pick or live`);
+      return null;
+  }
+}
+
+export function parseMission(raw: unknown, file: string, world: string): Result<Mission> {
+  const errs: string[] = [];
+  if (!isObj(raw)) return { ok: false, errors: [`${file}: not a JSON object`] };
+  if (!str(raw.id) || !ID.test(raw.id)) errs.push(`${file}: "id" must be lowercase letters, digits and dashes`);
+  if (raw.kind !== "story" && raw.kind !== "mastery") errs.push(`${file}: "kind" must be "story" or "mastery"`);
+  if (!str(raw.title) || !str(raw.goal)) errs.push(`${file}: needs "title" and "goal"`);
+  const rawSteps = Array.isArray(raw.steps) ? raw.steps : [];
+  if (rawSteps.length === 0) errs.push(`${file}: "steps" must be a non-empty list`);
+  const steps = rawSteps.map((s, i) => parseStep(s, `${file} step ${i + 1}`, errs)).filter((s): s is Step => s !== null);
+  const ids = steps.map((s) => s.id);
+  const dup = ids.find((id, i) => ids.indexOf(id) !== i);
+  if (dup) errs.push(`${file}: step id "${dup}" is used twice`);
+  if (!steps.some((s) => s.kind === "choice" || s.kind === "chart-pick" || s.kind === "live")) errs.push(`${file}: a mission needs at least one question or live step`);
+  if (errs.length) return { ok: false, errors: errs };
+  return { ok: true, value: { id: raw.id as string, world, kind: raw.kind as Mission["kind"], title: raw.title as string, goal: raw.goal as string, steps } };
+}
+
+export function parseCampaign(raw: unknown, file: string): Result<CampaignFile> {
+  if (!isObj(raw) || raw.version !== 1 || !str(raw.title) || !Array.isArray(raw.worlds) || !raw.worlds.every(str))
+    return { ok: false, errors: [`${file}: needs "version": 1, "title" and a "worlds" list of world ids`] };
+  const list = raw.worlds as string[];
+  const dup = list.find((w, i) => list.indexOf(w) !== i);
+  if (dup) return { ok: false, errors: [`${file}: world "${dup}" is listed twice`] };
+  return { ok: true, value: raw as CampaignFile };
+}
+
+export function parseWorld(raw: unknown, file: string, folderId: string): Result<WorldFile> {
+  const errs: string[] = [];
+  if (!isObj(raw)) return { ok: false, errors: [`${file}: not a JSON object`] };
+  if (raw.id !== folderId) errs.push(`${file}: "id" must match its folder name "${folderId}"`);
+  if (raw.status !== "live" && raw.status !== "planned") errs.push(`${file}: "status" must be "live" or "planned"`);
+  if (!str(raw.title) || !str(raw.blurb)) errs.push(`${file}: needs "title" and "blurb"`);
+  if (!Array.isArray(raw.missions) || !raw.missions.every(str)) errs.push(`${file}: "missions" must be a list of mission ids, in play order`);
+  if (raw.mastery !== null && !str(raw.mastery)) errs.push(`${file}: "mastery" must be a mission id or null`);
+  if (raw.status === "live" && Array.isArray(raw.missions) && raw.missions.length === 0) errs.push(`${file}: a live world needs at least one mission`);
+  return errs.length ? { ok: false, errors: errs } : { ok: true, value: raw as WorldFile };
+}
+
+const summarize = (m: Mission, num: number): MissionSummary => ({
+  id: m.id,
+  world: m.world,
+  kind: m.kind,
+  num,
+  title: m.title,
+  goal: m.goal,
+  questions: m.steps.filter((s) => s.kind === "choice" || s.kind === "chart-pick").length,
+  live: m.steps.filter((s) => s.kind === "live").length,
+});
+
+/** Joins parsed files into the campaign index and checks every cross-reference. */
+export function buildIndex(campaign: CampaignFile, worlds: Map<string, WorldFile>, missions: Map<string, Mission>): Result<CampaignIndex> {
+  const errs: string[] = [];
+  const used = new Map<string, string>();
+  const out: WorldSummary[] = [];
+
+  campaign.worlds.forEach((wid, wi) => {
+    const w = worlds.get(wid);
+    if (!w) return void errs.push(`campaign.json lists world "${wid}" but worlds/${wid}/world.json is missing`);
+    const ref = (id: string, kind: Mission["kind"]): Mission | null => {
+      const m = missions.get(id);
+      if (!m) return errs.push(`worlds/${wid}/world.json lists "${id}" but worlds/${wid}/missions/${id}.json is missing`), null;
+      if (m.world !== wid) return errs.push(`mission "${id}" is listed in ${wid} but its file is in ${m.world}`), null;
+      if (m.kind !== kind) return errs.push(`mission "${id}" has kind "${m.kind}" but is listed as ${kind === "mastery" ? "the mastery challenge" : "a story mission"}`), null;
+      if (used.has(id)) return errs.push(`mission "${id}" is listed twice (${used.get(id)} and ${wid})`), null;
+      used.set(id, wid);
+      return m;
+    };
+    const story = w.missions.map((id) => ref(id, "story")).filter((m): m is Mission => m !== null);
+    const mastery = w.mastery ? ref(w.mastery, "mastery") : null;
+    out.push({
+      id: w.id,
+      num: wi + 1,
+      status: w.status,
+      title: w.title,
+      blurb: w.blurb,
+      art: w.art ?? {},
+      missions: story.map((m, i) => summarize(m, i + 1)),
+      mastery: mastery ? summarize(mastery, story.length + 1) : null,
+    });
+  });
+  for (const [id, m] of missions) if (!used.has(id)) errs.push(`worlds/${m.world}/missions/${id}.json is not listed in its world.json (add it to "missions" or "mastery")`);
+  return errs.length ? { ok: false, errors: errs } : { ok: true, value: { title: campaign.title, worlds: out } };
+}

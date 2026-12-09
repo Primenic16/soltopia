@@ -1,0 +1,58 @@
+"use client";
+// Reusable UI primitives for the redesign. Visual tokens live in src/app/play/play.css
+// (prefixed .ui-), so ChatGPT's approved design can restyle them in one place.
+import type { ButtonHTMLAttributes, ReactNode } from "react";
+import { asset } from "@/content/assets";
+
+type Tone = "primary" | "mint" | "ghost" | "danger";
+
+/** Chunky, pressable button with a raised edge (Duolingo-style tactile feel). */
+export function TactileButton({ tone = "primary", big, className = "", ...rest }: ButtonHTMLAttributes<HTMLButtonElement> & { tone?: Tone; big?: boolean }) {
+  return <button type="button" {...rest} className={`ui-btn ui-btn--${tone} ${big ? "ui-btn--big" : ""} ${className}`} />;
+}
+
+export function ProgressBar({ value, label }: { value: number; label: string }) {
+  const pct = Math.round(Math.max(0, Math.min(1, value)) * 100);
+  return (
+    <div className="ui-progress" role="progressbar" aria-label={label} aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct}>
+      <div className="ui-progress__fill" style={{ width: `${pct}%` }} />
+    </div>
+  );
+}
+
+export function StatPill({ icon, value, label }: { icon: string; value: ReactNode; label: string }) {
+  return (
+    <span className="ui-pill" aria-label={label} title={label}>
+      <ArtSlot id={icon} className="ui-pill__icon" decorative />
+      <b>{value}</b>
+    </span>
+  );
+}
+
+/**
+ * Shows approved art for a slot, or a labelled placeholder with the same shape.
+ * Placeholders are deliberate: they mark where the upcoming artwork goes.
+ */
+export function ArtSlot({ id, className = "", decorative, alt }: { id: string; className?: string; decorative?: boolean; alt?: string }) {
+  const a = asset(id);
+  if (a.file) {
+    return <img src={a.file} alt={decorative ? "" : (alt ?? a.what)} className={`ui-art ${className}`} style={{ aspectRatio: String(a.ratio) }} />;
+  }
+  return (
+    <div className={`ui-art ui-art--todo ${className}`} style={{ aspectRatio: String(a.ratio) }} role={decorative ? undefined : "img"} aria-label={decorative ? undefined : `${a.what} (art coming)`} aria-hidden={decorative || undefined} title={`Art slot: ${a.id}`}>
+      {!decorative && <span>{a.what}</span>}
+    </div>
+  );
+}
+
+export function Stars({ n, of = 3 }: { n: number; of?: number }) {
+  return (
+    <span className="ui-stars" aria-label={`${n} of ${of} stars`}>
+      {Array.from({ length: of }, (_, i) => (
+        <svg key={i} viewBox="0 0 24 24" className={i < n ? "is-on" : ""} aria-hidden>
+          <path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z" />
+        </svg>
+      ))}
+    </span>
+  );
+}

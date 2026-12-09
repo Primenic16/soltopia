@@ -1,0 +1,148 @@
+{
+  "id": "mf-02-candlesticks",
+  "kind": "story",
+  "title": "Understanding candlesticks",
+  "goal": "Read open, high, low and close from one candle.",
+  "steps": [
+    {
+      "kind": "card",
+      "id": "m2-c1",
+      "phase": "learn",
+      "title": "One candle, one time period",
+      "body": "A candle sums up every trade in one time slot, like 30 minutes or one day. It shows four prices: open, high, low and close.",
+      "art": "mf.m2.card1",
+      "demo": {
+        "illustration": true,
+        "labels": true,
+        "candles": [
+          [100, 112, 95, 108]
+        ]
+      }
+    },
+    {
+      "kind": "card",
+      "id": "m2-c2",
+      "phase": "learn",
+      "title": "The body",
+      "body": "The thick part runs from the open to the close. Close above open is bullish, drawn green. Close below open is bearish, drawn red.",
+      "art": "mf.m2.card2",
+      "demo": {
+        "illustration": true,
+        "candles": [
+          [100, 106, 98, 105],
+          [105, 107, 97, 99]
+        ]
+      }
+    },
+    {
+      "kind": "card",
+      "id": "m2-c3",
+      "phase": "learn",
+      "title": "The wicks",
+      "body": "The thin lines show how far price reached. The top of the upper wick is the high; the bottom of the lower wick is the low.",
+      "art": "mf.m2.card3",
+      "demo": {
+        "illustration": true,
+        "candles": [
+          [100, 115, 99, 102],
+          [102, 103, 88, 101]
+        ]
+      }
+    },
+    {
+      "kind": "card",
+      "id": "m2-c4",
+      "phase": "learn",
+      "title": "Range",
+      "body": "High minus low is the candle's range: how wide price swung in that period, wicks included. Big ranges mean a busy, jumpy period.",
+      "art": "mf.m2.card4"
+    },
+    {
+      "kind": "choice",
+      "id": "m2-q1",
+      "phase": "practise",
+      "prompt": "A candle opens at 50 and closes at 46. What is it?",
+      "choices": [
+        {
+          "id": "bullish",
+          "label": "Bullish"
+        },
+        {
+          "id": "bearish",
+          "label": "Bearish"
+        }
+      ],
+      "answer": "bearish",
+      "explain": "It closed below where it opened, so it's bearish."
+    },
+    {
+      "kind": "choice",
+      "id": "m2-q2",
+      "phase": "practise",
+      "prompt": "What does the top of the upper wick show?",
+      "choices": [
+        {
+          "id": "open",
+          "label": "The open"
+        },
+        {
+          "id": "high",
+          "label": "The highest price in that period"
+        },
+        {
+          "id": "close",
+          "label": "The close"
+        }
+      ],
+      "answer": "high",
+      "explain": "Wicks show the extremes. The top of the upper wick is the high."
+    },
+    {
+      "kind": "chart-pick",
+      "id": "m2-q3",
+      "phase": "practise",
+      "prompt": "Practice chart (an illustration). Tap the bullish candle.",
+      "chart": {
+        "illustration": true,
+        "candles": [
+          [105, 106, 99, 100],
+          [100, 101, 95, 96],
+          [96, 104, 95, 103],
+          [103, 104, 97, 98]
+        ]
+      },
+      "answer": 2,
+      "explain": "The third candle opened at 96 and closed at 103: close above open, so it's bullish."
+    },
+    {
+      "kind": "choice",
+      "id": "m2-q4",
+      "phase": "practise",
+      "prompt": "A candle has high 120 and low 90. What is its range?",
+      "choices": [
+        {
+          "id": "30",
+          "label": "30"
+        },
+        {
+          "id": "120",
+          "label": "120"
+        },
+        {
+          "id": "210",
+          "label": "210"
+        }
+      ],
+      "answer": "30",
+      "explain": "Range = high − low = 120 − 90 = 30."
+    },
+    {
+      "kind": "live",
+      "id": "m2-live",
+      "phase": "conquer",
+      "challenge": "candle-reader",
+      "title": "Candle Reader",
+      "intro": "Real 30-minute Solana candles from CoinGecko. Read them like a pro."
+    }
+  ]
+}

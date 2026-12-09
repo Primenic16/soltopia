@@ -1,0 +1,140 @@
+# Soltopia content format (for ChatGPT and content authors)
+
+All campaign content is plain JSON in `content/campaign/`. The app has **no code per mission**: add or edit files, run the check, and the new missions appear on the map with unlocks, rewards and progress handled automatically.
+
+```
+content/campaign/
+  campaign.json                      ← worlds, in play order
+  worlds/<world-id>/
+    world.json                       ← world title, blurb, mission order, mastery
+    missions/<mission-id>.json       ← one file per mission (story or mastery)
+```
+
+Target campaign: 6 worlds × 10 story missions + 1 mastery challenge each (66 missions). Nothing in the code limits these numbers.
+
+## campaign.json
+
+```json
+{ "version": 1, "title": "The Lost Atlas", "worlds": ["market-fundamentals", "world-2", "world-3", "world-4", "world-5", "world-6"] }
+```
+
+To rename a world slot, rename its folder, its `id` in `world.json` and its entry here.
+
+## world.json
+
+```json
+{
+  "id": "market-fundamentals",
+  "status": "live",
+  "title": "Market Fundamentals",
+  "blurb": "Why prices move, how to read a candle, and how to spot a trend.",
+  "art": { "diorama": "mf.diorama", "fragment": "atlas.fragment" },
+  "missions": ["mf-01-supply-demand", "mf-02-candlesticks", "mf-03-trends"],
+  "mastery": "mf-mastery"
+}
+```
+
+- `status`: `"live"` (playable) or `"planned"` (shown as "Coming soon").
+- `missions`: story missions **in play order**. Add new ones at the end so players keep their progress.
+- `mastery`: the world's final challenge, or `null`.
+- `art` (optional): art slot ids. Until art is approved the app shows a labelled placeholder.
+
+## Unlock rules (automatic)
+
+1. World 1 is open. Each next world opens when the previous world's mastery challenge is cleared.
+2. Story missions open one at a time, in the order listed.
+3. The mastery challenge opens when every story mission in its world is cleared.
+
+## Mission file
+
+The file name must be `<id>.json`. Ids use lowercase letters, digits and dashes, and must be unique across the whole campaign.
+
+```json
+{
+  "id": "mf-02-candlesticks",
+  "kind": "story",
+  "title": "Understanding candlesticks",
+  "goal": "Read open, high, low and close from one candle.",
+  "steps": [ ...steps, played top to bottom... ]
+}
+```
+
+`kind` is `"story"` or `"mastery"`. Every mission follows **Learn → Practise → Conquer**: each step has a `phase` of `"learn"`, `"practise"` or `"conquer"`. Step ids must be unique inside the mission.
+
+### Step: card (teaching)
+
+```json
+{ "kind": "card", "id": "m2-c1", "phase": "learn",
+  "title": "One candle, one time period",
+  "body": "A candle sums up every trade in one time slot…",
+  "art": "mf.m2.card1",
+  "demo": { "illustration": true, "labels": true, "candles": [[100, 112, 95, 108]] } }
+```
+
+- `art` (optional): an art slot id for the illustration.
+- `demo` (optional): a small drawn chart instead of art. `labels: true` labels Open/High/Low/Close on a single candle.
+
+### Step: choice (multiple choice)
+
+```json
+{ "kind": "choice", "id": "m2-q1", "phase": "practise",
+  "prompt": "A candle opens at 50 and closes at 46. What is it?",
+  "choices": [ { "id": "bullish", "label": "Bullish" }, { "id": "bearish", "label": "Bearish" } ],
+  "answer": "bearish",
+  "explain": "It closed below where it opened, so it's bearish." }
+```
+
+- 2 to 5 choices. `answer` is a choice `id`.
+- `explain` is shown after every answer, right or wrong.
+- Optional `"chart": { "illustration": true, "candles": [...], "highlight": 2 }` shows a chart above the question. `highlight` rings one candle (0 is the leftmost).
+
+### Step: chart-pick (tap a candle)
+
+```json
+{ "kind": "chart-pick", "id": "m2-q3", "phase": "practise",
+  "prompt": "Practice chart (an illustration). Tap the bullish candle.",
+  "chart": { "illustration": true, "candles": [[105,106,99,100],[100,101,95,96],[96,104,95,103],[103,104,97,98]] },
+  "answer": 2,
+  "explain": "The third candle opened at 96 and closed at 103…" }
+```
+
+`answer` is the candle index, where 0 is the leftmost candle.
+
+### Step: live (real market challenge)
+
+```json
+{ "kind": "live", "id": "m2-live", "phase": "conquer", "challenge": "candle-reader",
+  "title": "Candle Reader", "intro": "Real 30-minute Solana candles from CoinGecko." }
+```
+
+The server replaces this step with questions built from **real CoinGecko data**. Answers are computed from that data, and a question is skipped when the data gives no clear answer. Available challenges:
+
+| challenge | Data | Questions |
+|---|---|---|
+| `market-pulse` | 24h price change and volume, SOL/BTC/ETH | direction, biggest move, most traded |
+| `candle-reader` | last 12 real 30-minute SOL candles | bullish/bearish, widest range, majority |
+| `trend-spotter` | ~29 daily candles (built from real 4-hour data), name hidden | up/down/sideways by the stated rule, end vs start |
+
+New challenge types need engineering (ask Claude); once built, any mission can use them by id.
+
+### Candles
+
+Authored candles are `[open, high, low, close]`. High must be ≥ open and close; low must be ≤ open and close.
+
+## Hard rules (the check enforces them)
+
+- **Authored charts are illustrations.** Every authored `chart` and `demo` must say `"illustration": true`, and the app labels them "Illustration". Only `live` steps show real market data. Never write real-looking prices and present them as real.
+- No `data` field in authored content. The server sets it on live questions only.
+- No trading advice and no price predictions in any text, Sollie lines included.
+
+## Check your files
+
+```bash
+npm run content:check
+```
+
+It lists every problem with its file and step. Fix the problems and run it again until it passes. The app refuses to build with invalid content.
+
+## Art slots
+
+Ids like `mf.m2.card1`, `market-fundamentals.node.3` and `market-fundamentals.mastery.node` are art slots. Known slots are listed in `src/content/assets.ts`. Unknown ids still show a labelled placeholder, so content never waits for art.

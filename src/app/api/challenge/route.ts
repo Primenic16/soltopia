@@ -1,0 +1,63 @@
+import { CoinGeckoError } from "@/lib/coingecko/client";
+import { coinGeckoPlan } from "@/lib/coingecko/config";
+import { buildCandleReader, buildMarketPulse, buildTrendSpotter, combineByUtcDay, type TrendSeries } from "@/lib/market/challenges";
+import { cachedMarkets, cachedOhlc } from "@/lib/market/data";
+import type { LiveChallengeId, QuestionStep } from "@/lib/lesson/types";
+
+// GET /api/challenge?id=market-pulse|candle-reader|trend-spotter
+// Builds the real-data "Conquer" questions on the server from cached CoinGecko
+// data. If CoinGecko can't be reached we return an error: we never fill in
+// made-up numbers. (Answers travel with the questions; fine for a practice
+// game with no money involved.)
+
+const COINS = [
+  { id: "solana", name: "Solana" },
+  { id: "bitcoin", name: "Bitcoin" },
+  { id: "ethereum", name: "Ethereum" },
+];
+const FOUR_HOURS = 4 * 3600 * 1000;
+
+async function build(id: LiveChallengeId): Promise<QuestionStep[]> {
+  switch (id) {
+    case "market-pulse": {
+      const { rows, fetchedAt } = await cachedMarkets(COINS.map((c) => c.id));
+      return buildMarketPulse(rows, fetchedAt);
+    }
+    case "candle-reader": {
+      const { candles, fetchedAt } = await cachedOhlc("solana", 1);
+      return buildCandleReader(candles, "solana", "Solana", fetchedAt, "30-minute");
+    }
+    case "trend-spotter": {
+      const series: TrendSeries[] = [];
+      for (const c of COINS) {
+        try {
+          const { candles, fetchedAt } = await cachedOhlc(c.id, 30);
+          series.push({ coin: c.id, coinName: c.name, candles: combineByUtcDay(candles, FOUR_HOURS), fetchedAt });
+        } catch (err) {
+          if (series.length === 0 && c === COINS[COINS.length - 1]) throw err;
+        }
+      }
+      return buildTrendSpotter(series);
+    }
+  }
+}
+
+const IDS: LiveChallengeId[] = ["market-pulse", "candle-reader", "trend-spotter"];
+
+export async function GET(request: Request) {
+  const id = new URL(request.url).searchParams.get("id") as LiveChallengeId | null;
+  if (!id || !IDS.includes(id)) {
+    return Response.json({ error: `id must be one of ${IDS.join(", ")}` }, { status: 400 });
+  }
+  try {
+    const steps = await build(id);
+    if (steps.length === 0) {
+      return Response.json({ error: "Today's data gave no clear question. Try again in a few minutes." }, { status: 503 });
+    }
+    return Response.json({ id, plan: coinGeckoPlan(), source: "CoinGecko", steps });
+  } catch (err) {
+    const status = err instanceof CoinGeckoError ? err.status : 500;
+    const message = err instanceof CoinGeckoError ? err.message : "Live market data is unavailable right now.";
+    return Response.json({ error: message }, { status: status === 429 ? 429 : 502 });
+  }
+}
