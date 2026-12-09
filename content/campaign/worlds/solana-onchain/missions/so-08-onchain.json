@@ -119,6 +119,14 @@
       ],
       "answer": "moved",
       "explain": "Explorers show public transaction details. Seed phrases are never on-chain."
+    },
+    {
+      "kind": "live",
+      "id": "live",
+      "phase": "conquer",
+      "challenge": "onchain-activity",
+      "title": "Read the chain",
+      "intro": "Real trending Solana pools from CoinGecko on-chain data: how old they are, how busy, buys vs sells."
     }
   ]
 }

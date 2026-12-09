@@ -2,7 +2,7 @@ import "server-only";
 // Cached CoinGecko reads. All players share one upstream call per cache window,
 // which keeps us far under the rate limit (keyless: about 5 calls a minute).
 import { cacheLife } from "next/cache";
-import { getCategories, getCategoryMarkets, getCoinPlatforms, getExchanges, getGlobal, getMarkets, getOhlcRows, searchCoins, type OhlcDays } from "@/lib/coingecko/client";
+import { getCategories, getCategoryMarkets, getCoinPlatforms, getSolanaTokenPools, getSolanaTrendingPools, getExchanges, getGlobal, getMarkets, getOhlcRows, searchCoins, type OhlcDays } from "@/lib/coingecko/client";
 import { toCandles } from "./candles";
 import { buildDailyRival, type RivalSeries } from "./rival";
 
@@ -57,6 +57,21 @@ export async function cachedCategoryMarkets(category: string) {
   cacheLife({ stale: 300, revalidate: 900, expire: 3600 });
   return { rows: await getCategoryMarkets(category), fetchedAt: new Date().toISOString() };
 }
+
+// On-chain Solana pools (paid plans only).
+export async function cachedSolPools() {
+  "use cache";
+  cacheLife({ stale: 300, revalidate: 900, expire: 3600 });
+  return { pools: await getSolanaTokenPools(SOL_MINT), fetchedAt: new Date().toISOString() };
+}
+
+export async function cachedTrendingPools() {
+  "use cache";
+  cacheLife({ stale: 300, revalidate: 900, expire: 3600 });
+  return { pools: await getSolanaTrendingPools(), fetchedAt: new Date().toISOString() };
+}
+
+const SOL_MINT = "So11111111111111111111111111111111111111112";
 
 /**
  * Today's Daily Rival, built once per UTC day from the cached 30-day 4-hour

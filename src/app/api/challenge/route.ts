@@ -5,7 +5,8 @@ import { cachedMarkets, cachedOhlc } from "@/lib/market/data";
 import { BASICS_COINS, buildCoinRanking, buildStablecoinPeg, buildSupplyCheck } from "@/lib/market/basics";
 import { buildGlobalMarket, buildMovingAverage, buildPercentChange, buildRangeFinder, buildVolatilityCheck, type DailySeries } from "@/lib/market/daily";
 import { dailyCandlesBefore } from "@/lib/market/rival";
-import { cachedCategories, cachedCategoryMarkets, cachedExchanges, cachedGlobal, cachedPlatforms, cachedSearch } from "@/lib/market/data";
+import { cachedCategories, cachedCategoryMarkets, cachedExchanges, cachedGlobal, cachedPlatforms, cachedSearch, cachedSolPools, cachedTrendingPools } from "@/lib/market/data";
+import { buildOnchainActivity, buildPoolCheck } from "@/lib/market/onchain";
 import { buildCategorySize, buildExchangeCheck, buildHypeCheck, buildNetworkCheck, buildTickerCheck, buildTokenAddress } from "@/lib/market/topics";
 import { LIVE_CHALLENGE_IDS, LIVE_FOCUS, type LiveChallengeId, type QuestionStep } from "@/lib/lesson/types";
 
@@ -45,6 +46,14 @@ async function build(id: LiveChallengeId, focus: string): Promise<QuestionStep[]
     case "hype-check": {
       const { rows, fetchedAt } = await cachedCategoryMarkets(focus);
       return buildHypeCheck(rows, CATEGORY_NAME[focus] ?? focus, focus, fetchedAt);
+    }
+    case "pool-check": {
+      const { pools, fetchedAt } = await cachedSolPools();
+      return buildPoolCheck(pools, fetchedAt);
+    }
+    case "onchain-activity": {
+      const { pools, fetchedAt } = await cachedTrendingPools();
+      return buildOnchainActivity(pools, fetchedAt);
     }
     case "category-size": {
       const { rows, fetchedAt } = await cachedCategories();

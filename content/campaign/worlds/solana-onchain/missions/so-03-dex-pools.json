@@ -119,6 +119,14 @@
       ],
       "answer": "lp",
       "explain": "When prices move, a provider's share of the pool can be worth less than if they'd just held the tokens."
+    },
+    {
+      "kind": "live",
+      "id": "live",
+      "phase": "conquer",
+      "challenge": "pool-check",
+      "title": "Real pools, real depth",
+      "intro": "Real SOL/USDC pools on Solana DEXs, from CoinGecko on-chain data: which is deepest, and how much flows through."
     }
   ]
 }

@@ -147,3 +147,51 @@ export async function getCategoryMarkets(category: string, perPage = 8) {
   });
   return rows.map((r) => ({ id: r.id, name: r.name, market_cap: r.market_cap ?? 0, ath_change_percentage: r.ath_change_percentage ?? null, price_change_percentage_7d_in_currency: r.price_change_percentage_7d_in_currency ?? null }));
 }
+
+/** One on-chain pool (GeckoTerminal data via CoinGecko /onchain, paid plans), trimmed. */
+export type PoolRow = {
+  name: string;
+  dex: string;
+  baseToken: string;
+  quoteToken: string;
+  liquidityUsd: number;
+  volume24hUsd: number;
+  buys24h: number;
+  sells24h: number;
+  createdAt: string | null;
+};
+
+type RawPool = {
+  attributes: {
+    name: string;
+    reserve_in_usd?: string | null;
+    volume_usd?: { h24?: string | null };
+    transactions?: { h24?: { buys?: number; sells?: number } };
+    pool_created_at?: string | null;
+  };
+  relationships?: { dex?: { data?: { id?: string } }; base_token?: { data?: { id?: string } }; quote_token?: { data?: { id?: string } } };
+};
+
+const toPool = (p: RawPool): PoolRow => ({
+  name: p.attributes.name,
+  dex: p.relationships?.dex?.data?.id ?? "",
+  baseToken: (p.relationships?.base_token?.data?.id ?? "").replace(/^solana_/, ""),
+  quoteToken: (p.relationships?.quote_token?.data?.id ?? "").replace(/^solana_/, ""),
+  liquidityUsd: Number(p.attributes.reserve_in_usd ?? NaN),
+  volume24hUsd: Number(p.attributes.volume_usd?.h24 ?? NaN),
+  buys24h: p.attributes.transactions?.h24?.buys ?? 0,
+  sells24h: p.attributes.transactions?.h24?.sells ?? 0,
+  createdAt: p.attributes.pool_created_at ?? null,
+});
+
+/** Top Solana pools for one token mint (/onchain/networks/solana/tokens/{mint}/pools). */
+export async function getSolanaTokenPools(mint: string): Promise<PoolRow[]> {
+  const r = await cgGet<{ data?: RawPool[] }>(`/onchain/networks/solana/tokens/${encodeURIComponent(mint)}/pools`, { page: 1 });
+  return (r.data ?? []).map(toPool);
+}
+
+/** Trending Solana pools (/onchain/networks/solana/trending_pools). */
+export async function getSolanaTrendingPools(): Promise<PoolRow[]> {
+  const r = await cgGet<{ data?: RawPool[] }>("/onchain/networks/solana/trending_pools", { page: 1 });
+  return (r.data ?? []).map(toPool);
+}
