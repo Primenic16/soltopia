@@ -26,6 +26,16 @@ export const MENTORS: Record<string, Mentor> = {
       lesson: "Whistle's ready. If anything here looks fishy, it probably is.",
     },
   },
+  "market-fundamentals": {
+    name: "Ellie",
+    role: "Boutique owner, Market Fundamentals mentor",
+    art: "ellie.idle",
+    tone: "boutique",
+    lines: {
+      world: "I'm Ellie. I run a boutique, so I know why a dress sells out at $60 and sits on the rail at $90. Markets work the same way. Let's read them.",
+      lesson: "Buyers, sellers, price. Same story in my shop as on the chart.",
+    },
+  },
 };
 
 export const mentorFor = (worldId: string): Mentor | undefined => MENTORS[worldId];
