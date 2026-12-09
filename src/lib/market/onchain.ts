@@ -55,7 +55,7 @@ export function buildPoolCheck(all: Pool[], fetchedAt: string): QuestionStep[] {
   const pools = solUsdcPools(all).slice(0, 3);
   const out: QuestionStep[] = [];
   if (pools.length < 2) return out;
-  const data = src("/onchain/networks/solana/tokens/{SOL}/pools", "SOL/USDC", pools.map((p) => `SOL/USDC on ${dexName(p.dex)}`).join(", "), fetchedAt);
+  const data = src("/onchain/networks/solana/tokens/So111…1112/pools", "SOL/USDC", pools.map((p) => `SOL/USDC on ${dexName(p.dex)}`).join(", "), fetchedAt);
   const byName = (xs: Pool[]) => [...xs].sort((a, b) => a.dex.localeCompare(b.dex));
   const deep = pools[0];
   const thin = pools[pools.length - 1];

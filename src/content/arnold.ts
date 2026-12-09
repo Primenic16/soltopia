@@ -8,7 +8,7 @@ export const ARNOLD = {
   role: "Market data guide",
   art: "arnold.idle",
   lines: {
-    liveIntro: "These are real market numbers, not a practice drawing. Take your time and read the candles.",
+    liveIntro: "These are real market numbers, not a practice drawing. Take your time and read them closely.",
     liveLoaded: "Fresh from the market. I checked the numbers.",
     rival: "Today's questions use real daily candles. Same data for everyone.",
   },
