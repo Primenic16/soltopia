@@ -1,6 +1,9 @@
 // World mentors: one character teaches each world (project owner's cast, 2026-12-09).
 // WORKING COPY: ChatGPT owns their final lines; the project owner approves.
 // A world without an entry simply shows no mentor.
+/** The moments a character reacts to: greeting you, watching you think, a right answer, a wrong answer, a cleared mission. */
+export type Mood = "hello" | "think" | "cheer" | "wrong" | "proud";
+
 export type Mentor = {
   name: string;
   role: string;
@@ -9,6 +12,8 @@ export type Mentor = {
   face: string;
   /** Bubble colours, so each mentor reads as their own voice next to Arnold. */
   tone: "lifeguard" | "boutique" | "fisher" | "blueprint" | "chess" | "neon";
+  /** Expression art for each moment (see Mood). Missing art falls back to the face. */
+  moods: Record<Mood, string>;
   lines: {
     /** On the world screen. */
     world: string;
@@ -24,6 +29,7 @@ export const MENTORS: Record<string, Mentor> = {
     role: "Artist entrepreneur, Crypto Basics mentor",
     art: "ellie.idle",
     face: "ellie.face",
+    moods: { hello: "ellie.relaxed", think: "ellie.thinking", cheer: "ellie.happy", wrong: "ellie.surprised", proud: "ellie.happy" },
     tone: "boutique",
     lines: {
       // Placeholder lines until ChatGPT writes Ellie's new voice.
@@ -36,6 +42,7 @@ export const MENTORS: Record<string, Mentor> = {
     role: "Lifeguard, Wallets and Safety mentor",
     art: "bernie.idle",
     face: "bernie.face",
+    moods: { hello: "bernie.proud", think: "bernie.thinking", cheer: "bernie.happy", wrong: "bernie.worried", proud: "bernie.proud" },
     tone: "lifeguard",
     lines: {
       world: "I'm Bernie, your lifeguard. Out here the sharks want your seed phrase. Stick with me and you'll spot them first.",
@@ -48,6 +55,7 @@ export const MENTORS: Record<string, Mentor> = {
     role: "Fisherman, Market Fundamentals mentor",
     art: "ali.idle",
     face: "ali.face",
+    moods: { hello: "ali.welcome", think: "ali.thinking", cheer: "ali.happy", wrong: "ali.worried", proud: "ali.idea" },
     tone: "fisher",
     lines: {
       // Placeholder lines until ChatGPT writes Ali's voice.
@@ -60,6 +68,7 @@ export const MENTORS: Record<string, Mentor> = {
     role: "Architect, Reading Charts mentor",
     art: "kim.idle",
     face: "kim.face",
+    moods: { hello: "kim.face", think: "kim.face", cheer: "kim.face", wrong: "kim.face", proud: "kim.face" },
     tone: "blueprint",
     lines: {
       world: "I'm Kim, the island's architect. A chart is a blueprint of what buyers and sellers already did. Learn to read the lines and you'll see the structure.",
@@ -71,6 +80,7 @@ export const MENTORS: Record<string, Mentor> = {
     role: "Chess master, Risk and Strategy mentor",
     art: "paul.idle",
     face: "paul.face",
+    moods: { hello: "paul.welcome", think: "paul.thinking", cheer: "paul.happy", wrong: "paul.worried", proud: "paul.proud" },
     tone: "chess",
     lines: {
       world: "I'm Paul. In chess, the player who protects his pieces outlasts the one who chases every capture. Markets reward the same patience. Let's plan before we move.",
@@ -83,6 +93,7 @@ export const MENTORS: Record<string, Mentor> = {
     role: "On-chain explorer, Solana and On-chain mentor",
     art: "ravi.idle",
     face: "ravi.face",
+    moods: { hello: "ravi.happy", think: "ravi.thinking", cheer: "ravi.idea", wrong: "ravi.shocked", proud: "ravi.happy" },
     tone: "neon",
     lines: {
       // Placeholder lines until ChatGPT writes Ravi's voice.

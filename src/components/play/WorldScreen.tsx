@@ -1,13 +1,13 @@
 "use client";
 // One world's mission path: any number of story missions, then the mastery challenge.
 import Link from "next/link";
-import type { CampaignIndex, MissionSummary } from "@/lib/campaign/types";
-import { computeUnlocks, type MissionLock } from "@/lib/campaign/unlocks";
+import type { CampaignIndex } from "@/lib/campaign/types";
+import { computeUnlocks } from "@/lib/campaign/unlocks";
 import { canTakePlacement } from "@/lib/progression";
 import { localDay } from "@/lib/progressionStore";
-import { ArtSlot, Stars } from "@/components/ui";
+import { ArtSlot } from "@/components/ui";
 import { Hud, PlayShell } from "./PlayShell";
-import { missionHref } from "./CampaignMap";
+import { MissionPath } from "./MissionPath";
 import { MentorSays } from "./MissionPlayer";
 import { mentorFor } from "@/content/mentors";
 
@@ -28,34 +28,6 @@ export function WorldScreen({ campaign, worldId }: { campaign: CampaignIndex; wo
             </>
           );
         }
-        const node = (m: MissionSummary, lock: MissionLock) => {
-          const rec = p.missions[m.id];
-          const body = (
-            <>
-              <ArtSlot id={m.kind === "mastery" ? `${w.id}.mastery.node` : `${w.id}.node.${m.num}`} className="mission-node__art" decorative />
-              <span className="mission-node__text">
-                <span className="mission-node__num">{m.kind === "mastery" ? "Mastery challenge" : `Mission ${m.num}`}</span>
-                <b>{m.title}</b>
-                <span>{lock === "locked" ? (m.kind === "mastery" ? "Clear every mission in this world to unlock" : "Clear the mission before to unlock") : m.goal}</span>
-              </span>
-              {rec ? <Stars n={rec.stars} /> : lock === "open" ? <span className="mission-node__go">Start</span> : <span aria-label="Locked">🔒</span>}
-            </>
-          );
-          const cls = `mission-node ${m.kind === "mastery" ? "mission-node--mastery" : ""} ${lock === "done" ? "is-done" : lock === "open" ? "is-open" : "is-locked"}`;
-          return (
-            <li key={m.id}>
-              {lock === "locked" ? (
-                <div className={cls} aria-disabled>
-                  {body}
-                </div>
-              ) : (
-                <Link href={missionHref(w.id, m.id)} className={cls}>
-                  {body}
-                </Link>
-              )}
-            </li>
-          );
-        };
         return (
           <>
             <Hud p={p} campaign={campaign} back={{ href: "/play", label: "Map" }} />
@@ -82,10 +54,7 @@ export function WorldScreen({ campaign, worldId }: { campaign: CampaignIndex; wo
                 </div>
               )}
               {p.placement[w.id]?.passed && <p className="skip skip--done">You skipped this world with the skip test. Its missions are open any time.</p>}
-              <ol className="missions">
-                {w.missions.map((m) => node(m, u.missions[m.id]))}
-                {w.mastery && node(w.mastery, u.missions[w.mastery.id])}
-              </ol>
+              <MissionPath worldId={w.id} stops={w.mastery ? [...w.missions, w.mastery] : w.missions} locks={u.missions} p={p} mentor={mentorFor(w.id)} />
             </section>
           </>
         );

@@ -11,6 +11,7 @@ import { Bars, VisualView } from "@/components/chart/Visuals";
 import { FillView, MatchView, OrderView } from "@/components/play/Exercises";
 import { ArtSlot, ProgressBar, SoundToggle, TactileButton } from "@/components/ui";
 import { play } from "@/lib/sound";
+import { MoodFace, type Reactor } from "./Motion";
 
 const PHASE_LABEL: Record<Phase, string> = { learn: "Learn", practise: "Practise", conquer: "Conquer" };
 
@@ -24,6 +25,7 @@ export function MissionPlayer({
   retry = true,
   exitLabel = "Leave mission",
   mentor,
+  reactor = mentor,
 }: {
   mission: Mission;
   roast: RoastLevel;
@@ -34,6 +36,8 @@ export function MissionPlayer({
   exitLabel?: string;
   /** The world's mentor opens the mission on its first lesson card. */
   mentor?: Mentor;
+  /** Who reacts to each answer (the mentor by default; Nathalie in the Daily Rival). */
+  reactor?: Reactor;
 }) {
   const [state, setState] = useState(() => engine.start(mission.steps, { retry }));
   const [live, setLive] = useState<LiveState>({ status: "idle" });
@@ -88,7 +92,7 @@ export function MissionPlayer({
       <main className="mission__body" key={`${step.id}-${state.pos}`}>
         {step.kind === "card" && <CardView step={step} mentor={state.pos === 0 ? mentor : undefined} />}
         {step.kind === "live" && <LiveIntro step={step} live={live} onLoad={loadLive} />}
-        {isQuestion(step) && <QuestionView step={step} state={state} onAnswer={give} />}
+        {isQuestion(step) && <QuestionView step={step} state={state} onAnswer={give} reactor={reactor} />}
       </main>
 
       {state.feedback && step.kind !== "card" && step.kind !== "live" && (
@@ -157,11 +161,14 @@ function LiveIntro({ step, live, onLoad }: { step: Extract<Step, { kind: "live" 
   );
 }
 
-function QuestionView({ step, state, onAnswer }: { step: QuestionStep; state: engine.LessonState; onAnswer: (v: string | number) => void }) {
+function QuestionView({ step, state, onAnswer, reactor }: { step: QuestionStep; state: engine.LessonState; onAnswer: (v: string | number) => void; reactor?: Reactor }) {
   const answered = state.feedback;
   return (
     <article className={`question question--${step.kind}`}>
-      <h1 className="question__prompt">{step.prompt}</h1>
+      <div className={`question__head${reactor ? " has-face" : ""}`}>
+        <h1 className="question__prompt">{step.prompt}</h1>
+        {reactor && <MoodFace who={reactor} mood={answered ? (answered.correct ? "cheer" : "wrong") : "think"} className="question__face" />}
+      </div>
       {(step.kind === "choice" || step.kind === "chart-pick") && step.chart && (
         <CandleChart
           candles={step.chart.candles}
@@ -277,7 +284,11 @@ function Feedback({ step, correct, explain, roast, onNext }: { step: QuestionSte
 export function MentorSays({ mentor, line, side = "left", face = false }: { mentor: Mentor; line: string; side?: "left" | "right"; face?: boolean }) {
   return (
     <div className={`arnold mentor mentor--${mentor.tone} mentor--${side}${face ? " mentor--face" : ""}`}>
-      <ArtSlot id={face ? mentor.face : mentor.art} className="arnold__art" alt={`${mentor.name}, ${mentor.role.toLowerCase()}`} />
+      {face ? (
+        <MoodFace who={mentor} mood="hello" className="arnold__art" />
+      ) : (
+        <ArtSlot id={mentor.art} className="arnold__art" alt={`${mentor.name}, ${mentor.role.toLowerCase()}`} />
+      )}
       <p className="arnold__bubble">
         <b>{mentor.name}</b>
         {line}

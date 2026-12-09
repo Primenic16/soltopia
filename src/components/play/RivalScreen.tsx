@@ -11,6 +11,7 @@ import { RIVAL } from "@/content/rival";
 import { ArtSlot, TactileButton } from "@/components/ui";
 import { Hud, PlayShell } from "./PlayShell";
 import { ArnoldSays, MissionPlayer } from "./MissionPlayer";
+import { PopIn } from "./Motion";
 import { ARNOLD } from "@/content/arnold";
 
 type RivalData = { day: string; steps: QuestionStep[]; rivalCorrect: boolean[]; rivalScore: number; window: { from: string; to: string } };
@@ -54,6 +55,7 @@ export function RivalScreen({ campaign }: { campaign: CampaignIndex }) {
                 exitLabel="Leave the Daily Rival"
                 mission={{ id: `rival-${d.day}`, world: "rival", kind: "story", title: "Daily Rival", goal: "", steps: d.steps }}
                 roast={p.profile.roast}
+                reactor={RIVAL}
                 onExit={() => setView({ kind: "lobby" })}
                 onDone={(score) => setView({ kind: "results", score, award: progression.rival(d.day, score.correct, score.total, d.rivalScore) })}
               />
@@ -122,7 +124,11 @@ export function RivalScreen({ campaign }: { campaign: CampaignIndex }) {
                     </b>
                   </div>
                 </div>
-                {outcome && <ArtSlot id={RIVAL.react[outcome]} className="rival__react" alt={`${RIVAL.name} reacting`} />}
+                {outcome && (
+                  <PopIn delay={0.15} className="rival__react">
+                    <ArtSlot id={RIVAL.react[outcome]} alt={`${RIVAL.name} reacting`} />
+                  </PopIn>
+                )}
                 <p className="rival__line">“{outcome ? RIVAL.lines[outcome] : RIVAL.intro}”</p>
                 <ol className="rival__table" aria-label="Question by question">
                   {d.steps.map((s, i) => {

@@ -14,6 +14,7 @@ import { play } from "@/lib/sound";
 import { ArtSlot, Stars } from "@/components/ui";
 import { PlayShell } from "./PlayShell";
 import { MissionPlayer } from "./MissionPlayer";
+import { MoodFace, PopIn } from "./Motion";
 import { missionHref } from "./CampaignMap";
 
 type Done = { score: Score; award: Award };
@@ -53,7 +54,12 @@ export function MissionRoute({ campaign, mission }: { campaign: CampaignIndex; m
         const nextOpen = next && u.missions[next.id] !== "locked";
         return (
           <section className="results">
-            <ArtSlot id="sollie.levelup" className="results__sollie" alt="Sollie celebrating" />
+            <div className="results__cast">
+              <PopIn className="results__sollie">
+                <ArtSlot id="sollie.levelup" alt="Sollie celebrating" />
+              </PopIn>
+              {mentorFor(world.id) && <MoodFace who={mentorFor(world.id)!} mood="proud" className="results__mentor" />}
+            </div>
             <p className="territory__eyebrow">{mission.kind === "mastery" ? "Mastery challenge" : world.title}</p>
             <h1>{mission.title}</h1>
             <Stars n={done.score.stars} />
@@ -61,8 +67,8 @@ export function MissionRoute({ campaign, mission }: { campaign: CampaignIndex; m
               {done.score.correct} of {done.score.total} right on the first try
             </p>
             <ul className="results__lines">
-              {done.award.lines.map((l) => (
-                <li key={l.label}>
+              {done.award.lines.map((l, i) => (
+                <li key={l.label} style={{ animationDelay: `${0.5 + i * 0.12}s` }}>
                   <span>{l.label}</span>
                   <b>+{l.xp} XP</b>
                 </li>

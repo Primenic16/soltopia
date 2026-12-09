@@ -9,6 +9,8 @@ export const RIVAL = {
   art: "rival.portrait",
   /** Her face on the results screen, by outcome for the player. */
   react: { win: "rival.sulk", loss: "rival.laugh", draw: "rival.confused" },
+  /** During the duel she reacts to YOUR answers: smug while you think, sulks when you're right, laughs when you miss. */
+  moods: { hello: "rival.smug", think: "rival.smug", cheer: "rival.sulk", wrong: "rival.laugh", proud: "rival.mock" },
   intro: "Same questions as you, same real market data. Try to keep up.",
   lines: {
     win: "Okay. You got lucky. Don't get used to it.",
