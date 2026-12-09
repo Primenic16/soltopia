@@ -44,6 +44,13 @@ A **progression-based trading education adventure game** for young adults. It is
 - Personality: friendly, knowledgeable, analytical; the counterbalance to Sollie's roasting.
 - **Pending: CoinGecko's permission for the mascot link.** Until it is granted, don't present Arnold as CoinGecko's own mascot in the app, and keep the "Data powered by CoinGecko" attribution separate from him.
 
+## 3c. Ellie, Mentor 01: Market Fundamentals (locked 2026-12-09)
+
+- **Official character master: `art/ellie_official.webp`.** Tropical floral jumpsuit, red sash, woven handbag, gold accessories, no hat. Black line art and bold cel shading, consistent with Sollie and Arnold.
+- Profession: fashion entrepreneur and boutique owner. Personality: charismatic, ambitious, stylish, business-savvy.
+- Teaches: supply and demand, buying and selling, pricing, profit margins and market trends (the Market Fundamentals world).
+- Character production: 3 of 9 approved (Sollie, Arnold, Ellie).
+
 ## 4. Story: The Lost Atlas
 
 - A continuous narrative: Sollie has lost the Atlas, and the player helps recover it.
