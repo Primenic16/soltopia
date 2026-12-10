@@ -1,6 +1,7 @@
-"""Cut a ChatGPT prop sheet (props on plain white) into separate transparent webp props.
+"""Cut a ChatGPT prop sheet (props on one flat background colour) into separate transparent webp props.
 Run: python3 tools/cut_props.py <sheet.png> <land>  ->  public/art/props/<land>_<n>.webp
-White touching the edge of the sheet becomes transparent (flood fill), so white inside a prop stays."""
+The background colour is read from the corners; only background touching the sheet edge becomes
+transparent (flood fill), so the same colour inside a prop stays. Use magenta for props with no outlines."""
 import sys
 from collections import deque
 from pathlib import Path
@@ -12,7 +13,8 @@ src, land = Path(sys.argv[1]), sys.argv[2]
 im = Image.open(src).convert("RGBA")
 a = np.asarray(im).astype(int)
 h, w = a.shape[:2]
-white = (a[..., :3].min(axis=2) > 236) & (np.ptp(a[..., :3], axis=2) < 18)
+key = np.median(np.array([a[4, 4, :3], a[4, -5, :3], a[-5, 4, :3], a[-5, -5, :3]]), axis=0)
+white = np.abs(a[..., :3] - key).max(axis=2) < 60  # "white" = background-coloured
 
 bg = np.zeros((h, w), bool)
 q = deque((y, x) for y in (0, h - 1) for x in range(w) if white[y, x])
@@ -26,8 +28,19 @@ while q:
             bg[ny, nx] = True
             q.append((ny, nx))
 
+chroma = np.ptp(key) > 120  # a coloured key (magenta): it never appears inside a prop, so drop it everywhere
+if chroma:
+    bg |= np.abs(a[..., :3] - key).max(axis=2) < 110
 alpha = Image.fromarray(np.where(bg, 0, 255).astype(np.uint8)).filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(0.7))
 im.putalpha(alpha)
+if chroma:  # despill: pull the key colour's tint out of the soft edge pixels
+    arr = np.asarray(im).astype(float)
+    edge = (np.asarray(alpha.filter(ImageFilter.MaxFilter(7))) > 0) & (np.asarray(alpha.filter(ImageFilter.MinFilter(7))) < 255)
+    r, g, b = arr[..., 0], arr[..., 1], arr[..., 2]
+    spill = edge & (r > g + 30) & (b > g + 30)
+    arr[..., 0] = np.where(spill, np.minimum(r, g + (r - b).clip(0) + 40), r)
+    arr[..., 2] = np.where(spill, np.minimum(b, g + 20), b)
+    im = Image.fromarray(arr.clip(0, 255).astype(np.uint8))
 
 # split into blobs (connected non-background areas), drop specks
 fg = np.asarray(alpha) > 40
