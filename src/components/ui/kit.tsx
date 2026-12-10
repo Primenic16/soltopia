@@ -290,3 +290,12 @@ export function ThemeToggle({ value, onChange, size }: { value: UiTheme; onChang
     </div>
   );
 }
+
+/** Arrow disc at the end of a big button. Shown in Minimal only (CSS hides it in Comic). */
+export function NextArrow() {
+  return (
+    <span className="sx-next" aria-hidden>
+      {Icon.arrow}
+    </span>
+  );
+}

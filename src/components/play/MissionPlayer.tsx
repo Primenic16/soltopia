@@ -12,6 +12,7 @@ import { FillView, MatchView, OrderView } from "@/components/play/Exercises";
 import { ArtSlot, ProgressBar, SoundToggle, TactileButton, Tape } from "@/components/ui";
 import { play } from "@/lib/sound";
 import { MoodFace, ReactBubble, type Reactor } from "./Motion";
+import { NextArrow } from "@/components/ui/kit";
 
 const PHASE_LABEL: Record<Phase, string> = { learn: "Learn", practise: "Practise", conquer: "Conquer" };
 
@@ -79,7 +80,7 @@ export function MissionPlayer({
   if (!step) return null;
 
   return (
-    <div className="mission" data-phase={step.phase}>
+    <div className="mission" data-phase={step.phase} data-world={mission.world}>
       <header className="mission__top">
         <TactileButton tone="ghost" onClick={onExit} aria-label={exitLabel} className="mission__close">
           ✕
@@ -102,6 +103,7 @@ export function MissionPlayer({
         <footer className="mission__foot">
           <TactileButton big onClick={advance} autoFocus>
             Got it
+            <NextArrow />
           </TactileButton>
         </footer>
       )}
@@ -273,6 +275,7 @@ function Feedback({ step, correct, explain, roast, onNext }: { step: QuestionSte
       )}
       <TactileButton big tone={correct ? "mint" : "danger"} onClick={onNext} autoFocus>
         Continue
+        <NextArrow />
       </TactileButton>
     </section>
   );

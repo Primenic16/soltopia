@@ -5,6 +5,7 @@ import { useMemo, useState } from "react";
 import type { FillStep, MatchStep, OrderStep } from "@/lib/lesson/types";
 import { inOrder } from "@/lib/lesson/engine";
 import { TactileButton } from "@/components/ui";
+import { NextArrow } from "@/components/ui/kit";
 
 /** Same order every time for one step, and never already solved. */
 export function stableShuffle(n: number, seed: string): number[] {
@@ -80,6 +81,7 @@ export function MatchView({ step, answered, onAnswer }: { step: MatchStep; answe
       {!answered && (
         <TactileButton big data-sfx="none" disabled={!done} onClick={() => onAnswer(link.join(","))}>
           Check
+          <NextArrow />
         </TactileButton>
       )}
     </div>
@@ -121,6 +123,7 @@ export function OrderView({ step, answered, onAnswer }: { step: OrderStep; answe
           </div>
           <TactileButton big data-sfx="none" disabled={!done} onClick={() => onAnswer(picked.join(","))}>
             Check
+            <NextArrow />
           </TactileButton>
         </>
       )}
@@ -163,6 +166,7 @@ export function FillView({ step, answered, onAnswer }: { step: FillStep; answere
           </div>
           <TactileButton big data-sfx="none" disabled={!done} onClick={() => onAnswer(JSON.stringify(fill))}>
             Check
+            <NextArrow />
           </TactileButton>
         </>
       )}

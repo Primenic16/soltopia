@@ -6,7 +6,8 @@ import { useRouter } from "next/navigation";
 import { useCallback, useState } from "react";
 import type { Mission } from "@/lib/lesson/types";
 import type { Score } from "@/lib/lesson/engine";
-import { effectiveRoast, type Award } from "@/lib/progression";
+import { effectiveRoast, liveStreak, type Award } from "@/lib/progression";
+import { localDay } from "@/lib/progressionStore";
 import { progression } from "@/lib/progressionStore";
 import type { CampaignIndex } from "@/lib/campaign/types";
 import { computeUnlocks, missionAfter } from "@/lib/campaign/unlocks";
@@ -15,6 +16,7 @@ import { ArtSlot, Stars, Tape } from "@/components/ui";
 import { PlayShell } from "./PlayShell";
 import { MissionPlayer } from "./MissionPlayer";
 import { MoodFace, PopIn } from "./Motion";
+import { Highlight, Icon, NextArrow, StatTile } from "@/components/ui/kit";
 import { missionHref } from "./CampaignMap";
 
 type Done = { score: Score; award: Award };
@@ -53,20 +55,33 @@ export function MissionRoute({ campaign, mission }: { campaign: CampaignIndex; m
         const next = missionAfter(campaign, mission.id);
         const nextOpen = next && u.missions[next.id] !== "locked";
         return (
-          <section className="results">
-            <Tape as="h2">{mission.kind === "mastery" ? "World mastered!" : "Mission cleared!"}</Tape>
-            <div className="results__cast">
-              <PopIn className="results__sollie">
-                <ArtSlot id="sollie.levelup" alt="Sollie celebrating" />
-              </PopIn>
-              {mentorFor(world.id) && <MoodFace who={mentorFor(world.id)!} mood="proud" className="results__mentor" />}
+          <section className="results results--cleared" data-world={world.id}>
+            <div className="results__stage">
+              <Tape as="h2">
+                {mission.kind === "mastery" ? (
+                  <>
+                    World <Highlight>mastered!</Highlight>
+                  </>
+                ) : (
+                  <>
+                    Mission <Highlight>cleared!</Highlight>
+                  </>
+                )}
+              </Tape>
+              <div className="results__cast">
+                <PopIn className="results__sollie">
+                  <ArtSlot id="sollie.levelup" alt="Sollie celebrating" />
+                </PopIn>
+                {mentorFor(world.id) && <MoodFace who={mentorFor(world.id)!} mood="proud" className="results__mentor" />}
+              </div>
             </div>
             <p className="territory__eyebrow">{mission.kind === "mastery" ? "Mastery challenge" : world.title}</p>
             <h1>{mission.title}</h1>
-            <Stars n={done.score.stars} />
-            <p className="results__score">
-              {done.score.correct} of {done.score.total} right on the first try
-            </p>
+            <div className="results__stats">
+              <StatTile icon={Icon.crown} tone="sun" label="Stars" value={<Stars n={done.score.stars} />} sub={`${done.score.correct} of ${done.score.total} first try`} />
+              <StatTile icon={Icon.bolt} tone="lilac" label="XP earned" value={`+${done.award.xp}`} unit="XP" sub={`${p.xp} total`} />
+              <StatTile icon={Icon.flame} tone="mint" label="Streak" value={liveStreak(p, localDay())} unit={liveStreak(p, localDay()) === 1 ? "day" : "days"} sub="in a row" />
+            </div>
             <ul className="results__lines">
               {done.award.lines.map((l, i) => (
                 <li key={l.label} style={{ animationDelay: `${0.5 + i * 0.12}s` }}>
@@ -93,6 +108,7 @@ export function MissionRoute({ campaign, mission }: { campaign: CampaignIndex; m
               {next && nextOpen && (
                 <Link className="ui-btn ui-btn--mint ui-btn--big" href={missionHref(next.world, next.id)}>
                   Next: {next.title}
+                  <NextArrow />
                 </Link>
               )}
               <button

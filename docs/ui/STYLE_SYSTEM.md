@@ -149,6 +149,16 @@ Built for Minimal; Comic renders the same markup in its own style.
 | **Round back** | `.sx-back` / `<RoundBack>` | Round back button for onboarding steps. |
 | **Welcome** | `.welcome` (onboarding first step) | Tilted sticker card ("Welcome to Soltopia"), big Sollie, swipe pill, "practice only" note. **The welcome line is placeholder copy for ChatGPT to replace.** |
 
+### Mission player and results (round 5, Minimal)
+
+- **Big action** (`Got it`, `Check`, `Continue`, `Next: …`): black pill with a mint arrow disc (`<NextArrow />` in the button; Comic hides the disc and keeps its tactile button). Disabled = pale lilac with a white disc. Secondary actions are white pills.
+- **Top bar:** round close and sound buttons, a thick hatched progress track with a mint → lilac → purple fill and a knob, phase chip coloured by phase (Learn mint, Practise lilac, Conquer purple).
+- **Lesson and question cards:** white, 28px corners. Card art and the mentor's line sit on the world tint (`data-world` on `.mission`).
+- **Mentor reaction:** a world-tinted panel above the question, the mood face and a white bubble.
+- **Answers:** soft lilac rows with a lettered disc (A, B, C). Right = mint block with ✓, wrong = pink block with ✕.
+- **Feedback sheet:** colour block (mint or pink) with 32px top corners, Sollie big, a dark verdict pill ("Correct!" / "Not quite!"), his roast in a white bubble, the explanation on a light panel. CoinGecko source line unchanged.
+- **Results:** a lilac stage with the "Mission cleared!" sticker (one word highlighted), Sollie and the mentor big; then three stat tiles (stars with first-try count, XP earned with total, streak), the XP lines and the actions. All from the run's score and the save.
+
 Icons (`Icon` in `kit.tsx`) are flat UI glyphs on a 24-unit grid: nav icons are line icons in `currentColor`; tile icons are filled with an ink outline. They are UI, not character art.
 
 ## Home screen
