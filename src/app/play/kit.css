@@ -879,9 +879,11 @@ html:has(.play), body:has(.play) { background: #f6f3fc; }
 .trail__go::after { content: ""; position: absolute; left: 50%; top: 100%; translate: -50% 0; border: 7px solid transparent; border-top-color: var(--c-ink); }
 .trail__stop.is-current { margin-top: -8px; }
 
-.trail__mentor { position: absolute; width: 124px; pointer-events: none; filter: drop-shadow(0 8px 10px rgba(22, 33, 62, 0.18)); }
-.trail__mentor--right { right: -10px; top: 90px; }
-.trail__mentor--left { left: -10px; top: 800px; }
+.trail__mentorbox { position: absolute; width: 124px; pointer-events: none; }
+.trail__mentor { width: 100%; filter: drop-shadow(0 8px 10px rgba(22, 33, 62, 0.18)); }
+/* Painted props beside the road (World 2: Bernie's lifeguard set). Under the badges, never clickable. */
+.trail__prop { position: absolute; width: 84px; height: auto; transform: translate(-50%, -100%); pointer-events: none; user-select: none; z-index: 0; filter: drop-shadow(0 6px 8px rgba(120, 80, 20, 0.18)); }
+.trail__prop.is-flipped { transform: translate(-50%, -100%) scaleX(-1); }
 @media (max-width: 380px) { .trail__mentor { width: 104px; } .trail__mentor--right { right: -18px; } .trail__mentor--left { left: -18px; } }
 
 /* next-mission card, pinned above the nav while the road scrolls */
