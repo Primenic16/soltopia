@@ -278,18 +278,6 @@ export function PillNav({ tabs, active }: { tabs: NavTab[]; active: string }) {
 
 /* ---------- look switch: Minimal / Comic ----------
    Pure UI: the caller saves the choice (it lives in the player's profile). */
-export type UiTheme = "minimal" | "comic";
-export function ThemeToggle({ value, onChange, size }: { value: UiTheme; onChange: (t: UiTheme) => void; size?: "lg" }) {
-  return (
-    <div className={`sx-theme ${size ? "sx-theme--lg" : ""}`} role="radiogroup" aria-label="Look">
-      {(["minimal", "comic"] as const).map((v) => (
-        <button key={v} type="button" role="radio" aria-checked={value === v} onClick={() => onChange(v)}>
-          {v === "comic" ? "Comic" : "Minimal"}
-        </button>
-      ))}
-    </div>
-  );
-}
 
 /** Arrow disc at the end of a big button. Shown in Minimal only (CSS hides it in Comic). */
 export function NextArrow() {
@@ -297,5 +285,17 @@ export function NextArrow() {
     <span className="sx-next" aria-hidden>
       {Icon.arrow}
     </span>
+  );
+}
+
+/** Puts the title's last word on a highlighter stripe. */
+export function HighlightLast({ text }: { text: string }) {
+  const i = text.trimEnd().lastIndexOf(" ");
+  if (i < 0) return <Highlight>{text}</Highlight>;
+  return (
+    <>
+      {text.slice(0, i + 1)}
+      <Highlight>{text.slice(i + 1)}</Highlight>
+    </>
   );
 }

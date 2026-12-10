@@ -319,7 +319,7 @@ a.sx-hero:active { transform: translateY(var(--press)); box-shadow: var(--shadow
 @media (min-width: 900px) {
   .home {
     grid-template-columns: 1fr 1fr 340px; gap: var(--sp-6);
-    grid-template-areas: "bar bar bar" "hello hello hello" "hero hero stats" "week week rival" "worlds worlds worlds";
+    grid-template-areas: "hello hello hello" "hero hero stats" "week week rival" "worlds worlds worlds";
   }
   .home__hello { grid-area: hello; }
   .home__hi h1 { font-size: var(--fs-3xl); }
@@ -405,9 +405,6 @@ a.sx-hero:active { transform: translateY(var(--press)); box-shadow: var(--shadow
 .play[data-theme="minimal"] .sx-nav__tab:hover { color: #fff; }
 
 /* ---------- theme toggle (preview only, while the owner compares) ---------- */
-.sx-theme { display: inline-flex; gap: 2px; padding: 3px; border-radius: var(--r-pill); background: var(--c-cream); border: var(--line-thin) solid var(--c-ink); box-shadow: var(--shadow-xs); }
-.sx-theme button { border: 0; padding: 5px 12px; border-radius: var(--r-pill); background: transparent; color: var(--c-ink-soft); font: inherit; font-weight: 900; font-size: var(--fs-xs); cursor: pointer; }
-.sx-theme button[aria-checked="true"] { background: var(--c-ink); color: var(--c-cream); }
 .home__bar { display: flex; justify-content: flex-end; margin-bottom: calc(-1 * var(--sp-2)); }
 @media (min-width: 900px) { .home__bar { grid-area: bar; } }
 .play[data-theme="minimal"] .sx-go--mint { background: var(--c-mint); }
@@ -477,8 +474,6 @@ a.sx-hero:active { transform: translateY(var(--press)); box-shadow: var(--shadow
 .play[data-theme="minimal"] .stage__art { filter: drop-shadow(0 10px 14px rgba(22, 33, 62, 0.2)); }
 
 /* the wordmark keeps its comic outline in both themes (it's the logo) */
-.sx-theme--lg { padding: 4px; }
-.sx-theme--lg button { padding: 10px 22px; font-size: var(--fs-md); }
 .play[data-theme="minimal"] :is(.stats dd, .path__start, .rival__vs b, .feedback__verdict, .tape__band, .results__lines b) { font-family: var(--f-body); font-weight: 900; letter-spacing: 0; }
 
 
@@ -615,7 +610,7 @@ a.sx-act:active { transform: translateY(var(--press)); box-shadow: var(--shadow-
 /* Home layout with the new blocks */
 .home__stats { grid-template-columns: repeat(3, 1fr); gap: var(--sp-2); }
 @media (min-width: 900px) {
-  .home { grid-template-areas: "bar bar bar" "hello hello hello" "hero hero stats" "week week island" "week week rival" "worlds worlds worlds"; }
+  .home { grid-template-areas: "hello hello hello" "hero hero stats" "week week island" "week week rival" "worlds worlds worlds"; }
   .home__island { grid-area: island; }
   .home__stats { grid-template-columns: 1fr; gap: var(--sp-3); }
   .home__acts { grid-template-columns: repeat(3, 1fr); }
@@ -806,3 +801,12 @@ a.sx-act:active { transform: translateY(var(--press)); box-shadow: var(--shadow-
 .play[data-theme="minimal"] .placement .linkish { font-weight: 800; color: var(--c-ink-soft); }
 .play[data-theme="minimal"] .placement .rival__facts { padding: 16px 18px; border-radius: 24px; background: #fff; box-shadow: var(--shadow-sm); }
 .placement .results__stats .sx-stat__num { font-size: clamp(1.5rem, 6.5vw, 2.4rem); }
+
+/* ===== Minimal only, clean background (owner, 2026-12-10: "full non-comic", "with clean background") =====
+   One flat page colour everywhere; world screens get a light tint of the world's colour at the top.
+   No island backdrop, no scene behind the path, no textures. Cards and characters carry the colour. */
+html:has(.play), body:has(.play) { background: #f6f3fc; }
+.play[data-theme="minimal"] { min-height: 100dvh; background: var(--c-bg-app); }
+.play[data-theme="minimal"].play--world { background: linear-gradient(180deg, color-mix(in srgb, var(--w-soft, var(--c-accent-soft)) 75%, var(--c-bg-app)) 0, var(--c-bg-app) 560px) var(--c-bg-app); }
+/* the world stage as one rounded "moment" card */
+.play[data-theme="minimal"] .stage--card { margin: 0; border-radius: 28px; }

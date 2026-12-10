@@ -7,7 +7,7 @@ import { progression, rivalDay, today } from "@/lib/progressionStore";
 import { homeData, type WorldCard } from "@/lib/home";
 import { mentorFor } from "@/content/mentors";
 import { asset } from "@/content/assets";
-import { ActivityCard, Bar, BarChart, Card, Chip, FaceStack, GoButton, HeroCard, Highlight, Icon, Slider, StatTile, ThemeToggle } from "@/components/ui/kit";
+import { ActivityCard, Bar, BarChart, Card, Chip, FaceStack, GoButton, HeroCard, HighlightLast, Icon, Slider, StatTile } from "@/components/ui/kit";
 import { missionHref } from "./CampaignMap";
 import { PlayShell } from "./PlayShell";
 
@@ -35,9 +35,6 @@ function Home({ p, campaign }: { p: ProgressionState; campaign: CampaignIndex })
 
   return (
     <div className="home">
-      <div className="home__bar">
-        <ThemeToggle value={p.profile.theme} onChange={(theme) => progression.setProfile({ theme })} />
-      </div>
       <header className="home__hello">
         <span className="home__sollie">
           <img src={asset("sollie.idle").file} alt="Sollie" />
@@ -138,17 +135,6 @@ function Continue({ h }: { h: ReturnType<typeof homeData> }) {
   );
 }
 
-/** Puts the title's last word on a highlighter stripe. */
-function HighlightLast({ text }: { text: string }) {
-  const i = text.trimEnd().lastIndexOf(" ");
-  if (i < 0) return <Highlight>{text}</Highlight>;
-  return (
-    <>
-      {text.slice(0, i + 1)}
-      <Highlight>{text.slice(i + 1)}</Highlight>
-    </>
-  );
-}
 
 function WorldTile({ w }: { w: WorldCard }) {
   const mentor = mentorFor(w.world.id);

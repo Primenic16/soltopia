@@ -9,18 +9,22 @@ import { progression, rivalDay, today, useProgression } from "@/lib/progressionS
 import type { CampaignIndex } from "@/lib/campaign/types";
 import { ArtSlot, StatPill, TactileButton, Logo } from "@/components/ui";
 import { installSounds } from "@/lib/sound";
-import { IslandBackdrop, type WorldBackdrop } from "./IslandBackdrop";
 import { Highlight, Icon, PillNav, RoundBack, SwipeButton, type NavTab } from "@/components/ui/kit";
 
 export type Tab = "home" | "adventure" | "rival" | "sollie";
 
+/** The one look (owner, 2026-12-10: "go full non-comic"). Comic is archived in docs/legacy/comic_theme. */
+const THEME = "minimal";
+
 /**
  * "twilight" for menus and competitive modes, "day" for adventure missions.
  * Pass `tab` to show the main game navigation (left out inside missions).
+ * `worldId` gives the page a light tint of that world's colour (flat background, no scene).
  */
-export function PlayShell({ tone, tab, world, calm, children }: { tone: "twilight" | "day"; tab?: Tab; world?: WorldBackdrop; calm?: boolean; children: (p: ProgressionState) => ReactNode }) {
+export function PlayShell({ tone, tab, worldId, calm, children }: { tone: "twilight" | "day"; tab?: Tab; worldId?: string; calm?: boolean; children: (p: ProgressionState) => ReactNode }) {
   const p = useProgression();
-  const theme = p.profile.theme;
+  const theme = THEME;
+  const tint = worldId ? { "data-world": worldId } : {};
   const [hydrated, setHydrated] = useState(false);
   useEffect(() => {
     installSounds();
@@ -28,21 +32,17 @@ export function PlayShell({ tone, tab, world, calm, children }: { tone: "twiligh
   }, []);
   if (!hydrated)
     return (
-      <div className={`play play--${tone}`} data-theme={theme} aria-busy="true">
-        <IslandBackdrop tone={tone} />
-      </div>
+      <div className={`play play--${tone}`} data-theme={theme} aria-busy="true" />
     );
-  if (!p.profile.onboarded) return <Onboarding theme={theme} />;
+  if (!p.profile.onboarded) return <Onboarding />;
   if (!tab)
     return (
-      <div className={`play play--${tone}`} data-theme={theme}>
-        <IslandBackdrop tone={tone} world={world} />
+      <div className={`play play--${tone}${worldId ? " play--world" : ""}`} data-theme={theme} {...tint}>
         {children(p)}
       </div>
     );
   return (
-    <div className={`play play--${tone} play--pill ${calm ? "play--calm" : ""}`} data-theme={theme}>
-      <IslandBackdrop tone={tone} world={world} />
+    <div className={`play play--${tone} play--pill ${calm ? "play--calm" : ""}${worldId ? " play--world" : ""}`} data-theme={theme} {...tint}>
       <PillNav tabs={pillTabs(p)} active={tab} />
       <div className="play__main">{children(p)}</div>
     </div>
@@ -96,7 +96,8 @@ export function Hud({ p, campaign, back }: { p: ProgressionState; campaign: Camp
   );
 }
 
-function Onboarding({ theme }: { theme: ProgressionState["profile"]["theme"] }) {
+function Onboarding() {
+  const theme = THEME;
   const [trap, setTrap] = useState<string | null>(null);
   const [name, setName] = useState("");
   const [goal, setGoal] = useState<string | null>(null);
@@ -133,7 +134,6 @@ function Onboarding({ theme }: { theme: ProgressionState["profile"]["theme"] }) 
   if (welcome)
     return (
       <div className="play play--twilight" data-theme={theme}>
-        <IslandBackdrop tone="twilight" />
         <section className="welcome" aria-label="Welcome">
           <div className="welcome__card">
             <h1>
@@ -153,7 +153,6 @@ function Onboarding({ theme }: { theme: ProgressionState["profile"]["theme"] }) 
     );
   return (
     <div className="play play--twilight" data-theme={theme}>
-      <IslandBackdrop tone="twilight" />
       <section className="onboard" aria-label="Set up your player">
         <div className="onboard__dots" aria-label={`Step ${step + 1} of ${STEPS}`}>
           {Array.from({ length: STEPS }, (_, i) => (

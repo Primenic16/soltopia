@@ -1,7 +1,7 @@
 // Home screen data: the per-day mission log, the week view and the world summaries. Run: npm test
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { applyMissionResult, applyPlacement, backfillMissionDays, DEFAULT_THEME, emptyProgression, migrate, missionWeek } from "../src/lib/progression.ts";
+import { applyMissionResult, applyPlacement, backfillMissionDays, emptyProgression, migrate, missionWeek } from "../src/lib/progression.ts";
 import { homeData } from "../src/lib/home.ts";
 import type { CampaignIndex, MissionSummary } from "../src/lib/campaign/types.ts";
 
@@ -64,12 +64,16 @@ test("home data: progress, next mission and world states from the save only", ()
   assert.equal(all.next, null);
 });
 
-test("the look is a saved setting: Minimal by default, Comic kept, junk repaired", () => {
-  assert.equal(DEFAULT_THEME, "minimal");
-  assert.equal(emptyProgression().profile.theme, "minimal");
-  const old = JSON.parse(JSON.stringify(emptyProgression()));
-  delete old.profile.theme;
-  assert.equal(migrate(old).profile.theme, "minimal");
-  assert.equal(migrate({ ...old, profile: { ...old.profile, theme: "comic" } }).profile.theme, "comic");
-  assert.equal(migrate({ ...old, profile: { ...old.profile, theme: "neon" } }).profile.theme, "minimal");
+test("Comic was dropped: an old save with a theme still loads, and the setting is gone", () => {
+  const fresh = emptyProgression();
+  assert.equal("theme" in fresh.profile, false);
+  const old = JSON.parse(JSON.stringify(fresh));
+  old.profile.name = "Alex";
+  old.profile.onboarded = true;
+  old.profile.theme = "comic";
+  const m = migrate(old);
+  assert.equal("theme" in m.profile, false);
+  assert.equal(m.profile.name, "Alex");
+  assert.equal(m.profile.onboarded, true);
+  assert.equal("theme" in migrate({ ...old, profile: { ...old.profile, theme: "minimal" } }).profile, false);
 });

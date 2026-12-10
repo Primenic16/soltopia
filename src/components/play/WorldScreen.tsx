@@ -17,10 +17,8 @@ import { Icon, NextArrow } from "@/components/ui/kit";
 
 export function WorldScreen({ campaign, worldId }: { campaign: CampaignIndex; worldId: string }) {
   const w = campaign.worlds.find((x) => x.id === worldId)!;
-  const stage = STAGES[w.id];
-  const sceneFile = stage ? asset(stage.scene).file : undefined;
   return (
-    <PlayShell tone="twilight" tab="adventure" world={stage && sceneFile ? { scene: sceneFile, wash: stage.wash } : undefined}>
+    <PlayShell tone="twilight" tab="adventure" worldId={w.id}>
       {(p) => {
         const u = computeUnlocks(campaign, p);
         if (u.worlds[w.id] !== "open" && u.worlds[w.id] !== "complete") {

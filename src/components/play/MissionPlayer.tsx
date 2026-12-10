@@ -12,7 +12,7 @@ import { FillView, MatchView, OrderView } from "@/components/play/Exercises";
 import { ArtSlot, ProgressBar, SoundToggle, TactileButton, Tape } from "@/components/ui";
 import { play } from "@/lib/sound";
 import { MoodFace, ReactBubble, type Reactor } from "./Motion";
-import { NextArrow } from "@/components/ui/kit";
+import { HighlightLast, NextArrow } from "@/components/ui/kit";
 
 const PHASE_LABEL: Record<Phase, string> = { learn: "Learn", practise: "Practise", conquer: "Conquer" };
 
@@ -119,7 +119,9 @@ function CardView({ step, mentor }: { step: Extract<Step, { kind: "card" }>; men
       ) : (
         step.art && <ArtSlot id={step.art} className="card__art" />
       )}
-      <h1 className="card__title">{step.title}</h1>
+      <h1 className="card__title">
+        <HighlightLast text={step.title} />
+      </h1>
       <p className="card__text">{step.body}</p>
       {step.links && (
         <ul className="card__links">

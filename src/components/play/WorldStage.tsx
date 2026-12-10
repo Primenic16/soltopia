@@ -7,6 +7,9 @@ import { asset } from "@/content/assets";
 import type { Mentor } from "@/content/mentors";
 import type { Stage } from "@/content/stages";
 
+/** Owner to pick (2026-12-10): the world stage as a rounded card (true) or full-bleed on phones (false). */
+const STAGE_AS_CARD = true;
+
 export function WorldStage({ stage, mentor, eyebrow, title }: { stage: Stage; mentor: Mentor; eyebrow: string; title: string }) {
   const [i, setI] = useState(0);
   const reduce = useReducedMotion();
@@ -27,7 +30,7 @@ export function WorldStage({ stage, mentor, eyebrow, title }: { stage: Stage; me
   const mask = art.file ? { WebkitMaskImage: `url(${art.file})`, maskImage: `url(${art.file})` } : {};
 
   return (
-    <section className={`stage stage--light-${stage.light}`} style={vars} aria-label={`${title}, ${mentor.name}'s world`}>
+    <section className={`stage stage--light-${stage.light}${STAGE_AS_CARD ? " stage--card" : ""}`} style={vars} aria-label={`${title}, ${mentor.name}'s world`}>
       {/* The scene sits slightly out of focus behind the mentor, so they read first. */}
       <div className="stage__scene" style={backdrop} aria-hidden />
       <div className="stage__title">
