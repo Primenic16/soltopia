@@ -16,6 +16,7 @@ Locked by the owner, 2026-12-10: "keep flat Bernie for the game. lock in new cha
 | `kim.png` | Kim, architect, World 4 | clumsy | tripping, blueprints flying |
 | `paul.png` | Paul, chess master, World 5 | proud | victory walk facing left, gold king raised |
 | `ravi.png` | Ravi, on-chain explorer, World 6 | shades on, mysterious tech guy | crouched front-on, phone glow. Hair specks of v2 fixed |
+| `dario.png` | Dario, the rival (player picks him or Nathalie) | cocky, same personality and flirt system as Nathalie | swagger walk, two-finger salute; cream long-sleeved island shirt rolled up on the forearms, charcoal vest, mint-strap watch on his LEFT wrist |
 | `nathalie.png` | Nathalie, the rival | taunting | leaning in, beckoning; hand redrawn from the owner's reference photo (thumb out to the side) |
 | `sollie.png` | Sollie the dodo, mascot | (kept) | |
 | `arnold.png` | Arnold the Gekko | (kept) | shoulder fix, v1 in `raw/` |
@@ -35,11 +36,12 @@ The five moments `/play` uses (`src/content/mentors.ts`): **hello, think, cheer,
 | Paul | grand invite to a game | studies a knight, chin on fist | flips the gold king | pinches his nose, fallen king | arms crossed, looks down his nose | LOCKED 2026-12-10 |
 | Ravi | two-finger salute off his shades | phone glow, data in his lenses | rare grin, fist bump | red warning on his phone, 'nah' | hood up, arms crossed, glint | LOCKED 2026-12-10 (shades always on) |
 | Nathalie | mocking bye-bye wave | scheming, twirls hair | haughty 'ohoho' laugh | tongue out, points at you | hair flip, chin up | DRAFT: taunting set = flirt level 0 |
+| Dario | smug lazy wave | bored eye-roll, arms crossed | sarcastic slow clap | 'too easy' shrug | lean-in smirk, straightens collar | LOCKED 2026-12-10: taunting set = flirt level 0, half-body like Nathalie (full-body versions in `moods/raw/dario_full_body/`); side by side in `dario_nathalie_level0.jpg` |
 | Nathalie (warmer) | playful wink | impressed, chin on hand | blushing smile | blown kiss | promise: gift behind her back, beckons | DRAFT: levels 1-3, see `nathalie_conversion_sheet.jpg` and `src/content/nathalieFlirt.ts` |
 
 ## Files and tools
 
 - `*.png` and `moods/*.png` = transparent cut-outs, 2048 px tall. `raw/`, `moods/raw/` = images as generated on a flat key (green, blue or magenta).
 - `hd/` and `hd_raw/` (4x masters, about 5000 px) are not committed: rebuild them with Real-ESRGAN (`realesrgan-x4plus-anime`) on `raw/`, then `python3 tools/cut_character.py <name> [moods]`.
-- Key choice: green for purple-heavy characters, blue for characters with green and purple (Ravi, Nathalie), magenta only for green characters.
+- Key choice: green for purple-heavy characters, blue for characters with green and purple (Ravi, Nathalie, Dario), magenta only for green characters.
 - `lineup.jpg` = the whole cast side by side.
