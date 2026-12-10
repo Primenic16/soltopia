@@ -191,7 +191,7 @@ Owner rule (2026-12-10): **every picture is pushed to 4K before it is locked.**
 - **Characters and props:**
   - upscale 4x;
   - cut out with `tools/cut_character.py` to 2048 px masters;
-  - game files are 1440 px tall webp (door 1800); faces are 512 px.
+  - game files are 1440 px tall webp (door 1800); faces are 512 px, showing the whole head.
 - **Check every cut-out on a dark background** for trapped key colour (closed gaps between shapes) before using it.
 
 ## 5. Mission paths (UI)
