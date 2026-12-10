@@ -1,8 +1,6 @@
-import { HomeScreen } from "@/components/play/HomeScreen";
-import { loadCampaign } from "@/lib/campaign/load";
+import { redirect } from "next/navigation";
 
-export const metadata = { title: "Home" };
-
-export default async function HomePage() {
-  return <HomeScreen campaign={await loadCampaign()} />;
+// Home moved to /play when it became the landing screen; old links still work.
+export default function OldHomePage() {
+  redirect("/play");
 }

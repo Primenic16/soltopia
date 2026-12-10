@@ -3,7 +3,7 @@
 // Layout follows the owner's learning-dashboard reference, drawn in our sticker style.
 import type { CampaignIndex } from "@/lib/campaign/types";
 import { DAILY_GOAL_XP, liveStreak, missionWeek, rivalTally, xpToday, type ProgressionState } from "@/lib/progression";
-import { rivalDay, today } from "@/lib/progressionStore";
+import { progression, rivalDay, today } from "@/lib/progressionStore";
 import { homeData, type WorldCard } from "@/lib/home";
 import { mentorFor } from "@/content/mentors";
 import { asset } from "@/content/assets";
@@ -17,7 +17,7 @@ const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? o
 
 export function HomeScreen({ campaign }: { campaign: CampaignIndex }) {
   return (
-    <PlayShell tone="twilight" tab="home" nav="pill" calm>
+    <PlayShell tone="twilight" tab="home" calm>
       {(p) => <Home p={p} campaign={campaign} />}
     </PlayShell>
   );
@@ -36,7 +36,7 @@ function Home({ p, campaign }: { p: ProgressionState; campaign: CampaignIndex })
   return (
     <div className="home">
       <div className="home__bar">
-        <ThemeToggle />
+        <ThemeToggle value={p.profile.theme} onChange={(theme) => progression.setProfile({ theme })} />
       </div>
       <header className="home__hello">
         <span className="home__sollie">
@@ -61,7 +61,7 @@ function Home({ p, campaign }: { p: ProgressionState; campaign: CampaignIndex })
       </div>
 
       <div className="home__stats">
-        <StatTile icon={Icon.bolt} label="Total XP" value={p.xp} sub={`${xpToday(p, day)} / ${goal} today`} />
+        <StatTile icon={Icon.bolt} label="Total XP" value={p.xp} sub={xpToday(p, day) >= goal ? `Daily goal ${goal} XP ✓ (${xpToday(p, day)} today)` : `${xpToday(p, day)} of ${goal} XP daily goal`} />
         <StatTile icon={Icon.flame} tone="sun" label="Day streak" value={streak} sub={streak ? "days in a row" : "Play to start one"} />
       </div>
 

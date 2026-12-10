@@ -1,7 +1,7 @@
 // Home screen data: the per-day mission log, the week view and the world summaries. Run: npm test
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { applyMissionResult, applyPlacement, backfillMissionDays, emptyProgression, migrate, missionWeek } from "../src/lib/progression.ts";
+import { applyMissionResult, applyPlacement, backfillMissionDays, DEFAULT_THEME, emptyProgression, migrate, missionWeek } from "../src/lib/progression.ts";
 import { homeData } from "../src/lib/home.ts";
 import type { CampaignIndex, MissionSummary } from "../src/lib/campaign/types.ts";
 
@@ -62,4 +62,14 @@ test("home data: progress, next mission and world states from the save only", ()
 
   const all = homeData(campaign, done(undefined, ["a-1", "a-2", "a-3", "a-m", "b-1", "b-2", "b-m"]));
   assert.equal(all.next, null);
+});
+
+test("the look is a saved setting: Minimal by default, Comic kept, junk repaired", () => {
+  assert.equal(DEFAULT_THEME, "minimal");
+  assert.equal(emptyProgression().profile.theme, "minimal");
+  const old = JSON.parse(JSON.stringify(emptyProgression()));
+  delete old.profile.theme;
+  assert.equal(migrate(old).profile.theme, "minimal");
+  assert.equal(migrate({ ...old, profile: { ...old.profile, theme: "comic" } }).profile.theme, "comic");
+  assert.equal(migrate({ ...old, profile: { ...old.profile, theme: "neon" } }).profile.theme, "minimal");
 });

@@ -10,11 +10,17 @@ The **layout, spacing, hierarchy and calm** of the owner's learning-dashboard re
 What we take from the reference: a greeting header, one hero card with art breaking out of it, big-number stat tiles with a coloured corner, a weekly bar chart, cards with chips and face stacks, a floating dark pill nav, lots of air.
 What we don't take: soft shadows, no outlines, pastel blur, gradients.
 
-## Two themes: Comic and Minimal
+## Two themes: Minimal and Comic (a player setting)
 
-The owner asked to compare two looks on the real screen (2026-12-10). It's **one component set with two themes**, switched by `data-theme` on `.play`. There are no copies of any screen. Home has a small **Comic / Minimal** switch at the top (saved on this device), and PlayShell applies the choice to every screen that uses the pill nav. Comparison boards: `~/Downloads/soltopia_visual/56_home_comic_vs_minimal_phone.png` and `57_..._desktop.png`.
+The owner kept **both looks as a player setting** (2026-12-10). It's **one component set with two themes**, switched by `data-theme` on `.play`. There are no copies of any screen.
 
-| | Comic (default) | Minimal (`data-theme="minimal"`) |
+- **Saved in the player's save:** `profile.theme: "minimal" | "comic"` (`src/lib/progression.ts`). Old saves and unknown values migrate to the default; `tests/home.test.ts` covers it.
+- **Default: Minimal.** This was the main session's recommendation; the owner hasn't overruled it. To flip it, change `DEFAULT_THEME` in `progression.ts`.
+- **Switch in two places:** My Sollie → "Look" and the small switch at the top of Home. Both write the saved setting.
+- **Every `/play` screen follows it:** PlayShell puts `data-theme` on `.play` for Home, map, world screens, missions, skip tests, rival, My Sollie and onboarding.
+- Boards: `~/Downloads/soltopia_visual/58_*` to `63_*` (Home, a world screen and My Sollie, phone and desktop).
+
+| | Comic (`data-theme="comic"`) | Minimal (`data-theme="minimal"`, default) |
 |---|---|---|
 | Outlines | 2–4px ink on everything | None (`--line*` = 0) |
 | Shadows | Solid ink slab straight down | Soft, blurred, navy at low opacity |
@@ -28,7 +34,17 @@ The owner asked to compare two looks on the real screen (2026-12-10). It's **one
 
 World colours, layout, spacing, data and characters are the same in both. Themes only swap **role tokens** (`--f-head`, `--fw-head`, `--ls-head`, `--progress`, `--chart-bar`, `--chart-today`, `--nav-active`, `--c-well`, the `--shadow-*`, `--go-shadow`, `--art-filter` and line tokens), plus a short list of overrides at the end of `kit.css`. When the owner picks one, the other can be removed in one place.
 
-The rest of this document describes Comic, the default. For Minimal, read the table above over it.
+The rest of this document describes Comic, where the kit started. For Minimal, read the table above over it.
+
+**Older screens in Minimal.** Map, world path, missions, rival and My Sollie aren't built from the kit yet. A block at the end of `kit.css` flattens them: no ink outlines, soft shadows, blue tactile buttons with their own darker edge, blue and yellow path nodes, a flat page instead of the island backdrop (world screens keep their faint scene wash), and Nunito Sans for headings.
+
+**Not themed yet (still comic in both looks):**
+- The SOLTOPIA wordmark. It's the logo, so this is on purpose.
+- Arnold's chart and data-table colours, and the candle-tap chart.
+- The onboarding roast meter's gradient bar and the impossible-question roast bubble.
+- The Daily Rival run screen internals beyond the shared cards, buttons and choices.
+- HUD stat icons and achievement badges: they're still art placeholders.
+- The world stage's cast shadow and cel shade (the mentor stays shaded to match the painted scene).
 
 ## Rules
 

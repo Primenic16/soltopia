@@ -403,8 +403,76 @@ a.sx-hero:active { transform: translateY(var(--press)); box-shadow: var(--shadow
 /* ---------- theme toggle (preview only, while the owner compares) ---------- */
 .sx-theme { display: inline-flex; gap: 2px; padding: 3px; border-radius: var(--r-pill); background: var(--c-cream); border: var(--line-thin) solid var(--c-ink); box-shadow: var(--shadow-xs); }
 .sx-theme button { border: 0; padding: 5px 12px; border-radius: var(--r-pill); background: transparent; color: var(--c-ink-soft); font: inherit; font-weight: 900; font-size: var(--fs-xs); cursor: pointer; }
-.sx-theme button[aria-pressed="true"] { background: var(--c-ink); color: var(--c-cream); }
+.sx-theme button[aria-checked="true"] { background: var(--c-ink); color: var(--c-cream); }
 .home__bar { display: flex; justify-content: flex-end; margin-bottom: calc(-1 * var(--sp-2)); }
 @media (min-width: 900px) { .home__bar { grid-area: bar; } }
 .play[data-theme="minimal"] .sx-go--mint { background: var(--c-sun); }
 .play[data-theme="minimal"] .sx-nav__tab.is-active { color: var(--c-ink); }
+
+/* =====================================================================
+   Minimal theme over the older /play screens (play.css). They are not
+   built from the kit yet, so this flattens their sticker look in place:
+   no ink outlines, soft shadows, tactile buttons keep a coloured edge.
+   ===================================================================== */
+.play[data-theme="minimal"] .island:not(.island--world) { background: var(--c-bg-app); }
+.play[data-theme="minimal"] .island:not(.island--world) > * { display: none; }
+
+.play[data-theme="minimal"] :is(.lesson-card, .question, .skip, .rival__card, .panel, .settings, .missions--worlds .mission-node, .results__lines li, .results__fragment, .rival__vs > div, .rival__facts, .rival__done, .datatable, .chart, .onboard__trap, .roast-meter) {
+  background: #fff; border: 0; border-radius: var(--r-lg); box-shadow: var(--shadow);
+}
+.play[data-theme="minimal"] .skip--done, .play[data-theme="minimal"] .rival__done { background: var(--c-mint-soft); }
+.play[data-theme="minimal"] .missions--worlds .mission-node.is-open { box-shadow: 0 0 0 2px var(--c-blue), var(--shadow); }
+
+/* answer tiles */
+.play[data-theme="minimal"] :is(.choice, .tile, .chip) { background: #fff; border: 2px solid #e3e8f2; box-shadow: 0 3px 0 #e3e8f2; }
+.play[data-theme="minimal"] :is(.choice, .tile, .chip):active:not(:disabled) { box-shadow: 0 1px 0 #e3e8f2; }
+.play[data-theme="minimal"] :is(.choice, .tile).is-selected { background: var(--c-blue-soft); border-color: var(--c-blue); box-shadow: 0 3px 0 var(--c-blue); }
+.play[data-theme="minimal"] .choice.is-right { background: var(--c-mint-soft); border-color: #0fbf76; box-shadow: 0 3px 0 #0fbf76; }
+.play[data-theme="minimal"] .choice.is-wrong { background: var(--c-coral-soft); border-color: var(--c-coral); box-shadow: 0 3px 0 var(--c-coral); }
+.play[data-theme="minimal"] .tile.pair-a { background: var(--c-blue-soft); border-color: var(--c-blue); box-shadow: 0 3px 0 var(--c-blue); }
+.play[data-theme="minimal"] .tile.pair-b { background: var(--c-mint-soft); border-color: #0fbf76; box-shadow: 0 3px 0 #0fbf76; }
+
+/* buttons: tactile edge in their own darker colour, no ink */
+.play[data-theme="minimal"] .ui-btn { border: 0; box-shadow: 0 4px 0 var(--side); font-family: var(--f-body); font-weight: 900; letter-spacing: 0; }
+.play[data-theme="minimal"] .ui-btn:active:not(:disabled) { box-shadow: 0 1px 0 var(--side); }
+.play[data-theme="minimal"] .ui-btn--ghost, .play[data-theme="minimal"] .ui-btn--secondary { --face: #fff; --side: #dfe4ee; --text: var(--c-ink); }
+.play[data-theme="minimal"] .ui-btn--dark { --face: var(--c-ink); --side: #0b1226; }
+.play[data-theme="minimal"] .ui-btn--primary, .play[data-theme="minimal"] .ui-btn:not([class*="ui-btn--"]) { --face: var(--c-blue); --side: #1d4fd1; }
+
+/* pills, bars, labels, bubbles */
+.play[data-theme="minimal"] .ui-pill { background: #fff; border: 0; box-shadow: var(--shadow-sm); }
+.play[data-theme="minimal"] .ui-progress { background: var(--c-well); border: 0; }
+.play[data-theme="minimal"] .ui-progress__fill { background: var(--c-blue); box-shadow: none; }
+.play[data-theme="minimal"] .mission__phase { border: 0; box-shadow: none; background: var(--c-well); }
+.play[data-theme="minimal"] .arnold__bubble, .play[data-theme="minimal"] .react-bubble__say, .play[data-theme="minimal"] .companion__bubble { border: 0; box-shadow: var(--shadow); background: #fff; }
+.play[data-theme="minimal"] .react-bubble__say::before, .play[data-theme="minimal"] .arnold__bubble::before { display: none; }
+.play[data-theme="minimal"] .react-bubble__say::after { border-right-color: #fff; }
+.play[data-theme="minimal"] .feedback { border: 0; box-shadow: 0 -8px 26px rgba(22, 33, 62, 0.12); }
+.play[data-theme="minimal"] .segmented { background: var(--c-well); }
+.play[data-theme="minimal"] .segmented button.is-on { background: var(--c-ink); color: #fff; box-shadow: none; }
+.play[data-theme="minimal"] .tape__band { border: 0; box-shadow: var(--shadow-sm); }
+.play[data-theme="minimal"] .tape__burst i { background: var(--c-ink); }
+.play[data-theme="minimal"] .companion__greet { font-family: var(--f-body); font-weight: 900; }
+
+/* mission path */
+.play[data-theme="minimal"] .path__node { border: 0; background: var(--c-blue); box-shadow: 0 6px 0 #1d4fd1; font-family: var(--f-body); font-weight: 900; }
+.play[data-theme="minimal"] .path__node:active { box-shadow: 0 2px 0 #1d4fd1; }
+.play[data-theme="minimal"] .path__stop.is-done .path__node { background: var(--c-sun); color: var(--c-ink); box-shadow: 0 6px 0 #d9a900; }
+.play[data-theme="minimal"] .path__stop.is-locked .path__node { background: var(--c-locked); color: #8a93ab; box-shadow: 0 6px 0 #cdd3e0; }
+.play[data-theme="minimal"] .path__stop.is-current .path__node { outline-color: rgba(47, 107, 255, 0.3); }
+.play[data-theme="minimal"] .path__stop.is-mastery .path__node { background: var(--c-sun); color: var(--c-ink); box-shadow: 0 6px 0 #d9a900; }
+.play[data-theme="minimal"] .path__label, .play[data-theme="minimal"] .path__start { border: 0; box-shadow: var(--shadow-sm); background: #fff; }
+.play[data-theme="minimal"] .path__start--right::after, .play[data-theme="minimal"] .path__start--left::after { display: none; }
+
+/* world stage: the scene stays, the stickers go flat */
+.play[data-theme="minimal"] .stage { border: 0; box-shadow: var(--shadow-lg); }
+.play[data-theme="minimal"] .stage__title, .play[data-theme="minimal"] .stage__bubble { border: 0; background: #fff; box-shadow: var(--shadow); transform: none; }
+.play[data-theme="minimal"] .stage__title h1 { color: var(--c-ink); }
+.play[data-theme="minimal"] .stage__bubble::before { border-bottom-color: #fff; }
+@media (min-width: 900px) { .play[data-theme="minimal"] .stage__bubble::before { border-bottom-color: transparent; border-right-color: #fff; } }
+.play[data-theme="minimal"] .stage__art { filter: drop-shadow(0 10px 14px rgba(22, 33, 62, 0.2)); }
+
+/* the wordmark keeps its comic outline in both themes (it's the logo) */
+.sx-theme--lg { padding: 4px; }
+.sx-theme--lg button { padding: 10px 22px; font-size: var(--fs-md); }
+.play[data-theme="minimal"] :is(.stats dd, .path__start, .rival__vs b, .feedback__verdict, .tape__band, .results__lines b) { font-family: var(--f-body); font-weight: 900; letter-spacing: 0; }

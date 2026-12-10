@@ -36,6 +36,8 @@ export type Profile = {
   /** Said they are 18 or older at onboarding. Savage roasts need this; null = not asked yet. */
   adult: boolean | null;
   dailyGoal: DailyGoal;
+  /** The UI look the player picked (owner, 2026-12-10: both kept as a setting). */
+  theme: UiTheme;
   onboarded: boolean;
   createdAt: string | null;
 };
@@ -77,6 +79,10 @@ export const PLACEMENT_PASS = 0.8;
 
 export type RoastLevel = "gentle" | "cheeky" | "savage";
 
+/** Two looks of the same UI: "minimal" (flat, the default) and "comic" (ink outlines, sticker style). */
+export type UiTheme = "minimal" | "comic";
+export const DEFAULT_THEME: UiTheme = "minimal";
+
 /** The roast level Sollie actually uses: savage only for players who said they are 18+. */
 export function effectiveRoast(profile: { roast: RoastLevel; adult: boolean | null }): RoastLevel {
   return profile.roast === "savage" && profile.adult !== true ? "cheeky" : profile.roast;
@@ -105,7 +111,7 @@ export function emptyProgression(): ProgressionState {
     proofs: {},
     placement: {},
     missionDays: {},
-    profile: { name: null, goal: null, level: null, roast: "cheeky", adult: null, dailyGoal: "regular", onboarded: false, createdAt: null },
+    profile: { name: null, goal: null, level: null, roast: "cheeky", adult: null, dailyGoal: "regular", theme: DEFAULT_THEME, onboarded: false, createdAt: null },
   };
 }
 
@@ -257,7 +263,7 @@ export function migrate(raw: unknown): ProgressionState {
     proofs: r.proofs ?? {},
     placement: r.placement ?? {},
     missionDays: r.missionDays && typeof r.missionDays === "object" ? r.missionDays : backfillMissionDays(r.missions ?? {}),
-    profile: { ...base.profile, ...(r.profile ?? {}) },
+    profile: { ...base.profile, ...(r.profile ?? {}), theme: r.profile?.theme === "comic" || r.profile?.theme === "minimal" ? r.profile.theme : DEFAULT_THEME },
     version: PROGRESSION_VERSION,
   };
 }

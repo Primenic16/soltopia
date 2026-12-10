@@ -2,7 +2,7 @@
 // Soltopia UI kit components. Styles: src/app/play/kit.css. Rules: docs/ui/STYLE_SYSTEM.md.
 // Every screen builds from these; none restyles them locally.
 import Link from "next/link";
-import { useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 
 /* ---------- icons: flat, ink-outlined, one 24-unit grid ---------- */
 const INK = "#1c1030";
@@ -167,47 +167,14 @@ export function PillNav({ tabs, active }: { tabs: NavTab[]; active: string }) {
   );
 }
 
-/* ---------- UI theme: "comic" (default) or "minimal" ----------
-   Same components, two looks (kit.css, data-theme on .play). The choice is a per-device
-   preference while the owner compares them; storage failing just means comic. */
-export type UiTheme = "comic" | "minimal";
-const THEME_KEY = "soltopia.uiTheme";
-const themeListeners = new Set<() => void>();
-function readTheme(): UiTheme {
-  try {
-    return localStorage.getItem(THEME_KEY) === "minimal" ? "minimal" : "comic";
-  } catch {
-    return "comic";
-  }
-}
-export function setUiTheme(t: UiTheme) {
-  try {
-    localStorage.setItem(THEME_KEY, t);
-  } catch {
-    /* storage blocked: the switch still works until reload */
-  }
-  current = t;
-  themeListeners.forEach((l) => l());
-}
-let current: UiTheme | null = null;
-export function useUiTheme(): UiTheme {
-  return useSyncExternalStore(
-    (cb) => {
-      themeListeners.add(cb);
-      return () => themeListeners.delete(cb);
-    },
-    () => (current ??= readTheme()),
-    () => "comic",
-  );
-}
-
-/** Small Comic / Minimal switch, so the two looks can be compared live. */
-export function ThemeToggle() {
-  const t = useUiTheme();
+/* ---------- look switch: Minimal / Comic ----------
+   Pure UI: the caller saves the choice (it lives in the player's profile). */
+export type UiTheme = "minimal" | "comic";
+export function ThemeToggle({ value, onChange, size }: { value: UiTheme; onChange: (t: UiTheme) => void; size?: "lg" }) {
   return (
-    <div className="sx-theme" role="group" aria-label="Look">
-      {(["comic", "minimal"] as const).map((v) => (
-        <button key={v} type="button" aria-pressed={t === v} onClick={() => setUiTheme(v)}>
+    <div className={`sx-theme ${size ? "sx-theme--lg" : ""}`} role="radiogroup" aria-label="Look">
+      {(["minimal", "comic"] as const).map((v) => (
+        <button key={v} type="button" role="radio" aria-checked={value === v} onClick={() => onChange(v)}>
           {v === "comic" ? "Comic" : "Minimal"}
         </button>
       ))}

@@ -25,7 +25,7 @@ export function WorldScreen({ campaign, worldId }: { campaign: CampaignIndex; wo
         if (u.worlds[w.id] !== "open" && u.worlds[w.id] !== "complete") {
           return (
             <>
-              <Hud p={p} campaign={campaign} back={{ href: "/play", label: "Map" }} />
+              <Hud p={p} campaign={campaign} back={{ href: "/play/map", label: "Map" }} />
               <section className="territory">
                 <h1 className="territory__title">{w.title}</h1>
                 <p className="territory__blurb">{w.status === "planned" ? "This world is coming soon." : "Clear the world before this one to unlock it."}</p>
@@ -35,7 +35,7 @@ export function WorldScreen({ campaign, worldId }: { campaign: CampaignIndex; wo
         }
         return (
           <>
-            <Hud p={p} campaign={campaign} back={{ href: "/play", label: "Map" }} />
+            <Hud p={p} campaign={campaign} back={{ href: "/play/map", label: "Map" }} />
             <section className="territory">
               {STAGES[w.id] && mentorFor(w.id) && asset(STAGES[w.id].scene).file ? (
                 <>
