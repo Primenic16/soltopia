@@ -44,7 +44,7 @@ Each line is a check. **Hard** lines decide REDO or FIX on their own.
 ### C. Content rules (zooms, by eye)
 7. **Hard.** No people, animals or characters, including silhouettes, reflections, figures in windows, and fish that read as living animals (fish on ice in a market are props and are OK).
 8. **Hard.** No text: no letters, numbers, logos or readable signs. Look hard at every sign, board, screen, flag, crate, boat hull, awning and price tag. Scribble that looks like writing counts as text.
-9. Crypto touches present: tap-to-pay pads, glowing coin tokens, holographic boards with shapes only.
+9. **Hard (owner, 2026-12-10).** Soltopia must look TRULY crypto native: several crypto-tech items clearly visible, not one small touch. Look for pay pads on every stall, pixel-pattern pay screens, holographic price tags and boards (shapes only), glowing coin tokens, smart devices (scales, lockers, drones), LED strips and solar panels. One pay pad and one board = FIX.
 10. The mentor's colours (table above) are clearly there; `04_palette` mentor row helps.
 11. The mentor's must-have props are there and correct.
 

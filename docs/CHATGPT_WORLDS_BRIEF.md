@@ -34,7 +34,13 @@ The rules:
   | Ink | `#1c1030` |
 
   Each world adds its own mentor's colours on top (listed below).
-- **Soltopia is a tropical island and a crypto hub.** Everything is bought and sold with crypto. Show it with small touches: tap-to-pay pads on stalls, glowing coin-shaped tokens, holographic boards with **shapes only**.
+- **Soltopia is a tropical island and TRULY crypto native** (owner, 2026-12-10: "more tech stuff"). Everything is bought and sold with crypto, and every world must show it clearly, not as a small touch. In each scene and path, include several of these:
+  - a glowing tap-to-pay pad on every stall, counter or kiosk, plus pay screens with an abstract pixel-square pattern (like a QR code, but not a real one)
+  - holographic price tags and boards: coin icons, up/down arrows, candlesticks and bars, **shapes only**
+  - glowing coin tokens in purple and mint, with an abstract hexagon or diamond mark (never a real logo): in tip jars, dispensers, stacks
+  - smart devices: smart scales, smart lockers with glowing panels, delivery drones, antennas, small screens
+  - LED strips under awnings, solar panels on roofs, glowing cables
+  - each world's own twist (Ellie: digital art frames on screens; Bernie: glowing padlock lockers and shield domes; Kim: holographic building plans; Paul: holographic chessboard; Ravi: the most tech of all)
 - **No people, no animals, no characters.** The mentors, Sollie and Nathalie are placed on top by the game.
 - **No text anywhere.** No letters, numbers, logos or readable signs. Use icons, shapes or a soft glow instead.
 
