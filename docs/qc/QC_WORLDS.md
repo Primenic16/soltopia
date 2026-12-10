@@ -4,6 +4,11 @@ Newest at the top. Standard: [QC_WORLDS_STANDARD.md](QC_WORLDS_STANDARD.md). Pac
 
 ---
 
+## world3_mf_path_v1 (2026-12-10): FIX (seam)
+
+- Lovely style and tech; calm boardwalk centre column.
+- FAIL: does not repeat. The top shows sky, lighthouse and harbour horizon, so stacked copies cut sky across the boardwalk (seam diff 81 vs typical 9). Sent ChatGPT a fix: no sky or horizon, boardwalk runs off both edges, matching top and bottom. Kept as `art/source/worlds/world3_mf_path_v1_seamfail.png` (could still serve as a one-off top banner).
+
 ## world3_mf_scene_v2 (2026-12-10): PASS, installed
 
 - Source: ChatGPT (primenic16), second version with crypto tech on every stall. Master `art/source/worlds/world3_mf_scene_master.png` (1536x1024); 4K `world3_mf_scene_4k.png` (3840x2560, Real-ESRGAN anime 4x then resized); in-game `public/art/v2/worlds/world3_mf_scene.webp` (2400x1600), slot `mf.diorama`.
