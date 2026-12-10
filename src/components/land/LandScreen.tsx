@@ -6,6 +6,7 @@ import { ALL_STEPS, LANDS, LIVE_HOST, type Land, type PathStep } from "@/data/cu
 import { castImg, CAST } from "@/data/cast";
 import { LAND_LOOK, LAND_SPOTS, SCENES, sceneImg, type SpotId } from "@/data/landArt";
 import type { Progress } from "@/lib/progress";
+import { MyAvatar } from "../Avatar";
 import { CandleStop, type StopState } from "../island/CandleStop";
 import { Bush, Flower, Palm, Stall, LifeguardTower, Lighthouse, Easel, PaintPots, LabDome, Umbrella, Boat, Rock, INK } from "../island/Scenery";
 
@@ -119,7 +120,21 @@ export function LandScreen({
     return LAND_SPOTS[land.id].slice(0, picks.length).map((s, i) => ({ ...s, at: picks[i] }));
   }, [items, land]);
 
-  const trail = items.map((it) => `${150 + it.x},${it.y}`).join(" ");
+  // Lingo-style road: one smooth curve through every stop (Catmull-Rom → Bézier).
+  const road = (pts: { x: number; y: number }[]) => {
+    if (pts.length < 2) return "";
+    const P = pts.map((p) => ({ x: 150 + p.x, y: p.y }));
+    let d = `M${P[0].x},${P[0].y}`;
+    for (let i = 0; i < P.length - 1; i++) {
+      const a = P[i - 1] ?? P[i], b = P[i], c = P[i + 1], e = P[i + 2] ?? c;
+      d += ` C${b.x + (c.x - a.x) / 6},${b.y + (c.y - a.y) / 6} ${c.x - (e.x - b.x) / 6},${c.y - (e.y - b.y) / 6} ${c.x},${c.y}`;
+    }
+    return d;
+  };
+  const roadPts = [{ x: 0, y: 30 }, ...items];
+  const hereIdx = items.findIndex((it) => it.globalIdx === sollieIdx);
+  const walked = hereIdx >= 0 ? roadPts.slice(0, hereIdx + 2) : landDone ? roadPts : roadPts.slice(0, 1);
+  const roadAll = road(roadPts);
 
   return (
     <div className="land" ref={scroller} style={{ ["--ground" as string]: look.ground, ["--sky" as string]: look.sky }}>
@@ -147,9 +162,12 @@ export function LandScreen({
             </svg>
           ))}
 
-          {/* dotted trail between stops */}
+          {/* the road between stops: pale for the way ahead, deeper blue for the way you walked */}
           <svg className="land__trail" width="300" height={height} viewBox={`0 0 300 ${height}`} aria-hidden>
-            <polyline points={trail} fill="none" stroke="rgba(43,26,61,0.22)" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" strokeDasharray="1 16" />
+            <path d={roadAll} fill="none" stroke="#A9CBF3" strokeWidth="54" strokeLinecap="round" />
+            <path d={roadAll} fill="none" stroke="#E3EFFF" strokeWidth="44" strokeLinecap="round" />
+            {walked.length > 1 && <path d={road(walked)} fill="none" stroke="#9CC2F5" strokeWidth="44" strokeLinecap="round" />}
+            <path d={roadAll} fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" strokeDasharray="10 14" opacity="0.9" />
           </svg>
 
 
@@ -205,8 +223,10 @@ export function LandScreen({
                 <span>{here.step.kind === "challenge" ? "Chart Challenge" : here.step.kind === "live" ? "Live" : `Lesson ${here.step.indexInUnit + 1} of 4`}</span>
                 <b>{here.step.unit.title}</b>
               </div>
-              <div className="land__sollie" style={{ left: `calc(50% + ${here.x + (here.x > 0 ? 66 : -66)}px)`, top: here.y }}>
-                <img src={castImg("sollie")} alt="Sollie" className="ink" style={{ transform: here.x > 0 ? "scaleX(-1)" : undefined }} />
+              <div className="land__pin" style={{ left: `calc(50% + ${here.x}px)`, top: here.y }} aria-label="You are here">
+                <span className="land__pin-shape">
+                  <MyAvatar size={50} />
+                </span>
               </div>
             </>
           )}

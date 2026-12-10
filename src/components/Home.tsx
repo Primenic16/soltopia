@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { LandScreen } from "./land/LandScreen";
 import { IslandScreen } from "./land/IslandScreen";
 import { LessonScreen } from "./LessonScreen";
+import { MyAvatar, AvatarPicker } from "./Avatar";
 import { Sheet, Speaker } from "./Sheet";
 import { ALL_STEPS, LANDS, type LandId } from "@/data/curriculum";
 import { CAST, castImg, type CastId } from "@/data/cast";
@@ -18,6 +19,7 @@ const SPOT_TEXT: Record<SpotId, { who: CastId; title: string; text: string }> = 
 
 type Modal =
   | { kind: "welcome" }
+  | { kind: "avatar" }
   | { kind: "teacher"; landIdx: number }
   | { kind: "spot"; id: SpotId }
   | { kind: "locked"; land?: LandId }
@@ -104,7 +106,7 @@ export function Home() {
           <NavItem active icon="learn" label="Learn" />
           <NavItem icon="chart" label="Daily Chart" soon />
           <NavItem icon="league" label="Leagues" soon />
-          <NavItem icon="profile" label="Profile" soon />
+          <NavItem icon="profile" label="Profile" onClick={() => setModal({ kind: "avatar" })} />
         </nav>
         <button type="button" className="side__reset" onClick={() => confirm("Reset your progress on this device?") && (store.reset(), location.reload())}>
           Reset progress
@@ -120,6 +122,9 @@ export function Home() {
             <Chip icon="climb" value={p.streak} label="day climb streak" tone="sun" />
             <Chip icon="spark" value={p.xp} label="XP" tone="sky" />
             <Chip icon="shield" value={5} label="shields" tone="purple" />
+            <button type="button" className="me-btn" onClick={() => setModal({ kind: "avatar" })} aria-label="Change your picture">
+              <MyAvatar size={38} />
+            </button>
           </div>
         </header>
 
@@ -187,7 +192,7 @@ export function Home() {
           <NavItem active icon="learn" label="Learn" />
           <NavItem icon="chart" label="Daily Chart" soon />
           <NavItem icon="league" label="Leagues" soon />
-          <NavItem icon="profile" label="Profile" soon />
+          <NavItem icon="profile" label="Profile" onClick={() => setModal({ kind: "avatar" })} />
         </nav>
       </main>
 
@@ -232,6 +237,12 @@ export function Home() {
       </aside>
 
       {lesson !== null && <LessonScreen stepIndex={lesson} progress={p} onClose={() => setLesson(null)} />}
+
+      {modal?.kind === "avatar" && (
+        <Sheet label="Your picture" onClose={() => setModal(null)}>
+          <AvatarPicker onDone={() => setModal(null)} />
+        </Sheet>
+      )}
 
       {modal?.kind === "welcome" && (
         <Sheet label="Welcome" onClose={() => setModal(null)}>
@@ -329,9 +340,9 @@ function Logo({ small }: { small?: boolean }) {
   );
 }
 
-function NavItem({ icon, label, active, soon }: { icon: IconName; label: string; active?: boolean; soon?: boolean }) {
+function NavItem({ icon, label, active, soon, onClick }: { icon: IconName; label: string; active?: boolean; soon?: boolean; onClick?: () => void }) {
   return (
-    <button type="button" className={`nav-item ${active ? "is-active" : ""}`} aria-current={active ? "page" : undefined} disabled={soon} title={soon ? `${label}: coming soon` : label}>
+    <button type="button" onClick={onClick} className={`nav-item ${active ? "is-active" : ""}`} aria-current={active ? "page" : undefined} disabled={soon} title={soon ? `${label}: coming soon` : label}>
       <Icon name={icon} />
       <span>{label}</span>
     </button>
