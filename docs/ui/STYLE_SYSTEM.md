@@ -49,6 +49,12 @@ The owner sent the bear learning app they liked (top stats bar, winding map road
 - **Mapping:** `PREMIUM_ART` in `src/content/cardArt.ts` wins over the flat `CARD_ART`. World 1 is done; worlds 2–6 wait for the owner's OK and keep the flat scenes for now.
 - **QC:** `/play/dev/card-art?world=crypto-basics` (add `&flat=1` for the old version).
 
+### Fluent 3D variant (owner test, 2026-12-10: "test fluent 3d on world 1")
+
+- Same 34 story scenes, but the props are Microsoft Fluent Emoji 3D objects: 63 files in `public/art/fluent3d/` (200 px webp, 468 KB in all), with `LICENSE` (MIT, "Fluent Emoji by Microsoft"). Only objects are used, never face or people emoji as characters. Crypto coins stay code-drawn because the Fluent coin carries a bank mark; the cheap-pile balance card also stays code-drawn because the emoji scale can't tilt.
+- Switch: `CARD_ART_STYLE` in `src/content/cardArt.ts` ("code" by default). Dev sheet: `/play/dev/card-art?world=crypto-basics&style=fluent`. In dev only, `localStorage["soltopia.cardArtStyle"] = "fluent"` switches real lessons.
+- Code: `src/components/cardart/fluent/index.tsx`, `StyledArt.tsx`.
+
 **Below:** the token tables and component recipes were written when Comic was the base. Where they mention ink outlines, solid slabs, cream faces or Luckiest Guy, read the Minimal values instead (no outlines, soft shadows, white faces, Nunito Sans 900).
 
 ## Rules

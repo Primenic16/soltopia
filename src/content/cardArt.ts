@@ -7,6 +7,10 @@ import type { PremiumName, PProps } from "@/components/cardart/premium";
 
 export type CardArtSpec = [SceneName, SceneProps?];
 
+/** Which drawn style World 1 pictures use: "code" (premium kit) or "fluent" (Fluent Emoji 3D props).
+ *  Owner test, 2026-12-10. The dev sheet takes ?style=fluent; in dev, localStorage "soltopia.cardArtStyle" overrides it in lessons. */
+export const CARD_ART_STYLE: "code" | "fluent" = "code";
+
 /** Premium story scenes (owner, 2026-12-10: "push code harder"). These win over CARD_ART.
  *  Rule: no scene type more than twice per world; at most one short label per picture. */
 export const PREMIUM_ART: Record<string, [PremiumName, PProps?]> = {
