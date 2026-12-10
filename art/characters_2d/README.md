@@ -32,6 +32,7 @@ The five moments `/play` uses (`src/content/mentors.ts`): **hello, think, cheer,
 | Ellie | wink + paintbrush wave | pencil on lips, sketchbook | paint-splash burst | paint smear cringe | shows her canvas, shades down | LOCKED 2026-12-10 |
 | Ali | tips his straw hat, laughing | weighs a fish like a deal | catch of the day overhead | tangled in his own net | full net over his shoulder | LOCKED 2026-12-10 |
 | Kim | over-eager wave, glasses slipping | chews pencil over blueprint | pencil flies out of her bun | coffee spilled on the blueprint | pushes glasses up, tiny house model | LOCKED 2026-12-10 (proud v1 had three arms, kept in `moods/raw/`) |
+| Paul | grand invite to a game | studies a knight, chin on fist | flips the gold king | pinches his nose, fallen king | arms crossed, looks down his nose | LOCKED 2026-12-10 |
 
 ## Files and tools
 
