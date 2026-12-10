@@ -417,3 +417,28 @@ button.landbar { cursor: pointer; text-align: left; font: inherit; }
 }
 /* side characters standing on the path, one at a time */
 .figure--path { z-index: 4; height: min(44cqw, 250px); }
+
+/* player picture */
+.avatar { display: block; border-radius: 50%; object-fit: cover; flex: none; }
+.me-btn { padding: 0; border: 2.5px solid var(--ink); border-radius: 50%; background: #fff; cursor: pointer; line-height: 0; box-shadow: 0 2px 0 var(--ink); }
+.avatar-picker h2 { font-size: 24px; margin: 0 0 4px; }
+.avatar-picker p { margin: 0 0 16px; opacity: 0.75; }
+.avatar-picker__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; justify-items: center; }
+.avatar-picker__grid button { padding: 3px; border: 3px solid transparent; border-radius: 50%; background: none; cursor: pointer; line-height: 0; }
+.avatar-picker__grid button.is-on { border-color: var(--purple); }
+.avatar-picker__row { display: flex; gap: 10px; margin-top: 18px; }
+.avatar-picker__row .btn { flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; }
+
+/* Lingo-style road: candles stand straight on it, no platforms */
+.land .candle__platform { display: none; }
+.land__trail { z-index: 1; }
+.land__pin {
+  z-index: 9; transform: translate(-50%, calc(-100% - 30px)); pointer-events: none; animation: pin-bob 1.4s ease-in-out infinite;
+  transition: left 0.6s cubic-bezier(.3,1.4,.5,1), top 0.6s cubic-bezier(.3,1.4,.5,1);
+}
+.land__pin-shape {
+  display: block; width: 58px; height: 58px; padding: 4px; background: var(--purple);
+  border-radius: 50% 50% 50% 0; rotate: -45deg; margin-bottom: 12px; box-shadow: -3px 3px 0 rgba(43,26,61,0.22);
+}
+.land__pin-shape .avatar { rotate: 45deg; box-shadow: 0 0 0 2px #fff; }
+@keyframes pin-bob { 50% { translate: 0 -5px; } }
