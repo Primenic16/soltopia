@@ -40,7 +40,11 @@ export type Profile = {
   theme: UiTheme;
   onboarded: boolean;
   createdAt: string | null;
-  /** Which rival teases you, Nathalie or Dario (owner, 2026-12-10). Picked at the start of her world; changeable in settings. null = not picked yet. */
+  /** Asked before the game starts (owner, 2026-12-10): male, female or other. null = not asked yet.
+   * Decides the rival: female → Dario, male or other → Nathalie (see rivalFor in content/rivalFlirt.ts). */
+  gender: "male" | "female" | "other" | null;
+  /** Rival override from settings. null = follow gender. A rival only flirts with the gender the owner set
+   * for them; with the other rival the player still gets teasing and grudging respect, never flirting. */
   rival: "nathalie" | "dario" | null;
   /** When the end-of-game door opened and the secret tip card was revealed. null = not yet. */
   secretTipAt: string | null;
@@ -115,7 +119,7 @@ export function emptyProgression(): ProgressionState {
     proofs: {},
     placement: {},
     missionDays: {},
-    profile: { name: null, goal: null, level: null, roast: "cheeky", adult: null, dailyGoal: "regular", theme: DEFAULT_THEME, onboarded: false, createdAt: null, rival: null, secretTipAt: null },
+    profile: { name: null, goal: null, level: null, roast: "cheeky", adult: null, dailyGoal: "regular", theme: DEFAULT_THEME, onboarded: false, createdAt: null, gender: null, rival: null, secretTipAt: null },
   };
 }
 

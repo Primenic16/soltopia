@@ -1,6 +1,8 @@
 // Your rival warms up to you (owner direction, 2026-12-10): "the more you know answers, and the more
-// you progress in the story, the flirtier nathalie becomes." The player picks the rival: Nathalie or
-// Dario ("he has same characteristic as nathalie"), stored in profile.rival.
+// you progress in the story, the flirtier nathalie becomes." Dario mirrors her ("he has same
+// characteristic as nathalie"). Gender is asked before the game: female → Dario, male or other →
+// Nathalie (profile.gender, rivalFor). A rival only flirts with their own audience (canFlirt);
+// anyone else gets teasing and grudging respect (level 0-1).
 // Owner, on the look: "she's still a cocky girl who gradually changes when she sees you progress."
 // Every line is written for the exact picture it plays with (see ART), and the rival stays cocky
 // at every level: level 3 is cocky-but-soft, never sweet-and-meek.
@@ -12,6 +14,19 @@ import type { Mood } from "@/content/mentors";
 import secretTip from "@/content/secretTip.json";
 
 export type RivalId = "nathalie" | "dario";
+export type Gender = "male" | "female" | "other";
+
+/** Owner rule (2026-12-10): "Dario flirts only with people choosing female. Nathalie flirts if it's male or other." */
+export const FLIRTS_WITH: Record<RivalId, Gender[]> = { dario: ["female"], nathalie: ["male", "other"] };
+
+/** The rival for this player: the settings override if set, otherwise from gender (null gender → Nathalie). */
+export function rivalFor(gender: Gender | null, override: RivalId | null = null): RivalId {
+  if (override) return override;
+  return gender === "female" ? "dario" : "nathalie";
+}
+
+/** True when this rival flirts with this player. Unknown gender: no flirting until asked. */
+export const canFlirt = (rival: RivalId, gender: Gender | null) => gender !== null && FLIRTS_WITH[rival].includes(gender);
 /** 0 taunting, 1 grudging respect, 2 warming up, 3 cocky but sweet on you. */
 export type FlirtLevel = 0 | 1 | 2 | 3;
 
@@ -22,12 +37,14 @@ export type FlirtInput = {
   streak: number;
   /** Wrong answers in a row right now (each one cools the rival down a level). */
   missesInARow: number;
+  /** When false (rival doesn't flirt with this player's gender), the level stops at 1: teasing and grudging respect only. Default true. */
+  flirts?: boolean;
 };
 
 /** Story sets the ceiling; good answers let them reach it; misses push them back toward teasing. */
-export function flirtLevel({ storyProgress, streak, missesInARow }: FlirtInput): FlirtLevel {
+export function flirtLevel({ storyProgress, streak, missesInARow, flirts = true }: FlirtInput): FlirtLevel {
   const p = Math.min(1, Math.max(0, storyProgress));
-  const ceiling = p < 0.25 ? 0 : p < 0.5 ? 1 : p < 0.75 ? 2 : 3;
+  const ceiling = Math.min(flirts ? 3 : 1, p < 0.25 ? 0 : p < 0.5 ? 1 : p < 0.75 ? 2 : 3);
   const earned = 1 + Math.floor(Math.max(0, streak) / 3); // 1 to start, +1 every 3 right in a row
   const level = Math.min(ceiling, earned) - Math.max(0, missesInARow);
   return Math.min(3, Math.max(0, level)) as FlirtLevel;
