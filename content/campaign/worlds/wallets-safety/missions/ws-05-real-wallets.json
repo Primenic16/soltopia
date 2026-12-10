@@ -17,7 +17,7 @@
       "id": "c2",
       "phase": "learn",
       "title": "EVM: Ethereum Virtual Machine",
-      "body": "Ethereum's programs run on the EVM. Base, Arbitrum and Polygon use it too. One address works across them.",
+      "body": "Ethereum's programs run on the EVM. Base, Arbitrum and Polygon use it too, so your wallet address works across them. A token's own address is different on each network.",
       "art": "ws.real.card2"
     },
     {

@@ -1,5 +1,5 @@
 {
-  "_note": "DRAFT, not in the game yet. Proposed World 1 learn cards, waiting for the owner's OK. Questions stay as they are. Example numbers are labelled 'example'.",
+  "_note": "Applied to content/campaign on 2026-12-11 after the owner's OK (the game files are now the source of truth). Original draft of the World 1 learn cards. Questions stay as they are. Example numbers are labelled 'example'.",
   "cb-01-money": [
     { "art": "cb.m1.card1", "title": "Money is a shared agreement", "body": "Money is anything people agree to accept as payment. Over history that meant shells, salt, gold coins, paper notes, and now numbers in a banking app. None of them is magic. A note works because the shop trusts the next person will take it too. Why it matters: crypto is a new kind of money, and it only works if people agree to use it." },
     { "art": "cb.m1.card5", "title": "Before money: swapping", "body": "Before money, people swapped goods directly. That's called barter. A fisher who wants shoes has to find a shoemaker who wants fish, right now. That rarely lines up. Money fixes it: sell your fish to anyone, then buy shoes from anyone. Why it matters: money exists to make swapping easy, and any new money has to do that job well." },

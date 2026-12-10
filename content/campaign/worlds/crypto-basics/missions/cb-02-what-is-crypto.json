@@ -8,33 +8,64 @@
       "kind": "card",
       "id": "c1",
       "phase": "learn",
-      "title": "Digital money, no bank",
-      "body": "Crypto is digital money sent online. A network of computers keeps the record, not a bank.",
+      "title": "Digital money with no bank",
+      "body": "Cryptocurrency, or crypto, is digital money you send over the internet. Instead of a bank keeping the record, a network of computers keeps it, and they all check each other. Think of a group chat where everyone keeps a copy of who paid whom.",
+      "why": "you don't need a bank's permission to send it, and no single company owns the record.",
       "art": "cb.m2.card1"
     },
     {
       "kind": "card",
       "id": "c2",
       "phase": "learn",
-      "title": "Why 'crypto'",
-      "body": "From cryptography: maths that locks things for the right person. It proves a payment is yours.",
+      "title": "Why it's called 'crypto'",
+      "body": "The name comes from cryptography: maths that locks information so only the right person can open or sign it. You sign each payment with a secret key, and anyone can check the signature without ever seeing the key. Like a wax seal only you can make.",
+      "why": "cryptography proves a payment really came from the owner.",
       "art": "cb.m2.card2"
     },
     {
       "kind": "card",
       "id": "c3",
       "phase": "learn",
-      "title": "Thousands of them",
-      "body": "Bitcoin came first, in 2009. Now there are thousands: big ones like Ethereum and Solana, tiny experiments.",
-      "art": "cb.m2.card3"
+      "title": "Solving the copy problem",
+      "body": "Digital things are easy to copy: you can send one photo a thousand times. Money can't work like that, or you could spend the same coin twice. Crypto fixes this: the network checks every payment against the shared record and rejects any coin that's already been spent.",
+      "why": "this is what lets digital money work with no bank checking.",
+      "art": "cb.m2.card5"
     },
     {
       "kind": "card",
       "id": "c4",
       "phase": "learn",
-      "title": "Prices move a lot",
-      "body": "Buyers and sellers set the price nonstop. It can rise or fall fast. Nobody promises its value.",
+      "title": "Bitcoin came first",
+      "body": "The first cryptocurrency was Bitcoin, launched in 2009. Today there are thousands. A few are huge, like Bitcoin, Ethereum and Solana. Many are small experiments, and many have already failed.",
+      "why": "'crypto' isn't one thing. Each coin has its own network, rules and risks, so you judge them one by one.",
+      "art": "cb.m2.card3"
+    },
+    {
+      "kind": "card",
+      "id": "c5",
+      "phase": "learn",
+      "title": "Who sets the price",
+      "body": "Nobody fixes a crypto's price. It's whatever buyers and sellers agree on, trade after trade, and crypto markets never close, not even at night. More eager buyers push the price up; more eager sellers push it down. It can move a lot in a single day.",
+      "why": "no creator, company or website can promise what a coin will be worth.",
       "art": "cb.m2.card4"
+    },
+    {
+      "kind": "card",
+      "id": "c6",
+      "phase": "learn",
+      "title": "You can buy a slice",
+      "body": "You don't have to buy a whole coin. Crypto splits into tiny pieces, like a dollar splits into cents. If one coin costs $100 (example), then 0.01 of a coin costs $1: just divide the price by 100.",
+      "why": "a high price per coin doesn't stop anyone joining in, and you'll use this maths in the real-data challenge.",
+      "art": "cb.m2.card6"
+    },
+    {
+      "kind": "card",
+      "id": "c7",
+      "phase": "learn",
+      "title": "How big is a coin? Market cap",
+      "body": "To compare coins by size, people use market cap: price × the number of coins out there. A coin at $10 with 1 million coins (example) has a $10 million market cap. 'The biggest crypto' usually means the biggest market cap. Mission 9 goes deeper.",
+      "why": "the biggest coin isn't always the one with the highest price.",
+      "art": "cb.m2.card7"
     },
     {
       "kind": "match",
@@ -112,6 +143,35 @@
       ],
       "answer": "no",
       "explain": "Prices move with every trade. Nobody guarantees them."
+    },
+    {
+      "kind": "choice",
+      "id": "q5",
+      "phase": "practise",
+      "prompt": "A friend abroad wants to send you crypto at midnight on a Sunday. What does the payment need?",
+      "choices": [
+        {
+          "id": "network",
+          "label": "Just the network: no bank has to approve it"
+        },
+        {
+          "id": "bank",
+          "label": "Her bank to open on Monday"
+        },
+        {
+          "id": "company",
+          "label": "A crypto company to sign it off"
+        }
+      ],
+      "answer": "network",
+      "explain": "The network of computers checks and records the payment, any time of day. No bank sits in the middle."
+    },
+    {
+      "kind": "card",
+      "id": "recap",
+      "phase": "conquer",
+      "title": "Recap: what you now know",
+      "body": "• Crypto is digital money; a network of computers keeps the record.\n• Cryptography proves who sent a payment, and the network stops anyone spending a coin twice.\n• Buyers and sellers set the price. You can buy a slice of a coin, and market cap = price × coins."
     },
     {
       "kind": "live",

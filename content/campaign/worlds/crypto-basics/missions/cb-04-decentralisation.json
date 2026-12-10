@@ -9,31 +9,53 @@
       "id": "c1",
       "phase": "learn",
       "title": "No boss in the middle",
-      "body": "Decentralised means no single boss. Many independent computers, called nodes, run the network together.",
+      "body": "Centralised means one boss runs things, like a bank running its own records. Decentralised means no single boss: many independent computers, called nodes, run the network together. They're owned by different people in different countries, and all follow the same rules.",
+      "why": "no one person or company can change the rules alone.",
       "art": "cb.m4.card1"
     },
     {
       "kind": "card",
       "id": "c2",
       "phase": "learn",
-      "title": "Validators check the work",
-      "body": "Some computers check payments and add blocks. On Solana they're validators. Same rules, so they agree.",
-      "art": "cb.m4.card2"
+      "title": "What a node does",
+      "body": "A node is a computer running the network's software. It stores a copy of the blockchain, passes new payments on to other nodes, and checks that everything follows the rules. Anyone with a good enough computer and internet can run one.",
+      "why": "the more independent nodes there are, the harder it is for anyone to take over.",
+      "art": "cb.m4.card5"
     },
     {
       "kind": "card",
       "id": "c3",
       "phase": "learn",
-      "title": "Why it matters",
-      "body": "If one computer fails or cheats, the rest keep going. There's no single off switch.",
-      "art": "cb.m4.card3"
+      "title": "Validators check the work",
+      "body": "Some nodes do an extra job: they check payments and add new blocks. On Solana and Ethereum they're called validators; on Bitcoin, miners. They follow the same rules, so they agree on the next block, and they earn rewards for honest work.",
+      "why": "validators are the network's referees, and there are many of them, not one.",
+      "art": "cb.m4.card2"
     },
     {
       "kind": "card",
       "id": "c4",
       "phase": "learn",
-      "title": "The trade-off",
-      "body": "No company means no help desk to undo mistakes. Crypto sent wrongly is usually gone.",
+      "title": "Agreeing without a boss",
+      "body": "With no boss, how do thousands of computers agree? They follow a shared set of rules called consensus: most of the network must accept a new block before it counts. To cheat, someone would need to control a huge share of the whole network.",
+      "why": "agreement comes from rules and numbers, not from trusting one company.",
+      "art": "cb.m4.card6"
+    },
+    {
+      "kind": "card",
+      "id": "c5",
+      "phase": "learn",
+      "title": "No single off switch",
+      "body": "If one node breaks, goes offline or tries to cheat, the others simply carry on with the correct record. Like a choir: one singer drops out and the song goes on. There's no headquarters to shut down.",
+      "why": "the network keeps running day and night, even when parts of it fail.",
+      "art": "cb.m4.card3"
+    },
+    {
+      "kind": "card",
+      "id": "c6",
+      "phase": "learn",
+      "title": "The trade-off: no help desk",
+      "body": "No company in charge also means no help desk. If you send crypto to the wrong address, nobody can reverse it. With a bank you could call and ask for the money back; here there's no one to call.",
+      "why": "in crypto you are responsible for every payment, so you double-check before you press send.",
       "art": "cb.m4.card4"
     },
     {
@@ -116,6 +138,35 @@
       "answer": [
         "nobody"
       ]
+    },
+    {
+      "kind": "choice",
+      "id": "q5",
+      "phase": "practise",
+      "prompt": "One country shuts down every node inside its borders. What happens to the network?",
+      "choices": [
+        {
+          "id": "continues",
+          "label": "Nodes in other countries keep it running"
+        },
+        {
+          "id": "stops",
+          "label": "The whole network stops"
+        },
+        {
+          "id": "moves",
+          "label": "All the coins move to that country"
+        }
+      ],
+      "answer": "continues",
+      "explain": "Nodes are spread across many owners and countries. Lose some and the rest carry on with the same record."
+    },
+    {
+      "kind": "card",
+      "id": "recap",
+      "phase": "practise",
+      "title": "Recap: what you now know",
+      "body": "• Decentralised means many independent nodes and no single boss.\n• Validators (miners on Bitcoin) check payments and add blocks; consensus means most must agree.\n• There's no off switch, and no help desk: a wrong send can't be undone."
     }
   ]
 }

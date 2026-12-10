@@ -25,7 +25,7 @@
       "id": "c3",
       "phase": "learn",
       "title": "Strong moves have crowds",
-      "body": "Big move, high volume: many traders behind it. Low volume: few traders, so it says less.",
+      "body": "Big move on high volume: lots of money changed hands, so the move had real weight behind it. Low volume: little money traded, so the move says less.",
       "art": "mf.m4.card3"
     },
     {
@@ -62,22 +62,22 @@
       "id": "q2",
       "phase": "practise",
       "prompt": "Fill the gap.",
-      "explain": "Low volume means few trades, so the move says less.",
-      "text": "Price jumps 8% on low volume: ___ traders were behind it.",
+      "explain": "Low volume means little money was traded, so the move says less.",
+      "text": "Price jumps 8% on low volume: ___ money changed hands.",
       "options": [
-        "few",
-        "many",
-        "all"
+        "little",
+        "lots of",
+        "all the"
       ],
       "answer": [
-        "few"
+        "little"
       ]
     },
     {
       "kind": "choice",
       "id": "q3",
       "phase": "practise",
-      "prompt": "Both rose 5%. A traded more than usual, B less. More traders behind?",
+      "prompt": "Both rose 5%. A traded more money than usual, B less. Which rise had more money behind it?",
       "choices": [
         {
           "id": "b",

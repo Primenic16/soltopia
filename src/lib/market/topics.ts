@@ -118,11 +118,11 @@ export function buildTokenAddress(c: CoinPlatforms, fetchedAt: string): Question
     const [a, b] = evm;
     out.push({
       kind: "fill", id: "addr-different", phase: "conquer",
-      prompt: `${c.name}: ${netName(a)} ${short(c.platforms[a])} · ${netName(b)} ${short(c.platforms[b])}`,
-      text: "Each network has ___ address.",
+      prompt: `${c.name}'s token address: ${netName(a)} ${short(c.platforms[a])} · ${netName(b)} ${short(c.platforms[b])}`,
+      text: "On each network, the token has ___ token address.",
       options: ["its own", "the same"],
       answer: ["its own"],
-      explain: "Different addresses. Copy the one for the network you send on.",
+      explain: "A token's own address (its contract) is different on each network. Your wallet address is a different thing: on EVM networks it stays the same. You always send to a wallet address, never to a token's address.",
       data,
     } satisfies FillStep);
   }
@@ -130,10 +130,10 @@ export function buildTokenAddress(c: CoinPlatforms, fetchedAt: string): Question
   if (sol && isSolanaAddress(sol)) {
     out.push({
       kind: "choice", id: "addr-pick-network", phase: "conquer",
-      prompt: `Send ${c.name} to ${short(sol)}. Which network?`,
+      prompt: `${c.name}'s token address ${short(sol)}. Which network is it on?`,
       choices: rotate([{ id: "solana", label: "Solana" }, { id: "ethereum", label: "Ethereum" }, { id: "base", label: "Base" }], seed(sol) % 3),
       answer: "solana",
-      explain: "No 0x: Solana. The wrong network can lose the funds.",
+      explain: "No 0x: Solana. Token addresses prove which token is real; you still send to a wallet address, on the matching network. The wrong network can lose the funds.",
       data,
     } satisfies ChoiceStep);
   }
@@ -191,8 +191,8 @@ export function buildExchangeCheck(all: ExchangeRow[], fetchedAt: string, day: s
     if (byAge[0].year_established! < byAge[1].year_established! && byAge[1].year_established! < byAge[2].year_established!) {
       out.push({
         kind: "order", id: "ex-oldest", phase: "conquer",
-        prompt: "Oldest exchange first.",
-        items: byAge.map((r) => r.name),
+        prompt: "Oldest exchange first (year founded shown).",
+        items: byAge.map((r) => `${r.name} (founded ${r.year_established})`),
         ends: ["Oldest", "Newest"],
         explain: `${byAge.map((r) => `${r.name} ${r.year_established}`).join(" · ")}. Old or new, it still holds your keys.`,
         data,

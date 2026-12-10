@@ -25,7 +25,7 @@
       "id": "c3",
       "phase": "learn",
       "title": "Delegating your stake",
-      "body": "No need to run one: delegate SOL from your wallet. It stays yours; the validator takes a commission.",
+      "body": "No need to run one: delegate SOL from your wallet. It stays yours and the validator can't spend it, but it's locked while staked. The validator takes a commission.",
       "art": "so.m1.card3"
     },
     {
@@ -77,11 +77,11 @@
         },
         {
           "id": "you",
-          "label": "Only you"
+          "label": "Only you, after you unstake"
         }
       ],
       "answer": "you",
-      "explain": "Delegating lends weight, not coins. The SOL stays yours."
+      "explain": "It stays yours: the validator can't spend it. But staked SOL is locked until you unstake and the epoch ends."
     },
     {
       "kind": "fill",
