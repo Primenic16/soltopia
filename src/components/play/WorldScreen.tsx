@@ -10,6 +10,9 @@ import { Hud, PlayShell } from "./PlayShell";
 import { MissionPath } from "./MissionPath";
 import { MentorSays } from "./MissionPlayer";
 import { mentorFor } from "@/content/mentors";
+import { STAGES } from "@/content/stages";
+import { asset } from "@/content/assets";
+import { WorldStage } from "./WorldStage";
 
 export function WorldScreen({ campaign, worldId }: { campaign: CampaignIndex; worldId: string }) {
   const w = campaign.worlds.find((x) => x.id === worldId)!;
@@ -32,11 +35,20 @@ export function WorldScreen({ campaign, worldId }: { campaign: CampaignIndex; wo
           <>
             <Hud p={p} campaign={campaign} back={{ href: "/play", label: "Map" }} />
             <section className="territory">
-              <p className="territory__eyebrow">World {w.num}</p>
-              <h1 className="territory__title">{w.title}</h1>
-              <p className="territory__blurb">{w.blurb}</p>
-              {mentorFor(w.id) && <MentorSays mentor={mentorFor(w.id)!} line={mentorFor(w.id)!.lines.world} />}
-              {w.art.diorama && <ArtSlot id={w.art.diorama} className="territory__diorama" />}
+              {STAGES[w.id] && mentorFor(w.id) && asset(STAGES[w.id].scene).file ? (
+                <>
+                  <WorldStage stage={STAGES[w.id]} mentor={mentorFor(w.id)!} eyebrow={`World ${w.num}`} title={w.title} />
+                  <p className="territory__blurb">{w.blurb}</p>
+                </>
+              ) : (
+                <>
+                  <p className="territory__eyebrow">World {w.num}</p>
+                  <h1 className="territory__title">{w.title}</h1>
+                  <p className="territory__blurb">{w.blurb}</p>
+                  {mentorFor(w.id) && <MentorSays mentor={mentorFor(w.id)!} line={mentorFor(w.id)!.lines.world} />}
+                  {w.art.diorama && <ArtSlot id={w.art.diorama} className="territory__diorama" />}
+                </>
+              )}
               {u.worlds[w.id] === "open" && w.mastery && (
                 <div className="skip">
                   {canTakePlacement(p, w.id, localDay()) ? (
