@@ -3,7 +3,7 @@
 Locked by the owner, 2026-12-10: "keep flat Bernie for the game. lock in new characters folder", then "make everyone 2d like this".
 
 **Style:** simple flat 2D vector, NO outlines, flat colours with one soft lighter/darker shade, rounded simplified forms. Matches the Minimal UI and the flat props (`art/props/`).
-**Reference for everyone: Bernie.** Match his proportions, head-to-body ratio and level of simplification; each character keeps their own build, face and every identifying detail from their comic sheet (`art/source/*_sheet_master*`).
+**Reference for everyone: Bernie.** Match his proportions, head-to-body ratio and level of simplification; each character keeps their own build, face and every identifying detail from their comic sheet (`art/archive/old_characters/source/*_sheet_master*`).
 **Personality, not smiles (owner, 2026-12-10):** "they are all smiling and it breaks the vibe" and "vary their poses, make them dynamic". Each main pose shows the character's own attitude, at a different angle.
 
 ## Main poses (full body)
