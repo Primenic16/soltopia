@@ -27,9 +27,9 @@ export const MENTORS: Record<string, Mentor> = {
     // Ellie moved here from Market Fundamentals (project owner, 2026-12-09).
     name: "Ellie",
     role: "Artist entrepreneur, Crypto Basics mentor",
-    art: "ellie.idle",
-    face: "ellie.face",
-    moods: { hello: "ellie.relaxed", think: "ellie.thinking", cheer: "ellie.happy", wrong: "ellie.surprised", proud: "ellie.happy" },
+    art: "flat.ellie.full",
+    face: "flat.ellie.face",
+    moods: { hello: "flat.ellie.hello", think: "flat.ellie.think", cheer: "flat.ellie.cheer", wrong: "flat.ellie.wrong", proud: "flat.ellie.proud" },
     tone: "boutique",
     lines: {
       // Placeholder lines until ChatGPT writes Ellie's new voice.
@@ -40,9 +40,9 @@ export const MENTORS: Record<string, Mentor> = {
   "wallets-safety": {
     name: "Bernie",
     role: "Lifeguard, Wallets and Safety mentor",
-    art: "bernie.idle",
-    face: "bernie.face",
-    moods: { hello: "bernie.proud", think: "bernie.thinking", cheer: "bernie.happy", wrong: "bernie.worried", proud: "bernie.proud" },
+    art: "flat.bernie.full",
+    face: "flat.bernie.face",
+    moods: { hello: "flat.bernie.hello", think: "flat.bernie.think", cheer: "flat.bernie.cheer", wrong: "flat.bernie.wrong", proud: "flat.bernie.proud" },
     tone: "lifeguard",
     lines: {
       world: "I'm Bernie, your lifeguard. Out here the sharks want your seed phrase. Stick with me and you'll spot them first.",
@@ -53,9 +53,9 @@ export const MENTORS: Record<string, Mentor> = {
     // Ali replaced Ellie here (project owner, 2026-12-09). Ellie's art is still in assets.ts.
     name: "Ali",
     role: "Fisherman, Market Fundamentals mentor",
-    art: "ali.idle",
-    face: "ali.face",
-    moods: { hello: "ali.welcome", think: "ali.thinking", cheer: "ali.happy", wrong: "ali.worried", proud: "ali.idea" },
+    art: "flat.ali.full",
+    face: "flat.ali.face",
+    moods: { hello: "flat.ali.hello", think: "flat.ali.think", cheer: "flat.ali.cheer", wrong: "flat.ali.wrong", proud: "flat.ali.proud" },
     tone: "fisher",
     lines: {
       // Placeholder lines until ChatGPT writes Ali's voice.
@@ -66,9 +66,9 @@ export const MENTORS: Record<string, Mentor> = {
   "reading-charts": {
     name: "Kim",
     role: "Architect, Reading Charts mentor",
-    art: "kim.idle",
-    face: "kim.face",
-    moods: { hello: "kim.wink", think: "kim.thinking", cheer: "kim.happy", wrong: "kim.worried", proud: "kim.proud" },
+    art: "flat.kim.full",
+    face: "flat.kim.face",
+    moods: { hello: "flat.kim.hello", think: "flat.kim.think", cheer: "flat.kim.cheer", wrong: "flat.kim.wrong", proud: "flat.kim.proud" },
     tone: "blueprint",
     lines: {
       world: "I'm Kim, the island's architect. A chart is a blueprint of what buyers and sellers already did. Learn to read the lines and you'll see the structure.",
@@ -78,9 +78,9 @@ export const MENTORS: Record<string, Mentor> = {
   "risk-strategy": {
     name: "Paul",
     role: "Chess master, Risk and Strategy mentor",
-    art: "paul.idle",
-    face: "paul.face",
-    moods: { hello: "paul.welcome", think: "paul.thinking", cheer: "paul.happy", wrong: "paul.worried", proud: "paul.proud" },
+    art: "flat.paul.full",
+    face: "flat.paul.face",
+    moods: { hello: "flat.paul.hello", think: "flat.paul.think", cheer: "flat.paul.cheer", wrong: "flat.paul.wrong", proud: "flat.paul.proud" },
     tone: "chess",
     lines: {
       world: "I'm Paul. In chess, the player who protects his pieces outlasts the one who chases every capture. Markets reward the same patience. Let's plan before we move.",
@@ -91,9 +91,9 @@ export const MENTORS: Record<string, Mentor> = {
     // Ravi, World 6 mentor; replaced Flint the cat (project owner, 2026-12-09).
     name: "Ravi",
     role: "On-chain explorer, Solana and On-chain mentor",
-    art: "ravi.idle",
-    face: "ravi.face",
-    moods: { hello: "ravi.happy", think: "ravi.thinking", cheer: "ravi.idea", wrong: "ravi.shocked", proud: "ravi.happy" },
+    art: "flat.ravi.full",
+    face: "flat.ravi.face",
+    moods: { hello: "flat.ravi.hello", think: "flat.ravi.think", cheer: "flat.ravi.cheer", wrong: "flat.ravi.wrong", proud: "flat.ravi.proud" },
     tone: "neon",
     lines: {
       // Placeholder lines until ChatGPT writes Ravi's voice.
