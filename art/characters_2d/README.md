@@ -3,21 +3,37 @@
 Locked by the owner, 2026-12-10: "keep flat Bernie for the game. lock in new characters folder", then "make everyone 2d like this".
 
 **Style:** simple flat 2D vector, NO outlines, flat colours with one soft lighter/darker shade, rounded simplified forms. Matches the Minimal UI and the flat props (`art/props/`).
-**Reference for everyone: Bernie** (`bernie.png`). Match his proportions, head-to-body ratio, size and level of simplification; each character keeps their own build, face and every identifying detail from their locked comic sheet (`art/source/*_sheet_master*`).
+**Reference for everyone: Bernie.** Match his proportions, head-to-body ratio and level of simplification; each character keeps their own build, face and every identifying detail from their comic sheet (`art/source/*_sheet_master*`).
+**Personality, not smiles (owner, 2026-12-10):** "they are all smiling and it breaks the vibe" and "vary their poses, make them dynamic". Each main pose shows the character's own attitude, at a different angle.
 
-| File | Who | Status |
-|---|---|---|
-| `bernie.png` | Bernie, lifeguard, World 2 (Wallets & Safety) | LOCKED (owner, 2026-12-10). The style reference. |
-| `sollie.png` | Sollie the dodo, mascot | Drawn 2026-12-10, same design as `art/sollie_official.png`, only the rendering changed |
-| `arnold.png` | Arnold the Gekko | Drawn 2026-12-10; owner spotted his shoulder missing beside the tablet, fixed (v1 in `raw/arnold_v1_missing_shoulder.png`) |
-| `ellie.png` | Ellie, artist entrepreneur, World 1 | Drawn 2026-12-10 |
-| `ali.png` | Ali, fisherman, World 3 | Drawn 2026-12-10 |
-| `kim.png` | Kim, architect, World 4 | Drawn 2026-12-10 |
-| `paul.png` | Paul, chess master, World 5 | Drawn 2026-12-10; v1 had lilac hair and a purple suit (kept as `raw/paul_v1_purple.png`), fixed to silver hair and charcoal suit |
-| `ravi.png` | Ravi, on-chain explorer, World 6 | Drawn 2026-12-10; owner asked for shorter spikes pointing the other way (v1 in `raw/ravi_v1_long_spikes.png`) |
-| `nathalie.png` | Nathalie, the rival | Drawn 2026-12-10; owner spotted a missing eyebrow, fixed |
+## Main poses (full body)
 
-- `*.png` here = transparent cut-outs. `raw/` = the image as generated, on a flat magenta or green key.
-- Cut a raw image: key colour from the corners, flood-fill the edge-connected background at a tight tolerance (purple clothes sit close to magenta: use a green key for purple-heavy characters, magenta for green ones).
-- Only full-body idle poses exist so far. The mood faces (`hello`, `think`, `cheer`, `wrong`, `proud`) and `face` icons used in `/play` still show the old comic art until each character gets a flat mood sheet.
-- `lineup.jpg` = the whole cast side by side at Bernie's scale.
+| File | Who | Attitude (owner's brief) | Notes |
+|---|---|---|---|
+| `bernie.png` | Bernie, lifeguard, World 2 | serious about security, frown, no smile | STOP hand, wide stance, faces left. v1 smiling and v2 same-pose in `raw/` |
+| `ellie.png` | Ellie, artist entrepreneur, World 1 | (kept) playful | |
+| `ali.png` | Ali, fisherman, World 3 | keep as is | |
+| `kim.png` | Kim, architect, World 4 | clumsy | tripping, blueprints flying |
+| `paul.png` | Paul, chess master, World 5 | proud | victory walk facing left, gold king raised |
+| `ravi.png` | Ravi, on-chain explorer, World 6 | shades on, mysterious tech guy | crouched front-on, phone glow. Hair specks of v2 fixed |
+| `nathalie.png` | Nathalie, the rival | taunting | leaning in, beckoning; hand redrawn from the owner's reference photo (thumb out to the side) |
+| `sollie.png` | Sollie the dodo, mascot | (kept) | |
+| `arnold.png` | Arnold the Gekko | (kept) | shoulder fix, v1 in `raw/` |
+
+Earlier versions of every redraw stay in `raw/` with a suffix saying what was wrong.
+
+## Expressions (`moods/`), one mentor at a time
+
+The five moments `/play` uses (`src/content/mentors.ts`): **hello, think, cheer, wrong, proud**. Waist-up, one image per expression, each in the character's own personality.
+
+| Mentor | hello | think | cheer | wrong | proud | Status |
+|---|---|---|---|---|---|---|
+| Bernie | two-finger salute | scanning the horizon | rare grin, thumbs up | whistle + STOP hand | arms crossed, buoy on back | LOCKED 2026-12-10 |
+| Ellie | wink + paintbrush wave | pencil on lips, sketchbook | paint-splash burst | paint smear cringe | shows her canvas, shades down | LOCKED 2026-12-10 |
+
+## Files and tools
+
+- `*.png` and `moods/*.png` = transparent cut-outs, 2048 px tall. `raw/`, `moods/raw/` = images as generated on a flat key (green, blue or magenta).
+- `hd/` and `hd_raw/` (4x masters, about 5000 px) are not committed: rebuild them with Real-ESRGAN (`realesrgan-x4plus-anime`) on `raw/`, then `python3 tools/cut_character.py <name> [moods]`.
+- Key choice: green for purple-heavy characters, blue for characters with green and purple (Ravi, Nathalie), magenta only for green characters.
+- `lineup.jpg` = the whole cast side by side.
