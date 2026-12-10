@@ -38,6 +38,7 @@ The five moments `/play` uses (`src/content/mentors.ts`): **hello, think, cheer,
 | Nathalie | mocking bye-bye wave | scheming, twirls hair | haughty 'ohoho' laugh | tongue out, points at you | hair flip, chin up | LOCKED 2026-12-10: taunting set = flirt level 0 |
 | Dario | smug lazy wave | bored eye-roll, arms crossed | sarcastic slow clap | 'too easy' shrug | lean-in smirk, straightens collar | LOCKED 2026-12-10: taunting set = flirt level 0, half-body like Nathalie (full-body versions in `moods/raw/dario_full_body/`); side by side in `dario_nathalie_level0.jpg` |
 | Nathalie (warmer) | playful wink | impressed, chin on hand | blushing smile | blown kiss | promise: gift behind her back, beckons | LOCKED 2026-12-10: levels 1-3, flirts only with players who chose male or other; see `nathalie_conversion_sheet.jpg` and `src/content/rivalFlirt.ts` |
+| Sollie (reactions) | right answer: fists up, sparkles | tip: hand on chin, light bulb | level-up: jumping, confetti | wrong: scratches his head, sweat drop | (main pose) | LOCKED 2026-12-10: flat redraws of the old stickers, `sollie_{correct,wrong,levelup,hint}.png`; trapped key green removed |
 | Dario (warmer) | finger-gun wink | impressed, hand on heart, light blush | offers his hand, 'come here' | raised-eyebrow smile, chin on knuckles | mock bow presenting the door (end-game promise) | LOCKED 2026-12-10: flirt levels 1-3, flirts only with players who chose female; side by side in `dario_nathalie_warmer.jpg` |
 
 ## Files and tools

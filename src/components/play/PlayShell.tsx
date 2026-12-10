@@ -7,6 +7,7 @@ import { DAILY_GOAL_XP, liveStreak, xpToday, type DailyGoal, type ProgressionSta
 import { AGES, DAILY_GOALS, GENDERS, GOALS, IMPOSSIBLE, LEVELS, ONBOARDING_COPY, ROAST } from "@/content/onboarding";
 import { progression, rivalDay, today, useProgression } from "@/lib/progressionStore";
 import type { CampaignIndex } from "@/lib/campaign/types";
+import { asset } from "@/content/assets";
 import { ArtSlot, StatPill, TactileButton, Logo } from "@/components/ui";
 import { installSounds } from "@/lib/sound";
 import { IslandBackdrop, type WorldBackdrop } from "./IslandBackdrop";
@@ -142,9 +143,9 @@ function Onboarding({ theme }: { theme: ProgressionState["profile"]["theme"] }) 
             </h1>
             <p>Learn crypto on an island where everyone pays in it. Sollie will guide you, and roast you.</p>
           </div>
-          <img className="welcome__sollie" src="/art/v2/sollie.webp" alt="Sollie the dodo, waving" />
+          <img className="welcome__sollie" src={asset("sollie.idle").file} alt="Sollie the dodo, waving" />
           <div className="welcome__go">
-            <SwipeButton icon={<img src="/art/v2/sollie.webp" alt="" />} onClick={() => setWelcome(false)}>
+            <SwipeButton icon={<img src={asset("sollie.idle").file} alt="" />} onClick={() => setWelcome(false)}>
               Get started
             </SwipeButton>
             <p className="onboard__note">{ONBOARDING_COPY.done}</p>

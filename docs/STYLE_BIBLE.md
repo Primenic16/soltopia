@@ -157,6 +157,8 @@ These are kept only as identity references:
 
 ## 3. World scenes (one per mentor)
 
+**LOCKED 2026-12-10** (owner: "all those are super cool"). Prompts and v1 drafts: `art/source/worlds/flat/`. 4K masters: `art/source/worlds/flat/4k/`. Game files: `public/art/flat/worlds/<world>.webp`.
+
 Each world opens on its mentor's home. The mentor stands in the scene and talks (`src/content/stages.ts`, `WorldStage.tsx`).
 
 - **Same flat 2D look as the cast.** No outlines, flat colours plus one soft shade, simple rounded shapes. A scene must look like it was made by the same artist as `lineup.jpg`.
@@ -178,7 +180,21 @@ Each world opens on its mentor's home. The mentor stands in the scene and talks 
 | 5 Risk and Strategy | Paul | cliff-top chess garden, giant chessboard floor, stone pieces, hedges, sea far below | warm late afternoon, long shadows |
 | 6 Solana and On-chain | Ravi | neon tech district at night, chained glowing block cubes, server towers, LED palms | night, neon purple and mint |
 
-## 4. Mission paths (UI)
+## 4. Resolution: 4K before locking
+
+Owner rule (2026-12-10): **every picture is pushed to 4K before it is locked.**
+
+- **Scenes:**
+  - upscale 4x with Real-ESRGAN (`realesrgan-x4plus-anime`);
+  - save a 3840x2560 PNG master;
+  - the game file is a 3840x2560 webp.
+- **Characters and props:**
+  - upscale 4x;
+  - cut out with `tools/cut_character.py` to 2048 px masters;
+  - game files are 1440 px tall webp (door 1800); faces are 512 px.
+- **Check every cut-out on a dark background** for trapped key colour (closed gaps between shapes) before using it.
+
+## 5. Mission paths (UI)
 
 - **Paths are flat, like Duolingo.** No painted path backgrounds and no scene behind the path: a clean flat wash in the world's colours (owner, 2026-12-10).
 - **Phone:**
@@ -190,7 +206,7 @@ Each world opens on its mentor's home. The mentor stands in the scene and talks 
   - The path scrolls in its own column on the right.
 - **Nodes:** round and chunky, purple for the current mission, mint when done, lilac when locked, gold for the mastery challenge. Labels sit on cream pills.
 
-## 5. Content rules (every screen)
+## 6. Content rules (every screen)
 
 - No financial advice and no price predictions in any text.
 - Don't invent new characters: the cast above is complete.
