@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./play.css";
+import "./kit.css";
 
 export const metadata: Metadata = { title: { default: "Soltopia: The Lost Atlas", template: "%s · Soltopia" } };
 

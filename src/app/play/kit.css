@@ -1,0 +1,316 @@
+/* =====================================================================
+   Soltopia UI kit: tokens + reusable components (docs/ui/STYLE_SYSTEM.md).
+   Comic sticker style: ink outlines, solid offset shadows, flat colours,
+   Luckiest Guy for headings and big numbers, Nunito Sans for reading.
+   Screens compose these classes; they never restyle them.
+   ===================================================================== */
+
+.play {
+  /* ---- colour: brand ---- */
+  --c-ink: #1c1030;          /* every outline, shadow and dark surface */
+  --c-ink-soft: #5e4d78;     /* secondary text */
+  --c-cream: #fffaf0;        /* card face */
+  --c-paper: #ffffff;        /* inputs, inner wells */
+  --c-purple: #9945ff;       /* primary action */
+  --c-purple-deep: #6b23c9;
+  --c-purple-soft: #efe3ff;
+  --c-mint: #14f195;         /* correct, progress */
+  --c-mint-deep: #0a9e61;
+  --c-mint-soft: #d2fbe6;
+  --c-sky: #4fb8ff;
+  --c-sky-soft: #dcf0ff;
+  --c-sun: #ffd23f;          /* streak, tape banners */
+  --c-sun-soft: #fff4cc;
+  --c-coral: #ff6b8b;        /* wrong, alerts */
+  --c-coral-soft: #ffe0e7;
+  --c-locked: #d9d2e6;
+  --c-bg-app: #e6fbf1;       /* calm screens (Home): pale mint, flat */
+
+  /* ---- colour: the current world (overridden by [data-world]) ---- */
+  --w-main: var(--c-purple);
+  --w-deep: var(--c-purple-deep);
+  --w-soft: var(--c-purple-soft);
+  --w-on: #fff;              /* text on --w-main */
+
+  /* ---- type ---- */
+  --f-display: var(--font-display), system-ui, sans-serif;
+  --f-body: var(--font-body), system-ui, sans-serif;
+  --fs-xs: 0.75rem;   /* 12 eyebrows, chips */
+  --fs-sm: 0.875rem;  /* 14 captions */
+  --fs-md: 1rem;      /* 16 body */
+  --fs-lg: 1.125rem;  /* 18 card titles */
+  --fs-xl: 1.375rem;  /* 22 section titles */
+  --fs-2xl: 1.75rem;  /* 28 hero titles */
+  --fs-3xl: 2.25rem;  /* 36 page titles */
+  --fs-num: 2.75rem;  /* 44 big numbers in stat tiles */
+
+  /* ---- space (4 pt) ---- */
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 20px; --sp-6: 24px; --sp-8: 32px; --sp-10: 40px;
+
+  /* ---- radii ---- */
+  --r-sm: 10px; --r-md: 16px; --r-lg: 22px; --r-xl: 28px; --r-pill: 999px;
+
+  /* ---- ink outline weights ---- */
+  --line-thin: 2px;   /* chips, small icons, bar outlines */
+  --line: 3px;        /* cards, buttons, tiles */
+  --line-bold: 4px;   /* hero card, round go-button, avatars */
+
+  /* ---- shadow: a solid ink slab straight down, never blurred ---- */
+  --shadow-sm: 0 3px 0 var(--c-ink);
+  --shadow: 0 5px 0 var(--c-ink);
+  --shadow-lg: 0 7px 0 var(--c-ink);
+  --press: 4px;       /* how far a pressable moves down on :active */
+
+  /* old names point at the tokens, so earlier screens follow them */
+  --ink-line: var(--c-ink);
+  --cream: var(--c-cream);
+  --brand-purple: var(--c-purple);
+  --brand-mint: var(--c-mint);
+}
+
+/* One colour set per world, keyed by world id. A new world without an entry falls back to purple. */
+[data-world="crypto-basics"]       { --w-main: #ff7eb6; --w-deep: #c93d7f; --w-soft: #ffe3ef; --w-on: var(--c-ink); }  /* Ellie, art loft: orchid pink */
+[data-world="wallets-safety"]      { --w-main: #ff6a3d; --w-deep: #c63d17; --w-soft: #ffe6dc; --w-on: #fff; }          /* Bernie, lifeguard: rescue red-orange */
+[data-world="market-fundamentals"] { --w-main: #4fb8ff; --w-deep: #1f78c8; --w-soft: #dcf0ff; --w-on: var(--c-ink); }  /* Ali, harbour: sea blue */
+[data-world="reading-charts"]      { --w-main: #ffc93c; --w-deep: #b98500; --w-soft: #fff3cc; --w-on: var(--c-ink); }  /* Kim, architect: pencil yellow */
+[data-world="risk-strategy"]       { --w-main: #6f6cf2; --w-deep: #3f3cb8; --w-soft: #e6e5ff; --w-on: #fff; }          /* Paul, chess: royal indigo */
+[data-world="solana-onchain"]      { --w-main: #14f195; --w-deep: #0a9e61; --w-soft: #d2fbe6; --w-on: var(--c-ink); }  /* Ravi, on-chain: neon mint */
+
+/* ---------- calm screen frame ---------- */
+.play--calm .island { background: var(--c-bg-app); }
+.play--calm .island > * { display: none; }
+
+/* ---------- card ---------- */
+.sx-card {
+  position: relative; display: grid; gap: var(--sp-3); padding: var(--sp-4);
+  background: var(--c-cream); color: var(--c-ink);
+  border: var(--line) solid var(--c-ink); border-radius: var(--r-lg); box-shadow: var(--shadow);
+}
+.sx-card--tint { background: var(--w-soft); }
+.sx-card--dark { background: var(--c-ink); color: var(--c-cream); box-shadow: 0 5px 0 var(--c-purple); }
+.sx-card__head { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); }
+.sx-title { margin: 0; font-family: var(--f-display); font-weight: 400; font-size: var(--fs-xl); line-height: 1.05; letter-spacing: 0.02em; }
+.sx-eyebrow { margin: 0; font-family: var(--f-body); font-weight: 900; font-size: var(--fs-xs); letter-spacing: 0.1em; text-transform: uppercase; }
+.sx-sub { margin: 0; color: var(--c-ink-soft); font-weight: 700; font-size: var(--fs-sm); }
+.sx-card--dark .sx-sub { color: #cbbfe0; }
+a.sx-card { text-decoration: none; transition: transform 80ms ease, box-shadow 80ms ease; }
+a.sx-card:active { transform: translateY(var(--press)); box-shadow: 0 1px 0 var(--c-ink); }
+
+/* ---------- hero card: world colours, art popping out of the top ---------- */
+.sx-hero {
+  position: relative; display: grid; align-content: end; gap: var(--sp-2);
+  min-height: 210px; margin-top: 44px; padding: var(--sp-5) 42% var(--sp-5) var(--sp-5);
+  background: var(--w-main); color: var(--w-on);
+  border: var(--line-bold) solid var(--c-ink); border-radius: var(--r-xl); box-shadow: var(--shadow-lg);
+  text-decoration: none; isolation: isolate;
+}
+/* flat comic burst lines in the corner, drawn in the world's deep colour */
+.sx-hero::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(circle at 78% 110%, var(--w-soft) 0 22%, transparent 22.5%),
+              repeating-conic-gradient(from 0deg at 78% 105%, rgba(255,255,255,0.18) 0 6deg, transparent 6deg 18deg);
+}
+.sx-hero__eyebrow { color: inherit; opacity: 0.9; }
+.sx-hero__title { margin: 0; font-family: var(--f-display); font-weight: 400; font-size: var(--fs-2xl); line-height: 1.02; letter-spacing: 0.02em; text-wrap: balance; }
+.sx-hero__row { display: flex; align-items: center; gap: var(--sp-3); margin-top: var(--sp-2); }
+/* the art stands on the card's floor and breaks out of its top edge */
+.sx-hero__art {
+  position: absolute; right: 4%; bottom: 0; height: calc(100% + 56px); width: auto; max-width: 46%;
+  object-fit: contain; object-position: bottom; pointer-events: none;
+  clip-path: inset(-100px -40px 0 -40px round 0 0 var(--r-xl) var(--r-xl));
+  filter: drop-shadow(3px 0 0 var(--c-ink)) drop-shadow(-3px 0 0 var(--c-ink)) drop-shadow(0 -3px 0 var(--c-ink));
+}
+a.sx-hero { transition: transform 80ms ease, box-shadow 80ms ease; }
+a.sx-hero:active { transform: translateY(var(--press)); box-shadow: 0 2px 0 var(--c-ink); }
+
+/* ---------- round go-button (the big arrow) ---------- */
+.sx-go {
+  flex: none; display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%;
+  background: var(--c-ink); color: var(--c-cream);
+  border: var(--line-bold) solid var(--c-ink); box-shadow: 0 0 0 4px var(--c-cream), 0 6px 0 4px var(--c-ink);
+}
+.sx-go svg { width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+.sx-go--sm { width: 48px; height: 48px; box-shadow: 0 0 0 3px var(--c-cream), 0 4px 0 3px var(--c-ink); }
+.sx-go--sm svg { width: 22px; height: 22px; }
+.sx-go--mint { background: var(--c-mint); color: var(--c-ink); }
+
+/* ---------- stat tile: big number, coloured corner ---------- */
+.sx-stat {
+  --tile: var(--c-purple); --tile-soft: var(--c-purple-soft);
+  position: relative; overflow: hidden; display: grid; gap: 2px; align-content: start;
+  padding: var(--sp-3) var(--sp-4) var(--sp-4) 72px; min-height: 112px;
+  background: var(--c-cream); color: var(--c-ink);
+  border: var(--line) solid var(--c-ink); border-radius: var(--r-lg); box-shadow: var(--shadow);
+}
+.sx-stat__corner {
+  position: absolute; left: -3px; top: -3px; width: 62px; height: 62px; display: grid; place-items: center;
+  background: var(--tile); border: var(--line) solid var(--c-ink); border-radius: var(--r-lg) 0 var(--r-lg) 0;
+}
+.sx-stat__corner svg { width: 30px; height: 30px; }
+.sx-stat__label { margin: 0; font-weight: 900; font-size: var(--fs-sm); color: var(--c-ink-soft); }
+.sx-stat__num { margin: 0; font-family: var(--f-display); font-size: var(--fs-num); line-height: 0.95; letter-spacing: 0.02em; font-variant-numeric: tabular-nums; }
+.sx-stat__sub { margin: 0; font-weight: 800; font-size: var(--fs-xs); color: var(--c-ink-soft); }
+.sx-stat--sun { --tile: var(--c-sun); --tile-soft: var(--c-sun-soft); }
+.sx-stat--mint { --tile: var(--c-mint); --tile-soft: var(--c-mint-soft); }
+.sx-stat--sky { --tile: var(--c-sky); --tile-soft: var(--c-sky-soft); }
+
+/* ---------- chip ---------- */
+.sx-chip {
+  display: inline-flex; align-items: center; gap: 6px; width: max-content;
+  padding: 3px 10px 3px 8px; border-radius: var(--r-pill);
+  background: var(--c-cream); color: var(--c-ink); border: var(--line-thin) solid var(--c-ink); box-shadow: 0 2px 0 var(--c-ink);
+  font-weight: 900; font-size: var(--fs-xs); letter-spacing: 0.02em; white-space: nowrap;
+}
+.sx-chip svg { width: 16px; height: 16px; }
+.sx-chip--dark { background: var(--c-ink); color: var(--c-cream); box-shadow: none; }
+.sx-chip--world { background: var(--w-main); color: var(--w-on); }
+.sx-chip--mint { background: var(--c-mint); }
+.sx-chip--sun { background: var(--c-sun); }
+
+/* ---------- face stack ---------- */
+.sx-faces { display: inline-flex; align-items: center; }
+.sx-face {
+  width: 40px; height: 40px; border-radius: 50%; object-fit: cover; object-position: 50% 15%;
+  background: var(--w-soft, var(--c-purple-soft)); border: var(--line) solid var(--c-ink);
+}
+.sx-faces .sx-face + .sx-face, .sx-faces .sx-faces__more { margin-left: -12px; }
+.sx-faces__more {
+  display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%;
+  background: var(--c-ink); color: var(--c-cream); border: var(--line) solid var(--c-ink); font-weight: 900; font-size: var(--fs-sm);
+}
+.sx-face--lg { width: 56px; height: 56px; border-width: var(--line-bold); }
+
+/* ---------- progress bar (thin, inside cards) ---------- */
+.sx-bar { height: 14px; border-radius: var(--r-pill); background: var(--c-paper); border: var(--line-thin) solid var(--c-ink); overflow: hidden; }
+.sx-bar > i { display: block; height: 100%; background: var(--bar, var(--c-mint)); border-right: var(--line-thin) solid var(--c-ink); }
+.sx-bar > i[style*="width: 0%"] { border-right: 0; }
+
+/* ---------- bar chart (your own activity, never market data) ---------- */
+.sx-chart { display: grid; grid-template-columns: repeat(var(--n, 7), 1fr); gap: var(--sp-2); align-items: end; height: 150px; padding-top: var(--sp-6); }
+.sx-chart__col { display: grid; grid-template-rows: 1fr auto; justify-items: center; gap: 6px; height: 100%; }
+.sx-chart__track { position: relative; display: flex; align-items: flex-end; justify-content: center; width: 100%; max-width: 40px; height: 100%; }
+.sx-chart__bar {
+  position: relative; width: 100%; min-height: 10px; border-radius: 12px 12px 8px 8px;
+  background: var(--c-mint); border: var(--line-thin) solid var(--c-ink); box-shadow: 0 3px 0 var(--c-ink);
+}
+.sx-chart__bar.is-zero { min-height: 8px; background: transparent; border-style: dashed; border-color: #b9aecb; box-shadow: none; }
+.sx-chart__bar.is-today { background: var(--c-purple); }
+.sx-chart__val {
+  position: absolute; left: 50%; bottom: calc(100% + 6px); translate: -50% 0;
+  padding: 0 7px; border-radius: var(--r-pill); background: var(--c-ink); color: var(--c-cream);
+  font-family: var(--f-display); font-size: var(--fs-sm); line-height: 1.5;
+}
+.sx-chart--compact { height: 56px; }
+.sx-chart__day { font-weight: 900; font-size: var(--fs-xs); color: var(--c-ink-soft); }
+.sx-chart__col.is-today .sx-chart--compact { height: 56px; }
+.sx-chart__day { color: var(--c-ink); }
+.sx-chart__col.is-future .sx-chart__track { opacity: 0.45; }
+.sx-chart__empty { margin: 0; padding: var(--sp-2) var(--sp-3); border-radius: var(--r-md); background: var(--c-paper); border: var(--line-thin) dashed #b9aecb; font-weight: 800; font-size: var(--fs-sm); color: var(--c-ink-soft); }
+
+/* ---------- buttons: primary (purple), secondary (cream), dark (ink) ----------
+   .ui-btn is the base (TactileButton); these tones complete the set. */
+.play .ui-btn--dark { --face: var(--c-ink); --text: var(--c-cream); box-shadow: 0 5px 0 var(--c-purple); }
+.play .ui-btn--dark:active:not(:disabled) { box-shadow: 0 1px 0 var(--c-purple); }
+.play .ui-btn--secondary { --face: var(--c-cream); --text: var(--c-ink); }
+
+/* ---------- world card ---------- */
+.sx-world { display: grid; grid-template-rows: auto 1fr; align-content: stretch; gap: var(--sp-2); padding: 0 0 var(--sp-3); overflow: hidden; color: var(--c-ink); }
+.sx-world__top { position: relative; height: 64px; background: var(--w-main); border-bottom: var(--line) solid var(--c-ink); }
+.sx-world__top .sx-chip { position: absolute; left: var(--sp-3); top: var(--sp-2); }
+.sx-world__face { position: absolute; right: var(--sp-2); bottom: 3px; }
+.sx-world__mastered { display: inline-flex; align-items: center; gap: 3px; color: var(--c-ink); font-weight: 900; }
+.sx-world__mastered svg { width: 18px; height: 18px; }
+.sx-world__body { display: grid; align-content: start; gap: var(--sp-2); padding: 0 var(--sp-3); }
+.sx-world__name { margin: 0; font-family: var(--f-body); font-weight: 900; font-size: var(--fs-md); line-height: 1.2; min-height: 2.4em; }
+.sx-world__count > span:first-child { white-space: nowrap; }
+.sx-world__count { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--sp-2); font-weight: 800; font-size: var(--fs-sm); color: var(--c-ink-soft); }
+.sx-world__count b { font-family: var(--f-display); font-weight: 400; font-size: var(--fs-xl); color: var(--c-ink); letter-spacing: 0.02em; }
+.sx-world .sx-bar { --bar: var(--w-main); }
+.sx-world.is-locked { background: #f1edf6; }
+.sx-world.is-locked .sx-world__top { background: var(--c-locked); }
+.sx-world.is-locked .sx-face { filter: grayscale(1) opacity(0.65); }
+.sx-world__lock {
+  position: absolute; right: var(--sp-2); bottom: -12px; display: grid; place-items: center; width: 32px; height: 32px;
+  border-radius: 50%; background: var(--c-ink); color: var(--c-cream); border: var(--line-thin) solid var(--c-ink);
+}
+.sx-world__lock svg { width: 16px; height: 16px; }
+.sx-world.is-done .sx-world__top::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(-45deg, rgba(255,255,255,0.22) 0 8px, transparent 8px 16px); }
+
+/* row that scrolls sideways on phones, grid on desktop */
+.sx-rail { display: grid; grid-auto-flow: column; grid-auto-columns: 168px; gap: var(--sp-3); overflow-x: auto; margin: 0 -16px; padding: 4px 16px 12px; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.sx-rail > * { scroll-snap-align: start; }
+.sx-rail::-webkit-scrollbar { display: none; }
+
+/* ---------- floating pill nav ---------- */
+.sx-nav {
+  position: fixed; z-index: 30; left: 50%; bottom: max(14px, env(safe-area-inset-bottom)); translate: -50% 0;
+  display: flex; align-items: center; gap: var(--sp-1); padding: 7px;
+  background: var(--c-ink); border: var(--line) solid var(--c-ink); border-radius: var(--r-pill);
+  box-shadow: 0 6px 0 rgba(28, 16, 48, 0.28);
+}
+.sx-nav__tab {
+  position: relative; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%;
+  color: #b7a9d1; text-decoration: none; transition: background 120ms, color 120ms;
+}
+.sx-nav__tab svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.sx-nav__tab:hover { color: var(--c-cream); }
+.sx-nav__tab.is-active { background: var(--c-mint); color: var(--c-ink); border: var(--line) solid var(--c-cream); }
+.sx-nav__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.sx-nav__dot { position: absolute; top: 9px; right: 9px; width: 11px; height: 11px; border-radius: 50%; background: var(--c-coral); border: 2px solid var(--c-ink); }
+.sx-nav__brand { display: none; }
+.play--pill { padding-bottom: calc(110px + env(safe-area-inset-bottom)); }
+@media (min-width: 900px) {
+  /* desktop: the same pill, standing up on the left, labels visible */
+  .play--pill { padding: 28px 32px 40px 148px; }
+  .sx-nav { left: 22px; top: 50%; bottom: auto; translate: 0 -50%; flex-direction: column; gap: var(--sp-2); padding: 10px 8px; border-radius: 40px; }
+  .sx-nav__tab { width: 76px; height: auto; min-height: 66px; gap: 2px; padding: 8px 0; border-radius: 26px; }
+  .sx-nav__label { position: static; width: auto; height: auto; clip: auto; font-weight: 900; font-size: 0.7rem; letter-spacing: 0.02em; }
+}
+
+/* ---------- section heading ---------- */
+.sx-section { display: grid; gap: var(--sp-3); }
+.sx-section__head { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); }
+.sx-section__head h2 { margin: 0; font-family: var(--f-display); font-weight: 400; font-size: var(--fs-xl); letter-spacing: 0.02em; }
+.sx-link { font-weight: 900; font-size: var(--fs-sm); color: var(--c-purple-deep); text-decoration: none; border-bottom: var(--line-thin) solid currentColor; }
+
+@media (prefers-reduced-motion: reduce) { a.sx-card, a.sx-hero, .sx-nav__tab { transition: none; } }
+
+/* =====================================================================
+   Home layout (placement only: every visual comes from the kit above)
+   ===================================================================== */
+.play--calm .play__main { padding-bottom: 0; }
+.home { max-width: 1080px; margin: 0 auto; display: grid; gap: var(--sp-5); }
+.home__hello { display: flex; align-items: center; gap: var(--sp-3); }
+.home__sollie { flex: none; width: 60px; height: 60px; overflow: hidden; border-radius: 50%; background: var(--c-sky-soft); border: var(--line-bold) solid var(--c-ink); box-shadow: var(--shadow-sm); }
+.home__sollie img { display: block; width: 150%; margin: -4% 0 0 -22%; }
+.home__hi { flex: 1; min-width: 0; display: grid; gap: 4px; }
+.home__hi h1 { margin: 0; font-size: var(--fs-2xl); line-height: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.home__progress { display: flex; align-items: center; gap: var(--sp-2); font-weight: 800; font-size: var(--fs-sm); color: var(--c-ink-soft); }
+.home__progress span { white-space: nowrap; }
+.home__progress b { color: var(--c-ink); }
+.home__progress .sx-bar { flex: 1; max-width: 220px; height: 12px; }
+.home__hello > .sx-chip { padding: 6px 12px 6px 8px; font-family: var(--f-display); font-size: var(--fs-lg); font-weight: 400; box-shadow: var(--shadow-sm); }
+.home__hello > .sx-chip svg { width: 22px; height: 22px; }
+.home__stats { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-3); }
+.home__rival-row { display: flex; align-items: center; gap: var(--sp-3); }
+.home__rival-text { flex: 1; display: grid; gap: 4px; min-width: 0; }
+.home__rival-eyebrow { color: var(--c-mint); }
+.home__rival .sx-face { border-color: var(--c-cream); background: #ffe3ef; }
+.home__rival-tally { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+@media (max-width: 380px) { .home__stats .sx-stat { padding-left: 64px; } .home__stats .sx-stat__corner { width: 54px; height: 54px; } }
+@media (min-width: 900px) {
+  .home {
+    grid-template-columns: 1fr 1fr 340px; gap: var(--sp-6);
+    grid-template-areas: "hello hello hello" "hero hero stats" "week week rival" "worlds worlds worlds";
+  }
+  .home__hello { grid-area: hello; }
+  .home__hi h1 { font-size: var(--fs-3xl); }
+  .home__hero { grid-area: hero; }
+  .home__hero .sx-hero { min-height: 250px; margin-top: 56px; height: calc(100% - 56px); }
+  .home__hero .sx-hero__title { font-size: var(--fs-3xl); }
+  .home__stats { grid-area: stats; grid-template-columns: 1fr; align-content: end; }
+  .home__week { grid-area: week; }
+  .home__rival { grid-area: rival; align-content: center; }
+  .home__worlds { grid-area: worlds; }
+  .home__rail { grid-auto-flow: row; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); overflow: visible; margin: 0; padding: 0 0 6px; }
+}

@@ -1,0 +1,115 @@
+# Soltopia UI style system
+
+**Status:** draft for the owner's review, 2026-12-10. Branch `ui-style-system`.
+**Code:** tokens and components in [`src/app/play/kit.css`](../../src/app/play/kit.css), React components in [`src/components/ui/kit.tsx`](../../src/components/ui/kit.tsx). First screen built with it: Home ([`src/components/play/HomeScreen.tsx`](../../src/components/play/HomeScreen.tsx)).
+
+## The idea in one line
+
+The **layout, spacing, hierarchy and calm** of the owner's learning-dashboard reference ([`reference_learning_dashboard.webp`](reference_learning_dashboard.webp)), drawn in **our comic sticker style**: thick ink outlines, solid offset shadows, flat bright colours, Luckiest Guy for headings and big numbers.
+
+What we take from the reference: a greeting header, one hero card with art breaking out of it, big-number stat tiles with a coloured corner, a weekly bar chart, cards with chips and face stacks, a floating dark pill nav, lots of air.
+What we don't take: soft shadows, no outlines, pastel blur, gradients.
+
+## Rules
+
+1. **Screens compose the kit; they never restyle it.** A screen's CSS only places kit pieces (grid areas, gaps). If a screen needs a new look, it becomes a kit component or variant here first.
+2. **Every visual value is a token.** No raw hex, px radius or shadow in screen CSS.
+3. **Ink everywhere.** Every card, button, chip, tile, avatar and bar has an ink outline. Every raised thing casts a solid ink slab straight down. Never a blurred shadow.
+4. **Flat colour.** One fill per surface. Texture only as flat comic marks (burst lines, stripes), never gradients for depth.
+5. **Less imagery.** Characters appear in a few big moments (hero card, rival card, faces). Everything else is plain, readable cards.
+6. **Honest data.** Numbers come from the save and the campaign. When data doesn't exist yet, show an empty state that says so. Never fake numbers, never market data in personal stats.
+
+## Tokens
+
+All tokens live on `.play` in `kit.css`. Older names (`--ink-line`, `--cream`, `--brand-purple`, `--brand-mint`) point at them, so earlier screens follow.
+
+### Colour: brand
+
+| Token | Value | Use |
+|---|---|---|
+| `--c-ink` | `#1c1030` | Every outline and shadow; dark surfaces (rival card, pill nav, go-button) |
+| `--c-ink-soft` | `#5e4d78` | Secondary text, labels |
+| `--c-cream` | `#fffaf0` | Card face |
+| `--c-paper` | `#ffffff` | Inner wells: bar tracks, inputs |
+| `--c-purple` / `-deep` / `-soft` | `#9945ff` / `#6b23c9` / `#efe3ff` | Primary action, XP, "today" |
+| `--c-mint` / `-deep` / `-soft` | `#14f195` / `#0a9e61` / `#d2fbe6` | Correct, progress, active nav tab |
+| `--c-sky` / `-soft` | `#4fb8ff` / `#dcf0ff` | Info, Sollie's avatar well |
+| `--c-sun` / `-soft` | `#ffd23f` / `#fff4cc` | Streak, mastery, tape banners |
+| `--c-coral` / `-soft` | `#ff6b8b` / `#ffe0e7` | Wrong, alerts, notification dot |
+| `--c-locked` | `#d9d2e6` | Locked things |
+| `--c-bg-app` | `#e6fbf1` | Calm screens (Home): flat pale mint |
+
+### Colour: one set per world and mentor
+
+Set by `data-world="<world-id>"` on any element (the `worldVars()` helper does it). Inside, use `--w-main`, `--w-deep`, `--w-soft` and `--w-on` (text colour on `--w-main`). A world with no entry falls back to purple, so new worlds need no code.
+
+| World | Mentor | Idea | `--w-main` | `--w-deep` | `--w-soft` | `--w-on` |
+|---|---|---|---|---|---|---|
+| 1 Crypto Basics | Ellie, art loft | Orchid pink | `#ff7eb6` | `#c93d7f` | `#ffe3ef` | ink |
+| 2 Wallets and Safety | Bernie, lifeguard | Rescue red-orange | `#ff6a3d` | `#c63d17` | `#ffe6dc` | white |
+| 3 Market Fundamentals | Ali, harbour | Sea blue | `#4fb8ff` | `#1f78c8` | `#dcf0ff` | ink |
+| 4 Reading Charts | Kim, architect | Pencil yellow | `#ffc93c` | `#b98500` | `#fff3cc` | ink |
+| 5 Risk and Strategy | Paul, chess | Royal indigo | `#6f6cf2` | `#3f3cb8` | `#e6e5ff` | white |
+| 6 Solana and On-chain | Ravi, on-chain | Neon mint | `#14f195` | `#0a9e61` | `#d2fbe6` | ink |
+
+Six hues around the wheel, so no two worlds read alike. These are proposals from each mentor's outfit and world; the owner (and ChatGPT for art) can change any value in one line.
+
+### Type
+
+Luckiest Guy (`--f-display`) for headings, big numbers, buttons and short punchy labels. Nunito Sans (`--f-body`) for everything you read: questions, lessons, world names, sub-lines.
+
+| Token | Size | Use |
+|---|---|---|
+| `--fs-xs` | 12 | Eyebrows (uppercase, 0.1em tracking, Nunito 900), chips |
+| `--fs-sm` | 14 | Captions, labels |
+| `--fs-md` | 16 | Body |
+| `--fs-lg` | 18 | Card titles |
+| `--fs-xl` | 22 | Section titles (display) |
+| `--fs-2xl` | 28 | Hero title on phones, greeting |
+| `--fs-3xl` | 36 | Page titles, hero title on desktop |
+| `--fs-num` | 44 | Big numbers in stat tiles (display, tabular) |
+
+### Space, radii, lines, shadow
+
+- **Space (4-pt):** `--sp-1` 4 · `--sp-2` 8 · `--sp-3` 12 · `--sp-4` 16 · `--sp-5` 20 · `--sp-6` 24 · `--sp-8` 32 · `--sp-10` 40. Phone gutter 16; gap between Home blocks 20 (24 on desktop).
+- **Radii:** `--r-sm` 10 · `--r-md` 16 · `--r-lg` 22 (cards, tiles) · `--r-xl` 28 (hero) · `--r-pill` 999.
+- **Ink lines:** `--line-thin` 2px (chips, bars, small badges) · `--line` 3px (cards, buttons, tiles) · `--line-bold` 4px (hero card, go-button, big avatars).
+- **Shadow recipe:** a solid ink slab straight down, never blurred, never sideways: `--shadow-sm` `0 3px 0 ink` · `--shadow` `0 5px 0 ink` · `--shadow-lg` `0 7px 0 ink`. On the dark rival card the slab is purple.
+- **Press:** a pressable moves down `--press` (4px) and its shadow shrinks to 1px, so it feels pushed into the page.
+
+## Components
+
+| Component | Class / React | Recipe |
+|---|---|---|
+| **Card** | `.sx-card` / `<Card>` | Cream, 3px ink, `--r-lg`, `--shadow`, padding 16. Variants: `--tint` (world soft colour), `--dark` (ink face, cream text, purple slab). With `href` it's a pressable link. |
+| **Hero card** | `.sx-hero` / `<HeroCard>` | World `--w-main` face, 4px ink, `--r-xl`, `--shadow-lg`. Flat burst lines and a soft sun in the corner. Eyebrow, display title (balanced), then a row with the go-button and a chip. The art stands on the card's floor and breaks out of its top edge by 56px, with an ink outline; the bottom is clipped by the card. Text keeps clear of the right 42%. |
+| **Go-button** | `.sx-go` / `<GoButton>` | 64px ink circle, cream arrow, cream ring, ink slab under the ring. `--sm` 48px; `--mint` for dark cards. |
+| **Stat tile** | `.sx-stat` / `<StatTile>` | Cream card, coloured corner (62px, top-left, rounded only on its inner corner) holding an ink-outlined icon; label (14, soft), big number (display 44), sub-line (12). Corner colour: purple default, `--sun`, `--mint`, `--sky`. |
+| **Chip** | `.sx-chip` / `<Chip>` | Pill, 2px ink, 2px slab, Nunito 900 12px. Tones: cream default, `--dark`, `--world`, `--mint`, `--sun`. Optional icon. |
+| **Face stack** | `.sx-faces` / `<FaceStack>` | 40px round faces (56px `--lg`), 3px ink, overlapping by 12px, world-soft well behind each; extra faces collapse into an ink `+N` disc. |
+| **Bar (progress)** | `.sx-bar` / `<Bar>` | 14px track, white well, 2px ink; fill `--bar` (mint default, world colour in world cards) with an ink edge. |
+| **Bar chart** | `.sx-chart` / `<BarChart>` | Columns with rounded tops, 2px ink, 3px slab. Mint bars; today purple; the value sits on top in an ink pill. Zero days are dashed outlines; future days fade. `compact` when every value is zero, paired with an empty-state note. **Only the player's own activity.** |
+| **Buttons** | `.ui-btn` / `<TactileButton>` | Display font, 3px ink, 5px slab, `--r-md`. **Primary** = purple (`tone="primary"`), **secondary** = cream (`ui-btn--secondary`, same as `ghost`), **dark** = ink face with purple slab (`ui-btn--dark`). Mint and danger stay for feedback. |
+| **World card** | `.sx-world` (a Card) | Top band in `--w-main` with a "World N" chip and the mentor's face; name (Nunito 900), count "3 / 10" (display number), world-coloured bar. Locked: grey band, grey face, ink lock badge, "Locked". Cleared: stripes on the band and a crown "Mastered". |
+| **Rail** | `.sx-rail` | Sideways-scrolling row on phones (snap, no scrollbar), grid on desktop. |
+| **Floating pill nav** | `.sx-nav` / `<PillNav>` | Ink pill floating 14px above the bottom, 7px padding, 56px round tabs. Active tab = mint disc with cream ring and ink icon; others are lilac line icons. Coral dot for something waiting. Desktop (≥900px): the same pill stands up on the left, labels shown. |
+| **Section head** | `.sx-section__head` | Display title left, an accessory right (face stack, chip or `.sx-link`). |
+
+Icons (`Icon` in `kit.tsx`) are flat UI glyphs on a 24-unit grid: nav icons are line icons in `currentColor`; tile icons are filled with an ink outline. They are UI, not character art.
+
+## Home screen
+
+Order on phones: greeting → Continue hero → XP and streak tiles → Your week → My worlds → Daily Rival → pill nav.
+Desktop (≥900px, max 1080px wide): a 3-column grid. Greeting across the top; hero (2 cols) beside the stacked tiles; week (2 cols) beside the rival card; worlds across the bottom.
+
+Data sources, all real:
+
+| Block | Comes from |
+|---|---|
+| Greeting, island % | Profile name; cleared ÷ playable missions (story + mastery) across live worlds (`src/lib/home.ts`) |
+| Streak | `liveStreak()` |
+| Continue hero | `computeUnlocks().next`, its world and mentor. "Start" before the first clear; an "all cleared" card when nothing is left. |
+| XP tile | `p.xp`, today's XP vs the daily goal |
+| Your week | New per-day log `missionDays` (missions finished per local day, replays included). Older saves are rebuilt from what the records prove (first clear and latest run per mission); runs in between left no trace and are not guessed. Empty state when the week is empty. |
+| My worlds | Story missions cleared per world, mastery, unlock state; faces of the mentors you've met |
+| Daily Rival | Today's record and the win/loss tally from `p.rival` |

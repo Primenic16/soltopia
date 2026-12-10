@@ -64,6 +64,8 @@ export type ProgressionState = {
   proofs: Record<string, ChainProof>;
   /** Skip-test (placement) results by world id: the latest attempt; a pass is final. */
   placement: Record<string, PlacementRecord>;
+  /** Missions finished per local day (YYYY-MM-DD → count), replays included. Feeds "Your week". */
+  missionDays: Record<string, number>;
   /** Onboarding answers and settings */
   profile: Profile;
 };
@@ -102,6 +104,7 @@ export function emptyProgression(): ProgressionState {
     wallet: null,
     proofs: {},
     placement: {},
+    missionDays: {},
     profile: { name: null, goal: null, level: null, roast: "cheeky", adult: null, dailyGoal: "regular", onboarded: false, createdAt: null },
   };
 }
@@ -186,7 +189,8 @@ export function applyMissionResult(
   };
 
   const xp = lines.reduce((a, l) => a + l.xp, 0);
-  const state: ProgressionState = { ...touchDay(prev, today, xp), missions: { ...prev.missions, [id]: record }, ledger };
+  const missionDays = { ...prev.missionDays, [today]: (prev.missionDays[today] ?? 0) + 1 };
+  const state: ProgressionState = { ...touchDay(prev, today, xp), missions: { ...prev.missions, [id]: record }, ledger, missionDays };
   return { state, award: { xp, fragment, firstClear, newBestStars, conquerBonus, streakAfter: state.streak, lines } };
 }
 
@@ -252,9 +256,45 @@ export function migrate(raw: unknown): ProgressionState {
     wallet: r.wallet ?? null,
     proofs: r.proofs ?? {},
     placement: r.placement ?? {},
+    missionDays: r.missionDays && typeof r.missionDays === "object" ? r.missionDays : backfillMissionDays(r.missions ?? {}),
     profile: { ...base.profile, ...(r.profile ?? {}) },
     version: PROGRESSION_VERSION,
   };
+}
+
+/** Local calendar day (YYYY-MM-DD) of an ISO timestamp. */
+export const localDayOf = (iso: string) => new Date(iso).toLocaleDateString("en-CA");
+
+/**
+ * Saves from before the per-day log: rebuild what the records still prove, one finish at the
+ * first clear and one at the latest run. Runs in between left no trace, so they are not guessed.
+ */
+export function backfillMissionDays(missions: Record<string, MissionRecord>): Record<string, number> {
+  const days: Record<string, number> = {};
+  const add = (iso: string | undefined) => {
+    if (!iso || Number.isNaN(Date.parse(iso))) return;
+    const d = localDayOf(iso);
+    days[d] = (days[d] ?? 0) + 1;
+  };
+  for (const m of Object.values(missions)) {
+    add(m.firstCompletedAt);
+    if (m.completions > 1 && m.lastCompletedAt !== m.firstCompletedAt) add(m.lastCompletedAt);
+  }
+  return days;
+}
+
+/** Monday-to-Sunday week holding `today`, with the missions finished each day. */
+export function missionWeek(state: ProgressionState, today: string): { day: string; count: number; isToday: boolean; isFuture: boolean }[] {
+  const [y, m, d] = today.split("-").map(Number);
+  const t = new Date(Date.UTC(y, m - 1, d));
+  const monday = new Date(t);
+  monday.setUTCDate(t.getUTCDate() - ((t.getUTCDay() + 6) % 7));
+  return Array.from({ length: 7 }, (_, i) => {
+    const dt = new Date(monday);
+    dt.setUTCDate(monday.getUTCDate() + i);
+    const day = dt.toISOString().slice(0, 10);
+    return { day, count: state.missionDays[day] ?? 0, isToday: day === today, isFuture: day > today };
+  });
 }
 
 // ---------- skip tests (placement) ----------

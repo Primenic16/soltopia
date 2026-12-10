@@ -10,14 +10,15 @@ import type { CampaignIndex } from "@/lib/campaign/types";
 import { ArtSlot, StatPill, TactileButton, Logo } from "@/components/ui";
 import { installSounds } from "@/lib/sound";
 import { IslandBackdrop, type WorldBackdrop } from "./IslandBackdrop";
+import { Icon, PillNav, type NavTab } from "@/components/ui/kit";
 
-export type Tab = "adventure" | "rival" | "sollie";
+export type Tab = "home" | "adventure" | "rival" | "sollie";
 
 /**
  * "twilight" for menus and competitive modes, "day" for adventure missions.
  * Pass `tab` to show the main game navigation (left out inside missions).
  */
-export function PlayShell({ tone, tab, world, children }: { tone: "twilight" | "day"; tab?: Tab; world?: WorldBackdrop; children: (p: ProgressionState) => ReactNode }) {
+export function PlayShell({ tone, tab, world, nav, calm, children }: { tone: "twilight" | "day"; tab?: Tab; world?: WorldBackdrop; nav?: "pill"; calm?: boolean; children: (p: ProgressionState) => ReactNode }) {
   const p = useProgression();
   const [hydrated, setHydrated] = useState(false);
   useEffect(() => {
@@ -36,6 +37,14 @@ export function PlayShell({ tone, tab, world, children }: { tone: "twilight" | "
       <div className={`play play--${tone}`}>
         <IslandBackdrop tone={tone} world={world} />
         {children(p)}
+      </div>
+    );
+  if (nav === "pill")
+    return (
+      <div className={`play play--${tone} play--pill ${calm ? "play--calm" : ""}`}>
+        <IslandBackdrop tone={tone} world={world} />
+        <PillNav tabs={pillTabs(p)} active={tab} />
+        <div className="play__main">{children(p)}</div>
       </div>
     );
   return (
@@ -66,6 +75,14 @@ const TABS: { id: Tab; href: string; label: string; icon: ReactNode }[] = [
     label: "My Sollie",
     icon: <path d="M12 21c-4.4 0-8-3-8-7.5C4 8 7.6 3 12 3s8 5 8 10.5C20 18 16.4 21 12 21zM9 10h.01M15 10h.01M10 15c1.2.8 2.8.8 4 0" />,
   },
+];
+
+/** The floating pill nav's tabs (UI kit). Home is the landing screen. */
+export const pillTabs = (p: ProgressionState): NavTab[] => [
+  { id: "home", href: "/play/home", label: "Home", icon: Icon.home },
+  { id: "adventure", href: "/play", label: "Map", icon: Icon.map },
+  { id: "rival", href: "/play/rival", label: "Rival", icon: Icon.rival, dot: p.rival[rivalDay()] ? undefined : "Today's challenge is waiting" },
+  { id: "sollie", href: "/play/sollie", label: "Sollie", icon: Icon.sollie },
 ];
 
 /** Main game navigation: bottom bar on phones, side rail on desktop. Icons are placeholders until the UI design lands. */
