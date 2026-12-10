@@ -34,6 +34,18 @@ export const Icon = {
       <path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   ),
+  up: (
+    <svg viewBox="0 0 24 24" aria-hidden>
+      <path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  ),
+  target: (
+    <svg viewBox="0 0 24 24" aria-hidden>
+      <circle cx="12" cy="12" r="9" fill="#fff" stroke={INK} strokeWidth="2" />
+      <circle cx="12" cy="12" r="5" fill="#ff7eb6" stroke={INK} strokeWidth="2" />
+      <circle cx="12" cy="12" r="1.6" fill={INK} />
+    </svg>
+  ),
   crown: (
     <svg viewBox="0 0 24 24" aria-hidden>
       <path d="M3.5 8.5 8 12l4-6 4 6 4.5-3.5-2 10h-13z" fill="#ffd23f" stroke={INK} strokeWidth="2" strokeLinejoin="round" />
@@ -68,14 +80,29 @@ export function GoButton({ size, tone }: { size?: "sm"; tone?: "mint" }) {
   return <span className={`sx-go ${size ? "sx-go--sm" : ""} ${tone ? `sx-go--${tone}` : ""}`} aria-hidden>{Icon.arrow}</span>;
 }
 
-/* ---------- hero card ---------- */
-export function HeroCard({ world, href, eyebrow, title, art, artAlt = "", children }: { world?: string; href: string; eyebrow: ReactNode; title: ReactNode; art?: string; artAlt?: string; children?: ReactNode }) {
+/** One word on a highlighter stripe (hero titles, the welcome card). */
+export function Highlight({ children }: { children: ReactNode }) {
+  return <mark className="sx-hl">{children}</mark>;
+}
+
+/** Dark "Start" pill with an arrow disc. Decorative inside a linked card (the card is the link). */
+export function CtaPill({ children }: { children: ReactNode }) {
   return (
-    <Link href={href} className="sx-hero" {...worldVars(world)}>
+    <span className="sx-cta" aria-hidden>
+      {children}
+      <span className="sx-cta__icon">{Icon.arrow}</span>
+    </span>
+  );
+}
+
+/* ---------- hero card ---------- */
+export function HeroCard({ world, href, eyebrow, title, cta, art, artAlt = "", children }: { world?: string; href: string; eyebrow: ReactNode; title: ReactNode; cta: string; art?: string; artAlt?: string; children?: ReactNode }) {
+  return (
+    <Link href={href} className="sx-hero" aria-label={`${cta}: ${typeof title === "string" ? title : eyebrow}`} {...worldVars(world)}>
       <p className="sx-eyebrow sx-hero__eyebrow">{eyebrow}</p>
       <h2 className="sx-hero__title">{title}</h2>
       <div className="sx-hero__row">
-        <GoButton />
+        <CtaPill>{cta}</CtaPill>
         {children}
       </div>
       {art && <img className="sx-hero__art" src={art} alt={artAlt} />}
@@ -84,14 +111,88 @@ export function HeroCard({ world, href, eyebrow, title, art, artAlt = "", childr
 }
 
 /* ---------- stat tile ---------- */
-export function StatTile({ icon, label, value, sub, tone }: { icon: ReactNode; label: string; value: ReactNode; sub?: ReactNode; tone?: "sun" | "mint" | "sky" }) {
-  return (
-    <div className={`sx-stat ${tone ? `sx-stat--${tone}` : ""}`}>
+export function StatTile({ icon, label, value, unit, sub, tone, href }: { icon: ReactNode; label: string; value: ReactNode; unit?: string; sub?: ReactNode; tone?: "sun" | "mint" | "sky" | "lilac"; href?: string }) {
+  const body = (
+    <>
       <span className="sx-stat__corner">{icon}</span>
+      {href && <span className="sx-stat__go" aria-hidden>{Icon.up}</span>}
       <p className="sx-stat__label">{label}</p>
-      <p className="sx-stat__num">{value}</p>
+      <p className="sx-stat__num">
+        {value}
+        {unit && <small className="sx-stat__unit">{unit}</small>}
+      </p>
       {sub && <p className="sx-stat__sub">{sub}</p>}
+    </>
+  );
+  const cls = `sx-stat ${tone ? `sx-stat--${tone}` : ""}`;
+  return href ? (
+    <Link href={href} className={cls}>
+      {body}
+    </Link>
+  ) : (
+    <div className={cls}>{body}</div>
+  );
+}
+
+/* ---------- progress slider: gradient track with a round knob ---------- */
+export function Slider({ value, label }: { value: number; label: string }) {
+  const pct = Math.round(Math.max(0, Math.min(1, value)) * 100);
+  return (
+    <div className="sx-slider" role="progressbar" aria-label={label} aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct} style={{ "--v": `${pct}%` } as CSSProperties}>
+      <i className="sx-slider__fill" />
+      <i className="sx-slider__knob" />
     </div>
+  );
+}
+
+/* ---------- activity card: tinted art panel, title, big number, corner go-button ---------- */
+export function ActivityCard({ href, world, art, kicker, title, value, unit, children, locked, label }: { href?: string; world?: string; art?: string; kicker?: ReactNode; title: ReactNode; value: ReactNode; unit?: ReactNode; children?: ReactNode; locked?: boolean; label: string }) {
+  const body = (
+    <>
+      <span className="sx-act__panel">{art && <img src={art} alt="" />}{locked && <span className="sx-act__lock">{Icon.lock}</span>}</span>
+      <span className="sx-act__body">
+        {kicker && <span className="sx-act__kicker">{kicker}</span>}
+        <span className="sx-act__title">{title}</span>
+        <span className="sx-act__num">
+          {value}
+          {unit && <small>{unit}</small>}
+        </span>
+        {children}
+      </span>
+      {!locked && <span className="sx-act__go" aria-hidden>{Icon.up}</span>}
+    </>
+  );
+  const cls = `sx-act ${locked ? "is-locked" : ""}`;
+  return href ? (
+    <Link href={href} className={cls} aria-label={label} {...worldVars(world)}>
+      {body}
+    </Link>
+  ) : (
+    <div className={cls} role="group" aria-label={label} {...worldVars(world)}>
+      {body}
+    </div>
+  );
+}
+
+/* ---------- swipe-style pill button and round back button ---------- */
+export function SwipeButton({ children, icon, onClick, disabled }: { children: ReactNode; icon?: ReactNode; onClick: () => void; disabled?: boolean }) {
+  return (
+    <button type="button" className="sx-swipe" onClick={onClick} disabled={disabled}>
+      <span className="sx-swipe__icon">{icon ?? Icon.arrow}</span>
+      <span className="sx-swipe__label">{children}</span>
+      <span className="sx-swipe__chev" aria-hidden>
+        <i /> <i /> <i />
+      </span>
+    </button>
+  );
+}
+export function RoundBack({ onClick, label = "Back" }: { onClick: () => void; label?: string }) {
+  return (
+    <button type="button" className="sx-back" onClick={onClick} aria-label={label}>
+      <svg viewBox="0 0 24 24" aria-hidden>
+        <path d="M15 5l-7 7 7 7" />
+      </svg>
+    </button>
   );
 }
 
@@ -131,12 +232,20 @@ export function Bar({ value, label }: { value: number; label: string }) {
 
 /* ---------- bar chart ---------- */
 export type BarDatum = { key: string; label: string; value: number; highlight?: boolean; faded?: boolean; title: string };
+/** The bar that gets the tooltip in the calm look: today if it has a value, else the best day. */
+const tipIndex = (data: BarDatum[]) => {
+  const t = data.findIndex((d) => d.highlight && d.value > 0);
+  if (t >= 0) return t;
+  const max = Math.max(0, ...data.map((d) => d.value));
+  return max > 0 ? data.findIndex((d) => d.value === max) : -1;
+};
 export function BarChart({ data, label, compact }: { data: BarDatum[]; label: string; compact?: boolean }) {
   const max = Math.max(1, ...data.map((d) => d.value));
+  const tip = tipIndex(data);
   return (
     <div className={`sx-chart ${compact ? "sx-chart--compact" : ""}`} style={{ "--n": data.length } as CSSProperties} role="img" aria-label={label}>
-      {data.map((d) => (
-        <div key={d.key} className={`sx-chart__col ${d.highlight ? "is-today" : ""} ${d.faded ? "is-future" : ""}`} title={d.title}>
+      {data.map((d, i) => (
+        <div key={d.key} className={`sx-chart__col ${d.highlight ? "is-today" : ""} ${d.faded ? "is-future" : ""} ${i === tip ? "has-tip" : ""}`} title={d.title}>
           <div className="sx-chart__track">
             <div className={`sx-chart__bar ${d.value === 0 ? "is-zero" : ""} ${d.highlight ? "is-today" : ""}`} style={{ height: d.value ? `${Math.max(14, (d.value / max) * 100)}%` : undefined }}>
               {d.value > 0 && <span className="sx-chart__val">{d.value}</span>}

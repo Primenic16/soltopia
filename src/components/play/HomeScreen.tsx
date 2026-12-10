@@ -7,7 +7,7 @@ import { progression, rivalDay, today } from "@/lib/progressionStore";
 import { homeData, type WorldCard } from "@/lib/home";
 import { mentorFor } from "@/content/mentors";
 import { asset } from "@/content/assets";
-import { Bar, BarChart, Card, Chip, FaceStack, GoButton, HeroCard, Icon, StatTile, ThemeToggle } from "@/components/ui/kit";
+import { ActivityCard, Bar, BarChart, Card, Chip, FaceStack, GoButton, HeroCard, Highlight, Icon, Slider, StatTile, ThemeToggle } from "@/components/ui/kit";
 import { missionHref } from "./CampaignMap";
 import { PlayShell } from "./PlayShell";
 
@@ -44,12 +44,7 @@ function Home({ p, campaign }: { p: ProgressionState; campaign: CampaignIndex })
         </span>
         <div className="home__hi">
           <h1>{p.profile.name ? `Hey, ${p.profile.name}!` : "Hey, you!"}</h1>
-          <div className="home__progress">
-            <span>
-              Island <b>{pct}%</b>
-            </span>
-            <Bar value={pct / 100} label={`Island progress: ${h.cleared} of ${h.playable} missions cleared`} />
-          </div>
+          <p className="home__sub">{h.next ? `World ${h.next.world.num} · ${h.next.world.title}` : "Every open world cleared"}</p>
         </div>
         <Chip icon={Icon.flame}>
           <span aria-label={`${streak} day streak`}>{streak}</span>
@@ -61,9 +56,21 @@ function Home({ p, campaign }: { p: ProgressionState; campaign: CampaignIndex })
       </div>
 
       <div className="home__stats">
-        <StatTile icon={Icon.bolt} label="Total XP" value={p.xp} sub={xpToday(p, day) >= goal ? `Daily goal ${goal} XP ✓ (${xpToday(p, day)} today)` : `${xpToday(p, day)} of ${goal} XP daily goal`} />
-        <StatTile icon={Icon.flame} tone="sun" label="Day streak" value={streak} sub={streak ? "days in a row" : "Play to start one"} />
+        <StatTile href="/play/map" icon={Icon.target} tone="mint" label="Missions" value={h.cleared} unit="Total" sub={`of ${h.playable}`} />
+        <StatTile href="/play/sollie" icon={Icon.bolt} label="XP" value={p.xp} unit="Total" sub={xpToday(p, day) >= goal ? "Daily goal ✓" : `${xpToday(p, day)}/${goal} today`} />
+        <StatTile href="/play/sollie" icon={Icon.flame} tone="sun" label="Streak" value={streak} unit={streak === 1 ? "day" : "days"} sub={streak ? "in a row" : "Play today"} />
       </div>
+
+      <Card className="home__island" label="Island progress">
+        <div className="sx-card__head">
+          <div>
+            <h2 className="sx-title">Island progress</h2>
+            <p className="sx-sub">{`${h.cleared} of ${h.playable} missions cleared`}</p>
+          </div>
+          <p className="home__pct">{pct}%</p>
+        </div>
+        <Slider value={pct / 100} label={`Island progress: ${h.cleared} of ${h.playable} missions cleared`} />
+      </Card>
 
       <Card className="home__week" label="Your week">
         <div className="sx-card__head">
@@ -92,7 +99,7 @@ function Home({ p, campaign }: { p: ProgressionState; campaign: CampaignIndex })
             />
           )}
         </div>
-        <div className="sx-rail home__rail">
+        <div className="home__acts">
           {h.worlds.map((w) => (
             <WorldTile key={w.world.id} w={w} />
           ))}
@@ -121,12 +128,25 @@ function Continue({ h }: { h: ReturnType<typeof homeData> }) {
       world={world.id}
       href={missionHref(world.id, mission.id)}
       eyebrow={`${h.fresh ? "Start" : "Continue"} · World ${world.num}${mentor ? ` with ${mentor.name}` : ""}`}
-      title={mission.title}
+      title={<HighlightLast text={mission.title} />}
+      cta={h.fresh ? "Start" : "Continue"}
       art={art}
       artAlt={mentor ? `${mentor.name}, ${world.title} mentor` : ""}
     >
       <Chip tone="dark">{mastery ? "Mastery challenge" : `Mission ${mission.num} / ${world.missions.length}`}</Chip>
     </HeroCard>
+  );
+}
+
+/** Puts the title's last word on a highlighter stripe. */
+function HighlightLast({ text }: { text: string }) {
+  const i = text.trimEnd().lastIndexOf(" ");
+  if (i < 0) return <Highlight>{text}</Highlight>;
+  return (
+    <>
+      {text.slice(0, i + 1)}
+      <Highlight>{text.slice(i + 1)}</Highlight>
+    </>
   );
 }
 
@@ -136,34 +156,27 @@ function WorldTile({ w }: { w: WorldCard }) {
   const reachable = w.state === "open" || w.state === "complete";
   const status = w.state === "coming-soon" ? "Coming soon" : w.state === "locked" ? "Locked" : w.state === "complete" ? "Cleared" : null;
   return (
-    <Card
+    <ActivityCard
       href={reachable ? `/play/${w.world.id}` : undefined}
       world={w.world.id}
-      className={`sx-world ${reachable ? "" : "is-locked"} ${w.state === "complete" ? "is-done" : ""}`}
+      art={face}
+      locked={!reachable}
+      kicker={`World ${w.world.num}${mentor ? ` · ${mentor.name}` : ""}`}
+      title={w.world.title}
+      value={w.done}
+      unit={`/ ${w.total} missions`}
       label={`World ${w.world.num}, ${w.world.title}: ${status ?? `${w.done} of ${w.total} missions`}`}
     >
-      <div className="sx-world__top">
-        <Chip tone={reachable ? undefined : "dark"}>World {w.world.num}</Chip>
-        {face && <img className="sx-face sx-face--lg sx-world__face" src={face} alt="" />}
-        {!reachable && <span className="sx-world__lock">{Icon.lock}</span>}
-      </div>
-      <div className="sx-world__body">
-        <h3 className="sx-world__name">{w.world.title}</h3>
-        <div className="sx-world__count">
-          <span>
-            <b>{w.done}</b> / {w.total}
-          </span>
-          {w.masteryDone ? (
-            <span className="sx-world__mastered">
-              {Icon.crown}Mastered
-            </span>
-          ) : (
-            status && <span>{status}</span>
-          )}
-        </div>
+      {w.masteryDone ? (
+        <span className="sx-world__mastered">
+          {Icon.crown}Mastered
+        </span>
+      ) : status ? (
+        <span className="sx-act__status">{status}</span>
+      ) : (
         <Bar value={w.total ? w.done / w.total : 0} label={`${w.world.title}: ${w.done} of ${w.total}`} />
-      </div>
-    </Card>
+      )}
+    </ActivityCard>
   );
 }
 

@@ -18,25 +18,26 @@ The owner kept **both looks as a player setting** (2026-12-10). It's **one compo
 - **Default: Minimal.** This was the main session's recommendation; the owner hasn't overruled it. To flip it, change `DEFAULT_THEME` in `progression.ts`.
 - **Switch in two places:** My Sollie → "Look" and the small switch at the top of Home. Both write the saved setting.
 - **Every `/play` screen follows it:** PlayShell puts `data-theme` on `.play` for Home, map, world screens, missions, skip tests, rival, My Sollie and onboarding.
-- Boards: `~/Downloads/soltopia_visual/58_*` to `63_*` (Home, a world screen and My Sollie, phone and desktop).
+- Boards: `~/Downloads/soltopia_visual/58_*` to `63_*` (Home, a world screen and My Sollie, phone and desktop). Round 4 (Minimal folded with the owner's second reference `docs/ui/reference_purple_learning.webp`): `64_*` to `67_*`.
 
 | | Comic (`data-theme="comic"`) | Minimal (`data-theme="minimal"`, default) |
 |---|---|---|
 | Outlines | 2–4px ink on everything | None (`--line*` = 0) |
 | Shadows | Solid ink slab straight down | Soft, blurred, navy at low opacity |
 | Headings, big numbers | Luckiest Guy | Nunito Sans 900, slightly tight |
-| Ink / dark surfaces | `#1c1030` | Navy `#16213e` |
-| Card face / page | Cream `#fffaf0` on pale mint | White on `#f3f5fa` |
-| Accents | Purple and mint | Blue `#2f6bff` and yellow `#ffd23f`; purple and mint sparingly |
-| Chart | Mint bars, purple today | Pale blue bars, blue today |
-| Active nav tab | Mint | Yellow |
+| Ink / dark surfaces | `#1c1030` | Deep purple-navy `#1b1530` |
+| Card face / page | Cream `#fffaf0` on pale mint | White on pale lilac `#f6f3fc` |
+| Accents | Purple and mint | **Solana purple `#9945ff` and mint `#14f195` lead** (owner, 2026-12-10). Lilac `#d9c7ff` and butter `#fff0a6` are extra accents only |
+| Chart | Mint bars, purple today | Hatched pale bars, purple pill for today (or the best day), dark tooltip |
+| Active nav tab | Mint | Mint circle set apart from the dark pill by a ring |
+| Stat tiles | Cream card, coloured corner | Solid colour blocks (mint, lilac, butter), white icon badge, ↗ |
 | Character art | Ink outline where it breaks out | Soft drop shadow |
 
 World colours, layout, spacing, data and characters are the same in both. Themes only swap **role tokens** (`--f-head`, `--fw-head`, `--ls-head`, `--progress`, `--chart-bar`, `--chart-today`, `--nav-active`, `--c-well`, the `--shadow-*`, `--go-shadow`, `--art-filter` and line tokens), plus a short list of overrides at the end of `kit.css`. When the owner picks one, the other can be removed in one place.
 
 The rest of this document describes Comic, where the kit started. For Minimal, read the table above over it.
 
-**Older screens in Minimal.** Map, world path, missions, rival and My Sollie aren't built from the kit yet. A block at the end of `kit.css` flattens them: no ink outlines, soft shadows, blue tactile buttons with their own darker edge, blue and yellow path nodes, a flat page instead of the island backdrop (world screens keep their faint scene wash), and Nunito Sans for headings.
+**Older screens in Minimal.** Map, world path, missions, rival and My Sollie aren't built from the kit yet. A block at the end of `kit.css` flattens them: no ink outlines, soft shadows, purple tactile buttons with their own darker edge, purple and mint path nodes, a flat page instead of the island backdrop (world screens keep their faint scene wash), and Nunito Sans for headings.
 
 **Not themed yet (still comic in both looks):**
 - The SOLTOPIA wordmark. It's the logo, so this is on purpose.
@@ -131,12 +132,29 @@ Luckiest Guy (`--f-display`) for headings, big numbers, buttons and short punchy
 | **Floating pill nav** | `.sx-nav` / `<PillNav>` | Ink pill floating 14px above the bottom, 7px padding, 56px round tabs. Active tab = mint disc with cream ring and ink icon; others are lilac line icons. Coral dot for something waiting. Desktop (≥900px): the same pill stands up on the left, labels shown. |
 | **Section head** | `.sx-section__head` | Display title left, an accessory right (face stack, chip or `.sx-link`). |
 
+### Round 4 pieces (from the purple learning reference)
+
+Built for Minimal; Comic renders the same markup in its own style.
+
+| Component | Class / React | Recipe |
+|---|---|---|
+| **Highlight** | `.sx-hl` / `<Highlight>` | One word on a butter marker band. Hero uses it on the last word of the mission title; Welcome on "Soltopia". |
+| **CTA pill** | `.sx-cta` / `<CtaPill>` | Black pill with a mint arrow disc. The hero's Start/Continue. `HeroCard` now takes `cta`. |
+| **Hero ribbon** | `.sx-hero` (Minimal) | Lilac edge peeking above, mint edge below, like a stack of cards. |
+| **Stat tile** | `<StatTile href unit>` | Adds a ↗ corner link and a small unit after the number ("Total", "days"). Home has three: Missions, XP, Streak. |
+| **Slider** | `.sx-slider` / `<Slider value>` | Progress as a gradient fill (mint → lilac → purple) with a round knob on hatched track. Island progress uses it beside a big %. |
+| **Activity card** | `.sx-act` / `<ActivityCard>` | Tinted art panel on the left, kicker, title, big number with unit; a round dark ↗ cut into the bottom-right corner. Used for My worlds. Locked = grey, no ↗. |
+| **Chart tooltip** | `<BarChart tipIndex>` | Only one value shows, in a dark tooltip with a tail: today if it has missions, else the best day. |
+| **Swipe pill** | `.sx-swipe` / `<SwipeButton>` | Long dark pill, Sollie disc on the left, `>>>` on the right. Welcome's "Get started". |
+| **Round back** | `.sx-back` / `<RoundBack>` | Round back button for onboarding steps. |
+| **Welcome** | `.welcome` (onboarding first step) | Tilted sticker card ("Welcome to Soltopia"), big Sollie, swipe pill, "practice only" note. **The welcome line is placeholder copy for ChatGPT to replace.** |
+
 Icons (`Icon` in `kit.tsx`) are flat UI glyphs on a 24-unit grid: nav icons are line icons in `currentColor`; tile icons are filled with an ink outline. They are UI, not character art.
 
 ## Home screen
 
-Order on phones: greeting → Continue hero → XP and streak tiles → Your week → My worlds → Daily Rival → pill nav.
-Desktop (≥900px, max 1080px wide): a 3-column grid. Greeting across the top; hero (2 cols) beside the stacked tiles; week (2 cols) beside the rival card; worlds across the bottom.
+Order on phones: greeting → Continue hero → three stat tiles (missions, XP, streak) → Island progress → Your week → My worlds → Daily Rival → pill nav.
+Desktop (≥900px, max 1080px wide): a 3-column grid. Greeting across the top; hero (2 cols) beside the stacked tiles; week (2 cols) beside Island progress and the rival card; worlds across the bottom, 3 per row.
 
 Data sources, all real:
 
@@ -145,6 +163,7 @@ Data sources, all real:
 | Greeting, island % | Profile name; cleared ÷ playable missions (story + mastery) across live worlds (`src/lib/home.ts`) |
 | Streak | `liveStreak()` |
 | Continue hero | `computeUnlocks().next`, its world and mentor. "Start" before the first clear; an "all cleared" card when nothing is left. |
+| Missions tile | Cleared ÷ playable missions |
 | XP tile | `p.xp`, today's XP vs the daily goal |
 | Your week | New per-day log `missionDays` (missions finished per local day, replays included). Older saves are rebuilt from what the records prove (first clear and latest run per mission); runs in between left no trace and are not guessed. Empty state when the week is empty. |
 | My worlds | Story missions cleared per world, mastery, unlock state; faces of the mentors you've met |

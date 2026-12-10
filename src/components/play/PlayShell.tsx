@@ -10,7 +10,7 @@ import type { CampaignIndex } from "@/lib/campaign/types";
 import { ArtSlot, StatPill, TactileButton, Logo } from "@/components/ui";
 import { installSounds } from "@/lib/sound";
 import { IslandBackdrop, type WorldBackdrop } from "./IslandBackdrop";
-import { Icon, PillNav, type NavTab } from "@/components/ui/kit";
+import { Highlight, Icon, PillNav, RoundBack, SwipeButton, type NavTab } from "@/components/ui/kit";
 
 export type Tab = "home" | "adventure" | "rival" | "sollie";
 
@@ -105,6 +105,7 @@ function Onboarding({ theme }: { theme: ProgressionState["profile"]["theme"] }) 
   const [age, setAge] = useState<"adult" | "minor" | null>(null);
   const [roast, setRoast] = useState<RoastLevel>("cheeky");
   const [step, setStep] = useState(0);
+  const [welcome, setWelcome] = useState(true);
   const STEPS = 7;
   const adult = age === "adult";
   const finish = () => {
@@ -115,11 +116,7 @@ function Onboarding({ theme }: { theme: ProgressionState["profile"]["theme"] }) 
 
   const nav = (canGo: boolean, last = false, label?: string) => (
     <div className="onboard__nav">
-      {step > 1 && (
-        <TactileButton tone="ghost" onClick={() => setStep(step - 1)}>
-          Back
-        </TactileButton>
-      )}
+      {step > 1 && <RoundBack onClick={() => setStep(step - 1)} />}
       <TactileButton big tone={last ? "mint" : "primary"} disabled={!canGo} onClick={() => (last ? finish() : setStep(step + 1))}>
         {label ?? (last ? "Let's go" : "Next")}
       </TactileButton>
@@ -133,6 +130,27 @@ function Onboarding({ theme }: { theme: ProgressionState["profile"]["theme"] }) 
     if (a === "minor" && roast === "savage") setRoast("cheeky");
   };
 
+  if (welcome)
+    return (
+      <div className="play play--twilight" data-theme={theme}>
+        <IslandBackdrop tone="twilight" />
+        <section className="welcome" aria-label="Welcome">
+          <div className="welcome__card">
+            <h1>
+              Welcome to <Highlight>Soltopia</Highlight>
+            </h1>
+            <p>Learn crypto on an island where everyone pays in it. Sollie will guide you, and roast you.</p>
+          </div>
+          <img className="welcome__sollie" src="/art/v2/sollie.webp" alt="Sollie the dodo, waving" />
+          <div className="welcome__go">
+            <SwipeButton icon={<img src="/art/v2/sollie.webp" alt="" />} onClick={() => setWelcome(false)}>
+              Get started
+            </SwipeButton>
+            <p className="onboard__note">{ONBOARDING_COPY.done}</p>
+          </div>
+        </section>
+      </div>
+    );
   return (
     <div className="play play--twilight" data-theme={theme}>
       <IslandBackdrop tone="twilight" />
