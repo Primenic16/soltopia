@@ -18,6 +18,7 @@ export function WorldStage({ stage, mentor, eyebrow, title }: { stage: Stage; me
     "--o": `${stage.outline}px`,
     "--tint": stage.tint,
     "--h": `${stage.height * 100}%`,
+    "--h-phone": `${stage.heightPhone * 100}%`,
     "--floor": `${stage.floor * 100}%`,
     "--x": `${stage.x * 100}%`,
     "--x-phone": `${stage.xPhone * 100}%`,

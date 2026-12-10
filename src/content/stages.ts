@@ -13,6 +13,8 @@ export type Stage = {
    *  (where they stand, how big the props around them are). The stage always shows the
    *  scene's full height, so this holds on every screen. */
   height: number;
+  /** Same on phones (the dialogue box covers his knees there). */
+  heightPhone: number;
   /** Where the feet touch the floor, as a share of the scene's height from the bottom. */
   floor: number;
   /** Left edge of the mentor on desktop (full 3:2 scene), as a share of the width.
@@ -36,7 +38,8 @@ export const STAGES: Record<string, Stage> = {
     focus: "52% 60%",
     // He stands at the front edge of the boardwalk, nearest the camera: next to the
     // foreground crates and the fish counter he reads about 86% of the frame tall.
-    height: 0.86,
+    height: 0.95,
+    heightPhone: 0.86,
     floor: 0.015,
     // Desktop: on the open boards just right of the corner plant and rope coil.
     x: 0.17,
