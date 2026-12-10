@@ -34,6 +34,8 @@ The five moments `/play` uses (`src/content/mentors.ts`): **hello, think, cheer,
 | Kim | over-eager wave, glasses slipping | chews pencil over blueprint | pencil flies out of her bun | coffee spilled on the blueprint | pushes glasses up, tiny house model | LOCKED 2026-12-10 (proud v1 had three arms, kept in `moods/raw/`) |
 | Paul | grand invite to a game | studies a knight, chin on fist | flips the gold king | pinches his nose, fallen king | arms crossed, looks down his nose | LOCKED 2026-12-10 |
 | Ravi | two-finger salute off his shades | phone glow, data in his lenses | rare grin, fist bump | red warning on his phone, 'nah' | hood up, arms crossed, glint | LOCKED 2026-12-10 (shades always on) |
+| Nathalie | mocking bye-bye wave | scheming, twirls hair | haughty 'ohoho' laugh | tongue out, points at you | hair flip, chin up | DRAFT: taunting set = flirt level 0 |
+| Nathalie (warmer) | playful wink | impressed, chin on hand | blushing smile | blown kiss | promise: gift behind her back, beckons | DRAFT: levels 1-3, see `nathalie_conversion_sheet.jpg` and `src/content/nathalieFlirt.ts` |
 
 ## Files and tools
 
