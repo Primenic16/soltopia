@@ -4,7 +4,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef } from "react";
 import { ALL_STEPS, LANDS, LIVE_HOST, type Land, type PathStep } from "@/data/curriculum";
 import { castImg, CAST } from "@/data/cast";
-import { LAND_LOOK, LAND_SPOTS, SCENES, sceneImg, type SpotId } from "@/data/landArt";
+import { LAND_LOOK, LAND_PROPS, LAND_SPOTS, SCENES, propImg, sceneImg, type SpotId } from "@/data/landArt";
 import type { Progress } from "@/lib/progress";
 import { MyAvatar } from "../Avatar";
 import { type StopState } from "../island/CandleStop";
@@ -121,6 +121,22 @@ export function LandScreen({
     return LAND_SPOTS[land.id].slice(0, picks.length).map((s, i) => ({ ...s, at: picks[i] }));
   }, [items, land]);
 
+  const props = useMemo(() => {
+    const names = LAND_PROPS[land.id];
+    if (!names) return [];
+    const out: { name: string; side: 0 | 1; y: number; flip: boolean }[] = [];
+    let k = 0;
+    for (let y = 260; y < height - 40; y += 140) {
+      const side = (k % 2) as 0 | 1;
+      // leave room for a side character standing on this side
+      if (spots.some((sp) => (sp.at.x < 0 ? 1 : 0) === side && y > sp.at.y - 120 && y < sp.at.y + 260)) { k++; continue; }
+      const name = names[k % names.length];
+      out.push({ name, side, y, flip: side === 1 && (name === "palm" || name === "flag") });
+      k++;
+    }
+    return out;
+  }, [land.id, height, spots]);
+
   // Lingo-style road: one smooth curve through every stop (Catmull-Rom → Bézier).
   const road = (pts: { x: number; y: number }[]) => {
     if (pts.length < 2) return "";
@@ -149,8 +165,11 @@ export function LandScreen({
         </div>
 
         <div className="land__path" ref={pathRef} style={{ height }}>
-          {/* side props */}
-          {[0, 1].map((side) => (
+          {/* side props: painted ones where the land has them, else drawn in code */}
+          {props.map((p, i) => (
+            <img key={i} src={propImg(land.id, p.name)} alt="" className="land__prop" style={{ left: `calc(50% + ${p.side ? 146 : -146}px)`, top: p.y, transform: `translate(-50%, -100%)${p.flip ? " scaleX(-1)" : ""}` }} />
+          ))}
+          {!LAND_PROPS[land.id] && [0, 1].map((side) => (
             <svg key={side} className={`land__deco land__deco--${side ? "r" : "l"}`} width="96" height={height} viewBox={`0 0 96 ${height}`} aria-hidden>
               {deco
                 .filter((d) => d.side === side && !spots.some((sp) => (sp.at.x < 0 ? 1 : 0) === side && d.y > sp.at.y - 230 && d.y < sp.at.y + 70))
