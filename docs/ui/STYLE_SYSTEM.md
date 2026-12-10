@@ -32,6 +32,14 @@ The owner sent the bear learning app they liked (top stats bar, winding map road
 - The old coin path rules, the island backdrop rules, the old stat pills and the Look switch styles were removed from `play.css` and `kit.css` (archived in `docs/legacy/comic_theme/`). Most Comic-era base rules (outlines, cream faces) still sit under the Minimal layer; they're overridden, not deleted.
 - Boards: `81_bear_road_and_topbar_phone.png`, `82_bear_road_and_topbar_desktop.png`.
 
+### Lesson-card pictures drawn in code (owner, 2026-12-10: "can you try to do them in code?")
+
+- **Library:** `src/components/cardart/` has `parts.tsx` (coin, pill, arrow, candle, panel, person), `icons.tsx` (40 flat icons) and `scenes.tsx` (45 parameterised scenes on a 320 × 180 canvas, 16:9 like the card slot). Scenes take `v` (variant) and `a`–`d` (labels) props and pull colour from the world (`--w-main`, `--w-deep`, `--w-soft`). Flat shapes, soft shadows, rounded corners. Motion (float, pulse, pop) runs only under `prefers-reduced-motion: no-preference`.
+- **Mapping:** `src/content/cardArt.ts` hand-picks a scene for all 253 card art keys. `cardArtFor()` falls back to keyword rules on the title and body, so a new card is never blank. `tests/cardArt.test.ts` checks that every key resolves to a real scene and that every card is hand-picked.
+- **Truth:** chart-like scenes are schematics tagged "example": no prices, dates or tickers. Coins are generic (star, T, $) apart from our own flat Solana mark. The fake-site and scam texts are made up.
+- **Approved art still wins:** if a slot gets a ChatGPT file in `src/content/assets.ts`, `CardArt` shows that file instead.
+- **QC:** `/play/dev/card-art` (dev only, 404 in production) shows every card's picture with its title, grouped by world. Boards `83_*`–`90_*` in `~/Downloads/soltopia_visual/`.
+
 **Below:** the token tables and component recipes were written when Comic was the base. Where they mention ink outlines, solid slabs, cream faces or Luckiest Guy, read the Minimal values instead (no outlines, soft shadows, white faces, Nunito Sans 900).
 
 ## Rules

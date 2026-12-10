@@ -411,7 +411,7 @@ const Send: Scene = ({ v = "ok", a = "you", b = "friend", c }) => {
 
 /* ---------- buyers vs sellers balance: v = buyers | sellers | even ---------- */
 const Scale: Scene = ({ v = "even", a = "buyers", b = "sellers" }) => {
-  const tilt = v === "buyers" ? 10 : v === "sellers" ? -10 : 0;
+  const tilt = v === "buyers" ? -10 : v === "sellers" ? 10 : 0; // the heavier pan drops
   return (
     <g>
       <Shadow x={160} y={156} w={110} />
@@ -574,6 +574,7 @@ const Bands: Scene = ({ v = "levels", a }) => {
         <Line pts={mid} color={K.purple} w={2} dash="5 5" />
         <Line pts={[[34, 110], [60, 72], [90, 112], [124, 70], [160, 106], [200, 80], [236, 98], [282, 84]]} color={K.ink} w={3} />
         {v === "squeeze" && <Pill x={240} y={140} text="quiet spell" size={10} />}
+        {a && <Pill x={110} y={150} text={a} size={10} />}
       </Panel>
     );
   }
@@ -627,7 +628,7 @@ const Volume: Scene = ({ v = "bars", a }) => {
 
 /* ---------- gauge: v = low | mid | high | rsi ---------- */
 const Gauge: Scene = ({ v = "mid", a, b }) => {
-  const ang = v === "low" ? -60 : v === "high" ? 60 : v === "rsi" ? 50 : 0;
+  const ang = v === "low" ? -60 : v === "high" ? 60 : v === "rsihigh" ? 72 : v === "rsi" ? 50 : 0;
   return (
     <g>
       <Shadow x={160} y={156} w={170} />
@@ -638,7 +639,7 @@ const Gauge: Scene = ({ v = "mid", a, b }) => {
         <path d="M156 130 L160 54 L164 130 Z" fill={K.ink} />
       </g>
       <circle cx="160" cy="130" r="12" fill={K.ink} />
-      {v === "rsi" ? (
+      {v === "rsi" || v === "rsihigh" ? (
         <g>
           <Label x={80} y={162} text="30" size={12} />
           <Label x={240} y={162} text="70" size={12} />
@@ -1020,10 +1021,10 @@ const Formula: Scene = ({ a = "price", b = "supply", c = "market cap", d = "×" 
     <g className="ca-pop" style={{ animationDelay: "240ms" }}>
       <Block x={246} y={52} w={62} h={66} fill={K.mint} edge={K.mintD} r={16}>
         <text x="277" y="82" textAnchor="middle" fontSize="11" fill={K.ink} {...FONT}>
-          {c.split(" ").slice(0, 1).join(" ")}
+          {c.split(" ").slice(0, Math.ceil(c.split(" ").length / 2)).join(" ")}
         </text>
         <text x="277" y="98" textAnchor="middle" fontSize="11" fill={K.ink} {...FONT}>
-          {c.split(" ").slice(1).join(" ")}
+          {c.split(" ").slice(Math.ceil(c.split(" ").length / 2)).join(" ")}
         </text>
       </Block>
     </g>

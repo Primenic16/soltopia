@@ -34,3 +34,8 @@ test("the keyword fallback never leaves a card blank", () => {
   assert.ok(cardArtFor("zz.new.card1", "Something brand new", "")[0]);
   assert.equal(cardArtFor("zz.new.card2", "Your seed phrase", "")[0], "seed");
 });
+
+test("every learn card is hand-picked (no card relies on the keyword fallback)", async () => {
+  const missing = (await artCards()).filter((c) => !CARD_ART[c.art]).map((c) => c.art);
+  assert.deepEqual(missing, []);
+});
