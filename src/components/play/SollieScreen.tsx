@@ -11,6 +11,7 @@ import { ACHIEVEMENTS } from "@/content/achievements";
 import { DAILY_GOALS, GOAL_LINES, GOALS, LEVELS, ROAST } from "@/content/onboarding";
 import { sollieGreeting } from "@/content/sollie";
 import { ArtSlot, SoundToggle } from "@/components/ui";
+import { ThemeToggle } from "@/components/ui/kit";
 import { Hud, OptionList, PlayShell } from "./PlayShell";
 import { WalletPanel } from "./WalletPanel";
 import { SavePanel } from "./SavePanel";
@@ -53,6 +54,12 @@ export function SollieScreen({ campaign }: { campaign: CampaignIndex }) {
                 <label className="settings__age">
                   <input type="checkbox" checked={p.profile.adult === true} onChange={(e) => progression.setProfile({ adult: e.target.checked, roast: !e.target.checked && p.profile.roast === "savage" ? "cheeky" : p.profile.roast })} /> I&apos;m 18 or older
                 </label>
+              </section>
+
+              <section className="panel" aria-labelledby="look-h">
+                <h2 id="look-h">Look</h2>
+                <ThemeToggle size="lg" value={p.profile.theme} onChange={(theme) => progression.setProfile({ theme })} />
+                <p className="settings__sample">Minimal is flat and clean. Comic has bold ink outlines, like the characters.</p>
               </section>
 
               <section className="panel" aria-labelledby="sound-h">
