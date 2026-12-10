@@ -41,6 +41,7 @@ The rules:
   - smart devices: smart scales, smart lockers with glowing panels, delivery drones, antennas, small screens
   - LED strips under awnings, solar panels on roofs, glowing cables
   - each world's own twist (Ellie: digital art frames on screens; Bernie: glowing padlock lockers and shield domes; Kim: holographic building plans; Paul: holographic chessboard; Ravi: the most tech of all)
+- **Every world is a different kind of place** (owner, 2026-12-10). Change the setting (indoor, beach, rooftop, garden, night street), the camera, the light and the time of day. Never reuse another world's layout, landmarks or props (a lighthouse, a drone, striped stalls...). The crypto tech changes shape to fit each world.
 - **No people, no animals, no characters.** The mentors, Sollie and Nathalie are placed on top by the game.
 - **No text anywhere.** No letters, numbers, logos or readable signs. Use icons, shapes or a soft glow instead.
 
@@ -63,11 +64,16 @@ The rules:
 
 ## The 6 worlds
 
-### World 1: Crypto Basics, Ellie's art market (`world1_cb`)
+### World 1: Crypto Basics, Ellie's art loft (`world1_cb`)
+
+> Owner, 2026-12-10: the plaza market was rejected ("it's just Ali's market but redrawn"). Ellie's world is now an **indoor** loft studio.
 
 - **Ellie** is an artist entrepreneur (`01_ellie_sheet.png`). Her colours: **purple, mint, sunny yellow, white**.
-- **Scene:** an open-air art market and studio on a sunny plaza. Easels with abstract colour paintings, paint splashes, a mural of shapes, craft stalls with striped awnings, hanging fabric, potted flowers, and small tap-to-pay pads on the stalls. Warm morning light.
-- **Path edges:** easels, paint pots, hanging canvases, awnings and flower pots. A few coloured paint drips along the trail.
+- **Scene:** inside her big, bright loft studio, late golden afternoon. The camera looks across the room toward tall arched windows, with a small view of island rooftops and sea at sunset. A huge half-finished mural (bold abstract shapes) with a wooden ladder and paint buckets in front of it. Canvases on easels, stacked against walls, and hanging from ceiling wires on clips. Cosy details: a worn sofa with a paint-splattered throw, potted plants, a record player, string lights, warm floorboards with paint drips.
+- **Crypto native, artist-style:** a glowing "mint press" (like an old printing press) that stamps artwork into a glowing purple-and-mint token; digital canvases showing generative shapes; a tap-to-pay pad and a pixel-pattern pay screen on a small sales table by the door; a floating holographic gallery frame with a coin icon and up/down arrows; a wall shelf of glowing coin tokens in jars; LED strips along the ceiling beams.
+- **Free spot:** calm, empty floorboards in the lower left third, for Ellie to stand.
+- **Path:** looking down onto a long paint-splattered wooden floor runner, running straight off the top and bottom edges. No walls, sky or horizon. Edges: easels, stacked canvases, paint buckets, mint press parts, a pay pad, digital canvases, plants and spilled paint.
+- **Never use** (they belong to Ali's world): market stalls, striped awnings, a lighthouse, a delivery drone, boats, a harbour, a boardwalk, solar panels on roofs, a big candlestick board, fish, crates, a plaza, or the same camera angle.
 
 ### World 2: Wallets and Safety, Bernie's lifeguard beach (`world2_ws`)
 
