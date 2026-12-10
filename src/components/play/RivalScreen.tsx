@@ -13,6 +13,8 @@ import { Hud, PlayShell } from "./PlayShell";
 import { ArnoldSays, MissionPlayer } from "./MissionPlayer";
 import { PopIn } from "./Motion";
 import { ARNOLD } from "@/content/arnold";
+import { MyAvatar } from "@/components/Avatar";
+import { Highlight, Icon, NextArrow, StatTile } from "@/components/ui/kit";
 
 type RivalData = { day: string; steps: QuestionStep[]; rivalCorrect: boolean[]; rivalScore: number; window: { from: string; to: string } };
 type Load = { status: "loading" } | { status: "error"; message: string } | { status: "ready"; data: RivalData };
@@ -106,31 +108,48 @@ export function RivalScreen({ campaign }: { campaign: CampaignIndex }) {
             <>
               {header}
               <section className="rival rival--results">
-                {outcome && <Tape as="h2" tone={outcome === "win" ? "gold" : outcome === "draw" ? "mint" : "pink"}>{outcome === "win" ? "You win!" : outcome === "draw" ? "Draw!" : "She wins!"}</Tape>}
-                <p className="territory__eyebrow">Daily Rival · {fmtDay(d.day)}</p>
-                <h1 className="territory__title">{outcome === "win" ? `You beat ${RIVAL.name}!` : outcome === "draw" ? "It's a draw" : `${RIVAL.name} wins today`}</h1>
-                <div className="rival__vs">
-                  <div>
-                    <span>You</span>
-                    <b>
-                      {score.correct}/{score.total}
-                    </b>
+                <div className="rival__hero">
+                  {outcome && <Tape as="h2" tone={outcome === "win" ? "gold" : outcome === "draw" ? "mint" : "pink"}>{outcome === "win" ? "You win!" : outcome === "draw" ? "Draw!" : "She wins!"}</Tape>}
+                  <p className="territory__eyebrow">Daily Rival · {fmtDay(d.day)}</p>
+                  <h1 className="territory__title">
+                    {outcome === "win" ? (
+                      <>
+                        You beat <Highlight>{RIVAL.name}!</Highlight>
+                      </>
+                    ) : outcome === "draw" ? (
+                      <>
+                        It&apos;s a <Highlight>draw</Highlight>
+                      </>
+                    ) : (
+                      <>
+                        {RIVAL.name} <Highlight>wins</Highlight> today
+                      </>
+                    )}
+                  </h1>
+                  <div className="rival__vs">
+                    <div className={outcome === "win" ? "is-winner" : ""}>
+                      <MyAvatar size={64} className="rival__me" />
+                      <span>You</span>
+                      <b>
+                        {score.correct}/{score.total}
+                      </b>
+                    </div>
+                    <i>VS</i>
+                    <div className={outcome === "loss" ? "is-winner" : ""}>
+                      <ArtSlot id={RIVAL.art} className="rival__face" decorative />
+                      <span>{RIVAL.name}</span>
+                      <b>
+                        {d.rivalScore}/{d.steps.length}
+                      </b>
+                    </div>
                   </div>
-                  <i>vs</i>
-                  <div>
-                    <ArtSlot id={RIVAL.art} className="rival__face" decorative />
-                    <span>{RIVAL.name}</span>
-                    <b>
-                      {d.rivalScore}/{d.steps.length}
-                    </b>
-                  </div>
+                  {outcome && (
+                    <PopIn delay={0.15} className="rival__react">
+                      <ArtSlot id={RIVAL.react[outcome]} alt={`${RIVAL.name} reacting`} />
+                    </PopIn>
+                  )}
+                  <p className="rival__line">“{outcome ? RIVAL.lines[outcome] : RIVAL.intro}”</p>
                 </div>
-                {outcome && (
-                  <PopIn delay={0.15} className="rival__react">
-                    <ArtSlot id={RIVAL.react[outcome]} alt={`${RIVAL.name} reacting`} />
-                  </PopIn>
-                )}
-                <p className="rival__line">“{outcome ? RIVAL.lines[outcome] : RIVAL.intro}”</p>
                 <ol className="rival__table" aria-label="Question by question">
                   {d.steps.map((s, i) => {
                     const mine = score.firstTries.find((f) => f.id === s.id)?.correct;
@@ -158,8 +177,9 @@ export function RivalScreen({ campaign }: { campaign: CampaignIndex }) {
                 <p className="results__note">
                   Record: {tally.wins} won · {tally.losses} lost · {tally.draws} drawn. New questions every day at 00:00 UTC.
                 </p>
-                <TactileButton big tone="ghost" onClick={() => setView({ kind: "lobby" })}>
+                <TactileButton big onClick={() => setView({ kind: "lobby" })}>
                   Done
+                  <NextArrow />
                 </TactileButton>
               </section>
             </>
@@ -169,20 +189,30 @@ export function RivalScreen({ campaign }: { campaign: CampaignIndex }) {
         return (
           <>
             {header}
-            <section className="rival">
-              <p className="territory__eyebrow">Daily Rival · {fmtDay(d.day)}</p>
-              <h1 className="territory__title">Beat today&apos;s score</h1>
-              <div className="rival__card">
-                <ArtSlot id={RIVAL.art} className="rival__portrait" alt={`${RIVAL.name} (fictional rival)`} />
-                <div>
-                  <p className="rival__name">
-                    {RIVAL.name} <span className="rival__tag">Fictional rival</span>
-                  </p>
-                  <p className="rival__line">“{RIVAL.intro}”</p>
-                  <p className="rival__target">
-                    Score to beat: <b>{d.rivalScore}</b> of {d.steps.length}
-                  </p>
+            <section className="rival rival--lobby">
+              <div className="rival__hero">
+                <p className="territory__eyebrow">Daily Rival · {fmtDay(d.day)}</p>
+                <h1 className="territory__title">
+                  Beat today&apos;s <Highlight>score</Highlight>
+                </h1>
+                <div className="rival__duel">
+                  <figure className="rival__side">
+                    <MyAvatar size={72} className="rival__me" />
+                    <figcaption>You</figcaption>
+                  </figure>
+                  <i className="rival__vs-badge">VS</i>
+                  <figure className="rival__side rival__side--her">
+                    <ArtSlot id={RIVAL.art} className="rival__portrait" alt={`${RIVAL.name} (fictional rival)`} />
+                    <figcaption>
+                      {RIVAL.name} <span className="rival__tag">Fictional rival</span>
+                    </figcaption>
+                  </figure>
                 </div>
+                <p className="rival__line">“{RIVAL.intro}”</p>
+                <p className="rival__target">
+                  Score to beat <b>{d.rivalScore}</b>
+                  <span>of {d.steps.length}</span>
+                </p>
               </div>
               {official ? (
                 <div className="rival__done">
@@ -197,15 +227,18 @@ export function RivalScreen({ campaign }: { campaign: CampaignIndex }) {
               ) : (
                 <TactileButton big tone="mint" onClick={() => setView({ kind: "playing", run: Date.now() })}>
                   Play today&apos;s challenge
+                  <NextArrow />
                 </TactileButton>
               )}
+              <div className="rival__record">
+                <StatTile icon={Icon.crown} tone="mint" label="Won" value={tally.wins} />
+                <StatTile icon={Icon.target} tone="lilac" label="Lost" value={tally.losses} />
+                <StatTile icon={Icon.check} tone="sun" label="Drawn" value={tally.draws} />
+              </div>
               <ArnoldSays line={ARNOLD.lines.rival} />
               <ul className="rival__facts">
                 <li>{d.steps.length} questions from real CoinGecko data: daily candles from {fmtDay(d.window.from)} to {fmtDay(d.window.to)} (UTC).</li>
                 <li>Everyone gets the same questions today. Your first finished run is your official score.</li>
-                <li>
-                  Your record: {tally.wins} won · {tally.losses} lost · {tally.draws} drawn
-                </li>
               </ul>
               <p className="card__source">
                 Data powered by{" "}

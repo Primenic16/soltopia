@@ -159,6 +159,12 @@ Built for Minimal; Comic renders the same markup in its own style.
 - **Feedback sheet:** colour block (mint or pink) with 32px top corners, Sollie big, a dark verdict pill ("Correct!" / "Not quite!"), his roast in a white bubble, the explanation on a light panel. CoinGecko source line unchanged.
 - **Results:** a lilac stage with the "Mission cleared!" sticker (one word highlighted), Sollie and the mentor big; then three stat tiles (stars with first-try count, XP earned with total, streak), the XP lines and the actions. All from the run's score and the save.
 
+### Daily Rival (round 5, Minimal)
+
+- **Lobby:** a dark VS card. Eyebrow in mint, "Beat today's score" with one word highlighted, your avatar (mint ring) VS Nathalie (pink ring, "Fictional rival" tag), her line, and the score to beat in a pill. Under it the black Play pill, then three record tiles (won, lost, drawn) from `rivalTally`. Arnold, the facts and "Data powered by CoinGecko" stay.
+- **Run:** uses the mission player styles above; Nathalie reacts in the tinted panel.
+- **Result:** the same dark card with the outcome sticker, both scores (the winner's block turns mint), Nathalie's reaction art and line; then question-by-question rows, XP lines and a black Done pill.
+
 Icons (`Icon` in `kit.tsx`) are flat UI glyphs on a 24-unit grid: nav icons are line icons in `currentColor`; tile icons are filled with an ink outline. They are UI, not character art.
 
 ## Home screen

@@ -713,3 +713,60 @@ a.sx-act:active { transform: translateY(var(--press)); box-shadow: var(--shadow-
 .play[data-theme="minimal"] .results__lines li { border-radius: 18px; background: #fff; box-shadow: var(--shadow-sm); }
 .play[data-theme="minimal"] .results__lines b { color: var(--c-accent-deep); }
 @media (max-width: 420px) { .results__stats .sx-stat { padding: 54px 10px 10px; } .results__stats .sx-stat__num { font-size: 1.9rem; } }
+
+/* ===== Round 5c: Daily Rival ===== */
+.rival__hero { display: grid; gap: var(--sp-2); width: 100%; }
+.rival__duel { display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: var(--sp-2); }
+.rival__side { margin: 0; display: grid; justify-items: center; gap: 6px; font-weight: 800; }
+.rival__side figcaption { display: grid; justify-items: center; gap: 4px; }
+.rival__side .rival__portrait { width: 120px; }
+.rival__vs-badge { align-self: center; font-style: normal; font-family: var(--f-head); font-weight: var(--fw-head); font-size: 1.4rem; }
+.rival__me { border-radius: 50%; }
+.rival__record { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-3); }
+.rival__target span { margin-left: 6px; }
+
+.play[data-theme="minimal"] .rival { gap: 16px; }
+.play[data-theme="minimal"] .rival__hero { position: relative; padding: 22px 18px 20px; border-radius: 32px; background: var(--c-ink); color: #fff; box-shadow: var(--shadow-lg); overflow: hidden; text-align: center; justify-items: center; }
+.play[data-theme="minimal"] .rival__hero::before { content: ""; position: absolute; inset: auto -20% -70px; height: 150px; border-radius: 50%; background: rgba(153, 69, 255, 0.35); }
+.play[data-theme="minimal"] .rival__hero > * { position: relative; }
+.play[data-theme="minimal"] .rival__hero .territory__eyebrow { color: var(--c-mint); }
+.play[data-theme="minimal"] .rival__hero .territory__title { margin: 0; color: #fff; }
+.play[data-theme="minimal"] .rival__hero .sx-hl { color: var(--c-ink); }
+.play[data-theme="minimal"] .rival__duel { width: 100%; max-width: 420px; }
+.play[data-theme="minimal"] .rival__me { width: 88px; height: 88px; box-shadow: 0 0 0 5px var(--c-mint); }
+.play[data-theme="minimal"] .rival__side .rival__portrait { width: 112px; height: 112px; border-radius: 50%; background: #ffd9e4; box-shadow: 0 0 0 5px #ff9fb5; }
+.play[data-theme="minimal"] .rival__vs-badge { display: grid; place-items: center; width: 52px; height: 52px; margin-bottom: 30px; border-radius: 50%; background: var(--c-butter); color: var(--c-ink); font-family: var(--f-head); font-size: 1.1rem; }
+.play[data-theme="minimal"] .rival__tag { margin: 0; padding: 3px 9px; border-radius: var(--r-pill); background: rgba(255, 255, 255, 0.14); color: rgba(255, 255, 255, 0.8); }
+.play[data-theme="minimal"] .rival__hero .rival__line { margin: 4px 0 0; max-width: 34ch; color: rgba(255, 255, 255, 0.78); font-style: normal; }
+.play[data-theme="minimal"] .rival__target { display: inline-flex; align-items: baseline; gap: 6px; margin: 6px 0 0; padding: 8px 18px; border-radius: var(--r-pill); background: rgba(255, 255, 255, 0.1); font-weight: 800; }
+.play[data-theme="minimal"] .rival__target b { font-family: var(--f-head); font-size: 1.8rem; color: var(--c-mint); }
+.play[data-theme="minimal"] .rival__record .sx-stat { padding: 54px 12px 12px; }
+.play[data-theme="minimal"] .rival__record .sx-stat--lilac { --tile: #ffc9d5; }
+.play[data-theme="minimal"] .rival__done { border: 0; border-radius: 24px; background: #c9fbe4; padding: 16px; }
+.play[data-theme="minimal"] .rival__facts { list-style: none; padding: 16px 18px; border-radius: 24px; gap: 8px; }
+.play[data-theme="minimal"] .rival__facts li { padding-left: 22px; position: relative; }
+.play[data-theme="minimal"] .rival__facts li::before { content: ""; position: absolute; left: 0; top: 0.45em; width: 10px; height: 10px; border-radius: 50%; background: var(--c-accent); }
+
+/* results */
+.play[data-theme="minimal"] .rival--results .rival__hero .tape__burst { display: none; }
+.play[data-theme="minimal"] .rival--results .rival__hero .tape__band { rotate: -3deg; background: var(--c-butter); color: var(--c-ink); border-radius: 18px; box-shadow: none; }
+.play[data-theme="minimal"] .rival--results .tape--mint .tape__band { background: var(--c-mint); }
+.play[data-theme="minimal"] .rival--results .tape--pink .tape__band { background: #ff9fb5; }
+.play[data-theme="minimal"] .rival--results .rival__vs { gap: 10px; }
+.play[data-theme="minimal"] .rival--results .rival__vs > div { min-width: 120px; padding: 14px; border-radius: 24px; background: rgba(255, 255, 255, 0.08); box-shadow: none; color: #fff; }
+.play[data-theme="minimal"] .rival--results .rival__vs > div.is-winner { background: var(--c-mint); color: var(--c-ink); }
+.play[data-theme="minimal"] .rival--results .rival__vs b { font-family: var(--f-head); font-size: 2.2rem; }
+.play[data-theme="minimal"] .rival--results .rival__vs i { font-style: normal; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--c-butter); color: var(--c-ink); font-weight: 900; }
+.play[data-theme="minimal"] .rival--results .rival__me { width: 56px; height: 56px; box-shadow: none; }
+.play[data-theme="minimal"] .rival--results .rival__face { width: 56px; height: 56px; border-radius: 50%; }
+.play[data-theme="minimal"] .rival--results .rival__react { width: min(200px, 50vw); }
+.play[data-theme="minimal"] .rival__table { gap: 8px; }
+.play[data-theme="minimal"] .rival__table li { grid-template-columns: 52px 1fr 1fr; align-items: center; padding: 12px 16px; border-radius: 18px; background: #fff; box-shadow: var(--shadow-sm); text-align: left; }
+.play[data-theme="minimal"] .rival__table li > span:first-child { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--c-accent-soft); color: var(--c-accent-deep); font-weight: 900; }
+.play[data-theme="minimal"] .rival__table .is-right { color: #0a8a55; }
+.play[data-theme="minimal"] .rival__table .is-wrong { color: #c8385a; }
+.play[data-theme="minimal"] :is(.rival, .rival--results) .ui-btn--big:not(.ui-btn--ghost) { --face: var(--c-ink); --side: transparent; --text: #fff; min-height: 62px; padding: 9px 9px 9px 26px; border-radius: var(--r-pill); justify-content: space-between; text-transform: none; font-size: 1.12rem; box-shadow: var(--shadow); }
+.play[data-theme="minimal"] .rival .ui-btn--ghost.ui-btn--big { --face: #fff; --side: transparent; border-radius: var(--r-pill); text-transform: none; box-shadow: var(--shadow-sm); }
+@media (min-width: 900px) { .play[data-theme="minimal"] .rival__hero { padding: 28px 28px 24px; } }
+.play[data-theme="minimal"] .rival .rival__hero .territory__eyebrow { color: var(--c-mint) !important; }
+.play[data-theme="minimal"] .rival__duel { align-items: center; }
