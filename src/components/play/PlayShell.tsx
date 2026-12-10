@@ -4,7 +4,7 @@
 import Link from "next/link";
 import { useEffect, useState, type ReactNode } from "react";
 import { DAILY_GOAL_XP, liveStreak, xpToday, type DailyGoal, type ProgressionState, type RoastLevel } from "@/lib/progression";
-import { AGES, DAILY_GOALS, GOALS, IMPOSSIBLE, LEVELS, ONBOARDING_COPY, ROAST } from "@/content/onboarding";
+import { AGES, DAILY_GOALS, GENDERS, GOALS, IMPOSSIBLE, LEVELS, ONBOARDING_COPY, ROAST } from "@/content/onboarding";
 import { progression, rivalDay, today, useProgression } from "@/lib/progressionStore";
 import type { CampaignIndex } from "@/lib/campaign/types";
 import { ArtSlot, StatPill, TactileButton, Logo } from "@/components/ui";
@@ -99,6 +99,7 @@ export function Hud({ p, campaign, back }: { p: ProgressionState; campaign: Camp
 function Onboarding({ theme }: { theme: ProgressionState["profile"]["theme"] }) {
   const [trap, setTrap] = useState<string | null>(null);
   const [name, setName] = useState("");
+  const [gender, setGender] = useState<(typeof GENDERS)[number]["id"] | null>(null);
   const [goal, setGoal] = useState<string | null>(null);
   const [level, setLevel] = useState<string | null>(null);
   const [dailyGoal, setDailyGoal] = useState<DailyGoal | null>(null);
@@ -106,12 +107,12 @@ function Onboarding({ theme }: { theme: ProgressionState["profile"]["theme"] }) 
   const [roast, setRoast] = useState<RoastLevel>("cheeky");
   const [step, setStep] = useState(0);
   const [welcome, setWelcome] = useState(true);
-  const STEPS = 7;
+  const STEPS = 8;
   const adult = age === "adult";
   const finish = () => {
     // Ask the browser to keep our save through storage clean-ups (granted silently or ignored).
     void navigator.storage?.persist?.().catch(() => {});
-    return progression.setProfile({ name: name.trim() || null, goal, level, adult, roast: !adult && roast === "savage" ? "cheeky" : roast, dailyGoal: dailyGoal ?? "regular", onboarded: true, createdAt: new Date().toISOString() });
+    return progression.setProfile({ name: name.trim() || null, gender, goal, level, adult, roast: !adult && roast === "savage" ? "cheeky" : roast, dailyGoal: dailyGoal ?? "regular", onboarded: true, createdAt: new Date().toISOString() });
   };
 
   const nav = (canGo: boolean, last = false, label?: string) => (
@@ -191,26 +192,34 @@ function Onboarding({ theme }: { theme: ProgressionState["profile"]["theme"] }) 
         )}
         {step === 3 && (
           <>
+            <h1>{ONBOARDING_COPY.askGender}</h1>
+            <OptionList items={GENDERS} value={gender} onPick={setGender} />
+            <p className="onboard__note">{ONBOARDING_COPY.genderWhy}</p>
+            {nav(Boolean(gender))}
+          </>
+        )}
+        {step === 4 && (
+          <>
             <h1>{ONBOARDING_COPY.askGoal(name.trim() || null)}</h1>
             <OptionList items={GOALS} value={goal} onPick={setGoal} />
             {nav(Boolean(goal))}
           </>
         )}
-        {step === 4 && (
+        {step === 5 && (
           <>
             <h1>{ONBOARDING_COPY.askLevel}</h1>
             <OptionList items={LEVELS} value={level} onPick={setLevel} />
             {nav(Boolean(level))}
           </>
         )}
-        {step === 5 && (
+        {step === 6 && (
           <>
             <h1>{ONBOARDING_COPY.askDaily}</h1>
             <OptionList items={DAILY_GOALS} value={dailyGoal} onPick={setDailyGoal} />
             {nav(Boolean(dailyGoal))}
           </>
         )}
-        {step === 6 && (
+        {step === 7 && (
           <>
             <ArtSlot id="sollie.hint" className="onboard__sollie onboard__sollie--react" alt="Sollie, getting ready to roast" />
             <h1>{ONBOARDING_COPY.askAge}</h1>

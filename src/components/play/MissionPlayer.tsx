@@ -161,11 +161,24 @@ function LiveIntro({ step, live, onLoad }: { step: Extract<Step, { kind: "live" 
   );
 }
 
+/** Right answers in a row, and misses in a row, at the end of the run so far. */
+function runStreak(attempts: engine.LessonState["attempts"]) {
+  let streak = 0;
+  let misses = 0;
+  for (let i = attempts.length - 1; i >= 0; i--) {
+    if (attempts[i].correct && misses === 0) streak++;
+    else if (!attempts[i].correct && streak === 0) misses++;
+    else break;
+  }
+  return { streak, misses };
+}
+
 function QuestionView({ step, state, onAnswer, reactor }: { step: QuestionStep; state: engine.LessonState; onAnswer: (v: string | number) => void; reactor?: Reactor }) {
   const answered = state.feedback;
+  const who = reactor?.live ? reactor.live(runStreak(state.attempts)) : reactor;
   return (
     <article className={`question question--${step.kind}`}>
-      {reactor && <ReactBubble who={reactor} mood={answered ? (answered.correct ? "cheer" : "wrong") : "think"} />}
+      {who && <ReactBubble who={who} mood={answered ? (answered.correct ? "cheer" : "wrong") : "think"} />}
       <h1 className="question__prompt">{step.prompt}</h1>
       {(step.kind === "choice" || step.kind === "chart-pick") && step.chart && (
         <CandleChart

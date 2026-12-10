@@ -16,6 +16,8 @@ import { PlayShell } from "./PlayShell";
 import { MissionPlayer } from "./MissionPlayer";
 import { MoodFace, PopIn } from "./Motion";
 import { missionHref } from "./CampaignMap";
+import { DoorScene } from "./DoorScene";
+import { rivalFor } from "@/content/rivalFlirt";
 
 type Done = { score: Score; award: Award };
 
@@ -49,6 +51,11 @@ export function MissionRoute({ campaign, mission }: { campaign: CampaignIndex; m
         }
         if (!done) {
           return <MissionPlayer key={run} mission={mission} mentor={mentorFor(world.id)} roast={effectiveRoast(p.profile)} onExit={() => router.push(`/play/${world.id}`)} onDone={onDone} />;
+        }
+        // The end of the game: the last world's mastery, passed for the first time → the secret door.
+        const isFinal = mission.kind === "mastery" && campaign.worlds[campaign.worlds.length - 1]?.id === world.id;
+        if (isFinal && u.worlds[world.id] === "complete" && !p.profile.secretTipAt) {
+          return <DoorScene rival={rivalFor(p.profile.gender, p.profile.rival)} onDone={() => progression.setProfile({ secretTipAt: new Date().toISOString() })} />;
         }
         const next = missionAfter(campaign, mission.id);
         const nextOpen = next && u.missions[next.id] !== "locked";

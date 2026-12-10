@@ -11,7 +11,7 @@
 // Art: flat 2D in art/characters_2d/moods/. Not wired into /play yet; art keys are file names.
 
 import type { Mood } from "@/content/mentors";
-import secretTip from "@/content/secretTip.json";
+import secretTip from "./secretTip.json" with { type: "json" };
 
 export type RivalId = "nathalie" | "dario";
 export type Gender = "male" | "female" | "other";
