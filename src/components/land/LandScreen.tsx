@@ -4,10 +4,11 @@
 import { useEffect, useLayoutEffect, useMemo, useRef } from "react";
 import { ALL_STEPS, LANDS, LIVE_HOST, type Land, type PathStep } from "@/data/curriculum";
 import { castImg, CAST } from "@/data/cast";
-import { LAND_LOOK, LAND_SPOTS, SCENES, sceneImg, type SpotId } from "@/data/landArt";
+import { LAND_LOOK, LAND_PROPS, LAND_SPOTS, SCENES, propImg, sceneImg, type SpotId } from "@/data/landArt";
 import type { Progress } from "@/lib/progress";
 import { MyAvatar } from "../Avatar";
-import { CandleStop, type StopState } from "../island/CandleStop";
+import { type StopState } from "../island/CandleStop";
+import { LevelStop } from "./LevelStop";
 import { Bush, Flower, Palm, Stall, LifeguardTower, Lighthouse, Easel, PaintPots, LabDome, Umbrella, Boat, Rock, INK } from "../island/Scenery";
 
 const ROW = 96; // px between stops
@@ -120,6 +121,22 @@ export function LandScreen({
     return LAND_SPOTS[land.id].slice(0, picks.length).map((s, i) => ({ ...s, at: picks[i] }));
   }, [items, land]);
 
+  const props = useMemo(() => {
+    const names = LAND_PROPS[land.id];
+    if (!names) return [];
+    const out: { name: string; side: 0 | 1; y: number; flip: boolean }[] = [];
+    let k = 0;
+    for (let y = 260; y < height - 40; y += 140) {
+      const side = (k % 2) as 0 | 1;
+      // leave room for a side character standing on this side
+      if (spots.some((sp) => (sp.at.x < 0 ? 1 : 0) === side && y > sp.at.y - 120 && y < sp.at.y + 260)) { k++; continue; }
+      const name = names[k % names.length];
+      out.push({ name, side, y, flip: side === 1 && (name === "palm" || name === "flag") });
+      k++;
+    }
+    return out;
+  }, [land.id, height, spots]);
+
   // Lingo-style road: one smooth curve through every stop (Catmull-Rom → Bézier).
   const road = (pts: { x: number; y: number }[]) => {
     if (pts.length < 2) return "";
@@ -148,8 +165,11 @@ export function LandScreen({
         </div>
 
         <div className="land__path" ref={pathRef} style={{ height }}>
-          {/* side props */}
-          {[0, 1].map((side) => (
+          {/* side props: painted ones where the land has them, else drawn in code */}
+          {props.map((p, i) => (
+            <img key={i} src={propImg(land.id, p.name)} alt="" className="land__prop" style={{ left: `calc(50% + ${p.side ? 146 : -146}px)`, top: p.y, transform: `translate(-50%, -100%)${p.flip ? " scaleX(-1)" : ""}` }} />
+          ))}
+          {!LAND_PROPS[land.id] && [0, 1].map((side) => (
             <svg key={side} className={`land__deco land__deco--${side ? "r" : "l"}`} width="96" height={height} viewBox={`0 0 96 ${height}`} aria-hidden>
               {deco
                 .filter((d) => d.side === side && !spots.some((sp) => (sp.at.x < 0 ? 1 : 0) === side && d.y > sp.at.y - 230 && d.y < sp.at.y + 70))
@@ -162,12 +182,14 @@ export function LandScreen({
             </svg>
           ))}
 
-          {/* the road between stops: pale for the way ahead, deeper blue for the way you walked */}
+          {/* game-map road: a sandy track with a grass rim, pebbles along it */}
           <svg className="land__trail" width="300" height={height} viewBox={`0 0 300 ${height}`} aria-hidden>
-            <path d={roadAll} fill="none" stroke="#A9CBF3" strokeWidth="54" strokeLinecap="round" />
-            <path d={roadAll} fill="none" stroke="#E3EFFF" strokeWidth="44" strokeLinecap="round" />
-            {walked.length > 1 && <path d={road(walked)} fill="none" stroke="#9CC2F5" strokeWidth="44" strokeLinecap="round" />}
-            <path d={roadAll} fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" strokeDasharray="10 14" opacity="0.9" />
+            <path d={roadAll} fill="none" stroke="#6FBF4A" strokeWidth="70" strokeLinecap="round" />
+            <path d={roadAll} fill="none" stroke="#C99A5A" strokeWidth="56" strokeLinecap="round" />
+            <path d={roadAll} fill="none" stroke="#F1D49B" strokeWidth="50" strokeLinecap="round" />
+            {walked.length > 1 && <path d={road(walked)} fill="none" stroke="#F7E2B4" strokeWidth="50" strokeLinecap="round" />}
+            <path d={roadAll} fill="none" stroke="#DDB676" strokeWidth="7" strokeLinecap="round" strokeDasharray="0 46" transform="translate(-12 0)" />
+            <path d={roadAll} fill="none" stroke="#DDB676" strokeWidth="5" strokeLinecap="round" strokeDasharray="0 61" transform="translate(13 6)" />
           </svg>
 
 
@@ -203,12 +225,11 @@ export function LandScreen({
           {items.map((it) => {
             const st = stateOf(it);
             return (
-              <CandleStop
+              <LevelStop
                 key={it.step.id}
-                index={it.globalIdx}
+                num={items.indexOf(it) + 1}
                 state={st}
                 kind={it.step.kind}
-                land={land.id}
                 label={`${it.step.unit.title}: ${it.step.title}`}
                 x={`calc(50% + ${it.x}px)`}
                 y={it.y}
@@ -223,7 +244,7 @@ export function LandScreen({
                 <span>{here.step.kind === "challenge" ? "Chart Challenge" : here.step.kind === "live" ? "Live" : `Lesson ${here.step.indexInUnit + 1} of 4`}</span>
                 <b>{here.step.unit.title}</b>
               </div>
-              <div className="land__pin" style={{ left: `calc(50% + ${here.x}px)`, top: here.y }} aria-label="You are here">
+              <div className="land__pin" style={{ left: `calc(50% + ${here.x + (here.x > 0 ? 62 : -62)}px)`, top: here.y + 34 }} aria-label="You are here">
                 <span className="land__pin-shape">
                   <MyAvatar size={50} />
                 </span>

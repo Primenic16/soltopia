@@ -442,3 +442,28 @@ button.landbar { cursor: pointer; text-align: left; font: inherit; }
 }
 .land__pin-shape .avatar { rotate: 45deg; box-shadow: 0 0 0 2px #fff; }
 @keyframes pin-bob { 50% { translate: 0 -5px; } }
+
+/* game-map level buttons (land path) */
+.lvl { z-index: 5; width: 64px; height: 64px; transform: translate(-50%, -50%); background: none; border: 0; padding: 0; cursor: pointer; display: grid; place-items: center; }
+.lvl__base {
+  position: relative; display: grid; place-items: start center; width: 60px; height: 56px; padding-top: 3px;
+  border-radius: 50%; background: linear-gradient(#fff, #E9E4DA); box-shadow: 0 5px 0 #BDB4A4, 0 9px 10px rgba(60,40,10,0.25);
+}
+.lvl__dome {
+  display: grid; place-items: center; width: 48px; height: 42px; border-radius: 50%;
+  background: radial-gradient(circle at 40% 30%, #FFF3A6 0 18%, #FFD43B 45%, #F5A800 100%);
+  box-shadow: inset 0 -4px 0 rgba(170,100,0,0.35); transition: transform 0.12s;
+}
+.lvl__dome b { font: 900 22px/1 var(--font-display, system-ui); color: #7A4A12; text-shadow: 0 1px 0 #FFE98A; }
+.lvl:active .lvl__dome { transform: translateY(3px); }
+.lvl--challenge .lvl__base, .lvl--live .lvl__base { width: 70px; height: 64px; }
+.lvl--challenge .lvl__dome, .lvl--live .lvl__dome { width: 56px; height: 49px; }
+.lvl--locked { cursor: default; }
+.lvl--locked .lvl__dome { background: radial-gradient(circle at 40% 30%, #E9E9EE 0 18%, #B9B9C2 50%, #8E8E99 100%); box-shadow: inset 0 -4px 0 rgba(40,40,60,0.25); }
+.lvl--locked .lvl__dome b { color: #4D4D58; text-shadow: 0 1px 0 #E2E2E8; }
+.lvl--locked svg path { stroke: #55555F; fill: #eee; }
+.lvl__stars { position: absolute; left: 50%; bottom: -14px; transform: translateX(-50%); display: flex; gap: 0; filter: drop-shadow(0 2px 0 rgba(120,70,0,0.35)); }
+.lvl__glow { position: absolute; inset: -16px; border-radius: 50%; background: radial-gradient(circle, rgba(255,246,170,0.9), rgba(255,246,170,0) 70%); animation: lvl-glow 1.6s ease-in-out infinite; pointer-events: none; }
+@keyframes lvl-glow { 50% { transform: scale(1.18); opacity: 0.6; } }
+.land__trail { filter: drop-shadow(0 4px 0 rgba(60,90,30,0.18)); }
+.land__prop { z-index: 2; width: 84px; height: auto; pointer-events: none; filter: drop-shadow(0 6px 8px rgba(120,80,20,0.18)); }
