@@ -865,7 +865,9 @@ button.bars__row:active { transform: translateY(2px); box-shadow: 0 1px 0 #e3d9f
   border-bottom: 3px solid var(--ink-line);
 }
 .stage__scene { position: absolute; inset: -8px; z-index: 0; background-size: auto calc(100% + 16px); background-repeat: no-repeat; filter: blur(1.1px) saturate(0.92); }
-.stage__scene::after { content: ""; position: absolute; inset: 0; background: rgba(255, 250, 240, 0.07); }
+/* Atmospheric perspective: the farther away (higher up in the scene, toward the horizon),
+   the lighter and hazier; the front boards where the mentor stands stay clear. */
+.stage__scene::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(246, 240, 255, 0.42) 0%, rgba(246, 240, 255, 0.36) 30%, rgba(250, 245, 255, 0.26) 46%, rgba(255, 250, 240, 0.12) 62%, rgba(255, 250, 240, 0.03) 78%, transparent 88%); }
 .stage__title { position: absolute; top: 12px; left: 12px; z-index: 4; background: var(--cream); border: 3px solid var(--ink-line); border-radius: 14px; box-shadow: 0 4px 0 var(--ink-line); padding: 6px 12px 8px; transform: rotate(-1.5deg); }
 .stage__title h1 { margin: 0; font-size: clamp(1.3rem, 5.4vw, 2rem); line-height: 1.05; color: var(--ink-line); }
 .stage__eyebrow { margin: 0; font-weight: 900; font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: #7a3fe0; }
