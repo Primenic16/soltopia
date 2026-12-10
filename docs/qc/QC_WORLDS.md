@@ -4,6 +4,14 @@ Newest at the top. Standard: [QC_WORLDS_STANDARD.md](QC_WORLDS_STANDARD.md). Pac
 
 ---
 
+## world3_mf_scene_v2 (2026-12-10): PASS, installed
+
+- Source: ChatGPT (primenic16), second version with crypto tech on every stall. Master `art/source/worlds/world3_mf_scene_master.png` (1536x1024); 4K `world3_mf_scene_4k.png` (3840x2560, Real-ESRGAN anime 4x then resized); in-game `public/art/v2/worlds/world3_mf_scene.webp` (2400x1600), slot `mf.diorama`.
+- Style matches the sheets: dark outlines, flat colours. The flatness flag (0.37) comes from the requested neon glows, not drift.
+- Crypto native: yes. Solar roofs, delivery drone, pay pads, pixel pay screens, holo price tags, smart scale, token jar and dispenser, smart lockers, live-chart board, boat antennas and screens.
+- No people, no text, no logos. Calm lower third (boardwalk), free spot left of centre.
+- Minor, accepted: a tiny pink smudge on the drone's side; slightly blurry centres on the two pixel pay screens; boat masts read a little like crosses.
+
 ## 2026-12-10 · Tool test on stand-ins (not world images)
 
 - `art/map/lifeguard.png` run as a World 2 path, and `art/map/landmarks_sheet.png` run as a World 3 scene, to prove the tool. Packs in `~/Downloads/soltopia_qc/_standin_path/` and `_standin_scene/`.

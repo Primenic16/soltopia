@@ -80,7 +80,7 @@ export const ASSETS: Record<string, AssetSlot> = Object.fromEntries(
     // World backgrounds, Nathalie's cartoon style, no characters, no text (brief: docs/CHATGPT_BACKGROUNDS_BRIEF.md)
     slot("cb.diorama", "Crypto Basics: Ellie's open-air art market and studio", 16 / 10),
     slot("ws.diorama", "Wallets and Safety: Bernie's beach and lifeguard tower", 16 / 10),
-    slot("mf.diorama", "Market Fundamentals: Ali's harbour fish market at morning", 16 / 10),
+    slot("mf.diorama", "Market Fundamentals: Ali's crypto-native harbour fish market (v2, 2026-12-10)", 3 / 2, "/art/v2/worlds/world3_mf_scene.webp"),
     slot("rc.diorama", "Reading Charts: Kim's architecture studio over the city", 16 / 10),
     slot("rs.diorama", "Risk and Strategy: Paul's chess garden on the cliffs", 16 / 10),
     slot("so.diorama", "Solana and On-chain: Ravi's neon tech district at dusk", 16 / 10),
