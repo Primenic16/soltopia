@@ -13,6 +13,7 @@ import { ArtSlot, ProgressBar, SoundToggle, TactileButton, Tape } from "@/compon
 import { play } from "@/lib/sound";
 import { MoodFace, ReactBubble, type Reactor } from "./Motion";
 import { HighlightLast, NextArrow } from "@/components/ui/kit";
+import { CardArt } from "@/components/cardart/CardArt";
 
 const PHASE_LABEL: Record<Phase, string> = { learn: "Learn", practise: "Practise", conquer: "Conquer" };
 
@@ -117,7 +118,7 @@ function CardView({ step, mentor }: { step: Extract<Step, { kind: "card" }>; men
       {step.demo ? (
         <CandleChart candles={step.demo.candles} labels={step.demo.labels} illustration />
       ) : (
-        step.art && <ArtSlot id={step.art} className="card__art" />
+        step.art && <CardArt id={step.art} title={step.title} body={step.body} className="card__art" />
       )}
       <h1 className="card__title">
         <HighlightLast text={step.title} />
