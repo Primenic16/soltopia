@@ -6,7 +6,6 @@ import { motion, useReducedMotion } from "motion/react";
 import { asset } from "@/content/assets";
 import type { Mentor } from "@/content/mentors";
 import type { Stage } from "@/content/stages";
-import { MoodFace } from "./Motion";
 
 export function WorldStage({ stage, mentor, eyebrow, title }: { stage: Stage; mentor: Mentor; eyebrow: string; title: string }) {
   const [i, setI] = useState(0);
@@ -21,13 +20,15 @@ export function WorldStage({ stage, mentor, eyebrow, title }: { stage: Stage; me
     "--h": `${stage.height * 100}%`,
     "--floor": `${stage.floor * 100}%`,
     "--x": `${stage.x * 100}%`,
-    backgroundImage: scene ? `url(${scene})` : undefined,
-    backgroundPosition: stage.focus,
+    "--x-phone": `${stage.xPhone * 100}%`,
   } as CSSProperties;
+  const backdrop = { backgroundImage: scene ? `url(${scene})` : undefined, backgroundPosition: stage.focus } as CSSProperties;
   const mask = art.file ? { WebkitMaskImage: `url(${art.file})`, maskImage: `url(${art.file})` } : {};
 
   return (
     <section className={`stage stage--light-${stage.light}`} style={vars} aria-label={`${title}, ${mentor.name}'s world`}>
+      {/* The scene sits slightly out of focus behind the mentor, so they read first. */}
+      <div className="stage__scene" style={backdrop} aria-hidden />
       <div className="stage__title">
         <p className="stage__eyebrow">{eyebrow}</p>
         <h1>{title}</h1>
@@ -51,7 +52,6 @@ export function WorldStage({ stage, mentor, eyebrow, title }: { stage: Stage; me
       )}
 
       <button type="button" className="stage__bubble" onClick={() => setI(last ? 0 : i + 1)} aria-live="polite">
-        <MoodFace who={mentor} mood={say.mood} className="stage__face" />
         <span className="stage__say">
           <b>{mentor.name}</b>
           {say.line}

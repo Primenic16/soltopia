@@ -15,8 +15,11 @@ export type Stage = {
   height: number;
   /** Where the feet touch the floor, as a share of the scene's height from the bottom. */
   floor: number;
-  /** Horizontal place of the mentor's left edge, as a share of the stage width. */
+  /** Left edge of the mentor on desktop (full 3:2 scene), as a share of the width.
+   *  Pick a spot where the floor is open: never on a plant, crate or prop. */
   x: number;
+  /** Same on phones, where the scene is cropped around `focus`. */
+  xPhone: number;
   /** Where the scene's key light comes from; sets the cast shadow and the shading side. */
   light: "left" | "right";
   /** Extra ink outline around the mentor, in px at stage size. */
@@ -35,7 +38,10 @@ export const STAGES: Record<string, Stage> = {
     // foreground crates and the fish counter he reads about 86% of the frame tall.
     height: 0.86,
     floor: 0.015,
-    x: 0.04,
+    // Desktop: on the open boards just right of the corner plant and rope coil.
+    x: 0.17,
+    // Phone: the crop hides that corner, so he stands at the left edge.
+    xPhone: 0.02,
     // Open harbour and sky on the left: light from the front-left.
     light: "left",
     outline: 3,
