@@ -798,3 +798,11 @@ a.sx-act:active { transform: translateY(var(--press)); box-shadow: var(--shadow-
 .play[data-theme="minimal"] .path__label { padding: 4px 10px; border-radius: 12px; background: #fff; box-shadow: var(--shadow-sm); color: var(--c-ink); font-weight: 800; }
 .play[data-theme="minimal"] .path__stop.is-current .path__label { background: var(--c-ink); color: #fff; }
 .play[data-theme="minimal"] .path__stop.is-locked .path__label { color: var(--c-ink-soft); }
+
+/* ===== Round 5e: skip test intro and result (reuses the results stage) ===== */
+.placement .rival__facts { width: 100%; text-align: left; }
+.play[data-theme="minimal"] .placement .results__stage { background: var(--c-lilac); }
+.play[data-theme="minimal"] .placement h1 .sx-hl { padding: 0 6px; }
+.play[data-theme="minimal"] .placement .linkish { font-weight: 800; color: var(--c-ink-soft); }
+.play[data-theme="minimal"] .placement .rival__facts { padding: 16px 18px; border-radius: 24px; background: #fff; box-shadow: var(--shadow-sm); }
+.placement .results__stats .sx-stat__num { font-size: clamp(1.5rem, 6.5vw, 2.4rem); }

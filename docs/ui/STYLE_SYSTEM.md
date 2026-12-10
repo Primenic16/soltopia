@@ -171,6 +171,10 @@ Built for Minimal; Comic renders the same markup in its own style.
 - **Skip test:** a lilac block with a white icon badge and a black pill with the arrow disc.
 - **Path:** the current path layout stays (the bear-style coin path is on hold). Stops are flat coins with a darker bottom edge: purple = open, mint with ✓ = done, pale lilac with a lock = locked, butter with a crown = mastery. Kit icons replace the emoji in both themes. Current stop: mint halo, black "Start" pill, dark label. Other labels are white pills. The flat world wash and the faint scene stay.
 
+### Skip test (round 5, Minimal)
+
+Reuses the results stage: a lilac panel with the "Skip test" sticker and Sollie big. The intro shows the world name highlighted and three tiles with the real rules (80% first try, the real-data step, one try a day), the rules list and a black Start pill. The result shows "Test passed!" or "Not this time", tiles for first-try score, the real-data step and XP, the note and a black pill back to the world or on to the next one. The test run uses the mission player styles.
+
 Icons (`Icon` in `kit.tsx`) are flat UI glyphs on a 24-unit grid: nav icons are line icons in `currentColor`; tile icons are filled with an ink outline. They are UI, not character art.
 
 ## Home screen
