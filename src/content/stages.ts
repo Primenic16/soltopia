@@ -9,6 +9,16 @@ export type Stage = {
   scene: string;
   /** CSS background-position, so phones keep the right part of the scene. */
   focus: string;
+  /** Mentor height as a share of the scene's height, from the scene's own perspective
+   *  (where they stand, how big the props around them are). The stage always shows the
+   *  scene's full height, so this holds on every screen. */
+  height: number;
+  /** Where the feet touch the floor, as a share of the scene's height from the bottom. */
+  floor: number;
+  /** Horizontal place of the mentor's left edge, as a share of the stage width. */
+  x: number;
+  /** Where the scene's key light comes from; sets the cast shadow and the shading side. */
+  light: "left" | "right";
   /** Extra ink outline around the mentor, in px at stage size. */
   outline: number;
   /** Colour washed lightly over the mentor to match the scene's light. */
@@ -20,7 +30,14 @@ export type Stage = {
 export const STAGES: Record<string, Stage> = {
   "market-fundamentals": {
     scene: "mf.diorama",
-    focus: "58% 60%",
+    focus: "52% 60%",
+    // He stands at the front edge of the boardwalk, nearest the camera: next to the
+    // foreground crates and the fish counter he reads about 86% of the frame tall.
+    height: 0.86,
+    floor: 0.015,
+    x: 0.04,
+    // Open harbour and sky on the left: light from the front-left.
+    light: "left",
     outline: 3,
     tint: "rgba(255, 196, 140, 0.16)",
     talk: [

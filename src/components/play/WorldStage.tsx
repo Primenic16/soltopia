@@ -15,10 +15,19 @@ export function WorldStage({ stage, mentor, eyebrow, title }: { stage: Stage; me
   const art = asset(mentor.art);
   const say = stage.talk[i];
   const last = i === stage.talk.length - 1;
-  const vars = { "--o": `${stage.outline}px`, "--tint": stage.tint, backgroundImage: scene ? `url(${scene})` : undefined, backgroundPosition: stage.focus } as CSSProperties;
+  const vars = {
+    "--o": `${stage.outline}px`,
+    "--tint": stage.tint,
+    "--h": `${stage.height * 100}%`,
+    "--floor": `${stage.floor * 100}%`,
+    "--x": `${stage.x * 100}%`,
+    backgroundImage: scene ? `url(${scene})` : undefined,
+    backgroundPosition: stage.focus,
+  } as CSSProperties;
+  const mask = art.file ? { WebkitMaskImage: `url(${art.file})`, maskImage: `url(${art.file})` } : {};
 
   return (
-    <section className="stage" style={vars} aria-label={`${title}, ${mentor.name}'s world`}>
+    <section className={`stage stage--light-${stage.light}`} style={vars} aria-label={`${title}, ${mentor.name}'s world`}>
       <div className="stage__title">
         <p className="stage__eyebrow">{eyebrow}</p>
         <h1>{title}</h1>
@@ -31,9 +40,13 @@ export function WorldStage({ stage, mentor, eyebrow, title }: { stage: Stage; me
           animate={reduce ? undefined : { y: [0, -4, 0] }}
           transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut" }}
         >
+          {/* Cast shadow: his own silhouette laid on the floor, away from the light. */}
+          <span className="stage__cast" style={mask} aria-hidden />
           <span className="stage__shadow" aria-hidden />
           <img src={art.file} alt={`${mentor.name}, ${mentor.role.toLowerCase()}`} className="stage__art" />
-          <span className="stage__tint" style={{ WebkitMaskImage: `url(${art.file})`, maskImage: `url(${art.file})` }} aria-hidden />
+          {/* The scene's light on him: colour wash, shade on the far side, darker feet. */}
+          <span className="stage__tint" style={mask} aria-hidden />
+          <span className="stage__shade" style={mask} aria-hidden />
         </motion.div>
       )}
 

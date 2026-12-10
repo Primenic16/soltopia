@@ -855,40 +855,56 @@ button.bars__row:active { transform: translateY(2px); box-shadow: 0 1px 0 #e3d9f
 .onboard__roast::before { content: ""; position: absolute; top: -12px; left: 50%; margin-left: -10px; border: 10px solid transparent; border-top: 0; border-bottom: 12px solid #ff4f7b; }
 .play--twilight .onboard .choice.is-selected { background: #9945ff; color: #fff; border-color: var(--ink-line, #1c1030); box-shadow: 0 4px 0 var(--ink-line, #1c1030); }
 
-/* ---------- world stage: the scene fills the screen, the mentor stands in it ---------- */
+/* ---------- world stage: the scene fills the screen, the mentor stands in it ----------
+   The stage always shows the scene's full height (3:2 on desktop; cover by height on
+   phones), so the mentor's height and floor line are set in the scene's own proportions. */
 .stage {
   position: relative; overflow: hidden; isolation: isolate;
-  margin: 0 -16px; height: min(78vh, 620px); min-height: 460px;
-  background-color: #b8a2ff; background-size: cover; background-repeat: no-repeat;
+  margin: 0 -16px; height: min(70vh, 600px); min-height: 440px;
+  background-color: #b8a2ff; background-size: auto 100%; background-repeat: no-repeat;
   border-bottom: 3px solid var(--ink-line);
 }
-.stage::after { content: ""; position: absolute; inset: auto 0 0 0; height: 22%; background: linear-gradient(transparent, rgba(28, 16, 48, 0.28)); pointer-events: none; z-index: 1; }
-.stage__title { position: absolute; top: 12px; left: 12px; z-index: 3; background: var(--cream); border: 3px solid var(--ink-line); border-radius: 14px; box-shadow: 0 4px 0 var(--ink-line); padding: 6px 12px 8px; transform: rotate(-1.5deg); }
+.stage__title { position: absolute; top: 12px; left: 12px; z-index: 4; background: var(--cream); border: 3px solid var(--ink-line); border-radius: 14px; box-shadow: 0 4px 0 var(--ink-line); padding: 6px 12px 8px; transform: rotate(-1.5deg); }
 .stage__title h1 { margin: 0; font-size: clamp(1.3rem, 5.4vw, 2rem); line-height: 1.05; color: var(--ink-line); }
 .stage__eyebrow { margin: 0; font-weight: 900; font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: #7a3fe0; }
-.stage__mentor { position: absolute; left: 3%; bottom: 3%; height: 64%; z-index: 2; }
-.stage__art, .stage__tint { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+.stage__mentor { position: absolute; left: var(--x); bottom: var(--floor); height: var(--h); z-index: 2; }
+.stage__art, .stage__tint, .stage__shade, .stage__cast { position: absolute; inset: 0; width: 100%; height: 100%; }
+.stage__tint, .stage__shade, .stage__cast { -webkit-mask-size: contain; mask-size: contain; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: center bottom; mask-position: center bottom; pointer-events: none; }
 .stage__art {
-  object-fit: contain;
+  object-fit: contain; object-position: center bottom;
   filter: drop-shadow(var(--o) 0 0 var(--ink-line)) drop-shadow(calc(-1 * var(--o)) 0 0 var(--ink-line)) drop-shadow(0 var(--o) 0 var(--ink-line)) drop-shadow(0 calc(-1 * var(--o)) 0 var(--ink-line));
 }
-.stage__tint { background: var(--tint); -webkit-mask-size: contain; mask-size: contain; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: center; mask-position: center; mix-blend-mode: multiply; pointer-events: none; }
-.stage__shadow { position: absolute; left: 8%; right: 8%; bottom: -3%; height: 7%; border-radius: 50%; background: radial-gradient(closest-side, rgba(28, 16, 48, 0.45), transparent); }
+/* Light: a warm wash, then cel shade on the side away from the light and at the feet. */
+.stage__tint { background: var(--tint); mix-blend-mode: multiply; }
+.stage__shade { mix-blend-mode: multiply; }
+.stage--light-left .stage__shade { background: linear-gradient(100deg, transparent 52%, rgba(60, 30, 90, 0.26) 64%, rgba(60, 30, 90, 0.3)), linear-gradient(to top, rgba(60, 30, 90, 0.32), transparent 14%); }
+.stage--light-right .stage__shade { background: linear-gradient(-100deg, transparent 52%, rgba(60, 30, 90, 0.26) 64%, rgba(60, 30, 90, 0.3)), linear-gradient(to top, rgba(60, 30, 90, 0.32), transparent 14%); }
+/* Cast shadow: the silhouette squashed onto the boards, leaning away from the light. */
+.stage__cast { background: rgba(40, 18, 60, 0.34); transform-origin: 50% 100%; filter: blur(2px); z-index: -1; }
+.stage--light-left .stage__cast { transform: scaleY(0.34) skewX(-50deg); }
+.stage--light-right .stage__cast { transform: scaleY(0.34) skewX(50deg); }
+/* Contact shadow right under the feet. */
+.stage__shadow { position: absolute; left: -14%; right: -18%; bottom: -2.2%; height: 5.5%; border-radius: 50%; background: radial-gradient(closest-side, rgba(28, 16, 48, 0.6), rgba(28, 16, 48, 0.22) 65%, transparent); z-index: -1; }
+
+/* Phones: a dialogue box along the bottom, over his knees, like a visual novel. */
 .stage__bubble {
-  position: absolute; z-index: 3; left: 40%; right: 10px; bottom: 34%;
+  position: absolute; z-index: 3; left: 10px; right: 10px; bottom: 12px;
   display: grid; grid-template-columns: 52px 1fr; gap: 4px 10px; align-items: start; text-align: left;
   font: inherit; color: var(--ink-line); cursor: pointer;
   background: var(--cream); border: 3px solid var(--ink-line); border-radius: 18px; box-shadow: 0 5px 0 var(--ink-line); padding: 10px 12px;
 }
-.stage__bubble::before { content: ""; position: absolute; left: -14px; bottom: 18px; border: 9px solid transparent; border-right: 14px solid var(--ink-line); border-left: 0; }
+.stage__bubble::before { content: ""; position: absolute; left: 34px; top: -16px; border: 9px solid transparent; border-bottom: 14px solid var(--ink-line); border-top: 0; }
 .stage__bubble:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--ink-line); }
 .stage__face { width: 52px; height: 52px; }
 .stage__say { font-weight: 700; font-size: 0.95rem; line-height: 1.35; }
 .stage__say b { display: block; color: #7a3fe0; font-weight: 900; }
 .stage__next { grid-column: 2; justify-self: end; font-family: var(--font-display); font-size: 0.85rem; color: #7a3fe0; }
 @media (min-width: 600px) and (max-width: 899px) { .stage { margin: 0 -24px; } }
+/* Desktop: the whole 3:2 scene, the bubble beside his head. */
 @media (min-width: 900px) {
-  .stage { margin: 0; border: 3px solid var(--ink-line); border-radius: 24px; box-shadow: 0 6px 0 var(--ink-line); height: min(72vh, 600px); }
-  .stage__mentor { left: 6%; height: 70%; }
-  .stage__bubble { left: 34%; right: auto; width: min(440px, 52%); bottom: 42%; }
+  .stage { margin: 0; height: auto; min-height: 0; aspect-ratio: 3 / 2; background-size: cover; border: 3px solid var(--ink-line); border-radius: 24px; box-shadow: 0 6px 0 var(--ink-line); }
+  .stage__title { left: auto; right: 14px; top: 14px; transform: rotate(1.5deg); }
+  .stage__bubble { left: calc(var(--x) + 27%); right: auto; bottom: auto; top: 20%; width: min(420px, 44%); }
+  .stage__bubble::before { left: -14px; top: 26px; border: 9px solid transparent; border-right: 14px solid var(--ink-line); border-left: 0; }
 }
