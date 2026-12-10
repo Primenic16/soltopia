@@ -35,9 +35,9 @@ The five moments `/play` uses (`src/content/mentors.ts`): **hello, think, cheer,
 | Kim | over-eager wave, glasses slipping | chews pencil over blueprint | pencil flies out of her bun | coffee spilled on the blueprint | pushes glasses up, tiny house model | LOCKED 2026-12-10 (proud v1 had three arms, kept in `moods/raw/`) |
 | Paul | grand invite to a game | studies a knight, chin on fist | flips the gold king | pinches his nose, fallen king | arms crossed, looks down his nose | LOCKED 2026-12-10 |
 | Ravi | two-finger salute off his shades | phone glow, data in his lenses | rare grin, fist bump | red warning on his phone, 'nah' | hood up, arms crossed, glint | LOCKED 2026-12-10 (shades always on) |
-| Nathalie | mocking bye-bye wave | scheming, twirls hair | haughty 'ohoho' laugh | tongue out, points at you | hair flip, chin up | DRAFT: taunting set = flirt level 0 |
+| Nathalie | mocking bye-bye wave | scheming, twirls hair | haughty 'ohoho' laugh | tongue out, points at you | hair flip, chin up | LOCKED 2026-12-10: taunting set = flirt level 0 |
 | Dario | smug lazy wave | bored eye-roll, arms crossed | sarcastic slow clap | 'too easy' shrug | lean-in smirk, straightens collar | LOCKED 2026-12-10: taunting set = flirt level 0, half-body like Nathalie (full-body versions in `moods/raw/dario_full_body/`); side by side in `dario_nathalie_level0.jpg` |
-| Nathalie (warmer) | playful wink | impressed, chin on hand | blushing smile | blown kiss | promise: gift behind her back, beckons | DRAFT: levels 1-3, see `nathalie_conversion_sheet.jpg` and `src/content/nathalieFlirt.ts` |
+| Nathalie (warmer) | playful wink | impressed, chin on hand | blushing smile | blown kiss | promise: gift behind her back, beckons | LOCKED 2026-12-10: levels 1-3, flirts only with players who chose male or other; see `nathalie_conversion_sheet.jpg` and `src/content/rivalFlirt.ts` |
 | Dario (warmer) | finger-gun wink | impressed, hand on heart, light blush | offers his hand, 'come here' | raised-eyebrow smile, chin on knuckles | mock bow presenting the door (end-game promise) | LOCKED 2026-12-10: flirt levels 1-3, flirts only with players who chose female; side by side in `dario_nathalie_warmer.jpg` |
 
 ## Files and tools
