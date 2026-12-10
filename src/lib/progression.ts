@@ -40,6 +40,10 @@ export type Profile = {
   theme: UiTheme;
   onboarded: boolean;
   createdAt: string | null;
+  /** Which rival teases you, Nathalie or Dario (owner, 2026-12-10). Picked at the start of her world; changeable in settings. null = not picked yet. */
+  rival: "nathalie" | "dario" | null;
+  /** When the end-of-game door opened and the secret tip card was revealed. null = not yet. */
+  secretTipAt: string | null;
 };
 
 /** One day's Daily Rival result. Only the first finished run of a day counts. */
@@ -111,7 +115,7 @@ export function emptyProgression(): ProgressionState {
     proofs: {},
     placement: {},
     missionDays: {},
-    profile: { name: null, goal: null, level: null, roast: "cheeky", adult: null, dailyGoal: "regular", theme: DEFAULT_THEME, onboarded: false, createdAt: null },
+    profile: { name: null, goal: null, level: null, roast: "cheeky", adult: null, dailyGoal: "regular", theme: DEFAULT_THEME, onboarded: false, createdAt: null, rival: null, secretTipAt: null },
   };
 }
 
