@@ -13,6 +13,7 @@ import { mentorFor } from "@/content/mentors";
 import { STAGES } from "@/content/stages";
 import { asset } from "@/content/assets";
 import { WorldStage } from "./WorldStage";
+import { Icon, NextArrow } from "@/components/ui/kit";
 
 export function WorldScreen({ campaign, worldId }: { campaign: CampaignIndex; worldId: string }) {
   const w = campaign.worlds.find((x) => x.id === worldId)!;
@@ -53,6 +54,9 @@ export function WorldScreen({ campaign, worldId }: { campaign: CampaignIndex; wo
               )}
               {u.worlds[w.id] === "open" && w.mastery && (
                 <div className="skip">
+                  <span className="skip__badge" aria-hidden>
+                    {Icon.target}
+                  </span>
                   {canTakePlacement(p, w.id, localDay()) ? (
                     <>
                       <p>
@@ -60,6 +64,7 @@ export function WorldScreen({ campaign, worldId }: { campaign: CampaignIndex; wo
                       </p>
                       <Link className="ui-btn ui-btn--ghost" href={`/play/${w.id}/test`}>
                         Take the skip test
+                        <NextArrow />
                       </Link>
                     </>
                   ) : (

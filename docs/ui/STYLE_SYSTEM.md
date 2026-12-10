@@ -165,6 +165,12 @@ Built for Minimal; Comic renders the same markup in its own style.
 - **Run:** uses the mission player styles above; Nathalie reacts in the tinted panel.
 - **Result:** the same dark card with the outcome sticker, both scores (the winner's block turns mint), Nathalie's reaction art and line; then question-by-question rows, XP lines and a black Done pill.
 
+### World screen below the stage (round 5, Minimal)
+
+- **Blurb:** a white rounded card under the stage.
+- **Skip test:** a lilac block with a white icon badge and a black pill with the arrow disc.
+- **Path:** the current path layout stays (the bear-style coin path is on hold). Stops are flat coins with a darker bottom edge: purple = open, mint with ✓ = done, pale lilac with a lock = locked, butter with a crown = mastery. Kit icons replace the emoji in both themes. Current stop: mint halo, black "Start" pill, dark label. Other labels are white pills. The flat world wash and the faint scene stay.
+
 Icons (`Icon` in `kit.tsx`) are flat UI glyphs on a 24-unit grid: nav icons are line icons in `currentColor`; tile icons are filled with an ink outline. They are UI, not character art.
 
 ## Home screen

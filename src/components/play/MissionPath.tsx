@@ -12,6 +12,7 @@ import type { Mentor } from "@/content/mentors";
 import { Stars } from "@/components/ui";
 import { missionHref } from "./CampaignMap";
 import { MoodFace } from "./Motion";
+import { Icon } from "@/components/ui/kit";
 
 const STEP = 136; // vertical distance between bubbles, px
 const WIDTH = 340; // path box width, px
@@ -74,7 +75,7 @@ export function MissionPath({
           const bubble = (
             <>
               <span className="path__icon" aria-hidden>
-                {mastery ? "🏆" : rec ? "✓" : lock === "locked" ? "🔒" : label}
+                {mastery ? Icon.crown : rec ? Icon.check : lock === "locked" ? Icon.lock : label}
               </span>
             </>
           );

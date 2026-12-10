@@ -770,3 +770,31 @@ a.sx-act:active { transform: translateY(var(--press)); box-shadow: var(--shadow-
 @media (min-width: 900px) { .play[data-theme="minimal"] .rival__hero { padding: 28px 28px 24px; } }
 .play[data-theme="minimal"] .rival .rival__hero .territory__eyebrow { color: var(--c-mint) !important; }
 .play[data-theme="minimal"] .rival__duel { align-items: center; }
+
+/* ===== Round 5d: world screen below the stage ===== */
+.path__icon svg { width: 30px; height: 30px; display: block; }
+.path__stop.is-mastery .path__icon svg { width: 40px; height: 40px; }
+.skip__badge { display: none; }
+
+.play[data-theme="minimal"] .territory__blurb { margin: 0; padding: 14px 18px; border-radius: 22px; background: rgba(255, 255, 255, 0.88); box-shadow: var(--shadow-sm); font-weight: 700; color: var(--c-ink); }
+.play[data-theme="minimal"] .territory .skip { position: relative; display: grid; gap: 14px; margin: 4px 0 18px; padding: 66px 16px 16px; border: 0; border-radius: 28px; background: var(--c-lilac); box-shadow: var(--shadow); }
+.play[data-theme="minimal"] .skip__badge { position: absolute; left: 14px; top: 14px; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: rgba(255, 255, 255, 0.85); }
+.play[data-theme="minimal"] .skip__badge svg { width: 24px; height: 24px; }
+.play[data-theme="minimal"] .skip p { font-size: 1.02rem; line-height: 1.4; }
+.play[data-theme="minimal"] .skip .ui-btn { --face: var(--c-ink); --side: transparent; --text: #fff; width: 100%; min-height: 58px; padding: 8px 8px 8px 22px; border-radius: var(--r-pill); justify-content: space-between; box-shadow: none; }
+.play[data-theme="minimal"] .territory .skip--done { padding: 16px; background: #c9fbe4; }
+
+/* path stops: flat coins with a darker edge, kit icons, black Start pill, white label pills */
+.play[data-theme="minimal"] .path__track { stroke: rgba(153, 69, 255, 0.35); stroke-width: 9; stroke-dasharray: 1 17; }
+.play[data-theme="minimal"] .path__done { stroke: #0fbf76; stroke-width: 9; stroke-dasharray: 1 17; }
+.play[data-theme="minimal"] .path__node { border: 0; background: var(--c-accent); color: #fff; box-shadow: 0 7px 0 var(--c-accent-deep); font-family: var(--f-head); font-weight: var(--fw-head); }
+.play[data-theme="minimal"] .path__node:active { box-shadow: 0 2px 0 var(--c-accent-deep); }
+.play[data-theme="minimal"] .path__stop.is-done .path__node { background: #8ff5c8; color: var(--c-ink); box-shadow: 0 7px 0 #3fd896; }
+.play[data-theme="minimal"] .path__stop.is-locked .path__node { background: #ebe6f4; color: #a69dbf; box-shadow: 0 7px 0 #d6cfe6; }
+.play[data-theme="minimal"] .path__stop.is-mastery .path__node { background: var(--c-butter); color: var(--c-ink); box-shadow: 0 7px 0 #e8cf55; }
+.play[data-theme="minimal"] .path__stop.is-mastery.is-locked .path__node { background: #f3edd2; box-shadow: 0 7px 0 #e2d8b0; }
+.play[data-theme="minimal"] .path__stop.is-current .path__node { outline: 8px solid rgba(20, 241, 149, 0.45); outline-offset: 4px; }
+.play[data-theme="minimal"] .path__start { padding: 7px 14px; border-radius: var(--r-pill); background: var(--c-ink); color: #fff; box-shadow: var(--shadow-sm); }
+.play[data-theme="minimal"] .path__label { padding: 4px 10px; border-radius: 12px; background: #fff; box-shadow: var(--shadow-sm); color: var(--c-ink); font-weight: 800; }
+.play[data-theme="minimal"] .path__stop.is-current .path__label { background: var(--c-ink); color: #fff; }
+.play[data-theme="minimal"] .path__stop.is-locked .path__label { color: var(--c-ink-soft); }
