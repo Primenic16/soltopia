@@ -946,3 +946,87 @@ html:has(.play), body:has(.play) { background: #f6f3fc; }
 .ca-sheet__item p { margin: 8px 4px 0; font-size: 0.82rem; font-weight: 800; line-height: 1.25; }
 .ca-sheet__item small { display: block; margin: 2px 4px 0; color: #6b6386; font-size: 0.7rem; font-weight: 700; }
 .ca-sheet__item.is-fallback { outline: 3px dashed #ff5d8f; }
+
+/* Premium card art (owner, 2026-12-10: "push code harder"). Loops of 2–4 s that teach the idea.
+   Only transforms, opacity and dash offsets animate (no filters, no layout), so phones stay smooth.
+   With reduced motion nothing moves and every picture still reads complete. */
+.ca--p text { font-family: var(--f-body, "Nunito Sans", system-ui, sans-serif); }
+@media (prefers-reduced-motion: no-preference) {
+  .ca--p .ca-spin { animation: ca-spin 6s linear infinite; }
+  .ca--p .ca-spin-rev { animation: ca-spin 5s linear infinite reverse; }
+  .ca--p .ca-spin-slow { animation: ca-spin 9s linear infinite; }
+  .ca--p .ca-tx { animation: cap-tx 3.2s ease-in-out infinite; }
+  .ca--p .ca-ty { animation: cap-ty 3.2s ease-in-out infinite; }
+  .ca--p .ca-hl { animation: cap-hl 2.4s ease-in-out infinite; }
+  .ca--p .ca-flow { animation: cap-flow 1.6s linear infinite; }
+  .ca--p .ca-blink { animation: cap-blink 1.8s ease-in-out infinite; }
+  .ca--p .ca-tick, .ca--p .ca-popin { animation: cap-popin 3.2s cubic-bezier(.3,1.5,.6,1) infinite both; transform-box: fill-box; transform-origin: center; }
+  .ca--p .ca-click { animation: cap-click 2.8s ease-in-out infinite; }
+  .ca--p .ca-insert { animation: cap-insert 2.8s ease-in-out infinite; }
+  .ca--p .ca-sweep { animation: ca-spin 3s linear infinite; }
+  .ca--p .ca-wobble { animation: cap-wobble 1.2s ease-in-out infinite; }
+  .ca--p .ca-split-l { animation: cap-split-l 3.2s ease-in-out infinite; }
+  .ca--p .ca-split-r { animation: cap-split-r 3.2s ease-in-out infinite; }
+  .ca--p .ca-twinkle-pop { animation: cap-twinkle 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  .ca--p .ca-rock { animation: cap-rock 3.6s ease-in-out infinite; }
+  .ca--p .ca-swap-a { animation: cap-swap-a 3.4s ease-in-out infinite; }
+  .ca--p .ca-swap-b { animation: cap-swap-b 3.4s ease-in-out infinite; }
+  .ca--p .ca-fill { animation: cap-fill 3.6s ease-out infinite; }
+  .ca--p .ca-updown { animation: cap-updown 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  .ca--p .ca-alt { animation-delay: -1.2s; }
+  .ca--p .ca-drop { animation: cap-drop 3.2s cubic-bezier(.3,1.3,.6,1) infinite; }
+  .ca--p .ca-scan { animation: cap-scan 4s ease-in-out infinite; }
+  .ca--p .ca-smoke { animation: cap-smoke 2.2s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+  .ca--p .ca-agree { animation: cap-agree 3.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  .ca--p .ca-shrink { animation: cap-shrink 3.2s ease-in infinite; transform-box: fill-box; transform-origin: center; }
+  .ca--p .ca-drip { animation: cap-drip 2.8s ease-in infinite; }
+  .ca--p .ca-heat { animation: cap-heat 1.6s ease-out infinite; }
+  .ca--p .ca-win { animation: cap-win 3s cubic-bezier(.3,1.5,.6,1) infinite; transform-box: fill-box; transform-origin: center; }
+  .ca--p .ca-type { animation: cap-type 3.5s ease-out infinite; transform-box: fill-box; transform-origin: left center; }
+  .ca--p .ca-out-l, .ca--p .ca-out-r { animation: cap-out 3.2s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+  .ca--p .ca-zoom { animation: cap-zoom 0.9s linear infinite; }
+  .ca--p .ca-whoosh { animation: cap-whoosh 1.8s cubic-bezier(.5,0,.3,1) infinite; }
+  .ca--p .ca-settle { animation: cap-settle 3s ease-in-out infinite; }
+  .ca--p .ca-hover { animation: ca-float 3s ease-in-out infinite; }
+  .ca--p .ca-sink { animation: cap-sink 3s ease-in-out infinite; }
+  .ca--p .ca-grow-up { animation: cap-grow 3.6s cubic-bezier(.3,1.3,.6,1) infinite; transform-box: fill-box; transform-origin: center bottom; }
+  .ca--p .ca-ride { animation: cap-ride 4s ease-in-out infinite; }
+  .ca--p .ca-confetti { animation: cap-confetti 3s ease-in infinite; transform-box: fill-box; transform-origin: center; }
+  .ca--p .ca-draw { stroke-dasharray: 1; animation: cap-draw 1.4s ease-out both; }
+}
+.ca--p .ca-ride { offset-rotate: 0deg; offset-distance: 22%; }
+@keyframes cap-tx { 0% { transform: translateX(0); opacity: 0; } 10% { opacity: 1; } 70% { transform: translateX(var(--dx)); opacity: 1; } 88%, 100% { transform: translateX(var(--dx)); opacity: 0; } }
+@keyframes cap-ty { 0% { transform: translateY(0); } 35% { transform: translateY(var(--arc)); } 70%, 100% { transform: translateY(var(--dy)); } }
+@keyframes cap-hl { 50% { opacity: 0.45; } }
+@keyframes cap-flow { to { stroke-dashoffset: -18; } }
+@keyframes cap-blink { 50% { opacity: 0.35; } }
+@keyframes cap-popin { 0%, 6% { transform: scale(0); opacity: 0; } 20%, 86% { transform: scale(1); opacity: 1; } 100% { transform: scale(1); opacity: 0; } }
+@keyframes cap-click { 0%, 40% { transform: translateY(-5px); } 50%, 100% { transform: translateY(0); } }
+@keyframes cap-insert { 0% { transform: translateX(-24px); } 40%, 100% { transform: translateX(0); } }
+@keyframes cap-wobble { 50% { transform: rotate(-12deg); } }
+@keyframes cap-split-l { 0%, 30% { transform: none; } 55%, 85% { transform: translate(-6px, 4px) rotate(-3deg); } }
+@keyframes cap-split-r { 0%, 30% { transform: none; } 55%, 85% { transform: translate(6px, 6px) rotate(4deg); } }
+@keyframes cap-twinkle { 0%, 100% { transform: scale(0.4); opacity: 0.3; } 50% { transform: scale(1.1); opacity: 1; } }
+@keyframes cap-rock { 0%, 100% { transform: rotate(-1.5deg); } 50% { transform: rotate(1.5deg); } }
+@keyframes cap-swap-a { 0%, 20% { transform: none; } 50%, 70% { transform: translateX(38px); } }
+@keyframes cap-swap-b { 0%, 20% { transform: none; } 50%, 70% { transform: translateX(-38px); } }
+@keyframes cap-fill { 0% { transform: translateY(30px); } 60%, 100% { transform: translateY(0); } }
+@keyframes cap-updown { 0%, 100% { transform: translateY(0) scale(0.92); opacity: 0.55; } 50% { transform: translateY(-6px) scale(1.05); opacity: 1; } }
+@keyframes cap-drop { 0% { transform: translateY(-40px); opacity: 0; } 30%, 90% { transform: none; opacity: 1; } 100% { opacity: 0; } }
+@keyframes cap-scan { 0%, 100% { transform: translate(-30px, -20px); } 50% { transform: translate(0, 0); } }
+@keyframes cap-smoke { from { transform: translateY(0) scale(0.6); opacity: 0.9; } to { transform: translateY(-16px) scale(1.4); opacity: 0; } }
+@keyframes cap-agree { 0%, 55% { opacity: 0.2; transform: scale(0.8); } 75%, 100% { opacity: 1; transform: scale(1); } }
+@keyframes cap-shrink { 0%, 45% { transform: scale(1); } 70%, 100% { transform: scale(0.2); } }
+@keyframes cap-drip { 0% { transform: translateY(-10px); opacity: 0; } 15% { opacity: 1; } 80% { transform: translateY(36px); opacity: 1; } 100% { transform: translateY(36px); opacity: 0; } }
+@keyframes cap-heat { from { transform: translateY(0); opacity: 0.9; } to { transform: translateY(-12px); opacity: 0; } }
+@keyframes cap-win { 0%, 50% { transform: translateY(14px) scale(0.3); opacity: 0; } 65%, 90% { transform: none; opacity: 1; } 100% { transform: translateY(-6px); opacity: 0; } }
+@keyframes cap-type { 0% { transform: scaleX(0); } 30%, 100% { transform: scaleX(1); } }
+@keyframes cap-out { 0%, 60% { transform: scale(0.3); opacity: 0; } 75%, 92% { transform: scale(1); opacity: 1; } 100% { opacity: 0; } }
+@keyframes cap-zoom { to { stroke-dashoffset: -48; } }
+@keyframes cap-whoosh { from { transform: translateX(-30px); opacity: 0; } 20% { opacity: 1; } 80% { opacity: 1; } to { transform: translateX(150px); opacity: 0; } }
+@keyframes cap-settle { 0%, 100% { transform: translateY(-8px); } 50% { transform: translateY(0); } }
+@keyframes cap-sink { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(12px); } }
+@keyframes cap-grow { 0% { transform: scaleY(0.5); } 30%, 100% { transform: scaleY(1); } }
+@keyframes cap-ride { 0% { offset-distance: 2%; } 100% { offset-distance: 98%; } }
+@keyframes cap-confetti { from { transform: translateY(-14px) rotate(0); opacity: 0; } 20% { opacity: 1; } to { transform: translateY(26px) rotate(160deg); opacity: 0; } }
+@keyframes cap-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }

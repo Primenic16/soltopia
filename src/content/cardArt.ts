@@ -3,8 +3,56 @@
 // keyword rules on the card's title and body, so a new card is never blank.
 // Scenes live in src/components/cardart/scenes.tsx. Chart-like scenes are schematics tagged "example".
 import type { SceneName, SceneProps } from "@/components/cardart/scenes";
+import type { PremiumName, PProps } from "@/components/cardart/premium";
 
 export type CardArtSpec = [SceneName, SceneProps?];
+
+/** Premium story scenes (owner, 2026-12-10: "push code harder"). These win over CARD_ART.
+ *  Rule: no scene type more than twice per world; at most one short label per picture. */
+export const PREMIUM_ART: Record<string, [PremiumName, PProps?]> = {
+  /* ---------- World 1: Crypto Basics ---------- */
+  "cb.m1.card1": ["eras"],
+  "cb.m1.card2": ["jobs"],
+  "cb.m1.card3": ["bankLedger"],
+  "cb.m1.card4": ["p2p", { v: "ask" }],
+  "cb.m2.card1": ["ledgerNet", { v: "net" }],
+  "cb.m2.card2": ["lockKey"],
+  "cb.m2.card3": ["coinCloud"],
+  "cb.m2.card4": ["swing"],
+  "cb.m3.card1": ["ledgerNet", { v: "agree" }],
+  "cb.m3.card2": ["blocks", { v: "chain" }],
+  "cb.m3.card3": ["blocks", { v: "tamper" }],
+  "cb.m3.card4": ["lookup"],
+  "cb.m4.card1": ["nodes", { v: "noboss" }],
+  "cb.m4.card2": ["validators"],
+  "cb.m4.card3": ["nodes", { v: "down" }],
+  "cb.m4.card4": ["wrongSend"],
+  "cb.m5.card1": ["p2p", { v: "direct" }],
+  "cb.m5.card2": ["capJar"],
+  "cb.m5.card3": ["mining"],
+  "cb.m5.card4": ["slices"],
+  "cb.m6.card1": ["contract"],
+  "cb.m6.card2": ["machine"],
+  "cb.m6.card3": ["appStack", { v: "eth" }],
+  "cb.m6.card4": ["gas"],
+  "cb.m7.card1": ["speed"],
+  "cb.m7.card2": ["balance", { v: "fee" }],
+  "cb.m7.card3": ["stake"],
+  "cb.m7.card4": ["appStack", { v: "sol" }],
+  "cb.m8.card1": ["nativeCoins"],
+  "cb.m8.card2": ["tokens"],
+  "cb.m8.card3": ["peg", { v: "hold" }],
+  "cb.m8.card4": ["peg", { v: "slip" }],
+  "cb.m9.card1": ["priceTag"],
+  "cb.m9.card2": ["supply"],
+  "cb.m9.card3": ["marketCap"],
+  "cb.m9.card4": ["balance", { v: "cap" }],
+  "cb.m10.card1": ["crackSign", { a: "Guaranteed profit!" }],
+  "cb.m10.card2": ["maskTrail"],
+  "cb.m10.card3": ["coaster"],
+  "cb.m10.card4": ["steps"],
+  "cb.mastery.card1": ["trophy"],
+};
 
 export const CARD_ART: Record<string, CardArtSpec> = {
   /* ---------- World 1: Crypto Basics ---------- */

@@ -1,12 +1,20 @@
-// A learn card's picture: approved art if ChatGPT's file exists for the slot, otherwise the
-// code-drawn scene from src/content/cardArt.ts (never a blank placeholder).
+// A learn card's picture: approved art if ChatGPT's file exists for the slot, otherwise a code-drawn
+// picture: the premium story scene where one exists (PREMIUM_ART), else the flat scene (CARD_ART).
 import { ArtSlot } from "@/components/ui";
 import { asset } from "@/content/assets";
-import { cardArtFor } from "@/content/cardArt";
+import { cardArtFor, PREMIUM_ART } from "@/content/cardArt";
 import { SceneArt } from "./scenes";
+import { PremiumArt } from "./premium";
 
-export function CardArt({ id, title, body, className = "" }: { id: string; title: string; body?: string; className?: string }) {
+export function CardArt({ id, title, body, className = "", flat = false }: { id: string; title: string; body?: string; className?: string; flat?: boolean }) {
   if (asset(id).file) return <ArtSlot id={id} className={className} alt={title} />;
+  const prem = !flat && PREMIUM_ART[id];
+  if (prem)
+    return (
+      <div className={`ca-wrap ${className}`}>
+        <PremiumArt scene={prem[0]} props={prem[1]} label={`Illustration: ${title}`} />
+      </div>
+    );
   const [scene, props] = cardArtFor(id, title, body);
   return (
     <div className={`ca-wrap ${className}`}>

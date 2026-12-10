@@ -40,6 +40,15 @@ The owner sent the bear learning app they liked (top stats bar, winding map road
 - **Approved art still wins:** if a slot gets a ChatGPT file in `src/content/assets.ts`, `CardArt` shows that file instead.
 - **QC:** `/play/dev/card-art` (dev only, 404 in production) shows every card's picture with its title, grouped by world. Boards `83_*`–`90_*` in `~/Downloads/soltopia_visual/`.
 
+### Premium card pictures (owner, 2026-12-10: "push code harder")
+
+- **Kit:** `src/components/cardart/premium/`: `kit.tsx` (tones, defs, coin with a ridged edge, slab, cube, ledger, phone, laptop, server, wallet, key, padlock, bank, avatar, badge, glowing link, chart card), `objects.tsx` (banknote, shell, gold bar, jar, gear, magnifier, crown, stopwatch, pump, billboard, mask, trophy, void, book, game pad, frame, balance), `scenesA.tsx` + `scenesB.tsx` (34 story scenes).
+- **Rules:** light from the top-left; three tones per colour (light, base, shade) as gradients; no outlines (detail lines in the object's own shade); soft long shadows on the ground; world tint behind, at least one contrasting accent in front; at most one short label; no scene type more than twice per world (tested).
+- **Motion:** loops of 2–4 s that teach the idea (coin travels A→B, padlock clicks, sign cracks, block drops into the chain). Only transform, opacity and dash offset animate; nothing moves under reduced motion and every picture still reads.
+- **Weight:** the premium kit and all 34 scenes are about 16 KB gzipped.
+- **Mapping:** `PREMIUM_ART` in `src/content/cardArt.ts` wins over the flat `CARD_ART`. World 1 is done; worlds 2–6 wait for the owner's OK and keep the flat scenes for now.
+- **QC:** `/play/dev/card-art?world=crypto-basics` (add `&flat=1` for the old version).
+
 **Below:** the token tables and component recipes were written when Comic was the base. Where they mention ink outlines, solid slabs, cream faces or Luckiest Guy, read the Minimal values instead (no outlines, soft shadows, white faces, Nunito Sans 900).
 
 ## Rules

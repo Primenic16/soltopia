@@ -3,15 +3,18 @@
 import { notFound } from "next/navigation";
 import { loadCampaign, loadMission } from "@/lib/campaign/load";
 import { CardArt } from "@/components/cardart/CardArt";
-import { CARD_ART } from "@/content/cardArt";
+import { CARD_ART, PREMIUM_ART } from "@/content/cardArt";
 
 export const metadata = { title: "Card art (dev)" };
 
-export default async function CardArtSheet() {
+// ?world=crypto-basics shows one world; ?flat=1 shows the older flat scenes (for before/after).
+export default async function CardArtSheet({ searchParams }: { searchParams: Promise<{ world?: string; flat?: string }> }) {
   if (process.env.NODE_ENV === "production") notFound();
+  const sp = await searchParams;
+  const flat = sp.flat === "1";
   const campaign = await loadCampaign();
   const worlds = await Promise.all(
-    campaign.worlds.map(async (w) => {
+    campaign.worlds.filter((w) => !sp.world || w.id === sp.world).map(async (w) => {
       const ms = await Promise.all([...w.missions, ...(w.mastery ? [w.mastery] : [])].map((m) => loadMission(m.id)));
       const cards = ms.flatMap((m) => (m ? m.steps.flatMap((s) => (s.kind === "card" && s.art && !s.demo ? [{ ...s, art: s.art, mission: m.title }] : [])) : []));
       return { w, cards };
@@ -33,11 +36,11 @@ export default async function CardArtSheet() {
             </h2>
             <div className="ca-sheet__grid">
               {cards.map((c) => (
-                <figure key={c.art} className={`ca-sheet__item ${CARD_ART[c.art] ? "" : "is-fallback"}`} style={{ margin: 0 }}>
-                  <CardArt id={c.art} title={c.title} body={c.body} />
+                <figure key={c.art} id={`card-${c.art}`} className={`ca-sheet__item ${CARD_ART[c.art] ? "" : "is-fallback"}`} style={{ margin: 0 }}>
+                  <CardArt id={c.art} title={c.title} body={c.body} flat={flat} />
                   <p>{c.title}</p>
                   <small>
-                    {c.art} · {(CARD_ART[c.art]?.[0] ?? "fallback") as string}
+                    {c.art} · {(!flat && PREMIUM_ART[c.art] ? `★ ${PREMIUM_ART[c.art][0]}${PREMIUM_ART[c.art][1]?.v ? ` (${PREMIUM_ART[c.art][1]?.v})` : ""}` : (CARD_ART[c.art]?.[0] ?? "fallback")) as string}
                   </small>
                 </figure>
               ))}
