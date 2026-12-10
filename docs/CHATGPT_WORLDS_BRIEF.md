@@ -11,6 +11,8 @@ Every mentor in Soltopia gets **their own world**. For each world, make **2 imag
 
 That makes 12 images, plus the island map at the end.
 
+> **Update 2026-12-10 (owner): paths are FLAT now.** Do not draw the vertical path backgrounds (Image 2). The game shows each world's mission path on a flat wash in the world's colours, with the world scene faint behind it. Only make **Image 1, the world scene**, for each world, plus the island map.
+
 ## Style lock: the actual Soltopia style
 
 Match the attached references exactly:

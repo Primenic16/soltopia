@@ -67,7 +67,16 @@ function Rocks({ flip = false }: { flip?: boolean }) {
   );
 }
 
-export function IslandBackdrop({ tone, scene }: { tone: "twilight" | "day"; scene?: string }) {
+/** A world's own backdrop: a flat wash in its colours, its scene faint behind it. */
+export type WorldBackdrop = { scene: string; wash: string };
+
+export function IslandBackdrop({ tone, scene, world }: { tone: "twilight" | "day"; scene?: string; world?: WorldBackdrop }) {
+  if (world)
+    return (
+      <div className="island island--world" style={{ background: world.wash }} aria-hidden>
+        <div className="island__scene" style={{ backgroundImage: `url(${world.scene})` }} />
+      </div>
+    );
   return (
     <div className={`island island--${tone}`} aria-hidden>
       {scene && <div className="island__scene" style={{ backgroundImage: `url(${scene})` }} />}

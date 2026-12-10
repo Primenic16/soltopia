@@ -9,7 +9,7 @@ import { progression, rivalDay, today, useProgression } from "@/lib/progressionS
 import type { CampaignIndex } from "@/lib/campaign/types";
 import { ArtSlot, StatPill, TactileButton, Logo } from "@/components/ui";
 import { installSounds } from "@/lib/sound";
-import { IslandBackdrop } from "./IslandBackdrop";
+import { IslandBackdrop, type WorldBackdrop } from "./IslandBackdrop";
 
 export type Tab = "adventure" | "rival" | "sollie";
 
@@ -17,7 +17,7 @@ export type Tab = "adventure" | "rival" | "sollie";
  * "twilight" for menus and competitive modes, "day" for adventure missions.
  * Pass `tab` to show the main game navigation (left out inside missions).
  */
-export function PlayShell({ tone, tab, children }: { tone: "twilight" | "day"; tab?: Tab; children: (p: ProgressionState) => ReactNode }) {
+export function PlayShell({ tone, tab, world, children }: { tone: "twilight" | "day"; tab?: Tab; world?: WorldBackdrop; children: (p: ProgressionState) => ReactNode }) {
   const p = useProgression();
   const [hydrated, setHydrated] = useState(false);
   useEffect(() => {
@@ -34,13 +34,13 @@ export function PlayShell({ tone, tab, children }: { tone: "twilight" | "day"; t
   if (!tab)
     return (
       <div className={`play play--${tone}`}>
-        <IslandBackdrop tone={tone} />
+        <IslandBackdrop tone={tone} world={world} />
         {children(p)}
       </div>
     );
   return (
     <div className={`play play--${tone} play--nav`}>
-      <IslandBackdrop tone={tone} />
+      <IslandBackdrop tone={tone} world={world} />
       <GameNav tab={tab} p={p} />
       <div className="play__main">{children(p)}</div>
     </div>

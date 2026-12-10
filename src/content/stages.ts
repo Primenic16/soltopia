@@ -26,6 +26,9 @@ export type Stage = {
   light: "left" | "right";
   /** Extra ink outline around the mentor, in px at stage size. */
   outline: number;
+  /** Flat colour wash behind the world's mission path (the world's own colours, light).
+   *  The scene shows through it faintly; paths have no painted background (owner, 2026-12-10). */
+  wash: string;
   /** Colour washed lightly over the mentor to match the scene's light. */
   tint: string;
   /** What the mentor says, one bubble per tap, with the face shown for each line. */
@@ -49,6 +52,8 @@ export const STAGES: Record<string, Stage> = {
     light: "left",
     outline: 3,
     tint: "rgba(255, 196, 140, 0.16)",
+    // Ali's colours: sea blue fading to warm straw.
+    wash: "linear-gradient(180deg, #d6ecff 0%, #e9f4ff 40%, #fff4e0 100%)",
     talk: [
       { mood: "hello", line: "Welcome to my harbour! I sell my catch here every morning, and every stall takes crypto." },
       { mood: "think", line: "Watch the crowd. More buyers than fish? The price goes up. More fish than buyers? It drops." },

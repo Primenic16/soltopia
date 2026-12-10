@@ -914,3 +914,8 @@ button.bars__row:active { transform: translateY(2px); box-shadow: 0 1px 0 #e3d9f
   .stage__bubble { left: calc(var(--x) + 29%); right: auto; bottom: auto; top: 20%; width: min(420px, 44%); }
   .stage__bubble::before { left: -14px; top: 26px; border: 9px solid transparent; border-right: 14px solid var(--ink-line); border-left: 0; }
 }
+
+/* ---------- world backdrop: flat world colours, the world faint behind the path ----------
+   Owner, 2026-12-10: paths stay flat (no painted path backgrounds); the world's scene
+   shows through at low opacity so you still feel where you are. */
+.island--world .island__scene { inset: -12px; opacity: 0.16; filter: blur(1.5px) saturate(0.9); background-size: cover; background-position: 50% 40%; }
