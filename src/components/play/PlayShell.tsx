@@ -10,7 +10,7 @@ import type { CampaignIndex } from "@/lib/campaign/types";
 import { ArtSlot, StatPill, TactileButton, Logo } from "@/components/ui";
 import { installSounds } from "@/lib/sound";
 import { IslandBackdrop, type WorldBackdrop } from "./IslandBackdrop";
-import { Icon, PillNav, type NavTab } from "@/components/ui/kit";
+import { Icon, PillNav, useUiTheme, type NavTab } from "@/components/ui/kit";
 
 export type Tab = "home" | "adventure" | "rival" | "sollie";
 
@@ -20,6 +20,7 @@ export type Tab = "home" | "adventure" | "rival" | "sollie";
  */
 export function PlayShell({ tone, tab, world, nav, calm, children }: { tone: "twilight" | "day"; tab?: Tab; world?: WorldBackdrop; nav?: "pill"; calm?: boolean; children: (p: ProgressionState) => ReactNode }) {
   const p = useProgression();
+  const theme = useUiTheme();
   const [hydrated, setHydrated] = useState(false);
   useEffect(() => {
     installSounds();
@@ -41,7 +42,7 @@ export function PlayShell({ tone, tab, world, nav, calm, children }: { tone: "tw
     );
   if (nav === "pill")
     return (
-      <div className={`play play--${tone} play--pill ${calm ? "play--calm" : ""}`}>
+      <div className={`play play--${tone} play--pill ${calm ? "play--calm" : ""}`} data-theme={theme}>
         <IslandBackdrop tone={tone} world={world} />
         <PillNav tabs={pillTabs(p)} active={tab} />
         <div className="play__main">{children(p)}</div>

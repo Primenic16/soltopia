@@ -10,6 +10,26 @@ The **layout, spacing, hierarchy and calm** of the owner's learning-dashboard re
 What we take from the reference: a greeting header, one hero card with art breaking out of it, big-number stat tiles with a coloured corner, a weekly bar chart, cards with chips and face stacks, a floating dark pill nav, lots of air.
 What we don't take: soft shadows, no outlines, pastel blur, gradients.
 
+## Two themes: Comic and Minimal
+
+The owner asked to compare two looks on the real screen (2026-12-10). It's **one component set with two themes**, switched by `data-theme` on `.play`. There are no copies of any screen. Home has a small **Comic / Minimal** switch at the top (saved on this device), and PlayShell applies the choice to every screen that uses the pill nav. Comparison boards: `~/Downloads/soltopia_visual/56_home_comic_vs_minimal_phone.png` and `57_..._desktop.png`.
+
+| | Comic (default) | Minimal (`data-theme="minimal"`) |
+|---|---|---|
+| Outlines | 2–4px ink on everything | None (`--line*` = 0) |
+| Shadows | Solid ink slab straight down | Soft, blurred, navy at low opacity |
+| Headings, big numbers | Luckiest Guy | Nunito Sans 900, slightly tight |
+| Ink / dark surfaces | `#1c1030` | Navy `#16213e` |
+| Card face / page | Cream `#fffaf0` on pale mint | White on `#f3f5fa` |
+| Accents | Purple and mint | Blue `#2f6bff` and yellow `#ffd23f`; purple and mint sparingly |
+| Chart | Mint bars, purple today | Pale blue bars, blue today |
+| Active nav tab | Mint | Yellow |
+| Character art | Ink outline where it breaks out | Soft drop shadow |
+
+World colours, layout, spacing, data and characters are the same in both. Themes only swap **role tokens** (`--f-head`, `--fw-head`, `--ls-head`, `--progress`, `--chart-bar`, `--chart-today`, `--nav-active`, `--c-well`, the `--shadow-*`, `--go-shadow`, `--art-filter` and line tokens), plus a short list of overrides at the end of `kit.css`. When the owner picks one, the other can be removed in one place.
+
+The rest of this document describes Comic, the default. For Minimal, read the table above over it.
+
 ## Rules
 
 1. **Screens compose the kit; they never restyle it.** A screen's CSS only places kit pieces (grid areas, gaps). If a screen needs a new look, it becomes a kit component or variant here first.

@@ -7,7 +7,7 @@ import { rivalDay, today } from "@/lib/progressionStore";
 import { homeData, type WorldCard } from "@/lib/home";
 import { mentorFor } from "@/content/mentors";
 import { asset } from "@/content/assets";
-import { Bar, BarChart, Card, Chip, FaceStack, GoButton, HeroCard, Icon, StatTile } from "@/components/ui/kit";
+import { Bar, BarChart, Card, Chip, FaceStack, GoButton, HeroCard, Icon, StatTile, ThemeToggle } from "@/components/ui/kit";
 import { missionHref } from "./CampaignMap";
 import { PlayShell } from "./PlayShell";
 
@@ -35,6 +35,9 @@ function Home({ p, campaign }: { p: ProgressionState; campaign: CampaignIndex })
 
   return (
     <div className="home">
+      <div className="home__bar">
+        <ThemeToggle />
+      </div>
       <header className="home__hello">
         <span className="home__sollie">
           <img src={asset("sollie.idle").file} alt="Sollie" />
