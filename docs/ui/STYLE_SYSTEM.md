@@ -21,6 +21,17 @@ What we don't take: soft shadows, no outlines, pastel blur, gradients.
 - **Archived, not deleted:** `docs/legacy/comic_theme/` holds the Comic-era `kit.css` and `play.css`, the island backdrop (`IslandBackdrop.tsx`) and the Look switch (`ThemeToggle.tsx`). The world scene images stay in `public/art` (the stage still uses them).
 - Boards: `~/Downloads/soltopia_visual/` `58_*`–`77_*` show both looks (history); `78_*`–`80_*` are Minimal only with the clean background.
 
+### Top bar and mission road (owner's bear-app reference, 2026-12-10)
+
+The owner sent the bear learning app they liked (top stats bar, winding map road, hexagon level badges, "Go!" tag, level card at the bottom). We follow its layout with our own colours and characters; no art from it is copied.
+
+- **Top bar (`Hud` in `PlayShell.tsx`, `.hud--bar`):** one white rounded bar with today's XP against the daily goal (ring + "1400/50", label "XP today"), total XP, streak in days, and Atlas fragments found ("26/68", label "Atlas"), then your avatar (links to My Sollie). All numbers come from the save. On world screens a round back button sits outside the bar; on phones the avatar hides there to make room. Fits 360px wide.
+- **Mission road (`MissionPath.tsx`, `.trail*`):** a soft sand road with white edges and a dashed centre line, drawn as a smooth curve through the stops (any number of missions). The dashes turn green up to your last cleared mission.
+- **Badges:** pointy-top hexagons with a darker bottom edge. Done = mint with a tick, current = purple with the number, a glow and a "Go!" tag, open = lilac with the number, locked = white with a lilac lock, mastery = butter with a crown. Labels are white pills under each badge (done ones get a green tick, the current one is dark). Stars under cleared missions.
+- **Next-mission card (`.trail__card`):** pinned above the nav while the road scrolls: hexagon badge, "Mission 4 of 11", the title with its last word highlighted, and a black Start pill.
+- The old coin path rules, the island backdrop rules, the old stat pills and the Look switch styles were removed from `play.css` and `kit.css` (archived in `docs/legacy/comic_theme/`). Most Comic-era base rules (outlines, cream faces) still sit under the Minimal layer; they're overridden, not deleted.
+- Boards: `81_bear_road_and_topbar_phone.png`, `82_bear_road_and_topbar_desktop.png`.
+
 **Below:** the token tables and component recipes were written when Comic was the base. Where they mention ink outlines, solid slabs, cream faces or Luckiest Guy, read the Minimal values instead (no outlines, soft shadows, white faces, Nunito Sans 900).
 
 ## Rules

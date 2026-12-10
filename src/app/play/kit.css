@@ -95,8 +95,8 @@
 [data-world="solana-onchain"]      { --w-main: #14f195; --w-deep: #0a9e61; --w-soft: #d2fbe6; --w-on: var(--c-ink); }  /* Ravi, on-chain: neon mint */
 
 /* ---------- calm screen frame ---------- */
-.play--calm .island { background: var(--c-bg-app); }
-.play--calm .island > * { display: none; }
+
+
 
 /* ---------- card ---------- */
 .sx-card {
@@ -415,8 +415,8 @@ a.sx-hero:active { transform: translateY(var(--press)); box-shadow: var(--shadow
    built from the kit yet, so this flattens their sticker look in place:
    no ink outlines, soft shadows, tactile buttons keep a coloured edge.
    ===================================================================== */
-.play[data-theme="minimal"] .island:not(.island--world) { background: var(--c-bg-app); }
-.play[data-theme="minimal"] .island:not(.island--world) > * { display: none; }
+
+
 
 .play[data-theme="minimal"] :is(.lesson-card, .question, .skip, .rival__card, .panel, .settings, .missions--worlds .mission-node, .results__lines li, .results__fragment, .rival__vs > div, .rival__facts, .rival__done, .datatable, .chart, .onboard__trap, .roast-meter) {
   background: #fff; border: 0; border-radius: var(--r-lg); box-shadow: var(--shadow);
@@ -441,7 +441,7 @@ a.sx-hero:active { transform: translateY(var(--press)); box-shadow: var(--shadow
 .play[data-theme="minimal"] .ui-btn--primary, .play[data-theme="minimal"] .ui-btn:not([class*="ui-btn--"]) { --face: var(--c-accent); --side: var(--c-accent-deep); }
 
 /* pills, bars, labels, bubbles */
-.play[data-theme="minimal"] .ui-pill { background: #fff; border: 0; box-shadow: var(--shadow-sm); }
+
 .play[data-theme="minimal"] .ui-progress { background: var(--c-well); border: 0; }
 .play[data-theme="minimal"] .ui-progress__fill { background: var(--c-accent); box-shadow: none; }
 .play[data-theme="minimal"] .mission__phase { border: 0; box-shadow: none; background: var(--c-well); }
@@ -456,14 +456,14 @@ a.sx-hero:active { transform: translateY(var(--press)); box-shadow: var(--shadow
 .play[data-theme="minimal"] .companion__greet { font-family: var(--f-body); font-weight: 900; }
 
 /* mission path */
-.play[data-theme="minimal"] .path__node { border: 0; background: var(--c-accent); box-shadow: 0 6px 0 var(--c-accent-deep); font-family: var(--f-body); font-weight: 900; }
-.play[data-theme="minimal"] .path__node:active { box-shadow: 0 2px 0 var(--c-accent-deep); }
-.play[data-theme="minimal"] .path__stop.is-done .path__node { background: var(--c-sun); color: var(--c-ink); box-shadow: 0 6px 0 #d9a900; }
-.play[data-theme="minimal"] .path__stop.is-locked .path__node { background: var(--c-locked); color: #8a93ab; box-shadow: 0 6px 0 #cdd3e0; }
-.play[data-theme="minimal"] .path__stop.is-current .path__node { outline-color: rgba(47, 107, 255, 0.3); }
-.play[data-theme="minimal"] .path__stop.is-mastery .path__node { background: var(--c-sun); color: var(--c-ink); box-shadow: 0 6px 0 #d9a900; }
-.play[data-theme="minimal"] .path__label, .play[data-theme="minimal"] .path__start { border: 0; box-shadow: var(--shadow-sm); background: #fff; }
-.play[data-theme="minimal"] .path__start--right::after, .play[data-theme="minimal"] .path__start--left::after { display: none; }
+
+
+
+
+
+
+
+
 
 /* world stage: the scene stays, the stickers go flat */
 .play[data-theme="minimal"] .stage { border: 0; box-shadow: var(--shadow-lg); }
@@ -474,7 +474,7 @@ a.sx-hero:active { transform: translateY(var(--press)); box-shadow: var(--shadow
 .play[data-theme="minimal"] .stage__art { filter: drop-shadow(0 10px 14px rgba(22, 33, 62, 0.2)); }
 
 /* the wordmark keeps its comic outline in both themes (it's the logo) */
-.play[data-theme="minimal"] :is(.stats dd, .path__start, .rival__vs b, .feedback__verdict, .tape__band, .results__lines b) { font-family: var(--f-body); font-weight: 900; letter-spacing: 0; }
+.play[data-theme="minimal"] :is(.stats dd, .rival__vs b, .feedback__verdict, .tape__band, .results__lines b) { font-family: var(--f-body); font-weight: 900; letter-spacing: 0; }
 
 
 /* =====================================================================
@@ -767,8 +767,8 @@ a.sx-act:active { transform: translateY(var(--press)); box-shadow: var(--shadow-
 .play[data-theme="minimal"] .rival__duel { align-items: center; }
 
 /* ===== Round 5d: world screen below the stage ===== */
-.path__icon svg { width: 30px; height: 30px; display: block; }
-.path__stop.is-mastery .path__icon svg { width: 40px; height: 40px; }
+
+
 .skip__badge { display: none; }
 
 .play[data-theme="minimal"] .territory__blurb { margin: 0; padding: 14px 18px; border-radius: 22px; background: rgba(255, 255, 255, 0.88); box-shadow: var(--shadow-sm); font-weight: 700; color: var(--c-ink); }
@@ -780,19 +780,19 @@ a.sx-act:active { transform: translateY(var(--press)); box-shadow: var(--shadow-
 .play[data-theme="minimal"] .territory .skip--done { padding: 16px; background: #c9fbe4; }
 
 /* path stops: flat coins with a darker edge, kit icons, black Start pill, white label pills */
-.play[data-theme="minimal"] .path__track { stroke: rgba(153, 69, 255, 0.35); stroke-width: 9; stroke-dasharray: 1 17; }
-.play[data-theme="minimal"] .path__done { stroke: #0fbf76; stroke-width: 9; stroke-dasharray: 1 17; }
-.play[data-theme="minimal"] .path__node { border: 0; background: var(--c-accent); color: #fff; box-shadow: 0 7px 0 var(--c-accent-deep); font-family: var(--f-head); font-weight: var(--fw-head); }
-.play[data-theme="minimal"] .path__node:active { box-shadow: 0 2px 0 var(--c-accent-deep); }
-.play[data-theme="minimal"] .path__stop.is-done .path__node { background: #8ff5c8; color: var(--c-ink); box-shadow: 0 7px 0 #3fd896; }
-.play[data-theme="minimal"] .path__stop.is-locked .path__node { background: #ebe6f4; color: #a69dbf; box-shadow: 0 7px 0 #d6cfe6; }
-.play[data-theme="minimal"] .path__stop.is-mastery .path__node { background: var(--c-butter); color: var(--c-ink); box-shadow: 0 7px 0 #e8cf55; }
-.play[data-theme="minimal"] .path__stop.is-mastery.is-locked .path__node { background: #f3edd2; box-shadow: 0 7px 0 #e2d8b0; }
-.play[data-theme="minimal"] .path__stop.is-current .path__node { outline: 8px solid rgba(20, 241, 149, 0.45); outline-offset: 4px; }
-.play[data-theme="minimal"] .path__start { padding: 7px 14px; border-radius: var(--r-pill); background: var(--c-ink); color: #fff; box-shadow: var(--shadow-sm); }
-.play[data-theme="minimal"] .path__label { padding: 4px 10px; border-radius: 12px; background: #fff; box-shadow: var(--shadow-sm); color: var(--c-ink); font-weight: 800; }
-.play[data-theme="minimal"] .path__stop.is-current .path__label { background: var(--c-ink); color: #fff; }
-.play[data-theme="minimal"] .path__stop.is-locked .path__label { color: var(--c-ink-soft); }
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /* ===== Round 5e: skip test intro and result (reuses the results stage) ===== */
 .placement .rival__facts { width: 100%; text-align: left; }
@@ -810,3 +810,91 @@ html:has(.play), body:has(.play) { background: #f6f3fc; }
 .play[data-theme="minimal"].play--world { background: linear-gradient(180deg, color-mix(in srgb, var(--w-soft, var(--c-accent-soft)) 75%, var(--c-bg-app)) 0, var(--c-bg-app) 560px) var(--c-bg-app); }
 /* the world stage as one rounded "moment" card */
 .play[data-theme="minimal"] .stage--card { margin: 0; border-radius: 28px; }
+
+/* ===== Top bar (owner's bear-app reference, 2026-12-10): one white rounded bar of labelled stats + avatar ===== */
+.play .hud--bar { display: flex; align-items: center; gap: var(--sp-2); max-width: 860px; margin: 0 auto var(--sp-4); flex-wrap: nowrap; }
+.hud__back { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: #fff; color: var(--c-ink); box-shadow: var(--shadow); text-decoration: none; }
+.hud__backicon svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; transform: scaleX(-1); display: block; }
+.hud__backlabel { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.hud__bar { flex: 1; min-width: 0; display: flex; align-items: center; gap: clamp(8px, 2.6vw, 22px); background: #fff; border-radius: 999px; padding: 6px 6px 6px clamp(12px, 3.5vw, 20px); box-shadow: var(--shadow); }
+.hud__item { display: inline-flex; align-items: center; gap: 5px; min-width: 0; }
+.hud__icon { flex: none; display: grid; place-items: center; width: 22px; height: 22px; }
+.hud__icon svg { width: 22px; height: 22px; }
+.hud__icon .ui-daily__ring { width: 22px; height: 22px; transform: rotate(-90deg); }
+.hud__icon .ui-daily__ring circle { fill: none; stroke: #ece6f7; stroke-width: 5; }
+.hud__icon .ui-daily__ring .is-fill { stroke: var(--c-accent); stroke-linecap: round; }
+.hud__daily.is-met .ui-daily__ring .is-fill { stroke: #0fbf76; }
+.hud__text { display: grid; line-height: 1; white-space: nowrap; }
+.hud__text b { font-weight: 900; font-size: clamp(0.88rem, 3.9vw, 1.05rem); color: var(--c-ink); font-variant-numeric: tabular-nums; }
+.hud__text b small { font-size: 0.78em; color: var(--c-ink-soft, #6b6386); font-weight: 800; }
+.hud__text > small { margin-top: 3px; font-size: 0.66rem; font-weight: 800; color: var(--c-ink-soft, #6b6386); text-transform: uppercase; letter-spacing: 0.04em; }
+.hud__me { flex: none; margin-left: auto; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: var(--c-lilac); overflow: hidden; }
+.hud__me > * { width: 38px; height: 38px; }
+/* phones: with a back button there's no room for the avatar (My Sollie is in the nav anyway) */
+@media (max-width: 430px) { .hud--bar.has-back .hud__me { display: none; } .hud--bar.has-back .hud__bar { padding-right: clamp(12px, 3.5vw, 20px); justify-content: space-between; } }
+@media (min-width: 900px) { .hud__back { width: auto; padding: 0 18px 0 14px; gap: 8px; display: inline-flex; align-items: center; height: 54px; border-radius: 999px; font-weight: 900; } .hud__backlabel { position: static; width: auto; height: auto; clip: auto; } .hud__bar { padding-top: 8px; padding-bottom: 8px; } }
+
+/* ===== Mission road (owner's bear-app reference, 2026-12-10): sand road, hexagon badges, "Go!" tag, next-mission card ===== */
+.trail { position: relative; margin: 46px auto 24px; max-width: 100%; }
+.trail__road { position: absolute; inset: 0; overflow: visible; pointer-events: none; }
+.trail__road path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.trail__shadow { stroke: rgba(60, 30, 110, 0.08); stroke-width: 62; transform: translateY(6px); }
+.trail__edge { stroke: #fff; stroke-width: 52; }
+.trail__sand { stroke: #f4e4c8; stroke-width: 40; }
+.trail__dash { stroke: #fff; stroke-width: 4; stroke-dasharray: 10 12; }
+.trail__dash.is-done { stroke: #2fd28c; }
+.trail__stops { list-style: none; margin: 0; padding: 0; }
+.trail__stop { position: absolute; transform: translate(-50%, -44px); display: grid; justify-items: center; gap: 4px; width: 150px; text-align: center; z-index: 1; }
+.trail__bounce { display: inline-grid; }
+.trail__node { display: grid; text-decoration: none; color: inherit; border-radius: 20px; -webkit-tap-highlight-color: transparent; }
+.trail__node:focus-visible { outline: 4px solid var(--c-accent); outline-offset: 4px; }
+
+.trail__hex { position: relative; display: grid; place-items: center; width: 84px; height: 89px; --face: var(--c-lilac); --side: #b89cf5; --fg: var(--c-accent-deep); }
+.trail__hex > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 8px 10px rgba(60, 30, 110, 0.14)); }
+.trail__hexface, .trail__hexside { stroke-linejoin: round; stroke-width: 14; }
+.trail__hexface { fill: var(--face); stroke: var(--face); }
+.trail__hexside { fill: var(--side); stroke: var(--side); }
+.trail__icon { position: relative; display: grid; place-items: center; margin-top: -8px; color: var(--fg); }
+.trail__icon b { font-family: var(--f-head); font-weight: var(--fw-head, 900); font-size: 1.9rem; line-height: 1; }
+.trail__icon svg { width: 32px; height: 32px; display: block; }
+.trail__stop.is-done .trail__hex { --face: #8ff5c8; --side: #3fd896; --fg: var(--c-ink); }
+.trail__stop.is-done .trail__icon svg path { fill: none; stroke: var(--c-ink); stroke-width: 3.2; }
+.trail__stop.is-locked .trail__hex { --face: #fff; --side: #ddd5ec; --fg: #b4a9cf; }
+.trail__stop.is-current .trail__hex { --face: var(--c-accent); --side: var(--c-accent-deep); --fg: #fff; width: 100px; height: 106px; }
+.trail__stop.is-current .trail__hex::before { content: ""; position: absolute; inset: -12px -12px -6px; background: radial-gradient(circle, rgba(153, 69, 255, 0.22) 0 52%, transparent 70%); border-radius: 50%; }
+.trail__stop.is-current .trail__icon b { font-size: 2.3rem; }
+.trail__stop.is-mastery .trail__hex { --face: var(--c-butter); --side: #e8cf55; --fg: var(--c-ink); width: 100px; height: 106px; }
+.trail__stop.is-mastery.is-locked .trail__hex { --face: #f5efd6; --side: #e4dab4; --fg: #b8ab78; }
+.trail__stop.is-mastery .trail__icon svg { width: 42px; height: 42px; }
+
+.trail__label { display: inline-flex; align-items: center; gap: 4px; max-width: 150px; padding: 5px 11px; border-radius: 14px; background: #fff; box-shadow: var(--shadow-sm); color: var(--c-ink); font-weight: 800; font-size: 0.82rem; line-height: 1.2; }
+.trail__stop.is-locked .trail__label { color: var(--c-ink-soft, #6b6386); }
+.trail__stop.is-current .trail__label { background: var(--c-ink); color: #fff; }
+.trail__tick { flex: none; display: grid; place-items: center; width: 16px; height: 16px; border-radius: 50%; background: #2fd28c; }
+.trail__tick svg { width: 12px; height: 12px; }
+.trail__tick svg path { fill: none; stroke: #fff; stroke-width: 3.4; }
+.trail__stop .ui-stars svg { width: 14px; height: 14px; }
+.trail__go { position: absolute; top: -50px; left: 50%; translate: -50% 0; padding: 6px 14px; border-radius: 12px; background: var(--c-ink); color: #fff; font-weight: 900; font-size: 0.95rem; white-space: nowrap; box-shadow: var(--shadow-sm); z-index: 2; }
+.trail__stop.is-current { padding-top: 0; }
+.trail__go::after { content: ""; position: absolute; left: 50%; top: 100%; translate: -50% 0; border: 7px solid transparent; border-top-color: var(--c-ink); }
+.trail__stop.is-current { margin-top: -8px; }
+
+.trail__mentor { position: absolute; width: 124px; pointer-events: none; filter: drop-shadow(0 8px 10px rgba(22, 33, 62, 0.18)); }
+.trail__mentor--right { right: -10px; top: 90px; }
+.trail__mentor--left { left: -10px; top: 800px; }
+@media (max-width: 380px) { .trail__mentor { width: 104px; } .trail__mentor--right { right: -18px; } .trail__mentor--left { left: -18px; } }
+
+/* next-mission card, pinned above the nav while the road scrolls */
+.trail__card { position: sticky; bottom: calc(max(14px, env(safe-area-inset-bottom)) + 84px); z-index: 5; display: flex; align-items: center; gap: 12px; margin: 0 auto 8px; max-width: 520px; padding: 12px 12px 12px 10px; border-radius: 28px; background: #fff; box-shadow: var(--shadow-float, 0 16px 40px rgba(40, 20, 80, 0.18)); }
+.trail__card .trail__hex { --face: var(--c-accent); --side: var(--c-accent-deep); --fg: #fff; flex: none; width: 58px; height: 62px; }
+.trail__card .trail__icon b { font-size: 1.4rem; }
+.trail__card .trail__icon { margin-top: -6px; }
+.trail__card .trail__icon svg { width: 26px; height: 26px; }
+.trail__cardtext { min-width: 0; flex: 1; }
+.trail__cardeyebrow { margin: 0 0 2px; font-size: 0.72rem; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase; color: var(--c-accent-deep); }
+.trail__cardtitle { margin: 0; font-size: 1.08rem; font-weight: 900; line-height: 1.15; color: var(--c-ink); }
+.trail__cardgo { flex: none; display: inline-flex; align-items: center; gap: 10px; padding: 6px 6px 6px 18px; border-radius: 999px; background: var(--c-ink); color: #fff; font-weight: 900; text-decoration: none; }
+.trail__cardgo .sx-next { width: 38px; height: 38px; }
+@media (min-width: 900px) { .trail__card { bottom: 20px; } }
+@media (max-width: 380px) { .trail__cardgo { padding-left: 12px; gap: 6px; } .trail__cardtitle { font-size: 0.98rem; } }
+@media (max-width: 370px) { .hud__bar { gap: 6px; padding-left: 10px; } .hud__text > small { font-size: 0.56rem; letter-spacing: 0.02em; } .hud__icon, .hud__icon svg, .hud__icon .ui-daily__ring { width: 18px; height: 18px; } }

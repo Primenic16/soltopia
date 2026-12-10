@@ -7,7 +7,8 @@ import { DAILY_GOAL_XP, liveStreak, xpToday, type DailyGoal, type ProgressionSta
 import { AGES, DAILY_GOALS, GOALS, IMPOSSIBLE, LEVELS, ONBOARDING_COPY, ROAST } from "@/content/onboarding";
 import { progression, rivalDay, today, useProgression } from "@/lib/progressionStore";
 import type { CampaignIndex } from "@/lib/campaign/types";
-import { ArtSlot, StatPill, TactileButton, Logo } from "@/components/ui";
+import { ArtSlot, TactileButton, Logo } from "@/components/ui";
+import { MyAvatar } from "@/components/Avatar";
 import { installSounds } from "@/lib/sound";
 import { Highlight, Icon, PillNav, RoundBack, SwipeButton, type NavTab } from "@/components/ui/kit";
 
@@ -63,34 +64,66 @@ export function DailyMeter({ p }: { p: ProgressionState }) {
   const got = xpToday(p, today());
   const pct = Math.min(1, got / goal);
   return (
-    <span className={`ui-pill ui-daily ${got >= goal ? "is-met" : ""}`} title={`Daily goal: ${got} of ${goal} XP today`} aria-label={`Daily goal: ${got} of ${goal} XP today`}>
-      <svg viewBox="0 0 36 36" className="ui-daily__ring" aria-hidden>
-        <circle cx="18" cy="18" r="15" />
-        <circle cx="18" cy="18" r="15" strokeDasharray={`${pct * 94.2} 94.2`} className="is-fill" />
-      </svg>
-      <b>
-        {got}/{goal}
-      </b>
+    <HudItem
+      className={`hud__daily ${got >= goal ? "is-met" : ""}`}
+      title={`Daily goal: ${got} of ${goal} XP today`}
+      icon={
+        <svg viewBox="0 0 36 36" className="ui-daily__ring" aria-hidden>
+          <circle cx="18" cy="18" r="15" />
+          <circle cx="18" cy="18" r="15" strokeDasharray={`${pct * 94.2} 94.2`} className="is-fill" />
+        </svg>
+      }
+      value={
+        <>
+          {got}
+          <small>/{goal}</small>
+        </>
+      }
+      label="XP today"
+    />
+  );
+}
+
+/** One stat in the top bar: icon, a big number and a small label under it. */
+function HudItem({ icon, value, label, title, className = "" }: { icon: ReactNode; value: ReactNode; label: string; title: string; className?: string }) {
+  return (
+    <span className={`hud__item ${className}`} title={title} aria-label={title} role="img">
+      <span className="hud__icon">{icon}</span>
+      <span className="hud__text">
+        <b>{value}</b>
+        <small>{label}</small>
+      </span>
     </span>
   );
 }
 
+/**
+ * The top bar on menu screens (map, world, rival, My Sollie): one white rounded bar with
+ * today's XP against the daily goal, total XP, streak and Atlas fragments, and your avatar.
+ * Every number is from the save. Back button sits outside the bar when there is one.
+ */
 export function Hud({ p, campaign, back }: { p: ProgressionState; campaign: CampaignIndex; back?: { href: string; label: string } }) {
   const total = campaign.worlds.reduce((n, w) => n + w.missions.length + (w.mastery ? 1 : 0), 0);
+  const streak = liveStreak(p, today());
+  const found = p.ledger.fragments.length;
   return (
-    <header className="hud">
-      {back ? (
-        <Link href={back.href} className="ui-btn ui-btn--ghost hud__back">
-          ← {back.label}
+    <header className={`hud hud--bar${back ? " has-back" : ""}`}>
+      {back && (
+        <Link href={back.href} className="hud__back" aria-label={`Back to ${back.label}`}>
+          <span className="hud__backicon" aria-hidden>
+            {Icon.arrow}
+          </span>
+          <span className="hud__backlabel">{back.label}</span>
         </Link>
-      ) : (
-        <Logo className="hud__logo" size="sm" />
       )}
-      <div className="hud__stats">
+      <div className="hud__bar">
         <DailyMeter p={p} />
-        <StatPill icon="icon.xp" value={p.xp} label="XP" />
-        <StatPill icon="icon.streak" value={liveStreak(p, today())} label="Day streak" />
-        <StatPill icon="atlas.fragment" value={`${p.ledger.fragments.length}/${total}`} label="Atlas fragments found" />
+        <HudItem icon={Icon.bolt} value={p.xp} label="XP" title={`${p.xp} XP in total`} />
+        <HudItem icon={Icon.flame} value={streak} label={streak === 1 ? "day" : "days"} title={`${streak} day streak`} />
+        <HudItem icon={Icon.target} value={<>{found}<small>/{total}</small></>} label="Atlas" title={`Atlas fragments: ${found} of ${total} found`} />
+        <Link href="/play/sollie" className="hud__me" aria-label="My Sollie">
+          <MyAvatar size={38} />
+        </Link>
       </div>
     </header>
   );
