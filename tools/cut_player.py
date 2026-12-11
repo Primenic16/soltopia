@@ -100,7 +100,16 @@ def cut_sheet(stem):
     key = np.median(np.array([small[3, 3], small[3, -4], small[-4, 3], small[-4, -4]]), axis=0)
     d = bg_distance(small, key)
     near = d < 28
+    # gap tips are lighter than the lilac and near-neutral (r - b < 8); tees (24) and sneakers (13) are warmer.
+    # Only reachable from the outside, so enclosed eye whites and teeth are never touched.
+    light_neutral = (small.min(axis=2) > 236) & ((small[..., 0] - small[..., 2]) < 8)
     bg = flood(near)
+    # only small light patches touching the background are gap tips; big ones (a sigh puff, a tee) are art
+    touch = np.asarray(Image.fromarray((bg * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(3))) > 0
+    _, tips = components(light_neutral & ~bg)
+    for p in tips:
+        if len(p) < 150 and touch[p[:, 0], p[:, 1]].any():
+            bg[p[:, 0], p[:, 1]] = True
     _, pockets = components(near & ~bg)
     for p in pockets:
         if len(p) > 40:
@@ -114,10 +123,28 @@ def cut_sheet(stem):
         thin = min(hh, ww) <= 4 or len(p) / (hh * ww) < 0.45
         if len(p) < 200 and thin and near_bg[p[:, 0], p[:, 1]].any():
             bg[p[:, 0], p[:, 1]] = True
+    # halo wedges in inward corners (QC 2026-12-11): a small pale, cool or neutral patch whose border is more
+    # than a third background is halo. Eyes, teeth and buckles are mostly surrounded by art; tees, sneakers
+    # and pearls are warm (r > g > b), so they are never candidates.
+    r_, g_, b_ = small[..., 0], small[..., 1], small[..., 2]
+    coolpale = (small.min(axis=2) > 200) & ((g_ >= r_ - 2) | (b_ >= r_ - 2)) & ~bg
+    _, patches = components(coolpale)
+    for p in patches:
+        if len(p) >= 300:
+            continue
+        blob = np.zeros(bg.shape, bool); blob[p[:, 0], p[:, 1]] = True
+        y0, y1, x0, x1 = max(p[:, 0].min() - 2, 0), p[:, 0].max() + 3, max(p[:, 1].min() - 2, 0), p[:, 1].max() + 3
+        sub = blob[y0:y1, x0:x1]
+        ring = (np.asarray(Image.fromarray((sub * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(3))) > 0) & ~sub
+        if ring.any() and bg[y0:y1, x0:x1][ring].mean() > 0.33:
+            bg[p[:, 0], p[:, 1]] = True
     mask = Image.fromarray(np.where(bg, 0, 255).astype(np.uint8)).filter(ImageFilter.MedianFilter(3))
     # thin light slivers along the outline (a halo already in the generated image): open the mask
     mask = mask.filter(ImageFilter.MinFilter(3)).filter(ImageFilter.MaxFilter(3))
     m = np.asarray(mask) > 127
+    # smoothing may drop specks but must never turn keyed background back into art: the median filled the
+    # narrow tips of finger and arm gaps, which Real-ESRGAN then painted near-white (QC "pale wedges")
+    m &= ~bg
     _, bits = components(m)
     for p in bits:
         if len(p) < 40:
@@ -131,6 +158,10 @@ def cut_sheet(stem):
     # smooth edge: blur the upscaled mask and sharpen it back (no 4 px stair steps)
     blur = np.asarray(Image.fromarray((up * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(6))).astype(float) / 255
     alpha = np.clip((blur - 0.5) * 3.0 + 0.5, 0, 1)
+    # the wide blur closes the narrow tips of finger and arm gaps, leaving the light gap pixels solid
+    # (QC "pale wedges"); a tight blur keeps those gaps open
+    tight = np.asarray(Image.fromarray((up * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(3))).astype(float) / 255
+    alpha = np.minimum(alpha, np.clip((tight - 0.5) * 3.0 + 0.5, 0, 1))
     # edge colour from the inside: Real-ESRGAN leaves a light halo next to the background,
     # so edge pixels take the colour of the solid pixels just inside the shape
     inside = np.asarray(Image.fromarray(((alpha >= 0.999) * 255).astype(np.uint8)).filter(ImageFilter.MinFilter(9))) > 0
@@ -149,52 +180,130 @@ def cut_sheet(stem):
 
 
 def clear_crevice_halo(rgba):
-    """Pale neutral/cool wedges left in narrow inward corners (old halo) go transparent.
-    Crevice zone = the shape closed by ~8 game px, minus the shape, grown ~3 game px; only pale pixels that
-    are not warm (red - blue < 12) are cleared, so white tees and sneakers (warm) stay."""
+    """Pale halo wedges left in narrow inward corners go transparent (QC 2026-12-11).
+    Only pixels that are (1) in a crevice zone (shape closed by ~8 game px, minus the shape, grown ~3),
+    (2) pale and cool or neutral (g or b at least r - 2: the halo; sneakers and tees are warm, r > g > b), and
+    (3) reached from the transparent background within 14 HD px through such pixels.
+    Enclosed whites (eyes, teeth, laces) are never reached, so they cannot become holes."""
     rgb = rgba[..., :3]
-    pale = (rgb.min(axis=2) > 200) & ((rgb[..., 0] - rgb[..., 2]) < 12)
+    r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]
+    pale = (rgb.min(axis=2) > 200) & ((g >= r - 2) | (b >= r - 2))
     base = (rgba[..., 3] > 128) & ~pale
-    G = 4  # work on a 1/4 grid (about half game size)
+    G = 4
     h, w = base.shape[0] // G, base.shape[1] // G
-    g = base[: h * G, : w * G].reshape(h, G, w, G).mean(axis=(1, 3)) > 0.5
-    gi = Image.fromarray((g * 255).astype(np.uint8))
+    gr = base[: h * G, : w * G].reshape(h, G, w, G).mean(axis=(1, 3)) > 0.5
+    gi = Image.fromarray((gr * 255).astype(np.uint8))
     closed = np.asarray(gi.filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.MinFilter(9))) > 0
-    zone = Image.fromarray(((closed & ~g) * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(5))
+    zone = Image.fromarray(((closed & ~gr) * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(5))
     zone = np.asarray(zone.resize((w * G, h * G), Image.NEAREST)) > 0
     full = np.zeros(base.shape, bool); full[: h * G, : w * G] = zone
-    cut = full & pale
+    cand = full & pale & (rgba[..., 3] > 0)
+    if not cand.any():
+        return
+    ys, xs = np.nonzero(cand)
+    y0, y1 = max(0, ys.min() - 20), ys.max() + 21
+    x0, x1 = max(0, xs.min() - 20), xs.max() + 21
+    c = cand[y0:y1, x0:x1].copy()
+    # wedges are small: a pale area bigger than ~400 HD px (a buckle, a sneaker toe, a collar) is art, not halo
+    # size is measured on any light pixel (any hue), so shaded edges of a white buckle or sneaker count with it
+    pale_sub = (rgb[y0:y1, x0:x1].min(axis=2) > 190) & (rgba[y0:y1, x0:x1, 3] > 128)
+    seen = np.zeros_like(c)
+    bigmask = np.zeros_like(c)
+    H_, W_ = c.shape
+    for sy, sx in zip(*np.nonzero(c)):
+        if seen[sy, sx]:
+            continue
+        q = deque([(sy, sx)]); seen[sy, sx] = True; pts = []; big = False
+        while q:  # the whole pale area this candidate belongs to, stopping once it is clearly art-sized
+            y, x = q.popleft(); pts.append((y, x))
+            if len(pts) > 400:
+                big = True; break
+            for ny, nx in ((y + 1, x), (y - 1, x), (y, x + 1), (y, x - 1)):
+                if 0 <= ny < H_ and 0 <= nx < W_ and (pale_sub[ny, nx] or c[ny, nx]) and not seen[ny, nx]:
+                    seen[ny, nx] = True; q.append((ny, nx))
+        if big:
+            # drop every candidate in this area: grow over the pale area without a cap
+            q = deque(pts + list(q))
+            while q:
+                y, x = q.popleft(); c[y, x] = False; bigmask[y, x] = True
+                for ny, nx in ((y + 1, x), (y - 1, x), (y, x + 1), (y, x - 1)):
+                    if 0 <= ny < H_ and 0 <= nx < W_ and (pale_sub[ny, nx] or c[ny, nx]) and not seen[ny, nx]:
+                        seen[ny, nx] = True; q.append((ny, nx))
+    if bigmask.any():  # and its shaded border
+        c &= ~(np.asarray(Image.fromarray((bigmask * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(13))) > 0)
+    reach = rgba[y0:y1, x0:x1, 3] < 128  # transparent background (outside and gaps)
+    seeds = reach.copy()
+    for _ in range(14):  # grow from the background into pale crevice pixels only
+        grown = np.asarray(Image.fromarray((reach * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(3))) > 0
+        new = grown & c & ~reach
+        if not new.any():
+            break
+        reach |= new
+    cut = reach & ~seeds
     if not cut.any():
         return
-    # take the pale rim around each wedge too, then feather so the notch edge is soft, not blocky
-    ring = np.asarray(Image.fromarray((cut * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(7))) > 0
-    paleish = (rgb.min(axis=2) > 165) & ((rgb[..., 0] - rgb[..., 2]) < 18)
-    cut = cut | (ring & paleish)
-    soft = np.asarray(Image.fromarray((cut * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(2.5))).astype(float) / 255
-    soft = np.maximum(soft, cut.astype(float))
-    rgba[..., 3] = rgba[..., 3] * (1 - soft)
-    # recolour the rim around each notch from the solid colour just inside (no light edge left)
-    rim = np.asarray(Image.fromarray((cut * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(15))) > 0
-    ys, xs = np.nonzero(rim)
-    y0, y1, x0, x1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1
-    sub = rgba[y0:y1, x0:x1]
-    r_ = rim[y0:y1, x0:x1]
-    solid = (sub[..., 3] > 250) & ~r_
-    def box(x, r, axis):
-        c = np.cumsum(np.pad(x, [(r + 1, r) if a == axis else (0, 0) for a in range(2)], mode="edge"), axis=axis)
-        return (np.take(c, range(2 * r + 1, c.shape[axis]), axis=axis) - np.take(c, range(0, c.shape[axis] - 2 * r - 1), axis=axis)) / (2 * r + 1)
-    def blur(x, r=5):
-        for _ in range(3):
-            x = box(box(x, r, 0), r, 1)
-        return x
-    wgt = blur(solid.astype(float))
-    for c in range(3):
-        ext = blur(sub[..., c] * solid) / np.maximum(wgt, 1e-4)
-        sub[..., c] = np.where(r_ & (wgt > 1e-3), ext, sub[..., c])
+    soft = np.asarray(Image.fromarray((cut * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.5))).astype(float) / 255
+    soft = np.maximum(soft, cut.astype(float)) * (np.asarray(Image.fromarray((cut * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(5))) > 0)
+    rgba[y0:y1, x0:x1, 3] *= (1 - soft)
+
+
+# wedges cut off from the outside by a wide blended band: cleared with a 7 px reach, only at these HD points
+WEDGE_HINTS = {"creator/female/build_plus.png": [(226, 2186)]}
+
+
+def clear_light_wedges(rgba, hints=()):
+    """Last pass for QC's pale wedges: a light, neutral patch (min > 232, r - b < 10) that is small for its
+    size of picture, touches the transparent outside, and has a border more than a quarter background is halo.
+    Eyes and teeth do not touch the outside; buckles, puffs and tees are too big or too warm."""
+    a = rgba[..., 3]
+    rgb = rgba[..., :3]
+    cand = (a > 128) & (rgb.min(axis=2) > 232) & ((rgb[..., 0] - rgb[..., 2]) < 10)
+    if not cand.any():
+        return
+    limit = 600 * (rgba.shape[0] / 2048) ** 2
+    outside = a < 128
+    kill = np.zeros(a.shape, bool)
+    # the whole light area a patch belongs to (any hue): a buckle or sneaker is big even when its brightest
+    # pieces are small, and must never be cut (QC 8cebe57)
+    lab200, areas = components((a > 128) & (rgb.min(axis=2) > 200))
+    _, pcs = components(cand)
+    for p in pcs:
+        if len(p) > limit:
+            continue
+        li = lab200[p[0, 0], p[0, 1]]
+        if li and len(areas[li - 1]) > limit:
+            continue
+        y0, y1 = max(p[:, 0].min() - 2, 0), p[:, 0].max() + 3
+        x0, x1 = max(p[:, 1].min() - 2, 0), p[:, 1].max() + 3
+        sub = np.zeros((y1 - y0, x1 - x0), bool); sub[p[:, 0] - y0, p[:, 1] - x0] = True
+        # a blended band up to ~8 HD px often sits between the wedge and the outside, so "outside" reaches 7 px in
+        y0, y1 = max(y0 - 9, 0), y1 + 9
+        x0, x1 = max(x0 - 9, 0), x1 + 9
+        sub = np.zeros((y1 - y0, x1 - x0), bool); sub[p[:, 0] - y0, p[:, 1] - x0] = True
+        wide = any(y0 - 20 <= hy <= y1 + 20 and x0 - 20 <= hx <= x1 + 20 for hx, hy in hints)
+        near_out = outside[y0:y1, x0:x1]
+        if wide:
+            near_out = np.asarray(Image.fromarray((near_out * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(15))) > 0
+        ring = (np.asarray(Image.fromarray((sub * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(3))) > 0) & ~sub
+        if ring.any() and near_out[ring].mean() > (0.25 if wide else 0.5):
+            kill[p[:, 0], p[:, 1]] = True
+            # and the light blend band between it and the outside (skin and cloth have a darker channel)
+            grow = np.asarray(Image.fromarray((sub * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(17))) > 0
+            band = grow & near_out & wide & (rgb[y0:y1, x0:x1].min(axis=2) > 130)
+            kill[y0:y1, x0:x1] |= band
+    if kill.any():  # feathered, so the cut leaves no hard notch
+        ys, xs = np.nonzero(kill)
+        y0, y1, x0, x1 = max(ys.min() - 8, 0), ys.max() + 9, max(xs.min() - 8, 0), xs.max() + 9
+        k = kill[y0:y1, x0:x1]
+        soft = np.asarray(Image.fromarray((k * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.5))).astype(float) / 255
+        soft = np.maximum(soft * 1.6, k).clip(0, 1)
+        a[y0:y1, x0:x1] *= 1 - soft
 
 
 def save(rgba, path, height=GAME_H, crop=True):
-    clear_crevice_halo(rgba)
+    clear_light_wedges(rgba, WEDGE_HINTS.get(str(path), ()))
+    # clear_crevice_halo(rgba) is off: the HD pass either holed eyes/buckles or missed the wedges.
+    # Halo wedges are removed on the 1x mask in cut_sheet instead.
     im = Image.fromarray(rgba.clip(0, 255).astype(np.uint8))
     if crop:
         im = im.crop(im.getchannel("A").point(lambda v: 255 if v > 8 else 0).getbbox())
