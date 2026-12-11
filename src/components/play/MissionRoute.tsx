@@ -1,5 +1,7 @@
 "use client";
 // Plays any mission from content, then shows the rewards and the way on.
+import { sollieScale } from "@/content/scale";
+import type { CSSProperties } from "react";
 import { missionCode } from "@/lib/campaign/code";
 import { mentorFor } from "@/content/mentors";
 import Link from "next/link";
@@ -76,7 +78,7 @@ export function MissionRoute({ campaign, mission }: { campaign: CampaignIndex; m
                   </>
                 )}
               </Tape>
-              <div className="results__cast">
+              <div className="results__cast" style={{ "--sollie-k": sollieScale("proud") } as CSSProperties}>
                 <PopIn className="results__sollie">
                   <ArtSlot id="sollie.levelup" alt="Sollie celebrating" />
                 </PopIn>

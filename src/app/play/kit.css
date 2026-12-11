@@ -711,6 +711,8 @@ a.sx-act:active { transform: translateY(var(--press)); box-shadow: var(--shadow-
 .play[data-theme="minimal"] .results__cast { --cast-h: min(250px, 44vw); align-items: end; }
 .play[data-theme="minimal"] .results__cast .results__sollie, .play[data-theme="minimal"] .results__mentor { width: auto; height: auto; }
 .play[data-theme="minimal"] .results__cast .results__sollie .ui-art, .play[data-theme="minimal"] .results__mentor .ui-art { width: auto; height: var(--cast-h); max-width: none; }
+/* scale rule: Sollie = half a human (src/content/scale.ts); --sollie-k is set inline */
+.play[data-theme="minimal"] .results__cast .results__sollie .ui-art { height: calc(var(--cast-h) * var(--sollie-k, 1)); }
 .results__mentor.is-flipped { scale: -1 1; }
 .play[data-theme="minimal"] .results--cleared h1 { margin: -6px 0 0; font-family: var(--f-head); font-weight: var(--fw-head); letter-spacing: var(--ls-head); font-size: var(--fs-2xl); }
 .play[data-theme="minimal"] .results__lines li { border-radius: 18px; background: #fff; box-shadow: var(--shadow-sm); }
@@ -1101,8 +1103,10 @@ html:has(.play), body:has(.play) { background: #f6f3fc; }
 /* coin name on real charts (owner 2026-12-11) */
 .chart__coin { margin: 0 0 6px; font-size: 0.85rem; font-weight: 800; color: var(--c-accent-deep, #6b2fd0); }
 
-/* "Meet <mentor>" card: Sollie and the mentor side by side, feet on one line */
-.card__meet { display: flex; align-items: flex-end; justify-content: center; gap: 4%; height: clamp(190px, 52vw, 280px); padding: 14px 10px 0; overflow: hidden; }
-.card__meet .ui-art { height: 100%; width: auto; }
-.card__meet-sollie { height: 62% !important; }
+/* "Meet <mentor>" card: Sollie and the mentor on one ground line (the panel's bottom edge).
+   Scale rule from src/content/scale.ts: Sollie = half a human; the mentor art is waist-up, so --sollie-k = 1. */
+.card__meet { position: relative; display: flex; align-items: flex-end; justify-content: center; aspect-ratio: 1.55; height: auto; padding: 0; overflow: hidden; }
+.card__meet .ui-art { height: 100%; width: auto; max-width: none; flex: none; }
+.card__meet .card__meet-mentor { height: 92%; margin-left: -6%; }
+.card__meet .card__meet-sollie { height: calc(92% * var(--sollie-k, 1)); position: relative; z-index: 1; }
 .card__meet img { height: 100%; width: auto; object-fit: contain; object-position: bottom; display: block; }

@@ -1,4 +1,6 @@
 "use client";
+import { sollieScale } from "@/content/scale";
+import type { CSSProperties } from "react";
 import type { Mentor } from "@/content/mentors";
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
@@ -162,7 +164,7 @@ function CardView({ step, mentor, world, pick, onPick }: { step: Extract<Step, {
       ) : (
         step.art && (step.art.endsWith(".meet") && mentor ? (
           // "Meet <mentor>" cards: Sollie brings you to the mentor, so show the two of them.
-          <div className="card__art card__meet" aria-hidden>
+          <div className="card__art card__meet" aria-hidden style={{ "--sollie-k": sollieScale("hello") } as CSSProperties}>
             <ArtSlot id="sollie.idle" className="card__meet-sollie" decorative />
             <ArtSlot id={mentor.moods.hello} className="card__meet-mentor" decorative />
           </div>
