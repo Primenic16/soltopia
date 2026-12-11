@@ -24,6 +24,28 @@
       "art": "ws.m2.card7"
     },
     {
+      "kind": "choice",
+      "id": "k1",
+      "phase": "practise",
+      "prompt": "What is your public address for?",
+      "choices": [
+        {
+          "id": "open",
+          "label": "Opening your wallet app"
+        },
+        {
+          "id": "receive",
+          "label": "Letting people send you crypto"
+        },
+        {
+          "id": "move",
+          "label": "Moving coins out of your wallet"
+        }
+      ],
+      "answer": "receive",
+      "explain": "People use your address to send you crypto, like a stall number to find a stall."
+    },
+    {
       "kind": "card",
       "id": "c2",
       "phase": "learn",
@@ -49,6 +71,43 @@
       "body": "Whoever has your **private key** can sign as you and empty the wallet, with no password needed. So **never** share it, photograph it or paste it anywhere.",
       "why": "anyone who sees your private key can take everything.",
       "art": "ws.m2.card8"
+    },
+    {
+      "kind": "choice",
+      "id": "k2",
+      "phase": "practise",
+      "prompt": "What does a private key do?",
+      "choices": [
+        {
+          "id": "sign",
+          "label": "Signs your transactions and controls the wallet"
+        },
+        {
+          "id": "show",
+          "label": "Shows your balance to friends"
+        },
+        {
+          "id": "name",
+          "label": "Gives your wallet a name"
+        }
+      ],
+      "answer": "sign",
+      "explain": "The private key signs every transaction, proving you approved it."
+    },
+    {
+      "kind": "fill",
+      "id": "k3",
+      "phase": "practise",
+      "prompt": "Fill the gap.",
+      "explain": "The key lets anyone sign as you and move everything out.",
+      "text": "Whoever has your private key can ___ your wallet.",
+      "options": [
+        "empty",
+        "only look at"
+      ],
+      "answer": [
+        "empty"
+      ]
     },
     {
       "kind": "card",
@@ -78,6 +137,28 @@
       "art": "ws.m2.card9"
     },
     {
+      "kind": "choice",
+      "id": "k4",
+      "phase": "practise",
+      "prompt": "Can someone work out your private key from your address?",
+      "choices": [
+        {
+          "id": "calc",
+          "label": "Yes, with a fast computer and a few minutes"
+        },
+        {
+          "id": "name",
+          "label": "Yes, if they know your name"
+        },
+        {
+          "id": "no",
+          "label": "No: the maths only works one way"
+        }
+      ],
+      "answer": "no",
+      "explain": "One-way maths: easy forward, practically impossible backwards."
+    },
+    {
       "kind": "card",
       "id": "c5",
       "phase": "learn",
@@ -94,6 +175,30 @@
       "body": "Bernie's rule: the address is for **receiving**, the private key is for **spending**.\n- Address: share it with anyone who pays you.\n- Private key: keep it, and anything that rebuilds it, secret.\nAnyone asking for your key, even 'support', gets a no.",
       "why": "nobody needs your key to send you money. One rule blocks most thefts.",
       "art": "ws.m2.card6"
+    },
+    {
+      "kind": "fill",
+      "id": "k5",
+      "phase": "practise",
+      "prompt": "Fill the gap.",
+      "explain": "Share the address to get paid; keep the key secret, because it spends.",
+      "text": "Bernie's rule: the address is for ___, the private key is for ___.",
+      "options": [
+        "receiving",
+        "spending",
+        "sharing"
+      ],
+      "answer": [
+        "receiving",
+        "spending"
+      ]
+    },
+    {
+      "kind": "card",
+      "id": "recap",
+      "phase": "practise",
+      "title": "Recap: what you now know",
+      "body": "- Public address = for receiving, safe to share; anyone can see its balance and history.\n- Private key = signs your sends; whoever has it controls the wallet. Never share it.\n- The address is made from the key, and nobody can work the key out backwards.\nNext: Bernie shows you the 12 words that can rebuild every key."
     },
     {
       "kind": "choice",
@@ -197,13 +302,6 @@
       ],
       "answer": "address",
       "explain": "The public address is all anyone needs to pay him. The private key would let a customer take everything."
-    },
-    {
-      "kind": "card",
-      "id": "recap",
-      "phase": "practise",
-      "title": "Recap: what you now know",
-      "body": "- Public address = for receiving, safe to share; anyone can see its balance and history.\n- Private key = signs your sends; whoever has it controls the wallet. Never share it.\n- The address is made from the key, and nobody can work the key out backwards.\nNext: Bernie shows you the 12 words that can rebuild every key."
     }
   ]
 }

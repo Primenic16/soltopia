@@ -24,6 +24,28 @@
       "art": "ws.m4.card8"
     },
     {
+      "kind": "choice",
+      "id": "k1",
+      "phase": "practise",
+      "prompt": "What does custody mean?",
+      "choices": [
+        {
+          "id": "keys",
+          "label": "Who holds the keys to your crypto"
+        },
+        {
+          "id": "amount",
+          "label": "How much crypto you own"
+        },
+        {
+          "id": "network",
+          "label": "Which network your coins use"
+        }
+      ],
+      "answer": "keys",
+      "explain": "Custody is who holds the keys, and so who can move the coins."
+    },
+    {
       "kind": "card",
       "id": "c2",
       "phase": "learn",
@@ -51,6 +73,28 @@
       "art": "ws.m4.card3"
     },
     {
+      "kind": "choice",
+      "id": "k2",
+      "phase": "practise",
+      "prompt": "An exchange freezes withdrawals. What does that mean?",
+      "choices": [
+        {
+          "id": "faster",
+          "label": "It makes sends faster"
+        },
+        {
+          "id": "stop",
+          "label": "It stops letting people take coins out"
+        },
+        {
+          "id": "cheaper",
+          "label": "It lowers its fees"
+        }
+      ],
+      "answer": "stop",
+      "explain": "A freeze means you can't take your coins out, which is the risk of trusting a company."
+    },
+    {
       "kind": "card",
       "id": "c5",
       "phase": "learn",
@@ -76,6 +120,35 @@
       "body": "Paul says his exchange must be safe because it's old. A lower **founding year** means a longer **track record**: a history of how it has handled customers' coins. Worth knowing, but no guarantee. Remember Mt. Gox: it ran for years before its 2014 collapse.",
       "why": "old or new, a custodial exchange still holds your keys.",
       "art": "ws.m4.card6"
+    },
+    {
+      "kind": "choice",
+      "id": "k3",
+      "phase": "practise",
+      "prompt": "Your account has a password reset and never showed you a seed phrase. What is it likely to be?",
+      "choices": [
+        {
+          "id": "hw",
+          "label": "A hardware wallet"
+        },
+        {
+          "id": "self",
+          "label": "A self-custody wallet"
+        },
+        {
+          "id": "exchange",
+          "label": "An exchange account: a company holds the keys"
+        }
+      ],
+      "answer": "exchange",
+      "explain": "No seed phrase to write down means someone else holds your keys."
+    },
+    {
+      "kind": "card",
+      "id": "recap",
+      "phase": "conquer",
+      "title": "Recap: what you now know",
+      "body": "- Custodial = the exchange holds your keys; easy, password resets, but you trust the company.\n- Self-custody = you hold the keys and seed phrase; full control, nobody can recover them.\n- An older exchange (lower founding year) has a longer track record, not a guarantee.\nNext: Sollie helps you pick a real wallet app, and tell Solana and EVM addresses apart."
     },
     {
       "kind": "choice",
@@ -201,13 +274,6 @@
       ],
       "answer": "trust",
       "explain": "On an exchange, the company holds the keys, so Paul can only withdraw when it lets him. Not your keys, not your coins."
-    },
-    {
-      "kind": "card",
-      "id": "recap",
-      "phase": "conquer",
-      "title": "Recap: what you now know",
-      "body": "- Custodial = the exchange holds your keys; easy, password resets, but you trust the company.\n- Self-custody = you hold the keys and seed phrase; full control, nobody can recover them.\n- An older exchange (lower founding year) has a longer track record, not a guarantee.\nNext: Sollie helps you pick a real wallet app, and tell Solana and EVM addresses apart."
     },
     {
       "kind": "live",

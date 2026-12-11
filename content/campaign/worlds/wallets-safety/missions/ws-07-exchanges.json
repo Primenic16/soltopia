@@ -24,6 +24,28 @@
       "art": "ws.m7.card8"
     },
     {
+      "kind": "choice",
+      "id": "k1",
+      "phase": "practise",
+      "prompt": "On a CEX, who holds the keys to your coins?",
+      "choices": [
+        {
+          "id": "you",
+          "label": "You"
+        },
+        {
+          "id": "cex",
+          "label": "The exchange"
+        },
+        {
+          "id": "nobody",
+          "label": "Nobody"
+        }
+      ],
+      "answer": "cex",
+      "explain": "A CEX is custodial: the exchange holds the keys while your coins sit there."
+    },
+    {
       "kind": "card",
       "id": "c2",
       "phase": "learn",
@@ -70,6 +92,50 @@
       }
     },
     {
+      "kind": "choice",
+      "id": "k2",
+      "phase": "practise",
+      "prompt": "What is KYC?",
+      "choices": [
+        {
+          "id": "id",
+          "label": "An identity check before you trade"
+        },
+        {
+          "id": "wallet",
+          "label": "A type of wallet"
+        },
+        {
+          "id": "fee",
+          "label": "A fee for sending"
+        }
+      ],
+      "answer": "id",
+      "explain": "Know your customer: ID photo, sometimes a selfie and proof of address."
+    },
+    {
+      "kind": "choice",
+      "id": "k3",
+      "phase": "practise",
+      "prompt": "What do you need to use a DEX?",
+      "choices": [
+        {
+          "id": "bank",
+          "label": "A bank account"
+        },
+        {
+          "id": "id",
+          "label": "An ID check"
+        },
+        {
+          "id": "wallet",
+          "label": "Your own wallet"
+        }
+      ],
+      "answer": "wallet",
+      "explain": "You connect your own wallet; no account and no KYC."
+    },
+    {
       "kind": "card",
       "id": "c4",
       "phase": "learn",
@@ -97,6 +163,21 @@
       "art": "ws.m7.card9"
     },
     {
+      "kind": "fill",
+      "id": "k4",
+      "phase": "practise",
+      "prompt": "Fill the gap.",
+      "explain": "Showing every exchange's volume in BTC makes them easy to compare.",
+      "text": "Exchanges often show volume in ___, to compare them in one unit.",
+      "options": [
+        "BTC",
+        "USDC"
+      ],
+      "answer": [
+        "BTC"
+      ]
+    },
+    {
       "kind": "card",
       "id": "c6",
       "phase": "learn",
@@ -113,6 +194,35 @@
       "body": "Last, you check each exchange's **founding year**. A lower year means an older exchange, with a longer **track record**. Worth knowing, but no guarantee. Example: FTX was big and well known before it collapsed in 2022.",
       "why": "old or new, a CEX still holds your keys.",
       "art": "ws.m7.card6"
+    },
+    {
+      "kind": "choice",
+      "id": "k5",
+      "phase": "practise",
+      "prompt": "What is liquidity?",
+      "choices": [
+        {
+          "id": "worth",
+          "label": "How much a coin is worth"
+        },
+        {
+          "id": "age",
+          "label": "How old an exchange is"
+        },
+        {
+          "id": "ease",
+          "label": "How easily you can buy or sell quickly, near the price you see"
+        }
+      ],
+      "answer": "ease",
+      "explain": "Many buyers and sellers means you can trade fast without moving the price."
+    },
+    {
+      "kind": "card",
+      "id": "recap",
+      "phase": "conquer",
+      "title": "Recap: what you now know",
+      "body": "- CEX = a company that holds your keys; DEX = a blockchain program you swap on from your own wallet.\n- Volume = how much was traded (often in BTC for exchanges): activity, not safety.\n- A lower founding year means a longer track record, but no guarantee.\nNext: Bernie shows you the sharks' favourite tricks: fake sites, fake support and fake tokens."
     },
     {
       "kind": "match",
@@ -216,13 +326,6 @@
       ],
       "answer": "no",
       "explain": "Volume measures how much was traded. It says nothing about whether an exchange or a coin is safe."
-    },
-    {
-      "kind": "card",
-      "id": "recap",
-      "phase": "conquer",
-      "title": "Recap: what you now know",
-      "body": "- CEX = a company that holds your keys; DEX = a blockchain program you swap on from your own wallet.\n- Volume = how much was traded (often in BTC for exchanges): activity, not safety.\n- A lower founding year means a longer track record, but no guarantee.\nNext: Bernie shows you the sharks' favourite tricks: fake sites, fake support and fake tokens."
     },
     {
       "kind": "live",

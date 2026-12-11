@@ -33,6 +33,28 @@
       "art": "ws.m3.card8"
     },
     {
+      "kind": "choice",
+      "id": "k1",
+      "phase": "practise",
+      "prompt": "How many words is a seed phrase, usually?",
+      "choices": [
+        {
+          "id": "4",
+          "label": "4"
+        },
+        {
+          "id": "1224",
+          "label": "12 or 24"
+        },
+        {
+          "id": "100",
+          "label": "100"
+        }
+      ],
+      "answer": "1224",
+      "explain": "The BIP-39 standard gives usually 12 or 24 words from a list of 2,048."
+    },
+    {
       "kind": "card",
       "id": "c2",
       "phase": "learn",
@@ -49,6 +71,28 @@
       "body": "Lose the phone, keep the words, and you get everything back. **Restoring** a wallet means typing your seed phrase into a wallet app to rebuild your keys, for example on a new phone. Only use an app you installed from the **official site**.",
       "why": "never type the words into a website, chat, form or email. Real support never asks.",
       "art": "ws.m3.card3"
+    },
+    {
+      "kind": "choice",
+      "id": "k2",
+      "phase": "practise",
+      "prompt": "What does restoring a wallet mean?",
+      "choices": [
+        {
+          "id": "password",
+          "label": "Changing your app password"
+        },
+        {
+          "id": "empty",
+          "label": "Deleting the wallet and starting with no coins"
+        },
+        {
+          "id": "restore",
+          "label": "Typing your seed phrase into a wallet app to rebuild your keys"
+        }
+      ],
+      "answer": "restore",
+      "explain": "Lose the phone, keep the words, and restoring gets everything back."
     },
     {
       "kind": "card",
@@ -69,6 +113,43 @@
       "art": "ws.m3.card5"
     },
     {
+      "kind": "choice",
+      "id": "k3",
+      "phase": "practise",
+      "prompt": "Where should you keep your seed phrase?",
+      "choices": [
+        {
+          "id": "paper",
+          "label": "Written on paper, kept private"
+        },
+        {
+          "id": "shot",
+          "label": "A screenshot on your phone"
+        },
+        {
+          "id": "email",
+          "label": "An email to yourself"
+        }
+      ],
+      "answer": "paper",
+      "explain": "Paper or metal, kept private. Screenshots and emails can leak if hacked."
+    },
+    {
+      "kind": "fill",
+      "id": "k4",
+      "phase": "practise",
+      "prompt": "Fill the gap.",
+      "explain": "A wrong or swapped word won't bring your wallet back.",
+      "text": "Your words must be in the exact ___ and spelled right.",
+      "options": [
+        "order",
+        "colour"
+      ],
+      "answer": [
+        "order"
+      ]
+    },
+    {
       "kind": "card",
       "id": "c6",
       "phase": "learn",
@@ -85,6 +166,35 @@
       "body": "Share a few words? No. A thief with most of your words lets a computer try the rest. Example: with 11 of your 12 words, there are only **2,048** choices for the last one, checked in seconds. Never share **any part**, not even one word.",
       "why": "part of the phrase can be almost as dangerous as all of it.",
       "art": "ws.m3.card7"
+    },
+    {
+      "kind": "choice",
+      "id": "k5",
+      "phase": "practise",
+      "prompt": "How many of your seed words is it safe to share?",
+      "choices": [
+        {
+          "id": "half",
+          "label": "Up to half"
+        },
+        {
+          "id": "none",
+          "label": "None, not even one"
+        },
+        {
+          "id": "eleven",
+          "label": "All but the last one"
+        }
+      ],
+      "answer": "none",
+      "explain": "With most of the words, a computer can guess the rest in seconds."
+    },
+    {
+      "kind": "card",
+      "id": "recap",
+      "phase": "practise",
+      "title": "Recap: what you now know",
+      "body": "- Seed phrase = 12 or 24 words that rebuild all your keys; whoever has it controls everything.\n- Never share it or type it into a site, chat or form. Real support never asks.\n- Write it on paper or metal, in the right order, and keep it offline.\nNext: Sollie takes you to see who holds the keys when coins sit on an exchange."
     },
     {
       "kind": "match",
@@ -193,13 +303,6 @@
       ],
       "answer": "close",
       "explain": "Any request for the seed phrase is a scam, whatever the story. Only type it into a wallet app you installed yourself, to restore."
-    },
-    {
-      "kind": "card",
-      "id": "recap",
-      "phase": "practise",
-      "title": "Recap: what you now know",
-      "body": "- Seed phrase = 12 or 24 words that rebuild all your keys; whoever has it controls everything.\n- Never share it or type it into a site, chat or form. Real support never asks.\n- Write it on paper or metal, in the right order, and keep it offline.\nNext: Sollie takes you to see who holds the keys when coins sit on an exchange."
     }
   ]
 }
