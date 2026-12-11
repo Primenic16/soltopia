@@ -9,7 +9,7 @@
       "id": "c1",
       "phase": "learn",
       "title": "What are trading fees?",
-      "body": "A trading fee is what the exchange charges each time you buy or sell.\n- Count × fee: $2 per trade × 100 trades = $200 (example).\n- Share: on a $1,000 account, that's $200 ÷ $1,000 × 100 = 20% gone before the price even moves.\nIt's like a bus fare: one ride is cheap, but riding back and forth all day, every day, adds up fast.",
+      "body": "Yesterday Sollie learned to keep a journal; today he spots a fee on every pretend trade. A trading fee is what the exchange charges each time you buy or sell.\n- Count × fee: $2 per trade × 100 trades = $200 (example).\n- Share: on a $1,000 account, that's $200 ÷ $1,000 × 100 = 20% gone before the price even moves.\nLike a bus fare, one ride is cheap, but all day, every day, it adds up.",
       "why": "small costs, repeated, become big ones.",
       "art": "rs.m9.card1"
     },
@@ -18,7 +18,7 @@
       "id": "c2",
       "phase": "learn",
       "title": "What is overtrading?",
-      "body": "Overtrading means trading too often, out of boredom, excitement or the urge to \"do something\". Every extra trade adds a fee and a fresh chance to make a mistake. Without written rules, each decision is a guess made in the moment, and guesses made in a hurry are often bad ones.",
+      "body": "Sollie notices he made the most trades on boring days. Overtrading means trading too often, out of boredom, excitement or the urge to \"do something\". Every extra trade adds a fee and a fresh chance to make a mistake. Without written rules, each decision is a guess made in the moment, and guesses made in a hurry are often bad ones.",
       "why": "more trades means more fees and more chances to slip.",
       "art": "rs.m9.card2"
     },
@@ -27,7 +27,7 @@
       "id": "c3",
       "phase": "learn",
       "title": "Why are leverage and emotions a bad mix?",
-      "body": "Two things make a bad mix:\n- Leverage: it turns small moves into big losses. At 10x, a 5% move against you is about 50% of your stake (example).\n- Emotions: fear, greed and revenge trading make people break the rules they wrote.\nPut the two together, a leveraged trade plus a panicked decision, and a small mistake gets expensive fast.",
+      "body": "Paul points to the worst pairing on the board. Two things make a bad mix:\n- Leverage: it turns small moves into big losses. At 10x, a 5% move against you is about 50% of your stake (example).\n- Emotions: fear, greed and revenge trading make people break the rules they wrote.\nPut the two together, a leveraged trade plus a panicked decision, and a small mistake gets expensive fast.",
       "why": "each trap is bad alone; together they're worse.",
       "art": "rs.m9.card3"
     },
@@ -36,7 +36,7 @@
       "id": "c4",
       "phase": "learn",
       "title": "How many frequent traders lose?",
-      "body": "Studies of frequent traders often find that most lose money over time, after fees. That doesn't mean everyone who tries is foolish. It means the game is hard, and costs and emotions quietly add up. Knowing the common traps guarantees nothing, but it helps you spot them.",
+      "body": "Sollie asks how many people actually come out ahead. Studies of frequent traders often find that most lose money over time, after fees. That doesn't mean everyone who tries is foolish. It means the game is hard, and costs and emotions quietly add up. Knowing the common traps guarantees nothing, but it helps you spot them.",
       "why": "knowing the traps is the first defence against them.",
       "art": "rs.m9.card4"
     },
@@ -45,7 +45,7 @@
       "id": "c7",
       "phase": "learn",
       "title": "What is survivorship bias?",
-      "body": "Survivorship bias means judging by the winners you hear about and forgetting the many who lost quietly. One person posts a huge gain; the hundred who lost on the same coin post nothing (example). So trading looks easier than it is. When you see a big win online, ask: how many people tried the same thing and lost?",
+      "body": "\"But I see winners online all the time,\" says Sollie. Survivorship bias means judging by the winners you hear about and forgetting the many who lost quietly. One person posts a huge gain; the hundred who lost on the same coin post nothing (example). So trading looks easier than it is. When you see a big win online, ask: how many people tried the same thing and lost?",
       "why": "the winners are loud; the losers are quiet.",
       "art": "rs.m9.card7"
     },
@@ -54,7 +54,7 @@
       "id": "c5",
       "phase": "learn",
       "title": "Why do big swings make mistakes cost more?",
-      "body": "Crypto swings a lot. Daily swing = (high − low) ÷ open × 100, averaged over 14 days for a typical day. If a coin's typical swing is 5% (example), an unplanned trade can lose that in a day, and with 5x leverage about 25%. The wilder the coin, the more each mistake costs.",
+      "body": "Paul brings back the daily swing from the first lesson. Crypto swings a lot. Daily swing = (high − low) ÷ open × 100, averaged over 14 days for a typical day. If a coin's typical swing is 5% (example), an unplanned trade can lose that in a day, and with 5x leverage about 25%. The wilder the coin, the more each mistake costs.",
       "why": "the real-data step shows how big real swings are.",
       "art": "rs.m9.card5"
     },
@@ -63,7 +63,7 @@
       "id": "c6",
       "phase": "learn",
       "title": "How do small leaks add up?",
-      "body": "Most losses aren't one big disaster. They're leaks: a fee here, a slipped stop there, a rushed trade after a loss. Like a dripping tap, each drop looks harmless, but the bucket still empties. Writing fees and mistakes in a journal shows where your leaks are.",
+      "body": "Paul points at a dripping tap by the chess tables. Most losses aren't one big disaster. They're leaks: a fee here, a slipped stop there, a rushed trade after a loss. Like a dripping tap, each drop looks harmless, but the bucket still empties. Writing fees and mistakes in a journal shows where your leaks are.",
       "why": "you can only fix the leaks you can see.",
       "art": "rs.m9.card6"
     },
@@ -179,7 +179,7 @@
       "id": "recap",
       "phase": "conquer",
       "title": "Recap: what you now know",
-      "body": "- Fees add up: count × fee, then ÷ account × 100 for the share.\n- Overtrading, no written rules, leverage and emotions are the common traps.\n- Wilder coins (a bigger daily swing) make every mistake cost more."
+      "body": "- Fees add up: count × fee, then ÷ account × 100 for the share.\n- Overtrading, no written rules, leverage and emotions are the common traps.\n- Wilder coins (a bigger daily swing) make every mistake cost more.\nNext: Paul helps Sollie turn everything he's learned into his own written rules."
     },
     {
       "kind": "live",
