@@ -89,17 +89,17 @@ DRAFT (2026-12-11), not approved. Data: [help_loop_draft.json](help_loop_draft.j
 
 | Mission | Helped | Favour | Fix spot | Broken → restored |
 |---|---|---|---|---|
-| so-01-staking | Lea | Lea wants to stake her SOL but still use it in other apps. | Ravi's validator lamps | A row of signal lamps on the lookout rail, all dark. → Every lamp glows, each one a validator keeping watch. |
-| so-02-defi | Ali | Ali needs dollars for a new net on a Sunday, and the harbour bank is shut. | the lookout vending machine | A jammed vending machine at the lookout with an 'out of order' sign. → The machine glows and works, a small screen showing its rules. |
-| so-03-dex-pools | Kemi | Kemi wants to fill the SOL/USDC pool and needs to know the catch. | the lookout swap pool | A dry, cracked stone basin below the lookout. → The basin is full, its water in two colours, SOL and USDC. |
+| so-01-staking | Lea | Lea wants to stake her SOL but still use it in other apps. | Ravi's validator lamps | A row of signal lamps along the street, all dark. → Every lamp glows, each one a validator keeping watch. |
+| so-02-defi | Ali | Ali needs dollars for a new net on a Sunday, and the harbour bank is shut. | the street vending machine | A jammed vending machine on the street with an 'out of order' sign. → The machine glows and works, a small screen showing its rules. |
+| so-03-dex-pools | Kemi | Kemi wants to fill the SOL/USDC pool and needs to know the catch. | the street swap pool | A dry, cracked stone basin at the end of the street. → The basin is full, its water in two colours, SOL and USDC. |
 | so-04-tokens | Ben | Ben has two coins called USDC and wants to send the real one to Mia. | Ravi's token check booth | A booth with a cracked window, two identical USDC stamps on the counter. → The booth's screen glows, showing a matching mint address with a green tick. |
-| so-05-memecoins | Paul's cousin | Paul's cousin thinks his memecoin can only go up after rising 300% this month (example). | Ravi's long telescope | The lookout telescope has a fogged lens that shows only one shiny coin. → A clear lens showing the whole field, including the many coins that faded. |
-| so-06-nfts | Ellie | Ellie wants to sell her painting as an NFT, and a fake copy is already on sale. | the lookout picture frame | An empty, cracked frame on the lookout wall, a blurry fake inside. → Ellie's painting hangs in the mended frame, a small verified seal in the corner. |
-| so-07-airdrops | Ravi | Spam 'claim your reward' tokens keep landing in wallets around Ravi's lookout. | Ravi's lookout mailbox | The mailbox overflows with shiny parcels marked 'claim your reward'. → The mailbox is tidy, the unopened bait parcels set aside in a bin. |
-| so-08-onchain | Ravi | Ravi's lookout can't follow the trail of the scam token. | Ravi's explorer screen | A big screen at the lookout, dark and cracked. → The screen glows with a transaction trail: wallets, amounts, fee and result. |
+| so-05-memecoins | Paul's cousin | Paul's cousin thinks his memecoin can only go up after rising 300% this month (example). | Ravi's long telescope | The street telescope has a fogged lens that shows only one shiny coin. → A clear lens showing the whole field, including the many coins that faded. |
+| so-06-nfts | Ellie | Ellie wants to sell her painting as an NFT, and a fake copy is already on sale. | the street picture frame | An empty, cracked frame on a street wall, a blurry fake inside. → Ellie's painting hangs in the mended frame, a small verified seal in the corner. |
+| so-07-airdrops | Ravi | Spam 'claim your reward' tokens keep landing in wallets around Ravi's street. | Ravi's street mailbox | The mailbox overflows with shiny parcels marked 'claim your reward'. → The mailbox is tidy, the unopened bait parcels set aside in a bin. |
+| so-08-onchain | Ravi | Ravi's street can't follow the trail of the scam token. | Ravi's explorer screen | A big screen on the street, dark and cracked. → The screen glows with a transaction trail: wallets, amounts, fee and result. |
 | so-09-ai-agents | Ellie | Ellie wants a robot helper to watch prices while she paints, without risking her main wallet. | Ravi's robot dock | A sparking dock, and a little robot wandering off holding a big key. → The robot sits in its dock with a small capped wallet tag, the big key back on Ellie's hook. |
 | so-10-ecosystem | Ali | Ali wants a good route to swap USDC for SOL across Solana's DEXs, and the map is torn. | Ravi's map table | The map on Ravi's table is torn, half the neighbourhoods missing. → A whole map of Solana: wallets, DEXs, lending, NFTs, payments and stablecoins. |
-| so-mastery | Ravi | Ravi needs one last trail checked before the journey ends. | Ravi's lookout, fully restored | Ravi's lookout stands dim, lamps dark and screens cracked. → The lookout shines, every lamp lit and the whole island visible below. |
+| so-mastery | Ravi | Ravi needs one last trail checked before the journey ends. | Ravi's street, fully restored | Ravi's street stands dim, lamps dark and screens cracked. → The street shines, every lamp lit and the whole island visible below. |
 
 ## Closing scenes
 
@@ -219,17 +219,17 @@ DRAFT (2026-12-11), not approved. Data: [help_loop_draft.json](help_loop_draft.j
 
 **so-01-staking** (Ravi's validator lamps): Sollie lights the lamps with Lea. Delegated SOL stays hers but is locked, and unstaking waits for the epoch to end. Liquid staking gives her a token to use, like a coat-check ticket, with that app's risk added. "Now I know the trade-offs," Lea says.
 
-**so-02-defi** (the lookout vending machine): Ali locks $150 of SOL to borrow $100 of USDC (example): an LTV of about 67%. Sollie points out the 80% threshold and the risk of bugs. "I'll watch my collateral," Ali says. The machine hums back to life, and Ali walks off to buy his new net.
+**so-02-defi** (the street vending machine): Ali locks $150 of SOL to borrow $100 of USDC (example): an LTV of about 67%. Sollie points out the 80% threshold and the risk of bugs. "I'll watch my collateral," Ali says. The machine hums back to life, and Ali walks off to buy his new net.
 
-**so-03-dex-pools** (the lookout swap pool): Kemi pours 1 SOL and 100 USDC into the pool (example). Sollie shows her the catch: if SOL's price moves a lot, she can end up with less than just holding, before fees. "Fees in, and a risk I understand," Kemi says. The basin fills, and she heads back to her bakery.
+**so-03-dex-pools** (the street swap pool): Kemi pours 1 SOL and 100 USDC into the pool (example). Sollie shows her the catch: if SOL's price moves a lot, she can end up with less than just holding, before fees. "Fees in, and a risk I understand," Kemi says. The basin fills, and she heads back to her bakery.
 
 **so-04-tokens** (Ravi's token check booth): Ben checks both mint addresses against the official site, start and end. One fails. He keeps the real USDC, checks the address for Mia's network, and sends it to her wallet address. Mia waves from below. "Address, not name," Ben says, and the booth lights up again.
 
 **so-05-memecoins** (Ravi's long telescope): Sollie wipes the telescope and hands it to Paul's cousin. He sees the one coin that soared, then thousands that faded far below their peaks. "So I only heard about the winners," he says quietly. He reads the risks before anything else. Ravi pats his shoulder, and the lens stays clear.
 
-**so-06-nfts** (the lookout picture frame): Ellie and Sollie check the cheap copy: its creator address doesn't match her official one. Lea buys the real NFT, knowing she owns the token, not the copyright. "Check the address, just like a mint," Ellie says. Sollie hangs her painting in the mended frame.
+**so-06-nfts** (the street picture frame): Ellie and Sollie check the cheap copy: its creator address doesn't match her official one. Lea buys the real NFT, knowing she owns the token, not the copyright. "Check the address, just like a mint," Ellie says. Sollie hangs her painting in the mended frame.
 
-**so-07-airdrops** (Ravi's lookout mailbox): Sollie reads the claim transaction slowly. It would move his tokens to a stranger, so he rejects it and leaves the spam token alone. Rejecting costs nothing. "Sharks in party hats," Ravi laughs. Together they clear the mailbox and set the bait aside, unopened.
+**so-07-airdrops** (Ravi's street mailbox): Sollie reads the claim transaction slowly. It would move his tokens to a stranger, so he rejects it and leaves the spam token alone. Rejecting costs nothing. "Sharks in party hats," Ravi laughs. Together they clear the mailbox and set the bait aside, unopened.
 
 **so-08-onchain** (Ravi's explorer screen): Sollie pastes the scam token's signature into Ravi's screen. The trail appears: when it moved, which wallets, the fee in SOL. Three wallets hold most of the supply. "The chain shows what moved, never why," Sollie says. Ravi beams as the screen lights up the whole trail.
 
@@ -237,5 +237,5 @@ DRAFT (2026-12-11), not approved. Data: [help_loop_draft.json](help_loop_draft.j
 
 **so-10-ecosystem** (Ravi's map table): Ali and Sollie piece the map back together. Wallet first, the front door. Then an aggregator like Jupiter to compare routes across pools. Ali checks it's the real site and reads the approval before signing. "Every neighbourhood has its own risks," he says, smoothing the finished map.
 
-**so-mastery** (Ravi's lookout, fully restored): Sollie answers Ravi's last questions: staking, loans, pools, tokens, scams and agents. Ravi switches on every lamp. From the top, the whole island glows: Ellie's studio, Bernie's tower, Ali's stall, Kim's building, Paul's board. "You read the trail," Ravi says. Sollie smiles. He's home.
+**so-mastery** (Ravi's street, fully restored): Sollie answers Ravi's last questions: staking, loans, pools, tokens, scams and agents. Ravi switches on every lamp. From the top, the whole island glows: Ellie's studio, Bernie's tower, Ali's stall, Kim's building, Paul's board. "You read the trail," Ravi says. Sollie smiles. He's home.
 
