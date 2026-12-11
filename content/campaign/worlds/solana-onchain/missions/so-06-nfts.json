@@ -9,7 +9,7 @@
       "id": "c1",
       "phase": "learn",
       "title": "Ellie's painting becomes an NFT",
-      "body": "Yesterday you saw memecoins crash. Today Ellie wants to sell her painting as an **NFT** on Solana. Remember from her Ethereum lesson: **non-fungible** means one of a kind. Every SOL is the same, like two $10 notes; each NFT isn't.",
+      "body": "Yesterday you saw memecoins crash. Today Ellie sells her art on Solana too: she **mints** each painting as an **NFT**, which means she creates it as a token on the chain. Remember from her Ethereum lesson: **non-fungible** means one of a kind. Every SOL is the same, like two $10 notes, but each NFT isn't.",
       "why": "fungible things are interchangeable; NFTs aren't.",
       "say": "Ellie's painting as an NFT? Let's see what you'd actually own.",
       "art": "so.m6.card1"
@@ -83,7 +83,7 @@
         }
       ],
       "answer": "desc",
-      "explain": "An NFT's metadata is a short description with a name and a link. The picture itself usually sits somewhere else, and the link points to it."
+      "explain": "An NFT's metadata is a short description with a name and a link. When Lea buys Ellie's NFT, the picture itself usually sits somewhere else, and the link points to it."
     },
     {
       "kind": "card",
@@ -121,12 +121,49 @@
     },
     {
       "kind": "card",
+      "id": "mkt",
+      "phase": "learn",
+      "title": "Where Ellie lists her NFTs: marketplaces",
+      "body": "Ellie lists her paintings on an **NFT marketplace**, a site where people list, buy and sell NFTs. You connect your wallet, and the sale happens on the chain. On Solana, well-known ones include:\n- **Magic Eden**: started on Solana in 2021.\n- **Tensor**: built for people who trade NFTs often.\n- **OpenSea**: the big Ethereum marketplace, which also supports Solana.\nSollie: \"Examples, not tips. The marketplace shows the floor price, but only the creator address proves it's Ellie's.\"",
+      "why": "marketplaces are where NFTs are priced and traded, so knowing what they show helps you read an NFT's value.",
+      "links": [
+        {
+          "name": "OpenSea",
+          "url": "https://opensea.io",
+          "note": "An NFT marketplace. An example, not a recommendation."
+        }
+      ]
+    },
+    {
+      "kind": "card",
       "id": "c4",
       "phase": "learn",
       "title": "Worth what buyers pay: floor price",
-      "body": "What's Ellie's NFT worth? Whatever the next buyer will pay. Marketplaces show a collection's **floor price**: the lowest price anyone asks right now. Example: cheapest listing 2 SOL, floor 2 SOL. When interest fades, the floor falls and selling can be **slow or impossible**.",
+      "body": "What's Ellie's NFT worth? Whatever the next buyer will pay. The marketplace shows each collection's **floor price**: the lowest price anyone asks right now. Example: cheapest listing 2 SOL, floor 2 SOL. When interest fades, the floor falls and selling can be **slow or impossible**.",
       "why": "you can only sell an NFT if someone wants to buy it.",
       "art": "so.m6.card4"
+    },
+    {
+      "kind": "choice",
+      "id": "mkt-q",
+      "phase": "practise",
+      "prompt": "Ellie wants strangers to find and buy her painting NFT. Where does she list it?",
+      "choices": [
+        {
+          "id": "market",
+          "label": "On an NFT marketplace"
+        },
+        {
+          "id": "bank",
+          "label": "At her bank"
+        },
+        {
+          "id": "chat",
+          "label": "In a random chat group with a link"
+        }
+      ],
+      "answer": "market",
+      "explain": "An NFT marketplace is a site where people list, buy and sell NFTs, so that's where Ellie's buyers look. A random chat link is where many NFT scams start."
     },
     {
       "kind": "card",
@@ -255,7 +292,7 @@
         }
       ],
       "answer": "address",
-      "explain": "Pictures are easy to copy, and a cheap copy can look just like the real thing. The verified creator address is what shows the NFT is real."
+      "explain": "Pictures are easy to copy, and Lea found a cheap copy that looked just like the real thing. The verified creator address is what shows the NFT is really Ellie's."
     },
     {
       "kind": "choice",
@@ -273,7 +310,7 @@
         }
       ],
       "answer": "no",
-      "explain": "An NFT is only worth what buyers will pay for it. If interest fades, buyers disappear and prices can drop below what you paid."
+      "explain": "An NFT is only worth what buyers will pay for it. If interest in Ellie's collection fades, buyers disappear and Lea might have to sell for less than she paid."
     },
     {
       "kind": "choice",
