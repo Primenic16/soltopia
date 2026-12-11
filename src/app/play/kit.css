@@ -1115,3 +1115,9 @@ html:has(.play), body:has(.play) { background: #f6f3fc; }
 
 /* TV history cards: room between the set and its credit line */
 .play[data-theme="minimal"] .tv__caption { margin-top: 10px; }
+
+/* World 1 opening cards on the beach (BeachStage): Sollie centred; with Arnold, Arnold on a rock at right */
+.card__beach { background: linear-gradient(#cdefff, #eaf8ff); }
+.card__beach .card__meet-sollie { left: 50%; transform: translateX(-50%); bottom: 14%; height: 80%; }
+.card__beach--two .card__meet-sollie { left: 12%; transform: none; }
+.card__meet .card__beach-arnold { right: 14%; bottom: 22%; height: 62%; z-index: 2; }

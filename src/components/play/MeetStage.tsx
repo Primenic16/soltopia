@@ -98,3 +98,20 @@ export function MeetStage({ mentor, world }: { mentor: Mentor; world: string }) 
     </div>
   );
 }
+
+// Opening cards of World 1 on the beach (cb.intro: Sollie alone; cb.arnold: Arnold hops onto a rock).
+export const BEACH_KEYS = new Set(["cb.intro", "cb.arnold"]);
+export function BeachStage({ art }: { art: string }) {
+  const arnold = art === "cb.arnold";
+  return (
+    <div className={`card__art card__meet card__beach${arnold ? " card__beach--two" : ""}`} aria-hidden>
+      <svg className="card__meet-prop" viewBox={`0 -24 ${W} 124`} preserveAspectRatio="xMidYMax meet">
+        <path d={`M0 6 q160 -14 323 0 t323 0 V100 H0z`} fill="#ffe2a8" />
+        <path d={`M0 30 q160 -10 323 0 t323 0`} stroke="#ffd27a" strokeWidth={6} fill="none" />
+        {arnold && <path d="M420 8 q20 -34 80 -30 q58 4 70 30z" fill="#b9a7d9" />}
+      </svg>
+      <ArtSlot id="sollie.idle" className="card__meet-sollie" decorative />
+      {arnold && <ArtSlot id="arnold.idle" className="card__beach-arnold" decorative />}
+    </div>
+  );
+}

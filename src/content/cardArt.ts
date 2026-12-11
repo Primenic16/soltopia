@@ -523,6 +523,9 @@ export const CARD_ART: Record<string, CardArtSpec> = {
   "rs.m10.card7": ["checklist", { a: "Only pretend $1,000|Risk at most 1%|Stop-loss written first" }],
   /* ---------- "Sollie guides you" pass (2026-12-11): meet cards + split cards ---------- */
   "cb.meet": ["icons", { a: "people|coin|heart", b: "Sollie|Ellie|let's go" }],
+  // Shown by BeachStage in MeetStage.tsx; these code scenes are the fallback.
+  "cb.intro": ["icons", { a: "people|heart|chart", b: "Sollie|mentors|let's go" }],
+  "cb.arnold": ["icons", { a: "people|chart|coin", b: "Arnold|real data|prices" }],
   "cb.m1.card8": ["agreement"],
   "cb.m1.card9": ["checklist", { a: "Gold: heavy|Notes: need printing|Digital: just numbers" }],
   "cb.m1.card10": ["bank", { v: "card" }],
