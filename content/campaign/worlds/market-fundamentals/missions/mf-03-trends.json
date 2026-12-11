@@ -11,6 +11,7 @@
       "title": "What is an uptrend?",
       "body": "Yesterday Sollie read single candles; today Ali shows him a month of them, and Sollie asks: are prices going up? An uptrend is a staircase going up. Price makes:\n- Higher highs: each peak tops the last one.\n- Higher lows: each dip stops above the last dip.\nIt still wobbles, with red candles on the way. What matters is that the peaks and the dips keep stepping higher, like steps up the harbour path.",
       "why": "naming the trend is the first thing to read on any chart.",
+      "say": "A month of candles tells a story. Up, down or sideways?",
       "art": "mf.m3.card1",
       "demo": {
         "illustration": true,

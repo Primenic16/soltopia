@@ -11,6 +11,7 @@
       "title": "What is a CEX?",
       "body": "Yesterday Sollie learned what fees cost. Today he asks where people actually trade crypto. A CEX, or centralised exchange, is a company that runs a marketplace for crypto, like Coinbase or Kraken. You open an account and deposit money. It matches buyers with sellers, has a support desk, and is custodial: while your coins sit there, the exchange holds the keys. Example: a shop with staff behind the counter.",
       "why": "a CEX is easy to start with, but you trust the company with your keys.",
+      "say": "Two kinds of market: one run by a company, one run by code.",
       "art": "ws.m7.card1"
     },
     {

@@ -11,6 +11,7 @@
       "title": "What is the EVM?",
       "body": "Yesterday Sollie chose to hold his own keys. Today Lea asks for help: a friend wants to pay her in USDC on Base. What is Base? The EVM, short for Ethereum Virtual Machine, is the engine that runs smart contracts on Ethereum. Other networks copied it, such as Base, Arbitrum and Polygon. They're separate networks, but share the same address format, so one EVM wallet address works on all of them.",
       "why": "one EVM wallet covers many networks, but each send still happens on one chosen network.",
+      "say": "Real wallets, real networks, and real fakes. Let's pick safely.",
       "art": "ws.real.card2"
     },
     {

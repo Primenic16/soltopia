@@ -11,6 +11,7 @@
       "title": "What is a public address?",
       "body": "Yesterday Sollie learned that a wallet holds keys. Today a friend wants to send him SOL, so what does he give her? A public address, also called a wallet address, is a long string of letters and numbers that people use to send you crypto. It's safe to share, like an email address. Example: Ellie's stall number at the market. People need it to find her stall, but it doesn't open the stall.",
       "why": "to receive crypto, you only ever give out your address.",
+      "say": "One thing you share, one thing you never share. Learn which is which.",
       "art": "ws.m2.card1"
     },
     {

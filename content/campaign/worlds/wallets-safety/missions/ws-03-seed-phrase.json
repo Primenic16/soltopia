@@ -11,6 +11,7 @@
       "title": "What is a seed phrase?",
       "body": "Yesterday Sollie learned to guard his private key. Today he sets up a new wallet, and it shows him a list of words. A seed phrase, also called a recovery phrase, is a list of 12 or 24 ordinary words in a set order, picked from a standard list of 2,048 words. Your wallet shows it once, when you create the wallet. Those words can rebuild all your private keys in any compatible wallet app.",
       "why": "the seed phrase is the master backup of your whole wallet.",
+      "say": "Those 12 words are the keys to everything. No screenshots, Sollie!",
       "art": "ws.m3.card1"
     },
     {

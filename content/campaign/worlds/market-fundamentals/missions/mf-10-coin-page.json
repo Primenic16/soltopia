@@ -11,6 +11,7 @@
       "title": "What does the top of a coin page show?",
       "body": "Yesterday Sollie saw the whole market; today Ali opens one coin's page and they read it together. It starts with the price and the 24h change: now versus the same time yesterday, in %. +5% means 5% higher than 24 hours ago. It looks back only; it is not a forecast for today. Like Ali's chalkboard: today's price next to yesterday's, never tomorrow's.",
       "why": "it's the first line you read, so read it right.",
+      "say": "One coin page, top to bottom. Let's read it like a fish label.",
       "art": "mf.m10.card1"
     },
     {

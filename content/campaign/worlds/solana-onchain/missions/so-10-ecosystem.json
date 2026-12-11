@@ -11,6 +11,7 @@
       "title": "What does a wallet do in Solana apps?",
       "body": "After Ellie's agent, Ravi takes Sollie to the very top of the lookout. From here, all of Solana spreads out like a map. \"Where does it start?\" Sollie asks. With a wallet, such as Phantom or Solflare. Every Solana app, or dApp (decentralised app), connects through one. The wallet holds your keys, and when an app wants to use your tokens, it asks you to approve. Like a front door with a spyhole.",
       "why": "every approval passes through your wallet, so that's where you stay alert.",
+      "say": "Welcome to the top. All of Solana, on one map.",
       "art": "so.m10.card1"
     },
     {

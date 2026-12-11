@@ -11,6 +11,7 @@
       "title": "What is a doji?",
       "body": "Yesterday Kim smoothed the chart with averages. Today she zooms in on single bricks: \"Some candles have names.\" A doji is a candle whose open and close are almost equal, so its body is just a thin line, with wicks above and below. Buyers pushed up, sellers pushed down, and by the close they had ended roughly even, like a tug-of-war that ends where it started. It shows indecision in that time slot.",
       "why": "a doji says the slot ended in a tie, nothing more.",
+      "say": "Every brick has a shape, and some shapes have names.",
       "art": "rc.m5.card1",
       "demo": {
         "illustration": true,

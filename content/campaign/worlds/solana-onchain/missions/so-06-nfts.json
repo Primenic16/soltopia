@@ -11,6 +11,7 @@
       "title": "What is an NFT?",
       "body": "After the memecoin chat, Ellie visits the lookout: she wants to sell her painting as an NFT. Sollie asks what that is. NFT stands for non-fungible token. Fungible means swappable: every SOL is the same, like two $10 notes. Each NFT is one of a kind, like a numbered concert ticket or a signed painting. On Solana, each NFT has its own address on the chain.",
       "why": "an NFT proves you hold one specific item, not just an amount.",
+      "say": "Ellie's painting as an NFT. What do you actually own?",
       "art": "so.m6.card1"
     },
     {

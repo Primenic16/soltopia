@@ -11,6 +11,7 @@
       "title": "What is clipboard malware?",
       "body": "Yesterday Sollie picked a real wallet. Today he watches Bernie move 200 USDC (example) from an exchange to his Solana wallet. First, Bernie copies his address. Malware is harmful software that sneaks onto a device. Clipboard malware watches for crypto addresses you copy and swaps in a thief's address when you paste. Example (made up): you copy 7xKX…sAsU but paste 9pQw…kLm2. So never type an address by hand; paste it, then check its first and last few characters.",
       "why": "a ten-second check catches typos and swapped addresses.",
+      "say": "Watch me send. Copy, check, test small, then send. Every time.",
       "art": "ws.m5.card1"
     },
     {

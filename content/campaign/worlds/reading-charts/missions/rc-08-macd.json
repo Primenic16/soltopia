@@ -11,6 +11,7 @@
       "title": "What is MACD?",
       "body": "Yesterday's bands sat around one average. Today Kim watches two builders, one quick and one steady, and asks Sollie how far apart they are. MACD stands for Moving Average Convergence Divergence. It's built from two exponential moving averages:\n- Fast one: a short window, usually 12 periods. It reacts quicker to new prices.\n- Slow one: a longer window, usually 26. It shows the bigger picture.\nMACD compares the two.",
       "why": "comparing a fast and a slow average shows whether recent prices are pulling away.",
+      "say": "Two builders, one quick, one steady. How far apart are they?",
       "art": "rc.m8.card1"
     },
     {

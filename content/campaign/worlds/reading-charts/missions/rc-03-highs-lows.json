@@ -11,6 +11,7 @@
       "title": "What are swing highs and swing lows?",
       "body": "Yesterday Sollie caught a fakeout. Today Kim asks him: \"Is this chart climbing, falling or going nowhere?\" First, find the swings. Price rarely moves in a straight line; it zigzags.\n- Swing high: a peak, a high with lower highs on both sides of it.\n- Swing low: a dip, a low with higher lows on both sides.\nTrends are read by comparing these peaks and dips with each other.",
       "why": "swing points turn a messy zigzag into something you can compare.",
+      "say": "Is this tower rising floor by floor, or sinking? Check the swings.",
       "art": "rc.m3.card1",
       "demo": {
         "illustration": true,

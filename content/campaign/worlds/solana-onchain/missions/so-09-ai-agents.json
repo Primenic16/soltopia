@@ -11,6 +11,7 @@
       "title": "What is an AI agent?",
       "body": "After a day reading the chain, Ellie asks Ravi: could a robot watch prices for her while she paints? Sollie asks what that robot is. An AI agent is a program that uses an AI model, like the ones behind chatbots, to act on its own: it reads information, decides, and uses tools, such as sending a message or making a swap. It only acts within the limits someone sets. Like a helper sent to market with a list.",
       "why": "agents act for you, so their limits matter as much as their skills.",
+      "say": "A robot helper is handy, but keep it on a short leash.",
       "art": "so.m9.card1"
     },
     {

@@ -11,6 +11,7 @@
       "title": "What are Bollinger Bands?",
       "body": "Yesterday's gauge showed how hard price pushed. Today wind shakes the scaffolding, and Kim asks how wildly price swings. Bollinger Bands, named after the trader John Bollinger, are three lines on a chart.\n- Middle line: a simple moving average, usually of the last 20 periods.\n- Upper band: sits above it.\n- Lower band: sits below.\nHow far apart they sit depends on how much price has been swinging around that average lately.",
       "why": "the bands show at a glance how wide recent swings were.",
+      "say": "Feel the wind on the scaffolding? These bands widen when price swings.",
       "art": "rc.m7.card1"
     },
     {

@@ -11,6 +11,7 @@
       "title": "How do you guard your seed phrase and private key?",
       "body": "Yesterday Sollie learned the too-good-to-be-true tricks. Today he and Bernie write his safety checklist on the tower's board. Rule one: your seed phrase and private key are the whole wallet.\n- Never share them.\n- Never type them into a website, chat or form.\n- Never photograph them.\n- Keep the seed phrase written on paper or metal, offline, somewhere private.\nAnyone asking for them is trying to steal from you.",
       "why": "guard these two and most scams can't touch you.",
+      "say": "Grab the marker, Sollie. We're writing your safety rules on the board.",
       "art": "ws.m10.card1"
     },
     {

@@ -11,6 +11,7 @@
       "title": "What is a breakout?",
       "body": "Yesterday Sollie marked a range's floor and ceiling. Today he asks Kim: \"What if price climbs right out?\" A breakout is when a candle closes beyond a level that held price in a range: above resistance, or below support. The close is the candle's last price for its time slot. Example: price bounced between $100 and $110 for two weeks, then a daily candle closed at $114. For now, price has left the room it was stuck in.",
       "why": "breakouts mark the moments a chart changes shape.",
+      "say": "Price climbed out of the range? Wait for the close before you trust it.",
       "art": "rc.m2.card1",
       "demo": {
         "illustration": true,
