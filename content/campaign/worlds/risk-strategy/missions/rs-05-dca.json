@@ -16,6 +16,15 @@
     },
     {
       "kind": "card",
+      "id": "h1",
+      "phase": "learn",
+      "title": "Who made DCA popular?",
+      "body": "Paul says this idea has a famous teacher. In **1949**, investor **Benjamin Graham** wrote **The Intelligent Investor**, a book that helped make **dollar-cost averaging** popular: a steady amount on a schedule, instead of guessing the perfect day.",
+      "why": "DCA was made for people who can't guess the perfect day.",
+      "art": "rs.m5.card9"
+    },
+    {
+      "kind": "card",
       "id": "c7",
       "phase": "learn",
       "title": "What is timing the market?",

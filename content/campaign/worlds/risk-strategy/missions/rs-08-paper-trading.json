@@ -16,6 +16,15 @@
     },
     {
       "kind": "card",
+      "id": "h1",
+      "phase": "learn",
+      "title": "Why is it called paper trading?",
+      "body": "Paul says the name is older than apps. Long before trading screens, trainee traders practised by writing **pretend trades on paper** and checking them against real prices. Today **demo accounts** do the same job, but the name **paper trading** stuck.",
+      "why": "practising before risking money is a habit traders have kept for generations.",
+      "art": "rs.m8.card11"
+    },
+    {
+      "kind": "card",
       "id": "c8",
       "phase": "learn",
       "title": "How does paper trading work?",

@@ -16,6 +16,15 @@
     },
     {
       "kind": "card",
+      "id": "h1",
+      "phase": "learn",
+      "title": "What was tulip mania?",
+      "body": "Paul: FOMO is centuries old.\n- 1630s: in the **Netherlands**, people paid wild prices for rare **tulip bulbs**, hoping to resell higher.\n- 1637: prices crashed.\n**Tulip mania** is the classic **bubble**: excitement lifts prices far too high, then they pop.\nSollie: \"Flowers. Not even edible.\"",
+      "why": "the same rush of excitement is far older than crypto.",
+      "art": "rs.m7.card11"
+    },
+    {
+      "kind": "card",
       "id": "c8",
       "phase": "learn",
       "title": "When is FOMO loudest?",
