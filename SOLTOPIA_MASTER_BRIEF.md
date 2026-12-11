@@ -92,6 +92,12 @@ A **progression-based trading education adventure game** for young adults. It is
 - The comic sheets below (3i) stay the **identity reference**: every outfit and accessory detail comes from them. The flat versions are what the game shows.
 - Still to do: flat mood faces (hello, think, cheer, wrong, proud) and face icons; until then `/play` mood art is the comic style.
 
+## 3k. In-game look, LOCKED (owner, 2026-12-11: "i like this, lock it")
+
+- The Minimal UI with the flat 2D cast (3j) on top of the logo-wave page background: the logo's layered purple, sky and mint waves (ChatGPT art, `art/source/bg/waves_bg_v1.png`) as a top, middle and bottom band behind every pale screen, at **23% opacity**. Cards stay solid white on top.
+- Screens as approved: Home (continue card with the mentor, stat tiles, island progress), the world road (wide S-bends, hexagon badges, mentor and painted props beside it), lessons (card art, mentor bubble, "Got it" bar).
+- Details and file names: `docs/ui/STYLE_SYSTEM.md`. Card-art style (code or Fluent 3D) is still open.
+
 ## 3i. Art direction: human cast in Nathalie's style (locked by the project owner, 2026-12-09)
 
 - **Style benchmark: Nathalie** (`art/source/nathalie_sheet_master.webp`). Bold cartoon with attitude: thick clean outlines, flat bright colours, light cel shading, big expressive faces, young-adult proportions. First briefed as "anime"; the owner then chose to match Nathalie exactly. Every human character follows her style.
