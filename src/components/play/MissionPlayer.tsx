@@ -137,7 +137,7 @@ function CardView({ step, mentor }: { step: Extract<Step, { kind: "card" }>; men
           ))}
         </ul>
       )}
-      {mentor && <MentorSays mentor={mentor} line={mentor.lines.lesson} side="right" face />}
+      {mentor && <MentorSays mentor={mentor} line={step.say ?? mentor.lines.lesson} side="right" face />}
     </article>
   );
 }

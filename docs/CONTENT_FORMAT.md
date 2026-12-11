@@ -72,6 +72,7 @@ The file name must be `<id>.json`. Ids use lowercase letters, digits and dashes,
 ```
 
 - `why` (optional): one "Why it matters" sentence, shown on its own highlighted line under the body. Lesson cards should have one.
+- `say` (optional): the mentor's speech bubble on this card (only shown on a mission's first card). Without it, the world mentor's default lesson line from `src/content/mentors.ts` shows.
 - `art` (optional): an art slot id for the illustration.
 - Line breaks (`\n`) in `body` are kept, so a recap can list one point per line.
 

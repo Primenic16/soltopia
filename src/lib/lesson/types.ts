@@ -16,6 +16,8 @@ export type CardStep = {
   body: string;
   /** Optional "Why it matters" line, shown on its own line under the body. */
   why?: string;
+  /** Optional mentor line for this card (first card of a mission); defaults to the world mentor's lesson line. */
+  say?: string;
   /** Asset id from src/content/assets.ts. Shows a placeholder until the file exists. */
   art?: string;
   /** Optional small chart drawn from data on the card (e.g. a labelled candle). */
