@@ -55,6 +55,11 @@ The owner sent the bear learning app they liked (top stats bar, winding map road
 - Switch: `CARD_ART_STYLE` in `src/content/cardArt.ts` ("code" by default). Dev sheet: `/play/dev/card-art?world=crypto-basics&style=fluent`. In dev only, `localStorage["soltopia.cardArtStyle"] = "fluent"` switches real lessons.
 - Code: `src/components/cardart/fluent/index.tsx`, `StyledArt.tsx`.
 
+### Page background: logo waves (owner, LOCKED 2026-12-11: "keep this variation")
+
+- Behind every pale Minimal screen: the logo's layered waves (ChatGPT art, master `art/source/bg/waves_bg_v1.png`) as a top band, a floating middle band and a bigger bottom band, fixed to the window, at **23% opacity** (`--bg-waves-opacity` in `src/app/play/kit.css`). Files: `public/art/bg/waves_v1_{top,mid,bottom}.webp`.
+- Rejected: the code-drawn thin wave tile (archived in `art/archive/rejected/`). Other ChatGPT variations (side ribbons, corners, low horizon, scattered curls) were not chosen.
+
 **Below:** the token tables and component recipes were written when Comic was the base. Where they mention ink outlines, solid slabs, cream faces or Luckiest Guy, read the Minimal values instead (no outlines, soft shadows, white faces, Nunito Sans 900).
 
 ## Rules
