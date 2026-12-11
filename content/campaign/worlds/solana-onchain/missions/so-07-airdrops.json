@@ -9,17 +9,26 @@
       "id": "c1",
       "phase": "learn",
       "title": "What is an airdrop?",
-      "body": "After Ellie's NFT sale, a surprise token lands in Sollie's wallet: 'Claim your reward!' He runs to Ravi. Is it a gift? Ravi explains: an airdrop sends free tokens to many wallets at once. Real projects use airdrops to reward early users or spread a new token widely. A well-known Solana example is BONK, a memecoin given away to many Solana users in late 2022. Real airdrops are announced on official channels.",
+      "body": "Yesterday you met NFTs. A surprise token lands in your wallet: 'Claim your reward!' An **airdrop** sends free tokens to many wallets at once. Real projects use them to reward **early users** or spread a new token. Real ones are announced on **official channels**.",
       "why": "knowing how real airdrops work makes fakes easier to spot.",
-      "say": "A free gift in your wallet? Don't click anything yet.",
+      "say": "A free gift in your wallet? Don't click anything yet!",
       "art": "so.m7.card1"
+    },
+    {
+      "kind": "card",
+      "id": "c7",
+      "phase": "learn",
+      "title": "Example: the BONK airdrop",
+      "body": "A well-known Solana example is **BONK**, a memecoin given away to many Solana users in **late 2022**. Sollie winks at you: \"Famous airdrops attract copycats. Remember that name.\"",
+      "why": "a real airdrop has a public story you can check.",
+      "art": "so.m7.card7"
     },
     {
       "kind": "card",
       "id": "c2",
       "phase": "learn",
       "title": "What are spam tokens?",
-      "body": "Nobody announced Sollie's token. Anyone can send any token to your wallet address without asking. These unasked-for tokens are called spam tokens. One appearing proves nothing: it isn't a gift from anyone you know. It's often bait to make you curious. Like a parcel on your doorstep with a note: 'scan this code to claim your prize'. The safe move is to leave it alone.",
+      "body": "Nobody announced your token. Anyone can send any token to your wallet without asking: these are **spam tokens**. One appearing proves nothing. It's often **bait**, like a doorstep parcel saying 'scan this code to claim your prize'. The safe move: **leave it alone**.",
       "why": "an unknown token is bait, and it only works if you take it.",
       "art": "so.m7.card2"
     },
@@ -28,16 +37,25 @@
       "id": "c3",
       "phase": "learn",
       "title": "What is a wallet drainer?",
-      "body": "\"What if I click the claim link?\" Sollie asks. Scam airdrops carry a message like 'claim your reward' and a link. The site looks real and asks you to connect your wallet and sign. Behind it sits a wallet drainer: a scam tool whose transaction moves your tokens to the scammer. Your wallet can be emptied in seconds, and a signed transaction on the chain can't be undone. Bernie's sharks, Ravi says, in a party hat.",
+      "body": "What if you click the claim link? Scam airdrops say 'claim your reward' and link to a real-looking site that asks you to **connect and sign**. Behind it sits a **wallet drainer**: a scam tool whose transaction moves your tokens to the scammer.",
       "why": "the danger is the signature, not the token.",
       "art": "so.m7.card3"
+    },
+    {
+      "kind": "card",
+      "id": "c8",
+      "phase": "learn",
+      "title": "Why is one signature enough?",
+      "body": "A drainer can empty your wallet in **seconds**, and a signed transaction on the chain **can't be undone**. Ravi shudders: \"Bernie's sharks, in a party hat.\"",
+      "why": "on-chain there's no refund button.",
+      "art": "so.m7.card8"
     },
     {
       "kind": "card",
       "id": "c4",
       "phase": "learn",
       "title": "How to read a transaction before you sign",
-      "body": "Ravi teaches Sollie his one defence. Most wallets show what a transaction will do before you approve it.\n- Read it.\n- If it's unexpected, unclear, or moves more than you planned, reject it. Rejecting costs nothing.\n- Never type your seed phrase into any site. No real airdrop, wallet or support team ever needs it.\nSollie rejects the claim and leaves the token alone.",
+      "body": "Ravi's one defence: most wallets show what a transaction will do before you approve it.\n- Read it.\n- Unexpected, unclear, or more than you planned? **Reject**. It costs nothing.\n- Never type your **seed phrase** into any site.\nYou reject the claim.",
       "why": "one careful 'no' protects everything in your wallet.",
       "art": "so.m7.card4"
     },
@@ -46,7 +64,7 @@
       "id": "c5",
       "phase": "learn",
       "title": "What is a ticker?",
-      "body": "Sollie's token called itself BONK. A ticker is a coin's short trading name, like SOL, USDC or BONK. Tickers aren't unique: anyone making a token can call it BONK too, and scammers do, to ride a famous name. On CoinGecko, many coins can share one ticker. Only the token's contract or mint address proves which one is real.",
+      "body": "Your token called itself BONK. A **ticker** is a coin's short trading name, like SOL, USDC or BONK. Tickers **aren't unique**: anyone can call a token BONK, and scammers do. Only the contract or mint **address** proves which one is real.",
       "why": "a ticker says what a token claims to be; the address says what it is.",
       "art": "so.m7.card5"
     },
@@ -55,7 +73,7 @@
       "id": "c6",
       "phase": "learn",
       "title": "What is a market cap rank?",
-      "body": "To find the real BONK, Ravi uses one more clue. CoinGecko gives each coin it tracks a market cap rank: #1 has the biggest market cap, #2 the next, and so on. When a search shows several coins with one ticker, the famous original usually ranks high, while copies sit far down or unranked. Rank is a clue for comparing, not proof: always confirm the address.",
+      "body": "On CoinGecko, many coins share one ticker. Ravi's clue: each coin gets a **market cap rank**, #1 biggest, then #2, and so on. The original usually **ranks high**; copies sit far down or unranked. Rank is a clue: always confirm the address.",
       "why": "the real-data step asks you to find the original this way.",
       "art": "so.m7.card6"
     },
@@ -80,7 +98,7 @@
       "kind": "choice",
       "id": "q2",
       "phase": "practise",
-      "prompt": "Sollie's claim site asks him to sign something unclear.",
+      "prompt": "Your claim site asks you to sign something unclear.",
       "choices": [
         {
           "id": "reject",
@@ -159,7 +177,7 @@
       "id": "recap",
       "phase": "conquer",
       "title": "Recap: what you now know",
-      "body": "- Real airdrops reward users; spam tokens with 'claim' links are bait.\n- A wallet drainer needs just one signature: read it, reject the unclear, never type a seed phrase.\n- A ticker like BONK can be copied; rank is a clue, the mint or contract address is proof.\nNext: Sollie wants to trace where that token came from, and Ravi shows him how to read the chain."
+      "body": "- Real airdrops reward users; spam tokens with 'claim' links are bait.\n- A wallet drainer needs just one signature: read it, reject the unclear, never type a seed phrase.\n- A ticker like BONK can be copied; rank is a clue, the mint or contract address is proof.\nNext: you want to trace where that token came from, and Ravi shows you how to read the chain."
     },
     {
       "kind": "live",
