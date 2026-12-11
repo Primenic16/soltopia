@@ -34,6 +34,15 @@
     },
     {
       "kind": "card",
+      "id": "h1",
+      "phase": "learn",
+      "title": "Who invented public and private keys?",
+      "body": "Bernie says the trick is older than crypto. In **1976**, **Whitfield Diffie** and **Martin Hellman** published **public-key cryptography**: a pair of keys, one you share and one you keep secret. Bitcoin built on that idea in 2009.",
+      "why": "the idea behind your keys has been studied for about 50 years.",
+      "art": "ws.m2.card10"
+    },
+    {
+      "kind": "card",
       "id": "c8",
       "phase": "learn",
       "title": "Who can use your private key?",

@@ -16,6 +16,15 @@
     },
     {
       "kind": "card",
+      "id": "h1",
+      "phase": "learn",
+      "title": "When did custody go wrong?",
+      "body": "Bernie raises the red flag on the tower. Two famous wrecks:\n- 2014: **Mt. Gox**, once the biggest Bitcoin exchange, collapsed with about **850,000 BTC** reported missing.\n- Nov 2022: **FTX**, a big exchange, collapsed, and customers couldn't withdraw.",
+      "why": "both times, customers had trusted a company to hold their keys.",
+      "art": "ws.m4.card8"
+    },
+    {
+      "kind": "card",
       "id": "c2",
       "phase": "learn",
       "title": "What is a custodial account?",
@@ -38,7 +47,7 @@
       "phase": "learn",
       "title": "What does 'not your keys, not your coins' mean?",
       "body": "**Not your keys, not your coins**: if a company holds your keys, you're trusting it. If it's hacked, goes bust or **freezes withdrawals** (stops letting people take coins out), you may not get your coins back.",
-      "why": "it happened in 2022: FTX, a big exchange, collapsed and customers couldn't withdraw.",
+      "why": "remember FTX: customers trusted it, then couldn't withdraw.",
       "art": "ws.m4.card3"
     },
     {
@@ -64,9 +73,31 @@
       "id": "c7",
       "phase": "learn",
       "title": "What does an exchange's founding year tell you?",
-      "body": "Paul says his exchange must be safe because it's old. A lower **founding year** means a longer **track record**: a history of how it has handled customers' coins. Worth knowing, but no guarantee. Example: Mt. Gox ran for years before losing customers' bitcoin in 2014.",
+      "body": "Paul says his exchange must be safe because it's old. A lower **founding year** means a longer **track record**: a history of how it has handled customers' coins. Worth knowing, but no guarantee. Remember Mt. Gox: it ran for years before its 2014 collapse.",
       "why": "old or new, a custodial exchange still holds your keys.",
       "art": "ws.m4.card6"
+    },
+    {
+      "kind": "choice",
+      "id": "qh1",
+      "phase": "practise",
+      "prompt": "In 2014, Mt. Gox collapsed with about 850,000 BTC reported missing. What was Mt. Gox?",
+      "choices": [
+        {
+          "id": "exchange",
+          "label": "A big Bitcoin exchange that held its customers' keys"
+        },
+        {
+          "id": "hardware",
+          "label": "A hardware wallet company"
+        },
+        {
+          "id": "standard",
+          "label": "The standard behind seed phrases"
+        }
+      ],
+      "answer": "exchange",
+      "explain": "Mt. Gox was once the biggest Bitcoin exchange. Customers' coins sat in its custody, so when it collapsed they couldn't take them out."
     },
     {
       "kind": "match",

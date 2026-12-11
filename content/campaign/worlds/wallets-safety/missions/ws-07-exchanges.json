@@ -43,6 +43,27 @@
     },
     {
       "kind": "card",
+      "id": "h1",
+      "phase": "learn",
+      "title": "Who started the big exchanges?",
+      "body": "Bernie lists the big names in order.\n- 2012: **Brian Armstrong** and **Fred Ehrsam** found **Coinbase**, a CEX.\n- 2017: **Binance**, another CEX, is founded.\n- 2018: **Hayden Adams** launches **Uniswap**, the DEX that made swapping without an account popular.",
+      "why": "the industry is young, so even the oldest track records are short.",
+      "art": "ws.m7.card10",
+      "links": [
+        {
+          "name": "Brian Armstrong on X",
+          "url": "https://x.com/brian_armstrong",
+          "note": "Coinbase co-founder. Their own posts, not advice."
+        },
+        {
+          "name": "Hayden Adams on X",
+          "url": "https://x.com/haydenzadams",
+          "note": "Uniswap founder. Their own posts, not advice."
+        }
+      ]
+    },
+    {
+      "kind": "card",
       "id": "c4",
       "phase": "learn",
       "title": "What does each kind ask you to trust?",

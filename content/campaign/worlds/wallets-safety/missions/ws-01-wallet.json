@@ -33,6 +33,15 @@
     },
     {
       "kind": "card",
+      "id": "h1",
+      "phase": "learn",
+      "title": "Where did crypto wallets come from?",
+      "body": "Bernie pins an old photo to the tower wall. Wallets are as old as crypto.\n- 2009: **Satoshi Nakamoto** launches **Bitcoin**, with wallet software built in.\n- Jan 2009: **Hal Finney** receives the first Bitcoin transaction.\n- 2014: **Trezor** and **Ledger** bring hardware wallets.",
+      "why": "since the very first coin, moving crypto has needed keys.",
+      "art": "ws.m1.card9"
+    },
+    {
+      "kind": "card",
       "id": "c1",
       "phase": "learn",
       "title": "Where are your coins really kept?",
