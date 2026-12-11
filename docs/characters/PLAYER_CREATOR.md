@@ -65,3 +65,12 @@ Prices, rarity and unlock rules are for the UI and lesson sessions.
 - `hair_female_v1.png`, `hair_male_v1a.png`/`v1b.png`, `builds_female_v1.png`, `builds_male_v1.png` drawn; board `creator_options_v1.jpg`. Sent to image QC.
 - QC fixes done: `player_female_v2.png` (five-finger left hand, wristband on her right wrist everywhere); `player_male_v2.png` (wristband added in the thinking bust; cheer bust pasted back from v1 because the edit dropped its band; raw edit kept as `player_male_v2_raw_no_cheer_band.png`); `builds_male_v2.png` (base face locked).
 - Hair sheets: heads are not aligned between cells (QC); register each hair layer to the base by eye centre and eye gap when cutting. `hair_male_v1b.png` rejected by QC (female lashes).
+
+## HD cut-outs (owner approved, 2026-12-11: "Approve, cut them")
+
+Made with `python3 tools/cut_player.py` (player) and `python3 tools/cut_player.py islanders`. No redraw on a green key: the QC-passed lilac sheets separate cleanly (every white in the art is warm, the lilac is cool). 4x Real-ESRGAN masters go to `hd/` (not committed); game files are 2048 px tall.
+
+- `player/female.png`, `player/male.png`: default full body. `player/moods/<base>_{happy,think,cheer}.png`.
+- `player/creator/<base>/build_<build>.png` + `hair_NN_<style>.png`: all on one 768x2048 canvas. Draw the build, then the hair layer on top at (0, 0). The build has its head removed above the neck line; the hair layer carries face, hair and neck, registered by eye centre and eye gap (per-style numbers in `layout.json`). Every hair layer fits every build of its base.
+- `islanders/<name>.png` and `islanders/moods/<name>_{worried,relieved,thankful}.png` for lea, kemi, ben, mia, tomas, cousin, buyer.
+- Known: the hair-sheet face is a little wider than the build sheets' face, so heads read slightly bigger than the original build heads. Busts keep the default hair (hackathon scope).
