@@ -195,3 +195,69 @@ export async function getSolanaTrendingPools(): Promise<PoolRow[]> {
   const r = await cgGet<{ data?: RawPool[] }>("/onchain/networks/solana/trending_pools", { page: 1 });
   return (r.data ?? []).map(toPool);
 }
+
+/** Row of /coins/markets with everything the Daily Rival uses (top coins by market cap). */
+export type TopRow = MarketRow & {
+  high_24h: number | null;
+  low_24h: number | null;
+  total_supply: number | null;
+  ath: number | null;
+  ath_change_percentage: number | null;
+  ath_date: string | null;
+  atl: number | null;
+  atl_date: string | null;
+  sparkline7d: number[];
+  change: { h1: number | null; h24: number | null; d7: number | null; d30: number | null; y1: number | null };
+};
+
+/** Top `n` coins by market cap, one call: prices, supply, all-time high/low, 7-day sparkline, 1h–1y changes. */
+export async function getTopMarkets(n = 50, category?: string, vsCurrency = "usd"): Promise<TopRow[]> {
+  type Raw = MarketRow & Record<string, unknown> & { sparkline_in_7d?: { price?: number[] } };
+  const rows = await cgGet<Raw[]>("/coins/markets", {
+    vs_currency: vsCurrency,
+    category,
+    order: "market_cap_desc",
+    per_page: Math.min(n, 250),
+    page: 1,
+    sparkline: true,
+    price_change_percentage: "1h,24h,7d,30d,1y",
+  });
+  const num = (v: unknown) => (typeof v === "number" && Number.isFinite(v) ? v : null);
+  const str = (v: unknown) => (typeof v === "string" ? v : null);
+  return rows.map((r) => ({
+    id: r.id,
+    symbol: r.symbol,
+    name: r.name,
+    image: r.image,
+    current_price: r.current_price,
+    market_cap: r.market_cap,
+    total_volume: r.total_volume,
+    price_change_percentage_24h: num(r.price_change_percentage_24h),
+    market_cap_rank: num(r.market_cap_rank),
+    circulating_supply: num(r.circulating_supply),
+    max_supply: num(r.max_supply),
+    last_updated: r.last_updated,
+    high_24h: num(r.high_24h),
+    low_24h: num(r.low_24h),
+    total_supply: num(r.total_supply),
+    ath: num(r.ath),
+    ath_change_percentage: num(r.ath_change_percentage),
+    ath_date: str(r.ath_date),
+    atl: num(r.atl),
+    atl_date: str(r.atl_date),
+    sparkline7d: (r.sparkline_in_7d?.price ?? []).filter((p): p is number => typeof p === "number" && Number.isFinite(p)),
+    change: {
+      h1: num(r.price_change_percentage_1h_in_currency),
+      h24: num(r.price_change_percentage_24h_in_currency) ?? num(r.price_change_percentage_24h),
+      d7: num(r.price_change_percentage_7d_in_currency),
+      d30: num(r.price_change_percentage_30d_in_currency),
+      y1: num(r.price_change_percentage_1y_in_currency),
+    },
+  }));
+}
+
+/** Coins trending on CoinGecko right now (/search/trending), most searched first. */
+export async function getTrendingCoins(): Promise<{ id: string; name: string; symbol: string; market_cap_rank: number | null }[]> {
+  const r = await cgGet<{ coins?: { item?: { id: string; name: string; symbol: string; market_cap_rank?: number | null } }[] }>("/search/trending");
+  return (r.coins ?? []).flatMap((c) => (c.item ? [{ id: c.item.id, name: c.item.name, symbol: c.item.symbol, market_cap_rank: c.item.market_cap_rank ?? null }] : []));
+}

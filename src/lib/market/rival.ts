@@ -22,9 +22,11 @@ export type DailyRival = {
   window: { from: string; to: string };
 };
 
+import { buildPool, type RivalMarket } from "./rivalPool.ts";
+
 const DAY_MS = 86_400_000;
 const H4 = 4 * 3_600_000;
-export const RIVAL_QUESTIONS = 5;
+export const RIVAL_QUESTIONS = 8;
 const WEEK = 7;
 
 /** Small, well-known seeded PRNG (mulberry32). */
@@ -62,10 +64,17 @@ export function dailyCandlesBefore(candles4h: Candle[], day: string, keep = 14):
   return combineByUtcDay(closed, H4).filter((d) => d.t <= dayStart).slice(-keep);
 }
 
-type Candidate = { type: string; step: QuestionStep };
+type Candidate = { type: string; step: QuestionStep; world?: number };
 
-export function buildDailyRival(day: string, series: RivalSeries[]): DailyRival {
-  const rnd = seeded(`soltopia-rival-${day}`);
+/**
+ * Today's Daily Rival for a player at `level` (1 to 6 = the worlds they've reached).
+ * Questions come from real candles for 3 featured coins plus the top-50 pool
+ * (rivalPool.ts); only templates from reached worlds are used, at least two
+ * from the newest world, and no template used yesterday when there's choice.
+ */
+export function buildDailyRival(day: string, series: RivalSeries[], market?: RivalMarket, level = 6): DailyRival {
+  const lv = Math.max(1, Math.min(6, Math.floor(level)));
+  const rnd = seeded(market ? `soltopia-rival-${day}-L${lv}` : `soltopia-rival-${day}`);
   const daily = series
     .map((s) => ({ ...s, days: dailyCandlesBefore(s.candles4h, day) }))
     .filter((s) => s.days.length >= WEEK);
@@ -167,6 +176,19 @@ export function buildDailyRival(day: string, series: RivalSeries[]): DailyRival 
     }
   }
 
+  // 4b. More chart taps on the week: highest close, lowest low, biggest green body
+  for (const s of daily) {
+    const week = s.days.slice(-WEEK);
+    const tap = (type: string, prompt: string, score: (c: Candle) => number, explain: (c: Candle) => string) => {
+      const order = week.map((c, i) => ({ i, v: score(c) })).sort((a, b) => b.v - a.v);
+      if (order[0].v === -Infinity || order[0].v - order[1].v < Math.abs(order[0].v) * 0.01) return;
+      cands.push({ type, step: { kind: "chart-pick", id: `rival-${type}-${s.coin}`, phase: "conquer", prompt, chart: { candles: week, illustration: false }, answer: order[0].i, explain: explain(week[order[0].i]), data: src(s) } satisfies ChartPickStep });
+    };
+    tap("high-close", `${s.coinName}, last ${WEEK} days. Tap the day that closed highest.`, (c) => c.c, (c) => `${dateOf(c.t - 1)} closed at $${fmtPrice(c.c)}, the highest close of the week.`);
+    tap("low-low", `${s.coinName}, last ${WEEK} days. Tap the day that dipped lowest.`, (c) => -c.l, (c) => `${dateOf(c.t - 1)} touched $${fmtPrice(c.l)}, the week's low.`);
+    tap("big-green", `${s.coinName}, last ${WEEK} days. Tap the biggest green (up) day.`, (c) => (c.c > c.o ? (c.c - c.o) / c.o : -Infinity), (c) => `${dateOf(c.t - 1)}: from $${fmtPrice(c.o)} to $${fmtPrice(c.c)}.`);
+  }
+
   // 5. Cross-coin questions
   if (daily.length >= 2) {
     const ids = daily.map((s) => s.coin).join(",");
@@ -185,6 +207,7 @@ export function buildDailyRival(day: string, series: RivalSeries[]): DailyRival 
           choices,
           answer: weekMove[0].s.coin,
           explain: weekMove.map((x) => `${x.s.coinName} ${fmtPct(x.m)}`).join(" · ") + ".",
+          table: { columns: ["Coin", "7 days ago (open)", "Last close"], rows: daily.map((s) => ({ cells: [s.coinName, `$${fmtPrice(s.days[s.days.length - WEEK].o)}`, `$${fmtPrice(s.days[s.days.length - 1].c)}`] })), note: "Daily candles from CoinGecko. Work out each change." },
           data: multi,
         } satisfies ChoiceStep,
       });
@@ -204,18 +227,20 @@ export function buildDailyRival(day: string, series: RivalSeries[]): DailyRival 
           choices: yMove.map((x) => ({ id: x.s.coin, label: x.s.coinName })),
           answer: yMove[0].s.coin,
           explain: yMove.map((x) => `${x.s.coinName} ${fmtPct(x.m)}`).join(" · ") + ".",
+          table: { columns: ["Coin", "Yesterday's open", "Yesterday's close"], rows: yMove.map((x) => ({ cells: [x.s.coinName, `$${fmtPrice(x.s.days[x.s.days.length - 1].o)}`, `$${fmtPrice(x.s.days[x.s.days.length - 1].c)}`] })), note: "UTC day, CoinGecko." },
           data: multi,
         } satisfies ChoiceStep,
       });
     }
   }
 
-  // Pick up to 5, one per question type first, then fill; order from the seed.
-  const picked: Candidate[] = [];
-  const pool = shuffle(cands, rnd);
-  for (const c of pool) if (picked.length < RIVAL_QUESTIONS && !picked.some((p) => p.type === c.type)) picked.push(c);
-  for (const c of pool) if (picked.length < RIVAL_QUESTIONS && !picked.includes(c)) picked.push(c);
-  const steps = shuffle(picked, rnd).map((c) => c.step);
+  // Candle questions are World 4 (Reading Charts). Add the top-50 pool, keep reached worlds only.
+  const all: Candidate[] = [
+    ...cands.map((c) => ({ ...c, type: `w4-c-${c.type}`, world: 4 })),
+    ...(market ? buildPool(day, market).map((q) => ({ type: q.tpl, world: q.world, step: q.step })) : []),
+  ];
+  const eligible = market ? all.filter((c) => (c.world ?? 4) <= lv) : all;
+  const steps = pickRival(day, lv, eligible, rnd).map((c) => c.step);
 
   // The fictional rival: a skill level for the day, then which questions it got right.
   const total = steps.length;
@@ -230,4 +255,38 @@ export function buildDailyRival(day: string, series: RivalSeries[]): DailyRival 
     rivalScore,
     window: allDays.length ? { from: dateOf(Math.min(...allDays.map((d) => d.t)) - DAY_MS), to: dateOf(Math.max(...allDays.map((d) => d.t)) - 1) } : { from: day, to: day },
   };
+}
+
+/**
+ * Pick today's questions. Each reached world gets a quota (2 for the newest,
+ * then round-robin across worlds, newest first). Within a world, templates sit
+ * in a fixed shuffled ring per level, and each day takes the next slice of the
+ * ring, so back-to-back days use different questions. Deterministic per day and level.
+ */
+export function pickRival(day: string, lv: number, cands: Candidate[], rnd: () => number): Candidate[] {
+  if (!cands.length) return [];
+  const dayNum = Math.floor(Date.parse(`${day}T00:00:00Z`) / DAY_MS);
+  const byType = new Map<string, Candidate>();
+  for (const c of shuffle(cands, rnd)) if (!byType.has(c.type)) byType.set(c.type, c);
+  const worlds = [...new Set(cands.map((c) => c.world ?? 4))].sort((a, b) => b - a); // newest first
+  const ring = new Map(worlds.map((w) => [w, shuffle([...byType.values()].filter((c) => (c.world ?? 4) === w).map((c) => c.type).sort(), seeded(`rival-ring-L${lv}-W${w}`))]));
+  // Quotas: 2 for the newest world, then one each in turn until 8.
+  const quota = new Map(worlds.map((w) => [w, 0]));
+  const room = (w: number) => quota.get(w)! < ring.get(w)!.length;
+  const total = () => [...quota.values()].reduce((a, b) => a + b, 0);
+  for (let i = 0; i < 2 && room(worlds[0]); i++) quota.set(worlds[0], quota.get(worlds[0])! + 1);
+  let grew = true;
+  while (total() < RIVAL_QUESTIONS && grew) {
+    grew = false;
+    for (const w of worlds) if (total() < RIVAL_QUESTIONS && room(w)) { quota.set(w, quota.get(w)! + 1); grew = true; }
+  }
+  const picked: Candidate[] = [];
+  for (const w of worlds) {
+    const r = ring.get(w)!, q = quota.get(w)!;
+    const start = (dayNum * q) % Math.max(1, r.length);
+    for (let i = 0; i < q; i++) picked.push(byType.get(r[(start + i) % r.length])!);
+  }
+  // Last resort (very little data): a second question from the same template.
+  for (const c of shuffle(cands, rnd)) if (picked.length < RIVAL_QUESTIONS && !picked.includes(c)) picked.push(c);
+  return shuffle(picked, rnd);
 }

@@ -28,7 +28,7 @@ test("same day, same questions, same rival", () => {
   const a = buildDailyRival(DAY, make());
   const b = buildDailyRival(DAY, make());
   assert.deepEqual(a, b);
-  assert.ok(a.steps.length >= 3 && a.steps.length <= 5);
+  assert.ok(a.steps.length >= 3 && a.steps.length <= 8);
   assert.equal(a.rivalCorrect.filter(Boolean).length, a.rivalScore);
   assert.ok(a.rivalScore >= 1 && a.rivalScore <= a.steps.length);
 });
