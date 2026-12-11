@@ -148,7 +148,53 @@ def cut_sheet(stem):
     return small, np.asarray(mask), np.dstack([hd, alpha * 255])
 
 
+def clear_crevice_halo(rgba):
+    """Pale neutral/cool wedges left in narrow inward corners (old halo) go transparent.
+    Crevice zone = the shape closed by ~8 game px, minus the shape, grown ~3 game px; only pale pixels that
+    are not warm (red - blue < 12) are cleared, so white tees and sneakers (warm) stay."""
+    rgb = rgba[..., :3]
+    pale = (rgb.min(axis=2) > 200) & ((rgb[..., 0] - rgb[..., 2]) < 12)
+    base = (rgba[..., 3] > 128) & ~pale
+    G = 4  # work on a 1/4 grid (about half game size)
+    h, w = base.shape[0] // G, base.shape[1] // G
+    g = base[: h * G, : w * G].reshape(h, G, w, G).mean(axis=(1, 3)) > 0.5
+    gi = Image.fromarray((g * 255).astype(np.uint8))
+    closed = np.asarray(gi.filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.MinFilter(9))) > 0
+    zone = Image.fromarray(((closed & ~g) * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(5))
+    zone = np.asarray(zone.resize((w * G, h * G), Image.NEAREST)) > 0
+    full = np.zeros(base.shape, bool); full[: h * G, : w * G] = zone
+    cut = full & pale
+    if not cut.any():
+        return
+    # take the pale rim around each wedge too, then feather so the notch edge is soft, not blocky
+    ring = np.asarray(Image.fromarray((cut * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(7))) > 0
+    paleish = (rgb.min(axis=2) > 165) & ((rgb[..., 0] - rgb[..., 2]) < 18)
+    cut = cut | (ring & paleish)
+    soft = np.asarray(Image.fromarray((cut * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(2.5))).astype(float) / 255
+    soft = np.maximum(soft, cut.astype(float))
+    rgba[..., 3] = rgba[..., 3] * (1 - soft)
+    # recolour the rim around each notch from the solid colour just inside (no light edge left)
+    rim = np.asarray(Image.fromarray((cut * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(15))) > 0
+    ys, xs = np.nonzero(rim)
+    y0, y1, x0, x1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1
+    sub = rgba[y0:y1, x0:x1]
+    r_ = rim[y0:y1, x0:x1]
+    solid = (sub[..., 3] > 250) & ~r_
+    def box(x, r, axis):
+        c = np.cumsum(np.pad(x, [(r + 1, r) if a == axis else (0, 0) for a in range(2)], mode="edge"), axis=axis)
+        return (np.take(c, range(2 * r + 1, c.shape[axis]), axis=axis) - np.take(c, range(0, c.shape[axis] - 2 * r - 1), axis=axis)) / (2 * r + 1)
+    def blur(x, r=5):
+        for _ in range(3):
+            x = box(box(x, r, 0), r, 1)
+        return x
+    wgt = blur(solid.astype(float))
+    for c in range(3):
+        ext = blur(sub[..., c] * solid) / np.maximum(wgt, 1e-4)
+        sub[..., c] = np.where(r_ & (wgt > 1e-3), ext, sub[..., c])
+
+
 def save(rgba, path, height=GAME_H, crop=True):
+    clear_crevice_halo(rgba)
     im = Image.fromarray(rgba.clip(0, 255).astype(np.uint8))
     if crop:
         im = im.crop(im.getchannel("A").point(lambda v: 255 if v > 8 else 0).getbbox())
