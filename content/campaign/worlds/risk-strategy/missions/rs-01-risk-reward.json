@@ -69,7 +69,7 @@
         }
       ],
       "answer": "risk",
-      "explain": "You can plan your risk; the reward depends on what the price does."
+      "explain": "You can decide in advance how much you are willing to lose. The reward is different, because it depends on what the price does, and nobody controls that."
     },
     {
       "kind": "card",
@@ -118,7 +118,7 @@
         }
       ],
       "answer": "12",
-      "explain": "Risk comes first: $20 is twice $10, so 1:2."
+      "explain": "Risk always comes first in the ratio. You risk $10 to aim for $20, and $20 is twice $10, so the ratio is 1:2."
     },
     {
       "kind": "card",
@@ -158,7 +158,7 @@
         }
       ],
       "answer": "back",
-      "explain": "Break even means no gain and no loss."
+      "explain": "Breaking even means you end exactly where you started. You made no gain and took no loss."
     },
     {
       "kind": "card",
@@ -192,7 +192,7 @@
       "id": "k4",
       "phase": "practise",
       "prompt": "Fill the gap.",
-      "explain": "High − low is $8, and $8 ÷ $100 × 100 = 8%.",
+      "explain": "The swing is the high minus the low: $105 − $97 = $8. Then $8 ÷ $100 × 100 = 8%, so the price moved across an 8% range that day.",
       "text": "A coin opens at $100, reaches $105 and dips to $97 (example). Its daily swing is ___.",
       "options": [
         "3%",
@@ -223,7 +223,7 @@
         }
       ],
       "answer": "wild",
-      "explain": "Swings show past risk, not where the price goes next."
+      "explain": "A bigger daily swing means Coin B has moved more wildly so far. It shows past risk, but it can't tell you where the price goes next."
     },
     {
       "kind": "card",
@@ -237,7 +237,7 @@
       "id": "q1",
       "phase": "practise",
       "prompt": "Fill the gap.",
-      "explain": "$60 is three times $20, so it's 1:3.",
+      "explain": "You risk $20 to aim for $60. Since $60 is three times $20, the ratio is 1:3, which means you hope to gain three dollars for every dollar you risk.",
       "text": "Risk $20, aim for $60. That's ___ risk/reward.",
       "options": [
         "1:2",
@@ -268,7 +268,7 @@
         }
       ],
       "answer": "both",
-      "explain": "Big possible gains usually come with big possible losses."
+      "explain": "A coin that can rise fast can usually fall fast too. Big possible gains almost always come with big possible losses."
     },
     {
       "kind": "choice",
@@ -290,14 +290,14 @@
         }
       ],
       "answer": "100",
-      "explain": "$100 must double to reach $200: a 100% rise."
+      "explain": "To get from $100 back to $200, the money has to double, and doubling is a 100% rise. This is why a 50% loss is so hard to recover from."
     },
     {
       "kind": "match",
       "id": "q4",
       "phase": "practise",
       "prompt": "Match each pair.",
-      "explain": "A ratio is a plan; nothing guarantees the gain.",
+      "explain": "Risk is what you could lose and reward is what you hope to gain. A 1:3 ratio is only a plan, because nothing guarantees the gain will happen.",
       "pairs": [
         {
           "left": "Risk",

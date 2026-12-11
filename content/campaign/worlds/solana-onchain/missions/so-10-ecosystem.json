@@ -43,7 +43,7 @@
         }
       ],
       "answer": "approve",
-      "explain": "Every approval passes through your wallet."
+      "explain": "Every approval passes through your wallet. When an app wants to use your tokens, your wallet asks you to approve first."
     },
     {
       "kind": "card",
@@ -83,7 +83,7 @@
         }
       ],
       "answer": "collateral",
-      "explain": "Borrowers lock collateral, just like Ali did."
+      "explain": "In a lending app, borrowers lock up collateral to get a loan, just like Ali did. The collateral protects the lender."
     },
     {
       "kind": "card",
@@ -123,7 +123,7 @@
         }
       ],
       "answer": "depeg",
-      "explain": "Slipping off the $1 target is a depeg."
+      "explain": "A stablecoin aims to stay at $1. When it slips off that target, like falling to 95 cents, that is called a depeg."
     },
     {
       "kind": "card",
@@ -163,7 +163,7 @@
         }
       ],
       "answer": "noisy",
-      "explain": "Staking is the base, explorers watch, memecoins are the noisy end."
+      "explain": "On the Solana map, staking is the base that keeps the network running, and explorers watch over everything. Memecoins sit at the noisy end, because cheap tokens are easy to launch."
     },
     {
       "kind": "card",
@@ -177,7 +177,7 @@
       "id": "q1",
       "phase": "practise",
       "prompt": "Place each name on the map.",
-      "explain": "Wallets connect you, aggregators route swaps, stablecoins hold steady.",
+      "explain": "Each name has its own job. Phantom is a wallet app that connects you, Jupiter is an aggregator that routes swaps, and USDC is a stablecoin that holds steady.",
       "pairs": [
         {
           "left": "Phantom",
@@ -198,7 +198,7 @@
       "id": "q2",
       "phase": "practise",
       "prompt": "What does an aggregator do?",
-      "explain": "Aggregators compare pools so your swap finds a good route.",
+      "explain": "A swap aggregator compares many pools for you. That way your swap can find a good route instead of using just one pool.",
       "text": "A swap aggregator searches many ___ for a good route.",
       "options": [
         "pools",
@@ -229,7 +229,7 @@
         }
       ],
       "answer": "steady",
-      "explain": "A steady price suits swaps, loans and payments."
+      "explain": "A stablecoin's price aims to stay at $1. That steady price makes it useful for swaps, loans and payments in DeFi."
     },
     {
       "kind": "choice",
@@ -247,7 +247,7 @@
         }
       ],
       "answer": "check",
-      "explain": "Each app adds risk. Check it and read every approval."
+      "explain": "Every app you connect adds some risk. Before connecting, check that the app is real, and read every approval before you sign."
     },
     {
       "kind": "choice",
@@ -269,7 +269,7 @@
         }
       ],
       "answer": "agg",
-      "explain": "Aggregators search many pools and DEXs for a good route."
+      "explain": "An aggregator like Jupiter searches many pools and DEXs for a good route. So Ali gets a good price without checking each DEX himself."
     },
     {
       "kind": "live",

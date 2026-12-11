@@ -43,7 +43,7 @@
         }
       ],
       "answer": "no",
-      "explain": "Money you'd miss in daily life stays out of risk."
+      "explain": "If losing this money would change your daily life, it isn't money to risk. Only money you would not miss belongs in risky things."
     },
     {
       "kind": "card",
@@ -83,7 +83,7 @@
         }
       ],
       "answer": "extra",
-      "explain": "Interest is the lender's charge on top of what you borrowed."
+      "explain": "Interest is the extra amount a lender charges you for using their money. You pay it on top of what you borrowed."
     },
     {
       "kind": "card",
@@ -108,7 +108,7 @@
       "id": "k3",
       "phase": "practise",
       "prompt": "Fill the gap.",
-      "explain": "Leverage × move: 2 × 10% = 20%.",
+      "explain": "Leverage multiplies the move. At 2x, a 10% price move becomes 2 × 10% = 20% on your own money, whether the price goes up or down.",
       "text": "At 2x leverage, a 10% price move moves your own money about ___.",
       "options": [
         "5%",
@@ -157,7 +157,7 @@
         }
       ],
       "answer": "200",
-      "explain": "Margin is your own money; the platform lends the other $800."
+      "explain": "Margin is the part that is your own money, here $200. The platform lends you the other $800 to make the $1,000 position."
     },
     {
       "kind": "card",
@@ -197,7 +197,7 @@
         }
       ],
       "answer": "out",
-      "explain": "Once liquidated, you're out, even if the price recovers later."
+      "explain": "When you are liquidated, the platform closes your position and you are out. Even if the price recovers later, you don't get that position back."
     },
     {
       "kind": "card",
@@ -237,7 +237,7 @@
         }
       ],
       "answer": "40",
-      "explain": "5 × 4% = 20%, and 20% of $200 = $40."
+      "explain": "Leverage multiplies the fall: 5 × 4% = 20% of your money. And 20% of $200 is $40, so a small price move caused a much bigger loss."
     },
     {
       "kind": "card",
@@ -266,14 +266,14 @@
         }
       ],
       "answer": "spare",
-      "explain": "Only money you could lose without harming your life belongs at risk."
+      "explain": "Only money you could lose without harming your life belongs at risk. Rent and emergency savings must stay safe."
     },
     {
       "kind": "fill",
       "id": "q2",
       "phase": "practise",
       "prompt": "Fill the gap.",
-      "explain": "5 × 10% = 50% of your money, which is $50.",
+      "explain": "At 5x, a 10% fall becomes 5 × 10% = 50% of your money. Half of $100 is $50, so you lose $50.",
       "text": "$100 at 5x leverage, price falls 10%. You lose ___.",
       "options": [
         "$5",
@@ -304,14 +304,14 @@
         }
       ],
       "answer": "owe",
-      "explain": "A loan must be repaid whatever happens to what you bought."
+      "explain": "A loan must be repaid whatever happens to what you bought. If the investment falls to zero, you still owe the full $500."
     },
     {
       "kind": "match",
       "id": "q4",
       "phase": "practise",
       "prompt": "Match each pair.",
-      "explain": "Leverage makes every move bigger, in both directions.",
+      "explain": "Leverage makes every move bigger, both up and down. Borrowed money must be repaid even if what you bought goes to zero, so only risk money you could lose.",
       "pairs": [
         {
           "left": "Leverage",
@@ -347,7 +347,7 @@
         }
       ],
       "answer": "down",
-      "explain": "Leverage multiplies moves both ways: 20 × 3% ≈ 60%, up or down."
+      "explain": "Leverage multiplies moves in both directions. At 20x, a 3% move becomes about 20 × 3% = 60%, so a 3% fall would cost about 60% too."
     },
     {
       "kind": "live",

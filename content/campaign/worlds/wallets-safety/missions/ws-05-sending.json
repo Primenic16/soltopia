@@ -43,7 +43,7 @@
         }
       ],
       "answer": "ends",
-      "explain": "Clipboard malware can swap the address, so check the start and end."
+      "explain": "Always check the first and last few characters after you paste. Clipboard malware can swap the address you copied, and this quick check catches it."
     },
     {
       "kind": "card",
@@ -83,7 +83,7 @@
         }
       ],
       "answer": "mismatch",
-      "explain": "Pick the network your receiving wallet uses, on both sides."
+      "explain": "A network mismatch means sending a token on one network to a wallet that expects another. To avoid it, pick the network your receiving wallet uses, on both sides."
     },
     {
       "kind": "card",
@@ -132,14 +132,14 @@
         }
       ],
       "answer": "prove",
-      "explain": "A small send proves the route works, for one extra small fee."
+      "explain": "A small test send proves the address and network work before you send the big amount. It only costs one extra small fee."
     },
     {
       "kind": "fill",
       "id": "k4",
       "phase": "practise",
       "prompt": "Fill the gap.",
-      "explain": "A token address isn't anyone's inbox; coins sent there are usually lost.",
+      "explain": "Send coins to a wallet address only. A token address is not anyone's inbox, so coins sent there are usually lost.",
       "text": "Send coins to a ___ address only.",
       "options": [
         "wallet",
@@ -187,7 +187,7 @@
         }
       ],
       "answer": "source",
-      "explain": "Address poisoning hopes you copy the fake from your history."
+      "explain": "Address poisoning sends you a tiny transfer from a look-alike address. The scammer hopes you copy the fake one from your history, so always copy from the real source."
     },
     {
       "kind": "card",
@@ -201,7 +201,7 @@
       "id": "q1",
       "phase": "practise",
       "prompt": "Fill the gap.",
-      "explain": "Pasting avoids typos; checking the start and end catches swapped addresses.",
+      "explain": "Pasting avoids typos, but some malware swaps addresses you copy. Checking the start and end of the address catches the swap before you send.",
       "text": "Some ___ swaps addresses you copy, so check the start and end.",
       "options": [
         "malware",
@@ -232,7 +232,7 @@
         }
       ],
       "answer": "no",
-      "explain": "Solana sends usually can't be reversed, so check before you send."
+      "explain": "Usually it cannot be reversed. Solana sends are final and nobody can undo them, so check everything before you send."
     },
     {
       "kind": "choice",
@@ -254,14 +254,14 @@
         }
       ],
       "answer": "switch",
-      "explain": "The network must match on both sides. A mismatch can lose funds."
+      "explain": "Switch to Solana first. The network must match on both sides, and sending on the wrong network can lose your funds."
     },
     {
       "kind": "order",
       "id": "q4",
       "phase": "practise",
       "prompt": "Big send to a new address: put the steps in order.",
-      "explain": "Check the address, then a small test proves it before the big send.",
+      "explain": "First paste the address, then check its first and last characters. Next, send a small test, and only then send the big amount once you know it works.",
       "items": [
         "Paste the address",
         "Check its first and last characters",
@@ -293,7 +293,7 @@
         }
       ],
       "answer": "plan",
-      "explain": "Paste and check, match the network, then test small. Sends can't be undone."
+      "explain": "The safest plan is to paste and check the address, match the network, then send a small test first. Sends can't be undone, so each step protects the money."
     },
     {
       "kind": "live",

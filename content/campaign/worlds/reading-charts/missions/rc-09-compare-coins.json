@@ -43,7 +43,7 @@
         }
       ],
       "answer": "pct",
-      "explain": "Percent puts a cheap and an expensive coin on the same scale: 10% against 0.1%."
+      "explain": "Percent puts a cheap coin and an expensive coin on the same scale. A $1 rise is 10% for the $10 coin, but only 0.1% for the $1,000 coin."
     },
     {
       "kind": "card",
@@ -92,7 +92,7 @@
         }
       ],
       "answer": "25",
-      "explain": "(50 − 40) ÷ 40 × 100 = +25%."
+      "explain": "(50 − 40) ÷ 40 × 100 = +25%. You divide by the starting price of 40, so the rise of 10 is a quarter of where it began."
     },
     {
       "kind": "choice",
@@ -114,7 +114,7 @@
         }
       ],
       "answer": "no",
-      "explain": "Fair comparisons need the same start and end dates."
+      "explain": "A month gives a coin more time to move than a week does. A fair comparison needs the same start and end dates for both coins."
     },
     {
       "kind": "card",
@@ -154,7 +154,7 @@
         }
       ],
       "answer": "50",
-      "explain": "It's $100 below a $200 peak: half, so 50% below the peak."
+      "explain": "The coin is $100 below its $200 peak. $100 is half of $200, so it is 50% below the peak."
     },
     {
       "kind": "card",
@@ -179,7 +179,7 @@
       "id": "k5",
       "phase": "practise",
       "prompt": "Fill the gap.",
-      "explain": "$100 × 1.10 = $110.",
+      "explain": "$100 × 1.10 = $110. A 10% rise on $100 adds $10.",
       "text": "$100 that moved +10% (example) becomes ___.",
       "options": [
         "$110",
@@ -202,7 +202,7 @@
       "id": "q1",
       "phase": "practise",
       "prompt": "Put the percent change steps in order.",
-      "explain": "Percent change = (new - old) / old x 100.",
+      "explain": "Percent change = (new - old) / old x 100. First subtract to find the change, then divide by the old price, then multiply by 100 to turn it into a percent.",
       "items": [
         "Subtract: new - old",
         "Divide by the old price",
@@ -233,7 +233,7 @@
         }
       ],
       "answer": "minus25",
-      "explain": "(60 - 80) / 80 = -25%.",
+      "explain": "(60 - 80) / 80 = -25%. Price fell by 20, which is a quarter of the starting price of 80.",
       "chart": {
         "illustration": true,
         "candles": [
@@ -275,7 +275,7 @@
       "id": "q3",
       "phase": "practise",
       "prompt": "Fill the gap.",
-      "explain": "Down 50% leaves $50; up 50% of $50 adds $25.",
+      "explain": "Down 50% leaves $50. Up 50% of $50 adds only $25, so it ends at $75. A fall and a rise of the same percent don't cancel out.",
       "text": "An example $100 falls 50%, then rises 50%. It ends at ___.",
       "options": [
         "$75",
@@ -306,7 +306,7 @@
         }
       ],
       "answer": "past",
-      "explain": "Percent change compares the past. It's no forecast or recommendation."
+      "explain": "Percent change only compares what happened in the past. It is not a forecast or a recommendation, and it doesn't make A the better coin."
     },
     {
       "kind": "choice",

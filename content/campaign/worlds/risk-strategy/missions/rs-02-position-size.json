@@ -43,7 +43,7 @@
         }
       ],
       "answer": "300",
-      "explain": "Position size is the money you put into one idea."
+      "explain": "Position size is simply the money you put into one idea. Here you put in $300, so your position size is $300."
     },
     {
       "kind": "card",
@@ -83,7 +83,7 @@
         }
       ],
       "answer": "8",
-      "explain": "$800 × 0.01 = $8."
+      "explain": "1% of $800 is $800 × 0.01 = $8. So if this trade goes wrong, your plan is to lose no more than $8."
     },
     {
       "kind": "card",
@@ -132,7 +132,7 @@
         }
       ],
       "answer": "20",
-      "explain": "Measure from the peak: $100 ÷ $500 × 100 = 20%."
+      "explain": "Drawdown is always measured from the highest point. You fell $100 from a $500 peak, and $100 ÷ $500 × 100 = 20%, so you are 20% below your best."
     },
     {
       "kind": "card",
@@ -181,14 +181,14 @@
         }
       ],
       "answer": "10",
-      "explain": "($44 − $40) ÷ $40 × 100 = +10%."
+      "explain": "The move is ($44 − $40) ÷ $40 × 100 = +10%. The price rose by $4, which is one tenth of where it started."
     },
     {
       "kind": "fill",
       "id": "k5",
       "phase": "practise",
       "prompt": "Fill the gap.",
-      "explain": "$100 × (1 + 20%) = $120.",
+      "explain": "A 20% rise on $100 is $100 × (1 + 20%) = $120. You add 20% of the starting amount, which is $20.",
       "text": "After a +20% week (example), $100 becomes ___.",
       "options": [
         "$80",
@@ -211,7 +211,7 @@
       "id": "q1",
       "phase": "practise",
       "prompt": "Fill the gap.",
-      "explain": "1% of $500 is $500 × 0.01 = $5.",
+      "explain": "1% of $500 is $500 × 0.01 = $5. That small amount is the most you plan to lose on one idea, so one mistake can't hurt you much.",
       "text": "You have $500 and risk 1% per idea. Most you plan to lose: ___.",
       "options": [
         "$50",
@@ -242,7 +242,7 @@
         }
       ],
       "answer": "2",
-      "explain": "$40 ÷ $2,000 = 0.02, which is 2%."
+      "explain": "$40 ÷ $2,000 = 0.02, which is 2%. So only a small share of the account is at risk on this one idea."
     },
     {
       "kind": "choice",
@@ -264,14 +264,14 @@
         }
       ],
       "answer": "damage",
-      "explain": "Small shares keep each loss small, so you survive a losing run."
+      "explain": "When each loss is small, one mistake can't do much damage. That way you can survive a run of losing trades and keep playing."
     },
     {
       "kind": "match",
       "id": "q4",
       "phase": "practise",
       "prompt": "Match each pair.",
-      "explain": "At 2% you keep over 80%; at 20% only about 11%.",
+      "explain": "Ten losses at 2% each still leave you with over 80% of your money. Ten losses at 20% each leave only about 11%, which is very hard to come back from.",
       "pairs": [
         {
           "left": "Ten losses at 2% each",

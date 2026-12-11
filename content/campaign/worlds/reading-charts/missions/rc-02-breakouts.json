@@ -84,7 +84,7 @@
         }
       ],
       "answer": "close",
-      "explain": "A breakout is a close beyond the level: above resistance or below support."
+      "explain": "A breakout is when a candle closes beyond a level that held the range. That means a close above resistance or below support, not just a wick touching it."
     },
     {
       "kind": "card",
@@ -150,7 +150,7 @@
       "id": "k2",
       "phase": "practise",
       "prompt": "Fill the gap.",
-      "explain": "It touched outside but didn't leave, like Tomas in the rain: a fakeout.",
+      "explain": "Price poked past the level but fell straight back inside the range, like Tomas in the rain. Because it didn't stay out, that is a fakeout, not a breakout.",
       "text": "Price pokes past a level, then falls straight back inside the range. That's a ___.",
       "options": [
         "fakeout",
@@ -198,7 +198,7 @@
         }
       ],
       "answer": "close",
-      "explain": "The wick shows how far price reached; the close shows where it ended up."
+      "explain": "The wick shows how far price reached during the candle. The close shows where it ended up, so a close beyond the level is stronger evidence that it broke."
     },
     {
       "kind": "card",
@@ -319,7 +319,7 @@
         }
       ],
       "answer": "down",
-      "explain": "A full close below support is a breakdown: a breakout downwards."
+      "explain": "Support was at $50, and the candle closed fully below it at $47. A full close below support is a breakdown, which is a breakout downwards."
     },
     {
       "kind": "card",
@@ -359,7 +359,7 @@
         }
       ],
       "answer": "wait",
-      "explain": "Until the candle closes beyond the level, it's only a possible breakout."
+      "explain": "Price can still fall back before the candle ends. Until the candle closes beyond the level, it is only a possible breakout, so you wait for the close."
     },
     {
       "kind": "card",
@@ -415,7 +415,7 @@
         ]
       },
       "answer": 4,
-      "explain": "The fifth candle closed at 114; earlier ones closed below 110."
+      "explain": "The fifth candle closed at 114, above the 110 level. The earlier candles all closed below 110, so this is the first close above it."
     },
     {
       "kind": "choice",
@@ -437,7 +437,7 @@
         }
       ],
       "answer": "fakeout",
-      "explain": "It poked above 110 but closed back inside: a classic fakeout.",
+      "explain": "It poked up to 113, above resistance at 110, but closed back inside at 107. A wick past the level with a close back inside is a classic fakeout.",
       "chart": {
         "illustration": true,
         "candles": [
@@ -480,7 +480,7 @@
       "id": "q3",
       "phase": "practise",
       "prompt": "Fill the gap.",
-      "explain": "A close shows price held there; a wick alone was rejected.",
+      "explain": "A close above resistance shows price held there until the candle ended. A wick alone means price got there but was pushed back, so the close is stronger evidence.",
       "text": "Stronger breakout evidence: a full ___ above resistance.",
       "options": [
         "close",
@@ -496,7 +496,7 @@
       "id": "q4",
       "phase": "practise",
       "prompt": "Match each term to its meaning.",
-      "explain": "Breakouts close beyond a level; fakeouts fall back inside.",
+      "explain": "A breakout closes beyond a level, while a fakeout pokes past it and falls back inside. High volume means a lot of money changed hands.",
       "pairs": [
         {
           "left": "Breakout",

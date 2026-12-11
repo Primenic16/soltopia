@@ -43,7 +43,7 @@
         }
       ],
       "answer": "sink",
-      "explain": "Spreading means one bad result hurts only part of your money."
+      "explain": "When your money is spread across different things, one bad result only hurts part of it. That way a single failure can't sink everything."
     },
     {
       "kind": "card",
@@ -83,7 +83,7 @@
         }
       ],
       "answer": "mix",
-      "explain": "They do well on different days, so they move differently."
+      "explain": "Umbrellas sell on rainy days and ice cream sells on sunny days. Because they do well on different days, each one can balance the other."
     },
     {
       "kind": "card",
@@ -108,7 +108,7 @@
       "id": "k3",
       "phase": "practise",
       "prompt": "Match each pair.",
-      "explain": "Correlation is how closely two prices move together.",
+      "explain": "Correlation is how closely two prices move together. Highly correlated coins rise and fall on the same days, so holding both protects you less.",
       "pairs": [
         {
           "left": "Highly correlated",
@@ -162,7 +162,7 @@
         }
       ],
       "answer": "20",
-      "explain": "If everything falls together, spreading didn't help that day."
+      "explain": "If all five coins fall 20% together, you lose 20%, just as if you held one coin. Spreading only helps when things move differently."
     },
     {
       "kind": "card",
@@ -211,14 +211,14 @@
         }
       ],
       "answer": "sol",
-      "explain": "Ignore the sign: 5 is bigger than 3 and 2."
+      "explain": "To find the biggest move, ignore the plus or minus sign and compare the sizes. 5 is bigger than 3 and 2, so SOL moved the most."
     },
     {
       "kind": "fill",
       "id": "k6",
       "phase": "practise",
       "prompt": "Fill the gap.",
-      "explain": "Volume is the money traded in 24 hours, not the price.",
+      "explain": "Volume is how much money was traded in a coin over 24 hours, not its price. So the most traded coin has the highest volume.",
       "text": "The most traded coin has the highest ___.",
       "options": [
         "volume",
@@ -278,14 +278,14 @@
         }
       ],
       "answer": "spread",
-      "explain": "Spreading money means one bad result can't sink everything."
+      "explain": "Diversification means spreading your money across different things. That way one bad result can't sink everything."
     },
     {
       "kind": "match",
       "id": "q2",
       "phase": "practise",
       "prompt": "Match each pair.",
-      "explain": "Coins moving together act like one, so spreading helps less.",
+      "explain": "Coins that all move with Bitcoin behave almost like one single coin. So owning many of them helps less than you might think.",
       "pairs": [
         {
           "left": "10 coins that move with Bitcoin",
@@ -321,14 +321,14 @@
         }
       ],
       "answer": "together",
-      "explain": "Many coins follow Bitcoin, so they often fall at once."
+      "explain": "Many coins tend to follow Bitcoin. So on a bad day for the whole market, most of them often fall at the same time."
     },
     {
       "kind": "fill",
       "id": "q4",
       "phase": "practise",
       "prompt": "Fill the gap.",
-      "explain": "Spreading money lowers risk; nothing makes it disappear.",
+      "explain": "Spreading your money lowers risk because one bad result hurts only part of it. But nothing makes risk disappear completely.",
       "text": "Diversification ___ risk, but it never ___ it.",
       "options": [
         "reduces",

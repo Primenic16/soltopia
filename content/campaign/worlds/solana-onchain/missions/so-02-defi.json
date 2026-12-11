@@ -43,7 +43,7 @@
         }
       ],
       "answer": "nobank",
-      "explain": "DeFi swaps the bank clerk for code."
+      "explain": "DeFi lets people lend, borrow and swap with no bank in the middle. Code on the blockchain does the work a bank clerk would normally do."
     },
     {
       "kind": "choice",
@@ -65,7 +65,7 @@
         }
       ],
       "answer": "eth",
-      "explain": "DeFi began on Ethereum; Solana's DeFi apps came later."
+      "explain": "DeFi started on Ethereum. Solana's DeFi apps came later, building on the same idea of finance run by code."
     },
     {
       "kind": "card",
@@ -105,7 +105,7 @@
         }
       ],
       "answer": "exact",
-      "explain": "A smart contract follows its code exactly, mistakes included."
+      "explain": "A smart contract can't think or fix itself. It does exactly what its code says, so if the code has a mistake, the mistake happens too."
     },
     {
       "kind": "card",
@@ -145,7 +145,7 @@
         }
       ],
       "answer": "collateral",
-      "explain": "Collateral is the safety deposit you lock up to borrow."
+      "explain": "Ali's SOL is collateral. It is a safety deposit he locks up so he can borrow, and it protects the lender if he doesn't pay back."
     },
     {
       "kind": "card",
@@ -185,7 +185,7 @@
         }
       ],
       "answer": "50",
-      "explain": "LTV is loan ÷ collateral: $100 ÷ $200 = 50%."
+      "explain": "LTV means loan-to-value: the loan divided by the collateral. $100 ÷ $200 = 50%. So the loan is worth half of what was locked up."
     },
     {
       "kind": "card",
@@ -210,7 +210,7 @@
       "id": "k6",
       "phase": "practise",
       "prompt": "Checking the code.",
-      "explain": "An audit lowers the risk of bugs but never removes it.",
+      "explain": "An audit is when outside experts check a smart contract's code. It lowers the risk of bugs, but it never removes that risk completely.",
       "text": "An ___ is a check of a smart contract's code by outside experts.",
       "options": [
         "audit",
@@ -268,7 +268,7 @@
         }
       ],
       "answer": "threshold",
-      "explain": "Past the liquidation threshold, the smart contract sells collateral on its own."
+      "explain": "A lending app watches your LTV. When it crosses the liquidation threshold, the smart contract sells your collateral on its own, without asking you."
     },
     {
       "kind": "card",
@@ -282,7 +282,7 @@
       "id": "q1",
       "phase": "practise",
       "prompt": "Who runs DeFi?",
-      "explain": "DeFi swaps the bank for programs that follow their code.",
+      "explain": "A DeFi lending app is run by smart contracts on a blockchain. There is no bank manager or government in charge, just programs that follow their code.",
       "text": "A DeFi lending app is run by ___ on a blockchain.",
       "options": [
         "smart contracts",
@@ -298,7 +298,7 @@
       "id": "q2",
       "phase": "practise",
       "prompt": "A loan's collateral falls. Put it in order.",
-      "explain": "Collateral protects lenders: if it drops too far, it's sold to repay.",
+      "explain": "Collateral is there to protect lenders. If its price drops too far, the collateral is sold off, and that money repays the loan.",
       "items": [
         "Borrower locks up collateral",
         "Collateral's price falls too far",
@@ -330,7 +330,7 @@
         }
       ],
       "answer": "nobody",
-      "explain": "No bank stands behind DeFi, so bug losses usually aren't refunded."
+      "explain": "No bank stands behind DeFi apps. If a bug drains an app, the losses usually aren't refunded, so users like Ali often lose that money."
     },
     {
       "kind": "choice",
@@ -348,7 +348,7 @@
         }
       ],
       "answer": "no",
-      "explain": "Audits lower bug risk, but audited contracts have still been hacked."
+      "explain": "An audit lowers the risk of bugs, but it is not a guarantee. Audited contracts have still been hacked, so \"100% safe\" is never true."
     },
     {
       "kind": "choice",
@@ -370,7 +370,7 @@
         }
       ],
       "answer": "liq",
-      "explain": "That's liquidation: the smart contract sells collateral to repay the loan, with no phone call first."
+      "explain": "This is called liquidation. When Kim's SOL falls too far, the smart contract sells it to repay the loan. Nobody calls her first."
     },
     {
       "kind": "live",

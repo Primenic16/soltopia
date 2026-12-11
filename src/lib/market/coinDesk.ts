@@ -142,7 +142,7 @@ export function questionFor(shift: Shift, r: DeskCoinRow, fetchedAt: string): Qu
       return {
         kind: "choice", id: "coin-desk-band", phase: "conquer", prompt: `Rank #${r.market_cap_rank}. Is ${r.name} a high, mid or low cap coin?`,
         choices: (["high", "mid", "low"] as CapBand[]).map((b) => ({ id: b, label: BANDS[b].label })), answer: band,
-        explain: `#${r.market_cap_rank} and ${money(r.market_cap)}: ${BANDS[band].label.toLowerCase()}. On Soltopia, low caps are ranks 151 to 500.`,
+        explain: `${r.name} is number ${r.market_cap_rank}, worth about ${money(r.market_cap)}, so it counts as a ${band} cap coin. On Soltopia, high caps are ranks 1 to 20, mid caps 21 to 150, and low caps 151 to 500.`,
         table, data,
       } satisfies ChoiceStep;
     },
@@ -155,7 +155,7 @@ export function questionFor(shift: Shift, r: DeskCoinRow, fetchedAt: string): Qu
       return {
         kind: "choice", id: "coin-desk-ath", phase: "conquer", prompt: `How far below its all-time high is ${r.name} today?`,
         choices: labels.map((l, k) => ({ id: String(k), label: l })), answer: String(i),
-        explain: `${usd(r.current_price)} now vs a record of ${usd(r.ath!)}: ${fmtPct(a)}.`, table, data,
+        explain: `${r.name} is at ${usd(r.current_price)} today, while its record high was ${usd(r.ath!)}. That puts it ${fmtPct(a)} below its best price ever.`, table, data,
       } satisfies ChoiceStep;
     },
     () => {
@@ -163,7 +163,7 @@ export function questionFor(shift: Shift, r: DeskCoinRow, fetchedAt: string): Qu
       return {
         kind: "fill", id: "coin-desk-moves", phase: "conquer", prompt: `${r.name}: read the table.`, text: "Over 24 hours it's ___, and over 7 days it's ___.",
         options: ["up", "down"], answer: [h > 0 ? "up" : "down", w > 0 ? "up" : "down"],
-        explain: `24h ${fmtPct(h)}, 7 days ${fmtPct(w)}.`, table, data,
+        explain: `${r.name} changed ${fmtPct(h)} over 24 hours and ${fmtPct(w)} over 7 days. Reading both tells you more than one number alone.`, table, data,
       } satisfies FillStep;
     },
     () => {
@@ -174,7 +174,7 @@ export function questionFor(shift: Shift, r: DeskCoinRow, fetchedAt: string): Qu
       return {
         kind: "choice", id: "coin-desk-mcap", phase: "conquer", prompt: `${r.name}: price × coins out = market cap. Roughly how much is that?`,
         choices: [[0, 2, 1], [2, 0, 1], [1, 2, 0]][Math.floor(rnd() * 3)].map((k) => ({ id: String(k), label: opts[k] })), answer: "0",
-        explain: `${usd(r.current_price)} × ${count(r.circulating_supply)} ≈ ${money(v)}.`,
+        explain: `${usd(r.current_price)} × ${count(r.circulating_supply)} coins comes to about ${money(v)}. That total is the coin's market cap, its size in the market.`,
         table: { columns: [r.name, ""], rows: [{ cells: ["Price", usd(r.current_price)] }, { cells: ["Coins out", count(r.circulating_supply)] }], note: "Real numbers from CoinGecko." }, data,
       } satisfies ChoiceStep;
     },

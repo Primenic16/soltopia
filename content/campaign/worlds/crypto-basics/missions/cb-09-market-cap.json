@@ -50,7 +50,7 @@
         }
       ],
       "answer": "cap",
-      "explain": "CoinMarketCap and CoinGecko rank coins by market cap, not price."
+      "explain": "Sites like CoinMarketCap and CoinGecko rank coins by market cap, not price. Market cap shows the size of the whole coin, which price alone can't."
     },
     {
       "kind": "card",
@@ -90,7 +90,7 @@
         }
       ],
       "answer": "3b",
-      "explain": "Locked coins don't count: 5 billion − 2 billion = 3 billion."
+      "explain": "Locked coins can't be traded yet, so they don't count: 5 billion − 2 billion = 3 billion. That 3 billion is the circulating supply."
     },
     {
       "kind": "card",
@@ -130,7 +130,7 @@
         }
       ],
       "answer": "30m",
-      "explain": "The cap is the ceiling: 100 million − 70 million = 30 million."
+      "explain": "The cap is the ceiling: 100 million − 70 million = 30 million. So only 30 million more coins can ever be added."
     },
     {
       "kind": "card",
@@ -155,7 +155,7 @@
       "id": "k4",
       "phase": "practise",
       "prompt": "Fill the gap.",
-      "explain": "1 billion = 1,000 million.",
+      "explain": "1 billion = 1,000 million. It helps to know this, because market caps often jump between millions and billions.",
       "text": "1 billion is ___ million.",
       "options": [
         "1,000",
@@ -193,14 +193,14 @@
         }
       ],
       "answer": "x",
-      "explain": "Multiply one coin's price by how many are out."
+      "explain": "Market cap is one coin's price × the circulating supply. It tells you what all the coins that are out are worth together."
     },
     {
       "kind": "order",
       "id": "q2",
       "phase": "practise",
       "prompt": "Rank by market cap, biggest first.",
-      "explain": "Multiply price by coins: $100 billion, $50 billion, $1 billion, $500 million.",
+      "explain": "Multiply price by coins: $100 billion, $50 billion, $1 billion, then $500 million. The $1 coins rank highest because so many of them exist.",
       "items": [
         "$1 coin, 100 billion coins",
         "$1 coin, 50 billion coins",
@@ -228,14 +228,14 @@
         }
       ],
       "answer": "no",
-      "explain": "A tiny price times a huge supply can still be enormous."
+      "explain": "A tiny price times a huge supply can still add up to an enormous market cap. So a $0.001 coin isn't automatically small: check the supply."
     },
     {
       "kind": "match",
       "id": "q4",
       "phase": "practise",
       "prompt": "Match each term to its meaning.",
-      "explain": "Max supply is the ceiling; circulating is what's out today.",
+      "explain": "Price is what one coin costs. Circulating supply is what can be traded now, max supply is the most that will ever exist, and market cap is price × circulating supply.",
       "pairs": [
         {
           "left": "Price",

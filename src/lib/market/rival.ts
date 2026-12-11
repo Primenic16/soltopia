@@ -108,7 +108,7 @@ export function buildDailyRival(day: string, series: RivalSeries[], market?: Riv
             { id: "lower", label: "Lower: a bearish day" },
           ],
           answer: up ? "higher" : "lower",
-          explain: `${s.coinName} opened yesterday at $${fmtPrice(last.o)} and closed at $${fmtPrice(last.c)} (${fmtPct(pct(last.o, last.c))}).`,
+          explain: `${s.coinName} opened yesterday at $${fmtPrice(last.o)} and closed at $${fmtPrice(last.c)}, a change of ${fmtPct(pct(last.o, last.c))}. ${up ? "Closing above the open makes it a bullish (green) day." : "Closing below the open makes it a bearish (red) day."}`,
           data: src(s),
         } satisfies ChoiceStep,
       });
@@ -125,7 +125,7 @@ export function buildDailyRival(day: string, series: RivalSeries[], market?: Riv
           prompt: `${s.coinName}, last ${WEEK} days. Tap the day with the biggest range (high to low).`,
           chart: { candles: week, illustration: false },
           answer: w,
-          explain: `On ${dateOf(week[w].t - 1)} it swung from $${fmtPrice(week[w].l)} to $${fmtPrice(week[w].h)}, the widest day of the week.`,
+          explain: `On ${dateOf(week[w].t - 1)} it swung from $${fmtPrice(week[w].l)} to $${fmtPrice(week[w].h)}. That is the tallest candle of the week, from its lowest wick to its highest.`,
           data: src(s),
         } satisfies ChartPickStep,
       });
@@ -147,7 +147,7 @@ export function buildDailyRival(day: string, series: RivalSeries[], market?: Riv
             { id: "sideways", label: "Sideways: ended within 2% of the start" },
           ],
           answer: r.trend,
-          explain: `It was ${s.coinName}: ${fmtPct(r.changePct)} over the week. Our rule: 5% or more with the line pointing the same way is a trend; within 2% is sideways.`,
+          explain: `The coin was ${s.coinName}, and it changed ${fmtPct(r.changePct)} over the week. Our rule says a move of 5% or more, with the line pointing the same way, is a trend. Within 2% is sideways.`,
           data: src(s),
         } satisfies ChoiceStep,
       });
@@ -169,7 +169,7 @@ export function buildDailyRival(day: string, series: RivalSeries[], market?: Riv
             { id: "bearish", label: "More red days" },
           ],
           answer: bulls > bears ? "bullish" : "bearish",
-          explain: `${bulls} green days and ${bears} red days.`,
+          explain: `There were ${bulls} green days and ${bears} red days. ${bulls > bears ? "More green days means buyers won most of the week." : "More red days means sellers won most of the week."}`,
           data: src(s),
         } satisfies ChoiceStep,
       });
@@ -184,9 +184,9 @@ export function buildDailyRival(day: string, series: RivalSeries[], market?: Riv
       if (order[0].v === -Infinity || order[0].v - order[1].v < Math.abs(order[0].v) * 0.01) return;
       cands.push({ type, step: { kind: "chart-pick", id: `rival-${type}-${s.coin}`, phase: "conquer", prompt, chart: { candles: week, illustration: false }, answer: order[0].i, explain: explain(week[order[0].i]), data: src(s) } satisfies ChartPickStep });
     };
-    tap("high-close", `${s.coinName}, last ${WEEK} days. Tap the day that closed highest.`, (c) => c.c, (c) => `${dateOf(c.t - 1)} closed at $${fmtPrice(c.c)}, the highest close of the week.`);
-    tap("low-low", `${s.coinName}, last ${WEEK} days. Tap the day that dipped lowest.`, (c) => -c.l, (c) => `${dateOf(c.t - 1)} touched $${fmtPrice(c.l)}, the week's low.`);
-    tap("big-green", `${s.coinName}, last ${WEEK} days. Tap the biggest green (up) day.`, (c) => (c.c > c.o ? (c.c - c.o) / c.o : -Infinity), (c) => `${dateOf(c.t - 1)}: from $${fmtPrice(c.o)} to $${fmtPrice(c.c)}.`);
+    tap("high-close", `${s.coinName}, last ${WEEK} days. Tap the day that closed highest.`, (c) => c.c, (c) => `${dateOf(c.t - 1)} closed at $${fmtPrice(c.c)}, the highest close of the week. Look at where each candle's body ends, not at the wicks.`);
+    tap("low-low", `${s.coinName}, last ${WEEK} days. Tap the day that dipped lowest.`, (c) => -c.l, (c) => `On ${dateOf(c.t - 1)} the price touched $${fmtPrice(c.l)}, the lowest point of the week. The bottom of the lowest wick marks that low.`);
+    tap("big-green", `${s.coinName}, last ${WEEK} days. Tap the biggest green (up) day.`, (c) => (c.c > c.o ? (c.c - c.o) / c.o : -Infinity), (c) => `On ${dateOf(c.t - 1)} the price rose from $${fmtPrice(c.o)} to $${fmtPrice(c.c)}. That makes it the biggest green body of the week.`);
   }
 
   // 5. Cross-coin questions
@@ -206,7 +206,7 @@ export function buildDailyRival(day: string, series: RivalSeries[], market?: Riv
           prompt: `Over the last ${WEEK} days, which of these did best (gained the most, or lost the least)?`,
           choices,
           answer: weekMove[0].s.coin,
-          explain: weekMove.map((x) => `${x.s.coinName} ${fmtPct(x.m)}`).join(" · ") + ".",
+          explain: `${weekMove[0].s.coinName} did best this week. ` + weekMove.map((x) => `${x.s.coinName} changed ${fmtPct(x.m)}`).join(", ") + ". Doing best can also mean losing the least.",
           table: { columns: ["Coin", "7 days ago (open)", "Last close"], rows: daily.map((s) => ({ cells: [s.coinName, `$${fmtPrice(s.days[s.days.length - WEEK].o)}`, `$${fmtPrice(s.days[s.days.length - 1].c)}`] })), note: "Daily candles from CoinGecko. Work out each change." },
           data: multi,
         } satisfies ChoiceStep,
@@ -226,7 +226,7 @@ export function buildDailyRival(day: string, series: RivalSeries[], market?: Riv
           prompt: "Yesterday (UTC), which of these had the biggest move, up or down?",
           choices: yMove.map((x) => ({ id: x.s.coin, label: x.s.coinName })),
           answer: yMove[0].s.coin,
-          explain: yMove.map((x) => `${x.s.coinName} ${fmtPct(x.m)}`).join(" · ") + ".",
+          explain: `${yMove[0].s.coinName} had the biggest move yesterday. ` + yMove.map((x) => `${x.s.coinName} changed ${fmtPct(x.m)}`).join(", ") + ". We compare the size of the move, up or down.",
           table: { columns: ["Coin", "Yesterday's open", "Yesterday's close"], rows: yMove.map((x) => ({ cells: [x.s.coinName, `$${fmtPrice(x.s.days[x.s.days.length - 1].o)}`, `$${fmtPrice(x.s.days[x.s.days.length - 1].c)}`] })), note: "UTC day, CoinGecko." },
           data: multi,
         } satisfies ChoiceStep,

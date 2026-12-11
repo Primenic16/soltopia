@@ -50,7 +50,7 @@
         }
       ],
       "answer": "joke",
-      "explain": "Most memecoins have nothing behind them but the joke."
+      "explain": "Most memecoins are built on a joke or a trend. There is no product, company or guarantee behind them, only the attention they get."
     },
     {
       "kind": "choice",
@@ -72,7 +72,7 @@
         }
       ],
       "answer": "doge",
-      "explain": "Dogecoin started as a joke in December 2013."
+      "explain": "Dogecoin started as a joke in December 2013. It is one of the first and best-known memecoins."
     },
     {
       "kind": "card",
@@ -112,7 +112,7 @@
         }
       ],
       "answer": "move",
-      "explain": "Hype cuts both ways: one post can move a memecoin fast."
+      "explain": "Memecoin prices run on hype, and hype cuts both ways. One famous post can move the price a lot in minutes, up or down."
     },
     {
       "kind": "card",
@@ -152,7 +152,7 @@
         }
       ],
       "answer": "liquidity",
-      "explain": "With the pool emptied, holders have nothing left to swap into."
+      "explain": "In a rug pull, the creators take the liquidity out of the coin's DEX pool. With the pool emptied, holders have nothing left to swap their tokens into."
     },
     {
       "kind": "card",
@@ -192,7 +192,7 @@
         }
       ],
       "answer": "75",
-      "explain": "It lost $1.50 of $2, which is 75%."
+      "explain": "The coin fell from $2 to 50 cents, so it lost $1.50. $1.50 ÷ $2 = 75%. This means it is now worth only a quarter of its peak."
     },
     {
       "kind": "card",
@@ -232,7 +232,7 @@
         }
       ],
       "answer": "b",
-      "explain": "Compare the size of the move, up or down: 30% beats 20%."
+      "explain": "To compare swings, look at the size of the move, whether up or down. Coin B moved 30% and coin A moved 20%, so coin B had the bigger swing."
     },
     {
       "kind": "card",
@@ -246,7 +246,7 @@
       "id": "q1",
       "phase": "practise",
       "prompt": "Match the memecoin facts.",
-      "explain": "Memecoins run on attention, and most fade to near zero.",
+      "explain": "A memecoin is a token based on a joke or trend, and its price is driven by attention and hype. When the attention fades, most lose almost all their value.",
       "pairs": [
         {
           "left": "Memecoin",
@@ -267,7 +267,7 @@
       "id": "q2",
       "phase": "practise",
       "prompt": "A rug pull. Put it in order.",
-      "explain": "Pulling liquidity crashes the price and strands holders.",
+      "explain": "First the creators pull the pool's liquidity. Then the price collapses, and holders can't sell because there is nothing left to swap into.",
       "items": [
         "Creators pull the pool's liquidity",
         "The price collapses",
@@ -294,7 +294,7 @@
         }
       ],
       "answer": "zero",
-      "explain": "Nothing is sure, and memecoins are among the riskiest tokens."
+      "explain": "Nothing in crypto is sure, and memecoins are among the riskiest tokens. Most of them lose almost all their value."
     },
     {
       "kind": "choice",
@@ -316,7 +316,7 @@
         }
       ],
       "answer": "quiet",
-      "explain": "Only success stories get told, so winning looks more common."
+      "explain": "People who lose often go quiet, while winners share their stories. So you mostly hear about winners, and winning looks more common than it really is."
     },
     {
       "kind": "choice",

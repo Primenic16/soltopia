@@ -61,7 +61,7 @@
         }
       ],
       "answer": "rice",
-      "explain": "Japanese rice traders tracked prices in the 1700s; candlesticks trace back to them."
+      "explain": "Candlesticks trace back to Japanese rice traders, who tracked prices in the 1700s. So they are much older than Bitcoin or any computer program."
     },
     {
       "kind": "card",
@@ -101,7 +101,7 @@
         }
       ],
       "answer": "past",
-      "explain": "Technical analysis reads the past on a chart; studying the project itself is fundamental analysis."
+      "explain": "Technical analysis reads past prices and volume on a chart. Studying the project itself, like its team and what it's used for, is called fundamental analysis."
     },
     {
       "kind": "card",
@@ -167,7 +167,7 @@
       "id": "k3",
       "phase": "practise",
       "prompt": "Fill the gap.",
-      "explain": "Falls stopping at a floor, where buyers stepped in, mark support.",
+      "explain": "When falls keep stopping at the same price, buyers have stepped in there like a floor. That floor is called support.",
       "text": "A price where falls kept stopping is called ___.",
       "options": [
         "support",
@@ -215,7 +215,7 @@
         }
       ],
       "answer": "orders",
-      "explain": "Orders waiting near old highs and lows are why price often reacts there; often, not always."
+      "explain": "Many traders leave orders waiting near old highs and lows. That is why price often reacts there, though not always."
     },
     {
       "kind": "card",
@@ -255,7 +255,7 @@
         }
       ],
       "answer": "both",
-      "explain": "More tests mean more people watch it, but each test can also wear it down."
+      "explain": "The more times a level is tested, the more people watch it. But each test can also wear it down, so it can still give way."
     },
     {
       "kind": "card",
@@ -336,7 +336,7 @@
         }
       ],
       "answer": "retest",
-      "explain": "Price came back to touch the broken level from its new side: a retest."
+      "explain": "After breaking $110, price came back down to touch it from above. A return to a level that just broke is called a retest."
     },
     {
       "kind": "card",
@@ -376,7 +376,7 @@
         }
       ],
       "answer": "high",
-      "explain": "The top of the tallest upper wick, the highest high, marks resistance."
+      "explain": "Resistance is where rises stopped before. In the recent range, that is the top of the tallest upper wick, the highest high."
     },
     {
       "kind": "card",
@@ -401,7 +401,7 @@
       "id": "k8",
       "phase": "practise",
       "prompt": "Fill the gap.",
-      "explain": "(45 − 40) ÷ (50 − 40) × 100 = 50%, right in the middle.",
+      "explain": "(45 − 40) ÷ (50 − 40) × 100 = 50%. This means the close sits right in the middle of the range, halfway between the low and the high.",
       "text": "Low $40, high $50, last close $45 (example). The close sits ___ of the way up the range.",
       "options": [
         "50%",
@@ -439,7 +439,7 @@
         }
       ],
       "answer": "resistance",
-      "explain": "Rises kept stopping near 110: a ceiling, so resistance.",
+      "explain": "Price rose to about 110 and turned down three times. A price where rises keep stopping acts like a ceiling, so 110 is resistance.",
       "chart": {
         "illustration": true,
         "candles": [
@@ -493,7 +493,7 @@
       "id": "q2",
       "phase": "practise",
       "prompt": "Match each term to its meaning.",
-      "explain": "Support is a past floor, resistance a past ceiling.",
+      "explain": "Support is a past floor, where falls stopped before. Resistance is a past ceiling, where rises stopped before. A level touched many times gets more attention.",
       "pairs": [
         {
           "left": "Support",
@@ -529,14 +529,14 @@
         }
       ],
       "answer": "nothing",
-      "explain": "Levels show past reactions, and every test can wear them down."
+      "explain": "Support holding three times only shows how price reacted in the past. Levels can break, and every test can wear them down, so nothing is guaranteed."
     },
     {
       "kind": "fill",
       "id": "q4",
       "phase": "practise",
       "prompt": "Fill the gap.",
-      "explain": "Roles can flip: an old ceiling can act as a new floor.",
+      "explain": "Roles can flip once a level breaks. An old ceiling that price has climbed above can sometimes act as a new floor, so resistance can become support.",
       "text": "Price breaks above resistance. That old ceiling can sometimes become new ___.",
       "options": [
         "support",

@@ -43,7 +43,7 @@
         }
       ],
       "answer": "dm",
-      "explain": "Real support never messages you first or asks for your seed phrase."
+      "explain": "Real support never messages you first, and it never asks for your seed phrase. A message like that is a scammer pretending to help."
     },
     {
       "kind": "card",
@@ -83,7 +83,7 @@
         }
       ],
       "answer": "drain",
-      "explain": "Connecting shares your address; a wide approval lets a drainer take your tokens."
+      "explain": "Connecting a wallet only shares your address. But a wide approval gives a site permission to move your tokens, and a drainer uses that to empty them."
     },
     {
       "kind": "card",
@@ -123,7 +123,7 @@
         }
       ],
       "answer": "symbol",
-      "explain": "Tickers are short symbols, and anyone can copy one."
+      "explain": "A ticker is a coin's short symbol, like SOL. Tickers are easy to copy, so anyone can make a token with the same one."
     },
     {
       "kind": "card",
@@ -163,7 +163,7 @@
         }
       ],
       "answer": "rising",
-      "explain": "Pumping means a fast price rise; scammers add urgency and a link."
+      "explain": "Pumping means the price is rising fast. Scammers use that word with urgency and a link, hoping you rush in without checking."
     },
     {
       "kind": "card",
@@ -177,7 +177,7 @@
       "id": "q1",
       "phase": "practise",
       "prompt": "Match each red flag to the scam.",
-      "explain": "Each is a classic trick: phishing, fake support, fake giveaway, bad approval.",
+      "explain": "Each red flag matches a classic trick. Support that messages first is fake support, an extra letter is phishing, send-to-get-more is a fake giveaway, and an unknown signing request is a bad approval.",
       "pairs": [
         {
           "left": "\"Support\" messages you first",
@@ -217,14 +217,14 @@
         }
       ],
       "answer": "leave",
-      "explain": "A tiny address change means phishing. Bookmarks take you to the real site."
+      "explain": "A tiny change in the site address is a sign of phishing. Close the look-alike site and use your bookmark, which always takes you to the real one."
     },
     {
       "kind": "fill",
       "id": "q3",
       "phase": "practise",
       "prompt": "Fill the gap.",
-      "explain": "Giveaways that ask you to send first always keep the money.",
+      "explain": "Giveaways that ask you to send first always keep what you send. Nobody sends back double, so the money is simply gone.",
       "text": "Giveaways that ask you to send first always ___ what you send.",
       "options": [
         "keep",
@@ -251,7 +251,7 @@
         }
       ],
       "answer": "close",
-      "explain": "A bad approval can drain your tokens. Only sign on sites you trust."
+      "explain": "Don't sign, and close the site. A bad approval can drain your tokens, so only sign on sites you trust and opened yourself."
     },
     {
       "kind": "choice",
@@ -273,7 +273,7 @@
         }
       ],
       "answer": "copy",
-      "explain": "Tickers are easy to copy. Only the token address proves which token is real."
+      "explain": "Tickers are easy to copy, so the same ticker can belong to a different token. Only the token address proves which one is real, and here it does not match."
     },
     {
       "kind": "live",

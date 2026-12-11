@@ -27,7 +27,7 @@ function mover(rows: DeskRow[], fetchedAt: string): Story | null {
     prompt: "Tap the coin with the biggest 24-hour move, up or down.",
     bars: ok.map((r) => ({ label: r.name, value: r.price_change_percentage_24h!, display: fmtPct(r.price_change_percentage_24h!) })),
     answer: ok.indexOf(by[0]),
-    explain: `${by[0].name} moved ${fmtPct(by[0].price_change_percentage_24h!)}: the biggest swing on the board. A big move isn't a signal to buy or sell.`,
+    explain: `${by[0].name} moved ${fmtPct(by[0].price_change_percentage_24h!)}, the biggest swing on the board today. A big move tells you the coin is volatile. It is not a signal to buy or sell.`,
     data: src(ok, fetchedAt),
   };
   return { story: "mover", note: "My board is busy today. One coin swung harder than the rest. Can you spot it?", lesson: "Ali taught you volatility: how far a price swings. Size counts, up or down.", question: q };
@@ -44,7 +44,7 @@ function updown(rows: DeskRow[], fetchedAt: string): Story | null {
     prompt: "How many of these coins are up over the last 24 hours?",
     choices: [...opts].sort((a, b) => a - b).map((n) => ({ id: String(n), label: `${n} of ${ok.length}` })),
     answer: String(up),
-    explain: `${up} up, ${ok.length - up} down. A plus sign means higher than 24 hours ago.`,
+    explain: `${up} coins are up and ${ok.length - up} are down. A plus sign means the price is higher than it was 24 hours ago.`,
     table: { columns: ["Coin", "24h change"], rows: ok.map((r) => ({ cells: [r.name, fmtPct(r.price_change_percentage_24h!)] })), note: "CoinGecko, last 24 hours." },
     data: src(ok, fetchedAt),
   };
@@ -64,7 +64,7 @@ function peg(rows: DeskRow[], fetchedAt: string, rnd: () => number): Story | nul
     prompt: `${c.name} is at ${px}. Is it holding its $1 peg?`,
     choices: [{ id: "yes", label: "Yes: within a cent of $1" }, { id: "no", label: "No: a cent or more away" }],
     answer: holding ? "yes" : "no",
-    explain: holding ? `${px} is within a cent of $1: holding its peg.` : `${px} is ${cents.toFixed(1)} cents from $1: off its peg today.`,
+    explain: holding ? `At ${px}, it is within a cent of $1, so it is holding its peg. That is exactly what a stablecoin is built to do.` : `At ${px}, it is ${cents.toFixed(1)} cents away from $1, so it is off its peg today. For a stablecoin, that gap is worth keeping an eye on.`,
     data: src([c], fetchedAt),
   };
   return { story: "peg", note: `Stablecoins should sit at $1. Let's check ${c.name} today.`, lesson: "Ellie taught you stablecoins: tokens built to stay at $1.", question: q };
@@ -80,7 +80,7 @@ function volume(rows: DeskRow[], fetchedAt: string): Story | null {
     prompt: "Tap the coin with the most money traded in 24 hours.",
     bars: ok.map((r) => ({ label: r.name, value: r.total_volume, display: bn(r.total_volume) })),
     answer: ok.indexOf(by[0]),
-    explain: `${by[0].name}: about ${bn(by[0].total_volume)} traded. The most traded isn't always the highest price.`,
+    explain: `${by[0].name} had about ${bn(by[0].total_volume)} traded in 24 hours, the most of these. The most traded coin isn't always the one with the highest price.`,
     data: src(ok, fetchedAt),
   };
   return { story: "volume", note: "Price isn't everything. Where did the most money change hands today?", lesson: "Ali taught you volume: the money traded, not the price.", question: q };

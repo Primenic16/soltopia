@@ -52,7 +52,7 @@
         }
       ],
       "answer": "docs",
-      "explain": "They chained time-stamped documents so nobody could fake a date: an early blockchain idea."
+      "explain": "Haber and Stornetta chained time-stamped documents together so nobody could fake a date. It was an early version of the blockchain idea."
     },
     {
       "kind": "card",
@@ -101,14 +101,14 @@
         }
       ],
       "answer": "fingerprint",
-      "explain": "A hash is a short code made from data, like a fingerprint."
+      "explain": "A hash is a short code made from a piece of data, like a fingerprint. The same data always gives the same hash, so it identifies that data."
     },
     {
       "kind": "fill",
       "id": "k3",
       "phase": "practise",
       "prompt": "Fill the gap.",
-      "explain": "Even one changed letter gives a totally different hash.",
+      "explain": "Change even one letter and the hash comes out totally different. That is why a hash shows at once if anything in a block has been touched.",
       "text": "Change one letter in a block and its hash changes ___.",
       "options": [
         "completely",
@@ -166,7 +166,7 @@
         }
       ],
       "answer": "block",
-      "explain": "A transaction only counts once its block is added and every copy updates."
+      "explain": "Pressing send isn't enough. A transaction only counts as confirmed once its block is added to the chain and every copy updates."
     },
     {
       "kind": "card",
@@ -191,7 +191,7 @@
       "id": "k5",
       "phase": "practise",
       "prompt": "Fill the gap.",
-      "explain": "An address receives crypto, a bit like an account number, and it's public.",
+      "explain": "An address is where you receive crypto, a bit like an account number. It's public, so you can share it with anyone who wants to pay you.",
       "text": "An address is a bit like an account ___.",
       "options": [
         "number",
@@ -214,7 +214,7 @@
       "id": "q1",
       "phase": "practise",
       "prompt": "Fill the gap.",
-      "explain": "A block bundles recent payments, like a page in a book.",
+      "explain": "A block bundles a group of recent payments, like a page in a book. The blockchain is the whole book, with each new page linked to the one before.",
       "text": "A block is a group of ___, like a page.",
       "options": [
         "payments",
@@ -230,7 +230,7 @@
       "id": "q2",
       "phase": "practise",
       "prompt": "Someone edits an old block. Put what happens in order.",
-      "explain": "Change one block and the chain breaks on every honest copy.",
+      "explain": "Changing an old block changes its fingerprint, so the links after it break. Every honest copy still shows the real record, so they all disagree with the edit.",
       "items": [
         "An old block is changed",
         "The links after it break",
@@ -261,7 +261,7 @@
         }
       ],
       "answer": "many",
-      "explain": "Many copies make the record hard to fake."
+      "explain": "Thousands of computers keep a copy of a public blockchain. With so many copies, the record is very hard to fake."
     },
     {
       "kind": "choice",
@@ -279,7 +279,7 @@
         }
       ],
       "answer": "yes",
-      "explain": "Payments and addresses are public. Names are not shown."
+      "explain": "Payments and addresses on a public blockchain are open for anyone to see. Names are not shown, but the records themselves are not secret."
     },
     {
       "kind": "choice",

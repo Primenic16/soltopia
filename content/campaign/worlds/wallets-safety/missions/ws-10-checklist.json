@@ -52,7 +52,7 @@
         }
       ],
       "answer": "never",
-      "explain": "Never type your seed phrase or private key into a site, chat or form."
+      "explain": "Never type your seed phrase or private key into a site, chat or form, even if it looks official. Anyone who gets it can empty your wallet."
     },
     {
       "kind": "card",
@@ -92,7 +92,7 @@
         }
       ],
       "answer": "nothing",
-      "explain": "Screenshots are easy to fake, so they prove nothing."
+      "explain": "Profit screenshots prove nothing, because they are easy to fake. They do not show that an offer is safe or that you will earn the same."
     },
     {
       "kind": "choice",
@@ -114,7 +114,7 @@
         }
       ],
       "answer": "address",
-      "explain": "Names and tickers are easy to copy; the token address isn't."
+      "explain": "Names and tickers are easy to copy, but the token address isn't. Check it on the official site or CoinGecko to know which token is real."
     },
     {
       "kind": "card",
@@ -163,7 +163,7 @@
         }
       ],
       "answer": "code",
-      "explain": "Two-factor authentication needs your password plus a one-time code."
+      "explain": "Two-factor authentication, or 2FA, needs your password plus a one-time code. So a thief who only knows your password still cannot log in."
     },
     {
       "kind": "choice",
@@ -185,7 +185,7 @@
         }
       ],
       "answer": "sim",
-      "explain": "In a SIM swap, scammers move your number, so texted codes go to them."
+      "explain": "In a SIM swap, scammers move your phone number to their own SIM. Then your texted codes go to them, which is why app codes are safer."
     },
     {
       "kind": "card",
@@ -199,7 +199,7 @@
       "id": "q1",
       "phase": "practise",
       "prompt": "Match each to the checklist rule.",
-      "explain": "Check address and network, know who holds keys, and walk from guarantees.",
+      "explain": "Before every send, check the address start, end and network. On an exchange, the company holds the keys. And guaranteed returns are always a red flag.",
       "pairs": [
         {
           "left": "Before every send",
@@ -220,7 +220,7 @@
       "id": "q2",
       "phase": "practise",
       "prompt": "Fill the gap.",
-      "explain": "Offline storage keeps it away from hackers and leaks.",
+      "explain": "Keep your seed phrase written down and stored offline. That keeps it away from hackers and from leaks in email or chat.",
       "text": "Keep your seed phrase written down and stored ___.",
       "options": [
         "offline",
@@ -251,7 +251,7 @@
         }
       ],
       "answer": "walk",
-      "explain": "Guaranteed returns are a red flag, and screenshots are easy to fake."
+      "explain": "Walk away. Guaranteed returns are a red flag, and screenshots sent as proof are easy to fake, so even a small test send is a risk."
     },
     {
       "kind": "choice",
@@ -273,7 +273,7 @@
         }
       ],
       "answer": "sol",
-      "explain": "Solana fees are paid in SOL, even when you send USDC."
+      "explain": "Your wallet needs a little SOL, because Solana fees are paid in SOL, even when you send USDC. Without it, the send can't go through."
     },
     {
       "kind": "choice",

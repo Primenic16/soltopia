@@ -54,7 +54,7 @@
         }
       ],
       "answer": "tie",
-      "explain": "A doji is a tug-of-war that ended about where it started."
+      "explain": "A doji's open and close are almost equal, like a tug-of-war that ended about where it started. Neither side won the slot, so it shows indecision."
     },
     {
       "kind": "card",
@@ -117,7 +117,7 @@
         }
       ],
       "answer": "lower",
-      "explain": "The long lower wick, at least twice the body, is what makes a hammer."
+      "explain": "A hammer has a small body near the top and a long lower wick, at least twice the size of the body. That long lower wick is what makes it a hammer."
     },
     {
       "kind": "card",
@@ -157,7 +157,7 @@
         }
       ],
       "answer": "rejected",
-      "explain": "It records a rise that sellers pushed back that time, not the next move."
+      "explain": "A shooting star records buyers pushing price up, then sellers pushing it back down that time. It describes what happened in that candle, not the next move."
     },
     {
       "kind": "card",
@@ -205,7 +205,7 @@
       "id": "k4",
       "phase": "practise",
       "prompt": "Fill the gap.",
-      "explain": "Engulfing means swallowing: the green body covers the whole red body.",
+      "explain": "Engulfing means swallowing. In a bullish engulfing, the green body is big enough to cover the whole red body before it.",
       "text": "In a bullish engulfing, the green body fully ___ the red body before it.",
       "options": [
         "covers",
@@ -286,7 +286,7 @@
         }
       ],
       "answer": "no",
-      "explain": "The right place makes it worth noticing, but a pattern only describes one or two candles."
+      "explain": "A hammer at a known level after a clear fall is worth noticing. But a pattern only describes one or two candles, so it is never a reason to act on its own."
     },
     {
       "kind": "choice",
@@ -308,7 +308,7 @@
         }
       ],
       "answer": "bear",
-      "explain": "Buyers led one slot, then sellers took over: a bearish engulfing."
+      "explain": "Buyers led the first slot, then sellers took over in the next one. A red body that covers the whole green body before it is a bearish engulfing."
     },
     {
       "kind": "card",
@@ -357,7 +357,7 @@
         }
       ],
       "answer": "ohlc",
-      "explain": "Open, close, high, low and bullish or bearish are certain; pattern names are judgement calls."
+      "explain": "Every candle has a known open, close, high and low, and you can see if it is bullish or bearish. Pattern names are judgement calls, and nobody knows where price goes next."
     },
     {
       "kind": "card",
@@ -401,7 +401,7 @@
         ]
       },
       "answer": 1,
-      "explain": "The second candle opened at 105, closed at 105.2: almost no body."
+      "explain": "The second candle opened at 105 and closed at 105.2, so it has almost no body. When the open and close are almost equal, the candle is a doji."
     },
     {
       "kind": "chart-pick",
@@ -444,7 +444,7 @@
         ]
       },
       "answer": 4,
-      "explain": "The last candle: tiny body on top, long lower wick."
+      "explain": "The last candle has a tiny body on top and a long lower wick. That shape, after price has been falling, is a hammer."
     },
     {
       "kind": "choice",
@@ -466,7 +466,7 @@
         }
       ],
       "answer": "engulfing",
-      "explain": "The bullish body (101 to 108) covers the bearish body (106 to 102).",
+      "explain": "The bullish body runs from 101 to 108, and the bearish body before it runs from 106 to 102. The green body covers the whole red one, so this is a bullish engulfing.",
       "chart": {
         "illustration": true,
         "candles": [
@@ -503,7 +503,7 @@
       "id": "q4",
       "phase": "practise",
       "prompt": "Fill the gap.",
-      "explain": "Patterns mean more at key levels after a clear move.",
+      "explain": "Patterns mean more when they appear at key levels after a clear move. A hammer far from any level counts for little, because it has no context.",
       "text": "A hammer far from any level counts for ___. Patterns need context.",
       "options": [
         "little",

@@ -52,7 +52,7 @@
         }
       ],
       "answer": "nothing",
-      "explain": "It's pretend money on real prices, so mistakes are free."
+      "explain": "Paper trading uses pretend money on real prices. No real money moves, so a mistake costs you nothing."
     },
     {
       "kind": "card",
@@ -92,7 +92,7 @@
         }
       ],
       "answer": "practice",
-      "explain": "Real money brings fear, and fear changes decisions."
+      "explain": "A good pretend week is practice, not proof. Real money brings real fear, and fear can change your decisions."
     },
     {
       "kind": "card",
@@ -132,7 +132,7 @@
         }
       ],
       "answer": "all",
-      "explain": "Writing it all down shows repeats that memory forgets."
+      "explain": "A journal entry records why you entered, your stop, the result and how you felt. Writing it all down shows repeated patterns that memory forgets."
     },
     {
       "kind": "card",
@@ -157,7 +157,7 @@
       "id": "k4",
       "phase": "practise",
       "prompt": "Fill the gap.",
-      "explain": "6 ÷ 20 × 100 = 30%.",
+      "explain": "Win rate = wins ÷ trades × 100, so 6 ÷ 20 × 100 = 30%. That means 3 trades in every 10 were winners.",
       "text": "6 winning trades out of 20 (example) is a ___ win rate.",
       "options": [
         "6%",
@@ -206,7 +206,7 @@
         }
       ],
       "answer": "40",
-      "explain": "$1 × 40 trades = $40."
+      "explain": "Fees add up: $1 × 40 trades = $40. You subtract that from your practice results to see a more honest number."
     },
     {
       "kind": "card",
@@ -235,14 +235,14 @@
         }
       ],
       "answer": "pretend",
-      "explain": "Real prices, pretend money, so nothing is lost."
+      "explain": "Paper trading means pretend money on real prices. You practise on the real market, but nothing is lost when you make a mistake."
     },
     {
       "kind": "fill",
       "id": "q2",
       "phase": "practise",
       "prompt": "Fill the gap.",
-      "explain": "Without real fear or fees, practice looks easier than reality.",
+      "explain": "Paper results can look better than real ones. There is no real fear, and fees are easy to forget, so practice seems easier than reality.",
       "text": "Paper results can look better: no real ___, and fees get forgotten.",
       "options": [
         "fear",
@@ -258,7 +258,7 @@
       "id": "q3",
       "phase": "practise",
       "prompt": "Match each pair.",
-      "explain": "A journal records reasons, plans and feelings, losses included.",
+      "explain": "A journal records your reasons, your plan and your feelings, losses included. Reviewing it is how you spot mistakes you keep repeating.",
       "pairs": [
         {
           "left": "Paper trading",
@@ -294,7 +294,7 @@
         }
       ],
       "answer": "habit",
-      "explain": "Spotting a repeated mistake is what a journal is for."
+      "explain": "Ignoring your stop five times is a pattern, not bad luck. Spotting a repeated habit like this so you can fix it is exactly what a journal is for."
     },
     {
       "kind": "choice",
@@ -316,7 +316,7 @@
         }
       ],
       "answer": "honest",
-      "explain": "Paper skips fees and fear, and doubling after a loss is revenge trading: a habit to fix."
+      "explain": "Paper trading skips fees and real fear, so real results would likely be worse. Doubling a trade after a loss is revenge trading, which is a habit to fix."
     }
   ]
 }

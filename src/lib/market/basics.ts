@@ -65,7 +65,7 @@ export function buildCoinRanking(all: BasicsRow[], fetchedAt: string): QuestionS
       prompt: `1 BTC = ${usd(btc.current_price)}. So 0.01 BTC = ?`,
       choices,
       answer,
-      explain: "Crypto splits into tiny pieces, like cents in a dollar.",
+      explain: "You don't need to buy a whole coin. Crypto splits into tiny pieces, just like a dollar splits into cents.",
       data: one(btc, fetchedAt),
     } satisfies ChoiceStep);
   }
@@ -82,7 +82,7 @@ export function buildCoinRanking(all: BasicsRow[], fetchedAt: string): QuestionS
         prompt: "Biggest market cap first.",
         items: byCap.map((r) => r.name),
         ends: ["Biggest", "Smallest"],
-        explain: `${byCap.map((r) => `${r.name} ${big(r.market_cap)}`).join(" · ")}. Market cap = price × coins.`,
+        explain: `From biggest to smallest: ${byCap.map((r) => `${r.name} (${big(r.market_cap)})`).join(", ")}. Market cap is the price of one coin multiplied by all the coins out there.`,
         visual: { type: "bars", bars: chains.map((r) => ({ label: r.name, value: r.market_cap, display: big(r.market_cap) })), note: "Market cap" },
         data: src(chains, fetchedAt),
       } satisfies OrderStep);
@@ -106,7 +106,7 @@ export function buildCoinRanking(all: BasicsRow[], fetchedAt: string): QuestionS
           { id: stable.id, label: stable.name },
         ],
         answer: bigger.id,
-        explain: `${sol.name} ${big(sol.market_cap)} · ${stable.name} ${big(stable.market_cap)}. ${bigger === stable ? "Cheap coin, huge size." : "Price alone doesn't tell you size."}`,
+        explain: `${sol.name} is worth ${big(sol.market_cap)} and ${stable.name} is worth ${big(stable.market_cap)}. ${bigger === stable ? "A coin with a cheap price can still be huge, because there are so many of them." : "Price alone doesn't tell you how big a coin is."}`,
         table: { columns: ["Coin", "Price", "Coins in circulation"], rows: [sol, stable].map((r) => ({ cells: [r.name, usd(r.current_price), r.circulating_supply ? count(r.circulating_supply) : "not listed"] })), note: "Market cap = price × coins in circulation." } satisfies DataTable,
         data: src([sol, stable], fetchedAt),
       } satisfies ChoiceStep);
@@ -140,7 +140,7 @@ export function buildSupplyCheck(all: BasicsRow[], fetchedAt: string): QuestionS
         prompt: `Only ${count(btc.max_supply)} BTC, ever. How much is out?`,
         choices: buckets.map(({ id, label }) => ({ id, label })),
         answer: hit.id,
-        explain: `${share.toFixed(1)}% is out. The rest arrives slower and slower.`,
+        explain: `${share.toFixed(1)}% of all the Bitcoin that will ever exist is already out. The rest arrives slower and slower, until the 21 million limit is reached.`,
         visual: { type: "donut", slices: [{ label: "In circulation", value: btc.circulating_supply!, display: count(btc.circulating_supply!) }, { label: "Not out yet", value: btc.max_supply! - btc.circulating_supply!, display: count(btc.max_supply! - btc.circulating_supply!) }] },
         data: one(btc, fetchedAt),
       } satisfies ChoiceStep);
@@ -157,7 +157,7 @@ export function buildSupplyCheck(all: BasicsRow[], fetchedAt: string): QuestionS
       phase: "conquer",
       prompt: "Match each coin to its supply.",
       pairs: chains.slice(0, 3).map((r) => ({ left: r.name, right: r.max_supply ? `Capped at ${count(r.max_supply)}` : `No cap · ${r.circulating_supply ? count(r.circulating_supply) : "?"} out` })),
-      explain: `Only ${capped[0].name} has a fixed maximum on CoinGecko.`,
+      explain: `Only ${capped[0].name} has a fixed maximum on CoinGecko. The others can keep creating new coins, so their supply can still grow.`,
       visual: { type: "bars", bars: chains.slice(0, 3).map((r) => ({ label: r.name, value: r.circulating_supply ?? 0, display: r.circulating_supply ? count(r.circulating_supply) : "not listed" })), note: "Coins out right now" },
       data: src(chains, fetchedAt),
     } satisfies MatchStep);
@@ -207,8 +207,8 @@ export function buildStablecoinPeg(all: BasicsRow[], fetchedAt: string): Questio
         ],
         answer: near ? "yes" : "no",
         explain: near
-          ? `It's ${usd(Math.abs(usdc.current_price - 1))} away from $1. That's the whole point of a stablecoin.`
-          : `It's ${usd(off)} away from $1. Stablecoins aim for $1 but can slip; that's a risk to know about.`,
+          ? `It's only ${usd(Math.abs(usdc.current_price - 1))} away from $1, so it is holding its peg. Staying at $1 is the whole point of a stablecoin.`
+          : `It's ${usd(off)} away from $1. Stablecoins aim for $1 but can slip, and that is a risk worth knowing about.`,
         data: one(usdc, fetchedAt),
       } satisfies ChoiceStep);
     }
@@ -227,7 +227,7 @@ export function buildStablecoinPeg(all: BasicsRow[], fetchedAt: string): Questio
       prompt: "Which one is the stablecoin?",
       choices: opts.map((r) => ({ id: r.id, label: r.name })),
       answer: stable.id,
-      explain: `${stable.name} sits at about $1, by design.`,
+      explain: `${stable.name} sits at about $1, because it is designed to. That steadiness is what makes it a stablecoin.`,
       visual: { type: "bars", bars: opts.map((r) => ({ label: r.symbol.toUpperCase(), value: r.current_price, display: usd(r.current_price) })), note: "Price right now" },
       data: src(opts, fetchedAt),
     } satisfies ChoiceStep);
@@ -245,7 +245,7 @@ export function buildStablecoinPeg(all: BasicsRow[], fetchedAt: string): Questio
         prompt: "Tap the calmer coin, last 24h.",
         bars: pair.map((r) => ({ label: r.name, value: r.price_change_percentage_24h!, display: fmtPct(r.price_change_percentage_24h!) })),
         answer: 1,
-        explain: "Stablecoins are built not to move.",
+        explain: "The stablecoin barely moved, while the other coin swung. Stablecoins are built to stay at $1, not to go up or down.",
         data: src(pair, fetchedAt),
       } satisfies BarPickStep);
     }

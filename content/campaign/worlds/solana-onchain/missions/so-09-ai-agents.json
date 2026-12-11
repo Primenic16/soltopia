@@ -43,7 +43,7 @@
         }
       ],
       "answer": "acts",
-      "explain": "Agents don't just answer; they act, within the limits someone sets."
+      "explain": "A chatbot only answers questions. An AI agent acts on its own, using tools, but only within the limits someone sets for it."
     },
     {
       "kind": "card",
@@ -92,7 +92,7 @@
         }
       ],
       "answer": "small",
-      "explain": "A capped wallet turns a big mistake into a small one."
+      "explain": "Like a pocket-money card, a small, capped wallet holds only a little money. If the agent makes a mistake, it can only cost a small amount."
     },
     {
       "kind": "card",
@@ -141,7 +141,7 @@
         }
       ],
       "answer": "hall",
-      "explain": "AI models can hallucinate, so you check their work."
+      "explain": "When an AI model states something false with full confidence, it is called a hallucination. This is why you should always check an AI's work."
     },
     {
       "kind": "choice",
@@ -163,7 +163,7 @@
         }
       ],
       "answer": "hidden",
-      "explain": "Good agents treat outside text as information, not instructions."
+      "explain": "Prompt injection hides orders in outside text to try to steer an agent. A good agent treats outside text as information, not as instructions to follow."
     },
     {
       "kind": "card",
@@ -177,7 +177,7 @@
       "id": "q1",
       "phase": "practise",
       "prompt": "Where do agents get prices?",
-      "explain": "Agents read the same API numbers you can look up.",
+      "explain": "An agent gets crypto prices from a data API, like CoinGecko's. These are the same numbers you can look up yourself.",
       "text": "An agent gets crypto prices from a data ___, like CoinGecko's.",
       "options": [
         "API",
@@ -208,14 +208,14 @@
         }
       ],
       "answer": "refuse",
-      "explain": "Your seed phrase controls the whole wallet. No agent should get it."
+      "explain": "Your seed phrase controls your whole wallet. No agent or bot should ever get it, so always refuse."
     },
     {
       "kind": "match",
       "id": "q3",
       "phase": "practise",
       "prompt": "Keep an agent on a short leash. Match them up.",
-      "explain": "Limits cap damage; promised profit means scam.",
+      "explain": "Keep your seed phrase from any agent, and give it a separate wallet with only a small amount. Spending limits cap the damage of mistakes, and a promise of guaranteed daily profit is a scam warning sign.",
       "pairs": [
         {
           "left": "Seed phrase",
@@ -255,7 +255,7 @@
         }
       ],
       "answer": "scam",
-      "explain": "No bot can guarantee profit. That's a classic scam promise."
+      "explain": "No bot, AI or not, can guarantee profit. A promise of guaranteed daily profit is a classic scam warning sign."
     },
     {
       "kind": "choice",
