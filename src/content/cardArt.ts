@@ -757,6 +757,12 @@ export const CARD_ART: Record<string, CardArtSpec> = {
   "so.m6.card9": ["nft", { v: "unique", a: "2017: CryptoPunks" }],
   "so.m7.card9": ["airdrop", { v: "drop", a: "2020: 400 UNI each" }],
   "so.m8.card11": ["magnifier", { v: "explorer", a: "2015: Etherscan" }],
+  "cb.m6.card9": ["nft", { v: "unique", a: "one of a kind" }],
+  "cb.m6.card10": ["nft", { v: "own", a: "2017: CryptoPunks" }],
+  "cb.m6.card11": ["meme", { v: "hype", a: "2021: the NFT boom" }],
+  "cb.m6.card12": ["nft", { v: "worth", a: "worth what the next buyer pays" }],
+  "cb.m6.card13": ["trend", { v: "crack", a: "2022: the crash" }],
+  "cb.m6.card14": ["nft", { v: "unique", a: "the best-known collections" }],
 };
 
 /** Keyword fallback, first match wins. Used only for cards without a hand-picked entry. */
