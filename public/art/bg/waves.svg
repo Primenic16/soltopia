@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="520" viewBox="0 0 520 520">
+  <!-- Soltopia page backdrop (pale, tileable): the logo's layered waves as thin bands, its splash
+       drops and a few sparkles. Very low opacity: it should only be noticed on a plain pale screen. -->
+  <defs>
+    <path id="w" d="M-130 0 q65 -30 130 0 t130 0 t130 0 t130 0 t130 0 t130 0" fill="none" stroke-width="9" stroke-linecap="butt"/>
+    <path id="d" d="M0 -11 C5 -4 8 1 8 5 a8 8 0 0 1 -16 0 c0 -4 3 -9 8 -16z"/>
+    <path id="s" d="M0 -7 C1 -2 2 -1 7 0 C2 1 1 2 0 7 C-1 2 -2 1 -7 0 C-2 -1 -1 -2 0 -7z"/>
+  </defs>
+  <g opacity="0.07">
+    <use href="#w" y="112" stroke="#9945ff"/>
+    <use href="#w" y="126" stroke="#19b3f0"/>
+    <use href="#w" y="140" stroke="#2fd8a8"/>
+  </g>
+  <g opacity="0.055" transform="translate(65 0)">
+    <use href="#w" y="368" stroke="#2fd8a8"/>
+    <use href="#w" y="382" stroke="#19b3f0"/>
+    <use href="#w" y="396" stroke="#9945ff"/>
+  </g>
+  <g opacity="0.09">
+    <use href="#d" x="86" y="52" fill="#19b3f0" transform="rotate(-22 86 52)"/>
+    <use href="#d" x="104" y="40" fill="#2fd8a8" transform="rotate(14 104 40) scale(.7)" transform-origin="104 40"/>
+    <use href="#d" x="398" y="246" fill="#19b3f0" transform="rotate(18 398 246)"/>
+    <use href="#d" x="380" y="232" fill="#2fd8a8" transform="rotate(-16 380 232)"/>
+    <use href="#d" x="176" y="470" fill="#9945ff" transform="rotate(10 176 470)"/>
+  </g>
+  <g opacity="0.12" fill="#ffc93c">
+    <use href="#s" x="300" y="44"/>
+    <use href="#s" x="40" y="262"/>
+    <use href="#s" x="470" y="458"/>
+  </g>
+</svg>
