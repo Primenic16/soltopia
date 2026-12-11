@@ -519,6 +519,8 @@ export const CARD_ART: Record<string, CardArtSpec> = {
   "so.m9.card6": ["robot", { v: "agent", a: "hidden orders in text" }],
   "so.m10.card5": ["stake", { v: "stake", a: "staking at the base" }],
   "so.m10.card6": ["pie", { v: "split", a: "each neighbourhood's size" }],
+  "mf.m2.card9": ["candles", { v: "anatomy", a: "open 5, high 7, low 4, close 6" }],
+  "rs.m10.card7": ["checklist", { a: "Only pretend $1,000|Risk at most 1%|Stop-loss written first" }],
 };
 
 /** Keyword fallback, first match wins. Used only for cards without a hand-picked entry. */
