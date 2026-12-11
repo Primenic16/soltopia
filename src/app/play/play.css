@@ -936,7 +936,7 @@ button.bars__row:active { transform: translateY(2px); box-shadow: 0 1px 0 #e3d9f
 .tv { margin: 0; display: grid; gap: 6px; }
 .tv__set { display: flex; gap: 10px; padding: 12px; border-radius: 22px; background: linear-gradient(160deg, #3b2a55, #1d1430); box-shadow: inset 0 2px 0 rgba(255,255,255,.12), 0 8px 0 #120c1f, 0 12px 24px rgba(40, 20, 80, .35); }
 .tv__screen { position: relative; flex: 1; aspect-ratio: 4 / 3; border-radius: 18px / 26px; overflow: hidden; background: #0b0816; box-shadow: inset 0 0 0 3px #0a0612, inset 0 0 30px rgba(0,0,0,.9); }
-.tv__screen img { width: 100%; height: 100%; object-fit: cover; display: block; filter: saturate(1.15) contrast(1.05); animation: tv-in .6s ease-out; }
+.tv__screen img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; display: block; filter: saturate(1.15) contrast(1.05); animation: tv-in .6s ease-out; }
 .tv__lines { position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(to bottom, rgba(0,0,0,.28) 0 1px, transparent 1px 3px); mix-blend-mode: multiply; animation: tv-roll 7s linear infinite; }
 .tv__glow { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at center, rgba(160, 255, 220, .10), transparent 60%), radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.65) 100%); animation: tv-flicker 4s steps(2) infinite; }
 .tv__static { position: absolute; inset: 0; display: grid; place-content: center; gap: 6px; text-align: center; padding: 12px; color: #c8ffe9; font-weight: 800; letter-spacing: .12em; background: repeating-radial-gradient(circle at 30% 40%, #2a2340 0 1px, #15101f 1px 3px), linear-gradient(#1a1328, #0c0916); text-shadow: 0 0 8px rgba(120,255,210,.7); }
