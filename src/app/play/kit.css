@@ -887,6 +887,12 @@ html:has(.play), body:has(.play) { background: #f6f3fc; }
 .trail__label { display: inline-flex; align-items: center; gap: 4px; max-width: 150px; padding: 5px 11px; border-radius: 14px; background: #fff; box-shadow: var(--shadow-sm); color: var(--c-ink); font-weight: 800; font-size: 0.82rem; line-height: 1.2; }
 .trail__stop.is-locked .trail__label { color: var(--c-ink-soft, #6b6386); }
 .trail__stop.is-current .trail__label { background: var(--c-ink); color: #fff; }
+/* syllabus codes (1.1, 1.2 ... 1.M), owner 2026-12-11 */
+.trail__icon b.trail__code { font-size: 1.45rem; letter-spacing: -0.02em; }
+.trail__stop.is-current .trail__icon b.trail__code { font-size: 1.75rem; }
+.trail__card .trail__icon b.trail__code { font-size: 1.05rem; }
+.trail__labelcode { flex: none; padding: 1px 6px; border-radius: 8px; background: var(--c-accent-soft); color: var(--c-accent-deep); font-size: 0.74rem; font-weight: 900; }
+.trail__stop.is-current .trail__labelcode { background: rgba(255, 255, 255, 0.18); color: #fff; }
 .trail__tick { flex: none; display: grid; place-items: center; width: 16px; height: 16px; border-radius: 50%; background: #2fd28c; }
 .trail__tick svg { width: 12px; height: 12px; }
 .trail__tick svg path { fill: none; stroke: #fff; stroke-width: 3.4; }

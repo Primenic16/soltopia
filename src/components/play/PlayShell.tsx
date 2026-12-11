@@ -12,6 +12,7 @@ import { ArtSlot, StatPill, TactileButton, Logo } from "@/components/ui";
 import { MyAvatar } from "@/components/Avatar";
 import { installSounds } from "@/lib/sound";
 import { Welcome } from "./Welcome";
+import { TESTER_KEY } from "@/lib/campaign/unlocks";
 import { Highlight, Icon, PillNav, RoundBack, SwipeButton, type NavTab } from "@/components/ui/kit";
 
 export type Tab = "home" | "adventure" | "rival" | "sollie";
@@ -25,6 +26,15 @@ const THEME = "minimal";
  * `worldId` gives the page a light tint of that world's colour (flat background, no scene).
  */
 export function PlayShell({ tone, tab, worldId, calm, children }: { tone: "twilight" | "day"; tab?: Tab; worldId?: string; calm?: boolean; children: (p: ProgressionState) => ReactNode }) {
+  // Tester mode switch from the address bar (dev only; see TESTER_KEY in lib/campaign/unlocks).
+  useEffect(() => {
+    if (process.env.NODE_ENV === "production") return;
+    const q = new URLSearchParams(window.location.search).get("unlock");
+    if (q !== "all" && q !== "off") return;
+    if (q === "all") localStorage.setItem(TESTER_KEY, "1");
+    else localStorage.removeItem(TESTER_KEY);
+    window.location.replace(window.location.pathname); // reload so every screen sees the switch
+  }, []);
   const p = useProgression();
   const theme = THEME;
   const tint = worldId ? { "data-world": worldId } : {};

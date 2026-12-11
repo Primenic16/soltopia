@@ -24,6 +24,19 @@ export type Unlocks = {
 
 const cleared = (p: ProgressionState, id: string) => Boolean(p.missions[id]);
 
+/** Tester mode (owner, 2026-12-11: "give me access to the other lessons so i can test"): in dev
+ *  builds only, opening /play?unlock=all opens every live world and mission ("/play?unlock=off"
+ *  turns it off). Never on in production, never in tests (no window). Progress is not faked. */
+export const TESTER_KEY = "soltopia.unlockAll";
+function testerOpen(): boolean {
+  if (process.env.NODE_ENV === "production" || typeof window === "undefined") return false;
+  try {
+    return window.localStorage.getItem(TESTER_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
 export function worldComplete(w: WorldSummary, p: ProgressionState): boolean {
   if (w.status !== "live") return false;
   return w.mastery ? cleared(p, w.mastery.id) : w.missions.length > 0 && w.missions.every((m) => cleared(p, m.id));
@@ -58,6 +71,12 @@ export function computeUnlocks(c: CampaignIndex, p: ProgressionState): Unlocks {
     // Planned worlds are skipped over: they neither open nor block.
     if (w.status === "live") prevComplete = open && complete;
   }
+  if (testerOpen())
+    for (const w of c.worlds) {
+      if (w.status !== "live") continue;
+      if (worlds[w.id] === "locked") worlds[w.id] = "open";
+      for (const m of [...w.missions, ...(w.mastery ? [w.mastery] : [])]) if (missions[m.id] === "locked") missions[m.id] = "open";
+    }
   return { worlds, missions, next };
 }
 

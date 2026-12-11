@@ -15,6 +15,7 @@ import type { ProgressionState } from "@/lib/progression";
 import type { Mentor } from "@/content/mentors";
 import { Stars } from "@/components/ui";
 import { missionHref } from "./CampaignMap";
+import { missionCode } from "@/lib/campaign/code";
 import { MoodFace } from "./Motion";
 import { HighlightLast, Icon, NextArrow } from "@/components/ui/kit";
 
@@ -104,12 +105,15 @@ function Hex({ children }: { children: ReactNode }) {
 
 export function MissionPath({
   worldId,
+  worldNum,
   stops,
   locks,
   p,
   mentor,
 }: {
   worldId: string;
+  /** For the syllabus codes on the badges (1.1, 1.2 ... 1.M). */
+  worldNum: number;
   stops: MissionSummary[];
   locks: Record<string, MissionLock>;
   p: ProgressionState;
@@ -210,8 +214,8 @@ export function MissionPath({
             const mastery = m.kind === "mastery";
             const isCurrent = i === openIndex;
             const state = rec ? "is-done" : lock === "locked" ? "is-locked" : "is-open";
-            const name = `${mastery ? "Mastery challenge" : `Mission ${m.num}`}: ${m.title}${isCurrent ? ", start here" : lock === "locked" ? ", locked" : rec ? `, ${rec.stars} of 3 stars` : ""}`;
-            const badge = <Hex>{mastery ? Icon.crown : rec ? Icon.check : lock === "locked" ? Icon.lock : <b>{m.num}</b>}</Hex>;
+            const name = `${mastery ? `${missionCode(worldNum, m)}, mastery challenge` : `Mission ${missionCode(worldNum, m)}`}: ${m.title}${isCurrent ? ", start here" : lock === "locked" ? ", locked" : rec ? `, ${rec.stars} of 3 stars` : ""}`;
+            const badge = <Hex>{mastery ? Icon.crown : rec ? Icon.check : lock === "locked" ? Icon.lock : <b className="trail__code">{missionCode(worldNum, m)}</b>}</Hex>;
             return (
               <li key={m.id} className={`trail__stop ${state}${mastery ? " is-mastery" : ""}${isCurrent ? " is-current" : ""}`} style={{ left: x(i), top: y(i) }}>
                 {isCurrent && (
@@ -238,6 +242,7 @@ export function MissionPath({
                 )}
                 <span className="trail__label" aria-hidden>
                   {rec && <span className="trail__tick">{Icon.check}</span>}
+                  {(rec || mastery || lock === "locked") && <span className="trail__labelcode">{missionCode(worldNum, m)}</span>}
                   {m.title}
                 </span>
                 {rec && <Stars n={rec.stars} />}
@@ -249,9 +254,9 @@ export function MissionPath({
 
       {next && (
         <aside className="trail__card" aria-label="Next mission">
-          <Hex>{next.kind === "mastery" ? Icon.crown : <b>{next.num}</b>}</Hex>
+          <Hex>{next.kind === "mastery" ? Icon.crown : <b className="trail__code">{missionCode(worldNum, next)}</b>}</Hex>
           <div className="trail__cardtext">
-            <p className="trail__cardeyebrow">{next.kind === "mastery" ? "Mastery challenge" : `Mission ${next.num} of ${storyCount}`}</p>
+            <p className="trail__cardeyebrow">{next.kind === "mastery" ? `${missionCode(worldNum, next)} · Mastery challenge` : `Mission ${missionCode(worldNum, next)}`}</p>
             <h2 className="trail__cardtitle">
               <HighlightLast text={next.title} />
             </h2>

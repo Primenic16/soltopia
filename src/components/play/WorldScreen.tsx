@@ -78,7 +78,7 @@ export function WorldScreen({ campaign, worldId }: { campaign: CampaignIndex; wo
               {p.placement[w.id]?.passed && <p className="skip skip--done">You skipped this world with the skip test. Its missions are open any time.</p>}
               </div>
               <div className="territory__path">
-              <MissionPath worldId={w.id} stops={w.mastery ? [...w.missions, w.mastery] : w.missions} locks={u.missions} p={p} mentor={mentorFor(w.id)} />
+              <MissionPath worldId={w.id} worldNum={w.num} stops={w.mastery ? [...w.missions, w.mastery] : w.missions} locks={u.missions} p={p} mentor={mentorFor(w.id)} />
               </div>
             </section>
           </>

@@ -1,6 +1,7 @@
 "use client";
 // Home: where you stand at a glance, built only from the UI kit and the real save.
 // Layout follows the owner's learning-dashboard reference, drawn in our sticker style.
+import { missionCode } from "@/lib/campaign/code";
 import type { CampaignIndex } from "@/lib/campaign/types";
 import { DAILY_GOAL_XP, liveStreak, missionWeek, rivalTally, xpToday, type ProgressionState } from "@/lib/progression";
 import { progression, rivalDay, today } from "@/lib/progressionStore";
@@ -131,7 +132,7 @@ function Continue({ h }: { h: ReturnType<typeof homeData> }) {
       art={art}
       artAlt={mentor ? `${mentor.name}, ${world.title} mentor` : ""}
     >
-      <Chip tone="dark">{mastery ? "Mastery challenge" : `Mission ${mission.num} / ${world.missions.length}`}</Chip>
+      <Chip tone="dark">{mastery ? `${missionCode(world.num, mission)} · Mastery challenge` : `Mission ${missionCode(world.num, mission)}`}</Chip>
     </HeroCard>
   );
 }

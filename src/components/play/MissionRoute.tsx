@@ -1,5 +1,6 @@
 "use client";
 // Plays any mission from content, then shows the rewards and the way on.
+import { missionCode } from "@/lib/campaign/code";
 import { mentorFor } from "@/content/mentors";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -82,7 +83,7 @@ export function MissionRoute({ campaign, mission }: { campaign: CampaignIndex; m
                 {mentorFor(world.id) && <MoodFace who={mentorFor(world.id)!} mood="proud" className={`results__mentor${mentorFor(world.id)!.facesRight?.includes("proud") ? " is-flipped" : ""}`} />}
               </div>
             </div>
-            <p className="territory__eyebrow">{mission.kind === "mastery" ? "Mastery challenge" : world.title}</p>
+            <p className="territory__eyebrow">{missionCode(world.num, [...world.missions, world.mastery].find((x) => x?.id === mission.id) ?? { num: 0, kind: mission.kind })} · {mission.kind === "mastery" ? "Mastery challenge" : world.title}</p>
             <h1>{mission.title}</h1>
             <div className="results__stats">
               <StatTile icon={Icon.crown} tone="sun" label="Stars" value={<Stars n={done.score.stars} />} sub={`${done.score.correct} of ${done.score.total} first try`} />
