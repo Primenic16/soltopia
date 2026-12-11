@@ -43,7 +43,7 @@
         }
       ],
       "answer": "basis",
-      "explain": "The price you paid is your cost basis, or entry price."
+      "explain": "The price you paid for a coin is your cost basis, also called your entry price. You measure every gain or loss against it."
     },
     {
       "kind": "card",
@@ -92,7 +92,7 @@
         }
       ],
       "answer": "paper",
-      "explain": "A gain only becomes realised when you sell; until then it's on paper."
+      "explain": "A gain only becomes realised when you sell. While you still hold the coin, the $30 is a paper gain that can still grow or shrink."
     },
     {
       "kind": "card",
@@ -132,7 +132,7 @@
         }
       ],
       "answer": "20",
-      "explain": "10 ÷ 50 × 100 = 20%."
+      "explain": "Divide the profit by what you paid, then multiply by 100: 10 ÷ 50 × 100 = 20%. So you gained a fifth of the money you put in."
     },
     {
       "kind": "card",
@@ -172,7 +172,7 @@
         }
       ],
       "answer": "10",
-      "explain": "(44 − 40) ÷ 40 × 100 = +10%."
+      "explain": "Divide the change by the starting price, then multiply by 100: (44 − 40) ÷ 40 × 100 = +10%. The $4 rise is 10% of the $40 you started from."
     },
     {
       "kind": "card",
@@ -212,7 +212,7 @@
         }
       ],
       "answer": "105",
-      "explain": "$100 × 1.05 = $105."
+      "explain": "A 5% rise adds 5 for every 100, so $100 × 1.05 = $105. The extra $5 is 5% of the $100 you started with."
     },
     {
       "kind": "card",
@@ -226,7 +226,7 @@
       "id": "q1",
       "phase": "practise",
       "prompt": "Fill the gap.",
-      "explain": "Profit = $65 − $50 = $15.",
+      "explain": "Profit is the sell price minus the buy price, so $65 − $50 = $15. That is what you made before any fees.",
       "text": "Buy at $50, sell at $65: profit before fees is ___.",
       "options": [
         "$15",
@@ -257,14 +257,14 @@
         }
       ],
       "answer": "loss",
-      "explain": "You sold for less than you paid: a $20 loss."
+      "explain": "You bought at $80 and sold at $60, so you sold for less than you paid. $80 − $60 = $20, so the result is a $20 loss."
     },
     {
       "kind": "order",
       "id": "q3",
       "phase": "practise",
       "prompt": "Put the percentage-gain steps in order.",
-      "explain": "Buy $200, sell $250: $50 ÷ $200 × 100 = 25%.",
+      "explain": "First take the sell price minus the buy price, then divide by the buy price, then multiply by 100. For example, buy $200 and sell $250: $50 ÷ $200 × 100 = 25%.",
       "items": [
         "Sell price minus buy price",
         "Divide by the buy price",
@@ -299,7 +299,7 @@
         }
       ],
       "answer": "6",
-      "explain": "Fees come off the gain: $10 − $4 = $6."
+      "explain": "Fees come off your gain, so $10 − $4 = $6. You keep $6, not the full $10."
     },
     {
       "kind": "choice",

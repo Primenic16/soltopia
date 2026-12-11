@@ -19,7 +19,7 @@
       "id": "mq1",
       "phase": "practise",
       "prompt": "Fill the gap.",
-      "explain": "1% of $3,000 is $3,000 × 0.01 = $30.",
+      "explain": "1% of $3,000 is $3,000 × 0.01 = $30. That is the most you plan to lose on one idea.",
       "text": "You have $3,000 and risk 1% per idea. Most you plan to lose: ___.",
       "options": [
         "$300",
@@ -50,14 +50,14 @@
         }
       ],
       "answer": "100",
-      "explain": "10 × 5% = 50% of your money: $100."
+      "explain": "Leverage multiplies the move: 10 × 5% = 50% of your money. Half of $200 is $100, so a small price move costs you a lot."
     },
     {
       "kind": "match",
       "id": "mq3",
       "phase": "practise",
       "prompt": "Match each pair.",
-      "explain": "$180 ÷ 40 units = $4.50 each.",
+      "explain": "To find the average price, divide the money by the units: $180 ÷ 40 units = $4.50 each.",
       "pairs": [
         {
           "left": "$90 at $3",
@@ -93,7 +93,7 @@
         }
       ],
       "answer": "together",
-      "explain": "Many coins follow Bitcoin, so they can all fall at once."
+      "explain": "Many coins follow Bitcoin, so they can all fall at the same time. Owning eight different coins still leaves you exposed on a bad day."
     },
     {
       "kind": "choice",
@@ -115,7 +115,7 @@
         }
       ],
       "answer": "revenge",
-      "explain": "Chasing a loss is revenge trading; a pause and your rules stop it."
+      "explain": "Wanting a bigger trade to win back a loss is revenge trading. A pause and a look at your rules stop the feeling from deciding."
     },
     {
       "kind": "choice",
@@ -137,7 +137,7 @@
         }
       ],
       "answer": "13",
-      "explain": "$75 is three times $25, so it's 1:3. It's a plan, not a promise."
+      "explain": "You risk $25 to aim for $75, and $75 is three times $25, so it's 1:3. It's a plan, not a promise."
     },
     {
       "kind": "choice",
@@ -159,7 +159,7 @@
         }
       ],
       "answer": "10",
-      "explain": "$40 − $36 = $4, and $4 ÷ $40 × 100 = 10%."
+      "explain": "The stop is $40 − $36 = $4 below entry, and $4 ÷ $40 × 100 = 10%. So you plan to exit if the price falls 10%."
     },
     {
       "kind": "choice",
@@ -203,7 +203,7 @@
         }
       ],
       "answer": "10",
-      "explain": "$4 × 25 = $100, and $100 ÷ $1,000 × 100 = 10%."
+      "explain": "$4 × 25 = $100 in fees, and $100 ÷ $1,000 × 100 = 10%. So one tenth of the account went on fees."
     },
     {
       "kind": "choice",
@@ -225,7 +225,7 @@
         }
       ],
       "answer": "stop",
-      "explain": "A good rule lets you tell afterwards whether you kept it."
+      "explain": "\"Stop for the day after two losses\" is specific, so afterwards you can tell whether you kept it. Vague rules like \"be more careful\" can't be checked."
     },
     {
       "kind": "live",

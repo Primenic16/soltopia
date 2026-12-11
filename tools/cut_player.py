@@ -97,8 +97,16 @@ def bg_distance(a, key):
     return d + 2 * warm
 
 
-def cut_sheet(stem):
-    """Return (small RGB, small mask 0..255, HD RGBA float) for a sheet."""
+def cut_sheet(stem, keep_warm=False, pocket_tol=None, wedges=True, tight=True):
+    """Return (small RGB, small mask 0..255, HD RGBA float) for a sheet.
+    keep_warm: never take warm pale shapes (r - b > 15, e.g. a shell lobe) as halo slivers (props sheets).
+    pocket_tol: if set, an enclosed pocket is background only when its mean colour is within this of the key,
+    at any size (props: a rope loop is keyed out, a pale lilac crystal facet stays).
+    wedges: the character halo-wedge rule (cool pale patches by the outline); off for props, where pale
+    cool art (crystal facets) sits by the outline.
+    tight: the extra tight edge blur that keeps finger gaps open; off for props (it brings back 4 px steps on
+    long diagonal edges)."""
+    tight_on = tight
     small = np.asarray(Image.open(ROOT / "drafts" / f"{stem}.png").convert("RGB")).astype(int)
     key = np.median(np.array([small[3, 3], small[3, -4], small[-4, 3], small[-4, -4]]), axis=0)
     d = bg_distance(small, key)
@@ -115,7 +123,15 @@ def cut_sheet(stem):
             bg[p[:, 0], p[:, 1]] = True
     _, pockets = components(near & ~bg)
     for p in pockets:
-        if len(p) > 40:
+        if pocket_tol is not None:
+            # at least 5 px: a 1 px speck of near-key colour on pale art must not start the sliver rule
+            if len(p) >= 5 and np.abs(small[p[:, 0], p[:, 1]].mean(axis=0) - key).max() < pocket_tol:
+                bg[p[:, 0], p[:, 1]] = True
+                # and its 1 px pale rim (blend of the key and the art), or the upscale paints it as a white rim
+                one = np.zeros(bg.shape, bool); one[p[:, 0], p[:, 1]] = True
+                rim = (np.asarray(Image.fromarray((one * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(3))) > 0) & ~one
+                bg |= rim & (small.min(axis=2) > 180)
+        elif len(p) > 40:
             bg[p[:, 0], p[:, 1]] = True
     # white halo slivers touching the background (not the tee, sneakers, eyes or pearl earrings:
     # those are big, or round, or not on the outline) become background
@@ -124,14 +140,15 @@ def cut_sheet(stem):
     for p in whites:
         hh, ww = np.ptp(p[:, 0]) + 1, np.ptp(p[:, 1]) + 1
         thin = min(hh, ww) <= 4 or len(p) / (hh * ww) < 0.45
-        if len(p) < 200 and thin and near_bg[p[:, 0], p[:, 1]].any():
+        warm = keep_warm and (small[p[:, 0], p[:, 1], 0] - small[p[:, 0], p[:, 1], 2]).mean() > 15
+        if len(p) < 200 and thin and not warm and near_bg[p[:, 0], p[:, 1]].any():
             bg[p[:, 0], p[:, 1]] = True
     # halo wedges in inward corners (QC 2026-12-11): a small pale, cool or neutral patch whose border is more
     # than a third background is halo. Eyes, teeth and buckles are mostly surrounded by art; tees, sneakers
     # and pearls are warm (r > g > b), so they are never candidates.
     r_, g_, b_ = small[..., 0], small[..., 1], small[..., 2]
     coolpale = (small.min(axis=2) > 200) & ((g_ >= r_ - 2) | (b_ >= r_ - 2)) & ~bg
-    _, patches = components(coolpale)
+    _, patches = components(coolpale) if wedges else (None, [])
     for p in patches:
         if len(p) >= 300:
             continue
@@ -164,7 +181,8 @@ def cut_sheet(stem):
     # the wide blur closes the narrow tips of finger and arm gaps, leaving the light gap pixels solid
     # (QC "pale wedges"); a tight blur keeps those gaps open
     tight = np.asarray(Image.fromarray((up * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(3))).astype(float) / 255
-    alpha = np.minimum(alpha, np.clip((tight - 0.5) * 3.0 + 0.5, 0, 1))
+    if tight_on:
+        alpha = np.minimum(alpha, np.clip((tight - 0.5) * 3.0 + 0.5, 0, 1))
     # edge colour from the inside: Real-ESRGAN leaves a light halo next to the background,
     # so edge pixels take the colour of the solid pixels just inside the shape
     inside = np.asarray(Image.fromarray(((alpha >= 0.999) * 255).astype(np.uint8)).filter(ImageFilter.MinFilter(9))) > 0

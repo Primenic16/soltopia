@@ -93,7 +93,7 @@
         }
       ],
       "answer": "hh",
-      "explain": "Like a staircase going up: each peak and dip sits above the last."
+      "explain": "In an uptrend, each peak and each dip sits above the last one, like a staircase going up. That is what higher highs and higher lows mean."
     },
     {
       "kind": "card",
@@ -133,7 +133,7 @@
         }
       ],
       "answer": "higher",
-      "explain": "101 sits above 98, so it's a higher low."
+      "explain": "The second low, 101, sits above the first low of 98. A low that is above the one before it is called a higher low."
     },
     {
       "kind": "card",
@@ -173,7 +173,7 @@
         }
       ],
       "answer": "sign",
-      "explain": "The first lower low breaks the up structure: a past fact, not a prediction."
+      "explain": "The first lower low breaks the pattern of higher lows, so it can be an early sign of a reversal. It is a fact about the past, not a prediction."
     },
     {
       "kind": "card",
@@ -222,7 +222,7 @@
         }
       ],
       "answer": "unclear",
-      "explain": "Mixed swings don't make a trend; 'unclear' is a valid reading."
+      "explain": "Higher highs point up, but lower lows point down. When the swings disagree, there is no clear trend, and 'unclear' is an honest, valid reading."
     },
     {
       "kind": "choice",
@@ -244,7 +244,7 @@
         }
       ],
       "answer": "range",
-      "explain": "Buyers and sellers balance, so price moves sideways: consolidation."
+      "explain": "When peaks stop at the same ceiling and dips at the same floor, buyers and sellers are in balance. Price moves sideways, and that is called consolidation."
     },
     {
       "kind": "card",
@@ -325,7 +325,7 @@
       "id": "k6",
       "phase": "practise",
       "prompt": "Fill the gap.",
-      "explain": "(94 − 100) ÷ 100 × 100 = −6%: the chart ended lower.",
+      "explain": "(94 − 100) ÷ 100 × 100 = −6%. The minus sign means the chart ended 6% lower than where it started.",
       "text": "From $100 to $94 (example), the start-to-end change is ___.",
       "options": [
         "−6%",
@@ -363,7 +363,7 @@
         }
       ],
       "answer": "up",
-      "explain": "Higher highs and higher lows: an uptrend.",
+      "explain": "Each peak and each dip on this chart is higher than the one before. Higher highs and higher lows make an uptrend.",
       "chart": {
         "illustration": true,
         "candles": [
@@ -465,7 +465,7 @@
         ]
       },
       "answer": 5,
-      "explain": "The sixth candle dipped to 103, below the previous candle's low of 105."
+      "explain": "The sixth candle dipped to 103, which is below the previous candle's low of 105. That makes it the first lower low on the chart."
     },
     {
       "kind": "choice",
@@ -487,7 +487,7 @@
         }
       ],
       "answer": "down",
-      "explain": "Every bounce stops lower and every dip goes lower: a downtrend.",
+      "explain": "Every bounce stops lower than the last, and every dip goes lower too. Lower highs and lower lows make a downtrend.",
       "chart": {
         "illustration": true,
         "candles": [
@@ -535,7 +535,7 @@
       "id": "q4",
       "phase": "practise",
       "prompt": "Match each swing pattern to its reading.",
-      "explain": "Highs and lows that agree make a trend; disagreement means unclear.",
+      "explain": "When highs and lows move the same way, they make a trend, up or down. When they disagree, like higher highs with lower lows, the honest reading is unclear.",
       "pairs": [
         {
           "left": "Higher highs, higher lows",

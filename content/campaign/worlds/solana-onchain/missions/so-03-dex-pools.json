@@ -59,7 +59,7 @@
         }
       ],
       "answer": "you",
-      "explain": "A DEX lets you swap straight from your own wallet."
+      "explain": "On a DEX, you swap straight from your own wallet. No company or bank holds your money while the swap happens."
     },
     {
       "kind": "card",
@@ -99,7 +99,7 @@
         }
       ],
       "answer": "up",
-      "explain": "As SOL runs low in the pool, the pool makes it pricier."
+      "explain": "As SOL leaves the pool, there is less SOL left in it. The pool makes the scarcer token pricier, so SOL's price in that pool rises."
     },
     {
       "kind": "card",
@@ -148,7 +148,7 @@
         }
       ],
       "answer": "cancel",
-      "explain": "A move past your tolerance cancels the swap."
+      "explain": "Slippage tolerance is the most price change you will accept. The price moved 3%, which is more than your 1% limit, so the swap cancels to protect you."
     },
     {
       "kind": "card",
@@ -182,7 +182,7 @@
       "id": "k4",
       "phase": "practise",
       "prompt": "When does it count?",
-      "explain": "It can shrink if prices go back, but it's locked in when the provider withdraws.",
+      "explain": "Impermanent loss can shrink if prices go back to where they were. But when the provider withdraws, the loss is locked in and becomes real.",
       "text": "Impermanent loss becomes ___ when the provider withdraws.",
       "options": [
         "real",
@@ -240,7 +240,7 @@
         }
       ],
       "answer": "3",
-      "explain": "$30 million ÷ $10 million = 3."
+      "explain": "$30 million ÷ $10 million = 3. This means the pool traded three times the money it holds in one day, so it is a busy pool for its size."
     },
     {
       "kind": "card",
@@ -254,7 +254,7 @@
       "id": "q1",
       "phase": "practise",
       "prompt": "Match each word to its meaning.",
-      "explain": "You swap against a pool that providers fill.",
+      "explain": "On a DEX, you swap from your own wallet against a liquidity pool, which is a pot of two tokens. Liquidity providers fill the pool by adding both tokens.",
       "pairs": [
         {
           "left": "DEX",
@@ -290,14 +290,14 @@
         }
       ],
       "answer": "fees",
-      "explain": "Providers earn swap fees but risk impermanent loss."
+      "explain": "Liquidity providers earn a share of the swap fees. Nothing is guaranteed, and they also risk impermanent loss when prices move."
     },
     {
       "kind": "order",
       "id": "q3",
       "phase": "practise",
       "prompt": "A big swap hits a tiny pool. Put it in order.",
-      "explain": "A big swap shifts a small pool, so the price moves against you.",
+      "explain": "A big swap shifts a small pool's balance a lot. That moves the price against you, so you get a worse price. This is called slippage.",
       "items": [
         "You swap a lot into a small pool",
         "The pool's balance shifts a lot",
@@ -351,7 +351,7 @@
         }
       ],
       "answer": "a",
-      "explain": "The deeper pool barely notices $5,000, so its price moves less."
+      "explain": "Pool A holds $40 million, so $5,000 is a tiny part of it and its price barely moves. In the much smaller pool B, the same swap would shift the price more."
     },
     {
       "kind": "live",

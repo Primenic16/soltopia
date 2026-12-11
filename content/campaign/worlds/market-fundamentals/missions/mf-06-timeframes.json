@@ -141,7 +141,7 @@
         }
       ],
       "answer": "first",
-      "explain": "The daily open is the first candle's open; the daily close is the last candle's close."
+      "explain": "A daily candle starts where the first 4-hour candle opens. So the daily open is the first candle's open, and the daily close is the last candle's close."
     },
     {
       "kind": "choice",
@@ -163,7 +163,7 @@
         }
       ],
       "answer": "noise",
-      "explain": "Short timeframes show every little wiggle: that's noise."
+      "explain": "Short timeframes show every little wiggle in the price. Traders call these small, mostly meaningless moves noise."
     },
     {
       "kind": "card",
@@ -203,7 +203,7 @@
         }
       ],
       "answer": "33",
-      "explain": "The daily close is the last candle's close: 33."
+      "explain": "A daily candle ends where the last 4-hour candle ends. So the daily close is the last candle's close, which is 33."
     },
     {
       "kind": "card",
@@ -243,7 +243,7 @@
         }
       ],
       "answer": "up",
-      "explain": "106 is 6% above 100 with the line rising: 5% or more, so an uptrend."
+      "explain": "106 is 6% above 100, and the line is rising. The trend rule calls 5% or more an uptrend, so this is an uptrend."
     },
     {
       "kind": "card",
@@ -257,7 +257,7 @@
       "id": "q1",
       "phase": "practise",
       "prompt": "Fill the gap.",
-      "explain": "24 hours ÷ 4 = 6 candles.",
+      "explain": "A day has 24 hours, and each candle covers 4 hours. 24 ÷ 4 = 6, so six 4-hour candles make one daily candle.",
       "text": "A day has 24 hours, so ___ 4-hour candles make one daily candle.",
       "options": [
         "6",
@@ -288,7 +288,7 @@
         }
       ],
       "answer": "110",
-      "explain": "The daily high is the top of all six: the fourth reached 110.",
+      "explain": "The daily high is the highest point reached by any of the six candles. The fourth candle reached 110, higher than all the others.",
       "chart": {
         "illustration": true,
         "candles": [
@@ -336,7 +336,7 @@
       "id": "q3",
       "phase": "practise",
       "prompt": "Order from noisiest to smoothest.",
-      "explain": "Longer timeframes smooth out the wiggles.",
+      "explain": "Short timeframes like 30 minutes show every little wiggle. Longer timeframes like a day or a week smooth those wiggles out, so the weekly chart is the smoothest.",
       "items": [
         "30 minutes",
         "4 hours",
@@ -368,7 +368,7 @@
         }
       ],
       "answer": "frames",
-      "explain": "A coin can trend differently on daily and short charts."
+      "explain": "A coin can trend one way on a daily chart and another way on a short chart. You may simply be looking at different timeframes, so you can both be right."
     },
     {
       "kind": "choice",

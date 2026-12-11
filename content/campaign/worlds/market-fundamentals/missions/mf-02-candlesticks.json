@@ -56,7 +56,7 @@
       "id": "k1",
       "phase": "practise",
       "prompt": "Match each OHLC price.",
-      "explain": "OHLC: open is first, close is last, high and low are the extremes.",
+      "explain": "OHLC stands for open, high, low and close. The open is the first price and the close is the last. The high and the low are the top and bottom prices in that time.",
       "pairs": [
         {
           "left": "Open",
@@ -114,7 +114,7 @@
         }
       ],
       "answer": "oc",
-      "explain": "The body runs from the open price to the close price."
+      "explain": "The body runs from the open price to the close price. The thin wicks above and below it show the high and the low."
     },
     {
       "kind": "card",
@@ -171,7 +171,7 @@
         }
       ],
       "answer": "bull",
-      "explain": "Close above open means price rose in that slot: bullish."
+      "explain": "The candle closed above its open, so the price rose during that slot. A rising candle is called bullish, and it is usually green."
     },
     {
       "kind": "card",
@@ -237,7 +237,7 @@
         }
       ],
       "answer": "pushed",
-      "explain": "Wicks show where price visited, not where it stayed."
+      "explain": "A long upper wick shows that price climbed high but got pushed back down before the close. Wicks show where price visited, not where it stayed."
     },
     {
       "kind": "choice",
@@ -259,7 +259,7 @@
         }
       ],
       "answer": "15",
-      "explain": "Range = high − low = 60 − 45 = 15."
+      "explain": "The range is the high minus the low, so 60 − 45 = 15. It tells you how far the price travelled from its bottom to its top."
     },
     {
       "kind": "card",
@@ -299,7 +299,7 @@
         }
       ],
       "answer": "5",
-      "explain": "The open is the first price in the slot: the first sale, $5."
+      "explain": "The open is the first price in the slot. Ali's first sale was at $5, so the open is $5."
     },
     {
       "kind": "card",
@@ -374,14 +374,14 @@
         }
       ],
       "answer": "right",
-      "explain": "Charts run left to right: oldest first, newest last."
+      "explain": "Charts read from left to right, with the oldest candles first. So the newest candle is always on the right."
     },
     {
       "kind": "fill",
       "id": "k8",
       "phase": "practise",
       "prompt": "Fill the gap.",
-      "explain": "First open to last close: where the chart started and ended.",
+      "explain": "The first candle's open shows where the chart started, and the last candle's close shows where it ended. Comparing the two tells you how far the price moved overall.",
       "text": "The first candle's open and the last candle's ___ show where a chart started and ended.",
       "options": [
         "close",
@@ -439,7 +439,7 @@
         }
       ],
       "answer": "half",
-      "explain": "Each 30-minute candle is half an hour of trading."
+      "explain": "Each candle covers 30 minutes of trading, which is half an hour. A new candle starts every half hour."
     },
     {
       "kind": "card",
@@ -468,14 +468,14 @@
         }
       ],
       "answer": "rice",
-      "explain": "Japanese rice traders drew them in the 1700s; Munehisa Homma is often credited. Steve Nison brought them to the West in 1991."
+      "explain": "Japanese rice traders drew candlestick charts in the 1700s, and Munehisa Homma is often credited. Steve Nison brought them to the West in 1991."
     },
     {
       "kind": "fill",
       "id": "m2-q1",
       "phase": "practise",
       "prompt": "Fill the gap.",
-      "explain": "It closed below its open, so it's bearish.",
+      "explain": "It opened at 50 and closed at 46, so it closed below its open. A falling candle like this is called bearish.",
       "text": "Opens at 50, closes at 46: a ___ candle.",
       "options": [
         "bullish",
@@ -490,7 +490,7 @@
       "id": "m2-q2",
       "phase": "practise",
       "prompt": "Match each part of a candle.",
-      "explain": "Wick ends are the extremes; the body spans open to close.",
+      "explain": "The top of the upper wick is the high, and the bottom of the lower wick is the low. The body sits between them and runs from the open to the close.",
       "pairs": [
         {
           "left": "Top of the upper wick",
@@ -541,7 +541,7 @@
         ]
       },
       "answer": 2,
-      "explain": "The third candle opened at 96 and closed at 103: close above open, so it's bullish."
+      "explain": "The third candle opened at 96 and closed at 103. It closed above its open, so the price rose and the candle is bullish."
     },
     {
       "kind": "choice",
@@ -563,7 +563,7 @@
         }
       ],
       "answer": "30",
-      "explain": "Range = high − low = 120 − 90 = 30."
+      "explain": "The range is the high minus the low, so 120 − 90 = 30. The price moved 30 from its lowest point to its highest point."
     },
     {
       "kind": "choice",

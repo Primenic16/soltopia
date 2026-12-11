@@ -19,7 +19,7 @@
       "id": "mfx-q1",
       "phase": "practise",
       "prompt": "Fill the gap.",
-      "explain": "More supply than demand: sellers accept lower prices.",
+      "explain": "When sellers outnumber buyers, there is more supply than demand. Sellers compete and accept lower prices, so the price tends to fall.",
       "text": "Sellers outnumber buyers, so price tends to ___.",
       "options": [
         "fall",
@@ -65,14 +65,14 @@
         ]
       },
       "answer": 2,
-      "explain": "The third candle opened at 105 and closed at 99: close below open, so it's bearish."
+      "explain": "The third candle opened at 105 and closed at 99. It closed below its open, so the price fell and the candle is bearish."
     },
     {
       "kind": "match",
       "id": "mfx-q3",
       "phase": "practise",
       "prompt": "Match each candle part to its meaning.",
-      "explain": "Range is high minus low, wicks included; the body is open to close.",
+      "explain": "The range is the high minus the low, wicks included. The body is only the part from the open to the close, and the top of the upper wick is the high.",
       "pairs": [
         {
           "left": "High minus low",
@@ -108,7 +108,7 @@
         }
       ],
       "answer": "down",
-      "explain": "Each bounce and dip lands lower: a downtrend."
+      "explain": "Each high and each low lands lower than the one before. Lower highs and lower lows, again and again, make a downtrend."
     },
     {
       "kind": "choice",
@@ -137,7 +137,7 @@
       "id": "mfx-q6",
       "phase": "practise",
       "prompt": "Fill the gap.",
-      "explain": "(108 − 96) ÷ 100 × 100 = 12%.",
+      "explain": "The swing is high minus low, divided by the open: (108 − 96) ÷ 100 × 100 = 12%. So the gap between the day's high and low was 12% of the opening price.",
       "text": "Open 100, high 108, low 96: a ___ daily swing.",
       "options": [
         "12%",
@@ -168,7 +168,7 @@
         }
       ],
       "answer": "last",
-      "explain": "Daily candle: first open, highest high, lowest low, last close."
+      "explain": "The daily close is the last 4-hour candle's close. A daily candle takes the first open, the highest high, the lowest low and the last close of the six."
     },
     {
       "kind": "choice",
@@ -190,14 +190,14 @@
         }
       ],
       "answer": "a",
-      "explain": "A is $1 billion, B is $100 million. Price alone misleads."
+      "explain": "Coin A is $0.10 × 10 billion = $1 billion, and Coin B is $100 × 1 million = $100 million. A cheap coin can still be bigger, so price alone misleads."
     },
     {
       "kind": "fill",
       "id": "mfx-q9",
       "phase": "practise",
       "prompt": "Fill the gap.",
-      "explain": "Spread = lowest ask − highest bid = 50 − 49 = 1.",
+      "explain": "The spread is the lowest ask minus the highest bid, so 50 − 49 = 1. A small spread like this is a sign of a liquid market.",
       "text": "Highest bid 49, lowest ask 50: the spread is ___.",
       "options": [
         "1",
@@ -228,14 +228,14 @@
         }
       ],
       "answer": "55",
-      "explain": "1,100 ÷ 2,000 × 100 = 55%: more than half."
+      "explain": "Dominance is Bitcoin's share of the whole market: 1,100 ÷ 2,000 × 100 = 55%. That is more than half of the total market cap."
     },
     {
       "kind": "match",
       "id": "mfx-q11",
       "phase": "practise",
       "prompt": "Match each coin-page line to its meaning.",
-      "explain": "Each line on a coin page answers a different question.",
+      "explain": "Each line on a coin page answers a different question. The 24h change looks back a day, max supply shows any limit on coins, and resistance marks a recent high where sellers stepped in.",
       "pairs": [
         {
           "left": "24h change",
@@ -271,7 +271,7 @@
         }
       ],
       "answer": "90",
-      "explain": "$100 × (1 − 0.10) = $90. A drop makes the amount smaller."
+      "explain": "A 10% drop takes away 10 for every 100, so $100 × (1 − 0.10) = $90. A drop makes the amount smaller, and here you lose $10."
     },
     {
       "kind": "live",

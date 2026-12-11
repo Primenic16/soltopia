@@ -43,7 +43,7 @@
         }
       ],
       "answer": "receive",
-      "explain": "People use your address to send you crypto, like a stall number to find a stall."
+      "explain": "Your public address is how people send you crypto. It works like a stall number at a market: it tells others where to find you, nothing more."
     },
     {
       "kind": "card",
@@ -92,14 +92,14 @@
         }
       ],
       "answer": "sign",
-      "explain": "The private key signs every transaction, proving you approved it."
+      "explain": "The private key signs every transaction. That signature proves you approved it, which is why the key controls the wallet."
     },
     {
       "kind": "fill",
       "id": "k3",
       "phase": "practise",
       "prompt": "Fill the gap.",
-      "explain": "The key lets anyone sign as you and move everything out.",
+      "explain": "Whoever has your private key can sign as you. That means they can move everything out of your wallet, so the key must stay secret.",
       "text": "Whoever has your private key can ___ your wallet.",
       "options": [
         "empty",
@@ -156,7 +156,7 @@
         }
       ],
       "answer": "no",
-      "explain": "One-way maths: easy forward, practically impossible backwards."
+      "explain": "The address is made from the key with one-way maths. It is easy to go forward from key to address, but practically impossible to go backwards."
     },
     {
       "kind": "card",
@@ -181,7 +181,7 @@
       "id": "k5",
       "phase": "practise",
       "prompt": "Fill the gap.",
-      "explain": "Share the address to get paid; keep the key secret, because it spends.",
+      "explain": "You share the address to get paid, because it can only receive. You keep the key secret, because it is what spends your coins.",
       "text": "Bernie's rule: the address is for ___, the private key is for ___.",
       "options": [
         "receiving",
@@ -220,14 +220,14 @@
         }
       ],
       "answer": "address",
-      "explain": "Your public address is for receiving. It's safe to share."
+      "explain": "Your public address is for receiving, so it is safe to give to a friend. Never give your private key or password to anyone."
     },
     {
       "kind": "match",
       "id": "q2",
       "phase": "practise",
       "prompt": "Match each to the right fact.",
-      "explain": "Share the address, never the key. The blockchain is public.",
+      "explain": "The address is safe to share, but the key must never be shared. Remember that the blockchain is public, so anyone can see balances.",
       "pairs": [
         {
           "left": "Public address",
@@ -248,7 +248,7 @@
       "id": "q3",
       "phase": "practise",
       "prompt": "Fill the gap.",
-      "explain": "The address comes from the key, never the other way round.",
+      "explain": "Your address comes from your private key, never the other way round. That is why sharing your address does not put your key at risk.",
       "text": "Your address is made from your ___. Nobody can work it out backwards.",
       "options": [
         "private key",
@@ -279,7 +279,7 @@
         }
       ],
       "answer": "see",
-      "explain": "The chain is public: they can look, but can't move anything."
+      "explain": "The blockchain is public, so a stranger with your address can see your balance and history. They can look, but they cannot move anything."
     },
     {
       "kind": "choice",

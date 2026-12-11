@@ -34,14 +34,14 @@
         }
       ],
       "answer": "network",
-      "explain": "A shared, decentralised record replaces the bank."
+      "explain": "In a cryptocurrency, a network of computers keeps the record. That shared, decentralised record does the job a bank does with normal money."
     },
     {
       "kind": "order",
       "id": "mq2",
       "phase": "practise",
       "prompt": "Someone edits an old block. Put what happens in order.",
-      "explain": "The chain of links plus thousands of copies protect the past.",
+      "explain": "Changing an old block breaks the links after it, and thousands of other copies still show the real record. Together, the links and the copies protect the past.",
       "items": [
         "An old block is changed",
         "The links after it break",
@@ -57,7 +57,7 @@
       "id": "mq3",
       "phase": "practise",
       "prompt": "Match each one to its fact.",
-      "explain": "Bitcoin caps at 21 million; stablecoins aim for $1.",
+      "explain": "Bitcoin is capped at 21 million coins, and stablecoins usually aim to stay at $1. Market cap is always price × circulating supply.",
       "pairs": [
         {
           "left": "Bitcoin",
@@ -93,14 +93,14 @@
         }
       ],
       "answer": "20b",
-      "explain": "$2 × 10 billion = $20 billion."
+      "explain": "Market cap = price × circulating supply, so $2 × 10 billion = $20 billion. A low price can hide how big a coin really is."
     },
     {
       "kind": "fill",
       "id": "mq5",
       "phase": "practise",
       "prompt": "Fill the gap.",
-      "explain": "Most stablecoins aim to hold $1.",
+      "explain": "Most stablecoins are designed to stay at $1. That steady price is what sets them apart from coins whose prices move a lot.",
       "text": "A stablecoin is usually designed to stay at ___.",
       "options": [
         "$1",

@@ -60,7 +60,7 @@
         }
       ],
       "answer": "validators",
-      "explain": "Validators around the world run Solana, so no single company can switch it off."
+      "explain": "Solana is run by validators all around the world, not by one company or bank. Because the work is spread out, no single company can switch it off."
     },
     {
       "kind": "card",
@@ -100,14 +100,14 @@
         }
       ],
       "answer": "a",
-      "explain": "Proof of History is a built-in clock: it orders transactions, which helps Solana add blocks in under half a second."
+      "explain": "Proof of History works like a built-in clock. It stamps each transaction with its place in line, so validators agree on the order faster. This helps Solana add blocks in under half a second."
     },
     {
       "kind": "fill",
       "id": "k2",
       "phase": "practise",
       "prompt": "Splitting SOL.",
-      "explain": "A lamport is tiny: one billion of them make 1 SOL.",
+      "explain": "A lamport is the smallest piece of SOL, and it is tiny. It takes one billion lamports to make 1 SOL, just like cents make up a dollar, only much smaller.",
       "text": "1 SOL = ___ lamports.",
       "options": [
         "1,000,000,000",
@@ -156,7 +156,7 @@
         }
       ],
       "answer": "programs",
-      "explain": "Solana's apps are smart contracts called programs."
+      "explain": "On Solana, apps are built from smart contracts, and Solana calls these smart contracts programs. Lamports are tiny pieces of SOL, and blocks are groups of transactions."
     },
     {
       "kind": "card",
@@ -205,7 +205,7 @@
         }
       ],
       "answer": "stake",
-      "explain": "More stake means more voting weight and more blocks."
+      "explain": "In proof of stake, a validator's say depends on how much SOL is staked with it. More stake means more voting weight, and the validator gets to add more blocks."
     },
     {
       "kind": "card",
@@ -254,7 +254,7 @@
         }
       ],
       "answer": "18",
-      "explain": "The validator keeps 10%, which is 2 SOL, so you get 18 SOL."
+      "explain": "The validator keeps its commission of 10%. That is 2 SOL out of the 20 SOL in rewards, so 18 SOL comes to you."
     },
     {
       "kind": "card",
@@ -294,7 +294,7 @@
         }
       ],
       "answer": "days",
-      "explain": "An epoch is a round of about two to three days."
+      "explain": "An epoch is one round on Solana, and it lasts about two to three days. This matters because staking changes, like unstaking, wait for the epoch to end."
     },
     {
       "kind": "card",
@@ -334,7 +334,7 @@
         }
       ],
       "answer": "staked",
-      "explain": "An LST stands for your staked SOL plus rewards, like a coat-check ticket."
+      "explain": "An LST stands for your staked SOL plus the rewards it earns. It works like a coat-check ticket: you hand in your SOL, and the ticket shows it is still yours."
     },
     {
       "kind": "card",
@@ -383,7 +383,7 @@
         }
       ],
       "answer": "10",
-      "explain": "$10 billion out of $100 billion is 10%."
+      "explain": "Liquid staking is $10 billion out of $100 billion in DeFi. $10 billion ÷ $100 billion = 10%. So in this example, one dollar in every ten in DeFi sits in liquid staking."
     },
     {
       "kind": "card",
@@ -397,7 +397,7 @@
       "id": "q1",
       "phase": "practise",
       "prompt": "Match each word to its meaning.",
-      "explain": "Validators run the network; delegated SOL stays yours.",
+      "explain": "Validators run the network and take a cut of rewards called commission. When you delegate, you only lend your stake weight, so your SOL stays yours. Unstaking waits for the epoch to end.",
       "pairs": [
         {
           "left": "Validator",
@@ -437,14 +437,14 @@
         }
       ],
       "answer": "you",
-      "explain": "It stays yours: the validator can't spend it. But staked SOL is locked until you unstake and the epoch ends."
+      "explain": "Your delegated SOL stays yours, and the validator can't spend it. But staked SOL is locked, so you can only use it after you unstake and the epoch ends."
     },
     {
       "kind": "fill",
       "id": "q3",
       "phase": "practise",
       "prompt": "A site promises guaranteed rewards. Why is that a red flag?",
-      "explain": "Real rewards vary, so a guarantee is a warning sign.",
+      "explain": "Staking rewards change over time, so nobody can honestly promise a fixed amount. A site that guarantees rewards is a warning sign.",
       "text": "Staking rewards ___ over time and are never ___.",
       "options": [
         "change",
@@ -476,7 +476,7 @@
         }
       ],
       "answer": "epoch",
-      "explain": "Unstaked SOL unlocks once the current epoch ends."
+      "explain": "When you unstake, your SOL does not come back at once. It unlocks once the current epoch ends, which can take a few days."
     },
     {
       "kind": "choice",

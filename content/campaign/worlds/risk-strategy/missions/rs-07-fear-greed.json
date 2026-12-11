@@ -59,7 +59,7 @@
         }
       ],
       "answer": "bubble",
-      "explain": "Excitement lifted tulip prices far too high, then they crashed in 1637."
+      "explain": "Tulip mania was a bubble. Excitement pushed tulip prices far too high, and then they crashed in 1637."
     },
     {
       "kind": "card",
@@ -99,7 +99,7 @@
         }
       ],
       "answer": "who",
-      "explain": "Panic selling is the feeling deciding, not your plan."
+      "explain": "The price can be the same, but who decided is different. A planned exit follows your plan, while a panic sale lets fear decide."
     },
     {
       "kind": "card",
@@ -148,7 +148,7 @@
         }
       ],
       "answer": "source",
-      "explain": "Vague scary talk is FUD; check the source before fear decides."
+      "explain": "Vague scary talk with no source is called FUD. Check the source first, so fear doesn't make the decision for you."
     },
     {
       "kind": "card",
@@ -182,7 +182,7 @@
       "id": "k4",
       "phase": "practise",
       "prompt": "Fill the gap.",
-      "explain": "($40 − $50) ÷ $50 × 100 = −20%.",
+      "explain": "The change is ($40 − $50) ÷ $50 × 100 = −20%. The price lost $10, which is one fifth of where it started.",
       "text": "From $50 to $40 (example) is a ___ move.",
       "options": [
         "−10%",
@@ -220,14 +220,14 @@
         }
       ],
       "answer": "fomo",
-      "explain": "Rushing in because others are excited is fear of missing out."
+      "explain": "Rushing in just because others are excited is FOMO, the fear of missing out. The excitement is deciding, not your plan."
     },
     {
       "kind": "match",
       "id": "q2",
       "phase": "practise",
       "prompt": "Match each pair.",
-      "explain": "Each one is a feeling, or scary talk, taking over from the plan.",
+      "explain": "Each of these is a feeling, or scary talk, taking over from your plan. Learning their names helps you notice them when they happen.",
       "pairs": [
         {
           "left": "FOMO",
@@ -252,7 +252,7 @@
       "id": "q3",
       "phase": "practise",
       "prompt": "Fill the gap.",
-      "explain": "Acting on fear instead of your plan is panic selling.",
+      "explain": "Panic selling means acting on your feelings, usually fear, instead of your plan. The plan was made while calm, so it is the better guide.",
       "text": "Panic selling means acting on ___ instead of your plan.",
       "options": [
         "feelings",
@@ -268,7 +268,7 @@
       "id": "q4",
       "phase": "practise",
       "prompt": "Put the steps in order.",
-      "explain": "A pause lets the feeling pass so your plan decides.",
+      "explain": "Write your plan first, while you are calm. When fear or greed rushes in, pause and wait so the feeling can pass, then check your written plan.",
       "items": [
         "Write your plan",
         "Feel a rush of fear or greed",

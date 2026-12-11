@@ -43,7 +43,7 @@
         }
       ],
       "answer": "spl",
-      "explain": "Tokens made with Solana's standard token program are SPL tokens."
+      "explain": "Most Solana tokens are made with Solana's standard token program. Tokens made this way are called SPL tokens."
     },
     {
       "kind": "card",
@@ -83,7 +83,7 @@
         }
       ],
       "answer": "id",
-      "explain": "The mint address is a token's true ID, like a passport number."
+      "explain": "The mint address is a token's unique ID on Solana, like a passport number. Names and prices can repeat or change, but the mint address points to exactly one token."
     },
     {
       "kind": "card",
@@ -108,7 +108,7 @@
       "id": "k3",
       "phase": "practise",
       "prompt": "Checking a token. Put the steps in order.",
-      "explain": "Find the real address, compare it, and check the ends: a fake may differ by one character.",
+      "explain": "First find the real mint address on the official site, then compare it with the one in your wallet. Check the start and end characters too, because a fake may differ by just one character.",
       "items": [
         "Find its mint address on the official site",
         "Compare it with the one in your wallet",
@@ -142,7 +142,7 @@
       "id": "k4",
       "phase": "practise",
       "prompt": "Match each to its meaning.",
-      "explain": "An active authority means someone else still controls the token.",
+      "explain": "The mint authority can create more of a token, and the freeze authority can stop you moving it. If a power is still active, someone else still has control. Revoked means nobody holds it.",
       "pairs": [
         {
           "left": "Mint authority",
@@ -196,7 +196,7 @@
         }
       ],
       "answer": "wallet",
-      "explain": "You send to a wallet address; never send coins to a token's address."
+      "explain": "You always send coins to the person's wallet address, so Ben sends to Mia's wallet. Never send coins to a token's address."
     },
     {
       "kind": "card",
@@ -210,7 +210,7 @@
       "id": "q1",
       "phase": "practise",
       "prompt": "Match each word to its meaning.",
-      "explain": "Names repeat; the mint address identifies exactly one token.",
+      "explain": "Anyone can copy a token's name and logo, so names repeat. The mint address is different: it is the unique ID of exactly one token.",
       "pairs": [
         {
           "left": "Mint address",
@@ -246,7 +246,7 @@
         }
       ],
       "answer": "mint",
-      "explain": "Names and logos copy easily. The mint address is the check."
+      "explain": "Names and logos are easy to copy, so they can't tell you which token is real. The mint address is the true check."
     },
     {
       "kind": "choice",
@@ -268,14 +268,14 @@
         }
       ],
       "answer": "anyone",
-      "explain": "Anyone can make a token, which is why fakes are common."
+      "explain": "On Solana, anyone can make a token. That is why fake tokens are common, and why you should always check the mint address."
     },
     {
       "kind": "fill",
       "id": "q4",
       "phase": "practise",
       "prompt": "How do you spot a copycat token?",
-      "explain": "Nothing stops a copycat name, so check the mint address.",
+      "explain": "Nothing stops someone from copying a token's name and logo. The mint address can't be copied, so it is the thing to check.",
       "text": "Names and logos are easy to ___, so check the ___ address.",
       "options": [
         "copy",
@@ -308,7 +308,7 @@
         }
       ],
       "answer": "fake",
-      "explain": "Names and logos copy easily. A different mint address means a different token."
+      "explain": "Names and logos are easy to copy. The mint address is what counts, and a different mint address means it is a different token, not the real USDC."
     },
     {
       "kind": "live",

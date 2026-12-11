@@ -43,7 +43,7 @@
         }
       ],
       "answer": "30",
-      "explain": "Market cap = price × circulating supply = $3 × 10 million = $30 million."
+      "explain": "Market cap is price × circulating supply. Here that is $3 × 10 million = $30 million, the value of all the coins out now."
     },
     {
       "kind": "card",
@@ -92,7 +92,7 @@
         }
       ],
       "answer": "large",
-      "explain": "The biggest coins by market cap are large caps."
+      "explain": "Coins are grouped by market cap. The biggest ones, like Bitcoin and Ethereum, are worth many billions, so they are called large caps."
     },
     {
       "kind": "card",
@@ -132,7 +132,7 @@
         }
       ],
       "answer": "cap",
-      "explain": "Rank by market cap, never by price; #1 is the biggest."
+      "explain": "Coins are ranked by market cap, never by price, with the biggest first. So #1 is the biggest coin, not the most expensive one."
     },
     {
       "kind": "card",
@@ -172,7 +172,7 @@
         }
       ],
       "answer": "20",
-      "explain": "0.01 is one hundredth: $2,000 ÷ 100 = $20."
+      "explain": "0.01 means one hundredth of a coin. $2,000 ÷ 100 = $20, so one hundredth of this coin costs $20."
     },
     {
       "kind": "card",
@@ -186,7 +186,7 @@
       "id": "q1",
       "phase": "practise",
       "prompt": "Fill the gap.",
-      "explain": "Market cap = price × supply = $2 × 50 million.",
+      "explain": "Market cap is price × supply, so $2 × 50 million coins = $100 million. That is the value of all the coins together.",
       "text": "$2 × 50 million coins = a ___ market cap.",
       "options": [
         "$100 million",
@@ -217,14 +217,14 @@
         }
       ],
       "answer": "cant",
-      "explain": "Price alone isn't enough. You need price × supply."
+      "explain": "A coin's price alone can't tell you its size. You also need its supply, because market cap is price × supply."
     },
     {
       "kind": "match",
       "id": "q3",
       "phase": "practise",
       "prompt": "Match each term to its fact.",
-      "explain": "Small caps take less money to move, so they swing more.",
+      "explain": "Market cap is price × circulating supply. Small caps take less money to move, so they usually swing more, while large caps take far more money to move.",
       "pairs": [
         {
           "left": "Market cap",
@@ -260,7 +260,7 @@
         }
       ],
       "answer": "y",
-      "explain": "X is $10 million, Y is $100 million."
+      "explain": "X is $10 × 1 million = $10 million, and Y is $1 × 100 million = $100 million. Y has the larger cap, even though each of its coins costs less."
     },
     {
       "kind": "choice",

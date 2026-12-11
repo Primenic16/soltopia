@@ -59,7 +59,7 @@
         }
       ],
       "answer": "wide",
-      "explain": "90, 100 and 110 are more spread out around their average."
+      "explain": "90, 100 and 110 are more spread out around their average of 100 than 99, 100 and 101 are. More spread means a bigger standard deviation."
     },
     {
       "kind": "card",
@@ -108,7 +108,7 @@
         }
       ],
       "answer": "swing",
-      "explain": "Wide bands picture high volatility, not direction."
+      "explain": "Wide bands show that price has been swinging a lot, which is high volatility. They say how much price moved, not which way it goes next."
     },
     {
       "kind": "choice",
@@ -130,7 +130,7 @@
         }
       ],
       "answer": "no",
-      "explain": "A touch only says price is high compared with its recent average."
+      "explain": "A touch of the upper band only says price is high compared with its recent average. In a strong trend, price can ride the band instead of turning back."
     },
     {
       "kind": "card",
@@ -155,7 +155,7 @@
       "id": "k4",
       "phase": "practise",
       "prompt": "Fill the gap.",
-      "explain": "(105 − 100) ÷ 100 × 100 = 5%.",
+      "explain": "(105 − 100) ÷ 100 × 100 = 5%. This means price moved 5% between the day's low and its high.",
       "text": "High $105, low $100, open $100 (example). The day's swing is ___.",
       "options": [
         "5%",
@@ -193,7 +193,7 @@
         }
       ],
       "answer": "right",
-      "explain": "Bigger swings mean higher volatility, so wider bands.",
+      "explain": "The bands widen when price swings more. The big swings on the right mean higher volatility, so that is where the bands would be widest.",
       "chart": {
         "illustration": true,
         "candles": [
@@ -268,14 +268,14 @@
         }
       ],
       "answer": "calm",
-      "explain": "A squeeze describes a quiet past, not which way or when."
+      "explain": "Tight bands show that price has been calm. A squeeze describes a quiet past, and it doesn't say which way price moves or when."
     },
     {
       "kind": "fill",
       "id": "q3",
       "phase": "practise",
       "prompt": "Fill the gap.",
-      "explain": "The bands are drawn around a moving average.",
+      "explain": "Bollinger Bands are drawn around a moving average. The middle line is that average, with one band above it and one below.",
       "text": "The middle line of Bollinger Bands is a ___.",
       "options": [
         "moving average",
@@ -291,7 +291,7 @@
       "id": "q4",
       "phase": "practise",
       "prompt": "Match what you see to what it means.",
-      "explain": "Bands describe volatility and position, not a signal.",
+      "explain": "Bands widen when price swings a lot and squeeze when it has been calm. Price at the upper band is high versus its recent average. They describe volatility and position, not a signal.",
       "pairs": [
         {
           "left": "Bands widen",

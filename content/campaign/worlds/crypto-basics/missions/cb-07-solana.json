@@ -87,7 +87,7 @@
       "id": "k2",
       "phase": "practise",
       "prompt": "Fill the gap.",
-      "explain": "Speed is how many actions a network handles each second.",
+      "explain": "Network speed is often measured in transactions per second. It counts how many payments and other actions the network can handle each second.",
       "text": "Network speed is often measured in transactions per ___.",
       "options": [
         "second",
@@ -185,7 +185,7 @@
         }
       ],
       "answer": "b",
-      "explain": "Compare the size and ignore the sign: 8% is a bigger move than 3%."
+      "explain": "To compare moves, look at the size and ignore the plus or minus sign. An 8% drop is a bigger move than a 3% rise."
     },
     {
       "kind": "choice",
@@ -236,14 +236,14 @@
         }
       ],
       "answer": "fast",
-      "explain": "Speed and low fees are Solana's big ideas."
+      "explain": "Solana is known for speed and low fees. Transactions go through fast, and a normal fee is a tiny fraction of a cent."
     },
     {
       "kind": "fill",
       "id": "q2",
       "phase": "practise",
       "prompt": "Fill the gap.",
-      "explain": "SOL pays fees and is staked by validators.",
+      "explain": "Solana's coin is SOL. It's used to pay fees, and validators stake it to help keep the network secure.",
       "text": "Solana's coin is called ___.",
       "options": [
         "SOL",
@@ -259,7 +259,7 @@
       "id": "q3",
       "phase": "practise",
       "prompt": "Match each Solana fact.",
-      "explain": "Solana: launched 2020, tiny fees, staking helps security.",
+      "explain": "Solana launched in 2020. A normal fee is a tiny fraction of a cent, and staking means locking up SOL to help secure the network.",
       "pairs": [
         {
           "left": "Launched",
@@ -295,7 +295,7 @@
         }
       ],
       "answer": "small",
-      "explain": "Tiny costs make tiny payments sensible. Low fees don't stop scams."
+      "explain": "When fees are tiny, small payments make sense because the fee doesn't eat them up. But low fees don't stop scams, and they don't make anyone rich."
     },
     {
       "kind": "choice",

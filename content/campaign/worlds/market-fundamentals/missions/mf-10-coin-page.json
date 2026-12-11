@@ -28,7 +28,7 @@
       "id": "k1",
       "phase": "practise",
       "prompt": "Fill the gap.",
-      "explain": "It compares now with 24 hours ago, never with tomorrow.",
+      "explain": "The 24h change compares the price now with the price 24 hours ago. It looks back only, so it is never a forecast for tomorrow.",
       "text": "The 24h change looks ___ only; it is not a forecast.",
       "options": [
         "back",
@@ -86,7 +86,7 @@
         }
       ],
       "answer": "21",
-      "explain": "Bitcoin's hard cap is 21 million coins."
+      "explain": "Bitcoin has a hard cap of 21 million coins. That is its max supply, so no more than 21 million can ever exist."
     },
     {
       "kind": "card",
@@ -126,7 +126,7 @@
         }
       ],
       "answer": "40",
-      "explain": "FDV = price × max supply = $1 × 40 million = $40 million."
+      "explain": "FDV is price × max supply, so $1 × 40 million = $40 million. It shows what the coin would be worth if all 40 million coins were out."
     },
     {
       "kind": "card",
@@ -262,7 +262,7 @@
         }
       ],
       "answer": "high",
-      "explain": "Simple resistance is the recent highest high; support is the recent lowest low."
+      "explain": "In this simple version, resistance is the recent highest high. Support is the opposite, the recent lowest low."
     },
     {
       "kind": "card",
@@ -302,7 +302,7 @@
         }
       ],
       "answer": "bottom",
-      "explain": "$41 is close to the $40 low: near the bottom of the range."
+      "explain": "The range runs from $40 to $50. A last close of $41 is just $1 above the $40 low, so it sits near the bottom of the range."
     },
     {
       "kind": "card",
@@ -316,7 +316,7 @@
       "id": "q1",
       "phase": "practise",
       "prompt": "Match each number to what it tells you.",
-      "explain": "Each number on a coin page answers a different question.",
+      "explain": "Each number on a coin page answers a different question. Volume shows how busy trading was, the 24h change looks back a day, and the two supply numbers count the coins.",
       "pairs": [
         {
           "left": "24h volume",
@@ -356,7 +356,7 @@
         }
       ],
       "answer": "past",
-      "explain": "The 24h change looks back, comparing now with 24 hours ago."
+      "explain": "The 24h change looks back, comparing the price now with 24 hours ago. So +5% means the price is 5% higher than a day ago. It is not a forecast."
     },
     {
       "kind": "choice",
@@ -378,7 +378,7 @@
         }
       ],
       "answer": "top",
-      "explain": "Range is about 90 to 110; the last close, 108, is near the top.",
+      "explain": "The range runs from about 90 to 110. The last close, 108, is only a little below 110, so it sits near the top.",
       "chart": {
         "illustration": true,
         "candles": [
@@ -432,7 +432,7 @@
       "id": "q4",
       "phase": "practise",
       "prompt": "Fill the gap.",
-      "explain": "No max supply means no fixed limit on total coins.",
+      "explain": "'Max supply: none' means there is no fixed limit on how many coins can ever exist. So the total number of coins is not capped.",
       "text": "'Max supply: none' means no ___ limit on how many coins can ever exist.",
       "options": [
         "fixed",

@@ -52,7 +52,7 @@
         }
       ],
       "answer": "schedule",
-      "explain": "DCA follows a schedule instead of trying to time the market."
+      "explain": "With DCA, the schedule decides when you buy, not the mood of the market or a tip. This means you don't have to guess the best moment."
     },
     {
       "kind": "card",
@@ -101,7 +101,7 @@
         }
       ],
       "answer": "20",
-      "explain": "Units = amount ÷ price: $80 ÷ $4 = 20."
+      "explain": "Units = amount ÷ price, so $80 ÷ $4 = 20 units. Each unit costs $4, so $80 buys twenty of them."
     },
     {
       "kind": "choice",
@@ -123,7 +123,7 @@
         }
       ],
       "answer": "more",
-      "explain": "The cheap buys bring more units, so they pull the average down."
+      "explain": "The same money buys more units when the price is low. Those extra cheap units pull your average price below the middle of the two prices."
     },
     {
       "kind": "card",
@@ -172,7 +172,7 @@
         }
       ],
       "answer": "m10",
-      "explain": "($45 − $50) ÷ $50 × 100 = −10%; minus means it fell."
+      "explain": "The change is ($45 − $50) ÷ $50 × 100 = −10%. The minus sign means the price fell, here by one tenth."
     },
     {
       "kind": "choice",
@@ -194,7 +194,7 @@
         }
       ],
       "answer": "all",
-      "explain": "A lump sum rides on one day's price."
+      "explain": "A lump sum means putting all your money in on one day. Your whole result then depends on that one day's price."
     },
     {
       "kind": "card",
@@ -223,14 +223,14 @@
         }
       ],
       "answer": "regular",
-      "explain": "DCA is a fixed amount on a fixed schedule, whatever the price."
+      "explain": "Dollar-cost averaging means putting in the same amount at regular times, whatever the price. It follows a plan instead of a feeling."
     },
     {
       "kind": "match",
       "id": "q2",
       "phase": "practise",
       "prompt": "Match each pair.",
-      "explain": "Units = amount ÷ price. $60 ÷ $20 = 3.",
+      "explain": "To find units, divide the amount by the price. For example, $60 ÷ $20 = 3 units, and the same rule works for each pair.",
       "pairs": [
         {
           "left": "$60 at $20",
@@ -251,7 +251,7 @@
       "id": "q3",
       "phase": "practise",
       "prompt": "Fill the gap.",
-      "explain": "20 units + 5 units = 25 for $200, so $8 each.",
+      "explain": "$100 at $5 buys 20 units and $100 at $20 buys 5 units. That is 25 units for $200, so the average is $8 each, lower than the middle price.",
       "text": "$100 at $5, then $100 at $20. Average price per unit: ___.",
       "options": [
         "$12.50",
@@ -278,7 +278,7 @@
         }
       ],
       "answer": "no",
-      "explain": "DCA spreads out timing; it can't stop a falling price."
+      "explain": "DCA spreads out when you buy, so you don't depend on one day's price. But if the price keeps falling, you can still lose money."
     },
     {
       "kind": "choice",

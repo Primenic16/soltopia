@@ -84,7 +84,7 @@
         }
       ],
       "answer": "swings",
-      "explain": "Volatility is how much and how fast a price swings."
+      "explain": "A volatile coin is one whose price swings a lot. Volatility measures how much and how fast a price moves up and down."
     },
     {
       "kind": "card",
@@ -124,7 +124,7 @@
         }
       ],
       "answer": "10",
-      "explain": "(210 − 190) ÷ 200 × 100 = 10%."
+      "explain": "The swing is high minus low, divided by the open: (210 − 190) ÷ 200 × 100 = 10%. So that day, the gap between the high and the low was 10% of the opening price."
     },
     {
       "kind": "card",
@@ -164,7 +164,7 @@
         }
       ],
       "answer": "both",
-      "explain": "Big swings go both ways: volatility measures risk, not profit."
+      "explain": "Big swings go both ways, so prices can rise a lot or drop a lot. Volatility measures risk, not profit."
     },
     {
       "kind": "card",
@@ -189,7 +189,7 @@
       "id": "k4",
       "phase": "practise",
       "prompt": "Fill the gap.",
-      "explain": "1 + 2 + 3 = 6, and 6 ÷ 3 = 2%.",
+      "explain": "To find the average, add the swings and divide by how many there are. 1 + 2 + 3 = 6, and 6 ÷ 3 = 2%, so the average swing is 2%.",
       "text": "Swings of 1%, 2% and 3% (examples) give an average of ___.",
       "options": [
         "2%",
@@ -227,14 +227,14 @@
         }
       ],
       "answer": "b",
-      "explain": "Coin B's typical swing is far bigger."
+      "explain": "Coin B swings 12% a day, while Coin A swings only 1%. The bigger the typical swing, the more volatile the coin, so Coin B is more volatile."
     },
     {
       "kind": "fill",
       "id": "q2",
       "phase": "practise",
       "prompt": "Fill the gap.",
-      "explain": "(110 − 90) ÷ 100 × 100 = 20%.",
+      "explain": "The swing is high minus low, divided by the open: (110 − 90) ÷ 100 × 100 = 20%. So the gap between the day's high and low was 20% of the opening price.",
       "text": "Open 100, high 110, low 90: a ___ daily swing.",
       "options": [
         "20%",
@@ -265,7 +265,7 @@
         }
       ],
       "answer": "jumpy",
-      "explain": "Every candle has a wide range: a volatile coin.",
+      "explain": "Every candle on this chart has a wide range, with big moves up and down. Big swings again and again are the sign of a volatile, jumpy coin.",
       "chart": {
         "illustration": true,
         "candles": [
@@ -313,7 +313,7 @@
       "id": "q4",
       "phase": "practise",
       "prompt": "Order by usual volatility, calmest first.",
-      "explain": "Stablecoins aim for almost none; small coins usually swing most.",
+      "explain": "Stablecoins aim to barely move at all, so they are the calmest. Bitcoin swings more, and small, less traded coins usually swing the most.",
       "items": [
         "A stablecoin",
         "Bitcoin",
@@ -344,7 +344,7 @@
         }
       ],
       "answer": "b",
-      "explain": "A bigger typical swing means more volatility: bigger moves both ways. It says nothing about profit."
+      "explain": "A bigger typical swing means more volatility, with bigger moves both up and down. It says nothing about profit."
     },
     {
       "kind": "live",

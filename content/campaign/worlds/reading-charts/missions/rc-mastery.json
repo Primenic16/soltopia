@@ -34,7 +34,7 @@
         }
       ],
       "answer": "sup",
-      "explain": "Falls kept stopping there: a floor, so support.",
+      "explain": "Falls kept stopping near 100, as if price hit a floor there. A price where falls keep stopping is called support.",
       "chart": {
         "illustration": true,
         "candles": [
@@ -106,14 +106,14 @@
         ]
       },
       "answer": 2,
-      "explain": "The third candle's bearish body (109 to 103) covers the bullish one (104 to 108)."
+      "explain": "The third candle's bearish body runs from 109 to 103 and covers the bullish body before it, from 104 to 108. A red body covering a green one is a bearish engulfing."
     },
     {
       "kind": "fill",
       "id": "mq3",
       "phase": "practise",
       "prompt": "Fill the gap.",
-      "explain": "A close above the level is a breakout. Nothing guarantees what's next.",
+      "explain": "A close above resistance is a breakout, and high volume adds weight to it. But nothing guarantees what happens next, so it can still fail.",
       "text": "Price closes above resistance on high volume. That's a ___, and it can still fail.",
       "options": [
         "breakout",
@@ -148,14 +148,14 @@
         }
       ],
       "answer": "none",
-      "explain": "All are lagging indicators built from past prices. They describe, not predict."
+      "explain": "RSI, MACD and Bollinger Bands are all lagging indicators built from past prices. They describe what happened, and none of them predicts tomorrow's price."
     },
     {
       "kind": "match",
       "id": "mq5",
       "phase": "practise",
       "prompt": "Match each coin to its percent rise.",
-      "explain": "A: 5 / 20 = +25%. B: 40 / 400 = +10%.",
+      "explain": "A: 5 / 20 = +25%. B: 40 / 400 = +10%. Coin B rose more in dollars, but coin A rose more compared with its starting price.",
       "pairs": [
         {
           "left": "Coin A: 20 to 25",
@@ -187,7 +187,7 @@
         }
       ],
       "answer": "up",
-      "explain": "(212 − 200) ÷ 200 × 100 = +6%: 5% or more, with the line heading up, so an uptrend."
+      "explain": "(212 − 200) ÷ 200 × 100 = +6%. That is 5% or more, and the line is heading up, so the check scores it as an uptrend."
     },
     {
       "kind": "choice",
@@ -209,7 +209,7 @@
         }
       ],
       "answer": "13",
-      "explain": "Add them: 52. Divide by how many there are, 4: 13."
+      "explain": "Add them up to get 52. Then divide by how many there are, 4, to get 13. The average sits between the lowest and the highest close."
     },
     {
       "kind": "choice",
@@ -275,7 +275,7 @@
         }
       ],
       "answer": "minus2",
-      "explain": "MACD = fast − slow = 98 − 100 = −2. Below zero: fast under slow."
+      "explain": "MACD = fast − slow = 98 − 100 = −2. A number below zero means the fast average is under the slow one."
     },
     {
       "kind": "choice",

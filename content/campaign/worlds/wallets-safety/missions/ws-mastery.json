@@ -19,7 +19,7 @@
       "id": "mq1",
       "phase": "practise",
       "prompt": "Match each to what it does.",
-      "explain": "Share only your address. The private key and seed phrase give full control.",
+      "explain": "Your public address is safe to share, because it is only for receiving. Your private key signs transactions and your seed phrase rebuilds all your keys, so both give full control.",
       "pairs": [
         {
           "left": "Public address",
@@ -55,7 +55,7 @@
         }
       ],
       "answer": "refuse",
-      "explain": "No real support team ever asks for your seed phrase."
+      "explain": "No real support team ever asks for your seed phrase, not even part of it. Anyone who asks for your words is trying to take your coins."
     },
     {
       "kind": "choice",
@@ -77,7 +77,7 @@
         }
       ],
       "answer": "custodial",
-      "explain": "On an exchange, the company holds the keys: not your keys, not your coins."
+      "explain": "An exchange account is custodial, because the company holds the keys. That is what people mean by not your keys, not your coins."
     },
     {
       "kind": "choice",
@@ -99,14 +99,14 @@
         }
       ],
       "answer": "stop",
-      "explain": "A mismatch can lose funds, and sends usually can't be undone."
+      "explain": "Stop and pick the matching network. A mismatch can lose your funds, and sends usually can't be undone, so there is no fixing it later."
     },
     {
       "kind": "fill",
       "id": "mq5",
       "phase": "practise",
       "prompt": "Fill the gap.",
-      "explain": "Each network's fees are paid in its own coin: SOL on Solana.",
+      "explain": "Each network's fees are paid in its own coin. On Solana that coin is SOL, so you need a little SOL even when you send other tokens.",
       "text": "On Solana, network fees are paid in ___.",
       "options": [
         "SOL",
@@ -137,7 +137,7 @@
         }
       ],
       "answer": "chain",
-      "explain": "Coins are recorded on the blockchain. A wallet only holds the keys, and the backup rebuilds them."
+      "explain": "Your coins are recorded on the blockchain, not in the phone. The wallet only holds the keys, and your backup rebuilds them on a new device."
     },
     {
       "kind": "choice",
@@ -159,7 +159,7 @@
         }
       ],
       "answer": "wallet",
-      "explain": "You receive at your wallet address. A token's address identifies the token; it's never where you send."
+      "explain": "You receive at your own wallet address. A token's address only identifies the token itself, so it is never where someone should send you money."
     },
     {
       "kind": "choice",
@@ -203,7 +203,7 @@
         }
       ],
       "answer": "address",
-      "explain": "Tickers and logos are easy to copy. Only the token address proves the token."
+      "explain": "Tickers and logos are easy to copy, so they can't tell you which coin is real. Only the token address, checked on the official site or CoinGecko, proves it."
     },
     {
       "kind": "choice",
@@ -247,7 +247,7 @@
         }
       ],
       "answer": "test",
-      "explain": "Paste and check, match the network, test small. Sends can't be undone."
+      "explain": "First check the address start, end and network, then send a small test. Sends can't be undone, so this proves the route works before the big amount moves."
     },
     {
       "kind": "live",

@@ -52,7 +52,7 @@
         }
       ],
       "answer": "level",
-      "explain": "Levels turn the trend into a map; readings near them mean more."
+      "explain": "Support and resistance levels turn the trend into a map. A pattern or indicator reading near one of these levels means more than one far from any level."
     },
     {
       "kind": "card",
@@ -92,7 +92,7 @@
         }
       ],
       "answer": "clear",
-      "explain": "Confluence makes the picture clearer, but everything on the list describes the past."
+      "explain": "When several separate clues agree, that is called confluence, and it makes the picture clearer. But everything on the list describes the past, so it is still not a promise."
     },
     {
       "kind": "card",
@@ -141,7 +141,7 @@
         }
       ],
       "answer": "bias",
-      "explain": "Seeing only the clues that match your hopes is confirmation bias."
+      "explain": "Seeing only the clues that match your hopes is confirmation bias. Here, noticing the hammer while ignoring the downtrend is exactly that."
     },
     {
       "kind": "card",
@@ -155,7 +155,7 @@
       "id": "q1",
       "phase": "practise",
       "prompt": "Put the checklist in order.",
-      "explain": "Start with the big picture, then zoom into details.",
+      "explain": "Start with the big picture, which is the trend. Then look at support and resistance levels, and finally zoom into details like volume and timeframe.",
       "items": [
         "The trend",
         "Support and resistance levels",
@@ -186,7 +186,7 @@
         }
       ],
       "answer": "still",
-      "explain": "The structure is still down. One candle isn't a verdict.",
+      "explain": "The chart still shows lower highs and lower lows, so the structure is still down. A hammer is a single candle, and one candle isn't a verdict.",
       "chart": {
         "illustration": true,
         "candles": [
@@ -228,7 +228,7 @@
       "id": "q3",
       "phase": "practise",
       "prompt": "Fill the gap.",
-      "explain": "Timeframes can disagree. Always say which one you read.",
+      "explain": "A daily chart and a 30-minute chart cover different stretches of time, so both can be right. Always say which timeframe you read.",
       "text": "A daily chart trends up, a 30-minute chart trends down. Both can be right: timeframes can ___.",
       "options": [
         "disagree",
@@ -259,7 +259,7 @@
         }
       ],
       "answer": "several",
-      "explain": "Look for confluence: trend, levels, volume and timeframe agreeing. Still a description, not a prediction."
+      "explain": "A careful reader looks for several signals that agree, like trend, levels, volume and timeframe. This is called confluence, and it is still a description, not a prediction."
     },
     {
       "kind": "choice",

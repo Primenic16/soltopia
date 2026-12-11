@@ -52,7 +52,7 @@
         }
       ],
       "answer": "seed",
-      "explain": "Seed phrases and keys never go on the chain."
+      "explain": "A block explorer shows public data, like transactions and wallet addresses. Seed phrases and private keys never go on the chain, so it can never show them."
     },
     {
       "kind": "card",
@@ -92,7 +92,7 @@
         }
       ],
       "answer": "id",
-      "explain": "Paste the signature into an explorer to see the whole transaction."
+      "explain": "A transaction signature works as the transaction's ID. Paste it into a block explorer and you can see the whole transaction."
     },
     {
       "kind": "card",
@@ -132,7 +132,7 @@
         }
       ],
       "answer": "most",
-      "explain": "Top holders are the wallets with the biggest share."
+      "explain": "A top holders list shows the wallets that hold the biggest share of a token. It does not show profits or who will buy next."
     },
     {
       "kind": "card",
@@ -181,7 +181,7 @@
         }
       ],
       "answer": "count",
-      "explain": "A trade count shows how many swaps, not how much money."
+      "explain": "A trade count only tells you how many swaps happened, not how much money moved. So 900 buys and 300 sells could still mean more money went out through the sells."
     },
     {
       "kind": "card",
@@ -195,7 +195,7 @@
       "id": "q1",
       "phase": "practise",
       "prompt": "Looking up a transaction.",
-      "explain": "Block explorers read the public chain and show every transaction.",
+      "explain": "A block explorer like Solscan reads the public chain and shows every transaction. That makes it the tool for looking one up.",
       "text": "To look up a Solana transaction, use a ___ like Solscan.",
       "options": [
         "block explorer",
@@ -226,7 +226,7 @@
         }
       ],
       "answer": "dump",
-      "explain": "Concentrated supply lets a few holders move the price hard."
+      "explain": "When a few wallets hold most of a token, one big sale from them can drop the price hard. That is why concentrated supply is a risk."
     },
     {
       "kind": "choice",
@@ -248,14 +248,14 @@
         }
       ],
       "answer": "transfer",
-      "explain": "The chain shows what moved, not why."
+      "explain": "The chain shows what moved, but not why it moved. A whale's transfer only proves that a transfer happened, not where the price will go."
     },
     {
       "kind": "match",
       "id": "q4",
       "phase": "practise",
       "prompt": "Match each to what's true.",
-      "explain": "Explorers show public details; seed phrases are never on-chain.",
+      "explain": "A block explorer shows public transaction details, and a whale is a wallet holding a huge amount. Seed phrases are never on-chain, so no explorer can show them.",
       "pairs": [
         {
           "left": "Block explorer",

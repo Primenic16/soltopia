@@ -34,14 +34,14 @@
         }
       ],
       "answer": "wait",
-      "explain": "Unstaked SOL unlocks after the current epoch."
+      "explain": "Unstaked SOL does not come back instantly. It unlocks after the current epoch ends, which takes a few days."
     },
     {
       "kind": "match",
       "id": "mq2",
       "phase": "practise",
       "prompt": "Match each word to its meaning.",
-      "explain": "Four words from this world, each with its own meaning.",
+      "explain": "These four words come from this world, and each has its own meaning. Slippage and rug pulls hurt prices, airdrops send tokens to many wallets, and validators check transactions.",
       "pairs": [
         {
           "left": "Slippage",
@@ -66,7 +66,7 @@
       "id": "mq3",
       "phase": "practise",
       "prompt": "Two tokens share a name.",
-      "explain": "Names and logos can be copied; mint addresses are unique.",
+      "explain": "Names and logos can be copied, so two tokens can both be called USDC. Mint addresses are unique, so the mint address shows which one is real.",
       "text": "Two tokens are both called USDC. To find the real one, check the ___ address.",
       "options": [
         "mint",
@@ -93,7 +93,7 @@
         }
       ],
       "answer": "reject",
-      "explain": "Malicious transactions can drain a wallet. Don't sign the unexpected."
+      "explain": "A malicious transaction can drain your wallet. If a surprise token's site asks you to sign, reject it and leave the token alone."
     },
     {
       "kind": "choice",
@@ -119,7 +119,7 @@
         }
       ],
       "answer": "small",
-      "explain": "Limits keep risk small, and nobody can promise profit."
+      "explain": "A small, separate wallet with limits keeps your risk small if the agent makes a mistake. Never hand over your seed phrase, and remember that nobody can promise profit."
     },
     {
       "kind": "choice",
@@ -141,7 +141,7 @@
         }
       ],
       "answer": "liq",
-      "explain": "That's liquidation: the smart contract sells collateral automatically."
+      "explain": "This is called liquidation. When collateral falls too far, the smart contract sells it automatically to repay the loan."
     },
     {
       "kind": "choice",
@@ -163,7 +163,7 @@
         }
       ],
       "answer": "token",
-      "explain": "You own the token; art rights usually stay with the artist."
+      "explain": "When you buy an NFT, you usually own the token, not the copyright. The art rights usually stay with the artist."
     },
     {
       "kind": "choice",
@@ -185,7 +185,7 @@
         }
       ],
       "answer": "seed",
-      "explain": "Seed phrases and private keys are never on the chain."
+      "explain": "Seed phrases and private keys are never on the chain. A block explorer only shows public data, so it can never show them."
     },
     {
       "kind": "choice",
@@ -207,7 +207,7 @@
         }
       ],
       "answer": "route",
-      "explain": "Aggregators compare pools and DEXs so your swap finds a good route."
+      "explain": "An aggregator like Jupiter compares many pools and DEXs for you. That way your swap finds a good route."
     },
     {
       "kind": "live",

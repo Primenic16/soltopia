@@ -61,7 +61,7 @@ export function buildRangeFinder(series: DailySeries[]): QuestionStep[] {
         { id: "open", label: usd(d[0].o) },
       ], lo),
       answer: "lo",
-      explain: `The bottom was ${usd(lo)} on ${fmtDay(loDay.t)}. Support is just where buyers stepped in before; it can break.`,
+      explain: `The bottom was ${usd(lo)} on ${fmtDay(loDay.t)}. Support is just a level where buyers stepped in before. It can still break.`,
       chart: { candles: d, illustration: false },
       data: src(s),
     } satisfies ChoiceStep);
@@ -152,7 +152,7 @@ export function buildVolatilityCheck(series: DailySeries[]): QuestionStep[] {
         prompt: "Tap the wildest coin: biggest average daily swing.",
         bars: rows.map((r) => ({ label: r.s.coinName, value: r.avg, display: `${r.avg.toFixed(1)}%` })),
         answer: rows.indexOf(by[0]),
-        explain: "Bigger swings mean more risk, both ways.",
+        explain: "The coin with the bigger daily swings is the more volatile one. Bigger swings mean more risk, because the price can move a lot in either direction.",
         data: { ...src(by[0].s), coin: rows.map((r) => r.s.coin).join(","), coinName: rows.map((r) => r.s.coinName).join(", ") },
       } satisfies BarPickStep);
     }
@@ -187,7 +187,7 @@ export function buildVolatilityCheck(series: DailySeries[]): QuestionStep[] {
         prompt: `${sol.s.coinName}: a typical day's swing?`,
         choices: buckets.map(({ id, label }) => ({ id, label })),
         answer: hit.id,
-        explain: `The average daily range was ${sol.avg.toFixed(1)}% of the price; the widest day was ${sol.max.toFixed(1)}%. Compare: a savings account doesn't move like that in a year.`,
+        explain: `On an average day the price swung ${sol.avg.toFixed(1)}%, and the widest day swung ${sol.max.toFixed(1)}%. A savings account doesn't move like that in a whole year.`,
         visual: swingViz(sol),
         data: src(sol.s),
       } satisfies ChoiceStep);
@@ -257,7 +257,7 @@ export function buildPercentChange(series: DailySeries[]): QuestionStep[] {
         { id: "same", label: "$100.00" },
       ], v),
       answer: "right",
-      explain: `$100 × (1 ${ch >= 0 ? "+" : "−"} ${Math.abs(ch).toFixed(2)}%) = $${v.toFixed(2)}. Real trades would also pay fees, which shrink the result.`,
+      explain: `$100 × (1 ${ch >= 0 ? "+" : "−"} ${Math.abs(ch).toFixed(2)}%) = $${v.toFixed(2)}. That is what $100 would have become. Real trades would also pay fees, which make the result a little smaller.`,
       data: src(s),
     } satisfies ChoiceStep);
   }
@@ -282,7 +282,7 @@ export function buildGlobalMarket(g: GlobalData, fetchedAt: string): QuestionSte
         { id: "less", label: "Less than half" },
       ],
       answer: more ? "more" : "less",
-      explain: `Bitcoin dominance is ${g.btcDominance.toFixed(1)}%${g.ethDominance ? `; Ethereum is ${g.ethDominance.toFixed(1)}%` : ""}. Thousands of other coins share the rest.`,
+      explain: `Bitcoin makes up ${g.btcDominance.toFixed(1)}% of the whole market${g.ethDominance ? `, and Ethereum makes up ${g.ethDominance.toFixed(1)}%` : ""}. Thousands of other coins share what is left.`,
       visual: { type: "donut", slices: [{ label: "Bitcoin", value: g.btcDominance, display: tn((T * g.btcDominance) / 100) }, { label: "Everything else", value: 100 - g.btcDominance, display: tn((T * (100 - g.btcDominance)) / 100) }], note: "Whole crypto market, by value" },
       data,
     } satisfies ChoiceStep);
@@ -298,7 +298,7 @@ export function buildGlobalMarket(g: GlobalData, fetchedAt: string): QuestionSte
       prompt: "Add the slices. The whole market is worth…",
       choices: shuffle(opts.map((v, i) => ({ id: ["small", "right", "huge"][i], label: fmt(v) })), t),
       answer: "right",
-      explain: `CoinGecko puts it at ${fmt(t)}${g.activeCryptos ? `, across ${g.activeCryptos.toLocaleString("en-US")} tracked cryptocurrencies` : ""}.`,
+      explain: `CoinGecko puts the whole market at ${fmt(t)}${g.activeCryptos ? `, across ${g.activeCryptos.toLocaleString("en-US")} cryptocurrencies it tracks` : ""}. That is the value of all coins added together.`,
       visual: { type: "donut", slices: [{ label: "Bitcoin", value: g.btcDominance, display: tn((t * g.btcDominance) / 100) }, ...(g.ethDominance ? [{ label: "Ethereum", value: g.ethDominance, display: tn((t * g.ethDominance) / 100) }] : []), { label: "All others", value: 100 - g.btcDominance - (g.ethDominance ?? 0), display: tn((t * (100 - g.btcDominance - (g.ethDominance ?? 0))) / 100) }] },
       data,
     } satisfies ChoiceStep);

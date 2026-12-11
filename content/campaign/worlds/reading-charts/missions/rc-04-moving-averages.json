@@ -37,7 +37,7 @@
       "id": "k1",
       "phase": "practise",
       "prompt": "Fill the gap.",
-      "explain": "Add them up (18), then divide by 3: 6.",
+      "explain": "Add the closes up: 4 + 6 + 8 = 18. Then divide by 3, the number of closes, to get 6. The average sits in the middle of the three.",
       "text": "Closes of 4, 6 and 8 (example). Their simple moving average is ___.",
       "options": [
         "6",
@@ -142,7 +142,7 @@
         }
       ],
       "answer": "up",
-      "explain": "Above a rising average often goes with an uptrend: a description, not a promise."
+      "explain": "When price sits above an average that is rising, it often goes with an uptrend. This describes what has happened, not a promise of what comes next."
     },
     {
       "kind": "choice",
@@ -164,7 +164,7 @@
         }
       ],
       "answer": "past",
-      "explain": "Built from past closes, it follows price instead of leading it: it lags."
+      "explain": "A moving average is built only from past closes. So it follows price instead of leading it, which is why it turns later. This is called lag."
     },
     {
       "kind": "card",
@@ -204,7 +204,7 @@
         }
       ],
       "answer": "up",
-      "explain": "It went from $50 to $52: recent closes were higher than the ones dropping out."
+      "explain": "The average went from $50 to $52, so it is rising. That happens when the newest closes are higher than the old ones dropping out of the average."
     },
     {
       "kind": "card",
@@ -238,7 +238,7 @@
       "id": "k5",
       "phase": "practise",
       "prompt": "Match each name to its meaning.",
-      "explain": "Crossovers only say two lines swapped places; longer averages are smoother and later.",
+      "explain": "A golden cross or a death cross only says that two lines swapped places. Longer averages, like the 200-day, are smoother and react later, so they show the bigger picture.",
       "pairs": [
         {
           "left": "Golden cross",
@@ -281,7 +281,7 @@
         }
       ],
       "answer": "104",
-      "explain": "520 divided by 5 is 104.",
+      "explain": "Add the five closes to get 520, then divide by 5 to get 104. The average sits in the middle, because the closes rose by the same step each time.",
       "chart": {
         "illustration": true,
         "candles": [
@@ -323,7 +323,7 @@
       "id": "q2",
       "phase": "practise",
       "prompt": "Order from jumpiest to smoothest.",
-      "explain": "Averages move slower than price, and longer ones are smoother.",
+      "explain": "Daily price jumps around the most. Averages move more slowly than price, and the longer the average, the smoother the line.",
       "items": [
         "Daily price",
         "7-day average",
@@ -339,7 +339,7 @@
       "id": "q3",
       "phase": "practise",
       "prompt": "Match where price sits to the reading.",
-      "explain": "These describe the past, not the future.",
+      "explain": "Above a rising average fits an uptrend, and below a falling one fits a downtrend. Crossing back and forth means no clear trend. These describe the past, not the future.",
       "pairs": [
         {
           "left": "Above a rising average",
@@ -371,7 +371,7 @@
         }
       ],
       "answer": "no",
-      "explain": "Averages describe the past. No indicator predicts the future."
+      "explain": "A moving average is built from past closes, so it lags behind price. Averages describe the past, and no indicator can tell you tomorrow's price."
     },
     {
       "kind": "choice",
@@ -393,7 +393,7 @@
         }
       ],
       "answer": "below",
-      "explain": "$18 is under $20, and the average fell from $21 to $20. That describes the past few days; it doesn't say where price goes."
+      "explain": "$18 is under $20, and the average fell from $21 to $20. So price is below a falling average. That describes the past few days, but it doesn't say where price goes next."
     },
     {
       "kind": "live",

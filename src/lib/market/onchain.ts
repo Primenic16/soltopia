@@ -69,7 +69,7 @@ export function buildPoolCheck(all: Pool[], fetchedAt: string): QuestionStep[] {
       prompt: "Tap the deepest SOL/USDC pool.",
       bars: liqBars(byName),
       answer: byName.indexOf(deep),
-      explain: `${dexName(deep.dex)} holds the most: ${usd(deep.liquidityUsd)}. Each DEX has its own pool.`,
+      explain: `${dexName(deep.dex)} holds the most, with ${usd(deep.liquidityUsd)} in its pool. Each DEX has its own separate pool, so liquidity can differ a lot between them.`,
       data,
     } satisfies BarPickStep);
   }
@@ -83,7 +83,7 @@ export function buildPoolCheck(all: Pool[], fetchedAt: string): QuestionStep[] {
       text: "The ___ pool, because it's ___.",
       options: [dexName(deep.dex), dexName(thin.dex), "deeper", "newer"],
       answer: [dexName(deep.dex), "deeper"],
-      explain: "A deeper pool barely notices your swap, so the price slips less.",
+      explain: "A deeper pool holds more money, so your swap is small next to it. The price slips less, and you get closer to the price you saw.",
       visual: { type: "bars", bars: liqBars([deep, thin]), note: "Liquidity: money in the pool" },
       data,
     } satisfies FillStep);
@@ -102,7 +102,7 @@ export function buildPoolCheck(all: Pool[], fetchedAt: string): QuestionStep[] {
         { id: "lots", label: "More than 5 times" },
       ],
       answer: turn < 1 ? "less" : turn <= 5 ? "some" : "lots",
-      explain: `${usd(deep.volume24hUsd)} ÷ ${usd(deep.liquidityUsd)} ≈ ${turn.toFixed(1)}×. Every swap pays the pool a small fee.`,
+      explain: `${usd(deep.volume24hUsd)} ÷ ${usd(deep.liquidityUsd)} is about ${turn.toFixed(1)}. So the pool traded about ${turn.toFixed(1)} times its own size in a day, and every swap paid it a small fee.`,
       visual: {
         type: "bars",
         bars: [
@@ -141,7 +141,7 @@ export function buildOnchainActivity(all: Pool[], fetchedAt: string): QuestionSt
       prompt: "How many of these trending pools are under 30 days old?",
       choices: Array.from({ length: pools.length + 1 }, (_, k) => ({ id: String(k), label: String(k) })),
       answer: String(young),
-      explain: `${young} of ${pools.length}. Trending often means brand new, with no track record.`,
+      explain: `${young} of the ${pools.length} trending pools are brand new. Trending often means new, and a new pool has no track record yet.`,
       visual: { type: "bars", bars: pools.map((p) => ({ label: p.name.replace(" / SOL", ""), value: Math.max(0.3, ageDays(p, fetchedAt)), display: ageLabel(ageDays(p, fetchedAt)) })), note: "Pool age" },
       data,
     } satisfies ChoiceStep);
@@ -157,7 +157,7 @@ export function buildOnchainActivity(all: Pool[], fetchedAt: string): QuestionSt
       prompt: "Tap the busiest pool today.",
       bars: top3.map((p) => ({ label: p.name, value: tx(p), display: `${n(tx(p))} trades` })),
       answer: top3.indexOf(ranked[0]),
-      explain: `${ranked[0].name}: ${n(tx(ranked[0]))} trades. Every trade is public on-chain.`,
+      explain: `${ranked[0].name} had the most trades, ${n(tx(ranked[0]))} of them. Every one of those trades is public on the blockchain for anyone to see.`,
       data,
     } satisfies BarPickStep);
   }
@@ -172,7 +172,7 @@ export function buildOnchainActivity(all: Pool[], fetchedAt: string): QuestionSt
       text: "There were more ___ than ___.",
       options: ["buys", "sells"],
       answer: pick.buys24h > pick.sells24h ? ["buys", "sells"] : ["sells", "buys"],
-      explain: "This counts trades, not money. One big sell can outweigh many small buys.",
+      explain: "This counts the number of trades, not the money in them. One big sell can outweigh many small buys.",
       visual: {
         type: "bars",
         bars: [

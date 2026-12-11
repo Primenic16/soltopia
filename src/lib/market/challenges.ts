@@ -53,7 +53,7 @@ export function buildMarketPulse(rows: MarketPulseRow[], fetchedAt: string): Que
       text: "The price went ___, so ___ pushed harder.",
       options: ["up", "down", "buyers", "sellers"],
       answer: up ? ["up", "buyers"] : ["down", "sellers"],
-      explain: `${fmtPct(sol.price_change_percentage_24h!)} in 24 hours. ${up ? "More buyers than sellers." : "More sellers than buyers."}`,
+      explain: `Solana changed ${fmtPct(sol.price_change_percentage_24h!)} in 24 hours. ${up ? "The price went up, which means buyers pushed harder than sellers." : "The price went down, which means sellers pushed harder than buyers."}`,
       visual: { type: "line", unit: "$", points: [{ label: "24h ago", value: sol.current_price / (1 + sol.price_change_percentage_24h! / 100) }, { label: "Now", value: sol.current_price }], note: "24h ago is worked out from CoinGecko's 24h change." },
       data: src("/coins/markets", "solana", "Solana", fetchedAt),
     } satisfies FillStep);
@@ -72,7 +72,7 @@ export function buildMarketPulse(rows: MarketPulseRow[], fetchedAt: string): Que
         prompt: "Tap the biggest 24h move, up or down.",
         bars: ok.map((r) => ({ label: r.name, value: r.price_change_percentage_24h!, display: fmtPct(r.price_change_percentage_24h!) })),
         answer: ok.indexOf(byMove[0]),
-        explain: `${byMove[0].name} swung the most.`,
+        explain: `${byMove[0].name} moved ${fmtPct(byMove[0].price_change_percentage_24h!)}, the biggest swing of these. We compare the size of the move, whether it went up or down.`,
         data,
       } satisfies BarPickStep);
     }
@@ -86,7 +86,7 @@ export function buildMarketPulse(rows: MarketPulseRow[], fetchedAt: string): Que
         prompt: "Volume = money traded. Tap the most traded.",
         bars: ok.map((r) => ({ label: r.name, value: r.total_volume, display: bn(r.total_volume) })),
         answer: ok.indexOf(byVol[0]),
-        explain: `${byVol[0].name}: about $${(byVol[0].total_volume / 1e9).toFixed(1)} billion in 24h.`,
+        explain: `${byVol[0].name} had about $${(byVol[0].total_volume / 1e9).toFixed(1)} billion traded in 24 hours, the most of these. Volume measures money traded, not the price.`,
         data,
       } satisfies BarPickStep);
     }
@@ -160,7 +160,7 @@ export function buildCandleReader(all: Candle[], coin: string, coinName: string,
         { id: "bearish", label: "Mostly bearish" },
       ],
       answer: bulls > bears ? "bullish" : "bearish",
-      explain: `${bulls} closed higher than they opened and ${bears} closed lower.`,
+      explain: `${bulls} candles closed higher than they opened, and ${bears} closed lower. Green candles show buyers winning that period, and red ones show sellers winning.`,
       data,
     } satisfies ChoiceStep);
   }
@@ -204,7 +204,7 @@ export function buildTrendSpotter(series: TrendSeries[]): QuestionStep[] {
         { id: "sideways", label: "Sideways: ended within 2% of the start" },
       ],
       answer: r.trend,
-      explain: `It was ${s.coinName}: from $${fmtPrice(r.first)} to $${fmtPrice(r.last)} (${fmtPct(r.changePct)}). That counts as ${label}. Our rule: a move of 5% or more with the line pointing the same way is a trend; within 2% is sideways.`,
+      explain: `It was ${s.coinName}: from $${fmtPrice(r.first)} to $${fmtPrice(r.last)} (${fmtPct(r.changePct)}). That counts as ${label}. Our rule says a move of 5% or more, with the line pointing the same way, is a trend. Within 2% is sideways.`,
       data: src("/coins/{id}/ohlc", s.coin, s.coinName, s.fetchedAt, "1-day (built from 4-hour)"),
     } satisfies ChoiceStep);
   }
@@ -224,7 +224,7 @@ export function buildTrendSpotter(series: TrendSeries[]): QuestionStep[] {
         { id: "lower", label: "Lower" },
       ],
       answer: higher ? "higher" : "lower",
-      explain: `First open $${fmtPrice(r.first)}, last close $${fmtPrice(r.last)}: ${fmtPct(r.changePct)}.`,
+      explain: `The first candle opened at $${fmtPrice(r.first)} and the last one closed at $${fmtPrice(r.last)}. That is a change of ${fmtPct(r.changePct)} over the whole chart.`,
       data: src("/coins/{id}/ohlc", s.coin, s.coinName, s.fetchedAt, "1-day (built from 4-hour)"),
     } satisfies ChoiceStep);
   }

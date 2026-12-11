@@ -100,7 +100,7 @@
         }
       ],
       "answer": "above",
-      "explain": "Higher lows: each dip stops above the last one."
+      "explain": "In an uptrend, each dip stops above the last one. These are called higher lows, and they are one sign of an uptrend."
     },
     {
       "kind": "choice",
@@ -122,7 +122,7 @@
         }
       ],
       "answer": "dow",
-      "explain": "Charles Dow wrote about trends; his ideas became Dow Theory."
+      "explain": "Charles Dow wrote about market trends around 1900. His ideas later became known as Dow Theory."
     },
     {
       "kind": "card",
@@ -253,14 +253,14 @@
         }
       ],
       "answer": "floor",
-      "explain": "A floor is where price keeps stopping on the way down; a ceiling on the way up."
+      "explain": "A floor is a level where price keeps stopping on the way down. A ceiling is the same idea on the way up."
     },
     {
       "kind": "fill",
       "id": "k4",
       "phase": "practise",
       "prompt": "Fill the gap.",
-      "explain": "Sideways, a range and consolidation all mean price is going nowhere for a while.",
+      "explain": "Sideways, range and consolidation are three names for the same thing. They all mean the price is going nowhere for a while.",
       "text": "Traders also call a sideways market a range or ___.",
       "options": [
         "consolidation",
@@ -349,7 +349,7 @@
         }
       ],
       "answer": "up",
-      "explain": "110 is 10% above 100, with the line heading up: 5% or more, so an uptrend."
+      "explain": "110 is 10% above 100, and the line is heading up. The game's rule calls 5% or more an uptrend, so this one counts."
     },
     {
       "kind": "card",
@@ -389,7 +389,7 @@
         }
       ],
       "answer": "past",
-      "explain": "A trend describes the past; uptrends can end."
+      "explain": "A trend describes where price has been, not where it must go. Uptrends can end, so a trend is never a promise."
     },
     {
       "kind": "card",
@@ -403,7 +403,7 @@
       "id": "m3-q1",
       "phase": "practise",
       "prompt": "Match each pattern to its trend.",
-      "explain": "Highs and lows rising, falling, or stuck in a range.",
+      "explain": "Higher highs and higher lows make an uptrend. Lower highs and lower lows make a downtrend. Price stuck between a floor and a ceiling is moving sideways.",
       "pairs": [
         {
           "left": "Higher highs, higher lows",
@@ -480,14 +480,14 @@
         }
       ],
       "answer": "down",
-      "explain": "Lower highs and lower lows: a downtrend."
+      "explain": "Each high is lower than the one before, and each low is lower too. Lower highs and lower lows are the sign of a downtrend."
     },
     {
       "kind": "fill",
       "id": "m3-q3",
       "phase": "practise",
       "prompt": "Fill the gap.",
-      "explain": "Stuck between a floor and a ceiling: a sideways range.",
+      "explain": "The price keeps bouncing between a floor at 98 and a ceiling at 105. When price is stuck like this, it is a sideways range.",
       "text": "Stuck between 98 and 105 for weeks? That's a ___ range.",
       "options": [
         "sideways",
@@ -514,7 +514,7 @@
         }
       ],
       "answer": "no",
-      "explain": "A short dip on a small timeframe doesn't break a daily trend."
+      "explain": "A two-hour drop is a short dip on a small timeframe. On its own, it doesn't break a trend you see on the daily chart."
     },
     {
       "kind": "choice",
@@ -536,7 +536,7 @@
         }
       ],
       "answer": "sideways",
-      "explain": "From 100 to 101 is only 1%, within 2% of the start: sideways. One green candle doesn't make a trend."
+      "explain": "From 100 to 101 is a rise of only 1%, which is within 2% of the start. The game's rule calls that sideways, and one green candle doesn't make a trend."
     },
     {
       "kind": "live",

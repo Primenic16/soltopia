@@ -53,7 +53,7 @@ export function buildNetworkCheck(c: CoinPlatforms, fetchedAt: string): Question
       kind: "match", id: "net-which-solana", phase: "conquer",
       prompt: `Real ${c.name} addresses. Match each to its kind of network.`,
       pairs: [{ left: short(sol), right: "Solana" }, { left: short(c.platforms[evm[0]]), right: "EVM (0x)" }],
-      explain: `No 0x: Solana. Starts with 0x: EVM, here ${netName(evm[0])}.`,
+      explain: `The address with no 0x is the Solana one. The one that starts with 0x is an EVM address, here on ${netName(evm[0])}.`,
       data,
     } satisfies MatchStep);
   }
@@ -69,7 +69,7 @@ export function buildNetworkCheck(c: CoinPlatforms, fetchedAt: string): Question
         { id: "bitcoin", label: "Bitcoin" },
       ],
       answer: "evm",
-      explain: `Starts with 0x: EVM. This one is ${c.name} on ${netName(n)}.`,
+      explain: `It starts with 0x, so it is an EVM address. This one is ${c.name} on ${netName(n)}.`,
       data,
     } satisfies ChoiceStep);
   }
@@ -87,7 +87,7 @@ export function buildNetworkCheck(c: CoinPlatforms, fetchedAt: string): Question
         { id: "many", label: "More than 5" },
       ],
       answer: bucket,
-      explain: `${nets.length} networks${nets.length > 6 ? "" : `: ${named}`}. Each one has its own address.`,
+      explain: `This token lives on ${nets.length} networks${nets.length > 6 ? "" : `: ${named}`}. On each one it has a different address, so always use the address for your network.`,
       table: { columns: ["Network", "Token address"], rows: nets.slice(0, 8).map((n) => ({ cells: [netName(n), short(c.platforms[n])] })), note: nets.length > 8 ? `First 8 shown, plus ${nets.length - 8} more networks on CoinGecko.` : `Every ${c.name} token address listed on CoinGecko.` } satisfies DataTable,
       data,
     } satisfies ChoiceStep);
@@ -133,7 +133,7 @@ export function buildTokenAddress(c: CoinPlatforms, fetchedAt: string): Question
       prompt: `${c.name}'s token address ${short(sol)}. Which network is it on?`,
       choices: rotate([{ id: "solana", label: "Solana" }, { id: "ethereum", label: "Ethereum" }, { id: "base", label: "Base" }], seed(sol) % 3),
       answer: "solana",
-      explain: "No 0x: Solana. Token addresses prove which token is real; you still send to a wallet address, on the matching network. The wrong network can lose the funds.",
+      explain: "It has no 0x, so it is a Solana address. A token address proves which token is real, but you still send to a wallet address on the matching network. The wrong network can lose the funds.",
       data,
     } satisfies ChoiceStep);
   }
@@ -149,7 +149,7 @@ export function buildTokenAddress(c: CoinPlatforms, fetchedAt: string): Question
         prompt: `Real: ${target.a.slice(0, 8)} … ${target.a.slice(-6)}. Spot it. Two are fakes.`,
         choices: rotate([{ id: "real", label: show(target.a) }, { id: "f1", label: show(fakes[0]) }, { id: "f2", label: show(fakes[1]) }], k % 3),
         answer: "real",
-        explain: "The fakes differ by one character. Check the start and the end.",
+        explain: "The fake addresses differ by just one character. Scammers count on you not looking closely, so always check the start and the end of an address.",
         data,
       } satisfies ChoiceStep);
     }
@@ -180,7 +180,7 @@ export function buildExchangeCheck(all: ExchangeRow[], fetchedAt: string, day: s
       prompt: "Tap the busiest exchange today.",
       bars: three.map((r) => ({ label: r.name, value: r.trade_volume_24h_btc!, display: `${Math.round(r.trade_volume_24h_btc!).toLocaleString("en-US")} BTC` })),
       answer: three.indexOf(byVol[0]),
-      explain: "More volume usually means easier to buy and sell near the shown price.",
+      explain: "The exchange with more volume has more people trading. That usually makes it easier to buy and sell close to the price you see.",
       data,
     } satisfies BarPickStep);
   }
@@ -194,7 +194,7 @@ export function buildExchangeCheck(all: ExchangeRow[], fetchedAt: string, day: s
         prompt: "Oldest exchange first (year founded shown).",
         items: byAge.map((r) => `${r.name} (founded ${r.year_established})`),
         ends: ["Oldest", "Newest"],
-        explain: `${byAge.map((r) => `${r.name} ${r.year_established}`).join(" · ")}. Old or new, it still holds your keys.`,
+        explain: `They were founded in this order: ${byAge.map((r) => `${r.name} (${r.year_established})`).join(", ")}. Old or new, an exchange still holds the keys to your coins.`,
         data,
       } satisfies OrderStep);
     }
@@ -207,7 +207,7 @@ export function buildExchangeCheck(all: ExchangeRow[], fetchedAt: string, day: s
     text: `Coins on ${ex.name}: ___ holds the keys. Coins in your own wallet: ___ hold them.`,
     options: [ex.name, "you"],
     answer: [ex.name, "you"],
-    explain: "An exchange account is custody. Your own wallet is self-custody.",
+    explain: "On an exchange account, the exchange holds your keys, which is called custody. In your own wallet you hold the keys yourself, which is called self-custody.",
     data,
   } satisfies FillStep);
   return out;
@@ -245,7 +245,7 @@ export function buildTickerCheck(query: string, results: SearchCoin[], fetchedAt
         { id: "more", label: "More than one" },
       ],
       answer: "more",
-      explain: `${same.length} coins share ${sym}. Check the address, not the ticker.`,
+      explain: `${same.length} different coins use the ticker ${sym}. A ticker isn't unique, so check the token address, not just the ticker.`,
       table: tickTable,
       data,
     } satisfies ChoiceStep);
@@ -272,7 +272,7 @@ export function buildTickerCheck(query: string, results: SearchCoin[], fetchedAt
       { left: "Ticker", right: "Easy to copy" },
       { left: "Unasked DM", right: "Warning sign" },
     ],
-    explain: "Only the token address (contract, or mint on Solana) proves which token it is.",
+    explain: "Names and tickers can be copied by anyone. Only the token address, called the contract or the mint on Solana, proves which token it really is.",
     data,
   } satisfies MatchStep);
   return out;
@@ -305,7 +305,7 @@ export function buildHypeCheck(all: HypeRow[], categoryName: string, category: s
         { id: "far", label: "More than 75% below" },
       ],
       answer: athBucket(ath),
-      explain: `${Math.abs(ath).toFixed(1)}% below. Buying at peak hype can mean a long way down.`,
+      explain: `It is ${Math.abs(ath).toFixed(1)}% below its all-time high. Buying at the peak of the hype can mean a long way down.`,
       visual: { type: "bars", bars: [{ label: lead.name, value: ath, display: `${ath.toFixed(1)}%` }, { label: "Peak", value: 0, display: "0%" }], note: "Below the all-time high" },
       data,
     } satisfies ChoiceStep);
@@ -319,7 +319,7 @@ export function buildHypeCheck(all: HypeRow[], categoryName: string, category: s
       prompt: "How many are more than 75% below their peak?",
       choices: [0, 1, 2, 3, 4].map((n) => ({ id: String(n), label: String(n) })),
       answer: String(far),
-      explain: `${far} of 4. Hype fades.`,
+      explain: `${far} of the 4 coins are more than 75% below their peak. Hype fades, and many hyped coins never return to their highs.`,
       visual: { ...dropViz, bars: dropViz.bars.slice(0, 4) },
       data,
     } satisfies ChoiceStep);
@@ -334,7 +334,7 @@ export function buildHypeCheck(all: HypeRow[], categoryName: string, category: s
         prompt: "Tap the biggest 7-day swing, up or down.",
         bars: moved.map((r) => ({ label: r.name, value: r.price_change_percentage_7d_in_currency!, display: fmtPct(r.price_change_percentage_7d_in_currency!) })),
         answer: moved.indexOf(byMove[0]),
-        explain: `Past swings like this have been common for ${categoryName} coins. Past data, not a promise.`,
+        explain: `Swings like this have been common for ${categoryName} coins in the past. This is past data, not a promise about what happens next.`,
         data,
       } satisfies BarPickStep);
     }
@@ -374,7 +374,7 @@ export function buildCategorySize(all: CategoryRow[], focus: string, fetchedAt: 
             text: `${A.name} is ___ than ${B.name}.`,
             options: ["bigger", "smaller"],
             answer: [hi === A ? "bigger" : "smaller"],
-            explain: `${hi.name} ${big(hi.market_cap!)} vs ${lo.name} ${big(lo.market_cap!)}: about ${(hi.market_cap! / lo.market_cap!).toFixed(1)}×.`,
+            explain: `${hi.name} is worth ${big(hi.market_cap!)} and ${lo.name} is worth ${big(lo.market_cap!)}. So ${hi.name} is about ${(hi.market_cap! / lo.market_cap!).toFixed(1)} times bigger.`,
             visual: { type: "bars", bars: [A, B].map((x) => ({ label: x.name, value: x.market_cap!, display: big(x.market_cap!) })), note: "Total market cap" },
             data: src("/coins/categories", `${A.id},${B.id}`, `${A.name}, ${B.name}`, fetchedAt),
           }
@@ -388,7 +388,7 @@ export function buildCategorySize(all: CategoryRow[], focus: string, fetchedAt: 
       prompt: "Tap the bigger category.",
       bars: [A, B].map((x) => ({ label: x.name, value: x.market_cap!, display: big(x.market_cap!) })),
       answer: hi === A ? 0 : 1,
-      explain: `About ${(hi.market_cap! / lo.market_cap!).toFixed(1)}× bigger.`,
+      explain: `Divide the bigger market cap by the smaller one, and you get about ${(hi.market_cap! / lo.market_cap!).toFixed(1)}. So it is about ${(hi.market_cap! / lo.market_cap!).toFixed(1)} times bigger.`,
       data: src("/coins/categories", `${A.id},${B.id}`, `${A.name}, ${B.name}`, fetchedAt),
     } satisfies BarPickStep);
   });
@@ -408,7 +408,7 @@ export function buildCategorySize(all: CategoryRow[], focus: string, fetchedAt: 
             { id: "large", label: "More than 50%" },
           ],
           answer: pct < 10 ? "small" : pct <= 50 ? "mid" : "large",
-          explain: `${pct.toFixed(1)}%. ${big(P.market_cap!)} of ${big(W.market_cap!)}.`,
+          explain: `${P.name} is worth ${big(P.market_cap!)} out of ${big(W.market_cap!)} for the whole group, which is ${pct.toFixed(1)}%.`,
           visual: { type: "bars", bars: [W, P].map((x) => ({ label: x.name, value: x.market_cap!, display: big(x.market_cap!) })), note: "Total market cap" },
           data: src("/coins/categories", `${P.id},${W.id}`, `${P.name}, ${W.name}`, fetchedAt),
         } satisfies ChoiceStep);

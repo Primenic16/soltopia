@@ -43,7 +43,7 @@
         }
       ],
       "answer": "spam",
-      "explain": "If sending were free, someone could flood the network with junk."
+      "explain": "Fees stop spam. If sending were free, someone could flood the network with junk transactions and slow it down for everyone."
     },
     {
       "kind": "card",
@@ -68,7 +68,7 @@
       "id": "k2",
       "phase": "practise",
       "prompt": "Match each to what it means.",
-      "explain": "The base fee is the minimum, the priority fee is a tip, and burned coins are gone for good.",
+      "explain": "The base fee is the minimum every transaction pays, and the priority fee is an optional tip to go sooner. Coins that are burned are destroyed for good.",
       "pairs": [
         {
           "left": "Base fee",
@@ -122,7 +122,7 @@
         }
       ],
       "answer": "eth",
-      "explain": "Fees are paid in the network's own coin: ETH on Ethereum."
+      "explain": "Fees are paid in the network's own coin, even when you send another token. On Ethereum that coin is ETH, so you pay the fee in ETH."
     },
     {
       "kind": "card",
@@ -171,7 +171,7 @@
         }
       ],
       "answer": "often",
-      "explain": "A failed transaction may still charge its fee; check the estimate first."
+      "explain": "Often yes, because validators still did the work even if the swap failed. That is why it helps to check the fee estimate first."
     },
     {
       "kind": "card",
@@ -185,7 +185,7 @@
       "id": "q1",
       "phase": "practise",
       "prompt": "Match each to its role in fees.",
-      "explain": "Validators receive part of each fee (some is burned on Ethereum and Solana), paid in each chain's own coin.",
+      "explain": "Validators receive part of each fee for their work, and on Ethereum and Solana some of it is burned. Each chain's fees are paid in its own coin, ETH or SOL.",
       "pairs": [
         {
           "left": "Validators",
@@ -221,14 +221,14 @@
         }
       ],
       "answer": "fee",
-      "explain": "Fees on Solana are paid in SOL, even when you send USDC."
+      "explain": "On Solana, fees are paid in SOL, even when you send USDC. With zero SOL in your wallet, you cannot pay the fee, so the send can't go through."
     },
     {
       "kind": "fill",
       "id": "q3",
       "phase": "practise",
       "prompt": "Fill the gap.",
-      "explain": "When lots of people want space at once, fees can rise.",
+      "explain": "When lots of people want space on a network at the same time, fees can rise. Busy moments make sending cost more.",
       "text": "When a network gets very busy, its fees can ___.",
       "options": [
         "rise",
@@ -259,7 +259,7 @@
         }
       ],
       "answer": "total",
-      "explain": "Both fees cost you, so check the total before you confirm."
+      "explain": "A withdrawal fee and a network fee both cost you money. Check the total you will pay before you confirm, not just one of them."
     },
     {
       "kind": "choice",

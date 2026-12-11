@@ -77,7 +77,7 @@
       "id": "k2",
       "phase": "practise",
       "prompt": "Match each word to its meaning.",
-      "explain": "Bids come from buyers, asks from sellers; the order book lists them all.",
+      "explain": "Bids are orders from buyers, and asks are orders from sellers. The order book is the list of all the bids and asks still waiting.",
       "pairs": [
         {
           "left": "Bids",
@@ -131,7 +131,7 @@
         }
       ],
       "answer": "liquid",
-      "explain": "Liquid markets have small spreads; thin ones have wide, costly spreads."
+      "explain": "Liquid markets have many orders close to the price, so the spread is small. Thin markets have few orders, so their spreads are wide and trading costs more."
     },
     {
       "kind": "card",
@@ -180,7 +180,7 @@
         }
       ],
       "answer": "slip",
-      "explain": "Slippage is the gap between the price you expected and the price you got."
+      "explain": "Slippage is the gap between the price you expected and the price you got. You expected $20 but paid $20.50, so the slippage was 50 cents."
     },
     {
       "kind": "card",
@@ -234,7 +234,7 @@
       "id": "q1",
       "phase": "practise",
       "prompt": "Match each term to its meaning.",
-      "explain": "Many orders near the price make a market liquid.",
+      "explain": "A market is liquid when many orders sit near the price. A thin market has few orders, far apart. The spread is the gap between the highest bid and the lowest ask.",
       "pairs": [
         {
           "left": "Liquid market",
@@ -270,14 +270,14 @@
         }
       ],
       "answer": "thin",
-      "explain": "The big sell ate through the few buyers waiting."
+      "explain": "Only a few buyers were waiting near the price. The big sell ate through them all, so the rest of the sale filled at much lower prices."
     },
     {
       "kind": "fill",
       "id": "q3",
       "phase": "practise",
       "prompt": "Fill the gap.",
-      "explain": "Spread = 101 − 99 = 2.",
+      "explain": "The spread is the lowest ask minus the highest bid, so 101 − 99 = 2. It is the gap between what sellers want and what buyers offer.",
       "text": "Highest bid 99, lowest ask 101: the spread is ___.",
       "options": [
         "2",
@@ -308,7 +308,7 @@
         }
       ],
       "answer": "hard",
-      "explain": "Few buyers and sellers, so selling can push the price."
+      "explain": "With very low volume, there are few buyers and sellers. If you sell, your order can push the price down, so it is hard to sell without moving the price."
     },
     {
       "kind": "choice",

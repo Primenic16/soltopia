@@ -43,7 +43,7 @@
         }
       ],
       "answer": "evm",
-      "explain": "The EVM is the engine that runs smart contracts on Ethereum."
+      "explain": "EVM stands for Ethereum Virtual Machine. It is the engine that runs smart contracts on Ethereum."
     },
     {
       "kind": "card",
@@ -92,14 +92,14 @@
         }
       ],
       "answer": "sol",
-      "explain": "EVM addresses start with 0x; Solana addresses never do."
+      "explain": "EVM addresses always start with 0x, and Solana addresses never do. So an address with no 0x and a mix of capital and small letters is likely for Solana."
     },
     {
       "kind": "fill",
       "id": "k3",
       "phase": "practise",
       "prompt": "Fill the gap.",
-      "explain": "It names the token. You receive at a wallet address.",
+      "explain": "A token address identifies the token itself, like a barcode on a product. It is not where you get paid. You receive at your own wallet address.",
       "text": "A token address identifies the ___ itself, like a barcode.",
       "options": [
         "token",
@@ -199,7 +199,7 @@
         }
       ],
       "answer": "maker",
-      "explain": "Buy only from the maker's site, never second-hand."
+      "explain": "Buy a hardware wallet only from the maker's own site, never second-hand or from a chat link. A device from someone else may not be safe."
     },
     {
       "kind": "card",
@@ -239,7 +239,7 @@
         }
       ],
       "answer": "seed",
-      "explain": "A fake wallet grabs your seed phrase when you create or restore a wallet."
+      "explain": "A fake wallet app tries to steal your seed phrase. It grabs the words when you create or restore a wallet, and then it can take your coins."
     },
     {
       "kind": "card",
@@ -268,14 +268,14 @@
         }
       ],
       "answer": "evm",
-      "explain": "0x addresses belong to Ethereum and EVM networks. Solana's look different."
+      "explain": "Addresses that start with 0x belong to Ethereum and other EVM networks. Solana addresses look different, so the 0x tells you which family it is."
     },
     {
       "kind": "match",
       "id": "q2",
       "phase": "practise",
       "prompt": "Match each name to what it is.",
-      "explain": "Solflare is for Solana, Rabby for EVM networks, Ledger makes hardware wallets.",
+      "explain": "Solflare is a wallet built for Solana, and Rabby is a wallet for EVM networks. Ledger makes hardware wallets that keep your keys offline.",
       "pairs": [
         {
           "left": "Solflare",
@@ -296,7 +296,7 @@
       "id": "q3",
       "phase": "practise",
       "prompt": "Fill the gap.",
-      "explain": "They're separate networks sharing the EVM, so one wallet address works on each.",
+      "explain": "Base, Arbitrum and Polygon are separate networks, but they all share the EVM. That is why one wallet address works on each of them.",
       "text": "Base, Arbitrum and Polygon all use the same ___, so one wallet address works on each.",
       "options": [
         "EVM",
@@ -327,7 +327,7 @@
         }
       ],
       "answer": "official",
-      "explain": "Scammers copy names in ads and DMs. Type the official site yourself, or use a bookmark."
+      "explain": "Scammers copy wallet names in ads and DMs to trick you. The safest way is to type the official site yourself, or use a bookmark you saved."
     },
     {
       "kind": "choice",
@@ -349,7 +349,7 @@
         }
       ],
       "answer": "offline",
-      "explain": "Coins stay on-chain. A hardware wallet keeps keys offline, away from hackers."
+      "explain": "A hardware wallet keeps your keys offline, away from hackers. Your coins do not sit inside it, because they always stay on the blockchain."
     },
     {
       "kind": "choice",

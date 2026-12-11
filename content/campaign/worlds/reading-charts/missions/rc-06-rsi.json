@@ -28,7 +28,7 @@
       "id": "k1",
       "phase": "practise",
       "prompt": "Fill the gap.",
-      "explain": "RSI weighs the size of recent gains against recent losses.",
+      "explain": "RSI weighs the size of recent gains against the size of recent losses. That comparison shows which side has been stronger lately.",
       "text": "RSI compares recent gains with recent ___.",
       "options": [
         "losses",
@@ -77,7 +77,7 @@
         }
       ],
       "answer": "ob",
-      "explain": "Above 70 is often called overbought: recent gains were much bigger than losses."
+      "explain": "An RSI above 70 is often called overbought. It means recent gains were much bigger than recent losses."
     },
     {
       "kind": "card",
@@ -126,7 +126,7 @@
         }
       ],
       "answer": "yes",
-      "explain": "Extreme readings can last much longer than people expect."
+      "explain": "Yes. A steady climb keeps RSI reading high, and extreme readings can last much longer than people expect."
     },
     {
       "kind": "card",
@@ -175,7 +175,7 @@
         }
       ],
       "answer": "50",
-      "explain": "Equal gains and losses give RS = 1, so RSI = 100 − 100 ÷ 2 = 50."
+      "explain": "Equal gains and losses give RS = 1, so RSI = 100 − 100 ÷ 2 = 50. A reading of 50 means gains and losses were evenly matched."
     },
     {
       "kind": "card",
@@ -211,7 +211,7 @@
       "id": "q1",
       "phase": "practise",
       "prompt": "Fill the gap.",
-      "explain": "RSI is scaled from 0 to 100.",
+      "explain": "RSI is always scaled from 0 to 100, whatever the coin's price. That is why the same lines, like 70 and 30, can be used on any coin.",
       "text": "RSI always reads between 0 and ___.",
       "options": [
         "100",
@@ -227,7 +227,7 @@
       "id": "q2",
       "phase": "practise",
       "prompt": "Match each RSI fact.",
-      "explain": "High RSI means strong past gains; it doesn't say what's next.",
+      "explain": "Above 70 means strong recent gains, and below 30 means strong recent losses. RSI usually looks back 14 periods. A high reading describes the past, not what comes next.",
       "pairs": [
         {
           "left": "Above 70",
@@ -263,7 +263,7 @@
         }
       ],
       "answer": "high",
-      "explain": "Gains far outweigh losses, so RSI reads high.",
+      "explain": "With mostly gains and only one small dip, gains far outweigh losses. So RSI would read high, over 70.",
       "chart": {
         "illustration": true,
         "candles": [
@@ -328,7 +328,7 @@
         }
       ],
       "answer": "no",
-      "explain": "RSI can stay low a long time. One indicator is never enough."
+      "explain": "RSI can stay below 30 for a long time, because trends can continue. One indicator is never enough reason to act."
     },
     {
       "kind": "choice",

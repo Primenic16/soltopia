@@ -83,7 +83,7 @@
         }
       ],
       "answer": "busy",
-      "explain": "A tall bar is a busy slot: more trading than usual."
+      "explain": "A tall volume bar means a busy slot, with more trading than usual. It shows how much was traded, not whether the price went up."
     },
     {
       "kind": "card",
@@ -123,7 +123,7 @@
         }
       ],
       "answer": "buyers",
-      "explain": "A green candle closed higher, and heavy volume shows it was a busy slot: buyers won."
+      "explain": "A green candle closed higher than it opened. Heavy volume shows lots of money was trading in that slot, so the buyers won it."
     },
     {
       "kind": "card",
@@ -163,7 +163,7 @@
         }
       ],
       "answer": "own",
-      "explain": "Relative volume compares a coin with its own usual volume."
+      "explain": "Each coin has its own normal level of trading. Comparing today's volume with the coin's own usual volume, called relative volume, shows if today is really busy."
     },
     {
       "kind": "card",
@@ -203,7 +203,7 @@
         }
       ],
       "answer": "three",
-      "explain": "$30 million ÷ $10 million = 3: three times its usual volume."
+      "explain": "$30 million ÷ $10 million = 3. So today's trading was three times the coin's usual volume, a much busier day than normal."
     },
     {
       "kind": "card",
@@ -217,7 +217,7 @@
       "id": "q1",
       "phase": "practise",
       "prompt": "Match each term to its meaning.",
-      "explain": "Volume is how much money was traded; bar height shows how busy.",
+      "explain": "Volume is how much money was traded. A tall bar means a busy period, and a short bar means a quiet one.",
       "pairs": [
         {
           "left": "Volume",
@@ -238,7 +238,7 @@
       "id": "q2",
       "phase": "practise",
       "prompt": "Fill the gap.",
-      "explain": "Low volume means little money was traded, so the move says less.",
+      "explain": "Low volume means only a little money changed hands. A big jump with little trading behind it says less than a move with lots of money behind it.",
       "text": "Price jumps 8% on low volume: ___ money changed hands.",
       "options": [
         "little",
@@ -291,7 +291,7 @@
         }
       ],
       "answer": "busy",
-      "explain": "Volume shows how busy it was, not what comes next."
+      "explain": "Record volume tells you the day was very busy. It shows what already happened, not what the price will do next."
     },
     {
       "kind": "choice",

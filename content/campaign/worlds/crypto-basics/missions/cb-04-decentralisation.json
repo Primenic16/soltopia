@@ -83,7 +83,7 @@
         }
       ],
       "answer": "anyone",
-      "explain": "Anyone can run a node; that's part of what keeps the network decentralised."
+      "explain": "Anyone with a good enough computer and internet can run a node. That openness is part of what keeps the network decentralised."
     },
     {
       "kind": "card",
@@ -123,7 +123,7 @@
         }
       ],
       "answer": "reject",
-      "explain": "Consensus: most of the network must accept a block, so one liar is outvoted."
+      "explain": "This is called consensus: most of the network must accept a block. One node that lies is simply outvoted by the other 999."
     },
     {
       "kind": "card",
@@ -194,7 +194,7 @@
         }
       ],
       "answer": "friend",
-      "explain": "Only the person who received it can send it back. Double-check addresses first."
+      "explain": "The network won't reverse it, so only the friend who received it can send it back, if they choose to. That is why you double-check addresses first."
     },
     {
       "kind": "card",
@@ -208,7 +208,7 @@
       "id": "q1",
       "phase": "practise",
       "prompt": "Match each word to its meaning.",
-      "explain": "Many independent computers share the job; validators check it.",
+      "explain": "Decentralised means no single boss is in charge. Many computers, called nodes, run the network, and validators check payments and add blocks.",
       "pairs": [
         {
           "left": "Decentralised",
@@ -244,7 +244,7 @@
         }
       ],
       "answer": "check",
-      "explain": "Validators check payments follow the rules, then record them."
+      "explain": "Validators check that each payment follows the rules, then record it in a new block. They aren't customer support, and they can't print free money."
     },
     {
       "kind": "choice",
@@ -266,14 +266,14 @@
         }
       ],
       "answer": "continues",
-      "explain": "No single point of failure: the rest carry on."
+      "explain": "There is no single point of failure. If one node goes offline, the others keep going with the same record."
     },
     {
       "kind": "fill",
       "id": "q4",
       "phase": "practise",
       "prompt": "Fill the gap.",
-      "explain": "There's no company to call. Double-check addresses before sending.",
+      "explain": "There is no company to call, so nobody can usually undo a payment to the wrong address. Always double-check an address before you send.",
       "text": "Send crypto to the wrong address and ___ can usually undo it.",
       "options": [
         "nobody",

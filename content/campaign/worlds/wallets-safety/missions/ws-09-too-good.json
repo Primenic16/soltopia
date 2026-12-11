@@ -59,7 +59,7 @@
         }
       ],
       "answer": "new",
-      "explain": "It pays old members with new money, and collapses when new money slows."
+      "explain": "A Ponzi scheme pays old members with money from new members, not with real profit. When new money slows down, there is nothing left to pay, and it collapses."
     },
     {
       "kind": "card",
@@ -99,7 +99,7 @@
         }
       ],
       "answer": "held",
-      "explain": "Locked: held by a smart contract until a set date. Unlocked: the team can take it."
+      "explain": "Locked liquidity is held by a smart contract until a set date, so nobody can pull it out early. If it is unlocked, the team can take it at any time."
     },
     {
       "kind": "card",
@@ -139,7 +139,7 @@
         }
       ],
       "answer": "late",
-      "explain": "The group sells to late buyers, then the price crashes."
+      "explain": "In a pump and dump, the group hypes a coin and sells to late buyers near the top. Then the price crashes, and those late buyers are the ones who lose."
     },
     {
       "kind": "card",
@@ -179,14 +179,14 @@
         }
       ],
       "answer": "high",
-      "explain": "The all-time high is the coin's peak price."
+      "explain": "The all-time high is the highest price a coin ever reached. It is the coin's peak, not its price today."
     },
     {
       "kind": "fill",
       "id": "k5",
       "phase": "practise",
       "prompt": "Fill the gap.",
-      "explain": "Memecoins are built on jokes and trends, often with no product.",
+      "explain": "Memecoins are built on jokes and trends, often with no product. So their price runs mostly on attention, which can disappear fast.",
       "text": "A memecoin's price runs mostly on ___.",
       "options": [
         "attention",
@@ -223,14 +223,14 @@
         }
       ],
       "answer": "flag",
-      "explain": "Prices swing both ways, so guaranteed returns are a scam sign."
+      "explain": "Prices swing both ways, so nobody can guarantee returns. A promise of 5% a day, guaranteed, is a strong sign of a scam."
     },
     {
       "kind": "match",
       "id": "q2",
       "phase": "practise",
       "prompt": "Match each sign to its warning.",
-      "explain": "Unlocked liquidity, hype spikes and rushing you are all red flags.",
+      "explain": "Each sign is a warning. An anonymous team with unlocked liquidity points to a rug pull, a sudden volume jump amid hype can be a pump and dump, and rushing you is pressure.",
       "pairs": [
         {
           "left": "Anonymous team, liquidity not locked",
@@ -251,7 +251,7 @@
       "id": "q3",
       "phase": "practise",
       "prompt": "Put a rug pull in order.",
-      "explain": "A rug pull ends with the team taking the money and vanishing.",
+      "explain": "A rug pull starts when a team launches a token, and then buyers come in. At the end, the team takes the money and vanishes.",
       "items": [
         "A team launches a token",
         "Buyers come in",
@@ -267,7 +267,7 @@
       "id": "q4",
       "phase": "practise",
       "prompt": "Fill the gap.",
-      "explain": "Rushing you is a pressure tactic. Honest projects don't need it.",
+      "explain": "If you feel rushed, slow down. Rushing you is a pressure tactic, and honest projects don't need it.",
       "text": "If you feel ___, slow down.",
       "options": [
         "rushed",

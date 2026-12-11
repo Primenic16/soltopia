@@ -43,7 +43,7 @@
         }
       ],
       "answer": "calm",
-      "explain": "Rules written while calm guide decisions made while excited or scared."
+      "explain": "Write your trading plan while you are calm. Rules made with a clear head can then guide you when you feel excited or scared."
     },
     {
       "kind": "card",
@@ -83,7 +83,7 @@
         }
       ],
       "answer": "no",
-      "explain": "Each rule answers a question; you write your own answers."
+      "explain": "The example numbers show which topics a rule set should cover. They are not answers to copy, because you write your own."
     },
     {
       "kind": "card",
@@ -132,7 +132,7 @@
         }
       ],
       "answer": "wait",
-      "explain": "A pause stops a feeling from deciding for you."
+      "explain": "A rule like waiting ten minutes after a big move gives the feeling time to pass. Then you decide with your plan, not your emotions."
     },
     {
       "kind": "card",
@@ -166,7 +166,7 @@
       "id": "k4",
       "phase": "practise",
       "prompt": "Fill the gap.",
-      "explain": "\"Risk at most 1% per idea\" can be checked; \"try to do well\" can't.",
+      "explain": "A good rule is specific, so afterwards you can tell whether you kept it. \"Risk at most 1% per idea\" can be checked, but \"try to do well\" can't.",
       "text": "A good rule is ___: afterwards you can tell whether you kept it.",
       "options": [
         "specific",
@@ -215,7 +215,7 @@
         }
       ],
       "answer": "no",
-      "explain": "Rules make decisions consistent so you can learn from them."
+      "explain": "Written rules don't promise a profit. They make your decisions consistent, and that lets you learn from what happened."
     },
     {
       "kind": "card",
@@ -229,7 +229,7 @@
       "id": "q1",
       "phase": "practise",
       "prompt": "Put the steps in order.",
-      "explain": "Rules are made, and changed, only with a clear head.",
+      "explain": "Write your rules while calm and follow them every time. Then review them with your journal, and only adjust them when you are calm again.",
       "items": [
         "Write your rules while calm",
         "Follow them every time",
@@ -261,14 +261,14 @@
         }
       ],
       "answer": "1pc",
-      "explain": "A clear rule lets you tell whether you followed it."
+      "explain": "\"Risk at most 1% per idea\" is clear enough to check afterwards. A rule like \"trust my gut\" or \"try to do well\" can't be checked."
     },
     {
       "kind": "fill",
       "id": "q3",
       "phase": "practise",
       "prompt": "Fill the gap.",
-      "explain": "Rules change only while calm, never in the middle of a trade.",
+      "explain": "In the middle of a trade, feelings are strong, so you stick to the plan. Change your rules only while calm, with a clear head.",
       "text": "Mid-trade, stick to the plan. Change your rules only while ___.",
       "options": [
         "calm",
@@ -299,7 +299,7 @@
         }
       ],
       "answer": "never",
-      "explain": "Strangers' tips are often hype or scams; a rule stops you."
+      "explain": "Tips from strangers are often hype or scams. A rule to never act on them stops you before excitement takes over."
     },
     {
       "kind": "choice",
