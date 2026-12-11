@@ -1204,8 +1204,10 @@ html:has(.play), body:has(.play) { background: #f6f3fc; }
 .quest__cta { text-align: center; }
 .home__quest-icon { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 18px; background: #d9fbe9; color: #0f8f5a; flex: none; }
 .home__quest-icon svg { width: 28px; height: 28px; }
-.cast__you { align-items: start; }
-.cast__you-fig { position: sticky; top: 90px; }
+/* The figure stays inside its card (it used to be sticky and slid over the next section). */
+.cast__you { align-items: center; overflow: hidden; }
+.cast__you-fig { position: relative; align-self: center; overflow: hidden; }
+@media (min-width: 700px) { .cast__you { grid-template-columns: 200px 1fr; gap: 24px; padding: 20px; } .cast__you-fig { width: 200px; } }
 
 /* Pro chart (ProChart.tsx): CoinGecko-style, light, green up / red down */
 .pro { --up: #16a34a; --down: #e5484d; --ink: #1c1631; --muted: #7b7596; margin: 0; padding: 12px 12px 10px; border-radius: 22px; background: #fff; box-shadow: 0 10px 26px -18px rgb(31 22 54 / 0.55); font-variant-numeric: tabular-nums; }
@@ -1385,3 +1387,4 @@ html:has(.play), body:has(.play) { background: #f6f3fc; }
 .hud__daily.is-met .hud__text b { color: #0b8f58; }
 .hud__me { margin-left: 2px; }
 @media (max-width: 380px) { .hud__item { padding: 6px 8px 6px 6px; gap: 4px; } .hud__text b { font-size: 0.9rem; } }
+@media (min-width: 560px) { .hud__bar { justify-content: flex-start; gap: 10px; } .hud__me { margin-left: auto; } }
