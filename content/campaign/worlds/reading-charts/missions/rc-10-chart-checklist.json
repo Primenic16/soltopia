@@ -9,7 +9,7 @@
       "id": "c1",
       "phase": "learn",
       "title": "Step 1: what is the trend?",
-      "body": "Start with the big picture. Look at the swings: higher highs and higher lows, lower highs and lower lows, or sideways between a ceiling and a floor? Then zoom out to a longer timeframe to see whether it agrees. The trend is the background everything else sits in, like checking the weather before choosing your clothes.",
+      "body": "Start with the big picture. Look at the swings:\n- Higher highs and higher lows?\n- Lower highs and lower lows?\n- Sideways between a ceiling and a floor?\nThen zoom out to a longer timeframe to see whether it agrees. The trend is the background everything else sits in, like checking the weather before choosing your clothes.",
       "why": "every other clue means more once you know the trend.",
       "art": "rc.m10.card1"
     },
@@ -196,7 +196,7 @@
       "id": "recap",
       "phase": "conquer",
       "title": "Recap: what you now know",
-      "body": "• Trend first, then levels, then volume and timeframe, then indicators and patterns.\n• Several clues that agree beat one; 'mixed' or 'unclear' is an honest reading.\n• Today's real-data check is step one: 5% or more up or down, with the line heading that way, is a trend; within 2% is sideways."
+      "body": "- Trend first, then levels, then volume and timeframe, then indicators and patterns.\n- Several clues that agree beat one; 'mixed' or 'unclear' is an honest reading.\n- Today's real-data check is step one: 5% or more up or down, with the line heading that way, is a trend; within 2% is sideways."
     },
     {
       "kind": "live",

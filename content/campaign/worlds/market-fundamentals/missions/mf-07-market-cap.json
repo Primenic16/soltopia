@@ -27,7 +27,7 @@
       "id": "c3",
       "phase": "learn",
       "title": "What are large caps and small caps?",
-      "body": "Large caps are the biggest coins by market cap, like Bitcoin and Ethereum, each worth many billions of dollars. Small caps are worth far less, often just millions. Coins in between are called mid caps; the exact cut-offs differ from site to site. Large caps are usually busy and heavily traded. Small caps usually trade less and swing more, both up and down.",
+      "body": "- Large caps: the biggest coins by market cap, like Bitcoin and Ethereum, each worth many billions of dollars. Usually busy and heavily traded.\n- Mid caps: coins in between; the exact cut-offs differ from site to site.\n- Small caps: worth far less, often just millions. Usually trade less and swing more, both up and down.",
       "why": "a coin's size hints at how it tends to behave.",
       "art": "mf.m7.card3"
     },
@@ -36,7 +36,7 @@
       "id": "c4",
       "phase": "learn",
       "title": "Why do small caps move more?",
-      "body": "To move a coin's price 10%, a lot of buying or selling is needed compared with the coin's size. For a large cap, that takes enormous sums. For a small cap, much less money can do it. Picture a ferry and a rowing boat: the same push barely moves the ferry but sends the rowing boat spinning.",
+      "body": "To move a coin's price 10%, a lot of buying or selling is needed compared with the coin's size.\n- Large cap: that takes enormous sums.\n- Small cap: much less money can do it.\nPicture a ferry and a rowing boat: the same push barely moves the ferry but sends the rowing boat spinning.",
       "why": "it's one reason small caps jump more.",
       "art": "mf.m7.card4"
     },
@@ -45,7 +45,7 @@
       "id": "c5",
       "phase": "learn",
       "title": "How to rank coins by market cap",
-      "body": "To rank coins by size, sort them by market cap, biggest first, never by price. Sites show this as a rank: #1 is the biggest. Example: Coin P costs $50 with 2 million coins out, a $100 million cap. Coin Q costs $0.50 with 1 billion out, a $500 million cap (examples). Q ranks higher even though its price is far lower.",
+      "body": "To rank coins by size, sort them by market cap, biggest first, never by price. Sites show this as a rank: #1 is the biggest. Example:\n- Coin P: costs $50 with 2 million coins out, a $100 million cap.\n- Coin Q: costs $0.50 with 1 billion out, a $500 million cap (examples).\nQ ranks higher even though its price is far lower.",
       "why": "the live challenge asks you to rank real coins by market cap.",
       "art": "mf.m7.card5"
     },
@@ -166,7 +166,7 @@
       "id": "recap",
       "phase": "conquer",
       "title": "Recap: what you now know",
-      "body": "• Market cap = price × circulating supply: the value of all the coins.\n• Rank coins by market cap, not price; a cheap coin can be huge.\n• Large caps take far more money to move; small caps usually swing more."
+      "body": "- Market cap = price × circulating supply: the value of all the coins.\n- Rank coins by market cap, not price; a cheap coin can be huge.\n- Large caps take far more money to move; small caps usually swing more."
     },
     {
       "kind": "live",

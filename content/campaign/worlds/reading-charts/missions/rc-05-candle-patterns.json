@@ -143,7 +143,7 @@
       "id": "c6",
       "phase": "learn",
       "title": "How do you read each candle?",
-      "body": "Before hunting for patterns, read each candle. Close above open: bullish, usually green. Close below open: bearish, usually red. A candle's full height, wicks included, runs from its low to its high, so the tallest candle had the widest swing. Count the greens and reds to see which side won more of the time slots.",
+      "body": "Before hunting for patterns, read each candle.\n- Close above open: bullish, usually green.\n- Close below open: bearish, usually red.\n- Full height: wicks included, runs from its low to its high, so the tallest candle had the widest swing.\nCount the greens and reds to see which side won more of the time slots.",
       "why": "today's real-data check asks you to read real candles this way.",
       "art": "rc.m5.card6"
     },
@@ -331,7 +331,7 @@
       "id": "recap",
       "phase": "conquer",
       "title": "Recap: what you now know",
-      "body": "• Doji: open ≈ close. Hammer: small body on top, lower wick at least twice the body.\n• Engulfing: one body fully covers the previous body of the opposite colour, bullish or bearish.\n• Patterns need context; today's real-data check goes back to basics: bullish or bearish, the tallest candle, which side won more."
+      "body": "- Doji: open ≈ close. Hammer: small body on top, lower wick at least twice the body.\n- Engulfing: one body fully covers the previous body of the opposite colour, bullish or bearish.\n- Patterns need context; today's real-data check goes back to basics: bullish or bearish, the tallest candle, which side won more."
     },
     {
       "kind": "live",

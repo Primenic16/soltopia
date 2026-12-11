@@ -36,7 +36,7 @@
       "id": "c3",
       "phase": "learn",
       "title": "What does rising or falling dominance mean?",
-      "body": "Rising dominance means Bitcoin grew faster, or fell less, than the altcoins. Falling dominance means altcoins gained share. It compares; it doesn't judge. Dominance can even rise while every coin falls, if Bitcoin falls least. Like Ali's share of the fish trade rising because other stalls sold even less.",
+      "body": "- Rising dominance: Bitcoin grew faster, or fell less, than the altcoins.\n- Falling dominance: altcoins gained share.\nIt compares; it doesn't judge. Dominance can even rise while every coin falls, if Bitcoin falls least. Like Ali's share of the fish trade rising because other stalls sold even less.",
       "why": "it tells you where money moved inside crypto.",
       "art": "mf.m9.card3"
     },
@@ -45,7 +45,7 @@
       "id": "c4",
       "phase": "learn",
       "title": "Do coins move with the whole market?",
-      "body": "Many coins move with the whole market, and the total market cap has a 24h change too. If the whole market fell 3% and SOL fell 3% (examples), SOL simply moved with the tide. If the market rose while SOL fell 10%, something specific may be going on with SOL.",
+      "body": "Many coins move with the whole market, and the total market cap has a 24h change too.\n- Whole market fell 3%, SOL fell 3% (examples): SOL simply moved with the tide.\n- Market rose while SOL fell 10%: something specific may be going on with SOL.",
       "why": "checking the whole market first stops you over-reading one coin.",
       "art": "mf.m9.card4"
     },
@@ -54,7 +54,7 @@
       "id": "c5",
       "phase": "learn",
       "title": "How to read the market donut",
-      "body": "The live challenge shows the market as a donut: one ring cut into slices. Bitcoin's slice is its dominance; Ethereum often has the next one; thousands of other coins share the rest. Add up the slices and you get the total market cap. A slice bigger than half the ring is more than 50%.",
+      "body": "The live challenge shows the market as a donut: one ring cut into slices.\n- Bitcoin's slice: its dominance.\n- Ethereum: often has the next one.\n- Thousands of other coins: share the rest.\nAdd up the slices and you get the total market cap. A slice bigger than half the ring is more than 50%.",
       "why": "it's how you'll read the real numbers in a moment.",
       "art": "mf.m9.card5"
     },
@@ -175,7 +175,7 @@
       "id": "recap",
       "phase": "conquer",
       "title": "Recap: what you now know",
-      "body": "• Total market cap = every coin's market cap added up.\n• Bitcoin dominance = Bitcoin's share in %; rising means it did better than the rest.\n• Many coins move with the market's 24h change, so check it before judging one coin."
+      "body": "- Total market cap = every coin's market cap added up.\n- Bitcoin dominance = Bitcoin's share in %; rising means it did better than the rest.\n- Many coins move with the market's 24h change, so check it before judging one coin."
     },
     {
       "kind": "live",

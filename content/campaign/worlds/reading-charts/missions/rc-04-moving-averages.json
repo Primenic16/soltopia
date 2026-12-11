@@ -27,7 +27,7 @@
       "id": "c3",
       "phase": "learn",
       "title": "What does price above or below its average mean?",
-      "body": "Compare price with its average. Price above a rising average often goes with an uptrend: recent closes beat the recent norm. Price below a falling average often goes with a downtrend. Price crossing back and forth over a flat average suggests no clear trend. These are rules of thumb that describe the chart, not promises about tomorrow.",
+      "body": "Compare price with its average.\n- Price above a rising average: often goes with an uptrend; recent closes beat the recent norm.\n- Price below a falling average: often goes with a downtrend.\n- Price crossing back and forth over a flat average: suggests no clear trend.\nThese are rules of thumb that describe the chart, not promises about tomorrow.",
       "why": "price against its average is a fast first read of a chart.",
       "art": "rc.m4.card3",
       "demo": {
@@ -101,7 +101,7 @@
       "id": "c6",
       "phase": "learn",
       "title": "Why use a short and a long average?",
-      "body": "Different lengths answer different questions. A 7-day average follows the last week closely. A 30-day or 200-day average shows the bigger picture, but reacts even later. Chart readers often draw two at once. Neither is 'right'; they just smooth over different windows, like this week's weather compared with the whole season's.",
+      "body": "Different lengths answer different questions.\n- A 7-day average: follows the last week closely.\n- A 30-day or 200-day average: shows the bigger picture, but reacts even later.\nChart readers often draw two at once. Neither is 'right'; they just smooth over different windows, like this week's weather compared with the whole season's.",
       "why": "longer windows give smoother lines and later reactions.",
       "art": "rc.m4.card6"
     },
@@ -110,7 +110,7 @@
       "id": "c7",
       "phase": "learn",
       "title": "What are a golden cross and a death cross?",
-      "body": "A crossover is when two lines on a chart swap places. When a short average, often the 50-day, crosses above a long one, often the 200-day, people call it a golden cross. When it crosses below, they call it a death cross. Dramatic names, but they only say recent closes moved above or below the longer-term average. Both come late, like every average.",
+      "body": "A crossover is when two lines on a chart swap places.\n- Golden cross: a short average, often the 50-day, crosses above a long one, often the 200-day.\n- Death cross: it crosses below.\nDramatic names, but they only say recent closes moved above or below the longer-term average. Both come late, like every average.",
       "why": "crossover names describe the past; they are not instructions.",
       "art": "rc.m4.card7"
     },
@@ -253,7 +253,7 @@
       "id": "recap",
       "phase": "conquer",
       "title": "Recap: what you now know",
-      "body": "• A moving average = the sum of recent closes ÷ how many; a 7-day one uses the last 7.\n• It smooths the noise (longer ones more) and rises when new closes beat the ones dropping out.\n• Above a rising average or below a falling one describes the past; averages always lag."
+      "body": "- A moving average = the sum of recent closes ÷ how many; a 7-day one uses the last 7.\n- It smooths the noise (longer ones more) and rises when new closes beat the ones dropping out.\n- Above a rising average or below a falling one describes the past; averages always lag."
     },
     {
       "kind": "live",

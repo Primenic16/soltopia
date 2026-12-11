@@ -9,7 +9,7 @@
       "id": "c1",
       "phase": "learn",
       "title": "What are swing highs and swing lows?",
-      "body": "Price rarely moves in a straight line; it zigzags. A swing high is a peak: a high with lower highs on both sides of it. A swing low is a dip: a low with higher lows on both sides. Like waves at the beach, each one has a crest and a trough. Trends are read by comparing these peaks and dips with each other.",
+      "body": "Price rarely moves in a straight line; it zigzags.\n- Swing high: a peak, a high with lower highs on both sides of it.\n- Swing low: a dip, a low with higher lows on both sides.\nLike waves at the beach, each one has a crest and a trough. Trends are read by comparing these peaks and dips with each other.",
       "why": "swing points turn a messy zigzag into something you can compare.",
       "art": "rc.m3.card1",
       "demo": {
@@ -59,7 +59,7 @@
       "id": "c2",
       "phase": "learn",
       "title": "What is market structure?",
-      "body": "Market structure is the pattern the swing highs and swing lows make. Higher highs and higher lows, each peak and dip above the last, is an uptrend structure. Lower highs and lower lows is a downtrend structure. Example: dips at $90, then $95, then $99 are higher lows. Like a staircase: going up, every step sits above the one before.",
+      "body": "Market structure is the pattern the swing highs and swing lows make.\n- Uptrend structure: higher highs and higher lows, each peak and dip above the last.\n- Downtrend structure: lower highs and lower lows.\nExample: dips at $90, then $95, then $99 are higher lows. Like a staircase: going up, every step sits above the one before.",
       "why": "comparing swings, not single candles, shows the chart's direction.",
       "art": "rc.m3.card2"
     },
@@ -68,7 +68,7 @@
       "id": "c8",
       "phase": "learn",
       "title": "What is a lower low?",
-      "body": "A lower low is a low that sits below the low before it; a higher low sits above it. You can compare swing lows, the dips, or simply compare each candle's low with the previous candle's low. Example: one candle's low is 105, the next candle's low is 103: that's a lower low. Highs work the same way: a higher high tops the high before it.",
+      "body": "- Lower low: a low that sits below the low before it.\n- Higher low: a low that sits above it.\nYou can compare swing lows, the dips, or simply compare each candle's low with the previous candle's low. Example: one candle's low is 105, the next candle's low is 103: that's a lower low. Highs work the same way: a higher high tops the high before it.",
       "why": "spotting lower lows and higher highs is how you check a trend step by step.",
       "art": "rc.m3.card8"
     },
@@ -86,7 +86,7 @@
       "id": "c4",
       "phase": "learn",
       "title": "What if the swings disagree?",
-      "body": "Sometimes the swings disagree. Higher highs with lower lows means the swings are getting wider both ways. Lower highs with higher lows means they're getting tighter, a shape traders call a triangle. Neither is a clear trend. When peaks and dips point different ways, the honest reading is 'unclear'. Saying 'I can't tell' is a valid chart reading.",
+      "body": "Sometimes the swings disagree.\n- Higher highs with lower lows: the swings are getting wider both ways.\n- Lower highs with higher lows: they're getting tighter, a shape traders call a triangle.\nNeither is a clear trend. When peaks and dips point different ways, the honest reading is 'unclear'. Saying 'I can't tell' is a valid chart reading.",
       "why": "forcing a trend onto a messy chart is how readers fool themselves.",
       "art": "rc.m3.card4"
     },
@@ -113,7 +113,7 @@
       "id": "c7",
       "phase": "learn",
       "title": "How does the live check score a trend?",
-      "body": "Real charts are messy, so the real-data check uses one simple rule. Uptrend: it ended 5% or more higher than it started, with the line heading up overall. Downtrend: 5% or more lower, with the line heading down. Sideways: it ended within 2% of where it started. Anything else counts as unclear and isn't asked.",
+      "body": "Real charts are messy, so the real-data check uses one simple rule.\n- Uptrend: it ended 5% or more higher than it started, with the line heading up overall.\n- Downtrend: 5% or more lower, with the line heading down.\n- Sideways: it ended within 2% of where it started.\nAnything else counts as unclear and isn't asked.",
       "why": "read the swings first, then check the start-to-end change against this rule.",
       "art": "rc.m3.card7",
       "demo": {
@@ -399,7 +399,7 @@
       "id": "recap",
       "phase": "conquer",
       "title": "Recap: what you now know",
-      "body": "• Higher highs and higher lows = uptrend; lower highs and lower lows = downtrend; mixed swings = unclear.\n• The first lower low shows a change in the past, not a forecast.\n• The real-data check: 5% or more up or down, with the line heading that way, is a trend; within 2% is sideways."
+      "body": "- Higher highs and higher lows = uptrend; lower highs and lower lows = downtrend; mixed swings = unclear.\n- The first lower low shows a change in the past, not a forecast.\n- The real-data check: 5% or more up or down, with the line heading that way, is a trend; within 2% is sideways."
     },
     {
       "kind": "live",
