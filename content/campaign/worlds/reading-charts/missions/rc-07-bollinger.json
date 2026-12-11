@@ -8,16 +8,25 @@
       "kind": "card",
       "id": "c1",
       "phase": "learn",
-      "title": "An average with two bands",
-      "body": "Bollinger Bands, named after the trader John Bollinger, are three lines on a chart. The middle line is a moving average, usually of the last 20 periods. One band sits above it and one below. How far apart they sit depends on how much price has been swinging around that average lately.",
+      "title": "What are Bollinger Bands?",
+      "body": "Bollinger Bands, named after the trader John Bollinger, are three lines on a chart. The middle line is a simple moving average, usually of the last 20 periods. One band sits above it and one below. How far apart they sit depends on how much price has been swinging around that average lately.",
       "why": "the bands show at a glance how wide recent swings were.",
       "art": "rc.m7.card1"
     },
     {
       "kind": "card",
+      "id": "c7",
+      "phase": "learn",
+      "title": "What is standard deviation?",
+      "body": "Standard deviation measures how spread out numbers are around their average. Example: closes of 99, 100 and 101 sit tightly around 100, so the standard deviation is small. Closes of 90, 100 and 110 are spread out, so it's bigger. The usual Bollinger Bands sit two standard deviations above and below the middle line. More spread means wider bands.",
+      "why": "standard deviation is the ruler the bands use to measure swings.",
+      "art": "rc.m7.card7"
+    },
+    {
+      "kind": "card",
       "id": "c2",
       "phase": "learn",
-      "title": "Wide and narrow",
+      "title": "What do wide and narrow bands mean?",
       "body": "When price swings a lot, the bands spread wide apart. When price is calm, they squeeze close together. That's volatility: how much and how fast price moves. The bands measure volatility, not direction. Wide bands don't mean up, narrow bands don't mean down. Like the sea at the harbour: big swell, wide bands; flat water, narrow ones.",
       "why": "the gap between the bands is a picture of how jumpy price has been.",
       "art": "rc.m7.card2"
@@ -26,7 +35,7 @@
       "kind": "card",
       "id": "c3",
       "phase": "learn",
-      "title": "Touching a band",
+      "title": "What does touching a band mean?",
       "body": "When price touches the upper band, it's high compared with its recent average. At the lower band, it's low compared with it. That's all a touch means. In a strong trend, price can ride the upper or lower band for days. A touch is no sign that price must turn back towards the middle line.",
       "why": "a band touch describes position, not what comes next.",
       "art": "rc.m7.card3"
@@ -35,8 +44,8 @@
       "kind": "card",
       "id": "c4",
       "phase": "learn",
-      "title": "A squeeze is not a forecast",
-      "body": "A squeeze, when the bands pinch tight, shows a quiet spell. Quiet spells often end at some point, but the bands never say when, or which way. Price can burst up, drop, or stay calm for longer still. Anyone who claims a squeeze tells you the direction is guessing, however confident they sound.",
+      "title": "What is a squeeze?",
+      "body": "A squeeze is when the bands pinch close together, showing a quiet spell. Quiet spells often end at some point, but the bands never say when, or which way. Price can burst up, drop, or stay calm for longer still. Anyone who claims a squeeze tells you the direction is guessing, however confident they sound.",
       "why": "calm in the past says nothing about the direction of the next move.",
       "art": "rc.m7.card4"
     },
@@ -44,7 +53,7 @@
       "kind": "card",
       "id": "c5",
       "phase": "learn",
-      "title": "Measuring a day's swing",
+      "title": "How do you measure a day's swing?",
       "body": "There's a simpler way to measure volatility: a day's swing. Take the day's high minus its low, divide by the open, then times 100. High $110, low $100, open $104 (example): 10 ÷ 104 × 100 ≈ 9.6%. Average that over 14 days and you get a typical day's swing for that coin.",
       "why": "today's real-data check uses exactly this measure.",
       "art": "rc.m7.card5"
@@ -53,7 +62,7 @@
       "kind": "card",
       "id": "c6",
       "phase": "learn",
-      "title": "Calm coins, wild coins",
+      "title": "Which coins swing the most?",
       "body": "Coins don't swing equally. Big coins often swing less in a typical day than smaller ones. The coin with the biggest average daily swing is the wildest, and its Bollinger Bands would usually look wider too. One wild day can also break a calm stretch, so look at the widest day as well as the typical one.",
       "why": "bigger swings mean bigger rises and bigger drops: more risk, both ways.",
       "art": "rc.m7.card6"

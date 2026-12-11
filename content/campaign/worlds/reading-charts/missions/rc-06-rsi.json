@@ -8,8 +8,8 @@
       "kind": "card",
       "id": "c1",
       "phase": "learn",
-      "title": "A momentum gauge",
-      "body": "RSI stands for Relative Strength Index. It compares the size of recent gains with the size of recent losses, usually over the last 14 candles, called periods. The result is a score from 0 to 100. Mostly gains push it up; mostly losses push it down. It measures momentum: how strongly price has been moving one way.",
+      "title": "What is RSI?",
+      "body": "RSI stands for Relative Strength Index. It compares the size of recent gains with the size of recent losses, usually over the last 14 candles. That stretch is called the lookback period, and each candle in it is one period. The result is a score from 0 to 100. It measures momentum: how strongly price has been moving one way lately.",
       "why": "RSI turns a stretch of chart into one number about recent momentum.",
       "art": "rc.m6.card1"
     },
@@ -17,7 +17,7 @@
       "kind": "card",
       "id": "c2",
       "phase": "learn",
-      "title": "70 and 30",
+      "title": "What do overbought and oversold mean?",
       "body": "Above 70, RSI is often called overbought: recent gains were much bigger than recent losses. Below 30, it's called oversold: recent losses were much bigger. Around 50, gains and losses were about even. These are labels for what already happened. They are not instructions to sell or buy, whatever a video might say.",
       "why": "the words sound like advice, but they only describe the past.",
       "art": "rc.m6.card2"
@@ -26,7 +26,7 @@
       "kind": "card",
       "id": "c3",
       "phase": "learn",
-      "title": "It can stay there",
+      "title": "Can RSI stay overbought for long?",
       "body": "In a strong trend, RSI can stay above 70, or below 30, for days or even weeks. A coin climbing steadily keeps posting gains, so its RSI keeps reading high. Waiting for 'overbought' to end can mean waiting a long time. Like a hot spell on the island: one hot day doesn't mean tomorrow must be cool.",
       "why": "an extreme reading can last much longer than people expect.",
       "art": "rc.m6.card3"
@@ -35,7 +35,7 @@
       "kind": "card",
       "id": "c4",
       "phase": "learn",
-      "title": "Never alone",
+      "title": "Why never use RSI alone?",
       "body": "RSI uses only past prices. It measures how strongly price moved, not what happens next. It knows no news, nothing about who is buying, and nothing about tomorrow. That's why careful chart readers never act on RSI alone. They check it against the trend, the levels and other clues, and still treat the result as a description.",
       "why": "one indicator is never a reason to act.",
       "art": "rc.m6.card4"
@@ -44,16 +44,25 @@
       "kind": "card",
       "id": "c5",
       "phase": "learn",
-      "title": "Estimating RSI",
+      "title": "How do you estimate RSI?",
       "body": "You don't need the full formula to get a feel for it. Picture 14 days (example): 12 up days and 2 small down days. Gains far outweigh losses, so RSI reads high, over 70. Seven up days and seven down days of similar size? Around 50. Mostly big down days? Low, under 30.",
       "why": "a rough estimate is enough to read RSI sensibly.",
       "art": "rc.m6.card5"
     },
     {
       "kind": "card",
+      "id": "c7",
+      "phase": "learn",
+      "title": "How is RSI worked out?",
+      "body": "First find the average gain and the average loss over the lookback period. Divide the average gain by the average loss: that's the relative strength, RS. Then RSI = 100 − 100 ÷ (1 + RS). Example: average gain $2, average loss $1. RS = 2, so RSI = 100 − 100 ÷ 3 ≈ 67. Equal gains and losses give RS = 1 and RSI = 50.",
+      "why": "the formula shows RSI is just past gains measured against past losses.",
+      "art": "rc.m6.card7"
+    },
+    {
+      "kind": "card",
       "id": "c6",
       "phase": "learn",
-      "title": "RSI and the trend",
+      "title": "How are RSI and the trend linked?",
       "body": "RSI and trend are linked. A steady uptrend piles up gains, so RSI tends to read high. A steady downtrend piles up losses, so RSI tends to read low. A sideways chart, with balanced gains and losses, tends to sit near 50. Today's real-data check reviews Mission 3's trend rule: 5% or more up or down is a trend.",
       "why": "the direction of past moves and RSI tell the same story from two angles.",
       "art": "rc.m6.card6"

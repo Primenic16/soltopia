@@ -8,7 +8,7 @@
       "kind": "card",
       "id": "c1",
       "phase": "learn",
-      "title": "Reading Charts: the big check",
+      "title": "What does the mastery check cover?",
       "body": "Time to show everything from Reading Charts: support and resistance, breakouts and fakeouts, swing highs and lows, moving averages, candle patterns, RSI, Bollinger Bands, MACD, percent change and the chart checklist. No new lessons here, just questions and real data. Remember: every tool in this world describes the past, never the future.",
       "why": "pass it and World 5 opens.",
       "art": "rc.mastery.card1"
@@ -147,7 +147,7 @@
         }
       ],
       "answer": "none",
-      "explain": "All are built from past prices. They describe, not predict."
+      "explain": "All are lagging indicators built from past prices. They describe, not predict."
     },
     {
       "kind": "match",

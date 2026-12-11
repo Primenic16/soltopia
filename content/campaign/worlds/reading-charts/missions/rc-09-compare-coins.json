@@ -8,7 +8,7 @@
       "kind": "card",
       "id": "c1",
       "phase": "learn",
-      "title": "Dollars don't compare",
+      "title": "Why don't dollar changes compare fairly?",
       "body": "Imagine two coins each rose $1 today (examples). For a $10 coin, that's a big move: 10%. For a $1,000 coin, it's tiny: 0.1%. Dollar changes hide how big a move really was compared with the price. So to compare coins fairly, compare their percent change, not their dollar change.",
       "why": "percent puts a cheap coin and an expensive coin on the same scale.",
       "art": "rc.m9.card1"
@@ -17,7 +17,7 @@
       "kind": "card",
       "id": "c2",
       "phase": "learn",
-      "title": "The formula",
+      "title": "How do you work out percent change?",
       "body": "Percent change = (new − old) ÷ old × 100. Subtract first, then divide by the old price, then multiply by 100. From 50 to 60 (example): 10 ÷ 50 = 0.2, times 100 = +20%. From 80 to 60: −20 ÷ 80 = −0.25, so −25%. A fall always gives a minus sign.",
       "why": "one formula works for any coin, any price, up or down.",
       "art": "rc.m9.card2"
@@ -26,7 +26,7 @@
       "kind": "card",
       "id": "c3",
       "phase": "learn",
-      "title": "Same window",
+      "title": "Why use the same time window?",
       "body": "Compare both coins over the same period, like the same 7 days. Coin A's last week against coin B's last month means nothing: one had about four times longer to move. It's like comparing how far Tomas ran in a whole day with how far Kemi ran in one hour, then calling Tomas faster.",
       "why": "fair comparisons need the same start and end dates.",
       "art": "rc.m9.card3"
@@ -35,8 +35,8 @@
       "kind": "card",
       "id": "c4",
       "phase": "learn",
-      "title": "Ups and downs aren't equal",
-      "body": "Down 50% then up 50% doesn't get you back. $100 (example) falls 50% to $50. Rising 50% from $50 adds only $25, ending at $75. After a 50% fall you'd need +100% to get back to $100. And last week's biggest riser only tells you about last week, not the next one.",
+      "title": "What is a drawdown?",
+      "body": "A drawdown is a fall from a peak, measured in percent. Down 50% then up 50% doesn't get you back. Example: $100 falls 50% to $50, a 50% drawdown. Rising 50% from $50 adds only $25, ending at $75. After a 50% drawdown you'd need +100% to get back to $100. Bigger falls need much bigger rises to recover.",
       "why": "percent moves don't cancel out the way they seem to.",
       "art": "rc.m9.card4"
     },
@@ -44,7 +44,7 @@
       "kind": "card",
       "id": "c5",
       "phase": "learn",
-      "title": "What $100 became",
+      "title": "How do you turn a percent change into money?",
       "body": "To turn a percent change into money: start × (1 + change). $100 that moved +8% (example) becomes $100 × 1.08 = $108. $100 that moved −8% becomes $100 × 0.92 = $92. Watch the sign: a minus means the amount shrank. Real trades would also pay fees, making the result a little smaller.",
       "why": "today's real-data check asks what $100 would have become.",
       "art": "rc.m9.card5"
@@ -53,8 +53,8 @@
       "kind": "card",
       "id": "c6",
       "phase": "learn",
-      "title": "Ranking is not recommending",
-      "body": "With percent change you can line up many coins and see which moved most over the same days. That's a fair description of the past. The top riser isn't a 'better' coin, and it isn't more likely to rise again. A ranking only tells you what already happened in that window, like last season's football table.",
+      "title": "What does outperform mean?",
+      "body": "When one coin's percent change beats another's over the same window, people say it outperformed; the other underperformed. Example: coin A rose 12% and coin B rose 4% in the same week, so A outperformed B. That's a fair description of the past. The top riser isn't a 'better' coin, and it isn't more likely to rise again.",
       "why": "ranking past moves is maths, not a recommendation.",
       "art": "rc.m9.card6"
     },
