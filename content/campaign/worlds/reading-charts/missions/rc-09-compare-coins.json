@@ -24,6 +24,28 @@
       "art": "rc.m9.card7"
     },
     {
+      "kind": "choice",
+      "id": "k1",
+      "phase": "practise",
+      "prompt": "Two coins each rose $1 (examples): one costs $10, the other $1,000. How do you compare them fairly?",
+      "choices": [
+        {
+          "id": "pct",
+          "label": "By percent change"
+        },
+        {
+          "id": "usd",
+          "label": "By dollar change"
+        },
+        {
+          "id": "cheap",
+          "label": "By which one is cheaper"
+        }
+      ],
+      "answer": "pct",
+      "explain": "Percent puts a cheap and an expensive coin on the same scale: 10% against 0.1%."
+    },
+    {
       "kind": "card",
       "id": "c2",
       "phase": "learn",
@@ -51,6 +73,50 @@
       "art": "rc.m9.card3"
     },
     {
+      "kind": "choice",
+      "id": "k2",
+      "phase": "practise",
+      "prompt": "From 40 to 50 (example), what is the percent change?",
+      "choices": [
+        {
+          "id": "25",
+          "label": "+25%"
+        },
+        {
+          "id": "10",
+          "label": "+10%"
+        },
+        {
+          "id": "20",
+          "label": "+20%"
+        }
+      ],
+      "answer": "25",
+      "explain": "(50 − 40) ÷ 40 × 100 = +25%."
+    },
+    {
+      "kind": "choice",
+      "id": "k3",
+      "phase": "practise",
+      "prompt": "Tomas compares one coin's month with another coin's week. Is that fair?",
+      "choices": [
+        {
+          "id": "no",
+          "label": "No: compare both over the same period"
+        },
+        {
+          "id": "yes",
+          "label": "Yes, any windows work"
+        },
+        {
+          "id": "cheap",
+          "label": "Yes, if the month coin is cheaper"
+        }
+      ],
+      "answer": "no",
+      "explain": "Fair comparisons need the same start and end dates."
+    },
+    {
       "kind": "card",
       "id": "c4",
       "phase": "learn",
@@ -69,6 +135,28 @@
       "art": "rc.m9.card9"
     },
     {
+      "kind": "choice",
+      "id": "k4",
+      "phase": "practise",
+      "prompt": "A coin falls from a peak of $200 to $100 (example). How far below its peak is it, in percent?",
+      "choices": [
+        {
+          "id": "50",
+          "label": "50%"
+        },
+        {
+          "id": "100",
+          "label": "100%"
+        },
+        {
+          "id": "25",
+          "label": "25%"
+        }
+      ],
+      "answer": "50",
+      "explain": "It's $100 below a $200 peak: half, so 50% below the peak."
+    },
+    {
       "kind": "card",
       "id": "c5",
       "phase": "learn",
@@ -85,6 +173,29 @@
       "body": "At last, coin A wins the week and Tomas cheers. When one coin's percent change beats another's over the same window, it **outperformed**; the other **underperformed**. Example: coin A rose 12% and coin B rose 4%.",
       "why": "the top riser isn't a 'better' coin, nor more likely to rise again.",
       "art": "rc.m9.card6"
+    },
+    {
+      "kind": "fill",
+      "id": "k5",
+      "phase": "practise",
+      "prompt": "Fill the gap.",
+      "explain": "$100 × 1.10 = $110.",
+      "text": "$100 that moved +10% (example) becomes ___.",
+      "options": [
+        "$110",
+        "$90",
+        "$100.10"
+      ],
+      "answer": [
+        "$110"
+      ]
+    },
+    {
+      "kind": "card",
+      "id": "recap",
+      "phase": "conquer",
+      "title": "Recap: what you now know",
+      "body": "- Compare coins by percent change, (new − old) ÷ old × 100, over the same window.\n- Start × (1 + change) shows what an amount became; −50% then +50% leaves you below the start.\n- Past moves describe the past: no ranking says what comes next.\nNext: Kim hands you her full checklist for reading any chart."
     },
     {
       "kind": "order",
@@ -218,13 +329,6 @@
       ],
       "answer": "a",
       "explain": "A: 1 ÷ 2 = +50%. B: 20 ÷ 100 = +20%. Percent, not dollars, compares them fairly. It says nothing about next week."
-    },
-    {
-      "kind": "card",
-      "id": "recap",
-      "phase": "conquer",
-      "title": "Recap: what you now know",
-      "body": "- Compare coins by percent change, (new − old) ÷ old × 100, over the same window.\n- Start × (1 + change) shows what an amount became; −50% then +50% leaves you below the start.\n- Past moves describe the past: no ranking says what comes next.\nNext: Kim hands you her full checklist for reading any chart."
     },
     {
       "kind": "live",

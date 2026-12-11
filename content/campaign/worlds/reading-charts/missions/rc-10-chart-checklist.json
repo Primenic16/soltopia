@@ -33,6 +33,28 @@
       "art": "rc.m10.card3"
     },
     {
+      "kind": "choice",
+      "id": "k1",
+      "phase": "practise",
+      "prompt": "Where does a pattern or indicator reading mean more?",
+      "choices": [
+        {
+          "id": "level",
+          "label": "Near a support or resistance level"
+        },
+        {
+          "id": "far",
+          "label": "Far from any level"
+        },
+        {
+          "id": "short",
+          "label": "Only on a 30-minute chart"
+        }
+      ],
+      "answer": "level",
+      "explain": "Levels turn the trend into a map; readings near them mean more."
+    },
+    {
       "kind": "card",
       "id": "c4",
       "phase": "learn",
@@ -49,6 +71,28 @@
       "body": "No. Agreeing clues give a **clearer picture**. Even then, everything on the list describes the past: a careful reader ends with a **description**, not a prediction.",
       "why": "agreeing clues make a clearer picture, but never a promise.",
       "art": "rc.m10.card7"
+    },
+    {
+      "kind": "choice",
+      "id": "k2",
+      "phase": "practise",
+      "prompt": "Several separate clues agree (example). What does that give you?",
+      "choices": [
+        {
+          "id": "clear",
+          "label": "A clearer picture, but still not a promise"
+        },
+        {
+          "id": "sure",
+          "label": "A certain prediction"
+        },
+        {
+          "id": "ignore",
+          "label": "A reason to skip the trend"
+        }
+      ],
+      "answer": "clear",
+      "explain": "Confluence makes the picture clearer, but everything on the list describes the past."
     },
     {
       "kind": "card",
@@ -76,6 +120,35 @@
       "body": "The trend is down, but a hammer appeared at support and RSI is low (example). Someone hoping for a rise sees only the hammer. The honest reading is **'mixed'**. A chart doesn't owe you a clear answer: **'unclear'** is valid.",
       "why": "admitting mixed clues protects you from wishful thinking.",
       "art": "rc.m10.card8"
+    },
+    {
+      "kind": "choice",
+      "id": "k3",
+      "phase": "practise",
+      "prompt": "You hoped for a rise, so you notice only the hammer and ignore the downtrend. What is that?",
+      "choices": [
+        {
+          "id": "bias",
+          "label": "Confirmation bias"
+        },
+        {
+          "id": "conf",
+          "label": "Confluence"
+        },
+        {
+          "id": "careful",
+          "label": "A careful reading"
+        }
+      ],
+      "answer": "bias",
+      "explain": "Seeing only the clues that match your hopes is confirmation bias."
+    },
+    {
+      "kind": "card",
+      "id": "recap",
+      "phase": "conquer",
+      "title": "Recap: what you now know",
+      "body": "- Trend first, then levels, then volume and timeframe, then indicators and patterns.\n- Several clues that agree beat one; 'mixed' or 'unclear' is an honest reading.\n- Today's real-data check is step one: 5% or more up or down, with the line heading that way, is a trend; within 2% is sideways.\nNext: Kim's final inspection: your Reading Charts mastery check."
     },
     {
       "kind": "order",
@@ -209,13 +282,6 @@
       ],
       "answer": "mixed",
       "explain": "One pattern doesn't outweigh the trend, and it sits far from any level. The honest reading is mixed."
-    },
-    {
-      "kind": "card",
-      "id": "recap",
-      "phase": "conquer",
-      "title": "Recap: what you now know",
-      "body": "- Trend first, then levels, then volume and timeframe, then indicators and patterns.\n- Several clues that agree beat one; 'mixed' or 'unclear' is an honest reading.\n- Today's real-data check is step one: 5% or more up or down, with the line heading that way, is a trend; within 2% is sideways.\nNext: Kim's final inspection: your Reading Charts mastery check."
     },
     {
       "kind": "live",

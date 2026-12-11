@@ -24,6 +24,22 @@
       "art": "rc.m6.card10"
     },
     {
+      "kind": "fill",
+      "id": "k1",
+      "phase": "practise",
+      "prompt": "Fill the gap.",
+      "explain": "RSI weighs the size of recent gains against recent losses.",
+      "text": "RSI compares recent gains with recent ___.",
+      "options": [
+        "losses",
+        "volume",
+        "news"
+      ],
+      "answer": [
+        "losses"
+      ]
+    },
+    {
       "kind": "card",
       "id": "c8",
       "phase": "learn",
@@ -40,6 +56,28 @@
       "body": "Kim shows you the marks on her gauge.\n- Above 70: often called **overbought**; recent gains were much bigger than losses.\n- Below 30: **oversold**; recent losses were much bigger.\n- Around 50: about even.\nThey're labels for the past, not instructions.",
       "why": "the words sound like advice, but they only describe the past.",
       "art": "rc.m6.card2"
+    },
+    {
+      "kind": "choice",
+      "id": "k2",
+      "phase": "practise",
+      "prompt": "RSI reads above 70. What is that often called?",
+      "choices": [
+        {
+          "id": "ob",
+          "label": "Overbought"
+        },
+        {
+          "id": "os",
+          "label": "Oversold"
+        },
+        {
+          "id": "even",
+          "label": "About even"
+        }
+      ],
+      "answer": "ob",
+      "explain": "Above 70 is often called overbought: recent gains were much bigger than losses."
     },
     {
       "kind": "card",
@@ -69,6 +107,28 @@
       "art": "rc.m6.card5"
     },
     {
+      "kind": "choice",
+      "id": "k3",
+      "phase": "practise",
+      "prompt": "In a strong uptrend, can RSI stay above 70 for weeks?",
+      "choices": [
+        {
+          "id": "yes",
+          "label": "Yes, a steady climb keeps it reading high"
+        },
+        {
+          "id": "no",
+          "label": "No, it must drop the next day"
+        },
+        {
+          "id": "never",
+          "label": "No, RSI can't go above 70"
+        }
+      ],
+      "answer": "yes",
+      "explain": "Extreme readings can last much longer than people expect."
+    },
+    {
       "kind": "card",
       "id": "c7",
       "phase": "learn",
@@ -94,6 +154,35 @@
       "body": "You notice RSI looks a lot like Mission 3's trends. You're right: they're **linked**.\n- Steady uptrend: piles up gains, so RSI tends to read high.\n- Steady downtrend: piles up losses, so it reads low.\n- Sideways: balanced, near 50.",
       "why": "today's real-data check reviews Mission 3's trend rule.",
       "art": "rc.m6.card6"
+    },
+    {
+      "kind": "choice",
+      "id": "k4",
+      "phase": "practise",
+      "prompt": "Average gain equals average loss (example). What is RSI?",
+      "choices": [
+        {
+          "id": "50",
+          "label": "50"
+        },
+        {
+          "id": "100",
+          "label": "100"
+        },
+        {
+          "id": "0",
+          "label": "0"
+        }
+      ],
+      "answer": "50",
+      "explain": "Equal gains and losses give RS = 1, so RSI = 100 − 100 ÷ 2 = 50."
+    },
+    {
+      "kind": "card",
+      "id": "recap",
+      "phase": "conquer",
+      "title": "Recap: what you now know",
+      "body": "- RSI scores recent gains against losses from 0 to 100, usually over 14 periods.\n- Above 70 'overbought', below 30 'oversold': labels for the past, and they can last in strong trends.\n- Today's real-data check reviews the trend rule: 5% or more up or down, with the line heading that way, is a trend; within 2% is sideways.\nNext: Kim shows you bands around an average that measure how wildly price swings."
     },
     {
       "kind": "choice",
@@ -262,13 +351,6 @@
       ],
       "answer": "past",
       "explain": "Overbought is a label for strong past gains. RSI can stay above 70 for a long time, and it's never a reason to act alone."
-    },
-    {
-      "kind": "card",
-      "id": "recap",
-      "phase": "conquer",
-      "title": "Recap: what you now know",
-      "body": "- RSI scores recent gains against losses from 0 to 100, usually over 14 periods.\n- Above 70 'overbought', below 30 'oversold': labels for the past, and they can last in strong trends.\n- Today's real-data check reviews the trend rule: 5% or more up or down, with the line heading that way, is a trend; within 2% is sideways.\nNext: Kim shows you bands around an average that measure how wildly price swings."
     },
     {
       "kind": "live",

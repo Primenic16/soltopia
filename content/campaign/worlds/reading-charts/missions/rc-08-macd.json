@@ -24,6 +24,28 @@
       "art": "rc.m8.card10"
     },
     {
+      "kind": "choice",
+      "id": "k1",
+      "phase": "practise",
+      "prompt": "MACD compares which two lines?",
+      "choices": [
+        {
+          "id": "ema",
+          "label": "A fast and a slow moving average"
+        },
+        {
+          "id": "levels",
+          "label": "Support and resistance"
+        },
+        {
+          "id": "coins",
+          "label": "The prices of two coins"
+        }
+      ],
+      "answer": "ema",
+      "explain": "MACD compares a fast (usually 12-period) and a slow (usually 26-period) average."
+    },
+    {
       "kind": "card",
       "id": "c7",
       "phase": "learn",
@@ -42,6 +64,28 @@
       "art": "rc.m8.card9"
     },
     {
+      "kind": "choice",
+      "id": "k2",
+      "phase": "practise",
+      "prompt": "What does an EMA do differently from a simple moving average?",
+      "choices": [
+        {
+          "id": "weight",
+          "label": "Gives the newest closes extra weight"
+        },
+        {
+          "id": "equal",
+          "label": "Counts every close equally"
+        },
+        {
+          "id": "predict",
+          "label": "Predicts the next close"
+        }
+      ],
+      "answer": "weight",
+      "explain": "Extra weight on new closes makes it turn sooner, but it still lags."
+    },
+    {
       "kind": "card",
       "id": "c2",
       "phase": "learn",
@@ -58,6 +102,28 @@
       "body": "The lines drift. **Converge** means come together; **diverge** means move apart.\n- Converging: the MACD line heads towards zero.\n- Diverging: it moves away from zero.\nExample: fast 105, slow 100, then 103 and 101: the gap shrank from 5 to 2.",
       "why": "the name MACD simply describes two averages coming together and moving apart.",
       "art": "rc.m8.card8"
+    },
+    {
+      "kind": "choice",
+      "id": "k3",
+      "phase": "practise",
+      "prompt": "The MACD line is moving towards zero. What are the two averages doing?",
+      "choices": [
+        {
+          "id": "conv",
+          "label": "Converging: coming together"
+        },
+        {
+          "id": "div",
+          "label": "Diverging: moving apart"
+        },
+        {
+          "id": "still",
+          "label": "Standing still"
+        }
+      ],
+      "answer": "conv",
+      "explain": "As the gap between fast and slow shrinks, the MACD line heads towards zero."
     },
     {
       "kind": "card",
@@ -119,6 +185,28 @@
       }
     },
     {
+      "kind": "choice",
+      "id": "k4",
+      "phase": "practise",
+      "prompt": "What do the MACD histogram bars show?",
+      "choices": [
+        {
+          "id": "gap",
+          "label": "The gap between the MACD line and the signal line"
+        },
+        {
+          "id": "vol",
+          "label": "The coin's trading volume"
+        },
+        {
+          "id": "price",
+          "label": "The coin's price"
+        }
+      ],
+      "answer": "gap",
+      "explain": "Taller bars mean that gap is growing; shorter bars, shrinking."
+    },
+    {
       "kind": "card",
       "id": "c5",
       "phase": "learn",
@@ -135,6 +223,35 @@
       "body": "Kim sends you back to the foundations: MACD rests on Mission 4's idea of price against **one moving average**. Today's real-data check uses it: is the last close **above or below** its 7-day average? Is that average rising or falling?",
       "why": "the moving average is MACD's building block, so master it first.",
       "art": "rc.m8.card6"
+    },
+    {
+      "kind": "choice",
+      "id": "k5",
+      "phase": "practise",
+      "prompt": "The MACD line crosses above the signal line. What is it called?",
+      "choices": [
+        {
+          "id": "bull",
+          "label": "A bullish crossover"
+        },
+        {
+          "id": "bear",
+          "label": "A bearish crossover"
+        },
+        {
+          "id": "death",
+          "label": "A death cross"
+        }
+      ],
+      "answer": "bull",
+      "explain": "Crossing above is a bullish crossover; it only says two lines swapped places."
+    },
+    {
+      "kind": "card",
+      "id": "recap",
+      "phase": "conquer",
+      "title": "Recap: what you now know",
+      "body": "- MACD line = fast average (12) minus slow average (26); below zero means fast is under slow.\n- The signal line averages the MACD line; the bars show the gap between them. It lags and flips in sideways markets.\n- Today's real-data check reviews Mission 4: the last close against its 7-day average.\nNext: Kim lines up two coins side by side and shows you how to compare them fairly."
     },
     {
       "kind": "fill",
@@ -283,13 +400,6 @@
       ],
       "answer": "under",
       "explain": "MACD = fast − slow. Below zero means the fast average is under the slow one. It describes the past, not the next move."
-    },
-    {
-      "kind": "card",
-      "id": "recap",
-      "phase": "conquer",
-      "title": "Recap: what you now know",
-      "body": "- MACD line = fast average (12) minus slow average (26); below zero means fast is under slow.\n- The signal line averages the MACD line; the bars show the gap between them. It lags and flips in sideways markets.\n- Today's real-data check reviews Mission 4: the last close against its 7-day average.\nNext: Kim lines up two coins side by side and shows you how to compare them fairly."
     },
     {
       "kind": "live",
