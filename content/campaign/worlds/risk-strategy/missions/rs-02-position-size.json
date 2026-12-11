@@ -9,17 +9,26 @@
       "id": "c1",
       "phase": "learn",
       "title": "What is position size?",
-      "body": "Yesterday Sollie learned to weigh risk against reward. Today Paul gives him a pretend $1,000 to plan with. Position size is how much money you put into one idea. Sollie puts $200 into one coin (example): his position size is $200. That is not the same as what he could lose. If he has planned an exit a little below his entry, a fall to that exit costs him only part of the $200.",
-      "why": "the money you put in and the money you could lose are two different numbers.",
+      "body": "Yesterday you weighed risk against reward. Today Paul hands you a pretend $1,000 to plan with. **Position size** is how much money you put into one idea: put $200 into one coin (example), and your position size is $200.",
+      "why": "it's the first number in every plan.",
       "say": "Here's a pretend $1,000. How much would you put on one idea?",
       "art": "rs.m2.card1"
+    },
+    {
+      "kind": "card",
+      "id": "c8",
+      "phase": "learn",
+      "title": "Is position size what you could lose?",
+      "body": "Not quite. Your **position size** and what you **could lose** are different numbers. If you plan an exit a little below your entry, a fall to that exit costs you only part of the $200.",
+      "why": "the money you put in and the money you could lose differ.",
+      "art": "rs.m2.card8"
     },
     {
       "kind": "card",
       "id": "c2",
       "phase": "learn",
       "title": "What is risk per trade?",
-      "body": "Sollie asks how much of the $1,000 he could lose on one idea. Risk per trade is the most you plan to lose on one trade if it goes wrong. In this world we also call it risk per idea. Some careful traders cap it at a small, fixed share of their total, like 1% or 2% (examples). This lesson shows how the maths works. It doesn't tell you what share to use, or whether to trade at all.",
+      "body": "**Risk per trade**, or **risk per idea**, is the most you plan to lose on one trade. Some careful traders cap it at a small share, like 1% or 2% (examples). Maths only: not which share to use, or whether to trade.",
       "why": "a fixed cap means no single idea can do big damage.",
       "art": "rs.m2.card2"
     },
@@ -28,8 +37,8 @@
       "id": "c3",
       "phase": "learn",
       "title": "How to turn a share into dollars",
-      "body": "Paul does the sum with Sollie's pretend money. Your total money for trading is often called your account. To turn a share into dollars, multiply: account × %. $1,000 with 2% risk per trade (example): $1,000 × 0.02 = $20. That $20 is the planned maximum loss, not the position size. How big a position it allows depends on where your exit sits. You'll work that out in the Stop levels mission.",
-      "why": "risk is set first; the position size comes from it later.",
+      "body": "Your total money for trading is your **account**. To turn a share into dollars, multiply: account × %.\n- Your pretend $1,000 at 2% (example): $1,000 × 0.02 = $20.\n- That $20 is your planned **maximum loss**, not your position size.",
+      "why": "risk comes first; Stop levels turns it into a position size.",
       "art": "rs.m2.card3"
     },
     {
@@ -37,7 +46,7 @@
       "id": "c4",
       "phase": "learn",
       "title": "Why do small shares protect you?",
-      "body": "Sollie asks why the share is so small, so Paul lines up ten pawns. Losses stack up. Lose a share of what's left, ten times in a row (example):\n- 2% each time: you still keep over 80% of your money.\n- 20% each time: only about 11% is left.\nSmall, fixed risks let you survive a losing run and keep learning. Big ones can end the game in a few bad moves.",
+      "body": "Paul lines up ten pawns for you. Lose a share of what's left, **ten times in a row** (example):\n- 2% each time: over 80% is left.\n- 20% each time: only about 11% is left.\n**Small, fixed risks** survive a losing run.",
       "why": "a losing run is survivable only if each loss is small.",
       "art": "rs.m2.card4"
     },
@@ -46,16 +55,25 @@
       "id": "c7",
       "phase": "learn",
       "title": "What is a drawdown?",
-      "body": "Paul gives a name to what the pawns just showed. A drawdown is how far your money has fallen from its highest point, in percent. Your account peaks at $1,000, then falls to $800 (example): $200 ÷ $1,000 × 100 = a 20% drawdown. It's measured from the peak, not from where you started. Ten 2% losses in a row is a drawdown of under 20%; ten 20% losses in a row is about 89%.",
-      "why": "the deeper the drawdown, the bigger the gain needed just to break even.",
+      "body": "A **drawdown** is how far your money has fallen from its **highest point**, in percent. It's measured from the peak, not from where you started. Peak $1,000, then $800 (example): $200 ÷ $1,000 × 100 = a 20% drawdown.",
+      "why": "it shows how deep a losing run really went.",
       "art": "rs.m2.card7"
+    },
+    {
+      "kind": "card",
+      "id": "c9",
+      "phase": "learn",
+      "title": "Example: the ten pawns as drawdowns",
+      "body": "Back to Paul's ten pawns (example):\n- Ten 2% losses in a row: a **drawdown** of under 20%.\n- Ten 20% losses in a row: about **89%**.\nSollie winces at the second line.",
+      "why": "the deeper the drawdown, the bigger the gain needed to break even.",
+      "art": "rs.m2.card9"
     },
     {
       "kind": "card",
       "id": "c5",
       "phase": "learn",
       "title": "How to turn dollars into a share",
-      "body": "Now Sollie tries the sum the other way round. Working backwards: share = amount ÷ total × 100.\n- $20 out of $1,000 (example): 20 ÷ 1,000 = 0.02, and 0.02 × 100 = 2%.\n- $50 out of $500: 10%.\nThis tells you how big one risk is compared with everything you have, so you can check any number against your total in seconds.",
+      "body": "Now you try the sum the other way round: **share = amount ÷ total × 100**.\n- $20 out of $1,000 (example): 20 ÷ 1,000 × 100 = 2%.\n- $50 out of $500: 10%.\nAny dollar risk can be checked against your total.",
       "why": "it turns a scary-looking dollar amount into a clear share.",
       "art": "rs.m2.card5"
     },
@@ -64,9 +82,18 @@
       "id": "c6",
       "phase": "learn",
       "title": "How to measure a move in percent",
-      "body": "Last, Paul shows Sollie how to measure a price move itself. A move in percent: (new − old) ÷ old × 100.\n- Up: a coin goes from $50 to $55 in a week (example): $5 ÷ $50 × 100 = +10%.\n- What $100 became: multiply, $100 × (1 + 10%) = $110.\n- Down: a −10% week turns $100 into $100 × (1 − 10%) = $90.",
-      "why": "the real-data step asks for exactly these two sums.",
+      "body": "Last, Paul shows you how to measure a price move itself. A **move in percent** = (new − old) ÷ old × 100.\n- Up: a coin goes from $50 to $55 in a week (example): $5 ÷ $50 × 100 = +10%.",
+      "why": "percent lets you compare any two moves fairly.",
       "art": "rs.m2.card6"
+    },
+    {
+      "kind": "card",
+      "id": "c10",
+      "phase": "learn",
+      "title": "Example: what $100 became",
+      "body": "Turn a move into dollars:\n- What $100 became: multiply, $100 × (1 + 10%) = $110.\n- Down: a **−10%** week turns $100 into $100 × (1 − 10%) = $90.\nThat's the **dollar view** of a move.",
+      "why": "the real-data step asks for exactly these two sums.",
+      "art": "rs.m2.card10"
     },
     {
       "kind": "fill",
@@ -172,7 +199,7 @@
       "id": "recap",
       "phase": "conquer",
       "title": "Recap: what you now know",
-      "body": "- Position size = money put in; risk per trade (risk per idea) = the planned loss if it goes wrong.\n- Account × % gives dollars ($1,000 × 2% = $20); amount ÷ account × 100 gives the share.\n- Drawdown = the fall from your peak, in %; % change = (new − old) ÷ old × 100.\nNext: Paul shows Sollie which money should never be at risk at all."
+      "body": "- Position size = money put in; risk per trade (risk per idea) = the planned loss if it goes wrong.\n- Account × % gives dollars ($1,000 × 2% = $20); amount ÷ account × 100 gives the share.\n- Drawdown = the fall from your peak, in %; % change = (new − old) ÷ old × 100.\nNext: Paul shows you which money should never be at risk at all."
     },
     {
       "kind": "live",

@@ -9,53 +9,98 @@
       "id": "c1",
       "phase": "learn",
       "title": "What money can you afford to lose?",
-      "body": "Yesterday Sollie learned to size each risk. Today he asks Paul which money is fine to risk at all. Only money you could lose completely without harm belongs at risk. Rent, food, bills and emergency savings stay out. Like Bernie the lifeguard, never swim further out than you can swim back. A simple test: if this money went to zero tomorrow, would your daily life change? If yes, it isn't money to risk.",
-      "why": "losing spare money hurts; losing rent money harms.",
+      "body": "Yesterday you learned to size each risk. Today Paul asks which money you'd risk at all. Only money you could **lose completely** without harm belongs at risk. **Rent, food, bills** and emergency savings stay out.",
+      "why": "money you need to live never goes at risk.",
       "say": "Never play with pieces you can't afford to lose.",
       "art": "rs.m3.card1"
+    },
+    {
+      "kind": "card",
+      "id": "c8",
+      "phase": "learn",
+      "title": "How to test if money is spare",
+      "body": "Like Bernie says: never swim further out than you can swim back. A simple test: if this money went to **zero tomorrow**, would your daily life change? If yes, it isn't **money to risk**.",
+      "why": "losing spare money hurts; losing rent money harms.",
+      "art": "rs.m3.card8"
     },
     {
       "kind": "card",
       "id": "c2",
       "phase": "learn",
       "title": "Why never borrow to invest?",
-      "body": "Sollie wonders if he could simply borrow a little more. Borrowed money must be repaid, even if what you bought falls to zero. Lenders also charge interest: an extra amount on top, for letting you use their money. Borrow $500 (example), buy a coin, and it collapses: the coin is worth nothing, but the $500 debt is still there, plus interest. That's how people end up owing more than they ever had.",
+      "body": "Borrowed money must be **repaid**, even if what you bought falls to zero. Lenders also charge **interest**: an extra amount on top, for letting you use their money. Sollie shudders: he once owed a crab three shells.",
       "why": "a loan doesn't shrink when the price does.",
       "art": "rs.m3.card2"
+    },
+    {
+      "kind": "card",
+      "id": "c9",
+      "phase": "learn",
+      "title": "Example: a loan for a coin that collapses",
+      "body": "Borrow $500 (example), buy a coin, and it collapses. The coin is worth nothing, but the **$500 debt** is still there, plus interest. That's how people end up **owing more** than they ever had.",
+      "why": "you can lose more than everything you had.",
+      "art": "rs.m3.card9"
     },
     {
       "kind": "card",
       "id": "c3",
       "phase": "learn",
       "title": "What is leverage?",
-      "body": "Paul shows Sollie a quicker way people borrow. Leverage means adding borrowed money to your own so your position is bigger. It's written as 2x, 5x or 10x. At 10x, $100 of yours controls a $1,000 position (example). The rule: your gain or loss ≈ leverage × the price move.\n- At 10x: a 5% move moves your own money about 50%.\n- At 2x: a 10% move is about 20%.\nIt works the same way up and down.",
-      "why": "leverage multiplies every move, including the ones against you.",
+      "body": "**Leverage** means adding borrowed money to your own so your position is bigger. It's written 2x, 5x or 10x. At 10x, $100 of yours controls a **$1,000 position** (example).",
+      "why": "a small stake ends up carrying a big position's moves.",
       "art": "rs.m3.card3"
+    },
+    {
+      "kind": "card",
+      "id": "c10",
+      "phase": "learn",
+      "title": "What is the leverage rule?",
+      "body": "The rule: your gain or loss ≈ **leverage × the price move**.\n- At 10x: a 5% move moves your own money about 50%.\n- At 2x: a 10% move is about 20%.\nIt works the same way **up and down**.",
+      "why": "leverage multiplies every move, including the ones against you.",
+      "art": "rs.m3.card10"
     },
     {
       "kind": "card",
       "id": "c7",
       "phase": "learn",
       "title": "What is margin?",
-      "body": "Sollie asks which part of a leveraged position is really his. Margin is your own money that you put up to open a leveraged position. The platform lends the rest. $100 of margin at 5x opens a $500 position (example): $100 is yours and $400 is borrowed. Every loss on the full $500 comes out of your $100 first. A 20% fall on $500 is $100: the whole margin, gone.",
-      "why": "leverage makes your margin a thin cushion.",
+      "body": "Which part of a leveraged position is really yours? **Margin** is your own money put up to open it; the platform lends the rest. $100 of margin at 5x opens a $500 position (example): $100 is yours, $400 is borrowed.",
+      "why": "the margin is yours, and so is every loss.",
       "art": "rs.m3.card7"
+    },
+    {
+      "kind": "card",
+      "id": "c11",
+      "phase": "learn",
+      "title": "Example: a 20% fall at 5x",
+      "body": "Every loss on the full $500 comes out of **your $100** first. A 20% fall on $500 is $100: the **whole margin**, gone (example). Paul tips over a pawn to show you.",
+      "why": "leverage makes your margin a thin cushion.",
+      "art": "rs.m3.card11"
     },
     {
       "kind": "card",
       "id": "c4",
       "phase": "learn",
       "title": "What is liquidation?",
-      "body": "\"And if the price keeps falling?\" asks Sollie. Liquidation is when the platform closes your leveraged position by force, because losses have nearly used up your margin. At 10x, a 10% fall is 10 × 10% = 100%: all your margin is gone (example). Platforms usually step in a little before that point. Once you're liquidated you're out, even if the price bounces back later.",
-      "why": "with leverage, a normal-sized move can end the trade for good.",
+      "body": "\"And if the price keeps falling?\" you ask. **Liquidation** is when the platform closes your leveraged position by force, because losses have nearly used up your margin. At 10x, a 10% fall is 10 × 10% = **100%** (example).",
+      "why": "at 10x, a 10% fall is enough to wipe the margin.",
       "art": "rs.m3.card4"
+    },
+    {
+      "kind": "card",
+      "id": "c12",
+      "phase": "learn",
+      "title": "What happens after liquidation?",
+      "body": "Platforms usually step in **a little before** all the margin is gone. Once you're liquidated you're **out**, even if the price bounces back later. There's no waiting for a recovery.",
+      "why": "with leverage, a normal-sized move can end the trade for good.",
+      "art": "rs.m3.card12"
     },
     {
       "kind": "card",
       "id": "c5",
       "phase": "learn",
       "title": "How to turn a leveraged move into dollars",
-      "body": "Paul turns the percentages into dollars for Sollie. To get dollars, apply your % move to your own stake:\n- $300 at 4x, price falls 5% (example): 4 × 5% = 20%, and 20% of $300 = $60 lost.\n- $50 at 10x, price rises 3% (example): 10 × 3% = 30%, so about $15 gained.\nThe price moved only a little; your money moved a lot.",
+      "body": "Apply your % move to **your own stake**:\n- $300 at 4x, falls 5% (example): 4 × 5% = 20%; 20% of $300 = $60 lost.\n- $50 at 10x, rises 3% (example): 10 × 3% = 30%, about $15 gained.\nSmall price move, **big money move**.",
       "why": "the % tells you how hard it hits; your stake tells you how much.",
       "art": "rs.m3.card5"
     },
@@ -64,7 +109,7 @@
       "id": "c6",
       "phase": "learn",
       "title": "Example: the same week with and without leverage",
-      "body": "Paul plays the same week twice on his board. A coin falls 8% in a week (example):\n- Without leverage: your money moves exactly as much as the price. $100 becomes $100 × (1 − 8%) = $92.\n- With 5x leverage: the same week would be about 5 × 8% = 40% down. $100 becomes about $60.\nCrypto weeks can move far more than 8%.",
+      "body": "A coin falls 8% in a week (example):\n- No leverage: $100 becomes $100 × (1 − 8%) = $92.\n- With **5x leverage**: about 5 × 8% = 40% down. $100 becomes about $60.\nCrypto weeks can move **far more** than 8%.",
       "why": "the real-data step shows plain weeks; multiply in your head to see leverage.",
       "art": "rs.m3.card6"
     },
@@ -176,7 +221,7 @@
       "id": "recap",
       "phase": "conquer",
       "title": "Recap: what you now know",
-      "body": "- Only risk money you could lose completely; borrowed money is still owed at zero, plus interest.\n- Leverage rule: your gain or loss ≈ leverage × price move; margin is your own money in the position.\n- At 10x, a 10% fall wipes out the margin, and the platform liquidates you, often a little before that.\nNext: Paul shows Sollie why spreading money out helps, and where it stops helping."
+      "body": "- Only risk money you could lose completely; borrowed money is still owed at zero, plus interest.\n- Leverage rule: your gain or loss ≈ leverage × price move; margin is your own money in the position.\n- At 10x, a 10% fall wipes out the margin, and the platform liquidates you, often a little before that.\nNext: Paul shows you why spreading money out helps, and where it stops helping."
     },
     {
       "kind": "live",

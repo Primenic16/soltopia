@@ -9,26 +9,44 @@
       "id": "c1",
       "phase": "learn",
       "title": "What is paper trading?",
-      "body": "Yesterday Sollie learned how feelings take over. Today Paul shows him how chess players practise: training games that don't count. Paper trading means practising with pretend money on real prices. Many platforms offer it as a demo account. You write down \"bought 2 units at $30\" (example) and follow the real price, but no real money moves. Mistakes cost nothing, so it's a safe place to try out a plan, your stops and your habits before anything is at stake.",
-      "why": "you can make your beginner mistakes for free.",
+      "body": "Yesterday you saw how feelings take over. Today Paul shows you how chess players practise: training games that don't count. **Paper trading** means practising with **pretend money** on real prices. Many platforms offer it as a **demo account**.",
+      "why": "real prices, pretend money: practice close to the real thing.",
       "say": "Practice games don't count, and that's what makes them useful.",
       "art": "rs.m8.card1"
+    },
+    {
+      "kind": "card",
+      "id": "c8",
+      "phase": "learn",
+      "title": "How does paper trading work?",
+      "body": "You write down \"bought 2 units at $30\" (example) and follow the **real price**, but no real money moves. Mistakes cost **nothing**, so you can try out a plan, your stops and your habits first.",
+      "why": "you can make your beginner mistakes for free.",
+      "art": "rs.m8.card8"
     },
     {
       "kind": "card",
       "id": "c2",
       "phase": "learn",
       "title": "What are the limits of paper trading?",
-      "body": "Sollie's first pretend week looks great, but Paul tells him not to cheer yet. Paper results often look better than real ones would:\n- No fear: pretend money doesn't scare you. Real money does, and fear changes decisions.\n- Forgotten costs: people forget fees and slippage on paper.\nTreat a good paper result as practice, never as proof that a plan will work with real money.",
-      "why": "paper skips the feelings that make real trading hard.",
+      "body": "Your first pretend week looks great, but Paul says don't cheer yet. Paper results often look **better** than real ones would:\n- No fear: pretend money doesn't scare you. Real money does.\n- Forgotten costs: people forget **fees** and slippage on paper.",
+      "why": "pretend money hides real fear and real costs.",
       "art": "rs.m8.card2"
+    },
+    {
+      "kind": "card",
+      "id": "c9",
+      "phase": "learn",
+      "title": "What does a good paper result prove?",
+      "body": "Treat a good paper result as **practice**, never as **proof** that a plan will work with real money. Real money brings **fear**, and fear changes decisions.",
+      "why": "paper skips the feelings that make real trading hard.",
+      "art": "rs.m8.card9"
     },
     {
       "kind": "card",
       "id": "c3",
       "phase": "learn",
       "title": "What is a trading journal?",
-      "body": "Paul hands Sollie a notebook. A trading journal is a notebook for every practice trade. Write:\n- why you entered\n- your stop and your exit\n- the result\n- how you felt.\nKim the architect keeps notes on every building, because memory quietly forgets the awkward parts. Notes don't. A line or two per trade is enough.",
+      "body": "A **trading journal** is a notebook for every practice trade. Write:\n- why you entered\n- your stop and your exit\n- the result\n- how you felt.\nKim keeps notes on every building, because **memory forgets** the awkward parts. Notes don't.",
       "why": "notes remember what you'd rather forget.",
       "art": "rs.m8.card3"
     },
@@ -37,7 +55,7 @@
       "id": "c4",
       "phase": "learn",
       "title": "How do you review a journal?",
-      "body": "Two weeks later, Sollie and Paul read the notebook together. Every week or two, reread your journal and look for repeats. Did you ignore your stop five times? Jump in late after big rises? One bad habit found is worth more than one lucky win, because a habit keeps repeating until you notice it and fix it.",
+      "body": "Two weeks later, you and Paul read your notebook together. Every week or two, reread it and look for **repeats**. Ignored your stop five times? Jumped in late after big rises? One **bad habit** found beats one lucky win.",
       "why": "patterns in your own behaviour are the real lesson.",
       "art": "rs.m8.card4"
     },
@@ -46,16 +64,25 @@
       "id": "c7",
       "phase": "learn",
       "title": "What is win rate?",
-      "body": "Sollie proudly counts his winning trades, and Paul shows him what that number misses. Win rate is the share of your trades that made money: winning trades ÷ all trades × 100. 12 wins out of 30 practice trades (example) is 12 ÷ 30 × 100 = 40%. A high win rate isn't the whole story: nine wins of $5 and one loss of $60 (example) is a 90% win rate, but $15 down overall.",
-      "why": "how much you win and lose matters as much as how often.",
+      "body": "You proudly count your winning trades. **Win rate** is the share of your trades that made money: winning trades ÷ all trades × 100. 12 wins out of 30 practice trades (example) is 12 ÷ 30 × 100 = **40%**.",
+      "why": "it counts how often you win, not how much.",
       "art": "rs.m8.card7"
+    },
+    {
+      "kind": "card",
+      "id": "c10",
+      "phase": "learn",
+      "title": "Why isn't win rate the whole story?",
+      "body": "Paul shows you what that number misses. Nine wins of $5 and one loss of $60 (example) is a **90% win rate**, but **$15 down** overall.",
+      "why": "how much you win and lose matters as much as how often.",
+      "art": "rs.m8.card10"
     },
     {
       "kind": "card",
       "id": "c5",
       "phase": "learn",
       "title": "How to count the costs",
-      "body": "Next, Paul adds the costs Sollie left out. To make paper results more honest, add the costs.\n- Fees: if each practice trade would have cost $2 in fees (example) and you made 30, subtract $60.\n- Slippage: note it too. Planned exit $45, realistic exit $44 (example).\nThe closer practice is to real life, the more it can teach you.",
+      "body": "Paul adds the costs you left out. To make paper results **honest**, add them:\n- Fees: $2 per practice trade (example) over 30 trades: subtract $60.\n- Slippage: note it too. Planned exit $45, realistic exit $44 (example).",
       "why": "honest practice gives honest lessons.",
       "art": "rs.m8.card5"
     },
@@ -64,7 +91,7 @@
       "id": "c6",
       "phase": "learn",
       "title": "What does practice really measure?",
-      "body": "Paul sums up what Sollie's month of practice really showed. Paper trading doesn't tell you what prices will do next. It shows how you behave: whether you follow your rules, how often you trade, what you do after a loss. A lucky streak teaches little. A habit you notice on paper is one you can fix before it costs real money.",
+      "body": "Paper trading doesn't show what prices will do next. It shows **how you behave**: whether you follow your rules, how often you trade, what you do after a loss. A lucky streak teaches little; a habit found on paper can be **fixed** early.",
       "why": "the market can't be practised, but your habits can.",
       "art": "rs.m8.card6"
     },
@@ -176,7 +203,7 @@
       "id": "recap",
       "phase": "practise",
       "title": "Recap: what you now know",
-      "body": "- Paper trading = pretend money, real prices; results can look better because there's no fear and costs get forgotten.\n- A journal records why you entered, your stop, your exit and how you felt.\n- Reviewing it shows repeated habits, which matter more than one lucky win.\nNext: Paul shows Sollie the common ways traders lose money."
+      "body": "- Paper trading = pretend money, real prices; results can look better because there's no fear and costs get forgotten.\n- A journal records why you entered, your stop, your exit and how you felt.\n- Reviewing it shows repeated habits, which matter more than one lucky win.\nNext: Paul shows you the common ways traders lose money."
     }
   ]
 }

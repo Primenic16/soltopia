@@ -9,17 +9,26 @@
       "id": "c1",
       "phase": "learn",
       "title": "What is diversification?",
-      "body": "Yesterday Sollie learned which money should never be at risk. Today he asks why Paul's pieces are spread across the board. Diversification means spreading money across different things, so one bad result can't sink everything. Everything you hold together is called your portfolio. Ali the fisherman doesn't catch only one kind of fish: if the tuna disappear, he still has snapper. A portfolio of one coin means its bad day is a bad day for all your money.",
+      "body": "Yesterday you learned which money never goes at risk. Today you notice Paul's pieces are spread across the board. **Diversification** means spreading money across different things, so one bad result can't sink everything.",
       "why": "one bad result shouldn't be able to sink everything.",
       "say": "I spread my pieces across the board. But do they all move together?",
       "art": "rs.m4.card1"
     },
     {
       "kind": "card",
+      "id": "c8",
+      "phase": "learn",
+      "title": "What is a portfolio?",
+      "body": "Everything you hold together is your **portfolio**. Ali doesn't catch only one kind of fish: if the tuna disappear, he still has snapper. A portfolio of **one coin** means its bad day is a bad day for all your money.",
+      "why": "a one-coin portfolio has nowhere to hide.",
+      "art": "rs.m4.card8"
+    },
+    {
+      "kind": "card",
       "id": "c2",
       "phase": "learn",
       "title": "When does diversification help?",
-      "body": "Sollie suggests owning ten of the same thing. Spreading only helps if the things move differently. Owning ten umbrella stalls isn't diversification: they all do well on rainy days and badly on sunny ones. An umbrella stall and an ice-cream stall balance each other. Ten things that rise and fall together act like one big thing.",
+      "body": "Spreading only helps if things **move differently**. Ten umbrella stalls aren't diversification: they all do well on rainy days, badly on sunny ones. An umbrella stall and an **ice-cream stall** balance each other. Ten things moving together act like **one big thing**.",
       "why": "what counts is how differently they move, not how many you hold.",
       "art": "rs.m4.card2"
     },
@@ -28,7 +37,7 @@
       "id": "c3",
       "phase": "learn",
       "title": "What is correlation?",
-      "body": "Paul gives that idea its proper name. Correlation describes how closely two prices move together.\n- Highly correlated: two coins usually rise on the same days and fall on the same days.\n- Low correlation: one coin's moves tell you little about the other's.\nMany coins are highly correlated with Bitcoin: when Bitcoin has a bad day, most others often fall too.",
+      "body": "**Correlation** describes how closely two prices move together.\n- Highly correlated: they rise and fall on the same days.\n- Low correlation: one's moves tell you little about the other's.\nMany coins are highly correlated with **Bitcoin**: on its bad days, most others often fall too.",
       "why": "spreading money only helps across things with low correlation.",
       "art": "rs.m4.card3"
     },
@@ -37,7 +46,7 @@
       "id": "c7",
       "phase": "learn",
       "title": "What is an altcoin?",
-      "body": "Sollie asks what all those other coins are called. An altcoin is any coin other than Bitcoin: the name is short for \"alternative coin\". Ether, SOL and thousands of smaller coins are altcoins. On market-wide bad days, small altcoins often fall further than Bitcoin (example: Bitcoin −5%, a small altcoin −12%). News about one coin can move it on its own, but big market moves tend to drag most of crypto along.",
+      "body": "You ask what all those other coins are called. An **altcoin** is any coin other than Bitcoin, short for \"alternative coin\": Ether, SOL and thousands more. On market-wide bad days, small altcoins often **fall further** (example: Bitcoin −5%, a small altcoin −12%).",
       "why": "owning many altcoins can still feel like owning one on a bad day.",
       "art": "rs.m4.card7"
     },
@@ -46,25 +55,43 @@
       "id": "c4",
       "phase": "learn",
       "title": "Does owning many coins make you safe?",
-      "body": "Sollie asks Paul if five coins would make him safe. If five coins all drop 20% together (example), you lose 20% on all five, just as if you held one. Diversifying reduces risk; it never removes it. Some people also spread beyond crypto, for example keeping savings elsewhere. Whatever the mix, nothing makes a loss impossible.",
+      "body": "You ask Paul: would five coins make you safe? If all five drop 20% together (example), you lose 20% on all five, just as if you held one. **Diversifying reduces risk**; it never removes it.",
       "why": "spread out is not the same as safe.",
       "art": "rs.m4.card4"
+    },
+    {
+      "kind": "card",
+      "id": "c9",
+      "phase": "learn",
+      "title": "What about spreading beyond crypto?",
+      "body": "News about one coin can move it alone, but **big market moves** drag most of crypto along. Some people also spread **beyond crypto**, for example keeping savings elsewhere. Whatever the mix, nothing makes a loss impossible.",
+      "why": "no mix makes a loss impossible.",
+      "art": "rs.m4.card9"
     },
     {
       "kind": "card",
       "id": "c5",
       "phase": "learn",
       "title": "How to read a day's moves",
-      "body": "Paul shows Sollie how to check this on real numbers. Each coin shows a 24-hour change, like +3% or −5% (examples).\n- Plus: higher than 24 hours ago. Buyers pushed harder than sellers.\n- Minus: lower. Sellers pushed harder.\nIf SOL, BTC and ETH all show a minus, they moved together that day. The biggest move is the biggest number ignoring the sign: −5% beats +3%.",
-      "why": "it's how you check on real data whether coins moved together.",
+      "body": "Paul shows you how to check real numbers. Each coin shows a **24-hour change**, like +3% or −5% (examples).\n- Plus: higher than 24 hours ago. Buyers pushed harder than sellers.\n- Minus: lower. Sellers pushed harder.",
+      "why": "the sign tells you the direction at a glance.",
       "art": "rs.m4.card5"
+    },
+    {
+      "kind": "card",
+      "id": "c10",
+      "phase": "learn",
+      "title": "How to spot the biggest move",
+      "body": "If SOL, BTC and ETH all show a minus, they **moved together** that day. The **biggest move** is the biggest number ignoring the sign: −5% beats +3%.",
+      "why": "it's how you check on real data whether coins moved together.",
+      "art": "rs.m4.card10"
     },
     {
       "kind": "card",
       "id": "c6",
       "phase": "learn",
       "title": "What is trading volume?",
-      "body": "Sollie spots one more number beside each coin. Volume is the total money traded in a coin over 24 hours. If $3 billion of a coin changed hands today (example), its 24-hour volume is $3 billion. The most traded coin is the one with the highest volume, not the highest price. Volume shows how busy a coin is, not which way it will go next.",
+      "body": "**Volume** is the total money traded in a coin over 24 hours, like $3 billion today (example). The **most traded** coin has the highest volume, not the highest price. Volume shows how **busy** a coin is, not where it goes next.",
       "why": "the real-data step asks which coin was traded most.",
       "art": "rs.m4.card6"
     },
@@ -176,7 +203,7 @@
       "id": "recap",
       "phase": "conquer",
       "title": "Recap: what you now know",
-      "body": "- Diversification spreads a portfolio so one bad result can't sink everything, but only across things with low correlation.\n- Most altcoins are highly correlated with Bitcoin, so spreading reduces risk, never removes it.\n- 24h change: plus = up, minus = down; the biggest move ignores the sign; volume = money traded.\nNext: Paul shows Sollie a steady way to pace putting money in over time."
+      "body": "- Diversification spreads a portfolio so one bad result can't sink everything, but only across things with low correlation.\n- Most altcoins are highly correlated with Bitcoin, so spreading reduces risk, never removes it.\n- 24h change: plus = up, minus = down; the biggest move ignores the sign; volume = money traded.\nNext: Paul shows you a steady way to pace putting money in over time."
     },
     {
       "kind": "live",
