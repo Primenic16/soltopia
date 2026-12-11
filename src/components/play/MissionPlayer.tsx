@@ -94,7 +94,7 @@ export function MissionPlayer({
       </header>
 
       <main className="mission__body" key={`${step.id}-${state.pos}`}>
-        {step.kind === "card" && <CardView step={step} mentor={state.pos === 0 ? mentor : undefined} world={mission.world} pick={pick} onPick={(i) => setAsked({ pos: state.pos, pick: i })} />}
+        {step.kind === "card" && <CardView step={step} mentor={state.pos === 0 || (step.kind === "card" && step.say && !step.who) ? mentor : undefined} world={mission.world} pick={pick} onPick={(i) => setAsked({ pos: state.pos, pick: i })} />}
         {step.kind === "live" && <LiveIntro step={step} live={live} onLoad={loadLive} />}
         {isQuestion(step) && <QuestionView step={step} state={state} onAnswer={give} reactor={reactor} />}
       </main>
@@ -198,7 +198,7 @@ function CardView({ step, mentor, world, pick, onPick }: { step: Extract<Step, {
           <b>Why it matters:</b> <RichText text={step.why} />
         </p>
       )}
-      {step.ask && mentor && <MentorSays mentor={mentor} line={step.say ?? mentor.lines.lesson} side="right" face />}
+      {step.ask && <CardSpeaker step={step} mentor={mentor} />}
       {step.ask && (
         <div className="card__ask">
           <p className="card__ask-prompt">
@@ -236,7 +236,7 @@ function CardView({ step, mentor, world, pick, onPick }: { step: Extract<Step, {
           ))}
         </ul>
       )}
-      {mentor && !step.ask && <MentorSays mentor={mentor} line={step.say ?? mentor.lines.lesson} side="right" face />}
+      {!step.ask && <CardSpeaker step={step} mentor={mentor} />}
     </article>
   );
 }
@@ -397,6 +397,22 @@ export function MentorSays({ mentor, line, side = "left", face = false }: { ment
       </p>
     </div>
   );
+}
+
+/** The speech bubble on a card: Sollie or Arnold when the card says so, else the mentor (on the first card, or any card with a line). */
+function CardSpeaker({ step, mentor }: { step: Extract<Step, { kind: "card" }>; mentor?: Mentor }) {
+  if (step.who === "arnold" && step.say) return <ArnoldSays line={step.say} />;
+  if (step.who === "sollie" && step.say)
+    return (
+      <div className="arnold arnold--sollie">
+        <ArtSlot id="sollie.idle" className="arnold__art" alt="Sollie the dodo" />
+        <p className="arnold__bubble">
+          <b>Sollie</b>
+          {step.say}
+        </p>
+      </div>
+    );
+  return mentor ? <MentorSays mentor={mentor} line={step.say ?? mentor.lines.lesson} side="right" face /> : null;
 }
 
 export function ArnoldSays({ line }: { line: string }) {

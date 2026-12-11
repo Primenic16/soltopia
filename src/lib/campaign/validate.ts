@@ -45,6 +45,7 @@ function parseStep(raw: unknown, where: string, errs: string[]): Step | null {
       if (!str(raw.title) || !str(raw.body)) errs.push(`${at}: a card needs "title" and "body"`);
       if (raw.why !== undefined && !str(raw.why)) errs.push(`${at}: "why" must be a non-empty text`);
       if (raw.say !== undefined && !str(raw.say)) errs.push(`${at}: "say" must be a non-empty text`);
+      if (raw.who !== undefined && !(["mentor", "sollie", "arnold"].includes(raw.who as string) && str(raw.say))) errs.push(`${at}: "who" must be mentor, sollie or arnold, and needs a "say"`);
       let demo;
       if (raw.demo !== undefined) {
         if (!isObj(raw.demo) || raw.demo.illustration !== true) errs.push(`${at}: "demo" must have "illustration": true`);
@@ -75,7 +76,7 @@ function parseStep(raw: unknown, where: string, errs: string[]): Step | null {
         if (!ok) errs.push(`${at}: "tv" needs "src" (/history/<name>.jpg|png|webp), "alt", "credit" and an https "sourceUrl"`);
         else tv = { src: t.src as string, alt: t.alt as string, credit: t.credit as string, sourceUrl: t.sourceUrl as string, ...(str(t.caption) ? { caption: t.caption as string } : {}) };
       }
-      return { kind: "card", id: raw.id as string, phase: raw.phase as Phase, title: raw.title as string, body: raw.body as string, ...(str(raw.why) ? { why: raw.why } : {}), ...(str(raw.say) ? { say: raw.say } : {}), ...(str(raw.art) ? { art: raw.art } : {}), ...(demo ? { demo } : {}), ...(links ? { links } : {}), ...(ask ? { ask } : {}), ...(tv ? { tv } : {}) };
+      return { kind: "card", id: raw.id as string, phase: raw.phase as Phase, title: raw.title as string, body: raw.body as string, ...(str(raw.why) ? { why: raw.why } : {}), ...(str(raw.say) ? { say: raw.say } : {}), ...(raw.who === "sollie" || raw.who === "arnold" ? { who: raw.who } : {}), ...(str(raw.art) ? { art: raw.art } : {}), ...(demo ? { demo } : {}), ...(links ? { links } : {}), ...(ask ? { ask } : {}), ...(tv ? { tv } : {}) };
     }
     case "choice":
     case "chart-pick": {

@@ -18,6 +18,8 @@ export type CardStep = {
   why?: string;
   /** Optional mentor line for this card (first card of a mission); defaults to the world mentor's lesson line. */
   say?: string;
+  /** Who says `say`: the world mentor (default), Sollie or Arnold. */
+  who?: "mentor" | "sollie" | "arnold";
   /** Asset id from src/content/assets.ts. Shows a placeholder until the file exists. */
   art?: string;
   /** Optional small chart drawn from data on the card (e.g. a labelled candle). */

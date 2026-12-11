@@ -6,10 +6,52 @@
   "steps": [
     {
       "kind": "card",
+      "id": "intro",
+      "phase": "learn",
+      "title": "Welcome to Soltopia",
+      "body": "A dodo waddles up to you on the beach. \"Hi, I'm **Sollie**! Everyone here knows me as the dodo who teaches crypto. Don't know much yet? No problem. I'll get you there by taking you to the island's **mentors**, one at a time.\"",
+      "who": "sollie",
+      "say": "Stick with me. By the end of this island, crypto won't scare you.",
+      "art": "cb.intro"
+    },
+    {
+      "kind": "card",
+      "id": "arnold",
+      "phase": "learn",
+      "title": "Meet Arnold",
+      "body": "A gecko with a chart tablet hops onto a rock. Sollie: \"This is **Arnold**. He'll come with us everywhere. The mentors teach you ideas, but ideas serve nothing if you can't read **real market data**. That's Arnold's job.\"",
+      "who": "arnold",
+      "say": "Every challenge ends with real numbers from the market. I'll help you read them, never guess them.",
+      "art": "cb.arnold"
+    },
+    {
+      "kind": "choice",
+      "id": "k0",
+      "phase": "practise",
+      "prompt": "Who helps you read real market data on Soltopia?",
+      "choices": [
+        {
+          "id": "arnold",
+          "label": "Arnold the gecko"
+        },
+        {
+          "id": "ellie",
+          "label": "Ellie the artist"
+        },
+        {
+          "id": "nobody",
+          "label": "Nobody: the numbers are made up"
+        }
+      ],
+      "answer": "arnold",
+      "explain": "Arnold joins you for every real-data challenge. The numbers are real, never made up."
+    },
+    {
+      "kind": "card",
       "id": "meet",
       "phase": "learn",
       "title": "Meet Ellie",
-      "body": "A dodo waddles up to you on the beach. \"Hi, I'm **Sollie**! Everyone on the island knows me as the dodo who teaches crypto.\" He walks you up to a paint-splashed studio. **Ellie** drops her brush and claps, delighted.",
+      "body": "Sollie and Arnold walk you up to a paint-splashed studio. **Ellie** drops her brush and claps, delighted. \"A new student? Sollie, you always bring me the best ones!\" She is your first **mentor**: money and crypto basics.",
       "say": "Sollie, you brought me a student? Wonderful! Come in, mind the wet paint. I'm Ellie.",
       "ask": {
         "prompt": "Ellie: what do you already know about **crypto**?",
