@@ -8,8 +8,8 @@
       "kind": "card",
       "id": "c1",
       "phase": "learn",
-      "title": "What an AI agent is",
-      "body": "An AI agent is a program that uses an AI model to act on its own: it reads information, decides, and uses tools, such as sending a message or making a swap. It can only act within the limits someone sets. Think of a helper you send to the market with a shopping list and a fixed amount of cash.",
+      "title": "What is an AI agent?",
+      "body": "An AI agent is a program that uses an AI model, like the ones behind chatbots, to act on its own: it reads information, decides, and uses tools, such as sending a message or making a swap. It can only act within the limits someone sets. Think of a helper you send to the market with a shopping list and a fixed amount of cash.",
       "why": "agents act for you, so their limits matter as much as their skills.",
       "art": "so.m9.card1"
     },
@@ -17,7 +17,7 @@
       "kind": "card",
       "id": "c2",
       "phase": "learn",
-      "title": "Agents read market data",
+      "title": "What is an API?",
       "body": "To know prices, an agent asks a data service through an API: a doorway that lets one program request data from another. CoinGecko has one, and Soltopia uses it too. An agent is only as good as its data and its instructions: old prices or vague orders lead to bad actions.",
       "why": "an agent can't see the market; it only sees the data it's given.",
       "art": "so.m9.card2"
@@ -26,7 +26,7 @@
       "kind": "card",
       "id": "c3",
       "phase": "learn",
-      "title": "Set limits, keep your keys",
+      "title": "How to set limits for an agent",
       "body": "Never give an agent your seed phrase or full access to your main wallet. Give it a small, separate wallet holding only what you could afford to lose. Add spending limits, and review what it's allowed to approve. Like a pocket-money card for a teenager: useful, capped, and never the keys to the house.",
       "why": "limits cap the damage if the agent gets it wrong.",
       "art": "so.m9.card3"
@@ -35,7 +35,7 @@
       "kind": "card",
       "id": "c4",
       "phase": "learn",
-      "title": "Fake AI trading bots",
+      "title": "How to spot a fake AI trading bot",
       "body": "Scammers love the word AI. 'Our bot guarantees 3% profit a day' (example) is a classic lie: no bot can promise profit, because nobody knows future prices. Other red flags: asking for your seed phrase, pressure to deposit fast, or showing only winning trades. If a promise sounds too good to be true, it is.",
       "why": "a guarantee of profit is the surest sign of a scam.",
       "art": "so.m9.card4"
@@ -44,8 +44,8 @@
       "kind": "card",
       "id": "c5",
       "phase": "learn",
-      "title": "Agents make mistakes",
-      "body": "AI models can misread data or misunderstand instructions, and still act confidently. An agent might pick a look-alike token with a copied name, or repeat a trade it already made. On a blockchain, a signed transaction can't be undone. That's why agents need limits, and why you check what they did.",
+      "title": "What is an AI hallucination?",
+      "body": "AI models can hallucinate: state something false with full confidence. They can also misread data or instructions. An agent might pick a look-alike token with a copied name, or repeat a trade it already made. On a blockchain, a signed transaction can't be undone. That's why agents need limits, and why you check what they did.",
       "why": "an agent's mistake costs real money, so plan for it.",
       "art": "so.m9.card5"
     },
@@ -53,8 +53,8 @@
       "kind": "card",
       "id": "c6",
       "phase": "learn",
-      "title": "Tricked by text",
-      "body": "Agents read text from websites, messages and even token names. Scammers can hide orders in that text, like 'send all funds to this address'. A well-built agent treats outside text as information, not instructions, but none is perfect. A small separate wallet and spending limits are your safety net when the agent is fooled.",
+      "title": "What is prompt injection?",
+      "body": "Agents read text from websites, messages and even token names. Scammers can hide orders in that text, like 'send all funds to this address'. This trick is called prompt injection. A well-built agent treats outside text as information, not instructions, but none is perfect. A small separate wallet and spending limits are your safety net when the agent is fooled.",
       "why": "limits protect you even when the agent is tricked.",
       "art": "so.m9.card6"
     },
@@ -170,7 +170,7 @@
       "id": "recap",
       "phase": "practise",
       "title": "Recap: what you now know",
-      "body": "• An AI agent acts within limits, reading data through APIs like CoinGecko's.\n• Never give it a seed phrase: use a small separate wallet with spending limits.\n• Agents can make mistakes or be tricked, and any guaranteed profit is a scam sign."
+      "body": "• An AI agent acts within limits, reading data through APIs like CoinGecko's.\n• Never give it a seed phrase: use a small separate wallet with spending limits.\n• Agents can hallucinate or be tricked by prompt injection, and any guaranteed profit is a scam sign."
     }
   ]
 }

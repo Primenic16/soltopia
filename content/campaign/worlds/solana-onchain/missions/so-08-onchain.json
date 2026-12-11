@@ -8,8 +8,8 @@
       "kind": "card",
       "id": "c1",
       "phase": "learn",
-      "title": "The chain is public",
-      "body": "Every Solana transaction is public and stays on record. Block explorers like Solscan or Solana Explorer let anyone look it up, free. They show addresses, not names: a string of characters, not 'Ali's wallet'. An explorer never shows seed phrases or private keys, because those are never on the chain. They stay with you.",
+      "title": "What is a block explorer?",
+      "body": "Every Solana transaction is public and stays on the blockchain itself: we say it's on-chain. A block explorer, like Solscan or Solana Explorer, is a free website for looking it up. It shows addresses, not names: a string of characters, not 'Ali's wallet'. It never shows seed phrases or private keys, because those are never on the chain. They stay with you.",
       "why": "you can check anything on-chain yourself, without trusting a screenshot.",
       "art": "so.m8.card1"
     },
@@ -17,8 +17,8 @@
       "kind": "card",
       "id": "c2",
       "phase": "learn",
-      "title": "Reading a transaction",
-      "body": "Paste a transaction's signature, its ID, into an explorer. You'll see when it happened, which wallets were involved, what moved and how much, the fee paid in SOL, and whether it succeeded or failed. Like a line on a bank statement, except anyone can read it and nobody can edit it.",
+      "title": "What is a transaction signature?",
+      "body": "Every Solana transaction has a signature: a long code that works as its ID. Paste it into an explorer and you'll see when it happened, which wallets were involved, what moved and how much, the fee paid in SOL, and whether it succeeded or failed. Like a line on a bank statement, except anyone can read it and nobody can edit it.",
       "why": "a transaction's page proves what really happened.",
       "art": "so.m8.card2"
     },
@@ -26,7 +26,7 @@
       "kind": "card",
       "id": "c3",
       "phase": "learn",
-      "title": "Holders",
+      "title": "What are top holders?",
       "body": "Look up a token and the explorer lists its top holders: the wallets with the most. If three wallets hold most of the supply, one of them selling can drop the price hard. Like a village market where one farmer grows most of the mangoes: one decision changes the price for everyone. Some top holders are pools or exchanges, so read the labels.",
       "why": "a token held by a few can move hard on one sale.",
       "art": "so.m8.card3"
@@ -35,7 +35,7 @@
       "kind": "card",
       "id": "c4",
       "phase": "learn",
-      "title": "Watching whales",
+      "title": "What is a whale?",
       "body": "A whale is a wallet holding a huge amount. People watch whales on explorers and alert bots. But a big move might just be the whale shifting coins between its own wallets, or sending them to an exchange. The chain shows what moved, never why. It's information, not a signal to buy or sell.",
       "why": "a whale move proves a transfer happened, nothing more.",
       "art": "so.m8.card4"
@@ -44,8 +44,8 @@
       "kind": "card",
       "id": "c5",
       "phase": "learn",
-      "title": "Pools are on-chain too",
-      "body": "Pools live on the chain, so data sites can read them. CoinGecko's on-chain data shows each pool's age, how many trades it had in 24 hours, and how many were buys or sells. 'Trending' pools are the ones drawing the most attention right now. Many are brand new, only days old, with no track record.",
+      "title": "What is a trending pool?",
+      "body": "Pools live on the chain, so data sites can read them. CoinGecko's on-chain data shows each pool's age, how many trades it had in 24 hours, and how many were buys or sells. Trending pools are the ones drawing the most attention right now. Many are brand new, only days old, with no track record: no history to judge them by.",
       "why": "new and trending often means untested.",
       "art": "so.m8.card5"
     },
@@ -53,7 +53,7 @@
       "kind": "card",
       "id": "c6",
       "phase": "learn",
-      "title": "Trades, not money",
+      "title": "Trade count vs money: what's the difference?",
       "body": "A trade count tells you how many swaps happened, not how much money moved. 900 buys and 300 sells (example) means more buys than sells, yet the sells could still be bigger in dollars: one big sell can outweigh many small buys. And whatever happened today is past data, not a promise about tomorrow.",
       "why": "counting trades and measuring money are two different questions.",
       "art": "so.m8.card6"

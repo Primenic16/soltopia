@@ -8,7 +8,7 @@
       "kind": "card",
       "id": "c1",
       "phase": "learn",
-      "title": "One-of-a-kind tokens",
+      "title": "What is an NFT?",
       "body": "NFT stands for non-fungible token. Fungible means swappable: every SOL is the same, like two $10 notes. Each NFT is one of a kind, like a numbered concert ticket or a signed painting. NFTs are used for digital art, collectibles, game items, tickets and memberships. On Solana, each NFT has its own address on the chain.",
       "why": "an NFT proves you hold one specific item, not just an amount.",
       "art": "so.m6.card1"
@@ -17,8 +17,8 @@
       "kind": "card",
       "id": "c2",
       "phase": "learn",
-      "title": "What you actually own",
-      "body": "When Ellie the artist sells you an NFT of her painting, you own the token: a record on the chain saying it's in your wallet. The picture itself usually lives on a separate storage service, and the token points to it. You usually don't get the copyright either: Ellie can still print and sell her painting unless the terms say otherwise.",
+      "title": "What do you own when you buy an NFT?",
+      "body": "When Ellie the artist sells you an NFT of her painting, you own the token: a record on the chain saying it's in your wallet. The token carries metadata, a short description with a name and a link. The picture itself usually lives on a separate storage service at that link. You usually don't get the copyright either: Ellie can still sell prints unless the terms say otherwise.",
       "why": "know exactly what you're buying before you pay.",
       "art": "so.m6.card2"
     },
@@ -26,8 +26,8 @@
       "kind": "card",
       "id": "c3",
       "phase": "learn",
-      "title": "Fake collections",
-      "body": "Pictures are easy to copy. Scammers mint copies of popular collections and sell them cheaply as the real thing, and the picture can look identical. What can't be copied is the verified collection or creator address on the chain. Marketplaces show it; check it against the project's official site, just as you check a token's mint address.",
+      "title": "How to spot a fake NFT collection",
+      "body": "Pictures are easy to copy. Scammers mint, meaning create, copies of popular collections and sell them cheaply as the real thing, and the picture can look identical. What can't be copied is the verified collection or creator address on the chain. Marketplaces show it; check it against the project's official site, just as you check a token's mint address.",
       "why": "the address shows what's real, never the picture.",
       "art": "so.m6.card3"
     },
@@ -35,8 +35,8 @@
       "kind": "card",
       "id": "c4",
       "phase": "learn",
-      "title": "Worth what someone pays",
-      "body": "An NFT has no fixed value. It's worth what the next buyer will pay. While a collection is popular, prices can climb; when interest fades, buyers vanish and prices fall. Selling can be slow or impossible. Like tour T-shirts after the band stops touring: the shirt hasn't changed, but the crowd has gone.",
+      "title": "What is a floor price?",
+      "body": "An NFT has no fixed value: it's worth what the next buyer will pay. Marketplaces show a collection's floor price: the lowest price anyone is asking for one of its NFTs right now. Example: if the cheapest listing is 2 SOL, the floor is 2 SOL. When interest fades, buyers vanish, the floor falls, and selling can be slow or impossible.",
       "why": "you can only sell an NFT if someone wants to buy it.",
       "art": "so.m6.card4"
     },
@@ -44,7 +44,7 @@
       "kind": "card",
       "id": "c5",
       "phase": "learn",
-      "title": "Not just pictures",
+      "title": "What else are NFTs used for?",
       "body": "Many NFTs aren't art. A game can give you a sword as an NFT that you truly hold and can sell. An event can send tickets as NFTs that are hard to fake. Solana's tiny fees suit this: creating thousands of NFTs costs little. The same checks apply: verify the creator address before you buy.",
       "why": "NFTs are a tool for proving ownership, well beyond pictures.",
       "art": "so.m6.card5"
@@ -53,7 +53,7 @@
       "kind": "card",
       "id": "c6",
       "phase": "learn",
-      "title": "NFTs as a category",
+      "title": "What is the NFT category on CoinGecko?",
       "body": "CoinGecko's NFT category doesn't add up every picture. It totals the market caps of coins tied to NFT projects, such as tokens of marketplaces and famous collections. Comparing it with memecoins or DEXs shows how much money sits in NFT-related coins today, next to other corners of crypto.",
       "why": "a category's size is a snapshot of today, not a verdict on the future.",
       "art": "so.m6.card6"

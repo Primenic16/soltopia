@@ -8,8 +8,8 @@
       "kind": "card",
       "id": "c1",
       "phase": "learn",
-      "title": "Finance without a bank",
-      "body": "DeFi means decentralised finance: lending, borrowing and swapping coins with no bank in the middle. Smart contracts do the jobs a bank clerk would. Anyone with a wallet can use them, at any hour, with no account and no one's permission. Think of a cash machine that never closes, also gives loans, and is run by code instead of a company.",
+      "title": "What is DeFi?",
+      "body": "DeFi, short for decentralised finance, means lending, borrowing and swapping coins with no bank in the middle. Smart contracts do the jobs a bank clerk would. Anyone with a wallet can use them, at any hour, with no account and no one's permission. Think of a cash machine that never closes, also gives loans, and is run by code instead of a company.",
       "why": "DeFi lets you use money services straight from your own wallet.",
       "art": "so.m2.card1"
     },
@@ -17,7 +17,7 @@
       "kind": "card",
       "id": "c2",
       "phase": "learn",
-      "title": "Smart contracts do the work",
+      "title": "What is a smart contract?",
       "body": "A smart contract is a program stored on the chain. Like a vending machine, it follows its rules exactly: put in the right tokens, get the result, with no person checking in between. It runs automatically, for any wallet, and anyone can read its code. But it does exactly what the code says, even when the code has a mistake.",
       "why": "in DeFi the code is the rulebook, so the code's quality is everything.",
       "art": "so.m2.card2"
@@ -26,17 +26,26 @@
       "kind": "card",
       "id": "c3",
       "phase": "learn",
-      "title": "Lending and borrowing",
-      "body": "Lenders put tokens into a shared pot and may earn interest paid by borrowers. Borrowers must first lock up collateral worth more than the loan, as a safety deposit. Say Ali locks $150 of SOL to borrow $100 of USDC (example). When he repays the loan, he gets his SOL back. Interest rates rise and fall with demand.",
+      "title": "What is collateral?",
+      "body": "In DeFi lending, lenders put tokens into a shared pot and earn interest: a fee borrowers pay for using the money. To borrow, you first lock up collateral: tokens worth more than the loan, kept as a safety deposit. Example: Ali locks $150 of SOL to borrow $100 of USDC. When he repays the loan plus interest, he gets his SOL back. Interest rates rise and fall with demand.",
       "why": "collateral protects lenders when there's no bank to chase a missed payment.",
       "art": "so.m2.card3"
     },
     {
       "kind": "card",
+      "id": "c7",
+      "phase": "learn",
+      "title": "What is loan-to-value (LTV)?",
+      "body": "Loan-to-value, or LTV, compares a loan with the collateral behind it: loan ÷ collateral. Example: Ali's $100 loan against $150 of SOL is an LTV of about 67%. If SOL falls and his collateral is worth only $120, his LTV rises to about 83%. Each lending app sets a limit called the liquidation threshold. Cross it, and the app can sell the collateral.",
+      "why": "the lower your LTV, the further your collateral can fall before it's sold.",
+      "art": "so.m2.card7"
+    },
+    {
+      "kind": "card",
       "id": "c4",
       "phase": "learn",
-      "title": "Code can fail",
-      "body": "A smart contract with a bug can be drained: an attacker finds the mistake and takes the money inside. There's usually no bank, insurance or help desk to refund you. Audits, where experts check the code, lower the risk, but audited apps have still been hacked. Like a building inspection: useful, but never a promise that nothing breaks.",
+      "title": "What is an audit?",
+      "body": "A smart contract with a bug can be exploited: an attacker finds the mistake and drains the money inside. There's usually no bank, insurance or help desk to refund you. An audit is a check of the code by outside experts. Audits lower the risk, but audited apps have still been hacked. Like a building inspection: useful, but never a promise that nothing breaks.",
       "why": "in DeFi you carry the risk of the code you use.",
       "art": "so.m2.card4"
     },
@@ -44,8 +53,8 @@
       "kind": "card",
       "id": "c5",
       "phase": "learn",
-      "title": "Liquidation",
-      "body": "Collateral can fall in price. If Ali's SOL drops too far, close to the size of his $100 loan (example), the smart contract sells some or all of his SOL to repay the loan. This is called liquidation. It happens automatically, day or night, often with an extra fee. Ali keeps the USDC he borrowed, but loses that SOL.",
+      "title": "What is liquidation?",
+      "body": "Liquidation is when a lending app sells a borrower's collateral to repay the loan. It starts once the LTV crosses the liquidation threshold. Example: with an 80% threshold, Ali's $100 loan crosses it if his SOL falls to $125. The smart contract then sells some or all of his SOL, automatically, day or night, usually with an extra fee. Ali keeps the borrowed USDC but loses that SOL.",
       "why": "borrowing against a coin that swings can cost you the coin, fast.",
       "art": "so.m2.card5"
     },
@@ -53,7 +62,7 @@
       "kind": "card",
       "id": "c6",
       "phase": "learn",
-      "title": "DeFi's neighbours",
+      "title": "Which categories sit next to DeFi?",
       "body": "Remember CoinGecko's categories? DeFi is one, holding the coins of lending apps, exchanges and more. Stablecoins are another: coins aiming at $1, which DeFi uses as its dollars. DEXs, exchanges where you swap from your own wallet, have their own category. You'll also see NFTs: one-of-a-kind tokens, like a numbered concert ticket (full lesson later).",
       "why": "comparing these categories shows which corners of crypto hold the most money.",
       "art": "so.m2.card6"
@@ -158,7 +167,7 @@
       "id": "recap",
       "phase": "conquer",
       "title": "Recap: what you now know",
-      "body": "• DeFi is lending, borrowing and swapping run by smart contracts, not banks.\n• Borrowers lock collateral; if it falls too far, it's sold to repay the loan (liquidation).\n• Bugs can drain apps and audits aren't a guarantee; CoinGecko groups DeFi, stablecoins, DEXs and NFTs as categories."
+      "body": "• DeFi is lending, borrowing and swapping run by smart contracts, not banks.\n• Borrowers lock collateral; LTV is loan ÷ collateral, and past the liquidation threshold the collateral is sold (liquidation).\n• Bugs can drain apps and audits aren't a guarantee; CoinGecko groups DeFi, stablecoins, DEXs and NFTs as categories."
     },
     {
       "kind": "live",

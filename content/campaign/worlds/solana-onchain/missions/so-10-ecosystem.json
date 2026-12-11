@@ -8,8 +8,8 @@
       "kind": "card",
       "id": "c1",
       "phase": "learn",
-      "title": "Wallets are the front door",
-      "body": "Every Solana app starts with a wallet, such as Phantom or Solflare. The wallet holds your keys and connects you to apps. When an app wants to do something with your tokens, your wallet asks you to approve it. Like a front door with a spyhole: you see who's knocking before you open.",
+      "title": "What does a wallet do in Solana apps?",
+      "body": "Every Solana app, or dApp (decentralised app), starts with a wallet, such as Phantom or Solflare. The wallet holds your keys and connects you to apps. When an app wants to do something with your tokens, your wallet asks you to approve it. Like a front door with a spyhole: you see who's knocking before you open.",
       "why": "every approval passes through your wallet, so that's where you stay alert.",
       "art": "so.m10.card1"
     },
@@ -17,8 +17,8 @@
       "kind": "card",
       "id": "c2",
       "phase": "learn",
-      "title": "Swapping and lending",
-      "body": "DEXs swap tokens using pools. Aggregators like Jupiter search many DEXs and pools at once to find a good route for your swap, sometimes splitting it across several pools. Lending apps let people lend tokens for interest or borrow against collateral, as in the DeFi lesson. An aggregator is like a price-comparison site that checks every shop for you.",
+      "title": "What is a swap aggregator?",
+      "body": "DEXs swap tokens using pools. A swap aggregator, like Jupiter, searches many DEXs and pools at once to find a good route for your swap, sometimes splitting it across several pools. Lending apps let people lend tokens for interest or borrow against collateral, as in the DeFi lesson. An aggregator is like a price-comparison site that checks every shop for you.",
       "why": "aggregators help a swap find good prices and enough depth.",
       "art": "so.m10.card2"
     },
@@ -26,8 +26,8 @@
       "kind": "card",
       "id": "c3",
       "phase": "learn",
-      "title": "Stablecoins power DeFi",
-      "body": "Stablecoins like USDC aim to stay at $1, so they act as DeFi's dollars. People use them to price things, swap in and out of other tokens, lend, borrow and pay each other. Aiming for $1 isn't a promise: a stablecoin can slip from its peg if trust in its reserves falls.",
+      "title": "What is a stablecoin's peg?",
+      "body": "Stablecoins like USDC aim to stay at $1: that target is the peg. So they act as DeFi's dollars. People use them to price things, swap in and out of other tokens, lend, borrow and pay each other. Aiming for $1 isn't a promise: a stablecoin can slip off its peg, called a depeg, if trust in its reserves falls.",
       "why": "a steady coin makes swaps, loans and payments simpler.",
       "art": "so.m10.card3"
     },
@@ -35,8 +35,8 @@
       "kind": "card",
       "id": "c4",
       "phase": "learn",
-      "title": "NFTs and payments",
-      "body": "Solana's speed and tiny fees suit apps with many small actions. NFT marketplaces let people trade collectibles and tickets. Payment apps let shops accept stablecoins, settling in seconds. Each app you connect to is another program you're trusting. Check it's the real site, and read every approval before you sign.",
+      "title": "What are NFT marketplaces and payment apps?",
+      "body": "Solana's speed and tiny fees suit apps with many small actions. NFT marketplaces let people trade collectibles and tickets. Payment apps let shops accept stablecoins, settling in seconds: the payment is final, no waiting days. Each app you connect to is another program you're trusting. Check it's the real site, and read every approval before you sign.",
       "why": "more apps bring more convenience, and more to check.",
       "art": "so.m10.card4"
     },
@@ -44,7 +44,7 @@
       "kind": "card",
       "id": "c5",
       "phase": "learn",
-      "title": "Staking, memes and explorers",
+      "title": "Where do staking, memecoins and explorers fit?",
       "body": "Staking sits at the base of the map: SOL staked with validators keeps the network running, and liquid staking turns it into usable tokens. Memecoins sit at the noisy end, because cheap tokens make launching thousands easy. Explorers watch over everything, so anyone can check what happened. One network, many neighbourhoods, each with its own risks.",
       "why": "knowing where an app sits tells you which risks to look for.",
       "art": "so.m10.card5"
@@ -53,7 +53,7 @@
       "kind": "card",
       "id": "c6",
       "phase": "learn",
-      "title": "Measuring the map",
+      "title": "How to measure the map with categories",
       "body": "CoinGecko's categories show each neighbourhood's size: the total market cap of stablecoins, DeFi, DEXs or memecoins. Some categories belong to one network, like Solana meme coins, so you can see what share of all memecoins they make up. Bigger isn't safer or better; it only shows where money sits today.",
       "why": "category sizes are a snapshot, not a promise.",
       "art": "so.m10.card6"
