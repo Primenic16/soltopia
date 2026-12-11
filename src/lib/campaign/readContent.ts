@@ -8,25 +8,29 @@ import { buildIndex, parseCampaign, parseMission, parseWorld } from "./validate.
 
 export type ContentBundle = { index: CampaignIndex; missions: Map<string, Mission> };
 
-async function json(path: string, rel: string, errs: string[]): Promise<unknown> {
+/** Where content files come from: the disk (default) or an in-memory bundle (the Cloudflare build, which has no disk). */
+export type ContentIO = { read(path: string): Promise<string>; list(dir: string): Promise<string[]> };
+const diskIO: ContentIO = { read: (p) => readFile(p, "utf8"), list: (d) => readdir(d) };
+
+async function json(io: ContentIO, path: string, rel: string, errs: string[]): Promise<unknown> {
   try {
-    return JSON.parse(await readFile(path, "utf8"));
+    return JSON.parse(await io.read(path));
   } catch (e) {
     errs.push(`${rel}: ${e instanceof SyntaxError ? `invalid JSON (${e.message})` : "can't be read"}`);
     return undefined;
   }
 }
 
-export async function readContent(root: string): Promise<{ ok: true; value: ContentBundle } | { ok: false; errors: string[] }> {
+export async function readContent(root: string, io: ContentIO = diskIO): Promise<{ ok: true; value: ContentBundle } | { ok: false; errors: string[] }> {
   const errs: string[] = [];
-  const c = parseCampaign(await json(join(root, "campaign.json"), "campaign.json", errs), "campaign.json");
+  const c = parseCampaign(await json(io, join(root, "campaign.json"), "campaign.json", errs), "campaign.json");
   if (!c.ok) return { ok: false, errors: [...errs, ...c.errors] };
 
   const worlds = new Map<string, WorldFile>();
   const missions = new Map<string, Mission>();
   for (const wid of c.value.worlds) {
     const rel = `worlds/${wid}/world.json`;
-    const raw = await json(join(root, "worlds", wid, "world.json"), rel, errs);
+    const raw = await json(io, join(root, "worlds", wid, "world.json"), rel, errs);
     if (raw === undefined) continue;
     const w = parseWorld(raw, rel, wid);
     if (!w.ok) {
@@ -36,10 +40,10 @@ export async function readContent(root: string): Promise<{ ok: true; value: Cont
     worlds.set(wid, w.value);
 
     const dir = join(root, "worlds", wid, "missions");
-    const files = (await readdir(dir).catch(() => [] as string[])).filter((f) => f.endsWith(".json")).sort();
+    const files = (await io.list(dir).catch(() => [] as string[])).filter((f) => f.endsWith(".json")).sort();
     for (const f of files) {
       const mrel = `worlds/${wid}/missions/${f}`;
-      const mraw = await json(join(dir, f), mrel, errs);
+      const mraw = await json(io, join(dir, f), mrel, errs);
       if (mraw === undefined) continue;
       const m = parseMission(mraw, mrel, wid);
       if (!m.ok) {

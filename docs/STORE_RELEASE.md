@@ -7,7 +7,7 @@ Google Play first, then the Apple App Store. Branch: `capacitor` (cut from `ui-s
 **Approach: (b) the UI ships inside the app as a static export, and the app calls the hosted API over HTTPS.**
 
 ```
-phone app (Capacitor)                       hosted Next server (e.g. Vercel, free tier)
+phone app (Capacitor)                       Cloudflare Worker (free plan, OpenNext)
   out-mobile/  static HTML/JS/art   ──►      /api/market, desk, rival, challenge, quest,
   native: splash, status bar,       HTTPS    billboard, achievement   (CoinGecko key lives ONLY here)
   haptics, back button, reminder
@@ -17,6 +17,37 @@ phone app (Capacitor)                       hosted Next server (e.g. Vercel, fre
 - `NEXT_PUBLIC_API_BASE` is the hosted server's address, for example `https://soltopia.vercel.app`. All app fetches go through `src/lib/api.ts`. On the website the base is empty, so nothing changes there.
 - `src/proxy.ts` adds CORS to `/api/*`, but only for the app's own origins (`https://localhost` on Android, `capacitor://localhost` on iOS). Other sites get no CORS headers.
 - Cache Components can't be used with a static export, so the store build turns them off and swaps `src/lib/campaign/load.ts` for its `load.static.ts` twin through a Turbopack alias. The two files must keep the same exports.
+
+### Hosting: Cloudflare Workers (owner's pick, 2026-12-11)
+
+The website and `/api` run on a Cloudflare Worker through the free OpenNext adapter (`@opennextjs/cloudflare`).
+
+- **Why Cloudflare:** the free plan allows commercial use, and Vercel's free Hobby plan doesn't. Free limits: about 100k requests a day. The API mostly waits on CoinGecko, and waiting doesn't count toward CPU time.
+- **No disk on a Worker:** the daily quest's lessons are packed into the Worker at build time (`scripts/bundle-content.mjs` → `src/lib/campaign/content.generated.json`, git-ignored), and `load.worker.ts` is swapped in for `load.ts` (`SOLTOPIA_TARGET=cloudflare`). It reads them through the same validator.
+- **Cache:** Workers KV, which is free with no card. R2 would need a payment method. KV holds the prebuilt pages and the `"use cache"` market data. One deploy writes about 108 KV entries, and the free plan allows 1,000 writes a day, so that's about 9 deploys a day.
+- **Adapter warnings:** OpenNext flags our CORS proxy (`src/proxy.ts`) and Cache Components as not fully supported yet. Both were tested in the local Workers runtime (`npm run cf:preview`): every page and every API returned 200, with no errors in the log. Test again after upgrading Next or OpenNext.
+
+```bash
+npm run cf:build          # bundle lessons + build the Worker (.open-next/)
+```
+
+```bash
+npm run cf:preview        # run it locally in workerd on :8787 (reads the key from .dev.vars, git-ignored)
+```
+
+```bash
+npx wrangler login        # once, opens the browser: the owner signs in
+```
+
+```bash
+npx wrangler secret put COINGECKO_API_KEY    # paste the key when asked; it is stored encrypted at Cloudflare
+```
+
+```bash
+npm run cf:deploy         # first deploy also creates the KV namespace; prints the https://soltopia.<account>.workers.dev URL
+```
+
+Then build the app against it: `SOLTOPIA_TARGET=mobile NEXT_PUBLIC_API_BASE=https://soltopia.<account>.workers.dev npm run mobile:build && npx cap sync`. `COINGECKO_API_PLAN` is set to `pro` in `wrangler.jsonc`, to match the key.
 
 ### Why not (a), a remote URL in a shell?
 
@@ -69,7 +100,7 @@ SOLTOPIA_TARGET=mobile NEXT_PUBLIC_API_BASE=http://localhost:3130 npx next build
 
 ### Before the first build goes anywhere
 
-1. **Host the API.** Deploy this repo to Vercel (free Hobby tier) or similar, and add the CoinGecko key as an environment variable in the host's dashboard. Never commit the key. Then build the app with `NEXT_PUBLIC_API_BASE=https://<your-domain>`. Claude can do the deploy once you say so and the account exists.
+1. **Host the API on Cloudflare.** Create a free Cloudflare account (no card needed) and run `npx wrangler login` once. Claude can then set the key as a secret, deploy and test it, but only after your OK. Never commit the key. Then build the app with `NEXT_PUBLIC_API_BASE` set to the Worker's https address.
 2. **Confirm the app id:** `app.soltopia.game` in `capacitor.config.ts`. **It can never change after the first upload to either store.** Change it now if you want something else (it has to be a domain-style id you're happy to own).
 3. **Privacy policy URL** (both stores require one). It should say: progress is stored on the device; no account; no personal data collected; market data comes from CoinGecko through our server; an optional Solana wallet is used only to sign achievement proofs; there is no real money. It can be a page on the hosted site, e.g. `/privacy`.
 
@@ -106,4 +137,5 @@ Use this in the store descriptions and the review notes. The app has no single A
 - Android (Pixel 8 emulator, Android 17 / API 37): the debug APK installs and runs. Splash, onboarding and Home work, and the live CoinGecko board loads through the API. `/api/rival`, `/api/desk`, `/api/market/candles` and `POST /api/quest` all return 200 from inside the app. Safe areas measure 51 px top and 24 px bottom, and the nav clears the home bar. The status-bar strip and icon colour follow the screen. Back on the first screen minimises the app.
 - On Android 12 and later, the system launch screen shows the app icon on purple (an Android rule), and then the web splash with the full logo plays.
 - iOS: the platform has been added and is portrait only, but it hasn't been run in the Simulator yet (Play first).
-- Not done: hosting the API, signing, store accounts and screenshots for the listing. All of these need your OK or your accounts.
+- Cloudflare: builds, and runs in the local Workers runtime (website, every API, CORS). The Android emulator app got live CoinGecko data from it. Not deployed yet: that needs your Cloudflare account and OK.
+- Not done: deploying the API, signing, store accounts and screenshots for the listing. All of these need your OK or your accounts.

@@ -14,7 +14,10 @@
     "mobile:sync": "npm run mobile:build && cap sync",
     "mobile:assets": "python3 tools/make_app_assets.py && capacitor-assets generate --iconBackgroundColor '#4c1d95' --iconBackgroundColorDark '#4c1d95' --splashBackgroundColor '#4c1d95' --splashBackgroundColorDark '#4c1d95'",
     "android": "npm run mobile:sync && cap open android",
-    "ios": "npm run mobile:sync && cap open ios"
+    "ios": "npm run mobile:sync && cap open ios",
+    "cf:build": "node scripts/bundle-content.mjs && SOLTOPIA_TARGET=cloudflare opennextjs-cloudflare build",
+    "cf:preview": "opennextjs-cloudflare preview --port 8787",
+    "cf:deploy": "opennextjs-cloudflare deploy"
   },
   "dependencies": {
     "@capacitor/android": "^9.2.0",
@@ -37,11 +40,13 @@
   "devDependencies": {
     "@capacitor/assets": "^4.0.0",
     "@capacitor/cli": "^9.2.0",
+    "@opennextjs/cloudflare": "^1.21.0",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "tailwindcss": "4.3.3",
-    "typescript": "^5"
+    "typescript": "^5",
+    "wrangler": "^4.173.1"
   }
 }

@@ -33,3 +33,9 @@ next-env.d.ts
 
 # Capacitor store build (static export)
 out-mobile/
+
+# Cloudflare build (OpenNext): generated lessons bundle and build output
+src/lib/campaign/content.generated.json
+.open-next/
+.wrangler/
+.dev.vars
