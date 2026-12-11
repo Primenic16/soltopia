@@ -40,6 +40,50 @@
       "art": "cb.m5.card7"
     },
     {
+      "kind": "choice",
+      "id": "k1",
+      "phase": "practise",
+      "prompt": "What did Bitcoin's very first block carry?",
+      "choices": [
+        {
+          "id": "headline",
+          "label": "A newspaper headline about bank bailouts"
+        },
+        {
+          "id": "photo",
+          "label": "A photo of Satoshi"
+        },
+        {
+          "id": "pizza",
+          "label": "A pizza order"
+        }
+      ],
+      "answer": "headline",
+      "explain": "The genesis block, 3 January 2009, carried a headline about bank bailouts."
+    },
+    {
+      "kind": "choice",
+      "id": "k2",
+      "phase": "practise",
+      "prompt": "Bitcoin arrived just after which event?",
+      "choices": [
+        {
+          "id": "crisis",
+          "label": "The 2008 banking crisis"
+        },
+        {
+          "id": "paper",
+          "label": "The invention of paper money"
+        },
+        {
+          "id": "moon",
+          "label": "The first moon landing"
+        }
+      ],
+      "answer": "crisis",
+      "explain": "Bitcoin came right after the 2008 banking crisis: money sent directly, with no bank in between."
+    },
+    {
       "kind": "card",
       "id": "c2",
       "phase": "learn",
@@ -56,6 +100,28 @@
       "body": "Ellie sells limited prints: once an edition sells out, there are no more. **Max supply** is the most coins that will ever exist. Bitcoin's is **21 million**, a fixed limit called a **hard cap**. Nobody can print more, unlike dollars from a central bank.",
       "why": "this fixed limit is why some people call Bitcoin 'digital gold'.",
       "art": "cb.m5.card2"
+    },
+    {
+      "kind": "choice",
+      "id": "k3",
+      "phase": "practise",
+      "prompt": "Roughly how often does Bitcoin add a new block?",
+      "choices": [
+        {
+          "id": "10min",
+          "label": "About every 10 minutes"
+        },
+        {
+          "id": "second",
+          "label": "Every second"
+        },
+        {
+          "id": "year",
+          "label": "Once a year"
+        }
+      ],
+      "answer": "10min",
+      "explain": "Miners race to solve a puzzle, and the winner adds a block about every 10 minutes."
     },
     {
       "kind": "card",
@@ -76,6 +142,44 @@
       "art": "cb.m5.card6"
     },
     {
+      "kind": "choice",
+      "id": "k4",
+      "phase": "practise",
+      "prompt": "In the halving, what gets cut in half?",
+      "choices": [
+        {
+          "id": "reward",
+          "label": "The reward for mining a block"
+        },
+        {
+          "id": "price",
+          "label": "The price of bitcoin"
+        },
+        {
+          "id": "supply",
+          "label": "The max supply"
+        }
+      ],
+      "answer": "reward",
+      "explain": "About every four years the block reward halves, e.g. 50, then 25, then 12.5 bitcoin."
+    },
+    {
+      "kind": "fill",
+      "id": "k5",
+      "phase": "practise",
+      "prompt": "Fill the gap.",
+      "explain": "New coins arrive with each block until the 21 million limit.",
+      "text": "Bitcoin's circulating supply ___ with every block.",
+      "options": [
+        "grows",
+        "shrinks",
+        "resets"
+      ],
+      "answer": [
+        "grows"
+      ]
+    },
+    {
       "kind": "card",
       "id": "c6",
       "phase": "learn",
@@ -92,6 +196,35 @@
       "body": "Sollie licks his beak. \"My favourite story!\" On **22 May 2010**, **Laszlo Hanyecz** paid **10,000 bitcoin** for two pizzas, one of the first real purchases made with Bitcoin. Fans still celebrate **Bitcoin Pizza Day** every year.",
       "why": "early users had to prove Bitcoin could buy real things.",
       "art": "cb.m5.card9"
+    },
+    {
+      "kind": "choice",
+      "id": "k6",
+      "phase": "practise",
+      "prompt": "What did Laszlo Hanyecz buy with 10,000 bitcoin in 2010?",
+      "choices": [
+        {
+          "id": "pizza",
+          "label": "Two pizzas"
+        },
+        {
+          "id": "house",
+          "label": "A house"
+        },
+        {
+          "id": "car",
+          "label": "A car"
+        }
+      ],
+      "answer": "pizza",
+      "explain": "On 22 May 2010 he paid 10,000 bitcoin for two pizzas: Bitcoin Pizza Day."
+    },
+    {
+      "kind": "card",
+      "id": "recap",
+      "phase": "practise",
+      "title": "Recap: what you now know",
+      "body": "- Bitcoin launched in 2009, created by Satoshi Nakamoto, and miners keep it secure.\n- Its max supply is 21 million; the halving slows down new coins.\n- Circulating supply is what's out now. 1 bitcoin = 100 million satoshis.\nNext: Ellie dreams of an art shop that runs itself, and you meet Ethereum."
     },
     {
       "kind": "match",
@@ -195,13 +328,6 @@
       ],
       "answer": "slice",
       "explain": "A bitcoin splits into 100 million satoshis, so anyone can own a small slice."
-    },
-    {
-      "kind": "card",
-      "id": "recap",
-      "phase": "conquer",
-      "title": "Recap: what you now know",
-      "body": "- Bitcoin launched in 2009, created by Satoshi Nakamoto, and miners keep it secure.\n- Its max supply is 21 million; the halving slows down new coins.\n- Circulating supply is what's out now. 1 bitcoin = 100 million satoshis.\nNext: Ellie dreams of an art shop that runs itself, and you meet Ethereum."
     },
     {
       "kind": "live",

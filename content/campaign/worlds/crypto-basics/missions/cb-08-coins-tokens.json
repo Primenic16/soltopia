@@ -24,6 +24,28 @@
       "art": "cb.m8.card2"
     },
     {
+      "kind": "choice",
+      "id": "k1",
+      "phase": "practise",
+      "prompt": "Which of these is a coin, not a token?",
+      "choices": [
+        {
+          "id": "sol",
+          "label": "SOL"
+        },
+        {
+          "id": "usdc",
+          "label": "USDC"
+        },
+        {
+          "id": "points",
+          "label": "Game points made on Solana"
+        }
+      ],
+      "answer": "sol",
+      "explain": "SOL is Solana's own money. USDC and game points are made on someone else's blockchain, so they're tokens."
+    },
+    {
       "kind": "card",
       "id": "c3",
       "phase": "learn",
@@ -42,6 +64,28 @@
       "art": "cb.m8.card9"
     },
     {
+      "kind": "choice",
+      "id": "k2",
+      "phase": "practise",
+      "prompt": "What was ERC-20?",
+      "choices": [
+        {
+          "id": "recipe",
+          "label": "A shared recipe for Ethereum tokens"
+        },
+        {
+          "id": "first",
+          "label": "The first stablecoin"
+        },
+        {
+          "id": "upgrade",
+          "label": "A Bitcoin upgrade"
+        }
+      ],
+      "answer": "recipe",
+      "explain": "In 2015 Fabian Vogelsteller proposed ERC-20, a shared recipe for making Ethereum tokens."
+    },
+    {
       "kind": "card",
       "id": "c7",
       "phase": "learn",
@@ -58,6 +102,22 @@
       "body": "Handy for Ellie's overseas sales. People use **stablecoins** to:\n- Move dollars quickly, at any hour, across borders.\n- Hold value between trades without leaving the blockchain.\nMost crypto swings in price; a stablecoin is built not to: an almost **flat line** at $1.",
       "why": "in a list of coins, the calmest one is almost always the stablecoin.",
       "art": "cb.m8.card5"
+    },
+    {
+      "kind": "fill",
+      "id": "k3",
+      "phase": "practise",
+      "prompt": "Fill the gap.",
+      "explain": "Reserves, like dollars and short-term government bonds, back every token.",
+      "text": "A stablecoin company keeps ___ to back every token.",
+      "options": [
+        "reserves",
+        "secrets",
+        "miners"
+      ],
+      "answer": [
+        "reserves"
+      ]
     },
     {
       "kind": "card",
@@ -85,6 +145,35 @@
       "body": "A stablecoin is only as good as its **reserves**. If people doubt the company holds them, they rush to sell and the price can **slip below $1**. In March 2023, USDC briefly fell below $1 when a bank holding part of its reserves failed.",
       "why": "'stable' is a design goal, not a guarantee.",
       "art": "cb.m8.card4"
+    },
+    {
+      "kind": "choice",
+      "id": "k4",
+      "phase": "practise",
+      "prompt": "USDC is at $0.998 (example). Is the peg holding?",
+      "choices": [
+        {
+          "id": "yes",
+          "label": "Yes, it's within a cent of $1"
+        },
+        {
+          "id": "no",
+          "label": "No, anything under $1 breaks it"
+        },
+        {
+          "id": "exact",
+          "label": "Only exactly $1 counts"
+        }
+      ],
+      "answer": "yes",
+      "explain": "Tiny wobbles are normal. Within a cent of $1, the peg is holding."
+    },
+    {
+      "kind": "card",
+      "id": "recap",
+      "phase": "practise",
+      "title": "Recap: what you now know",
+      "body": "- Coins are a blockchain's own money; tokens run on someone else's chain.\n- Stablecoins like USDC and USDT are tokens built to stay at $1, backed by reserves.\n- Within a cent of $1 means the peg is holding. Stable isn't guaranteed.\nNext: Sollie shows you a coin that costs almost nothing, and Ellie explains why cheap isn't small."
     },
     {
       "kind": "match",
@@ -183,13 +272,6 @@
       ],
       "answer": "stable",
       "explain": "Stablecoins are designed to hold $1, backed by reserves. Designed isn't guaranteed: they can slip if trust breaks."
-    },
-    {
-      "kind": "card",
-      "id": "recap",
-      "phase": "conquer",
-      "title": "Recap: what you now know",
-      "body": "- Coins are a blockchain's own money; tokens run on someone else's chain.\n- Stablecoins like USDC and USDT are tokens built to stay at $1, backed by reserves.\n- Within a cent of $1 means the peg is holding. Stable isn't guaranteed.\nNext: Sollie shows you a coin that costs almost nothing, and Ellie explains why cheap isn't small."
     },
     {
       "kind": "live",

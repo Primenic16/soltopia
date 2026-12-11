@@ -24,6 +24,28 @@
       "art": "mf.m11.card9"
     },
     {
+      "kind": "choice",
+      "id": "k1",
+      "phase": "practise",
+      "prompt": "What is the price you paid for a coin called?",
+      "choices": [
+        {
+          "id": "basis",
+          "label": "Your cost basis"
+        },
+        {
+          "id": "profit",
+          "label": "Your profit"
+        },
+        {
+          "id": "volume",
+          "label": "Your volume"
+        }
+      ],
+      "answer": "basis",
+      "explain": "The price you paid is your cost basis, or entry price."
+    },
+    {
       "kind": "card",
       "id": "c2",
       "phase": "learn",
@@ -51,6 +73,28 @@
       "art": "mf.m11.card10"
     },
     {
+      "kind": "choice",
+      "id": "k2",
+      "phase": "practise",
+      "prompt": "You still hold a coin that is up $30. What is that gain?",
+      "choices": [
+        {
+          "id": "paper",
+          "label": "Unrealised: a paper gain"
+        },
+        {
+          "id": "real",
+          "label": "Realised: locked in"
+        },
+        {
+          "id": "fee",
+          "label": "A fee"
+        }
+      ],
+      "answer": "paper",
+      "explain": "A gain only becomes realised when you sell; until then it's on paper."
+    },
+    {
       "kind": "card",
       "id": "c3",
       "phase": "learn",
@@ -67,6 +111,28 @@
       "body": "Percent lets you compare trades of **different sizes**: $5 profit on $10 is a better result than $20 profit on $400 (examples). The steps:\n- Sell minus buy.\n- Divide by buy.\n- Multiply by 100.",
       "why": "percent makes small and big trades comparable.",
       "art": "mf.m11.card11"
+    },
+    {
+      "kind": "choice",
+      "id": "k3",
+      "phase": "practise",
+      "prompt": "$10 profit on a $50 buy (example). What's the percentage gain?",
+      "choices": [
+        {
+          "id": "20",
+          "label": "20%"
+        },
+        {
+          "id": "10",
+          "label": "10%"
+        },
+        {
+          "id": "50",
+          "label": "50%"
+        }
+      ],
+      "answer": "20",
+      "explain": "10 ÷ 50 × 100 = 20%."
     },
     {
       "kind": "card",
@@ -87,6 +153,28 @@
       "art": "mf.m11.card5"
     },
     {
+      "kind": "choice",
+      "id": "k4",
+      "phase": "practise",
+      "prompt": "A price goes from $40 to $44 (example). What's the percent change?",
+      "choices": [
+        {
+          "id": "10",
+          "label": "+10%"
+        },
+        {
+          "id": "4",
+          "label": "+4%"
+        },
+        {
+          "id": "44",
+          "label": "+44%"
+        }
+      ],
+      "answer": "10",
+      "explain": "(44 − 40) ÷ 40 × 100 = +10%."
+    },
+    {
       "kind": "card",
       "id": "c6",
       "phase": "learn",
@@ -103,6 +191,35 @@
       "body": "'Will last week's winner win again?' you ask. A coin that gained 10% last week can **lose it** this week. Profit maths is about what **already happened**. Ali keeps last season's sales log to learn from it, not because next season will repeat it.",
       "why": "honest maths keeps your hopes in check.",
       "art": "mf.m11.card7"
+    },
+    {
+      "kind": "choice",
+      "id": "k5",
+      "phase": "practise",
+      "prompt": "$100 at +5% (example). What does it become, before fees?",
+      "choices": [
+        {
+          "id": "105",
+          "label": "$105"
+        },
+        {
+          "id": "95",
+          "label": "$95"
+        },
+        {
+          "id": "150",
+          "label": "$150"
+        }
+      ],
+      "answer": "105",
+      "explain": "$100 × 1.05 = $105."
+    },
+    {
+      "kind": "card",
+      "id": "recap",
+      "phase": "practise",
+      "title": "Recap: what you now know",
+      "body": "- Profit = sell − buy; negative means a loss; unsold gains are only on paper.\n- % change = (new − old) ÷ old × 100; $100 × (1 + change) shows what $100 becomes.\n- Fees come off every trade and can flip a small gain into a loss.\nNext: Ali sets your final test, the Market Fundamentals mastery challenge."
     },
     {
       "kind": "fill",
@@ -205,13 +322,6 @@
       ],
       "answer": "25",
       "explain": "$230 − $200 = $30 profit, minus $5 in fees = $25. Until she sells, it's only a paper gain."
-    },
-    {
-      "kind": "card",
-      "id": "recap",
-      "phase": "conquer",
-      "title": "Recap: what you now know",
-      "body": "- Profit = sell − buy; negative means a loss; unsold gains are only on paper.\n- % change = (new − old) ÷ old × 100; $100 × (1 + change) shows what $100 becomes.\n- Fees come off every trade and can flip a small gain into a loss.\nNext: Ali sets your final test, the Market Fundamentals mastery challenge."
     },
     {
       "kind": "live",

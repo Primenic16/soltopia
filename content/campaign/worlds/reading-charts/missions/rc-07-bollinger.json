@@ -40,6 +40,28 @@
       "art": "rc.m7.card7"
     },
     {
+      "kind": "choice",
+      "id": "k1",
+      "phase": "practise",
+      "prompt": "Which set of closes has the bigger standard deviation (example)?",
+      "choices": [
+        {
+          "id": "wide",
+          "label": "90, 100 and 110"
+        },
+        {
+          "id": "tight",
+          "label": "99, 100 and 101"
+        },
+        {
+          "id": "same",
+          "label": "Both the same"
+        }
+      ],
+      "answer": "wide",
+      "explain": "90, 100 and 110 are more spread out around their average."
+    },
+    {
       "kind": "card",
       "id": "c2",
       "phase": "learn",
@@ -67,6 +89,50 @@
       "art": "rc.m7.card4"
     },
     {
+      "kind": "choice",
+      "id": "k2",
+      "phase": "practise",
+      "prompt": "The bands spread wide apart. What does that show?",
+      "choices": [
+        {
+          "id": "swing",
+          "label": "Price has been swinging a lot"
+        },
+        {
+          "id": "rise",
+          "label": "Price is about to rise"
+        },
+        {
+          "id": "calm",
+          "label": "Price has been calm"
+        }
+      ],
+      "answer": "swing",
+      "explain": "Wide bands picture high volatility, not direction."
+    },
+    {
+      "kind": "choice",
+      "id": "k3",
+      "phase": "practise",
+      "prompt": "Price touches the upper band. Must it turn back to the middle?",
+      "choices": [
+        {
+          "id": "no",
+          "label": "No: in a strong trend it can ride the band"
+        },
+        {
+          "id": "yes",
+          "label": "Yes, always"
+        },
+        {
+          "id": "next",
+          "label": "Yes, the next day"
+        }
+      ],
+      "answer": "no",
+      "explain": "A touch only says price is high compared with its recent average."
+    },
+    {
       "kind": "card",
       "id": "c5",
       "phase": "learn",
@@ -83,6 +149,29 @@
       "body": "\"Do all coins sway the same?\" you ask. No: **big coins** often swing less in a typical day than smaller ones. The biggest average daily swing marks the **wildest** coin. One wild day can break a calm stretch, so check the **widest day** too.",
       "why": "bigger swings mean bigger rises and bigger drops: more risk, both ways.",
       "art": "rc.m7.card6"
+    },
+    {
+      "kind": "fill",
+      "id": "k4",
+      "phase": "practise",
+      "prompt": "Fill the gap.",
+      "explain": "(105 − 100) ÷ 100 × 100 = 5%.",
+      "text": "High $105, low $100, open $100 (example). The day's swing is ___.",
+      "options": [
+        "5%",
+        "10%",
+        "50%"
+      ],
+      "answer": [
+        "5%"
+      ]
+    },
+    {
+      "kind": "card",
+      "id": "recap",
+      "phase": "practise",
+      "title": "Recap: what you now know",
+      "body": "- Bollinger Bands: a 20-period moving average in the middle, with a band above and below.\n- Wide bands mean big recent swings, a squeeze means calm; neither says which way next.\n- A day's swing = (high − low) ÷ open × 100; today's real-data check compares the typical swings of real coins.\nNext: Kim shows you a fast and a slow average side by side: MACD."
     },
     {
       "kind": "choice",
@@ -239,13 +328,6 @@
       ],
       "answer": "calm",
       "explain": "A squeeze describes a quiet past. The next move could go either way, or not come for a while."
-    },
-    {
-      "kind": "card",
-      "id": "recap",
-      "phase": "conquer",
-      "title": "Recap: what you now know",
-      "body": "- Bollinger Bands: a 20-period moving average in the middle, with a band above and below.\n- Wide bands mean big recent swings, a squeeze means calm; neither says which way next.\n- A day's swing = (high − low) ÷ open × 100; today's real-data check compares the typical swings of real coins.\nNext: Kim shows you a fast and a slow average side by side: MACD."
     },
     {
       "kind": "live",

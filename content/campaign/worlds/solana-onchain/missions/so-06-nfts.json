@@ -24,6 +24,28 @@
       "art": "so.m6.card9"
     },
     {
+      "kind": "choice",
+      "id": "k1",
+      "phase": "practise",
+      "prompt": "What does non-fungible mean?",
+      "choices": [
+        {
+          "id": "unique",
+          "label": "One of a kind"
+        },
+        {
+          "id": "same",
+          "label": "Exactly like every other one"
+        },
+        {
+          "id": "free",
+          "label": "Free to make"
+        }
+      ],
+      "answer": "unique",
+      "explain": "Every SOL is the same; each NFT is one of a kind."
+    },
+    {
       "kind": "card",
       "id": "c7",
       "phase": "learn",
@@ -42,6 +64,28 @@
       "art": "so.m6.card2"
     },
     {
+      "kind": "choice",
+      "id": "k2",
+      "phase": "practise",
+      "prompt": "What is an NFT's metadata?",
+      "choices": [
+        {
+          "id": "desc",
+          "label": "A short description with a name and a link"
+        },
+        {
+          "id": "copyright",
+          "label": "The copyright to the art"
+        },
+        {
+          "id": "history",
+          "label": "The price history"
+        }
+      ],
+      "answer": "desc",
+      "explain": "Metadata is a short description; the picture usually sits elsewhere."
+    },
+    {
       "kind": "card",
       "id": "c8",
       "phase": "learn",
@@ -58,6 +102,22 @@
       "body": "Lea spots a cheap copy. Scammers **mint**, meaning create, copies of popular collections and sell them as real; the picture can look identical. What can't be copied is the **verified collection or creator address**. Check it on the official site, like a token's mint address.",
       "why": "the address shows what's real, never the picture.",
       "art": "so.m6.card3"
+    },
+    {
+      "kind": "fill",
+      "id": "k3",
+      "phase": "practise",
+      "prompt": "Spotting a fake collection.",
+      "explain": "The verified address shows what's real, never the picture.",
+      "text": "Scammers can copy the picture, but not the verified creator ___.",
+      "options": [
+        "address",
+        "colour",
+        "name"
+      ],
+      "answer": [
+        "address"
+      ]
     },
     {
       "kind": "card",
@@ -85,6 +145,57 @@
       "body": "How much money sits in NFTs? CoinGecko's **NFT category** doesn't add up every picture. It totals the market caps of **coins tied to NFT projects**, like marketplace and collection tokens. Compare it with memecoins or DEXs to see where money sits today.",
       "why": "a category's size is a snapshot of today, not a verdict on the future.",
       "art": "so.m6.card6"
+    },
+    {
+      "kind": "choice",
+      "id": "k4",
+      "phase": "practise",
+      "prompt": "The cheapest listing in a collection is 3 SOL (example). What is its floor price?",
+      "choices": [
+        {
+          "id": "3",
+          "label": "3 SOL"
+        },
+        {
+          "id": "0",
+          "label": "0 SOL"
+        },
+        {
+          "id": "avg",
+          "label": "The average of all sales"
+        }
+      ],
+      "answer": "3",
+      "explain": "The floor price is the lowest price anyone asks right now."
+    },
+    {
+      "kind": "choice",
+      "id": "k5",
+      "phase": "practise",
+      "prompt": "Besides pictures, what can NFTs be used for?",
+      "choices": [
+        {
+          "id": "tickets",
+          "label": "Event tickets and game items"
+        },
+        {
+          "id": "fees",
+          "label": "Paying network fees"
+        },
+        {
+          "id": "validators",
+          "label": "Running validators"
+        }
+      ],
+      "answer": "tickets",
+      "explain": "NFTs prove ownership, so they suit tickets and game items too."
+    },
+    {
+      "kind": "card",
+      "id": "recap",
+      "phase": "practise",
+      "title": "Recap: what you now know",
+      "body": "- An NFT is a one-of-a-kind token; every SOL is the same.\n- You own the token, usually not the stored picture or its copyright.\n- Check the verified collection or creator address; an NFT is worth only what buyers pay.\nNext: a free token lands in your wallet, and Ravi shows you how to tell a real airdrop from a trap."
     },
     {
       "kind": "match",
@@ -185,13 +296,6 @@
       ],
       "answer": "no",
       "explain": "An NFT is the token. Art rights usually stay with the artist unless the terms say otherwise."
-    },
-    {
-      "kind": "card",
-      "id": "recap",
-      "phase": "conquer",
-      "title": "Recap: what you now know",
-      "body": "- An NFT is a one-of-a-kind token; every SOL is the same.\n- You own the token, usually not the stored picture or its copyright.\n- Check the verified collection or creator address; an NFT is worth only what buyers pay.\nNext: a free token lands in your wallet, and Ravi shows you how to tell a real airdrop from a trap."
     },
     {
       "kind": "live",

@@ -24,6 +24,28 @@
       "art": "rs.m4.card11"
     },
     {
+      "kind": "choice",
+      "id": "k1",
+      "phase": "practise",
+      "prompt": "Why spread money across different things?",
+      "choices": [
+        {
+          "id": "sink",
+          "label": "So one bad result can't sink everything"
+        },
+        {
+          "id": "up",
+          "label": "So prices only go up"
+        },
+        {
+          "id": "fees",
+          "label": "So you pay no fees"
+        }
+      ],
+      "answer": "sink",
+      "explain": "Spreading means one bad result hurts only part of your money."
+    },
+    {
       "kind": "card",
       "id": "c8",
       "phase": "learn",
@@ -40,6 +62,28 @@
       "body": "Spreading only helps if things **move differently**. Ten umbrella stalls aren't diversification: they all do well on rainy days, badly on sunny ones. An umbrella stall and an **ice-cream stall** balance each other. Ten things moving together act like **one big thing**.",
       "why": "what counts is how differently they move, not how many you hold.",
       "art": "rs.m4.card2"
+    },
+    {
+      "kind": "choice",
+      "id": "k2",
+      "phase": "practise",
+      "prompt": "Which pair balances each other best?",
+      "choices": [
+        {
+          "id": "mix",
+          "label": "An umbrella stall and an ice-cream stall"
+        },
+        {
+          "id": "two",
+          "label": "Two umbrella stalls"
+        },
+        {
+          "id": "ten",
+          "label": "Ten umbrella stalls"
+        }
+      ],
+      "answer": "mix",
+      "explain": "They do well on different days, so they move differently."
     },
     {
       "kind": "card",
@@ -60,6 +104,27 @@
       "art": "rs.m4.card7"
     },
     {
+      "kind": "match",
+      "id": "k3",
+      "phase": "practise",
+      "prompt": "Match each pair.",
+      "explain": "Correlation is how closely two prices move together.",
+      "pairs": [
+        {
+          "left": "Highly correlated",
+          "right": "Rise and fall on the same days"
+        },
+        {
+          "left": "Low correlation",
+          "right": "One's moves say little about the other's"
+        },
+        {
+          "left": "Altcoin",
+          "right": "Any coin other than Bitcoin"
+        }
+      ]
+    },
+    {
       "kind": "card",
       "id": "c4",
       "phase": "learn",
@@ -76,6 +141,28 @@
       "body": "News about one coin can move it alone, but **big market moves** drag most of crypto along. Some people also spread **beyond crypto**, for example keeping savings elsewhere. Whatever the mix, nothing makes a loss impossible.",
       "why": "no mix makes a loss impossible.",
       "art": "rs.m4.card9"
+    },
+    {
+      "kind": "choice",
+      "id": "k4",
+      "phase": "practise",
+      "prompt": "Your five coins all drop 20% together (example). What do you lose?",
+      "choices": [
+        {
+          "id": "20",
+          "label": "20%, just like holding one coin"
+        },
+        {
+          "id": "4",
+          "label": "4%, because it's split five ways"
+        },
+        {
+          "id": "0",
+          "label": "Nothing, because you're spread out"
+        }
+      ],
+      "answer": "20",
+      "explain": "If everything falls together, spreading didn't help that day."
     },
     {
       "kind": "card",
@@ -103,6 +190,51 @@
       "body": "**Volume** is the total money traded in a coin over 24 hours, like $3 billion today (example). The **most traded** coin has the highest volume, not the highest price. Volume shows how **busy** a coin is, not where it goes next.",
       "why": "the real-data step asks which coin was traded most.",
       "art": "rs.m4.card6"
+    },
+    {
+      "kind": "choice",
+      "id": "k5",
+      "phase": "practise",
+      "prompt": "SOL −5%, BTC +2%, ETH +3% (example). Which is the biggest move?",
+      "choices": [
+        {
+          "id": "sol",
+          "label": "SOL"
+        },
+        {
+          "id": "btc",
+          "label": "BTC"
+        },
+        {
+          "id": "eth",
+          "label": "ETH"
+        }
+      ],
+      "answer": "sol",
+      "explain": "Ignore the sign: 5 is bigger than 3 and 2."
+    },
+    {
+      "kind": "fill",
+      "id": "k6",
+      "phase": "practise",
+      "prompt": "Fill the gap.",
+      "explain": "Volume is the money traded in 24 hours, not the price.",
+      "text": "The most traded coin has the highest ___.",
+      "options": [
+        "volume",
+        "price",
+        "swing"
+      ],
+      "answer": [
+        "volume"
+      ]
+    },
+    {
+      "kind": "card",
+      "id": "recap",
+      "phase": "practise",
+      "title": "Recap: what you now know",
+      "body": "- Diversification spreads a portfolio so one bad result can't sink everything, but only across things with low correlation.\n- Most altcoins are highly correlated with Bitcoin, so spreading reduces risk, never removes it.\n- 24h change: plus = up, minus = down; the biggest move ignores the sign; volume = money traded.\nNext: Paul shows you a steady way to pace putting money in over time."
     },
     {
       "kind": "choice",
@@ -228,13 +360,6 @@
       ],
       "answer": "fall",
       "explain": "Many coins follow Bitcoin, so on bad days most fall together. Five coins reduce risk; they don't remove it."
-    },
-    {
-      "kind": "card",
-      "id": "recap",
-      "phase": "conquer",
-      "title": "Recap: what you now know",
-      "body": "- Diversification spreads a portfolio so one bad result can't sink everything, but only across things with low correlation.\n- Most altcoins are highly correlated with Bitcoin, so spreading reduces risk, never removes it.\n- 24h change: plus = up, minus = down; the biggest move ignores the sign; volume = money traded.\nNext: Paul shows you a steady way to pace putting money in over time."
     },
     {
       "kind": "live",

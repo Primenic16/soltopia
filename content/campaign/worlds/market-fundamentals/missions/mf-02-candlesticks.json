@@ -52,6 +52,31 @@
       "art": "mf.m2.card10"
     },
     {
+      "kind": "match",
+      "id": "k1",
+      "phase": "practise",
+      "prompt": "Match each OHLC price.",
+      "explain": "OHLC: open is first, close is last, high and low are the extremes.",
+      "pairs": [
+        {
+          "left": "Open",
+          "right": "The first price"
+        },
+        {
+          "left": "High",
+          "right": "The top price"
+        },
+        {
+          "left": "Low",
+          "right": "The bottom price"
+        },
+        {
+          "left": "Close",
+          "right": "The last price"
+        }
+      ]
+    },
+    {
       "kind": "card",
       "id": "m2-c8",
       "phase": "learn",
@@ -68,6 +93,28 @@
       "body": "Ali taps two candles on his slate with his knife:\n- Tall body: price moved a lot between **open and close**.\n- Very thin body: it ended almost where it **started**.",
       "why": "the body shows how far price got from open to close.",
       "art": "mf.m2.card11"
+    },
+    {
+      "kind": "choice",
+      "id": "k2",
+      "phase": "practise",
+      "prompt": "A candle's body runs from…",
+      "choices": [
+        {
+          "id": "oc",
+          "label": "The open to the close"
+        },
+        {
+          "id": "hl",
+          "label": "The high to the low"
+        },
+        {
+          "id": "lc",
+          "label": "The low to the close"
+        }
+      ],
+      "answer": "oc",
+      "explain": "The body runs from the open price to the close price."
     },
     {
       "kind": "card",
@@ -103,6 +150,28 @@
       "body": "The names come from how the animals fight: a **bull** thrusts its horns up, a **bear** swipes its paws down. Opens at 50, closes at 46 (example)? Close below open, so it's **bearish**.",
       "why": "bullish or bearish tells you instantly if a slot ended up or down.",
       "art": "mf.m2.card12"
+    },
+    {
+      "kind": "choice",
+      "id": "k3",
+      "phase": "practise",
+      "prompt": "A candle closed above its open. What kind is it?",
+      "choices": [
+        {
+          "id": "bull",
+          "label": "Bullish, usually green"
+        },
+        {
+          "id": "bear",
+          "label": "Bearish, usually red"
+        },
+        {
+          "id": "none",
+          "label": "Neither: it has no name"
+        }
+      ],
+      "answer": "bull",
+      "explain": "Close above open means price rose in that slot: bullish."
     },
     {
       "kind": "card",
@@ -149,6 +218,50 @@
       "art": "mf.m2.card4"
     },
     {
+      "kind": "choice",
+      "id": "k4",
+      "phase": "practise",
+      "prompt": "A long upper wick means…",
+      "choices": [
+        {
+          "id": "pushed",
+          "label": "Price climbed high, then got pushed back before the close"
+        },
+        {
+          "id": "closed",
+          "label": "Price closed at its very top"
+        },
+        {
+          "id": "still",
+          "label": "Price never moved"
+        }
+      ],
+      "answer": "pushed",
+      "explain": "Wicks show where price visited, not where it stayed."
+    },
+    {
+      "kind": "choice",
+      "id": "k5",
+      "phase": "practise",
+      "prompt": "High 60, low 45 (example). What's the range?",
+      "choices": [
+        {
+          "id": "15",
+          "label": "15"
+        },
+        {
+          "id": "60",
+          "label": "60"
+        },
+        {
+          "id": "105",
+          "label": "105"
+        }
+      ],
+      "answer": "15",
+      "explain": "Range = high − low = 60 − 45 = 15."
+    },
+    {
       "kind": "card",
       "id": "m2-c9",
       "phase": "learn",
@@ -165,6 +278,28 @@
       "body": "- Close above open: **bullish**, drawn green.\n- Body: from 5 up to 6.\n- Upper wick up to 7, lower wick down to 4.\n- Range: 7 − 4 = 3.\nOne small drawing holds the **whole day**.",
       "why": "every part of the candle comes from four sales.",
       "art": "mf.m2.card14"
+    },
+    {
+      "kind": "choice",
+      "id": "k6",
+      "phase": "practise",
+      "prompt": "Ali's sales: first $5, best $7, cheapest $4, last $6 (examples). What is the open?",
+      "choices": [
+        {
+          "id": "5",
+          "label": "5"
+        },
+        {
+          "id": "7",
+          "label": "7"
+        },
+        {
+          "id": "6",
+          "label": "6"
+        }
+      ],
+      "answer": "5",
+      "explain": "The open is the first price in the slot: the first sale, $5."
     },
     {
       "kind": "card",
@@ -220,6 +355,44 @@
       "art": "mf.m2.card15"
     },
     {
+      "kind": "choice",
+      "id": "k7",
+      "phase": "practise",
+      "prompt": "On a chart, where is the newest candle?",
+      "choices": [
+        {
+          "id": "right",
+          "label": "On the right"
+        },
+        {
+          "id": "left",
+          "label": "On the left"
+        },
+        {
+          "id": "middle",
+          "label": "In the middle"
+        }
+      ],
+      "answer": "right",
+      "explain": "Charts run left to right: oldest first, newest last."
+    },
+    {
+      "kind": "fill",
+      "id": "k8",
+      "phase": "practise",
+      "prompt": "Fill the gap.",
+      "explain": "First open to last close: where the chart started and ended.",
+      "text": "The first candle's open and the last candle's ___ show where a chart started and ended.",
+      "options": [
+        "close",
+        "high",
+        "low"
+      ],
+      "answer": [
+        "close"
+      ]
+    },
+    {
       "kind": "card",
       "id": "m2-c6",
       "phase": "learn",
@@ -245,6 +418,35 @@
       "body": "'Will tomorrow be green too?' you ask. Candles are like Ali's old slates: an exact **record** of what was sold, not a **plan** of what comes next. A green candle shows that slot closed higher. It doesn't mean the next one will.",
       "why": "past data is a record, not a promise.",
       "art": "mf.m2.card7"
+    },
+    {
+      "kind": "choice",
+      "id": "k9",
+      "phase": "practise",
+      "prompt": "This mission's real chart uses 30-minute candles. How long does each candle cover?",
+      "choices": [
+        {
+          "id": "half",
+          "label": "Half an hour"
+        },
+        {
+          "id": "day",
+          "label": "A whole day"
+        },
+        {
+          "id": "week",
+          "label": "A week"
+        }
+      ],
+      "answer": "half",
+      "explain": "Each 30-minute candle is half an hour of trading."
+    },
+    {
+      "kind": "card",
+      "id": "recap",
+      "phase": "practise",
+      "title": "Recap: what you now know",
+      "body": "- One candle = one time slot: open, high, low, close.\n- Close above open = bullish (green); close below open = bearish (red).\n- Wicks show the high and the low; range = high − low.\nNext: Ali lines up a month of candles and shows you how to spot a trend."
     },
     {
       "kind": "choice",
@@ -384,13 +586,6 @@
       ],
       "answer": "close82",
       "explain": "The close is the last price of the slot (82). The top of the upper wick, 95, is the high."
-    },
-    {
-      "kind": "card",
-      "id": "recap",
-      "phase": "conquer",
-      "title": "Recap: what you now know",
-      "body": "- One candle = one time slot: open, high, low, close.\n- Close above open = bullish (green); close below open = bearish (red).\n- Wicks show the high and the low; range = high − low.\nNext: Ali lines up a month of candles and shows you how to spot a trend."
     },
     {
       "kind": "live",

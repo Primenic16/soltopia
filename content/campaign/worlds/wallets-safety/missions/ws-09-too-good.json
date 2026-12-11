@@ -40,6 +40,28 @@
       "art": "ws.m9.card8"
     },
     {
+      "kind": "choice",
+      "id": "k1",
+      "phase": "practise",
+      "prompt": "How does a Ponzi scheme pay its early members?",
+      "choices": [
+        {
+          "id": "profit",
+          "label": "With real profits"
+        },
+        {
+          "id": "new",
+          "label": "With newer members' money"
+        },
+        {
+          "id": "bank",
+          "label": "With interest from a bank"
+        }
+      ],
+      "answer": "new",
+      "explain": "It pays old members with new money, and collapses when new money slows."
+    },
+    {
       "kind": "card",
       "id": "c2",
       "phase": "learn",
@@ -56,6 +78,28 @@
       "body": "'How can a team just take it?' you ask. A token's liquidity often sits in a **trading pool**: money ready for buying and selling.\n- Locked liquidity: a smart contract holds it until a set date.\n- Unlocked liquidity: the team can withdraw it anytime.",
       "why": "pull it all, and holders keep tokens nobody can buy.",
       "art": "ws.m9.card5"
+    },
+    {
+      "kind": "choice",
+      "id": "k2",
+      "phase": "practise",
+      "prompt": "What does locked liquidity mean?",
+      "choices": [
+        {
+          "id": "anytime",
+          "label": "The team can withdraw it anytime"
+        },
+        {
+          "id": "never",
+          "label": "Nobody can ever trade the token"
+        },
+        {
+          "id": "held",
+          "label": "A smart contract holds it until a set date"
+        }
+      ],
+      "answer": "held",
+      "explain": "Locked: held by a smart contract until a set date. Unlocked: the team can take it."
     },
     {
       "kind": "card",
@@ -76,6 +120,28 @@
       "art": "ws.m9.card4"
     },
     {
+      "kind": "choice",
+      "id": "k3",
+      "phase": "practise",
+      "prompt": "In a pump and dump, who usually loses?",
+      "choices": [
+        {
+          "id": "late",
+          "label": "Late buyers who rush in near the top"
+        },
+        {
+          "id": "group",
+          "label": "The group that hyped it"
+        },
+        {
+          "id": "nobody",
+          "label": "Nobody loses"
+        }
+      ],
+      "answer": "late",
+      "explain": "The group sells to late buyers, then the price crashes."
+    },
+    {
       "kind": "card",
       "id": "c6",
       "phase": "learn",
@@ -92,6 +158,50 @@
       "body": "Later, Mia's coin is far below its peak. A coin's **all-time high**, or peak, is the highest price it ever reached. '80% below its peak': a $1 peak is now $0.20 (example).\n- Close: less than 25% below.\n- Very far: more than 75% below.",
       "why": "past falls are history, not a forecast.",
       "art": "ws.m9.card7"
+    },
+    {
+      "kind": "choice",
+      "id": "k4",
+      "phase": "practise",
+      "prompt": "What is a coin's all-time high?",
+      "choices": [
+        {
+          "id": "today",
+          "label": "Its price today"
+        },
+        {
+          "id": "low",
+          "label": "The lowest price it ever reached"
+        },
+        {
+          "id": "high",
+          "label": "The highest price it ever reached"
+        }
+      ],
+      "answer": "high",
+      "explain": "The all-time high is the coin's peak price."
+    },
+    {
+      "kind": "fill",
+      "id": "k5",
+      "phase": "practise",
+      "prompt": "Fill the gap.",
+      "explain": "Memecoins are built on jokes and trends, often with no product.",
+      "text": "A memecoin's price runs mostly on ___.",
+      "options": [
+        "attention",
+        "its product"
+      ],
+      "answer": [
+        "attention"
+      ]
+    },
+    {
+      "kind": "card",
+      "id": "recap",
+      "phase": "practise",
+      "title": "Recap: what you now know",
+      "body": "- Guaranteed returns and pressure are red flags; slow down.\n- Rug pull: buyers pile in, the team pulls unlocked liquidity and vanishes. Pump and dump: hype, spike, crash.\n- Peak = all-time high; '% below peak' shows how far it fell. Compare swings by size, ignoring the sign.\nNext: you write your own safety checklist with Bernie."
     },
     {
       "kind": "choice",
@@ -189,13 +299,6 @@
       ],
       "answer": "history",
       "explain": "A fall from the peak tells you what happened, not what will happen. Many hyped coins never return to their peak."
-    },
-    {
-      "kind": "card",
-      "id": "recap",
-      "phase": "conquer",
-      "title": "Recap: what you now know",
-      "body": "- Guaranteed returns and pressure are red flags; slow down.\n- Rug pull: buyers pile in, the team pulls unlocked liquidity and vanishes. Pump and dump: hype, spike, crash.\n- Peak = all-time high; '% below peak' shows how far it fell. Compare swings by size, ignoring the sign.\nNext: you write your own safety checklist with Bernie."
     },
     {
       "kind": "live",

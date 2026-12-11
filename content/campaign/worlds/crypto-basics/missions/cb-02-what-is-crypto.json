@@ -24,6 +24,28 @@
       "art": "cb.m2.card14"
     },
     {
+      "kind": "choice",
+      "id": "k1",
+      "phase": "practise",
+      "prompt": "What made Bitcoin different from earlier tries like eCash?",
+      "choices": [
+        {
+          "id": "nocompany",
+          "label": "It worked with no company in charge"
+        },
+        {
+          "id": "bank",
+          "label": "A bank ran it"
+        },
+        {
+          "id": "never",
+          "label": "It never launched"
+        }
+      ],
+      "answer": "nocompany",
+      "explain": "eCash was run by one company, and b-money and bit gold never launched. Bitcoin worked with no company in charge."
+    },
+    {
       "kind": "card",
       "id": "c2",
       "phase": "learn",
@@ -40,6 +62,28 @@
       "body": "You sign each payment with a **secret key** that only you hold. That makes a **digital signature**. Anyone can check the signature is real without seeing your key, like a wax seal only you can make.",
       "why": "only the key holder can sign, so nobody can fake your payments.",
       "art": "cb.m2.card9"
+    },
+    {
+      "kind": "choice",
+      "id": "k2",
+      "phase": "practise",
+      "prompt": "What makes your digital signature?",
+      "choices": [
+        {
+          "id": "key",
+          "label": "A secret key that only you hold"
+        },
+        {
+          "id": "name",
+          "label": "Your name typed at the end"
+        },
+        {
+          "id": "id",
+          "label": "A photo of your ID"
+        }
+      ],
+      "answer": "key",
+      "explain": "You sign with a secret key; anyone can check the signature without seeing the key."
     },
     {
       "kind": "card",
@@ -60,6 +104,28 @@
       "art": "cb.m2.card10"
     },
     {
+      "kind": "choice",
+      "id": "k3",
+      "phase": "practise",
+      "prompt": "You pay Ana 1 coin, then try to pay Ben the same coin (example). What happens?",
+      "choices": [
+        {
+          "id": "refused",
+          "label": "The second payment is refused"
+        },
+        {
+          "id": "both",
+          "label": "Both payments go through"
+        },
+        {
+          "id": "share",
+          "label": "Ana and Ben share the coin"
+        }
+      ],
+      "answer": "refused",
+      "explain": "The network checks every payment against the shared record, so the same coin can't be spent twice."
+    },
+    {
       "kind": "card",
       "id": "c4",
       "phase": "learn",
@@ -76,6 +142,28 @@
       "body": "Nobody fixes a crypto's price. It's whatever **buyers and sellers** agree on, trade after trade, and crypto markets never close, not even at night. More eager buyers push it up; more eager sellers push it down. It can **move a lot** in a day.",
       "why": "no creator, company or website can promise what a coin will be worth.",
       "art": "cb.m2.card4"
+    },
+    {
+      "kind": "choice",
+      "id": "k4",
+      "phase": "practise",
+      "prompt": "When are crypto markets open?",
+      "choices": [
+        {
+          "id": "always",
+          "label": "All the time, even at night"
+        },
+        {
+          "id": "weekdays",
+          "label": "Weekdays, 9 to 5"
+        },
+        {
+          "id": "banks",
+          "label": "Only when banks are open"
+        }
+      ],
+      "answer": "always",
+      "explain": "Crypto markets never close, so prices can move at any hour."
     },
     {
       "kind": "card",
@@ -96,6 +184,43 @@
       "art": "cb.m2.card11"
     },
     {
+      "kind": "match",
+      "id": "k5",
+      "phase": "practise",
+      "prompt": "Match each ticker to its coin.",
+      "explain": "A ticker is a coin's short code.",
+      "pairs": [
+        {
+          "left": "BTC",
+          "right": "Bitcoin"
+        },
+        {
+          "left": "ETH",
+          "right": "Ethereum"
+        },
+        {
+          "left": "SOL",
+          "right": "Solana"
+        }
+      ]
+    },
+    {
+      "kind": "fill",
+      "id": "k6",
+      "phase": "practise",
+      "prompt": "Fill the gap.",
+      "explain": "0.01 is one hundredth, so $1,000 ÷ 100 = $10.",
+      "text": "If 1 BTC cost $1,000 (example), 0.01 BTC would cost ___.",
+      "options": [
+        "$10",
+        "$100",
+        "$1"
+      ],
+      "answer": [
+        "$10"
+      ]
+    },
+    {
       "kind": "card",
       "id": "c7",
       "phase": "learn",
@@ -114,6 +239,28 @@
       "art": "cb.m2.card12"
     },
     {
+      "kind": "choice",
+      "id": "k7",
+      "phase": "practise",
+      "prompt": "A coin is $10 with 1 million coins in circulation (example). What's its market cap?",
+      "choices": [
+        {
+          "id": "10m",
+          "label": "$10 million"
+        },
+        {
+          "id": "10",
+          "label": "$10"
+        },
+        {
+          "id": "1m",
+          "label": "$1 million"
+        }
+      ],
+      "answer": "10m",
+      "explain": "Market cap = price × circulating supply: $10 × 1 million = $10 million."
+    },
+    {
       "kind": "card",
       "id": "c8",
       "phase": "learn",
@@ -130,6 +277,35 @@
       "body": "Real coins like **USDC** and **Tether (USDT)** cost about $1 each, yet are huge. The stablecoins mission, later in this world, explains why. The real-data challenge shows real prices and coin counts from **CoinGecko**, a website that tracks crypto data.",
       "why": "a low price never tells you a coin is small.",
       "art": "cb.m2.card13"
+    },
+    {
+      "kind": "choice",
+      "id": "k8",
+      "phase": "practise",
+      "prompt": "Coin A costs $1 and Coin B costs $500 (examples). Which is bigger?",
+      "choices": [
+        {
+          "id": "supply",
+          "label": "You can't tell without knowing how many coins are out"
+        },
+        {
+          "id": "b",
+          "label": "Coin B, because its price is higher"
+        },
+        {
+          "id": "a",
+          "label": "Coin A, because it's cheaper"
+        }
+      ],
+      "answer": "supply",
+      "explain": "Size is market cap: price × circulating supply. Price alone can't tell you."
+    },
+    {
+      "kind": "card",
+      "id": "recap",
+      "phase": "practise",
+      "title": "Recap: what you now know",
+      "body": "- Crypto is digital money; a network of computers keeps the record, and cryptography proves who sent a payment.\n- The network solves the double-spend problem. Buyers and sellers set the price, and tickers like BTC name the coins.\n- Market cap = price × circulating supply. Compare market caps, not prices, to find the biggest.\nNext: the buyer's payment arrives, and Ellie shows you the record book it's written in."
     },
     {
       "kind": "match",
@@ -229,13 +405,6 @@
       ],
       "answer": "network",
       "explain": "The network of computers checks and records the payment, any time of day. No bank sits in the middle."
-    },
-    {
-      "kind": "card",
-      "id": "recap",
-      "phase": "conquer",
-      "title": "Recap: what you now know",
-      "body": "- Crypto is digital money; a network of computers keeps the record, and cryptography proves who sent a payment.\n- The network solves the double-spend problem. Buyers and sellers set the price, and tickers like BTC name the coins.\n- Market cap = price × circulating supply. Compare market caps, not prices, to find the biggest.\nNext: the buyer's payment arrives, and Ellie shows you the record book it's written in."
     },
     {
       "kind": "live",

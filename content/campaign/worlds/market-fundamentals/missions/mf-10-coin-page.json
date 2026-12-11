@@ -24,6 +24,22 @@
       "art": "mf.m10.card10"
     },
     {
+      "kind": "fill",
+      "id": "k1",
+      "phase": "practise",
+      "prompt": "Fill the gap.",
+      "explain": "It compares now with 24 hours ago, never with tomorrow.",
+      "text": "The 24h change looks ___ only; it is not a forecast.",
+      "options": [
+        "back",
+        "ahead",
+        "sideways"
+      ],
+      "answer": [
+        "back"
+      ]
+    },
+    {
       "kind": "card",
       "id": "c2",
       "phase": "learn",
@@ -51,6 +67,28 @@
       "art": "mf.m10.card11"
     },
     {
+      "kind": "choice",
+      "id": "k2",
+      "phase": "practise",
+      "prompt": "What is Bitcoin's max supply?",
+      "choices": [
+        {
+          "id": "21",
+          "label": "21 million"
+        },
+        {
+          "id": "none",
+          "label": "None: no limit"
+        },
+        {
+          "id": "100",
+          "label": "100 million"
+        }
+      ],
+      "answer": "21",
+      "explain": "Bitcoin's hard cap is 21 million coins."
+    },
+    {
       "kind": "card",
       "id": "c8",
       "phase": "learn",
@@ -67,6 +105,28 @@
       "body": "$2 a coin, 50 million coins out, 100 million max (examples): market cap **$100 million**, FDV **$200 million**. Without a max supply, sites count FDV differently.",
       "why": "a big gap between market cap and FDV means more coins may arrive.",
       "art": "mf.m10.card12"
+    },
+    {
+      "kind": "choice",
+      "id": "k3",
+      "phase": "practise",
+      "prompt": "$1 a coin, 10 million out, 40 million max (examples). What's the FDV?",
+      "choices": [
+        {
+          "id": "40",
+          "label": "$40 million"
+        },
+        {
+          "id": "10",
+          "label": "$10 million"
+        },
+        {
+          "id": "50",
+          "label": "$50 million"
+        }
+      ],
+      "answer": "40",
+      "explain": "FDV = price × max supply = $1 × 40 million = $40 million."
     },
     {
       "kind": "card",
@@ -143,6 +203,28 @@
       "art": "mf.m10.card13"
     },
     {
+      "kind": "choice",
+      "id": "k4",
+      "phase": "practise",
+      "prompt": "Soltopia's daily candles run from midnight to midnight in…",
+      "choices": [
+        {
+          "id": "utc",
+          "label": "UTC"
+        },
+        {
+          "id": "local",
+          "label": "Your own time zone"
+        },
+        {
+          "id": "ali",
+          "label": "Ali's harbour time"
+        }
+      ],
+      "answer": "utc",
+      "explain": "Each daily candle runs midnight to midnight UTC, the world's standard clock."
+    },
+    {
       "kind": "card",
       "id": "c5",
       "phase": "learn",
@@ -161,6 +243,28 @@
       "art": "mf.m10.card14"
     },
     {
+      "kind": "choice",
+      "id": "k5",
+      "phase": "practise",
+      "prompt": "In this mission's simple version, resistance is the recent…",
+      "choices": [
+        {
+          "id": "high",
+          "label": "Highest high"
+        },
+        {
+          "id": "low",
+          "label": "Lowest low"
+        },
+        {
+          "id": "close",
+          "label": "Last close"
+        }
+      ],
+      "answer": "high",
+      "explain": "Simple resistance is the recent highest high; support is the recent lowest low."
+    },
+    {
       "kind": "card",
       "id": "c6",
       "phase": "learn",
@@ -177,6 +281,35 @@
       "body": "A coin page is a **check-up**:\n- Price and 24h change: today.\n- Market cap and volume: how big, how busy.\n- Supply: how many coins, and if more can come.\n- Chart range: where price sits.\nNone of it is **advice** or a forecast.",
       "why": "putting the pieces together turns numbers into understanding.",
       "art": "mf.m10.card7"
+    },
+    {
+      "kind": "choice",
+      "id": "k6",
+      "phase": "practise",
+      "prompt": "Over 14 days a coin ranged from $40 to $50. It last closed at $41 (examples). Where does it sit?",
+      "choices": [
+        {
+          "id": "bottom",
+          "label": "Near the bottom"
+        },
+        {
+          "id": "top",
+          "label": "Near the top"
+        },
+        {
+          "id": "outside",
+          "label": "Outside the range"
+        }
+      ],
+      "answer": "bottom",
+      "explain": "$41 is close to the $40 low: near the bottom of the range."
+    },
+    {
+      "kind": "card",
+      "id": "recap",
+      "phase": "practise",
+      "title": "Recap: what you now know",
+      "body": "- Price + 24h change: what happened since yesterday, not a forecast.\n- Market cap = size, 24h volume = busyness; max supply is a fixed limit, or none.\n- The chart range: recent high (resistance), recent low (support), and where price sits.\nNext: Ali sells his old fishing net, and you work out profit and loss."
     },
     {
       "kind": "match",
@@ -331,13 +464,6 @@
       ],
       "answer": "careful",
       "explain": "Low volume means little money stood behind the rise, small caps swing both ways, and a 24h change only looks back."
-    },
-    {
-      "kind": "card",
-      "id": "recap",
-      "phase": "conquer",
-      "title": "Recap: what you now know",
-      "body": "- Price + 24h change: what happened since yesterday, not a forecast.\n- Market cap = size, 24h volume = busyness; max supply is a fixed limit, or none.\n- The chart range: recent high (resistance), recent low (support), and where price sits.\nNext: Ali sells his old fishing net, and you work out profit and loss."
     },
     {
       "kind": "live",

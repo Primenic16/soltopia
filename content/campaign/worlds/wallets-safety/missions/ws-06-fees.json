@@ -24,6 +24,28 @@
       "art": "ws.m6.card9"
     },
     {
+      "kind": "choice",
+      "id": "k1",
+      "phase": "practise",
+      "prompt": "Besides paying validators, what do fees also stop?",
+      "choices": [
+        {
+          "id": "prices",
+          "label": "Prices from changing"
+        },
+        {
+          "id": "spam",
+          "label": "Spam: junk flooding the network"
+        },
+        {
+          "id": "hackers",
+          "label": "Hackers guessing keys"
+        }
+      ],
+      "answer": "spam",
+      "explain": "If sending were free, someone could flood the network with junk."
+    },
+    {
       "kind": "card",
       "id": "c2",
       "phase": "learn",
@@ -42,6 +64,27 @@
       "art": "ws.m6.card7"
     },
     {
+      "kind": "match",
+      "id": "k2",
+      "phase": "practise",
+      "prompt": "Match each to what it means.",
+      "explain": "The base fee is the minimum, the priority fee is a tip, and burned coins are gone for good.",
+      "pairs": [
+        {
+          "left": "Base fee",
+          "right": "The minimum every transaction pays"
+        },
+        {
+          "left": "Priority fee",
+          "right": "An optional tip to go sooner"
+        },
+        {
+          "left": "Burned",
+          "right": "Destroyed for good"
+        }
+      ]
+    },
+    {
       "kind": "card",
       "id": "c4",
       "phase": "learn",
@@ -58,6 +101,28 @@
       "body": "Like the beach at noon: **network congestion** means more people want to send than a network has room for. Blocks have limited space, so fees rise.\n- Solana: built for many transactions a second; fees stay tiny.\n- Ethereum: less room, so busy hours cost more.",
       "why": "a fee depends on the network and how busy it is right now.",
       "art": "ws.m6.card3"
+    },
+    {
+      "kind": "choice",
+      "id": "k3",
+      "phase": "practise",
+      "prompt": "You send USDC on Ethereum. Which coin pays the fee?",
+      "choices": [
+        {
+          "id": "usdc",
+          "label": "USDC"
+        },
+        {
+          "id": "sol",
+          "label": "SOL"
+        },
+        {
+          "id": "eth",
+          "label": "ETH"
+        }
+      ],
+      "answer": "eth",
+      "explain": "Fees are paid in the network's own coin: ETH on Ethereum."
     },
     {
       "kind": "card",
@@ -85,6 +150,35 @@
       "body": "Your swap fails at a busy moment. Still paid? Often, yes. A **failed transaction**, like a swap whose price moved too far, may still charge its fee: validators did the work. Wallets show an **estimated fee** first; if it looks far too high, wait.",
       "why": "a fee pays for processing, not for success.",
       "art": "ws.m6.card6"
+    },
+    {
+      "kind": "choice",
+      "id": "k4",
+      "phase": "practise",
+      "prompt": "A swap fails at a busy moment. Is a fee still charged?",
+      "choices": [
+        {
+          "id": "never",
+          "label": "Never: failed means free"
+        },
+        {
+          "id": "often",
+          "label": "Often yes: validators still did the work"
+        },
+        {
+          "id": "sol",
+          "label": "Only on Solana"
+        }
+      ],
+      "answer": "often",
+      "explain": "A failed transaction may still charge its fee; check the estimate first."
+    },
+    {
+      "kind": "card",
+      "id": "recap",
+      "phase": "practise",
+      "title": "Recap: what you now know",
+      "body": "- Every send pays a fee: part to validators, part burned on Ethereum and Solana.\n- Fees are paid in the chain's coin, so sending USDC on Solana needs a little SOL.\n- Fees rise when networks are busy; check the total, especially on small sends.\nNext: Bernie shows you the two kinds of crypto exchange, CEX and DEX."
     },
     {
       "kind": "match",
@@ -188,13 +282,6 @@
       ],
       "answer": "eats",
       "explain": "$2 on a $3 send is about two thirds of it. Compare the fee to the amount, or use a network with tiny fees."
-    },
-    {
-      "kind": "card",
-      "id": "recap",
-      "phase": "practise",
-      "title": "Recap: what you now know",
-      "body": "- Every send pays a fee: part to validators, part burned on Ethereum and Solana.\n- Fees are paid in the chain's coin, so sending USDC on Solana needs a little SOL.\n- Fees rise when networks are busy; check the total, especially on small sends.\nNext: Bernie shows you the two kinds of crypto exchange, CEX and DEX."
     }
   ]
 }

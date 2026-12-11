@@ -33,6 +33,28 @@
       "art": "ws.m10.card3"
     },
     {
+      "kind": "choice",
+      "id": "k1",
+      "phase": "practise",
+      "prompt": "A form online asks for your private key. What do you do?",
+      "choices": [
+        {
+          "id": "never",
+          "label": "Never type it in"
+        },
+        {
+          "id": "official",
+          "label": "Type it if the site looks official"
+        },
+        {
+          "id": "half",
+          "label": "Type only half of it"
+        }
+      ],
+      "answer": "never",
+      "explain": "Never type your seed phrase or private key into a site, chat or form."
+    },
+    {
       "kind": "card",
       "id": "c4",
       "phase": "learn",
@@ -49,6 +71,50 @@
       "body": "Rule five: check the **token** before you receive or swap it. Names and tickers are easy to copy; the **token address** isn't. USDC has its own token address on each network, so check the one for yours, on the official site or CoinGecko.",
       "why": "no 0x means Solana: right token, right network, two checks.",
       "art": "ws.m10.card5"
+    },
+    {
+      "kind": "choice",
+      "id": "k2",
+      "phase": "practise",
+      "prompt": "Someone shows you profit screenshots. What do they prove?",
+      "choices": [
+        {
+          "id": "safe",
+          "label": "That the offer is safe"
+        },
+        {
+          "id": "nothing",
+          "label": "Nothing: they're easy to fake"
+        },
+        {
+          "id": "same",
+          "label": "That you'll earn the same"
+        }
+      ],
+      "answer": "nothing",
+      "explain": "Screenshots are easy to fake, so they prove nothing."
+    },
+    {
+      "kind": "choice",
+      "id": "k3",
+      "phase": "practise",
+      "prompt": "Two tokens have the same name and ticker. How do you tell which is real?",
+      "choices": [
+        {
+          "id": "logo",
+          "label": "Pick the one with the nicer logo"
+        },
+        {
+          "id": "dm",
+          "label": "Pick the one a DM recommends"
+        },
+        {
+          "id": "address",
+          "label": "Check its token address on the official site or CoinGecko"
+        }
+      ],
+      "answer": "address",
+      "explain": "Names and tickers are easy to copy; the token address isn't."
     },
     {
       "kind": "card",
@@ -76,6 +142,57 @@
       "body": "'Is that the whole list?' you ask. The last rule is a **habit**. Bernie checks the flags before every swim, even on calm days. Check the address, the network, who's asking and why, **every time**. Write your rules down.",
       "why": "many losses come from one rushed step, not a clever hacker.",
       "art": "ws.m10.card6"
+    },
+    {
+      "kind": "choice",
+      "id": "k4",
+      "phase": "practise",
+      "prompt": "What does 2FA add when you log in?",
+      "choices": [
+        {
+          "id": "code",
+          "label": "A one-time code on top of your password"
+        },
+        {
+          "id": "share",
+          "label": "A second password you share with support"
+        },
+        {
+          "id": "nothing",
+          "label": "Nothing, it just saves time"
+        }
+      ],
+      "answer": "code",
+      "explain": "Two-factor authentication needs your password plus a one-time code."
+    },
+    {
+      "kind": "choice",
+      "id": "k5",
+      "phase": "practise",
+      "prompt": "Why are app codes safer than text-message codes?",
+      "choices": [
+        {
+          "id": "longer",
+          "label": "Text codes are too short"
+        },
+        {
+          "id": "sim",
+          "label": "A SIM swap can send your texts to a scammer"
+        },
+        {
+          "id": "phone",
+          "label": "Apps don't need a phone"
+        }
+      ],
+      "answer": "sim",
+      "explain": "In a SIM swap, scammers move your number, so texted codes go to them."
+    },
+    {
+      "kind": "card",
+      "id": "recap",
+      "phase": "practise",
+      "title": "Recap: what you now know",
+      "body": "- Guard your seed phrase and key; keep the seed offline.\n- Before sending: paste, check start and end, match the network, send to a wallet address, keep SOL for fees.\n- Check the token address, not the ticker, and slow down when anyone rushes you.\nNext: Bernie sets your final test for Wallets and Safety."
     },
     {
       "kind": "match",
@@ -179,13 +296,6 @@
       ],
       "answer": "close",
       "explain": "Three red flags at once: an unasked message, a countdown and a site he didn't open. Close it."
-    },
-    {
-      "kind": "card",
-      "id": "recap",
-      "phase": "conquer",
-      "title": "Recap: what you now know",
-      "body": "- Guard your seed phrase and key; keep the seed offline.\n- Before sending: paste, check start and end, match the network, send to a wallet address, keep SOL for fees.\n- Check the token address, not the ticker, and slow down when anyone rushes you.\nNext: Bernie sets your final test for Wallets and Safety."
     },
     {
       "kind": "live",

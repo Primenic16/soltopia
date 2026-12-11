@@ -33,6 +33,28 @@
       "art": "cb.m3.card7"
     },
     {
+      "kind": "choice",
+      "id": "k1",
+      "phase": "practise",
+      "prompt": "In 1991, what did Haber and Stornetta chain together?",
+      "choices": [
+        {
+          "id": "docs",
+          "label": "Time-stamped documents"
+        },
+        {
+          "id": "btc",
+          "label": "Bitcoin payments"
+        },
+        {
+          "id": "gold",
+          "label": "Gold bars"
+        }
+      ],
+      "answer": "docs",
+      "explain": "They chained time-stamped documents so nobody could fake a date: an early blockchain idea."
+    },
+    {
       "kind": "card",
       "id": "c2",
       "phase": "learn",
@@ -58,6 +80,44 @@
       "body": "Change even one letter in a block and its hash **changes completely**. Example: 'Pay Ana 5' and 'Pay Ana 6' give two totally different hashes. Like a **seal** that breaks if anyone opens the envelope.",
       "why": "any edit shows, so tampering is easy to spot.",
       "art": "cb.m3.card8"
+    },
+    {
+      "kind": "choice",
+      "id": "k2",
+      "phase": "practise",
+      "prompt": "What is a hash like?",
+      "choices": [
+        {
+          "id": "fingerprint",
+          "label": "A fingerprint for a piece of data"
+        },
+        {
+          "id": "password",
+          "label": "A password you choose"
+        },
+        {
+          "id": "page",
+          "label": "A page of payments"
+        }
+      ],
+      "answer": "fingerprint",
+      "explain": "A hash is a short code made from data, like a fingerprint."
+    },
+    {
+      "kind": "fill",
+      "id": "k3",
+      "phase": "practise",
+      "prompt": "Fill the gap.",
+      "explain": "Even one changed letter gives a totally different hash.",
+      "text": "Change one letter in a block and its hash changes ___.",
+      "options": [
+        "completely",
+        "slightly",
+        "never"
+      ],
+      "answer": [
+        "completely"
+      ]
     },
     {
       "kind": "card",
@@ -87,6 +147,28 @@
       "art": "cb.m3.card9"
     },
     {
+      "kind": "choice",
+      "id": "k4",
+      "phase": "practise",
+      "prompt": "When does a transaction count as 'confirmed'?",
+      "choices": [
+        {
+          "id": "block",
+          "label": "Once it's in a block added to the chain"
+        },
+        {
+          "id": "send",
+          "label": "As soon as you press send"
+        },
+        {
+          "id": "bank",
+          "label": "When a bank approves it"
+        }
+      ],
+      "answer": "block",
+      "explain": "A transaction only counts once its block is added and every copy updates."
+    },
+    {
       "kind": "card",
       "id": "c6",
       "phase": "learn",
@@ -103,6 +185,29 @@
       "body": "An **address** is a long code of letters and numbers that can receive crypto, a bit like an account number. Sollie: \"Your address is **public**. Your name isn't, unless you share it.\"",
       "why": "if someone links your name to your address, they see its whole history.",
       "art": "cb.m3.card10"
+    },
+    {
+      "kind": "fill",
+      "id": "k5",
+      "phase": "practise",
+      "prompt": "Fill the gap.",
+      "explain": "An address receives crypto, a bit like an account number, and it's public.",
+      "text": "An address is a bit like an account ___.",
+      "options": [
+        "number",
+        "password",
+        "name"
+      ],
+      "answer": [
+        "number"
+      ]
+    },
+    {
+      "kind": "card",
+      "id": "recap",
+      "phase": "practise",
+      "title": "Recap: what you now know",
+      "body": "- A blockchain is a shared record book that thousands of computers copy.\n- Blocks are linked by fingerprints (hashes), so changing the past breaks the chain.\n- Anyone can read it with a block explorer: addresses show, names don't.\nNext: who's in charge of all those copies? Ellie shows you that nobody is."
     },
     {
       "kind": "fill",
@@ -197,13 +302,6 @@
       ],
       "answer": "ignored",
       "explain": "His edit breaks the fingerprint links, and thousands of other copies still show the real record. The network goes with them."
-    },
-    {
-      "kind": "card",
-      "id": "recap",
-      "phase": "practise",
-      "title": "Recap: what you now know",
-      "body": "- A blockchain is a shared record book that thousands of computers copy.\n- Blocks are linked by fingerprints (hashes), so changing the past breaks the chain.\n- Anyone can read it with a block explorer: addresses show, names don't.\nNext: who's in charge of all those copies? Ellie shows you that nobody is."
     }
   ]
 }

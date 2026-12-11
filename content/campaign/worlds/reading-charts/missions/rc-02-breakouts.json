@@ -65,6 +65,28 @@
       "art": "rc.m2.card7"
     },
     {
+      "kind": "choice",
+      "id": "k1",
+      "phase": "practise",
+      "prompt": "What makes a breakout?",
+      "choices": [
+        {
+          "id": "close",
+          "label": "A candle closing beyond a level that held the range"
+        },
+        {
+          "id": "wick",
+          "label": "Any wick touching the level"
+        },
+        {
+          "id": "inside",
+          "label": "Price staying inside the range"
+        }
+      ],
+      "answer": "close",
+      "explain": "A breakout is a close beyond the level: above resistance or below support."
+    },
+    {
       "kind": "card",
       "id": "c2",
       "phase": "learn",
@@ -124,6 +146,21 @@
       "art": "rc.m2.card8"
     },
     {
+      "kind": "fill",
+      "id": "k2",
+      "phase": "practise",
+      "prompt": "Fill the gap.",
+      "explain": "It touched outside but didn't leave, like Tomas in the rain: a fakeout.",
+      "text": "Price pokes past a level, then falls straight back inside the range. That's a ___.",
+      "options": [
+        "fakeout",
+        "breakout"
+      ],
+      "answer": [
+        "fakeout"
+      ]
+    },
+    {
       "kind": "card",
       "id": "c3",
       "phase": "learn",
@@ -142,6 +179,28 @@
       "art": "rc.m2.card9"
     },
     {
+      "kind": "choice",
+      "id": "k3",
+      "phase": "practise",
+      "prompt": "Which part of a candle is stronger evidence that a level broke?",
+      "choices": [
+        {
+          "id": "close",
+          "label": "The close"
+        },
+        {
+          "id": "wick",
+          "label": "The tip of the wick"
+        },
+        {
+          "id": "colour",
+          "label": "The candle's colour"
+        }
+      ],
+      "answer": "close",
+      "explain": "The wick shows how far price reached; the close shows where it ended up."
+    },
+    {
       "kind": "card",
       "id": "c4",
       "phase": "learn",
@@ -158,6 +217,28 @@
       "body": "A breakout on high volume had real weight behind it. A breakout on **low volume** says less. Either way, it **can still fail**: volume describes what happened, not what comes next.",
       "why": "high volume adds weight to a breakout but never guarantees it.",
       "art": "rc.m2.card10"
+    },
+    {
+      "kind": "choice",
+      "id": "k4",
+      "phase": "practise",
+      "prompt": "A breakout happened on high volume. What does that tell you?",
+      "choices": [
+        {
+          "id": "weight",
+          "label": "A lot of money changed hands as price crossed; it can still fail"
+        },
+        {
+          "id": "sure",
+          "label": "It can't fail now"
+        },
+        {
+          "id": "none",
+          "label": "Hardly anything was traded"
+        }
+      ],
+      "answer": "weight",
+      "explain": "High volume adds weight to a breakout, but it describes what happened, not what comes next."
     },
     {
       "kind": "card",
@@ -219,6 +300,28 @@
       "art": "rc.m2.card11"
     },
     {
+      "kind": "choice",
+      "id": "k5",
+      "phase": "practise",
+      "prompt": "Support is at $50. A daily candle closes at $47 (example). What is it?",
+      "choices": [
+        {
+          "id": "down",
+          "label": "A breakdown"
+        },
+        {
+          "id": "up",
+          "label": "A breakout above resistance"
+        },
+        {
+          "id": "held",
+          "label": "A test where support held"
+        }
+      ],
+      "answer": "down",
+      "explain": "A full close below support is a breakdown: a breakout downwards."
+    },
+    {
       "kind": "card",
       "id": "c6",
       "phase": "learn",
@@ -235,6 +338,35 @@
       "body": "Until the day ends, a candle's body and wicks can still change. So a breakout is only **confirmed** once a candle has **closed** beyond the level. Mid-day, it's just a possible breakout, like a football match at half-time.",
       "why": "an unfinished candle can still change its story.",
       "art": "rc.m2.card12"
+    },
+    {
+      "kind": "choice",
+      "id": "k6",
+      "phase": "practise",
+      "prompt": "It's mid-day and price is above resistance. Is the breakout confirmed?",
+      "choices": [
+        {
+          "id": "wait",
+          "label": "Not yet: wait for the candle to close"
+        },
+        {
+          "id": "yes",
+          "label": "Yes, the moment price crosses"
+        },
+        {
+          "id": "wick",
+          "label": "Yes, if the wick is long"
+        }
+      ],
+      "answer": "wait",
+      "explain": "Until the candle closes beyond the level, it's only a possible breakout."
+    },
+    {
+      "kind": "card",
+      "id": "recap",
+      "phase": "practise",
+      "title": "Recap: what you now know",
+      "body": "- A breakout closes beyond a level after a range; a fakeout pokes past and closes back inside.\n- Closes beat wicks, and high volume shows a lot of money changed hands, but any break can still fail.\n- Today's real-data check reviews Mission 1: the ceiling and floor a breakout would have to escape.\nNext: Kim shows you how a chart's peaks and dips build a trend, floor by floor."
     },
     {
       "kind": "chart-pick",
@@ -401,13 +533,6 @@
       ],
       "answer": "fake",
       "explain": "The wick poked past $20, but the close came back inside the range. That's a possible fakeout."
-    },
-    {
-      "kind": "card",
-      "id": "recap",
-      "phase": "conquer",
-      "title": "Recap: what you now know",
-      "body": "- A breakout closes beyond a level after a range; a fakeout pokes past and closes back inside.\n- Closes beat wicks, and high volume shows a lot of money changed hands, but any break can still fail.\n- Today's real-data check reviews Mission 1: the ceiling and floor a breakout would have to escape.\nNext: Kim shows you how a chart's peaks and dips build a trend, floor by floor."
     },
     {
       "kind": "live",

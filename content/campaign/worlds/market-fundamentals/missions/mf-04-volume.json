@@ -24,6 +24,28 @@
       "art": "mf.m4.card7"
     },
     {
+      "kind": "choice",
+      "id": "k1",
+      "phase": "practise",
+      "prompt": "What does volume count?",
+      "choices": [
+        {
+          "id": "money",
+          "label": "The money traded"
+        },
+        {
+          "id": "people",
+          "label": "The number of traders"
+        },
+        {
+          "id": "price",
+          "label": "The coin's price"
+        }
+      ],
+      "answer": "money",
+      "explain": "Volume measures the size of the deals in dollars, not the number of people."
+    },
+    {
       "kind": "card",
       "id": "c2",
       "phase": "learn",
@@ -40,6 +62,28 @@
       "body": "Two big moves:\n- Big move on high volume: lots of money changed hands, so it had **real weight**.\n- Big move on low volume: little money traded, so it says less and can **fade**.\nOne sale at a high price says less than twenty.",
       "why": "volume helps you judge how much to trust a move.",
       "art": "mf.m4.card3"
+    },
+    {
+      "kind": "choice",
+      "id": "k2",
+      "phase": "practise",
+      "prompt": "A volume bar stands out, much taller than the others. What does it show?",
+      "choices": [
+        {
+          "id": "busy",
+          "label": "More trading than usual in that slot"
+        },
+        {
+          "id": "up",
+          "label": "Price went up in that slot"
+        },
+        {
+          "id": "quiet",
+          "label": "A very quiet slot"
+        }
+      ],
+      "answer": "busy",
+      "explain": "A tall bar is a busy slot: more trading than usual."
     },
     {
       "kind": "card",
@@ -60,6 +104,28 @@
       "art": "mf.m4.card8"
     },
     {
+      "kind": "choice",
+      "id": "k3",
+      "phase": "practise",
+      "prompt": "Heavy volume and a green candle. Who won that slot?",
+      "choices": [
+        {
+          "id": "buyers",
+          "label": "Buyers"
+        },
+        {
+          "id": "sellers",
+          "label": "Sellers"
+        },
+        {
+          "id": "nobody",
+          "label": "Nobody: no one traded"
+        }
+      ],
+      "answer": "buyers",
+      "explain": "A green candle closed higher, and heavy volume shows it was a busy slot: buyers won."
+    },
+    {
       "kind": "card",
       "id": "c9",
       "phase": "learn",
@@ -78,6 +144,28 @@
       "art": "mf.m4.card5"
     },
     {
+      "kind": "choice",
+      "id": "k4",
+      "phase": "practise",
+      "prompt": "To judge a move, compare a coin's volume with…",
+      "choices": [
+        {
+          "id": "own",
+          "label": "Its own usual volume"
+        },
+        {
+          "id": "btc",
+          "label": "Bitcoin's volume"
+        },
+        {
+          "id": "price",
+          "label": "Its price"
+        }
+      ],
+      "answer": "own",
+      "explain": "Relative volume compares a coin with its own usual volume."
+    },
+    {
       "kind": "card",
       "id": "c6",
       "phase": "learn",
@@ -94,6 +182,35 @@
       "body": "With that spike, far more money than normal stood behind the rise. Had it risen 5% on just $3 million (example), much **less money** would be behind the move, and it would **say less**.",
       "why": "the same rise means more with more money behind it.",
       "art": "mf.m4.card10"
+    },
+    {
+      "kind": "choice",
+      "id": "k5",
+      "phase": "practise",
+      "prompt": "A coin usually trades $10 million a day. Today it traded $30 million (examples). How does that compare?",
+      "choices": [
+        {
+          "id": "three",
+          "label": "Three times its usual volume"
+        },
+        {
+          "id": "same",
+          "label": "About the same as usual"
+        },
+        {
+          "id": "third",
+          "label": "A third of its usual volume"
+        }
+      ],
+      "answer": "three",
+      "explain": "$30 million ÷ $10 million = 3: three times its usual volume."
+    },
+    {
+      "kind": "card",
+      "id": "recap",
+      "phase": "practise",
+      "title": "Recap: what you now know",
+      "body": "- Volume = money traded in a period, not the number of traders.\n- Judge a move against the coin's usual volume: more than usual means more trading behind it.\n- Volume says how busy it was, never which way price goes next.\nNext: a storm rolls in, and Ali shows you how to measure how jumpy a coin is."
     },
     {
       "kind": "match",
@@ -197,13 +314,6 @@
       ],
       "answer": "money",
       "explain": "Volume is money traded, not people, and it describes today, not tomorrow. Three times the usual volume means much more trading behind the move."
-    },
-    {
-      "kind": "card",
-      "id": "recap",
-      "phase": "conquer",
-      "title": "Recap: what you now know",
-      "body": "- Volume = money traded in a period, not the number of traders.\n- Judge a move against the coin's usual volume: more than usual means more trading behind it.\n- Volume says how busy it was, never which way price goes next.\nNext: a storm rolls in, and Ali shows you how to measure how jumpy a coin is."
     },
     {
       "kind": "live",

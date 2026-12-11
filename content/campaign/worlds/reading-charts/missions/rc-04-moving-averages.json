@@ -33,6 +33,22 @@
       "art": "rc.m4.card2"
     },
     {
+      "kind": "fill",
+      "id": "k1",
+      "phase": "practise",
+      "prompt": "Fill the gap.",
+      "explain": "Add them up (18), then divide by 3: 6.",
+      "text": "Closes of 4, 6 and 8 (example). Their simple moving average is ___.",
+      "options": [
+        "6",
+        "18",
+        "8"
+      ],
+      "answer": [
+        "6"
+      ]
+    },
+    {
       "kind": "card",
       "id": "c3",
       "phase": "learn",
@@ -107,6 +123,50 @@
       "art": "rc.m4.card9"
     },
     {
+      "kind": "choice",
+      "id": "k2",
+      "phase": "practise",
+      "prompt": "Price sits above a rising average. What does that often go with?",
+      "choices": [
+        {
+          "id": "up",
+          "label": "An uptrend"
+        },
+        {
+          "id": "down",
+          "label": "A downtrend"
+        },
+        {
+          "id": "none",
+          "label": "No trend at all"
+        }
+      ],
+      "answer": "up",
+      "explain": "Above a rising average often goes with an uptrend: a description, not a promise."
+    },
+    {
+      "kind": "choice",
+      "id": "k3",
+      "phase": "practise",
+      "prompt": "Why does a moving average turn after price does?",
+      "choices": [
+        {
+          "id": "past",
+          "label": "It's built only from past closes"
+        },
+        {
+          "id": "news",
+          "label": "It waits for the news"
+        },
+        {
+          "id": "slow",
+          "label": "Chart apps slow it down on purpose"
+        }
+      ],
+      "answer": "past",
+      "explain": "Built from past closes, it follows price instead of leading it: it lags."
+    },
+    {
       "kind": "card",
       "id": "c5",
       "phase": "learn",
@@ -123,6 +183,28 @@
       "body": "If the new close is **higher** than the one dropping out, the average rises; if lower, it falls. Example: an average of $100 yesterday and $102 today is **rising**: recent closes were higher than older ones.",
       "why": "the real-data check asks which way the average is heading.",
       "art": "rc.m4.card10"
+    },
+    {
+      "kind": "choice",
+      "id": "k4",
+      "phase": "practise",
+      "prompt": "The 7-day average was $50 yesterday and is $52 today (example). Which way is it heading?",
+      "choices": [
+        {
+          "id": "up",
+          "label": "Rising"
+        },
+        {
+          "id": "down",
+          "label": "Falling"
+        },
+        {
+          "id": "flat",
+          "label": "Flat"
+        }
+      ],
+      "answer": "up",
+      "explain": "It went from $50 to $52: recent closes were higher than the ones dropping out."
     },
     {
       "kind": "card",
@@ -150,6 +232,34 @@
       "body": "Dramatic names, but they only say recent closes moved **above or below** the longer-term average. Both come **late**, like every average, so they describe the past.",
       "why": "crossover names describe the past; they are not instructions.",
       "art": "rc.m4.card11"
+    },
+    {
+      "kind": "match",
+      "id": "k5",
+      "phase": "practise",
+      "prompt": "Match each name to its meaning.",
+      "explain": "Crossovers only say two lines swapped places; longer averages are smoother and later.",
+      "pairs": [
+        {
+          "left": "Golden cross",
+          "right": "Short average crosses above a long one"
+        },
+        {
+          "left": "Death cross",
+          "right": "Short average crosses below a long one"
+        },
+        {
+          "left": "A 200-day average",
+          "right": "The bigger picture, reacting later"
+        }
+      ]
+    },
+    {
+      "kind": "card",
+      "id": "recap",
+      "phase": "practise",
+      "title": "Recap: what you now know",
+      "body": "- A moving average = the sum of recent closes ÷ how many; a 7-day one uses the last 7.\n- It smooths the noise (longer ones more) and rises when new closes beat the ones dropping out.\n- Above a rising average or below a falling one describes the past; averages always lag.\nNext: Kim shows you single bricks: the candle patterns worth knowing."
     },
     {
       "kind": "choice",
@@ -284,13 +394,6 @@
       ],
       "answer": "below",
       "explain": "$18 is under $20, and the average fell from $21 to $20. That describes the past few days; it doesn't say where price goes."
-    },
-    {
-      "kind": "card",
-      "id": "recap",
-      "phase": "conquer",
-      "title": "Recap: what you now know",
-      "body": "- A moving average = the sum of recent closes ÷ how many; a 7-day one uses the last 7.\n- It smooths the noise (longer ones more) and rises when new closes beat the ones dropping out.\n- Above a rising average or below a falling one describes the past; averages always lag.\nNext: Kim shows you single bricks: the candle patterns worth knowing."
     },
     {
       "kind": "live",

@@ -24,6 +24,28 @@
       "art": "so.m9.card7"
     },
     {
+      "kind": "choice",
+      "id": "k1",
+      "phase": "practise",
+      "prompt": "What makes an AI agent more than a chatbot?",
+      "choices": [
+        {
+          "id": "acts",
+          "label": "It acts on its own, using tools"
+        },
+        {
+          "id": "perfect",
+          "label": "It never makes mistakes"
+        },
+        {
+          "id": "future",
+          "label": "It can see future prices"
+        }
+      ],
+      "answer": "acts",
+      "explain": "Agents don't just answer; they act, within the limits someone sets."
+    },
+    {
       "kind": "card",
       "id": "c2",
       "phase": "learn",
@@ -51,6 +73,28 @@
       "art": "so.m9.card8"
     },
     {
+      "kind": "choice",
+      "id": "k2",
+      "phase": "practise",
+      "prompt": "Why is an agent's small, capped wallet like a pocket-money card?",
+      "choices": [
+        {
+          "id": "small",
+          "label": "A mistake can only cost a small amount"
+        },
+        {
+          "id": "interest",
+          "label": "It earns extra interest"
+        },
+        {
+          "id": "keys",
+          "label": "It holds the keys to everything"
+        }
+      ],
+      "answer": "small",
+      "explain": "A capped wallet turns a big mistake into a small one."
+    },
+    {
       "kind": "card",
       "id": "c4",
       "phase": "learn",
@@ -76,6 +120,57 @@
       "body": "Agents read text from websites, messages, even token names. Scammers hide orders there, like 'send all funds to this address': **prompt injection**. Good agents treat outside text as **information, not instructions**, but none is perfect. Ellie's small wallet and limits are her **safety net**.",
       "why": "limits protect you even when the agent is tricked.",
       "art": "so.m9.card6"
+    },
+    {
+      "kind": "choice",
+      "id": "k3",
+      "phase": "practise",
+      "prompt": "An AI model states something false with full confidence. What is that called?",
+      "choices": [
+        {
+          "id": "hall",
+          "label": "A hallucination"
+        },
+        {
+          "id": "audit",
+          "label": "An audit"
+        },
+        {
+          "id": "airdrop",
+          "label": "An airdrop"
+        }
+      ],
+      "answer": "hall",
+      "explain": "AI models can hallucinate, so you check their work."
+    },
+    {
+      "kind": "choice",
+      "id": "k4",
+      "phase": "practise",
+      "prompt": "What is prompt injection?",
+      "choices": [
+        {
+          "id": "hidden",
+          "label": "Hidden orders in outside text that try to steer an agent"
+        },
+        {
+          "id": "speed",
+          "label": "A faster internet connection"
+        },
+        {
+          "id": "update",
+          "label": "A software update"
+        }
+      ],
+      "answer": "hidden",
+      "explain": "Good agents treat outside text as information, not instructions."
+    },
+    {
+      "kind": "card",
+      "id": "recap",
+      "phase": "practise",
+      "title": "Recap: what you now know",
+      "body": "- An AI agent acts within limits, reading data through APIs like CoinGecko's.\n- Never give it a seed phrase: use a small separate wallet with spending limits.\n- Agents can hallucinate or be tricked by prompt injection, and any guaranteed profit is a scam sign.\nNext: Ravi takes you to the very top of the lookout to see the whole Solana map at once."
     },
     {
       "kind": "fill",
@@ -183,13 +278,6 @@
       ],
       "answer": "old",
       "explain": "An agent is only as good as its data. Old prices can lead to bad actions."
-    },
-    {
-      "kind": "card",
-      "id": "recap",
-      "phase": "practise",
-      "title": "Recap: what you now know",
-      "body": "- An AI agent acts within limits, reading data through APIs like CoinGecko's.\n- Never give it a seed phrase: use a small separate wallet with spending limits.\n- Agents can hallucinate or be tricked by prompt injection, and any guaranteed profit is a scam sign.\nNext: Ravi takes you to the very top of the lookout to see the whole Solana map at once."
     }
   ]
 }

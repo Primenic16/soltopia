@@ -40,6 +40,28 @@
       "art": "rs.m7.card8"
     },
     {
+      "kind": "choice",
+      "id": "k1",
+      "phase": "practise",
+      "prompt": "What was tulip mania?",
+      "choices": [
+        {
+          "id": "bubble",
+          "label": "A bubble: prices rose far too high, then crashed"
+        },
+        {
+          "id": "steady",
+          "label": "A slow, steady rise in flower prices"
+        },
+        {
+          "id": "tax",
+          "label": "A tax on tulips"
+        }
+      ],
+      "answer": "bubble",
+      "explain": "Excitement lifted tulip prices far too high, then they crashed in 1637."
+    },
+    {
       "kind": "card",
       "id": "c2",
       "phase": "learn",
@@ -56,6 +78,28 @@
       "body": "Your written stop wasn't hit and nothing in your plan changed? Then **fear** is the only thing deciding. A planned exit and a panicked one can sell at the same price; the difference is **who decided**.",
       "why": "fear is loud, but it isn't a plan.",
       "art": "rs.m7.card9"
+    },
+    {
+      "kind": "choice",
+      "id": "k2",
+      "phase": "practise",
+      "prompt": "A planned exit and a panic sale can sell at the same price. What's the difference?",
+      "choices": [
+        {
+          "id": "who",
+          "label": "Who decided: your plan or your fear"
+        },
+        {
+          "id": "price",
+          "label": "The price"
+        },
+        {
+          "id": "fee",
+          "label": "The fee"
+        }
+      ],
+      "answer": "who",
+      "explain": "Panic selling is the feeling deciding, not your plan."
     },
     {
       "kind": "card",
@@ -85,6 +129,28 @@
       "art": "rs.m7.card10"
     },
     {
+      "kind": "choice",
+      "id": "k3",
+      "phase": "practise",
+      "prompt": "A message says \"this exchange is about to collapse!\" with no source (example). What first?",
+      "choices": [
+        {
+          "id": "source",
+          "label": "Check the source"
+        },
+        {
+          "id": "sell",
+          "label": "Sell everything now"
+        },
+        {
+          "id": "share",
+          "label": "Share it with everyone"
+        }
+      ],
+      "answer": "source",
+      "explain": "Vague scary talk is FUD; check the source before fear decides."
+    },
+    {
       "kind": "card",
       "id": "c4",
       "phase": "learn",
@@ -110,6 +176,29 @@
       "body": "Then Paul turns moves into dollars: **$100 × (1 + %)**.\n- A week of −15% (example): $100 × (1 − 15%) = $85.\n- A week of +15%: $115.\nDollars stir **fear and greed** even more than percent, so write the plan **before you look**.",
       "why": "you'll see real dollar swings next; notice how they feel.",
       "art": "rs.m7.card6"
+    },
+    {
+      "kind": "fill",
+      "id": "k4",
+      "phase": "practise",
+      "prompt": "Fill the gap.",
+      "explain": "($40 − $50) ÷ $50 × 100 = −20%.",
+      "text": "From $50 to $40 (example) is a ___ move.",
+      "options": [
+        "−10%",
+        "−20%",
+        "−25%"
+      ],
+      "answer": [
+        "−20%"
+      ]
+    },
+    {
+      "kind": "card",
+      "id": "recap",
+      "phase": "practise",
+      "title": "Recap: what you now know",
+      "body": "- FOMO rushes in, panic selling rushes out, and revenge trading chases a loss.\n- The fix: write the plan, notice the rush, pause, then check the written plan.\n- % change = (new − old) ÷ old × 100, and $100 × (1 + %) shows what it became.\nNext: Paul shows you a safe place to practise all this with pretend money."
     },
     {
       "kind": "choice",
@@ -212,13 +301,6 @@
       ],
       "answer": "panic",
       "explain": "Selling on fear when the plan hasn't changed is panic selling. A pause and the written plan let her decide calmly."
-    },
-    {
-      "kind": "card",
-      "id": "recap",
-      "phase": "conquer",
-      "title": "Recap: what you now know",
-      "body": "- FOMO rushes in, panic selling rushes out, and revenge trading chases a loss.\n- The fix: write the plan, notice the rush, pause, then check the written plan.\n- % change = (new − old) ÷ old × 100, and $100 × (1 + %) shows what it became.\nNext: Paul shows you a safe place to practise all this with pretend money."
     },
     {
       "kind": "live",

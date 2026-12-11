@@ -24,6 +24,28 @@
       "art": "rs.m3.card8"
     },
     {
+      "kind": "choice",
+      "id": "k1",
+      "phase": "practise",
+      "prompt": "If some money went to zero tomorrow, your daily life would change. What does that tell you?",
+      "choices": [
+        {
+          "id": "no",
+          "label": "It isn't money to risk"
+        },
+        {
+          "id": "spare",
+          "label": "It's spare money"
+        },
+        {
+          "id": "half",
+          "label": "Risk only half of it"
+        }
+      ],
+      "answer": "no",
+      "explain": "Money you'd miss in daily life stays out of risk."
+    },
+    {
       "kind": "card",
       "id": "c2",
       "phase": "learn",
@@ -40,6 +62,28 @@
       "body": "Borrow $500 (example), buy a coin, and it collapses. The coin is worth nothing, but the **$500 debt** is still there, plus interest. That's how people end up **owing more** than they ever had.",
       "why": "you can lose more than everything you had.",
       "art": "rs.m3.card9"
+    },
+    {
+      "kind": "choice",
+      "id": "k2",
+      "phase": "practise",
+      "prompt": "What is interest?",
+      "choices": [
+        {
+          "id": "extra",
+          "label": "An extra amount you pay a lender for using their money"
+        },
+        {
+          "id": "gift",
+          "label": "Money the lender gives you for free"
+        },
+        {
+          "id": "rise",
+          "label": "The rise in a coin's price"
+        }
+      ],
+      "answer": "extra",
+      "explain": "Interest is the lender's charge on top of what you borrowed."
     },
     {
       "kind": "card",
@@ -60,6 +104,22 @@
       "art": "rs.m3.card10"
     },
     {
+      "kind": "fill",
+      "id": "k3",
+      "phase": "practise",
+      "prompt": "Fill the gap.",
+      "explain": "Leverage × move: 2 × 10% = 20%.",
+      "text": "At 2x leverage, a 10% price move moves your own money about ___.",
+      "options": [
+        "5%",
+        "10%",
+        "20%"
+      ],
+      "answer": [
+        "20%"
+      ]
+    },
+    {
       "kind": "card",
       "id": "c7",
       "phase": "learn",
@@ -76,6 +136,28 @@
       "body": "Every loss on the full $500 comes out of **your $100** first. A 20% fall on $500 is $100: the **whole margin**, gone (example). Paul tips over a pawn to show you.",
       "why": "leverage makes your margin a thin cushion.",
       "art": "rs.m3.card11"
+    },
+    {
+      "kind": "choice",
+      "id": "k4",
+      "phase": "practise",
+      "prompt": "$200 of margin at 5x opens a $1,000 position (example). How much of it is your own money?",
+      "choices": [
+        {
+          "id": "200",
+          "label": "$200"
+        },
+        {
+          "id": "1000",
+          "label": "$1,000"
+        },
+        {
+          "id": "800",
+          "label": "$800"
+        }
+      ],
+      "answer": "200",
+      "explain": "Margin is your own money; the platform lends the other $800."
     },
     {
       "kind": "card",
@@ -96,6 +178,28 @@
       "art": "rs.m3.card12"
     },
     {
+      "kind": "choice",
+      "id": "k5",
+      "phase": "practise",
+      "prompt": "You're liquidated, then the price bounces back. What happens?",
+      "choices": [
+        {
+          "id": "out",
+          "label": "Nothing for you: you're already out"
+        },
+        {
+          "id": "back",
+          "label": "Your position comes back"
+        },
+        {
+          "id": "refund",
+          "label": "The platform refunds your margin"
+        }
+      ],
+      "answer": "out",
+      "explain": "Once liquidated, you're out, even if the price recovers later."
+    },
+    {
       "kind": "card",
       "id": "c5",
       "phase": "learn",
@@ -112,6 +216,35 @@
       "body": "A coin falls 8% in a week (example):\n- No leverage: $100 becomes $100 × (1 − 8%) = $92.\n- With **5x leverage**: about 5 × 8% = 40% down. $100 becomes about $60.\nCrypto weeks can move **far more** than 8%.",
       "why": "the real-data step shows plain weeks; multiply in your head to see leverage.",
       "art": "rs.m3.card6"
+    },
+    {
+      "kind": "choice",
+      "id": "k6",
+      "phase": "practise",
+      "prompt": "$200 at 5x, and the price falls 4% (example). About how much do you lose?",
+      "choices": [
+        {
+          "id": "40",
+          "label": "$40"
+        },
+        {
+          "id": "8",
+          "label": "$8"
+        },
+        {
+          "id": "200",
+          "label": "$200"
+        }
+      ],
+      "answer": "40",
+      "explain": "5 × 4% = 20%, and 20% of $200 = $40."
+    },
+    {
+      "kind": "card",
+      "id": "recap",
+      "phase": "practise",
+      "title": "Recap: what you now know",
+      "body": "- Only risk money you could lose completely; borrowed money is still owed at zero, plus interest.\n- Leverage rule: your gain or loss ≈ leverage × price move; margin is your own money in the position.\n- At 10x, a 10% fall wipes out the margin, and the platform liquidates you, often a little before that.\nNext: Paul shows you why spreading money out helps, and where it stops helping."
     },
     {
       "kind": "choice",
@@ -215,13 +348,6 @@
       ],
       "answer": "down",
       "explain": "Leverage multiplies moves both ways: 20 × 3% ≈ 60%, up or down."
-    },
-    {
-      "kind": "card",
-      "id": "recap",
-      "phase": "conquer",
-      "title": "Recap: what you now know",
-      "body": "- Only risk money you could lose completely; borrowed money is still owed at zero, plus interest.\n- Leverage rule: your gain or loss ≈ leverage × price move; margin is your own money in the position.\n- At 10x, a 10% fall wipes out the margin, and the platform liquidates you, often a little before that.\nNext: Paul shows you why spreading money out helps, and where it stops helping."
     },
     {
       "kind": "live",

@@ -33,6 +33,28 @@
       "art": "so.m7.card7"
     },
     {
+      "kind": "choice",
+      "id": "k1",
+      "phase": "practise",
+      "prompt": "Where are real airdrops announced?",
+      "choices": [
+        {
+          "id": "official",
+          "label": "On the project's official channels"
+        },
+        {
+          "id": "dm",
+          "label": "In a surprise DM"
+        },
+        {
+          "id": "token",
+          "label": "On a token that just appeared"
+        }
+      ],
+      "answer": "official",
+      "explain": "Real airdrops are announced on official channels."
+    },
+    {
       "kind": "card",
       "id": "c2",
       "phase": "learn",
@@ -60,6 +82,50 @@
       "art": "so.m7.card8"
     },
     {
+      "kind": "choice",
+      "id": "k2",
+      "phase": "practise",
+      "prompt": "An unknown token appears in your wallet. What's the safe move?",
+      "choices": [
+        {
+          "id": "leave",
+          "label": "Leave it alone"
+        },
+        {
+          "id": "claim",
+          "label": "Open its claim link"
+        },
+        {
+          "id": "send",
+          "label": "Send it to a friend"
+        }
+      ],
+      "answer": "leave",
+      "explain": "Unknown tokens are bait; they only work if you take them."
+    },
+    {
+      "kind": "choice",
+      "id": "k3",
+      "phase": "practise",
+      "prompt": "Can a signed transaction be undone on the chain?",
+      "choices": [
+        {
+          "id": "no",
+          "label": "No"
+        },
+        {
+          "id": "day",
+          "label": "Yes, within a day"
+        },
+        {
+          "id": "support",
+          "label": "Yes, if you ask support"
+        }
+      ],
+      "answer": "no",
+      "explain": "On-chain there's no refund button."
+    },
+    {
       "kind": "card",
       "id": "c4",
       "phase": "learn",
@@ -85,6 +151,57 @@
       "body": "On CoinGecko, many coins share one ticker. Ravi's clue: each coin gets a **market cap rank**, #1 biggest, then #2, and so on. The original usually **ranks high**; copies sit far down or unranked. Rank is a clue: always confirm the address.",
       "why": "the real-data step asks you to find the original this way.",
       "art": "so.m7.card6"
+    },
+    {
+      "kind": "choice",
+      "id": "k4",
+      "phase": "practise",
+      "prompt": "Several coins use the ticker BONK. On CoinGecko, which is usually the original?",
+      "choices": [
+        {
+          "id": "high",
+          "label": "The one ranked high by market cap"
+        },
+        {
+          "id": "low",
+          "label": "The one ranked lowest"
+        },
+        {
+          "id": "unranked",
+          "label": "An unranked one"
+        }
+      ],
+      "answer": "high",
+      "explain": "The original usually ranks high, but always confirm the address."
+    },
+    {
+      "kind": "choice",
+      "id": "k5",
+      "phase": "practise",
+      "prompt": "What is a ticker?",
+      "choices": [
+        {
+          "id": "name",
+          "label": "A coin's short trading name, like SOL"
+        },
+        {
+          "id": "address",
+          "label": "Its unique address"
+        },
+        {
+          "id": "price",
+          "label": "Its price today"
+        }
+      ],
+      "answer": "name",
+      "explain": "Tickers like SOL or BONK aren't unique; the address is."
+    },
+    {
+      "kind": "card",
+      "id": "recap",
+      "phase": "practise",
+      "title": "Recap: what you now know",
+      "body": "- Real airdrops reward users; spam tokens with 'claim' links are bait.\n- A wallet drainer needs just one signature: read it, reject the unclear, never type a seed phrase.\n- A ticker like BONK can be copied; rank is a clue, the mint or contract address is proof.\nNext: you want to trace where that token came from, and Ravi shows you how to read the chain."
     },
     {
       "kind": "order",
@@ -180,13 +297,6 @@
       ],
       "answer": "check",
       "explain": "Unasked DMs are a warning sign, and tickers copy easily. Only the address proves the token."
-    },
-    {
-      "kind": "card",
-      "id": "recap",
-      "phase": "conquer",
-      "title": "Recap: what you now know",
-      "body": "- Real airdrops reward users; spam tokens with 'claim' links are bait.\n- A wallet drainer needs just one signature: read it, reject the unclear, never type a seed phrase.\n- A ticker like BONK can be copied; rank is a clue, the mint or contract address is proof.\nNext: you want to trace where that token came from, and Ravi shows you how to read the chain."
     },
     {
       "kind": "live",

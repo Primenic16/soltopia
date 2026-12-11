@@ -1,0 +1,82 @@
+{
+  "canvas_small": [
+    384,
+    1024
+  ],
+  "scale_hd": 4,
+  "neck_y": 215,
+  "order": [
+    "build",
+    "hair"
+  ],
+  "builds": {
+    "slim": "build_slim.png",
+    "athletic": "build_athletic.png",
+    "broad": "build_broad.png",
+    "plus": "build_plus.png"
+  },
+  "hair": {
+    "textured_short": "hair_01_textured_short.png",
+    "buzz": "hair_02_buzz.png",
+    "curly_top_fade": "hair_03_curly_top_fade.png",
+    "shoulder_locs": "hair_04_shoulder_locs.png",
+    "man_bun": "hair_05_man_bun.png",
+    "side_part": "hair_06_side_part.png",
+    "afro": "hair_07_afro.png",
+    "slicked_back": "hair_08_slicked_back.png",
+    "long_wavy_surfer": "hair_09_long_wavy_surfer.png",
+    "mohawk_lite": "hair_10_mohawk_lite.png"
+  },
+  "registration": {
+    "textured_short": [
+      193.0,
+      190.0,
+      0.6968
+    ],
+    "buzz": [
+      493.6,
+      190.5,
+      0.6962
+    ],
+    "curly_top_fade": [
+      788.7,
+      190.5,
+      0.6952
+    ],
+    "shoulder_locs": [
+      1101.3,
+      189.6,
+      0.7035
+    ],
+    "man_bun": [
+      1402.2,
+      191.1,
+      0.7022
+    ],
+    "side_part": [
+      194.1,
+      673.9,
+      0.692
+    ],
+    "afro": [
+      495.9,
+      674.7,
+      0.701
+    ],
+    "slicked_back": [
+      797.0,
+      674.7,
+      0.691
+    ],
+    "long_wavy_surfer": [
+      1102.0,
+      674.2,
+      0.6983
+    ],
+    "mohawk_lite": [
+      1405.2,
+      677.0,
+      0.6927
+    ]
+  }
+}

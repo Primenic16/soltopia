@@ -24,6 +24,28 @@
       "art": "ws.real.card8"
     },
     {
+      "kind": "choice",
+      "id": "k1",
+      "phase": "practise",
+      "prompt": "What does EVM stand for?",
+      "choices": [
+        {
+          "id": "evm",
+          "label": "Ethereum Virtual Machine"
+        },
+        {
+          "id": "val",
+          "label": "Every Validator Message"
+        },
+        {
+          "id": "money",
+          "label": "Electronic Value Money"
+        }
+      ],
+      "answer": "evm",
+      "explain": "The EVM is the engine that runs smart contracts on Ethereum."
+    },
+    {
       "kind": "card",
       "id": "c2",
       "phase": "learn",
@@ -49,6 +71,43 @@
       "body": "**USDC** exists on many networks, with a different token address on each. Your **wallet address** is where you receive. You send to a wallet address, never to a token address.",
       "why": "a token address is never where you send money.",
       "art": "ws.real.card9"
+    },
+    {
+      "kind": "choice",
+      "id": "k2",
+      "phase": "practise",
+      "prompt": "An address doesn't start with 0x and mixes capital and small letters. Which network is it likely for?",
+      "choices": [
+        {
+          "id": "eth",
+          "label": "Ethereum"
+        },
+        {
+          "id": "sol",
+          "label": "Solana"
+        },
+        {
+          "id": "base",
+          "label": "Base"
+        }
+      ],
+      "answer": "sol",
+      "explain": "EVM addresses start with 0x; Solana addresses never do."
+    },
+    {
+      "kind": "fill",
+      "id": "k3",
+      "phase": "practise",
+      "prompt": "Fill the gap.",
+      "explain": "It names the token. You receive at a wallet address.",
+      "text": "A token address identifies the ___ itself, like a barcode.",
+      "options": [
+        "token",
+        "person you pay"
+      ],
+      "answer": [
+        "token"
+      ]
     },
     {
       "kind": "card",
@@ -121,6 +180,28 @@
       ]
     },
     {
+      "kind": "choice",
+      "id": "k4",
+      "phase": "practise",
+      "prompt": "Where should you buy a hardware wallet?",
+      "choices": [
+        {
+          "id": "second",
+          "label": "Second-hand from a stranger"
+        },
+        {
+          "id": "maker",
+          "label": "From the maker's own site"
+        },
+        {
+          "id": "chat",
+          "label": "From a link in a group chat"
+        }
+      ],
+      "answer": "maker",
+      "explain": "Buy only from the maker's site, never second-hand."
+    },
+    {
       "kind": "card",
       "id": "c7",
       "phase": "learn",
@@ -137,6 +218,35 @@
       "body": "Type the **official site** address yourself, or use a **bookmark**, and download from there. Never use a link someone sent you. Example: 'Phantom' from a DM link is not Phantom.",
       "why": "the right name from the wrong link is still the wrong app.",
       "art": "ws.real.card10"
+    },
+    {
+      "kind": "choice",
+      "id": "k5",
+      "phase": "practise",
+      "prompt": "What does a fake wallet app try to steal?",
+      "choices": [
+        {
+          "id": "seed",
+          "label": "Your seed phrase"
+        },
+        {
+          "id": "battery",
+          "label": "Your phone's battery"
+        },
+        {
+          "id": "photos",
+          "label": "Your holiday photos"
+        }
+      ],
+      "answer": "seed",
+      "explain": "A fake wallet grabs your seed phrase when you create or restore a wallet."
+    },
+    {
+      "kind": "card",
+      "id": "recap",
+      "phase": "practise",
+      "title": "Recap: what you now know",
+      "body": "- EVM addresses start with 0x (Ethereum, Base, Arbitrum, Polygon); Solana addresses don't.\n- Your wallet address is where you receive; a token's address identifies the token and differs on each network.\n- Get wallets only from the official site, typed yourself or bookmarked.\nNext: you watch Bernie make a real send, and learn the traps on the way."
     },
     {
       "kind": "choice",
@@ -262,13 +372,6 @@
       ],
       "answer": "wallet",
       "explain": "You receive at your wallet address. USDC's token address identifies the token itself; coins sent there are usually lost."
-    },
-    {
-      "kind": "card",
-      "id": "recap",
-      "phase": "conquer",
-      "title": "Recap: what you now know",
-      "body": "- EVM addresses start with 0x (Ethereum, Base, Arbitrum, Polygon); Solana addresses don't.\n- Your wallet address is where you receive; a token's address identifies the token and differs on each network.\n- Get wallets only from the official site, typed yourself or bookmarked.\nNext: you watch Bernie make a real send, and learn the traps on the way."
     },
     {
       "kind": "live",

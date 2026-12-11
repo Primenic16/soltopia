@@ -24,6 +24,28 @@
       "art": "ws.m5.card8"
     },
     {
+      "kind": "choice",
+      "id": "k1",
+      "phase": "practise",
+      "prompt": "You paste an address. What should you check?",
+      "choices": [
+        {
+          "id": "long",
+          "label": "Only that it looks long enough"
+        },
+        {
+          "id": "nothing",
+          "label": "Nothing: pasting is always safe"
+        },
+        {
+          "id": "ends",
+          "label": "Its first and last few characters"
+        }
+      ],
+      "answer": "ends",
+      "explain": "Clipboard malware can swap the address, so check the start and end."
+    },
+    {
       "kind": "card",
       "id": "c2",
       "phase": "learn",
@@ -40,6 +62,28 @@
       "body": "'What if Bernie gets it wrong?' you ask. A confirmed transaction is **final**, or **irreversible**: nobody can undo it, not Solana, not your wallet, not support. Send to a wrong address and the coins belong to whoever controls it.",
       "why": "once a customer walks off with Ali's fish, there's no till to refund from.",
       "art": "ws.m5.card3"
+    },
+    {
+      "kind": "choice",
+      "id": "k2",
+      "phase": "practise",
+      "prompt": "What is a network mismatch?",
+      "choices": [
+        {
+          "id": "mismatch",
+          "label": "Sending a token on one network to a wallet that expects another"
+        },
+        {
+          "id": "two",
+          "label": "Sending to two wallets at once"
+        },
+        {
+          "id": "twice",
+          "label": "Paying the same fee twice"
+        }
+      ],
+      "answer": "mismatch",
+      "explain": "Pick the network your receiving wallet uses, on both sides."
     },
     {
       "kind": "card",
@@ -69,6 +113,43 @@
       "art": "ws.m5.card6"
     },
     {
+      "kind": "choice",
+      "id": "k3",
+      "phase": "practise",
+      "prompt": "Why send a small test transaction first?",
+      "choices": [
+        {
+          "id": "free",
+          "label": "To make the big send free"
+        },
+        {
+          "id": "prove",
+          "label": "To prove the address and network work"
+        },
+        {
+          "id": "undo",
+          "label": "To make the send reversible"
+        }
+      ],
+      "answer": "prove",
+      "explain": "A small send proves the route works, for one extra small fee."
+    },
+    {
+      "kind": "fill",
+      "id": "k4",
+      "phase": "practise",
+      "prompt": "Fill the gap.",
+      "explain": "A token address isn't anyone's inbox; coins sent there are usually lost.",
+      "text": "Send coins to a ___ address only.",
+      "options": [
+        "wallet",
+        "token"
+      ],
+      "answer": [
+        "wallet"
+      ]
+    },
+    {
       "kind": "card",
       "id": "c7",
       "phase": "learn",
@@ -85,6 +166,35 @@
       "body": "Bernie's rule against look-alike addresses:\n- Copy addresses from the **real source**, never from your history.\n- Check **more than** the first and last four characters.",
       "why": "a careful look beats a look-alike.",
       "art": "ws.m5.card9"
+    },
+    {
+      "kind": "choice",
+      "id": "k5",
+      "phase": "practise",
+      "prompt": "A tiny transfer from a look-alike address appears in your history. What's safest?",
+      "choices": [
+        {
+          "id": "source",
+          "label": "Copy addresses from the real source, not your history"
+        },
+        {
+          "id": "history",
+          "label": "Copy it from your history next time; it looks right"
+        },
+        {
+          "id": "reply",
+          "label": "Send a small amount back to it"
+        }
+      ],
+      "answer": "source",
+      "explain": "Address poisoning hopes you copy the fake from your history."
+    },
+    {
+      "kind": "card",
+      "id": "recap",
+      "phase": "practise",
+      "title": "Recap: what you now know",
+      "body": "- Paste the address, check its first and last characters, and match the network on both sides.\n- Sends are final: test a small amount first, then check it on a block explorer.\n- Send to a wallet address, never to a token's address; a token has its own address on each network.\nNext: Sollie shows you why every send costs a small fee, and why some cost more."
     },
     {
       "kind": "fill",
@@ -184,13 +294,6 @@
       ],
       "answer": "plan",
       "explain": "Paste and check, match the network, then test small. Sends can't be undone."
-    },
-    {
-      "kind": "card",
-      "id": "recap",
-      "phase": "conquer",
-      "title": "Recap: what you now know",
-      "body": "- Paste the address, check its first and last characters, and match the network on both sides.\n- Sends are final: test a small amount first, then check it on a block explorer.\n- Send to a wallet address, never to a token's address; a token has its own address on each network.\nNext: Sollie shows you why every send costs a small fee, and why some cost more."
     },
     {
       "kind": "live",

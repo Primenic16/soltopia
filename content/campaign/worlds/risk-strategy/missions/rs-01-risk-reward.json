@@ -50,6 +50,28 @@
       "art": "rs.m1.card7"
     },
     {
+      "kind": "choice",
+      "id": "k1",
+      "phase": "practise",
+      "prompt": "Which part of a move can you plan in advance?",
+      "choices": [
+        {
+          "id": "risk",
+          "label": "What you could lose"
+        },
+        {
+          "id": "reward",
+          "label": "The reward you'll get"
+        },
+        {
+          "id": "price",
+          "label": "Tomorrow's price"
+        }
+      ],
+      "answer": "risk",
+      "explain": "You can plan your risk; the reward depends on what the price does."
+    },
+    {
       "kind": "card",
       "id": "c2",
       "phase": "learn",
@@ -77,6 +99,28 @@
       "art": "rs.m1.card3"
     },
     {
+      "kind": "choice",
+      "id": "k2",
+      "phase": "practise",
+      "prompt": "Risk $10, aim for $20 (example). What's the risk/reward ratio?",
+      "choices": [
+        {
+          "id": "12",
+          "label": "1:2"
+        },
+        {
+          "id": "21",
+          "label": "2:1"
+        },
+        {
+          "id": "13",
+          "label": "1:3"
+        }
+      ],
+      "answer": "12",
+      "explain": "Risk comes first: $20 is twice $10, so 1:2."
+    },
+    {
       "kind": "card",
       "id": "c4",
       "phase": "learn",
@@ -93,6 +137,28 @@
       "body": "Paul draws it out for you:\n- Fall: $100 falls 50% to $50 (example).\n- Rise: 50% of $50 is $25, so a 50% rise only reaches $75.\n- Break even: the $50 must **double**, a 100% rise.",
       "why": "the deeper the fall, the steeper the climb back.",
       "art": "rs.m1.card9"
+    },
+    {
+      "kind": "choice",
+      "id": "k3",
+      "phase": "practise",
+      "prompt": "What does breaking even mean?",
+      "choices": [
+        {
+          "id": "back",
+          "label": "Getting back to exactly where you started"
+        },
+        {
+          "id": "half",
+          "label": "Making a 50% gain"
+        },
+        {
+          "id": "lose",
+          "label": "Losing half your money"
+        }
+      ],
+      "answer": "back",
+      "explain": "Break even means no gain and no loss."
     },
     {
       "kind": "card",
@@ -120,6 +186,51 @@
       "body": "Sollie lines up two coins on Paul's notepad for you:\n- Coin A: swings 2% a day (example).\n- Coin B: swings 6% a day (example).\nCoin B is **wilder**: bigger rises and bigger drops. Swings show **past risk**, not where the price goes next.",
       "why": "a wilder coin can hurt you faster, in both directions.",
       "art": "rs.m1.card6"
+    },
+    {
+      "kind": "fill",
+      "id": "k4",
+      "phase": "practise",
+      "prompt": "Fill the gap.",
+      "explain": "High − low is $8, and $8 ÷ $100 × 100 = 8%.",
+      "text": "A coin opens at $100, reaches $105 and dips to $97 (example). Its daily swing is ___.",
+      "options": [
+        "3%",
+        "5%",
+        "8%"
+      ],
+      "answer": [
+        "8%"
+      ]
+    },
+    {
+      "kind": "choice",
+      "id": "k5",
+      "phase": "practise",
+      "prompt": "Coin A swings 2% a day, Coin B 6% a day (example). What does that tell you?",
+      "choices": [
+        {
+          "id": "wild",
+          "label": "Coin B has been wilder"
+        },
+        {
+          "id": "rise",
+          "label": "Coin B will rise next"
+        },
+        {
+          "id": "crash",
+          "label": "Coin A is about to crash"
+        }
+      ],
+      "answer": "wild",
+      "explain": "Swings show past risk, not where the price goes next."
+    },
+    {
+      "kind": "card",
+      "id": "recap",
+      "phase": "practise",
+      "title": "Recap: what you now know",
+      "body": "- Risk = what you could lose; reward = what you hope to gain; a ratio like 1:3 is a plan, not a promise.\n- Big possible gains come with big possible losses, and a 50% fall needs a 100% rise to recover.\n- Daily swing = (high − low) ÷ open × 100; average 14 days for a typical day.\nNext: Paul shows you how much of your money one idea should be allowed to put at risk."
     },
     {
       "kind": "fill",
@@ -223,13 +334,6 @@
       ],
       "answer": "loss",
       "explain": "A big possible gain usually comes with a big possible loss. Ask about the downside first."
-    },
-    {
-      "kind": "card",
-      "id": "recap",
-      "phase": "conquer",
-      "title": "Recap: what you now know",
-      "body": "- Risk = what you could lose; reward = what you hope to gain; a ratio like 1:3 is a plan, not a promise.\n- Big possible gains come with big possible losses, and a 50% fall needs a 100% rise to recover.\n- Daily swing = (high − low) ÷ open × 100; average 14 days for a typical day.\nNext: Paul shows you how much of your money one idea should be allowed to put at risk."
     },
     {
       "kind": "live",

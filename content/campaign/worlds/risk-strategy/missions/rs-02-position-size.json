@@ -24,6 +24,28 @@
       "art": "rs.m2.card8"
     },
     {
+      "kind": "choice",
+      "id": "k1",
+      "phase": "practise",
+      "prompt": "You put $300 into one coin (example). What's your position size?",
+      "choices": [
+        {
+          "id": "300",
+          "label": "$300"
+        },
+        {
+          "id": "30",
+          "label": "$30"
+        },
+        {
+          "id": "1000",
+          "label": "$1,000"
+        }
+      ],
+      "answer": "300",
+      "explain": "Position size is the money you put into one idea."
+    },
+    {
       "kind": "card",
       "id": "c2",
       "phase": "learn",
@@ -40,6 +62,28 @@
       "body": "Your total money for trading is your **account**. To turn a share into dollars, multiply: account × %.\n- Your pretend $1,000 at 2% (example): $1,000 × 0.02 = $20.\n- That $20 is your planned **maximum loss**, not your position size.",
       "why": "risk comes first; Stop levels turns it into a position size.",
       "art": "rs.m2.card3"
+    },
+    {
+      "kind": "choice",
+      "id": "k2",
+      "phase": "practise",
+      "prompt": "A pretend $800 account, 1% risk per trade (example). What's your planned maximum loss?",
+      "choices": [
+        {
+          "id": "8",
+          "label": "$8"
+        },
+        {
+          "id": "80",
+          "label": "$80"
+        },
+        {
+          "id": "1",
+          "label": "$1"
+        }
+      ],
+      "answer": "8",
+      "explain": "$800 × 0.01 = $8."
     },
     {
       "kind": "card",
@@ -69,6 +113,28 @@
       "art": "rs.m2.card9"
     },
     {
+      "kind": "choice",
+      "id": "k3",
+      "phase": "practise",
+      "prompt": "Your money peaked at $500 and is now $400 (example). What's the drawdown?",
+      "choices": [
+        {
+          "id": "20",
+          "label": "20%"
+        },
+        {
+          "id": "25",
+          "label": "25%"
+        },
+        {
+          "id": "80",
+          "label": "80%"
+        }
+      ],
+      "answer": "20",
+      "explain": "Measure from the peak: $100 ÷ $500 × 100 = 20%."
+    },
+    {
       "kind": "card",
       "id": "c5",
       "phase": "learn",
@@ -94,6 +160,51 @@
       "body": "Turn a move into dollars:\n- What $100 became: multiply, $100 × (1 + 10%) = $110.\n- Down: a **−10%** week turns $100 into $100 × (1 − 10%) = $90.\nThat's the **dollar view** of a move.",
       "why": "the real-data step asks for exactly these two sums.",
       "art": "rs.m2.card10"
+    },
+    {
+      "kind": "choice",
+      "id": "k4",
+      "phase": "practise",
+      "prompt": "A coin goes from $40 to $44 (example). What's the move in percent?",
+      "choices": [
+        {
+          "id": "10",
+          "label": "+10%"
+        },
+        {
+          "id": "4",
+          "label": "+4%"
+        },
+        {
+          "id": "44",
+          "label": "+44%"
+        }
+      ],
+      "answer": "10",
+      "explain": "($44 − $40) ÷ $40 × 100 = +10%."
+    },
+    {
+      "kind": "fill",
+      "id": "k5",
+      "phase": "practise",
+      "prompt": "Fill the gap.",
+      "explain": "$100 × (1 + 20%) = $120.",
+      "text": "After a +20% week (example), $100 becomes ___.",
+      "options": [
+        "$80",
+        "$102",
+        "$120"
+      ],
+      "answer": [
+        "$120"
+      ]
+    },
+    {
+      "kind": "card",
+      "id": "recap",
+      "phase": "practise",
+      "title": "Recap: what you now know",
+      "body": "- Position size = money put in; risk per trade (risk per idea) = the planned loss if it goes wrong.\n- Account × % gives dollars ($1,000 × 2% = $20); amount ÷ account × 100 gives the share.\n- Drawdown = the fall from your peak, in %; % change = (new − old) ÷ old × 100.\nNext: Paul shows you which money should never be at risk at all."
     },
     {
       "kind": "fill",
@@ -193,13 +304,6 @@
       ],
       "answer": "right",
       "explain": "Position size is the money put in ($400). Risk is the planned loss if the exit is hit ($20)."
-    },
-    {
-      "kind": "card",
-      "id": "recap",
-      "phase": "conquer",
-      "title": "Recap: what you now know",
-      "body": "- Position size = money put in; risk per trade (risk per idea) = the planned loss if it goes wrong.\n- Account × % gives dollars ($1,000 × 2% = $20); amount ÷ account × 100 gives the share.\n- Drawdown = the fall from your peak, in %; % change = (new − old) ÷ old × 100.\nNext: Paul shows you which money should never be at risk at all."
     },
     {
       "kind": "live",

@@ -33,6 +33,28 @@
       "art": "rs.m5.card7"
     },
     {
+      "kind": "choice",
+      "id": "k1",
+      "phase": "practise",
+      "prompt": "With DCA, what decides when you buy?",
+      "choices": [
+        {
+          "id": "schedule",
+          "label": "The schedule"
+        },
+        {
+          "id": "mood",
+          "label": "The mood of the market"
+        },
+        {
+          "id": "tip",
+          "label": "A tip from a friend"
+        }
+      ],
+      "answer": "schedule",
+      "explain": "DCA follows a schedule instead of trying to time the market."
+    },
+    {
       "kind": "card",
       "id": "c2",
       "phase": "learn",
@@ -60,6 +82,50 @@
       "art": "rs.m5.card8"
     },
     {
+      "kind": "choice",
+      "id": "k2",
+      "phase": "practise",
+      "prompt": "$80 at $4 a unit (example). How many units?",
+      "choices": [
+        {
+          "id": "20",
+          "label": "20"
+        },
+        {
+          "id": "4",
+          "label": "4"
+        },
+        {
+          "id": "320",
+          "label": "320"
+        }
+      ],
+      "answer": "20",
+      "explain": "Units = amount ÷ price: $80 ÷ $4 = 20."
+    },
+    {
+      "kind": "choice",
+      "id": "k3",
+      "phase": "practise",
+      "prompt": "Why is the average price below the middle of the two prices?",
+      "choices": [
+        {
+          "id": "more",
+          "label": "More units were bought at the cheaper price"
+        },
+        {
+          "id": "round",
+          "label": "The price was rounded down"
+        },
+        {
+          "id": "fees",
+          "label": "Fees lowered it"
+        }
+      ],
+      "answer": "more",
+      "explain": "The cheap buys bring more units, so they pull the average down."
+    },
+    {
       "kind": "card",
       "id": "c4",
       "phase": "learn",
@@ -85,6 +151,57 @@
       "body": "**% change** = (new − old) ÷ old × 100. A coin moves from $40 to $36 in a week (example): −$4 ÷ $40 × 100 = −10%; **minus** means it fell. Percent compares a $2 coin and a $60,000 coin **fairly**.",
       "why": "you'll put a real week into this formula next.",
       "art": "rs.m5.card6"
+    },
+    {
+      "kind": "choice",
+      "id": "k4",
+      "phase": "practise",
+      "prompt": "A coin moves from $50 to $45 in a week (example). What's the % change?",
+      "choices": [
+        {
+          "id": "m10",
+          "label": "−10%"
+        },
+        {
+          "id": "m5",
+          "label": "−5%"
+        },
+        {
+          "id": "p10",
+          "label": "+10%"
+        }
+      ],
+      "answer": "m10",
+      "explain": "($45 − $50) ÷ $50 × 100 = −10%; minus means it fell."
+    },
+    {
+      "kind": "choice",
+      "id": "k5",
+      "phase": "practise",
+      "prompt": "What is a lump sum?",
+      "choices": [
+        {
+          "id": "all",
+          "label": "Putting everything in on one day"
+        },
+        {
+          "id": "weekly",
+          "label": "The same amount every week"
+        },
+        {
+          "id": "never",
+          "label": "Never putting money in"
+        }
+      ],
+      "answer": "all",
+      "explain": "A lump sum rides on one day's price."
+    },
+    {
+      "kind": "card",
+      "id": "recap",
+      "phase": "practise",
+      "title": "Recap: what you now know",
+      "body": "- DCA = the same amount at regular times; a fixed amount buys more units when the price is low.\n- Average price = total spent ÷ total units.\n- A lump sum rides on one day: $100 × (1 + %) shows what it became. No method guarantees a profit.\nNext: Paul shows you how to plan your exit before you even enter."
     },
     {
       "kind": "choice",
@@ -184,13 +301,6 @@
       ],
       "answer": "usual",
       "explain": "DCA is the same amount on schedule, whatever the price. A lower price just means more units for the same money."
-    },
-    {
-      "kind": "card",
-      "id": "recap",
-      "phase": "conquer",
-      "title": "Recap: what you now know",
-      "body": "- DCA = the same amount at regular times; a fixed amount buys more units when the price is low.\n- Average price = total spent ÷ total units.\n- A lump sum rides on one day: $100 × (1 + %) shows what it became. No method guarantees a profit.\nNext: Paul shows you how to plan your exit before you even enter."
     },
     {
       "kind": "live",
