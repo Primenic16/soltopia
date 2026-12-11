@@ -166,7 +166,7 @@ const speechInline = (t: string): ReactNode[] =>
   t.split(/("[^"\n]+"|“[^”\n]+”|(?<=^|[\s(])'[^\n]+?[.!?,…]'(?=\s|$)|‘[^’\n]+’)/g).map((part, i) => (/^["“'‘]/.test(part) && part.length > 2 ? <em key={i} className="say-inline">{boldInline(part)}</em> : <Fragment key={i}>{boldInline(part)}</Fragment>));
 
 // "Sollie: \"...\"", "Sollie leans in: \"...\"", "Your friend says: \"...\"", "Lea's friend says: ..."
-const SPEECH = /(?<=^|\n|[.!?…]["”]?\s)((?:Your friend|[A-Z][a-z]+(?:['’]s friend)?)(?: [a-z][^:."“\n]{0,40})?):\s*("[^"\n]+"|“[^”\n]+”|'[^\n]+?[.!?,…]'(?=\s|$)|‘[^’\n]+’)/g;
+const SPEECH = /(?<=^|\n|[.!?…]["”]?\s)((?:Your friend|[A-Z][a-z]+(?:['’]s)?)(?: [a-z][^:."“\n]{0,40})?):\s*("[^"\n]+"|“[^”\n]+”|'[^\n]+?[.!?,…]'(?=\s|$)|‘[^’\n]+’)/g;
 const NOT_SPEAKERS = new Set(["Not", "Why", "Tip", "Note", "Answer", "Example", "Rule", "Remember"]);
 
 /** Splits a paragraph into plain parts and speech parts (who + the quoted line). */
