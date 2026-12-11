@@ -9,7 +9,8 @@
       "id": "c1",
       "phase": "learn",
       "title": "SOL does a job",
-      "body": "SOL is Solana's coin. It pays fees and can be staked to secure the network.",
+      "body": "SOL is Solana's own coin, and it has work to do. Every transaction pays a small fee in SOL. SOL can also be staked: locked up with a validator to help keep the network honest. Think of the deposit a market stall pays to the market: it shows the owner plans to play fair, and it comes back when they leave.",
+      "why": "staking is how SOL holders help secure Solana and earn a share of rewards.",
       "art": "so.m1.card1"
     },
     {
@@ -17,7 +18,8 @@
       "id": "c2",
       "phase": "learn",
       "title": "Validators run the network",
-      "body": "Validator computers check transactions and add blocks. More stake gives more weight; good work earns rewards.",
+      "body": "Validators are computers that check transactions and add new blocks to Solana. Each one has SOL staked with it. The more SOL staked, the more weight its vote carries and the more often it gets to add blocks. Validators that do steady, honest work earn rewards in SOL. One that goes offline or falls behind earns less.",
+      "why": "honest work gets paid, so validators have a reason to stay honest.",
       "art": "so.m1.card2"
     },
     {
@@ -25,7 +27,8 @@
       "id": "c3",
       "phase": "learn",
       "title": "Delegating your stake",
-      "body": "No need to run one: delegate SOL from your wallet. It stays yours and the validator can't spend it, but it's locked while staked. The validator takes a commission.",
+      "body": "You don't have to run a validator yourself. From your wallet you can delegate SOL: point it at a validator you choose. Your SOL stays yours, and the validator can never spend it. But staked SOL is locked: you can't spend or send it either until you unstake. Like money in a fixed-term savings box: still yours, just not in your pocket.",
+      "why": "delegating lets anyone help secure Solana without running a computer.",
       "art": "so.m1.card3"
     },
     {
@@ -33,8 +36,36 @@
       "id": "c4",
       "phase": "learn",
       "title": "Rewards vary, unstaking waits",
-      "body": "Rewards vary and aren't guaranteed. SOL's price can fall. Unstaking waits for the epoch to end: days.",
+      "body": "Rewards are paid in SOL, and the validator keeps a commission: a percentage cut of those rewards, like a taxi firm keeping part of each fare. Rewards change over time and are never guaranteed, and SOL's price can fall. Solana counts time in epochs, rounds of about two to three days. When you unstake, your SOL unlocks once the current epoch ends.",
+      "why": "plan ahead: staked SOL can't be spent the same day you need it.",
       "art": "so.m1.card4"
+    },
+    {
+      "kind": "card",
+      "id": "c5",
+      "phase": "learn",
+      "title": "Liquid staking",
+      "body": "Liquid staking gets round the lock. You give SOL to a liquid staking app. It stakes the SOL for you and hands you a token back, such as JitoSOL or mSOL. That token stands for your staked SOL plus its rewards, and you can still use it in other apps. Like a coat-check ticket: the coat is stored, the ticket travels with you. It adds that app's risk.",
+      "why": "liquid staking is one of the biggest uses of staked coins, and you'll see its size in real data.",
+      "art": "so.m1.card5"
+    },
+    {
+      "kind": "card",
+      "id": "c6",
+      "phase": "learn",
+      "title": "Coins come in categories",
+      "body": "CoinGecko, the data site Soltopia uses, sorts coins into categories: groups such as liquid staking, stablecoins, memecoins, or NFTs (one-of-a-kind tokens, like digital collectibles). Add up the market caps of every coin in a group and you get the category's market cap: its total size. Categories cover every network, not just Solana. Like a supermarket totalling its fruit sales to see how big the fruit aisle is.",
+      "why": "comparing category sizes shows where the money in crypto sits.",
+      "art": "so.m1.card6"
+    },
+    {
+      "kind": "card",
+      "id": "c7",
+      "phase": "learn",
+      "title": "A part of a bigger group",
+      "body": "Categories can overlap: one coin can sit in several. Liquid staking tokens are usually counted in DeFi too. DeFi means decentralised finance: money apps run by code instead of banks (next mission). So you can ask what share of DeFi is liquid staking. If DeFi totals $100 billion and liquid staking $20 billion (example), liquid staking is 20% of DeFi.",
+      "why": "a share shows how big a part is next to the whole.",
+      "art": "so.m1.card7"
     },
     {
       "kind": "match",
@@ -123,12 +154,41 @@
       "explain": "Unstaked SOL unlocks once the current epoch ends."
     },
     {
+      "kind": "choice",
+      "id": "q5",
+      "phase": "practise",
+      "prompt": "Lea wants to stake her SOL but still use it in other apps while it earns rewards. What fits?",
+      "choices": [
+        {
+          "id": "liquid",
+          "label": "Liquid staking: she gets a token back to use"
+        },
+        {
+          "id": "seed",
+          "label": "Give her seed phrase to a validator"
+        },
+        {
+          "id": "normal",
+          "label": "Normal staking: staked SOL can be sent any time"
+        }
+      ],
+      "answer": "liquid",
+      "explain": "Liquid staking hands back a token for her staked SOL. Normal staked SOL is locked until she unstakes."
+    },
+    {
+      "kind": "card",
+      "id": "recap",
+      "phase": "conquer",
+      "title": "Recap: what you now know",
+      "body": "• Validators check transactions and add blocks; delegated SOL stays yours but is locked while staked.\n• Rewards vary, the validator keeps a commission, and unstaking waits for the epoch to end (a few days).\n• Liquid staking gives you a usable token for staked SOL; CoinGecko groups coins into categories with a total market cap."
+    },
+    {
       "kind": "live",
       "id": "live",
       "phase": "conquer",
       "challenge": "category-size",
       "title": "Liquid staking in numbers",
-      "intro": "Real category sizes from CoinGecko: how big liquid staking is.",
+      "intro": "Real CoinGecko category sizes: liquid staking next to NFTs, and its share of DeFi.",
       "focus": "staking"
     }
   ]
