@@ -9,7 +9,7 @@
       "id": "c1",
       "phase": "learn",
       "title": "What is decentralisation?",
-      "body": "Decentralisation means no single boss runs a network.\n- Centralised: one boss in charge, like a bank running its own records.\n- Decentralised: run by many independent computers, owned by different people in different countries, all following the same rules.\nExample: Bitcoin has no head office and no owner.",
+      "body": "Yesterday Sollie saw the blockchain's shared record book. Today he asks Ellie: who's the boss of it? Nobody.\nDecentralisation means no single boss runs a network.\n- Centralised: one boss in charge, like a bank running its own records.\n- Decentralised: run by many independent computers, owned by different people in different countries, all following the same rules.\nExample: Bitcoin has no head office and no owner.",
       "why": "no one person or company can change the rules alone.",
       "art": "cb.m4.card1"
     },
@@ -18,7 +18,7 @@
       "id": "c2",
       "phase": "learn",
       "title": "What is a node?",
-      "body": "A node is a computer running the network's software. It does three jobs:\n- Store: it keeps a copy of the blockchain.\n- Pass on: it passes new payments on to other nodes.\n- Check: it checks that everything follows the rules.\nAnyone with a good enough computer and internet can run one.",
+      "body": "Sollie wonders whose computers keep all those copies. A node is a computer running the network's software. It does three jobs:\n- Store: it keeps a copy of the blockchain.\n- Pass on: it passes new payments on to other nodes.\n- Check: it checks that everything follows the rules.\nAnyone with a good enough computer and internet can run one.",
       "why": "the more independent nodes there are, the harder it is for anyone to take over.",
       "art": "cb.m4.card5"
     },
@@ -27,7 +27,7 @@
       "id": "c3",
       "phase": "learn",
       "title": "What is a validator?",
-      "body": "Some nodes do an extra job: they check payments and add new blocks. On Solana and Ethereum they're called validators; on Bitcoin, miners. They follow the same rules, so they agree on the next block, and they earn rewards for honest work.",
+      "body": "Someone still has to add each new page, Sollie notices. Some nodes do that extra job: they check payments and add new blocks. On Solana and Ethereum they're called validators; on Bitcoin, miners. They follow the same rules, so they agree on the next block, and they earn rewards for honest work.",
       "why": "validators are the network's referees, and there are many of them, not one.",
       "art": "cb.m4.card2"
     },
@@ -36,7 +36,7 @@
       "id": "c4",
       "phase": "learn",
       "title": "What is consensus?",
-      "body": "Consensus is how thousands of computers agree with no boss. They follow a shared set of rules, and most of the network must accept a new block before it counts. Example: if 1 node out of 1,000 says a fake payment is real, the other 999 reject it. To cheat, someone would need to control a huge share of the whole network.",
+      "body": "Sollie asks how they agree. Consensus is how thousands of computers agree with no boss. They follow a shared set of rules, and most of the network must accept a new block before it counts. Example: if 1 node out of 1,000 says a fake payment is real, the other 999 reject it. To cheat, someone would need to control a huge share of the whole network.",
       "why": "agreement comes from rules and numbers, not from trusting one company.",
       "art": "cb.m4.card6"
     },
@@ -45,7 +45,7 @@
       "id": "c5",
       "phase": "learn",
       "title": "What is a single point of failure?",
-      "body": "A single point of failure is one part that stops the whole system if it breaks, like one bank's main computer. A decentralised network has none. If one node breaks, goes offline or tries to cheat, the others simply carry on with the correct record. Like a choir: one singer drops out and the song goes on.",
+      "body": "Sollie asks what happens if a computer breaks. A single point of failure is one part that stops the whole system if it breaks, like one bank's main computer. A decentralised network has none. If one node breaks, goes offline or tries to cheat, the others simply carry on with the correct record. Like a choir: one singer drops out and the song goes on.",
       "why": "the network keeps running day and night, even when parts of it fail.",
       "art": "cb.m4.card3"
     },
@@ -54,7 +54,7 @@
       "id": "c6",
       "phase": "learn",
       "title": "Why is there no help desk?",
-      "body": "No company in charge also means no help desk. If you send crypto to the wrong address, nobody can reverse it. With a bank you could call and ask for the money back; here there's no one to call. Example: you paste the wrong friend's address and send them your crypto. Only that person can choose to send it back.",
+      "body": "Then Ellie adds a warning. No company in charge also means no help desk. If you send crypto to the wrong address, nobody can reverse it. With a bank you could call and ask for the money back; here there's no one to call. Example: you paste the wrong friend's address and send them your crypto. Only that person can choose to send it back.",
       "why": "in crypto you are responsible for every payment, so you double-check before you press send.",
       "art": "cb.m4.card4"
     },
@@ -166,7 +166,7 @@
       "id": "recap",
       "phase": "practise",
       "title": "Recap: what you now know",
-      "body": "- Decentralised means many independent nodes and no single boss.\n- Validators (miners on Bitcoin) check payments and add blocks; consensus means most must agree.\n- There's no off switch, and no help desk: a wrong send can't be undone."
+      "body": "- Decentralised means many independent nodes and no single boss.\n- Validators (miners on Bitcoin) check payments and add blocks; consensus means most must agree.\n- There's no off switch, and no help desk: a wrong send can't be undone.\nNext: Ellie shows Sollie Bitcoin, the network that started it all."
     }
   ]
 }

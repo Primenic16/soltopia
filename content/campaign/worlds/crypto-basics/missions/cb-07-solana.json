@@ -9,7 +9,7 @@
       "id": "c1",
       "phase": "learn",
       "title": "What is Solana?",
-      "body": "Solana launched in 2020. It was built to handle thousands of transactions a second, adding a new block in under half a second. Bitcoin adds one about every 10 minutes. Think express checkout versus the long queue. Speed is often measured in transactions per second: how many payments and other actions a network can handle each second.",
+      "body": "Yesterday Sollie saw that Ethereum's fees can climb. Today Ellie wants to sell cheap postcards online, so she looks at Solana, Soltopia's home.\nSolana launched in 2020. It was built to handle thousands of transactions a second, adding a new block in under half a second. Bitcoin adds one about every 10 minutes. Speed is often measured in transactions per second: how many actions a network can handle each second.",
       "why": "fast confirmations make crypto feel like a normal app: you tap, and it's done.",
       "art": "cb.m7.card1"
     },
@@ -18,7 +18,7 @@
       "id": "c2",
       "phase": "learn",
       "title": "How much does a Solana transaction cost?",
-      "body": "A normal Solana transaction usually costs a tiny fraction of a cent. On busy days, a simple action on Ethereum can cost dollars. With fees that small, you can send a small amount, play a game or collect an achievement without the fee eating the value.",
+      "body": "That's good news for Ellie's postcards. A normal Solana transaction usually costs a tiny fraction of a cent. On busy days, a simple action on Ethereum can cost dollars. With fees that small, you can send a small amount, play a game or collect an achievement without the fee eating the value.",
       "why": "when fees are tiny, small payments become practical.",
       "art": "cb.m7.card2"
     },
@@ -27,7 +27,7 @@
       "id": "c3",
       "phase": "learn",
       "title": "What is SOL, and what is staking?",
-      "body": "Solana's own coin is SOL. It has two jobs:\n- Fees: every transaction pays its small fee in SOL.\n- Staking: validators lock up SOL as a deposit that shows they'll play fair, and earn rewards for honest work. Holders can stake their SOL with a validator too.",
+      "body": "Sollie asks what pays those fees. Solana's own coin is SOL. It has two jobs:\n- Fees: every transaction pays its small fee in SOL.\n- Staking: validators lock up SOL as a deposit that shows they'll play fair, and earn rewards for honest work. Holders can stake their SOL with a validator too.",
       "why": "SOL pays for the network and helps keep it secure.",
       "art": "cb.m7.card3"
     },
@@ -36,7 +36,7 @@
       "id": "c4",
       "phase": "learn",
       "title": "What runs on Solana, and what is a testnet?",
-      "body": "Like Ethereum, Solana runs smart contracts, which Solana calls programs. People build exchanges, games, payment apps and NFT collections (one-of-a-kind digital items) on it. Soltopia records your achievements on Solana's testnet: a free practice copy of the network that uses play money, so nothing real is spent.",
+      "body": "Sollie asks what else lives on Solana. Like Ethereum, Solana runs smart contracts, which Solana calls programs. People build exchanges, games, payment apps and NFT collections (one-of-a-kind digital items) on it. Soltopia records your achievements on Solana's testnet: a free practice copy of the network that uses play money, so nothing real is spent.",
       "why": "speed plus tiny fees make Solana popular for apps with lots of small actions.",
       "art": "cb.m7.card4"
     },
@@ -45,7 +45,7 @@
       "id": "c5",
       "phase": "learn",
       "title": "What is the 24-hour change?",
-      "body": "Prices usually come with a 24-hour change (24h change): how much the price moved since the same time yesterday, as a percentage. Examples:\n- +3%: 3% higher than 24 hours ago.\n- −8%: 8% lower.\nTo find the biggest move, compare the size and ignore the plus or minus: −8% is a bigger move than +3%.",
+      "body": "Ellie opens a price screen to show Sollie how to read it. Prices usually come with a 24-hour change (24h change): how much the price moved since the same time yesterday, as a percentage. Examples:\n- +3%: 3% higher than 24 hours ago.\n- −8%: 8% lower.\nTo find the biggest move, compare the size and ignore the plus or minus: −8% is a bigger move than +3%.",
       "why": "the real-data challenge shows today's real numbers, and you'll read them this way.",
       "art": "cb.m7.card5"
     },
@@ -54,7 +54,7 @@
       "id": "c6",
       "phase": "learn",
       "title": "What is volume?",
-      "body": "Volume, or trading volume, is the total money traded in a coin over a period, usually 24 hours. Example: if people bought and sold $2 billion of a coin today, its 24-hour volume is $2 billion. A coin can have a high price but low volume, or a low price but huge volume.",
+      "body": "Sollie points at another number: volume. Volume, or trading volume, is the total money traded in a coin over a period, usually 24 hours. Example: if people bought and sold $2 billion of a coin today, its 24-hour volume is $2 billion. A coin can have a high price but low volume, or a low price but huge volume.",
       "why": "volume shows where the action is. The 'most traded' coin is the one with the highest volume, not the highest price.",
       "art": "cb.m7.card6"
     },
@@ -166,7 +166,7 @@
       "id": "recap",
       "phase": "conquer",
       "title": "Recap: what you now know",
-      "body": "- Solana (2020) is built for speed, with tiny fees.\n- SOL pays the fees and is staked to help secure the network.\n- A 24h change shows a day's move (compare size, ignore the sign); volume is how much money was traded."
+      "body": "- Solana (2020) is built for speed, with tiny fees.\n- SOL pays the fees and is staked to help secure the network.\n- A 24h change shows a day's move (compare size, ignore the sign); volume is how much money was traded.\nNext: Ellie's buyer asks to pay in digital dollars, and Sollie learns coins from tokens."
     },
     {
       "kind": "live",
