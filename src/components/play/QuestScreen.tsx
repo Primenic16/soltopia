@@ -13,6 +13,7 @@ import { ArtSlot, TactileButton } from "@/components/ui";
 import { Highlight, Icon, StatTile } from "@/components/ui/kit";
 import { Hud, PlayShell } from "./PlayShell";
 import { MissionPlayer } from "./MissionPlayer";
+import { api } from "@/lib/api";
 
 type Quest = { day: string; steps: QuestionStep[]; from: string[]; worlds: string[] };
 type Load = { status: "loading" } | { status: "error"; message: string } | { status: "ready"; data: Quest };
@@ -28,7 +29,7 @@ export function QuestScreen({ campaign }: { campaign: CampaignIndex }) {
   const fetchQuest = useCallback(async () => {
     setLoad({ status: "loading" });
     try {
-      const res = await fetch("/api/quest", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ day: localDay(), cleared: key ? key.split(",") : [] }) });
+      const res = await fetch(api("/api/quest"), { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ day: localDay(), cleared: key ? key.split(",") : [] }) });
       const body = await res.json();
       if (!res.ok) throw new Error(body?.error ?? "The quest didn't load");
       setLoad({ status: "ready", data: body as Quest });

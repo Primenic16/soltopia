@@ -9,9 +9,22 @@
     "cg:check": "node --env-file-if-exists=.env.local scripts/cg-check.mjs",
     "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test tests/*.test.ts",
     "typecheck": "tsc --noEmit",
-    "content:check": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test tests/content.test.ts"
+    "content:check": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test tests/content.test.ts",
+    "mobile:build": "SOLTOPIA_TARGET=mobile next build",
+    "mobile:sync": "npm run mobile:build && cap sync",
+    "mobile:assets": "python3 tools/make_app_assets.py && capacitor-assets generate --iconBackgroundColor '#4c1d95' --iconBackgroundColorDark '#4c1d95' --splashBackgroundColor '#4c1d95' --splashBackgroundColorDark '#4c1d95'",
+    "android": "npm run mobile:sync && cap open android",
+    "ios": "npm run mobile:sync && cap open ios"
   },
   "dependencies": {
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/app": "^9.0.2",
+    "@capacitor/core": "^9.2.0",
+    "@capacitor/haptics": "^9.0.0",
+    "@capacitor/ios": "^9.2.0",
+    "@capacitor/local-notifications": "^9.0.0",
+    "@capacitor/splash-screen": "^9.0.2",
+    "@capacitor/status-bar": "^9.0.2",
     "@solana-program/memo": "^0.16.0",
     "@solana/kit": "^8.6.0",
     "@wallet-standard/app": "^1.1.1",
@@ -22,6 +35,8 @@
     "react-dom": "19.3.1"
   },
   "devDependencies": {
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^9.2.0",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^20",
     "@types/react": "^19",

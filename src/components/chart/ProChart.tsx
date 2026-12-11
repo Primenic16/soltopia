@@ -12,6 +12,7 @@ import { fmtPct, fmtPrice } from "@/lib/market/candles";
 import { bollinger, closes, ema, macd, rsi, sma, type Series } from "@/lib/market/indicators";
 import { TF_LABEL, TIMEFRAMES, type Timeframe } from "@/lib/market/timeframes";
 import { coinPage } from "@/components/play/CoinGecko";
+import { api } from "@/lib/api";
 
 type Ind = "ma" | "ema" | "bb" | "rsi" | "macd";
 const INDS: { id: Ind; label: string; need: number }[] = [
@@ -82,7 +83,7 @@ export function ProChart({ candles: qCandles, candleSize, coin, coinName, hidden
   useEffect(() => {
     if (locked) return;
     let live = true;
-    fetch(`/api/market/candles?id=${encodeURIComponent(coin)}&tf=4h`)
+    fetch(api(`/api/market/candles?id=${encodeURIComponent(coin)}&tf=4h`))
       .then((r) => (r.ok ? r.json() : null))
       .then((b) => {
         if (!live || !b) return;
@@ -100,7 +101,7 @@ export function ProChart({ candles: qCandles, candleSize, coin, coinName, hidden
     setHover(null);
     if (next === "q" || data[next]?.status === "ready" || data[next]?.status === "loading") return;
     setData((d) => ({ ...d, [next]: { status: "loading" } }));
-    fetch(`/api/market/candles?id=${encodeURIComponent(coin)}&tf=${next}`)
+    fetch(api(`/api/market/candles?id=${encodeURIComponent(coin)}&tf=${next}`))
       .then(async (r) => {
         const b = await r.json().catch(() => ({}));
         if (!r.ok || !Array.isArray(b.candles) || b.candles.length < 2) throw new Error(b?.error ?? "No data");

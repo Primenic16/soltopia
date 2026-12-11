@@ -20,6 +20,8 @@ import { PopIn } from "./Motion";
 import { ARNOLD } from "@/content/arnold";
 import { MyAvatar } from "@/components/Avatar";
 import { Highlight, Icon, NextArrow, StatTile } from "@/components/ui/kit";
+import { api } from "@/lib/api";
+import { offerRivalReminder } from "@/lib/native";
 
 type RivalData = { day: string; steps: QuestionStep[]; rivalCorrect: boolean[]; rivalScore: number; window: { from: string; to: string } };
 type Load = { status: "loading" } | { status: "error"; message: string } | { status: "ready"; data: RivalData };
@@ -38,7 +40,7 @@ export function RivalScreen({ campaign }: { campaign: CampaignIndex }) {
   const fetchRival = useCallback(async () => {
     setLoad({ status: "loading" });
     try {
-      const res = await fetch(`/api/rival?level=${level}`, { cache: "no-store" });
+      const res = await fetch(api(`/api/rival?level=${level}`), { cache: "no-store" });
       const body = await res.json();
       if (!res.ok) throw new Error(body?.error ?? "Live data unavailable");
       setLoad({ status: "ready", data: body as RivalData });
@@ -70,7 +72,10 @@ export function RivalScreen({ campaign }: { campaign: CampaignIndex }) {
                 roast={effectiveRoast(p.profile)}
                 reactor={RIVAL}
                 onExit={() => setView({ kind: "lobby" })}
-                onDone={(score) => setView({ kind: "results", score, award: progression.rival(d.day, score.correct, score.total, d.rivalScore) })}
+                onDone={(score) => {
+                  setView({ kind: "results", score, award: progression.rival(d.day, score.correct, score.total, d.rivalScore) });
+                  void offerRivalReminder(); // store app only
+                }}
               />
             </div>
           );

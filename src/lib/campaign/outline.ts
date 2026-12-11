@@ -3,7 +3,7 @@ import "server-only";
 // Read from the lesson content itself, so it stays in sync when titles change: for each mission,
 // the titles of its teaching cards in order ("Meet …" intro cards left out, repeats dropped).
 import type { CampaignIndex } from "./types";
-import { loadMission } from "./load";
+import { loadMission } from "@/lib/campaign/load";
 
 export type Outline = Record<string, string[]>;
 

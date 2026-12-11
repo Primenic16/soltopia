@@ -21,6 +21,7 @@ import { kaching, play } from "@/lib/sound";
 import { ReactBubble, type Reactor } from "./Motion";
 import { HighlightLast, NextArrow } from "@/components/ui/kit";
 import { CardArt } from "@/components/cardart/CardArt";
+import { api } from "@/lib/api";
 
 const PHASE_LABEL: Record<Phase, string> = { learn: "Learn", practise: "Practise", conquer: "Conquer" };
 
@@ -57,7 +58,7 @@ export function MissionPlayer({
     if (!s || s.kind !== "live") return;
     setLive({ status: "loading" });
     try {
-      const res = await fetch(`/api/challenge?id=${s.challenge}${s.focus ? `&focus=${encodeURIComponent(s.focus)}` : ""}`, { cache: "no-store" });
+      const res = await fetch(api(`/api/challenge?id=${s.challenge}${s.focus ? `&focus=${encodeURIComponent(s.focus)}` : ""}`), { cache: "no-store" });
       const body = await res.json();
       if (!res.ok) throw new Error(body?.error ?? "Live data unavailable");
       setState((prev) => engine.expandLive(prev, body.steps as QuestionStep[]));

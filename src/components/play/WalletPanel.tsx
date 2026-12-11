@@ -10,6 +10,7 @@ import { achievementMemo, isEarned, type WorldMastery } from "@/lib/achievements
 import { ACHIEVEMENTS } from "@/content/achievements";
 import { explorerTx } from "@/lib/solana/verify";
 import { TactileButton } from "@/components/ui";
+import { api } from "@/lib/api";
 
 const short = (a: string) => `${a.slice(0, 4)}…${a.slice(-4)}`;
 
@@ -64,7 +65,7 @@ export function WalletPanel({ p, mastery }: { p: ProgressionState; mastery: Worl
       const memo = achievementMemo(id);
       const signature = await w.recordMemo(found.wallet, found.account, memo, setBusy);
       setBusy("Verifying");
-      const res = await fetch("/api/achievement/verify", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ achievement: id, wallet: p.wallet.address, signature }) });
+      const res = await fetch(api("/api/achievement/verify"), { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ achievement: id, wallet: p.wallet.address, signature }) });
       const v = await res.json();
       progression.addProof(id, { wallet: p.wallet.address, signature, cluster: "devnet", memo, verifiedAt: v.ok ? new Date().toISOString() : null });
       if (!v.ok) setError({ text: `Sent, but not verified yet: ${v.reason}` });
@@ -81,7 +82,7 @@ export function WalletPanel({ p, mastery }: { p: ProgressionState; mastery: Worl
     const proof = p.proofs[id];
     if (!proof) return;
     setBusy("Verifying");
-    const res = await fetch("/api/achievement/verify", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ achievement: id, wallet: proof.wallet, signature: proof.signature }) });
+    const res = await fetch(api("/api/achievement/verify"), { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ achievement: id, wallet: proof.wallet, signature: proof.signature }) });
     const v = await res.json();
     if (v.ok) progression.addProof(id, { ...proof, verifiedAt: new Date().toISOString() });
     else setError({ text: v.reason });

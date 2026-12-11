@@ -30,3 +30,6 @@ next-env.d.ts
 
 # Local tool config
 .claude/
+
+# Capacitor store build (static export)
+out-mobile/

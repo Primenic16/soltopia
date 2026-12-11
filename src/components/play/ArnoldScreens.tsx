@@ -17,6 +17,7 @@ import { ARNOLD } from "@/content/arnold";
 import { ArtSlot, TactileButton } from "@/components/ui";
 import { Hud, PlayShell } from "./PlayShell";
 import { ArnoldSays, MissionPlayer } from "./MissionPlayer";
+import { api } from "@/lib/api";
 
 type Load<T> = { status: "loading" } | { status: "error"; message: string } | { status: "ready"; data: T };
 
@@ -24,7 +25,7 @@ function useLive<T>(url: string, refreshMs?: number) {
   const [load, setLoad] = useState<Load<T>>({ status: "loading" });
   const get = useCallback(async () => {
     try {
-      const res = await fetch(url, { cache: "no-store" });
+      const res = await fetch(api(url), { cache: "no-store" });
       const body = await res.json();
       if (!res.ok) throw new Error(body?.error ?? "Live data unavailable");
       setLoad({ status: "ready", data: body as T });

@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import type { Candle } from "@/lib/market/candles";
 import { ProChart } from "@/components/chart/ProChart";
+import { api } from "@/lib/api";
 
 export function ProChartDemo() {
   const [{ coin, hidden }, setQ] = useState({ coin: "solana", hidden: false });
@@ -13,7 +14,7 @@ export function ProChartDemo() {
   const [cs, setCs] = useState<Candle[] | null>(null);
   const [picked, setPicked] = useState<number | undefined>();
   useEffect(() => {
-    fetch(`/api/market/candles?id=${coin}&tf=4h`).then((r) => r.json()).then((b) => setCs((b.candles ?? []).slice(-12)));
+    fetch(api(`/api/market/candles?id=${coin}&tf=4h`)).then((r) => r.json()).then((b) => setCs((b.candles ?? []).slice(-12)));
   }, [coin]);
   return (
     <div className="play" data-theme="minimal">

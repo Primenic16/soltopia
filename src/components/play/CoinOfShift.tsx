@@ -11,6 +11,7 @@ import { ProChart } from "@/components/chart/ProChart";
 import { ArtSlot, TactileButton } from "@/components/ui";
 import { MissionPlayer, RichText } from "./MissionPlayer";
 import { SeeOnCoinGecko } from "./CoinGecko";
+import { api } from "@/lib/api";
 
 type Num = number | null;
 type CoinData = {
@@ -39,7 +40,7 @@ export function CoinOfShift({ p, onPlaying }: { p: ProgressionState; onPlaying: 
   async function fetchCoin() {
     setLoad({ status: "loading" });
     try {
-      const res = await fetch("/api/desk/coin", { cache: "no-store" });
+      const res = await fetch(api("/api/desk/coin"), { cache: "no-store" });
       const body = await res.json();
       if (!res.ok) throw new Error(body?.error ?? "No signal");
       setLoad({ status: "ready", data: body as CoinData });

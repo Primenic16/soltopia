@@ -2,6 +2,7 @@
 // Game sounds. Free CC0 files from Kenney (Interface Sounds + Music Jingles), in public/sfx
 // with their licence files. Web Audio, no library: files load on the first tap (browsers
 // block sound before that), and the player can mute; the choice is kept on this device.
+import { haptic } from "@/lib/native";
 
 export const SFX = {
   tap: { file: "/sfx/tap.mp3", gain: 0.35 }, // any button
@@ -96,6 +97,7 @@ export function kaching() {
 }
 
 export function play(name: SfxName) {
+  haptic(name); // store app only; a no-op on the web
   if (isMuted() || !ctx) return;
   const buf = buffers.get(name);
   if (!buf) return;
