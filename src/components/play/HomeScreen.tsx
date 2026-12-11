@@ -111,6 +111,7 @@ function Home({ p, campaign }: { p: ProgressionState; campaign: CampaignIndex })
         </div>
       </section>
 
+      <QuestCard p={p} day={day} />
       <RivalCard p={p} />
     </div>
   );
@@ -171,6 +172,25 @@ function WorldTile({ w }: { w: WorldCard }) {
         <Bar value={w.total ? w.done / w.total : 0} label={`${w.world.title}: ${w.done} of ${w.total}`} />
       )}
     </ActivityCard>
+  );
+}
+
+/** Daily Quest: 8–10 mixed questions from everything learned so far. */
+function QuestCard({ p, day }: { p: ProgressionState; day: string }) {
+  const done = p.quests?.[day];
+  const learned = Object.keys(p.missions).length;
+  return (
+    <Card href="/play/quest" className="home__quest" label="Daily Quest">
+      <div className="home__rival-row">
+        <span className="home__quest-icon" aria-hidden>{Icon.target}</span>
+        <div className="home__rival-text">
+          <p className="sx-eyebrow">Daily Quest</p>
+          <h2 className="sx-title">{done ? `Done: ${done.correct} of ${done.total} right` : learned ? "Today's mixed questions" : "Unlocks after Mission 1.1"}</h2>
+          <p className="sx-sub">{done ? "A new mix comes tomorrow." : learned ? `8–10 random questions from the ${learned} mission${learned === 1 ? "" : "s"} you've cleared.` : "Random questions from everything you've learned."}</p>
+        </div>
+        <GoButton size="sm" tone="mint" />
+      </div>
+    </Card>
   );
 }
 

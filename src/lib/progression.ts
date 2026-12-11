@@ -66,6 +66,8 @@ export type ProgressionState = {
   /** XP earned on `today.day`, for the daily goal */
   today: { day: string | null; xp: number };
   missions: Record<string, MissionRecord>;
+  /** Daily Quest results by local day (optional: older saves have none). */
+  quests?: Record<string, QuestRecord>;
   ledger: Ledger;
   /** Daily Rival results by rival day (UTC date YYYY-MM-DD: the same puzzle for everyone) */
   rival: Record<string, RivalRecord>;
@@ -102,6 +104,8 @@ export const REWARDS = {
   replayXp: 5,
   rivalPlayXp: 15,
   rivalWinXp: 25,
+  questPerRightXp: 3,
+  questDoneXp: 10,
 } as const;
 
 export function emptyProgression(): ProgressionState {
@@ -236,6 +240,20 @@ export function applyRivalResult(prev: ProgressionState, rivalDay: string, today
   };
 }
 
+export type QuestRecord = { correct: number; total: number; at: string };
+
+/** Records the Daily Quest. The first finished run of a day pays XP once; replays are practice. */
+export function applyQuestResult(prev: ProgressionState, today: string, correct: number, total: number, now: Date): { state: ProgressionState; award: { counted: boolean; xp: number; lines: { label: string; xp: number }[] } } {
+  if (prev.quests?.[today]) return { state: prev, award: { counted: false, xp: 0, lines: [] } };
+  const lines = [
+    { label: "Daily Quest done", xp: REWARDS.questDoneXp },
+    { label: `${correct} right answer${correct === 1 ? "" : "s"}`, xp: correct * REWARDS.questPerRightXp },
+  ];
+  const xp = lines.reduce((a, l) => a + l.xp, 0);
+  const state = touchDay(prev, today, xp);
+  return { state: { ...state, quests: { ...(prev.quests ?? {}), [today]: { correct, total, at: now.toISOString() } } }, award: { counted: true, xp, lines } };
+}
+
 export function rivalTally(s: ProgressionState) {
   const r = Object.values(s.rival);
   return { played: r.length, wins: r.filter((x) => x.outcome === "win").length, losses: r.filter((x) => x.outcome === "loss").length, draws: r.filter((x) => x.outcome === "draw").length };
@@ -266,6 +284,7 @@ export function migrate(raw: unknown): ProgressionState {
     missions: r.missions ?? {},
     ledger: { ...base.ledger, ...(r.ledger ?? {}) },
     rival: r.rival ?? {},
+    ...(r.quests && typeof r.quests === "object" ? { quests: r.quests } : {}),
     wallet: r.wallet ?? null,
     proofs: r.proofs ?? {},
     placement: r.placement ?? {},

@@ -1190,3 +1190,19 @@ html:has(.play), body:has(.play) { background: #f6f3fc; }
 .card__islander figcaption { font-weight: 800; font-size: 0.9rem; padding-bottom: 8px; }
 .cast-link { display: inline-flex; align-items: center; gap: 6px; font-weight: 800; color: #6a3fd6; text-decoration: none; font-size: 0.9rem; }
 .cast__open { display: block; text-align: center; margin: 12px 0; }
+
+/* Daily Quest */
+.quest { padding: 8px 16px 110px; max-width: 560px; margin: 0 auto; display: grid; gap: 14px; }
+.quest__hero { display: grid; grid-template-columns: 96px 1fr; gap: 10px; align-items: end; }
+.quest__sollie { width: 96px; height: 120px; }
+.quest__sollie img { width: 100%; height: 100%; object-fit: contain; object-position: bottom; }
+.quest__bubble { margin: 0; background: #fff; border-radius: 20px 20px 20px 6px; padding: 12px 14px; box-shadow: 0 6px 18px -10px rgb(31 22 54 / 0.35); }
+.quest__worlds { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.quest__worlds li { padding: 5px 12px; border-radius: 999px; background: #efe8ff; color: #6a3fd6; font-weight: 800; font-size: 0.82rem; }
+.quest__stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.quest__note { margin: 0; color: var(--ink-soft, #6b6585); }
+.quest__cta { text-align: center; }
+.home__quest-icon { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 18px; background: #d9fbe9; color: #0f8f5a; flex: none; }
+.home__quest-icon svg { width: 28px; height: 28px; }
+.cast__you { align-items: start; }
+.cast__you-fig { position: sticky; top: 90px; }

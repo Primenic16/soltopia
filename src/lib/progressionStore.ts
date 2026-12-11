@@ -5,7 +5,7 @@ import { useSyncExternalStore } from "react";
 import {
   applyMissionResult,
   applyPlacement,
-  applyRivalResult,
+  applyRivalResult, applyQuestResult,
   emptyProgression,
   migrate,
   type ChainProof,
@@ -81,6 +81,13 @@ export const progression = {
   rival(rivalDay: string, score: number, total: number, rivalScore: number) {
     loaded = false;
     const { state, award } = applyRivalResult(load(), rivalDay, localDay(), score, total, rivalScore, new Date());
+    save(state);
+    return award;
+  },
+  /** Records today's Daily Quest; only the first finished run of a day pays XP. */
+  quest(correct: number, total: number) {
+    loaded = false;
+    const { state, award } = applyQuestResult(load(), localDay(), correct, total, new Date());
     save(state);
     return award;
   },
