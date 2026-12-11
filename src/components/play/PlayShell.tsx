@@ -1,6 +1,7 @@
 "use client";
 // Shared frame for every /play screen: waits for saved progress to load,
 // runs onboarding once, and draws the HUD. Works for any campaign size.
+import { readTopia } from "@/lib/topia";
 import Link from "next/link";
 import { useEffect, useState, type ReactNode } from "react";
 import { DAILY_GOAL_XP, liveStreak, xpToday, type DailyGoal, type ProgressionState, type RoastLevel } from "@/lib/progression";
@@ -83,15 +84,11 @@ export function DailyMeter({ p }: { p: ProgressionState }) {
         <svg viewBox="0 0 36 36" className="ui-daily__ring" aria-hidden>
           <circle cx="18" cy="18" r="15" />
           <circle cx="18" cy="18" r="15" strokeDasharray={`${pct * 94.2} 94.2`} className="is-fill" />
+          {got >= goal && <path d="M11 18.5l4.5 4.5 9.5-10" className="is-check" />}
         </svg>
       }
-      value={
-        <>
-          {got}
-          <small>/{goal}</small>
-        </>
-      }
-      label="XP today"
+      value={got >= goal ? "Done" : <>{got}<small>/{goal}</small></>}
+      label="Daily goal"
     />
   );
 }
@@ -103,7 +100,6 @@ function HudItem({ icon, value, label, title, className = "" }: { icon: ReactNod
       <span className="hud__icon">{icon}</span>
       <span className="hud__text">
         <b>{value}</b>
-        <small>{label}</small>
       </span>
     </span>
   );
@@ -115,9 +111,9 @@ function HudItem({ icon, value, label, title, className = "" }: { icon: ReactNod
  * Every number is from the save. Back button sits outside the bar when there is one.
  */
 export function Hud({ p, campaign, back }: { p: ProgressionState; campaign: CampaignIndex; back?: { href: string; label: string } }) {
-  const total = campaign.worlds.reduce((n, w) => n + w.missions.length + (w.mastery ? 1 : 0), 0);
+  void campaign; // kept in the props: Atlas fragments now live on the Sollie screen
   const streak = liveStreak(p, today());
-  const found = p.ledger.fragments.length;
+  const topia = readTopia(p.topia).balance;
   return (
     <header className={`hud hud--bar${back ? " has-back" : ""}`}>
       {back && (
@@ -130,9 +126,12 @@ export function Hud({ p, campaign, back }: { p: ProgressionState; campaign: Camp
       )}
       <div className="hud__bar">
         <DailyMeter p={p} />
-        <HudItem icon={Icon.bolt} value={p.xp} label="XP" title={`${p.xp} XP in total`} />
-        <HudItem icon={Icon.flame} value={streak} label={streak === 1 ? "day" : "days"} title={`${streak} day streak`} />
-        <HudItem icon={Icon.target} value={<>{found}<small>/{total}</small></>} label="Atlas" title={`Atlas fragments: ${found} of ${total} found`} />
+        <HudItem className="hud__streak" icon={Icon.flame} value={streak} label="Streak" title={`${streak} day streak`} />
+        <HudItem className="hud__xp" icon={Icon.bolt} value={p.xp.toLocaleString("en-US")} label="XP" title={`${p.xp} XP in total`} />
+        <Link href="/play/shop" className="hud__item hud__topia" aria-label={`${topia} $TOPIA: open the Topia shop`} title={`${topia} $TOPIA`}>
+          <span className="hud__icon"><span className="topia-coin" aria-hidden /></span>
+          <span className="hud__text"><b>{topia.toLocaleString("en-US")}</b></span>
+        </Link>
         <Link href="/play/sollie" className="hud__me" aria-label="My Sollie">
           <MyAvatar size={38} />
         </Link>

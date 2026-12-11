@@ -1368,3 +1368,20 @@ html:has(.play), body:has(.play) { background: #f6f3fc; }
 .topia-line__chest img { width: 56px; height: 48px; object-fit: contain; }
 .topia-line__chest a { font-weight: 800; color: #6a3fd6; }
 .home__topia-coin { width: 56px; height: 56px; flex: none; }
+
+/* Top bar v2 (owner: "so cramped"): icon + number chips, no tiny labels. Labels stay as aria/title. */
+.hud__bar { gap: 6px; padding: 6px; justify-content: space-between; }
+.hud__item { gap: 6px; padding: 7px 11px 7px 8px; border-radius: 999px; background: #f5f2fb; text-decoration: none; flex: 0 1 auto; }
+.hud__daily { background: #ece6fb; }
+.hud__daily.is-met { background: #dcf7ea; }
+.hud__streak { background: #fff0e3; }
+.hud__xp { background: #f1eefe; }
+.hud__topia { background: #fff6cf; }
+.hud__topia:hover { background: #ffef9e; }
+.hud__icon, .hud__icon svg, .hud__icon .ui-daily__ring { width: 20px; height: 20px; }
+.hud__icon .topia-coin { width: 19px; height: 19px; }
+.hud__icon .ui-daily__ring .is-check { fill: none; stroke: #0fbf76; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; transform: rotate(90deg); transform-origin: 18px 18px; }
+.hud__text b { font-size: 0.98rem; letter-spacing: 0.01em; }
+.hud__daily.is-met .hud__text b { color: #0b8f58; }
+.hud__me { margin-left: 2px; }
+@media (max-width: 380px) { .hud__item { padding: 6px 8px 6px 6px; gap: 4px; } .hud__text b { font-size: 0.9rem; } }
