@@ -102,7 +102,7 @@ SOLTOPIA_TARGET=mobile NEXT_PUBLIC_API_BASE=http://localhost:3130 npx next build
 
 1. **Host the API on Cloudflare.** Create a free Cloudflare account (no card needed) and run `npx wrangler login` once. Claude can then set the key as a secret, deploy and test it, but only after your OK. Never commit the key. Then build the app with `NEXT_PUBLIC_API_BASE` set to the Worker's https address.
 2. **Confirm the app id:** `app.soltopia.game` in `capacitor.config.ts`. **It can never change after the first upload to either store.** Change it now if you want something else (it has to be a domain-style id you're happy to own).
-3. **Privacy policy URL** (both stores require one). **Live: https://soltopia.machineprime.workers.dev/privacy** (`src/app/privacy/page.tsx`). It still needs your contact email: replace `CONTACT` in that file, then redeploy. Keep the page true to the code. The original notes follow: It should say: progress is stored on the device; no account; no personal data collected; market data comes from CoinGecko through our server; an optional Solana wallet is used only to sign achievement proofs; there is no real money. It can be a page on the hosted site, e.g. `/privacy`.
+3. **Privacy policy URL** (both stores require one). **Live: https://soltopia.machineprime.workers.dev/privacy** (`src/app/privacy/page.tsx`). Contact: primeforgedevs@gmail.com (`CONTACT` in that file). Use the same address on the store listings. Keep the page true to the code. The original notes follow: It should say: progress is stored on the device; no account; no personal data collected; market data comes from CoinGecko through our server; an optional Solana wallet is used only to sign achievement proofs; there is no real money. It can be a page on the hosted site, e.g. `/privacy`.
 
 ### Google Play (first)
 
@@ -143,5 +143,5 @@ Use this in the store descriptions and the review notes. The app has no single A
   - The key is a Worker secret. KV namespace `soltopia-cache` holds the cache.
 - The Android app now calls the live API by default (`npm run mobile:build`), and the emulator shows live CoinGecko prices from it over the internet.
 - To redeploy after changes: `npm run cf:build && npm run cf:deploy`. The key stays set.
-- The privacy policy is live at `/privacy`. It's waiting for the owner's contact email.
+- The privacy policy is live at `/privacy`, with primeforgedevs@gmail.com as the contact.
 - Not done: signing, store accounts and the listing screenshots. All of these need your OK or your accounts.

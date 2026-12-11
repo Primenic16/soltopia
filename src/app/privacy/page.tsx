@@ -10,8 +10,8 @@ export const metadata: Metadata = {
 };
 
 const UPDATED = "11 December 2026";
-// Owner to confirm: the contact address shown here and on the store listings.
-const CONTACT = "the developer email on Soltopia's Google Play or App Store page";
+// Contact for privacy questions (owner, 2026-12-11). Use the same address on the store listings.
+const CONTACT = "primeforgedevs@gmail.com";
 
 export default function PrivacyPage() {
   return (
@@ -89,7 +89,7 @@ export default function PrivacyPage() {
 
         <h2>Changes and contact</h2>
         <p>
-          If this policy changes, we will update this page and its date. For questions, contact us at {CONTACT}.
+          If this policy changes, we will update this page and its date. For questions, contact us at <a href={`mailto:${CONTACT}`}>{CONTACT}</a>.
         </p>
 
         <p className="privacy__back">
