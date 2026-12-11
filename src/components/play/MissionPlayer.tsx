@@ -157,16 +157,56 @@ export function TvScreen({ tv }: { tv: CardTv }) {
   );
 }
 
+/** **words** in bold. */
+const boldInline = (t: string): ReactNode[] =>
+  t.split(/(\*\*[^*]+\*\*)/g).map((part, i) => (part.startsWith("**") && part.endsWith("**") && part.length > 4 ? <b key={i}>{part.slice(2, -2)}</b> : <Fragment key={i}>{part}</Fragment>));
+
+/** Bold terms, and anything in quotes in italics: whenever anyone speaks, it reads as speech. */
+const speechInline = (t: string): ReactNode[] =>
+  t.split(/("[^"\n]+"|“[^”\n]+”)/g).map((part, i) => (/^["“]/.test(part) && part.length > 2 ? <em key={i} className="say-inline">{boldInline(part)}</em> : <Fragment key={i}>{boldInline(part)}</Fragment>));
+
+// "Sollie: \"...\"", "Sollie leans in: \"...\"", "Your friend says: \"...\"", "Lea's friend says: ..."
+const SPEECH = /(?<=^|\n|[.!?…]["”]?\s)((?:Your friend|[A-Z][a-z]+(?:['’]s friend)?)(?: [a-z][^:."“\n]{0,40})?):\s*("[^"\n]+"|“[^”\n]+”)/g;
+const NOT_SPEAKERS = new Set(["Not", "Why", "Tip", "Note", "Answer", "Example", "Rule", "Remember"]);
+
+/** Splits a paragraph into plain parts and speech parts (who + the quoted line). */
+export function splitSpeech(text: string): { who?: string; text: string }[] {
+  const out: { who?: string; text: string }[] = [];
+  let at = 0;
+  for (const m of text.matchAll(SPEECH)) {
+    if (NOT_SPEAKERS.has(m[1].split(" ")[0])) continue;
+    const before = text.slice(at, m.index).trim();
+    if (before) out.push({ text: before });
+    out.push({ who: m[1], text: m[2] });
+    at = m.index! + m[0].length;
+  }
+  const rest = text.slice(at).trim();
+  if (rest || !out.length) out.push({ text: rest || text });
+  return out;
+}
+
 /** Card text: lines starting "- " become bullets ("- Term: rest" bolds the term); **words** are bold. */
 export function RichText({ text, className, inlineOnly }: { text: string; className?: string; inlineOnly?: boolean }) {
-  const inline = (t: string): ReactNode[] => t.split(/(\*\*[^*]+\*\*)/g).map((part, i) => (part.startsWith("**") && part.endsWith("**") && part.length > 4 ? <b key={i}>{part.slice(2, -2)}</b> : <Fragment key={i}>{part}</Fragment>));
+  const inline = speechInline;
   // Inside a sentence (e.g. after "Why it matters:"), plain text stays inline so no <p> nests in a <p>.
   if (inlineOnly && !text.split("\n").some((l) => l.startsWith("- "))) return <>{inline(text)}</>;
   const blocks: ReactNode[] = [];
   let bullets: string[] = [];
   let para: string[] = [];
   const flushPara = () => {
-    if (para.length) blocks.push(<p key={blocks.length} className={className}>{inline(para.join("\n"))}</p>);
+    // Speech ("Sollie: \"...\"") gets its own spaced line in italics (owner, 2026-12-11).
+    if (para.length)
+      for (const part of splitSpeech(para.join("\n")))
+        blocks.push(
+          part.who !== undefined ? (
+            <p key={blocks.length} className="card__say">
+              <span className="card__say-who">{part.who}</span>
+              <em>{boldInline(part.text)}</em>
+            </p>
+          ) : (
+            <p key={blocks.length} className={className}>{inline(part.text)}</p>
+          ),
+        );
     para = [];
   };
   const flushBullets = () => {

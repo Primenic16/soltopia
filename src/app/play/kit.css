@@ -1400,3 +1400,23 @@ html:has(.play), body:has(.play) { background: #f6f3fc; }
 .card__islander figcaption span { font-size: 0.85rem; color: var(--c-ink-soft, #6b6386); line-height: 1.3; }
 /* What the mentor says is centred in the bubble (owner, 2026-12-11). */
 .mentor .arnold__bubble { text-align: center; }
+
+/* Speech and spacing on cards (owner, 2026-12-11): whenever anyone speaks it's in italics,
+   a quoted line gets its own spaced block, bold stays for key terms, and blocks breathe evenly. */
+.lesson-card .card__text, .lesson-card .card__bullets, .lesson-card .card__say { margin: 0; }
+.lesson-card .card__text + .card__text,
+.lesson-card .card__text + .card__bullets,
+.lesson-card .card__bullets + .card__text,
+.lesson-card .card__bullets + .card__say,
+.lesson-card .card__say + .card__bullets { margin-top: 0.75em; }
+.lesson-card .card__text + .card__say,
+.lesson-card .card__say + .card__text,
+.lesson-card .card__say + .card__say { margin-top: 0.9em; }
+.card__say { display: grid; gap: 3px; padding: 10px 14px; border-left: 4px solid #c9b6ff; border-radius: 4px 16px 16px 4px; background: #f7f3ff; font-size: 1.05rem; line-height: 1.5; color: var(--c-ink, #2a1a40); }
+.card__say-who { font-size: 0.74rem; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase; color: #6a3fd6; }
+.card__say em { font-style: italic; }
+.card__say b, .say-inline b { font-style: normal; font-weight: 900; }
+.say-inline { font-style: italic; }
+/* Speech bubbles (Sollie, Arnold, mentors): the words in italics, the name tag stays upright. */
+.arnold__bubble { font-style: italic; }
+.arnold__bubble > b:first-child { font-style: normal; margin-bottom: 2px; }
