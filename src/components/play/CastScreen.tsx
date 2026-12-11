@@ -11,9 +11,11 @@ import { ArtSlot } from "@/components/ui";
 import { PlayerFigure } from "@/components/PlayerFigure";
 import { Hud, PlayShell } from "./PlayShell";
 
-function Person({ art, name, about, tag }: { art: string; name: string; about: string; tag?: string }) {
+/** Mirror every second card so the cast doesn't all face one way (owner, 2026-12-11).
+ *  "never" for art that can't be mirrored (Arnold's rising chart, Dario's watch on his left wrist). */
+function Person({ art, name, about, tag, flip }: { art: string; name: string; about: string; tag?: string; flip?: boolean | "never" }) {
   return (
-    <li className="cast__card">
+    <li className={`cast__card${flip === true ? " is-flipped" : ""}${flip === "never" ? " no-flip" : ""}`}>
       <div className="cast__pic">
         <ArtSlot id={art} decorative />
       </div>
@@ -74,7 +76,7 @@ export function CastScreen({ campaign }: { campaign: CampaignIndex }) {
               <h2 className="cast__h">Your guides</h2>
               <ul className="cast__grid">
                 <Person art="sollie.idle" name="Sollie" about="The dodo who teaches crypto. Dodos can't fly, so he climbs." tag="Guide" />
-                <Person art={ARNOLD.art} name={ARNOLD.name} about="The gecko who reads real market data with you. Never guesses a number." tag="Market data" />
+                <Person flip="never" art={ARNOLD.art} name={ARNOLD.name} about="The gecko who reads real market data with you. Never guesses a number." tag="Market data" />
               </ul>
 
               <h2 className="cast__h">The mentors</h2>
@@ -86,8 +88,8 @@ export function CastScreen({ campaign }: { campaign: CampaignIndex }) {
 
               <h2 className="cast__h">Your rivals</h2>
               <ul className="cast__grid">
-                <Person art="flat.nathalie.full" name="Nathalie" about="Daily Rival. Same questions as you, every day." tag="Rival" />
-                <Person art="flat.dario.full" name="Dario" about="Daily Rival. He thinks he reads charts better than you." tag="Rival" />
+                <Person flip art="flat.nathalie.full" name="Nathalie" about="Daily Rival. Same questions as you, every day." tag="Rival" />
+                <Person flip="never" art="flat.dario.full" name="Dario" about="Daily Rival. He thinks he reads charts better than you." tag="Rival" />
               </ul>
 
               <h2 className="cast__h">Islanders</h2>

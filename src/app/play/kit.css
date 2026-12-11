@@ -1435,3 +1435,35 @@ html:has(.play), body:has(.play) { background: #f6f3fc; }
 /* The $TOPIA coin is the wave coin from the official logo (logo 67), cut from the 4K source
    (owner, 2026-12-11). Replaces the plain gold gradient everywhere .topia-coin is used. */
 .topia-coin { background: url("/brand/topia-coin.webp") center / contain no-repeat; border-radius: 0; box-shadow: none; }
+
+/* Solid 2D icons (flame, bolt): never outlined, whatever the container does. */
+svg.icon-solid path { stroke: none !important; }
+/* The player's built character as a round avatar: the full figure, zoomed onto the head. */
+.avatar.player-face { position: relative; display: block; flex: none; border-radius: 50%; overflow: hidden; background: linear-gradient(#efe7ff, #dff6ee); }
+.player-face__fig { position: absolute; left: 50%; top: 4%; width: 205%; transform: translateX(-50%); }
+
+/* Character creator, phones (owner: "pay attention to spacing"): the figure on its own stage on top,
+   then the options full width so chips wrap in rows instead of one per line. */
+@media (max-width: 699px) {
+  .cast__you { grid-template-columns: 1fr; gap: 18px; padding: 18px; }
+  .cast__you-fig { justify-self: center; width: auto; height: 300px; max-width: 100%; padding: 10px 40px 0; box-sizing: content-box; border-radius: 22px; }
+  .cast__you-pick { display: grid; }
+}
+.cast__you-pick h2 { margin-bottom: 4px; }
+.cast__hint { margin: 0 0 14px; }
+.cast__label { margin: 18px 0 8px; }
+.cast__seg, .cast__chips { gap: 8px; }
+.cast__seg button, .cast__chips button { padding: 9px 15px; font-size: 0.88rem; }
+.cast__h { margin: 34px 0 12px; }
+.cast__grid { gap: 14px; }
+.cast__card { padding: 12px 12px 16px; }
+.cast__card h3 { margin: 10px 0 4px; }
+.cast__tag { margin-top: 10px; }
+/* Round avatar: a little less zoom so the top of the hair shows. */
+.player-face__fig { top: 6%; width: 185%; }
+.play .cast .territory__title { margin: 2px 0 18px; }
+.play .cast h2.cast__h { margin: 34px 0 14px; }
+/* Cast: every second card is mirrored so people face both ways; per-card overrides win. */
+.cast__grid > .cast__card:nth-child(even):not(.no-flip) .cast__pic .ui-art,
+.cast__grid > .cast__card.is-flipped .cast__pic .ui-art { transform: scaleX(-1); }
+.cast__grid > .cast__card.no-flip .cast__pic .ui-art { transform: none; }

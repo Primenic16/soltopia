@@ -12,15 +12,18 @@ export const Icon = {
       <path d="M5 12h13M13 6l6 6-6 6" />
     </svg>
   ),
+  // Flame and bolt: flat 2D, filled, no ink outline (owner, 2026-12-11).
   flame: (
-    <svg viewBox="0 0 24 24" aria-hidden>
-      <path d="M12 2.5c1 3.4 5.5 5.6 5.5 11a5.5 5.5 0 0 1-11 0c0-2.6 1.3-4.2 2.6-5.4.2 1.9 1 3 2.1 3.4C10.5 8.8 11 5.6 12 2.5z" fill="#ff8a3d" stroke={INK} strokeWidth="2" strokeLinejoin="round" />
-      <path d="M12 12.5c.8 1.5 2.4 2.3 2.4 4a2.4 2.4 0 0 1-4.8 0c0-1.3.9-2.5 2.4-4z" fill="#ffd23f" stroke={INK} strokeWidth="1.6" strokeLinejoin="round" />
+    <svg viewBox="0 0 24 24" className="icon-solid" aria-hidden>
+      <path d="M12 1.8c1.2 3.6 6.6 6 6.6 12.2a6.6 6.6 0 0 1-13.2 0c0-3 1.5-4.9 3-6.3.3 2.1 1.2 3.4 2.4 3.9C10.3 8.3 10.8 5.1 12 1.8z" fill="#ff5a36" />
+      <path d="M12.2 7.6c.9 2.6 4.6 4.3 4.6 8.1a4.8 4.8 0 0 1-9.6 0c0-2 1-3.3 2.1-4.2.3 1.3.9 2.1 1.7 2.4-.3-2.3.1-4.4 1.2-6.3z" fill="#ff9a1f" />
+      <path d="M12 12.6c.7 1.5 2.5 2.3 2.5 4.2a2.5 2.5 0 0 1-5 0c0-1.4.9-2.7 2.5-4.2z" fill="#ffd84a" />
     </svg>
   ),
   bolt: (
-    <svg viewBox="0 0 24 24" aria-hidden>
-      <path d="M13.5 2 4.5 13.5h6.2L9.8 22l9.7-12.2h-6.4z" fill="#fff" stroke={INK} strokeWidth="2" strokeLinejoin="round" />
+    <svg viewBox="0 0 24 24" className="icon-solid" aria-hidden>
+      <path d="M13.8 1.5 4 13.8h6.6L9.5 22.5 20 9.6h-6.8z" fill="#ffb81c" />
+      <path d="M13.8 1.5 4 13.8h6.6l3.2-4.2z" fill="#ffe066" />
     </svg>
   ),
   lock: (
