@@ -1,4 +1,4 @@
-# Soltopia islanders (DRAFT, waiting for the owner's OK)
+# Soltopia islanders (APPROVED by the owner, 2026-12-11: "Approve all")
 
 These are the people Sollie and the player help in the story missions. They are not mentors: each one brings a problem that opens a mission, and their thank-you closes it.
 
@@ -99,28 +99,13 @@ These are the people Sollie and the player help in the story missions. They are 
 - **In the game:** they could appear on a video-call frame or on postcards, since they live overseas.
 - **Name:** unnamed in the text on purpose. Owner to name them, or keep them as "the buyer".
 
-## Sollie shop outfits (DRAFT, bought with in-game $TOPIA)
+## Sollie shop outfits: DROPPED
 
-Sollie stays on model in every one: blue fluffy feathers, pink-to-purple crest, yellow beak with a plum tip, round purple glasses, no teeth. Each outfit only adds or swaps clothes on top of him.
-
-| # | Outfit | Fits |
-|---|---|---|
-| 1 | Harbour captain: navy captain's hat, striped sailor top | Ali's harbour |
-| 2 | Baker: tall white toque, flour-dusted apron | Kemi's bakery |
-| 3 | Chess king: small gold crown, purple velvet cape | Paul |
-| 4 | Space explorer: bubble helmet, white suit | "to the moon" joke |
-| 5 | Atlas explorer: pith helmet, satchel with a rolled map | The Lost Atlas |
-| 6 | Lifeguard: red visor, red float ring | Bernie's beach |
-| 7 | Cosy coder: oversized hoodie, big headphones | Ravi's lookout |
-| 8 | Gala night: black tux jacket, bow tie, small top hat | the rival's secret door |
-
-Prices, rarity and how the shop unlocks them are game-design choices, so they're left to the UI and lesson sessions. $TOPIA is in-game points only, with no real value.
+Owner, 2026-12-11: Sollie is the guide. Shop items go on the player character instead (see `docs/characters/PLAYER_CREATOR.md`). The drafts are archived in `art/characters_2d/archive/sollie_shop_dropped/`.
 
 ## Files
 
 | What | Where |
 |---|---|
 | Draft sheets, as generated | `art/characters_2d/islanders/drafts/` (`islanders_board_v1.jpg` = all seven, `islanders_with_cast_v1.jpg` = full bodies under the cast) |
-| Shop outfit draft | `art/characters_2d/sollie_shop/drafts/sollie_outfits_v1.png`, next to locked Sollie in `sollie_outfits_vs_locked_v1.jpg` |
 | Approved cut-outs | `art/characters_2d/islanders/<name>.png` and `islanders/moods/<name>_<mood>.png` (2048 px, same pipeline as the cast) |
-| Approved shop outfits | `art/characters_2d/sollie_shop/<item>.png` |
