@@ -819,7 +819,11 @@ button.bars__row:active { transform: translateY(2px); box-shadow: 0 1px 0 #e3d9f
   background-color: #b8a2ff;
   border-bottom: 3px solid var(--ink-line);
 }
-.stage__scene { position: absolute; inset: -8px; z-index: 0; background-size: auto calc(100% + 16px); background-repeat: no-repeat; filter: blur(1.1px) saturate(0.92); }
+.stage__scene { position: absolute; inset: -8px; z-index: 0; overflow: hidden; filter: blur(1.1px) saturate(0.92); }
+/* The scene plate: full height, 3:2, placed like background-position on the stage's focus. */
+.stage__plate { position: absolute; height: 100%; aspect-ratio: 3 / 2; }
+.stage__plate img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.stage__plate .stage__broken { inset: auto; }
 /* Atmospheric perspective: the farther away (higher up in the scene, toward the horizon),
    the lighter and hazier; the front boards where the mentor stands stay clear. */
 .stage__scene::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(246, 240, 255, 0.42) 0%, rgba(246, 240, 255, 0.36) 30%, rgba(250, 245, 255, 0.26) 46%, rgba(255, 250, 240, 0.12) 62%, rgba(255, 250, 240, 0.03) 78%, transparent 88%); }

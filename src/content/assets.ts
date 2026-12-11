@@ -17,7 +17,7 @@ const slot = (id: string, what: string, ratio: number, file?: string): AssetSlot
 export const ASSETS: Record<string, AssetSlot> = Object.fromEntries(
   [
     // Brand and character (existing approved Sollie art is reused until the new set lands)
-    slot("brand.logo", "Soltopia logo (logo 35, locked 2026-12-11)", 1200 / 731, "/brand/logo.webp"),
+    slot("brand.logo", "Soltopia official logo (logo 67: coin sun and gold wave coins, locked 2026-12-11)", 1200 / 751, "/brand/logo.webp"),
     // Whole head centred in a square, for round frames (owner 2026-12-11: "always center the whole face inside a circle").
     slot("sollie.face", "Sollie, face for round frames", 1, "/art/flat/sollie/avatar.webp"),
     slot("sollie.idle", "Sollie, flat 2D (locked 2026-12-10)", 924 / 1440, "/art/flat/sollie/idle.webp"),
