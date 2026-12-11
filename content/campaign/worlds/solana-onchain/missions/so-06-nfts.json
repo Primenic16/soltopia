@@ -193,7 +193,7 @@
     {
       "kind": "card",
       "id": "recap",
-      "phase": "conquer",
+      "phase": "practise",
       "title": "Recap: what you now know",
       "body": "- An NFT is a one-of-a-kind token; every SOL is the same.\n- You own the token, usually not the stored picture or its copyright.\n- Check the verified collection or creator address; an NFT is worth only what buyers pay.\nNext: a free token lands in your wallet, and Ravi shows you how to tell a real airdrop from a trap."
     },

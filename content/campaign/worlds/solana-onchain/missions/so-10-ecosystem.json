@@ -168,7 +168,7 @@
     {
       "kind": "card",
       "id": "recap",
-      "phase": "conquer",
+      "phase": "practise",
       "title": "Recap: what you now know",
       "body": "- Wallets like Phantom and Solflare are the front door; every app asks your approval.\n- DEXs and aggregators like Jupiter swap, lending apps lend, and stablecoins act as DeFi's dollars.\n- Category sizes show where value sits today; check every app before connecting.\nSollie looks back with you over the whole island he walked you round: Ellie's coins, Bernie's sharks, Ali's stall, Kim's charts, Paul's rules and Ravi's chain. Next: Ravi sets your final test, the last step of the journey."
     },

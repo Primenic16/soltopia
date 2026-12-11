@@ -339,7 +339,7 @@
     {
       "kind": "card",
       "id": "recap",
-      "phase": "conquer",
+      "phase": "practise",
       "title": "Recap: what you now know",
       "body": "- Higher highs and higher lows = uptrend; lower highs and lower lows = downtrend; mixed swings = unclear.\n- The first lower low shows a change in the past, not a forecast.\n- The real-data check: 5% or more up or down, with the line heading that way, is a trend; within 2% is sideways.\nNext: Kim draws you one calm line through the zigzags: the moving average."
     },

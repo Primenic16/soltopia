@@ -222,7 +222,7 @@
     {
       "kind": "card",
       "id": "recap",
-      "phase": "conquer",
+      "phase": "practise",
       "title": "Recap: what you now know",
       "body": "- Bitcoin launched in 2009, created by Satoshi Nakamoto, and miners keep it secure.\n- Its max supply is 21 million; the halving slows down new coins.\n- Circulating supply is what's out now. 1 bitcoin = 100 million satoshis.\nNext: Ellie dreams of an art shop that runs itself, and you meet Ethereum."
     },

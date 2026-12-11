@@ -180,7 +180,7 @@
     {
       "kind": "card",
       "id": "recap",
-      "phase": "conquer",
+      "phase": "practise",
       "title": "Recap: what you now know",
       "body": "- RSI scores recent gains against losses from 0 to 100, usually over 14 periods.\n- Above 70 'overbought', below 30 'oversold': labels for the past, and they can last in strong trends.\n- Today's real-data check reviews the trend rule: 5% or more up or down, with the line heading that way, is a trend; within 2% is sideways.\nNext: Kim shows you bands around an average that measure how wildly price swings."
     },

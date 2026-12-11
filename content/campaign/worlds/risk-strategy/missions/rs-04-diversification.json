@@ -232,7 +232,7 @@
     {
       "kind": "card",
       "id": "recap",
-      "phase": "conquer",
+      "phase": "practise",
       "title": "Recap: what you now know",
       "body": "- Diversification spreads a portfolio so one bad result can't sink everything, but only across things with low correlation.\n- Most altcoins are highly correlated with Bitcoin, so spreading reduces risk, never removes it.\n- 24h change: plus = up, minus = down; the biggest move ignores the sign; volume = money traded.\nNext: Paul shows you a steady way to pace putting money in over time."
     },

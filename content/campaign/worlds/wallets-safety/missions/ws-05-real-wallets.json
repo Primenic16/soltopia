@@ -244,7 +244,7 @@
     {
       "kind": "card",
       "id": "recap",
-      "phase": "conquer",
+      "phase": "practise",
       "title": "Recap: what you now know",
       "body": "- EVM addresses start with 0x (Ethereum, Base, Arbitrum, Polygon); Solana addresses don't.\n- Your wallet address is where you receive; a token's address identifies the token and differs on each network.\n- Get wallets only from the official site, typed yourself or bookmarked.\nNext: you watch Bernie make a real send, and learn the traps on the way."
     },

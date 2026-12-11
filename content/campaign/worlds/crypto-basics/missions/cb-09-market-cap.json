@@ -169,7 +169,7 @@
     {
       "kind": "card",
       "id": "recap",
-      "phase": "conquer",
+      "phase": "practise",
       "title": "Recap: what you now know",
       "body": "- Price is one coin. Circulating supply is how many are out; max supply is the limit, if there is one.\n- Market cap = price × circulating supply.\n- Compare market caps, not prices: cheap isn't small.\nNext: a too-good-to-be-true message arrives, and Ellie helps you bust the big crypto myths."
     },

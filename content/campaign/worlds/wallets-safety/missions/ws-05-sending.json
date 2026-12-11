@@ -192,7 +192,7 @@
     {
       "kind": "card",
       "id": "recap",
-      "phase": "conquer",
+      "phase": "practise",
       "title": "Recap: what you now know",
       "body": "- Paste the address, check its first and last characters, and match the network on both sides.\n- Sends are final: test a small amount first, then check it on a block explorer.\n- Send to a wallet address, never to a token's address; a token has its own address on each network.\nNext: Sollie shows you why every send costs a small fee, and why some cost more."
     },

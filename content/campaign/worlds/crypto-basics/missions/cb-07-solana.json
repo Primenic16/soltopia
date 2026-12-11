@@ -212,7 +212,7 @@
     {
       "kind": "card",
       "id": "recap",
-      "phase": "conquer",
+      "phase": "practise",
       "title": "Recap: what you now know",
       "body": "- Solana (2020) is built for speed, with tiny fees.\n- SOL pays the fees and is staked to help secure the network.\n- A 24h change shows a day's move (compare size, ignore the sign); volume is how much money was traded.\nNext: Ellie's buyer asks to pay in digital dollars, and you learn coins from tokens."
     },

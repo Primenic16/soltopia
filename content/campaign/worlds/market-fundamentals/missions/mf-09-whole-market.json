@@ -177,7 +177,7 @@
     {
       "kind": "card",
       "id": "recap",
-      "phase": "conquer",
+      "phase": "practise",
       "title": "Recap: what you now know",
       "body": "- Total market cap = every coin's market cap added up.\n- Bitcoin dominance = Bitcoin's share in %; rising means it did better than the rest.\n- Many coins move with the market's 24h change, so check it before judging one coin.\nNext: Ali opens one coin's page, and you read it from top to bottom."
     },

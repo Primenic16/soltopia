@@ -388,7 +388,7 @@
     {
       "kind": "card",
       "id": "recap",
-      "phase": "conquer",
+      "phase": "practise",
       "title": "Recap: what you now know",
       "body": "- Solana is a public blockchain; Proof of History helps it order transactions fast, and SOL (1 billion lamports) pays the fees.\n- Validators add blocks (proof of stake); delegated SOL stays yours but is locked, rewards vary minus commission, and unstaking waits for the epoch to end.\n- Liquid staking gives you a usable token (LST) for staked SOL; CoinGecko groups coins into categories with a total market cap.\nNext: Ali needs a loan on a Sunday, and Ravi shows you how DeFi lends with no bank at all."
     },

@@ -444,7 +444,7 @@
     {
       "kind": "card",
       "id": "recap",
-      "phase": "conquer",
+      "phase": "practise",
       "title": "Recap: what you now know",
       "body": "- One candle = one time slot: open, high, low, close.\n- Close above open = bullish (green); close below open = bearish (red).\n- Wicks show the high and the low; range = high − low.\nNext: Ali lines up a month of candles and shows you how to spot a trend."
     },

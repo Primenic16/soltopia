@@ -190,7 +190,7 @@
     {
       "kind": "card",
       "id": "recap",
-      "phase": "conquer",
+      "phase": "practise",
       "title": "Recap: what you now know",
       "body": "- Guard your seed phrase and key; keep the seed offline.\n- Before sending: paste, check start and end, match the network, send to a wallet address, keep SOL for fees.\n- Check the token address, not the ticker, and slow down when anyone rushes you.\nNext: Bernie sets your final test for Wallets and Safety."
     },

@@ -303,7 +303,7 @@
     {
       "kind": "card",
       "id": "recap",
-      "phase": "conquer",
+      "phase": "practise",
       "title": "Recap: what you now know",
       "body": "- Crypto is digital money; a network of computers keeps the record, and cryptography proves who sent a payment.\n- The network solves the double-spend problem. Buyers and sellers set the price, and tickers like BTC name the coins.\n- Market cap = price × circulating supply. Compare market caps, not prices, to find the biggest.\nNext: the buyer's payment arrives, and Ellie shows you the record book it's written in."
     },

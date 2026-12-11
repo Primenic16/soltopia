@@ -177,7 +177,7 @@
     {
       "kind": "card",
       "id": "recap",
-      "phase": "conquer",
+      "phase": "practise",
       "title": "Recap: what you now know",
       "body": "- Market cap = price × circulating supply: the value of all the coins.\n- Rank coins by market cap, not price; a cheap coin can be huge.\n- Large caps take far more money to move; small caps usually swing more.\nNext: Ali tries to sell fish late at night, and you learn about liquidity."
     },

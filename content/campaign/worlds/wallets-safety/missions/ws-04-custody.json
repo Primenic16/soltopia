@@ -146,7 +146,7 @@
     {
       "kind": "card",
       "id": "recap",
-      "phase": "conquer",
+      "phase": "practise",
       "title": "Recap: what you now know",
       "body": "- Custodial = the exchange holds your keys; easy, password resets, but you trust the company.\n- Self-custody = you hold the keys and seed phrase; full control, nobody can recover them.\n- An older exchange (lower founding year) has a longer track record, not a guarantee.\nNext: Sollie helps you pick a real wallet app, and tell Solana and EVM addresses apart."
     },

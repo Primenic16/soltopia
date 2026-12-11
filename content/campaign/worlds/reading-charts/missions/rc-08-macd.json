@@ -249,7 +249,7 @@
     {
       "kind": "card",
       "id": "recap",
-      "phase": "conquer",
+      "phase": "practise",
       "title": "Recap: what you now know",
       "body": "- MACD line = fast average (12) minus slow average (26); below zero means fast is under slow.\n- The signal line averages the MACD line; the bars show the gap between them. It lags and flips in sideways markets.\n- Today's real-data check reviews Mission 4: the last close against its 7-day average.\nNext: Kim lines up two coins side by side and shows you how to compare them fairly."
     },

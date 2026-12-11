@@ -225,7 +225,7 @@
     {
       "kind": "card",
       "id": "recap",
-      "phase": "conquer",
+      "phase": "practise",
       "title": "Recap: what you now know",
       "body": "- Liquidity = how easily you trade without moving the price.\n- Spread = lowest ask − highest bid; thin markets have wide spreads and more slippage.\n- High volume is a good clue to a liquid market.\nNext: Ali takes you up the harbour hill to see the whole market at once."
     },

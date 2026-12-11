@@ -186,7 +186,7 @@
     {
       "kind": "card",
       "id": "recap",
-      "phase": "conquer",
+      "phase": "practise",
       "title": "Recap: what you now know",
       "body": "- Explorers show every public transaction (wallets, amounts, fee, result); seed phrases and keys are never on-chain.\n- Top holders and whale moves are information, not signals.\n- On-chain pool data shows age, trade counts and buys vs sells: trades counted, not money.\nNext: Ellie wants a robot helper to watch the chain for her, and Ravi shows you how AI agents work."
     },

@@ -193,7 +193,7 @@
     {
       "kind": "card",
       "id": "recap",
-      "phase": "conquer",
+      "phase": "practise",
       "title": "Recap: what you now know",
       "body": "- Compare coins by percent change, (new − old) ÷ old × 100, over the same window.\n- Start × (1 + change) shows what an amount became; −50% then +50% leaves you below the start.\n- Past moves describe the past: no ranking says what comes next.\nNext: Kim hands you her full checklist for reading any chart."
     },

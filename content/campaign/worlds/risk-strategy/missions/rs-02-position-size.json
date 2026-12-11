@@ -202,7 +202,7 @@
     {
       "kind": "card",
       "id": "recap",
-      "phase": "conquer",
+      "phase": "practise",
       "title": "Recap: what you now know",
       "body": "- Position size = money put in; risk per trade (risk per idea) = the planned loss if it goes wrong.\n- Account × % gives dollars ($1,000 × 2% = $20); amount ÷ account × 100 gives the share.\n- Drawdown = the fall from your peak, in %; % change = (new − old) ÷ old × 100.\nNext: Paul shows you which money should never be at risk at all."
     },

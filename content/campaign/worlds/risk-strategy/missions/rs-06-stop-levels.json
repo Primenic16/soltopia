@@ -242,7 +242,7 @@
     {
       "kind": "card",
       "id": "recap",
-      "phase": "conquer",
+      "phase": "practise",
       "title": "Recap: what you now know",
       "body": "- Decide the exit before you enter; stop-loss % = stop distance ÷ entry × 100.\n- Position sizing: units = risk ÷ stop distance; a stop-loss order can exit for you.\n- Stops can slip, and a stop inside a coin's normal daily swing gets hit by noise.\nNext: Paul shows you the feelings that tempt people to break their plan."
     },

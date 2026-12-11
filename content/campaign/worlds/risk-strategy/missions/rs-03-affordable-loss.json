@@ -242,7 +242,7 @@
     {
       "kind": "card",
       "id": "recap",
-      "phase": "conquer",
+      "phase": "practise",
       "title": "Recap: what you now know",
       "body": "- Only risk money you could lose completely; borrowed money is still owed at zero, plus interest.\n- Leverage rule: your gain or loss ≈ leverage × price move; margin is your own money in the position.\n- At 10x, a 10% fall wipes out the margin, and the platform liquidates you, often a little before that.\nNext: Paul shows you why spreading money out helps, and where it stops helping."
     },

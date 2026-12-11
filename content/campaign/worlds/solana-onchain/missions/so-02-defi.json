@@ -273,7 +273,7 @@
     {
       "kind": "card",
       "id": "recap",
-      "phase": "conquer",
+      "phase": "practise",
       "title": "Recap: what you now know",
       "body": "- DeFi is lending, borrowing and swapping run by smart contracts, not banks.\n- Borrowers lock collateral; LTV is loan ÷ collateral, and past the liquidation threshold the collateral is sold (liquidation).\n- Bugs can drain apps and audits aren't a guarantee; CoinGecko groups DeFi, stablecoins, DEXs and NFTs as categories.\nNext: Ali swaps fish money for SOL, and Ravi shows you the pools behind every swap."
     },

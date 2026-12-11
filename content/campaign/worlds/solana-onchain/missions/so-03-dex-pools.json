@@ -245,7 +245,7 @@
     {
       "kind": "card",
       "id": "recap",
-      "phase": "conquer",
+      "phase": "practise",
       "title": "Recap: what you now know",
       "body": "- A DEX swaps from your wallet against a liquidity pool of two tokens (an AMM); the pool's balance sets the price.\n- Liquidity providers earn swap fees but risk impermanent loss compared with just holding.\n- Deeper pools slip less; slippage tolerance caps it; volume ÷ depth shows how busy a pool is.\nNext: Ben finds two coins called USDC in his wallet, and Ravi shows you how to tell the real one."
     },

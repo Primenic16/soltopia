@@ -199,7 +199,7 @@
     {
       "kind": "card",
       "id": "recap",
-      "phase": "conquer",
+      "phase": "practise",
       "title": "Recap: what you now know",
       "body": "- DCA = the same amount at regular times; a fixed amount buys more units when the price is low.\n- Average price = total spent ÷ total units.\n- A lump sum rides on one day: $100 × (1 + %) shows what it became. No method guarantees a profit.\nNext: Paul shows you how to plan your exit before you even enter."
     },

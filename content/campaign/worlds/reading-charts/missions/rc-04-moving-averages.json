@@ -257,7 +257,7 @@
     {
       "kind": "card",
       "id": "recap",
-      "phase": "conquer",
+      "phase": "practise",
       "title": "Recap: what you now know",
       "body": "- A moving average = the sum of recent closes ÷ how many; a 7-day one uses the last 7.\n- It smooths the noise (longer ones more) and rises when new closes beat the ones dropping out.\n- Above a rising average or below a falling one describes the past; averages always lag.\nNext: Kim shows you single bricks: the candle patterns worth knowing."
     },

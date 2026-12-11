@@ -201,7 +201,7 @@
     {
       "kind": "card",
       "id": "recap",
-      "phase": "conquer",
+      "phase": "practise",
       "title": "Recap: what you now know",
       "body": "- Most Solana tokens are SPL tokens, each with a unique mint address (a contract address on other networks).\n- One coin has a different token address on each network; your wallet address is a different thing.\n- Anyone can copy a name or logo, so check the mint on the official site or a trusted explorer.\nNext: Paul's cousin can't stop talking about a memecoin, and Ravi shows you why they're so risky."
     },

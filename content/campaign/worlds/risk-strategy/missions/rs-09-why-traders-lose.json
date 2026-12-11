@@ -233,7 +233,7 @@
     {
       "kind": "card",
       "id": "recap",
-      "phase": "conquer",
+      "phase": "practise",
       "title": "Recap: what you now know",
       "body": "- Fees add up: count × fee, then ÷ account × 100 for the share.\n- Overtrading, no written rules, leverage and emotions are the common traps.\n- Wilder coins (a bigger daily swing) make every mistake cost more.\nNext: Paul helps you turn everything you've learned into your own written rules."
     },

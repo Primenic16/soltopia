@@ -199,7 +199,7 @@
     {
       "kind": "card",
       "id": "recap",
-      "phase": "conquer",
+      "phase": "practise",
       "title": "Recap: what you now know",
       "body": "- Real airdrops reward users; spam tokens with 'claim' links are bait.\n- A wallet drainer needs just one signature: read it, reject the unclear, never type a seed phrase.\n- A ticker like BONK can be copied; rank is a clue, the mint or contract address is proof.\nNext: you want to trace where that token came from, and Ravi shows you how to read the chain."
     },

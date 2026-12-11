@@ -217,7 +217,7 @@
     {
       "kind": "card",
       "id": "recap",
-      "phase": "conquer",
+      "phase": "practise",
       "title": "Recap: what you now know",
       "body": "- Profit = sell − buy; negative means a loss; unsold gains are only on paper.\n- % change = (new − old) ÷ old × 100; $100 × (1 + change) shows what $100 becomes.\n- Fees come off every trade and can flip a small gain into a loss.\nNext: Ali sets your final test, the Market Fundamentals mastery challenge."
     },

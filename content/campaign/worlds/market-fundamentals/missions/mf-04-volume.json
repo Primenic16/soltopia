@@ -208,7 +208,7 @@
     {
       "kind": "card",
       "id": "recap",
-      "phase": "conquer",
+      "phase": "practise",
       "title": "Recap: what you now know",
       "body": "- Volume = money traded in a period, not the number of traders.\n- Judge a move against the coin's usual volume: more than usual means more trading behind it.\n- Volume says how busy it was, never which way price goes next.\nNext: a storm rolls in, and Ali shows you how to measure how jumpy a coin is."
     },

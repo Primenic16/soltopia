@@ -325,7 +325,7 @@
     {
       "kind": "card",
       "id": "recap",
-      "phase": "conquer",
+      "phase": "practise",
       "title": "Recap: what you now know",
       "body": "- Price is the last deal; more buyers push it up, more sellers push it down.\n- The 24h change (%) compares now with 24 hours ago; the biggest move ignores the sign.\n- Volume is money traded; quiet moves can fade, and none of it predicts tomorrow.\nNext: Ali shows you his slate of the day's sales, and you learn to read it as a candle."
     },

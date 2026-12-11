@@ -357,7 +357,7 @@
     {
       "kind": "card",
       "id": "recap",
-      "phase": "conquer",
+      "phase": "practise",
       "title": "Recap: what you now know",
       "body": "- Ethereum (2015) runs smart contracts: code that runs exactly as written.\n- Dapps are apps built from them, and bugs run too. NFTs are one-of-a-kind tokens, worth only what the next buyer pays.\n- ETH is Ethereum's coin. It pays gas, the fee that rises when the network is busy.\nNext: Ellie wants to sell cheap postcards, so she takes you to Solana, Soltopia's home."
     },

@@ -169,7 +169,7 @@
     {
       "kind": "card",
       "id": "recap",
-      "phase": "conquer",
+      "phase": "practise",
       "title": "Recap: what you now know",
       "body": "- Bollinger Bands: a 20-period moving average in the middle, with a band above and below.\n- Wide bands mean big recent swings, a squeeze means calm; neither says which way next.\n- A day's swing = (high − low) ÷ open × 100; today's real-data check compares the typical swings of real coins.\nNext: Kim shows you a fast and a slow average side by side: MACD."
     },

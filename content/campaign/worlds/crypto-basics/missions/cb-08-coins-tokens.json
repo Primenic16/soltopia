@@ -171,7 +171,7 @@
     {
       "kind": "card",
       "id": "recap",
-      "phase": "conquer",
+      "phase": "practise",
       "title": "Recap: what you now know",
       "body": "- Coins are a blockchain's own money; tokens run on someone else's chain.\n- Stablecoins like USDC and USDT are tokens built to stay at $1, backed by reserves.\n- Within a cent of $1 means the peg is holding. Stable isn't guaranteed.\nNext: Sollie shows you a coin that costs almost nothing, and Ellie explains why cheap isn't small."
     },

@@ -220,7 +220,7 @@
     {
       "kind": "card",
       "id": "recap",
-      "phase": "conquer",
+      "phase": "practise",
       "title": "Recap: what you now know",
       "body": "- CEX = a company that holds your keys; DEX = a blockchain program you swap on from your own wallet.\n- Volume = how much was traded (often in BTC for exchanges): activity, not safety.\n- A lower founding year means a longer track record, but no guarantee.\nNext: Bernie shows you the sharks' favourite tricks: fake sites, fake support and fake tokens."
     },

@@ -307,7 +307,7 @@
     {
       "kind": "card",
       "id": "recap",
-      "phase": "conquer",
+      "phase": "practise",
       "title": "Recap: what you now know",
       "body": "- Price + 24h change: what happened since yesterday, not a forecast.\n- Market cap = size, 24h volume = busyness; max supply is a fixed limit, or none.\n- The chart range: recent high (resistance), recent low (support), and where price sits.\nNext: Ali sells his old fishing net, and you work out profit and loss."
     },

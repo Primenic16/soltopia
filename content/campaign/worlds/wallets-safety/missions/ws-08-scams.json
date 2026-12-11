@@ -168,7 +168,7 @@
     {
       "kind": "card",
       "id": "recap",
-      "phase": "conquer",
+      "phase": "practise",
       "title": "Recap: what you now know",
       "body": "- Phishing sites change one letter; use bookmarks. Real support never DMs first.\n- 'Send first' giveaways keep your money; only sign on sites you trust.\n- A ticker is easy to copy; only the token address proves which token is real.\nNext: Bernie tells you about offers that were too good to be true."
     },
