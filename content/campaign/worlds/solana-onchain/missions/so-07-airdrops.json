@@ -16,6 +16,15 @@
     },
     {
       "kind": "card",
+      "id": "h1",
+      "phase": "learn",
+      "title": "Which airdrops made history?",
+      "body": "Ravi opens his archive of famous airdrops:\n- Sept 2020: **Uniswap** gives **400 UNI** to each past user.\n- Jan 2024: **Jupiter**, a Solana swap app, airdrops **JUP** to its users.\nSollie: \"Big real drops always bring a wave of fakes.\"",
+      "why": "famous drops are exactly what scammers copy.",
+      "art": "so.m7.card9"
+    },
+    {
+      "kind": "card",
       "id": "c7",
       "phase": "learn",
       "title": "Example: the BONK airdrop",

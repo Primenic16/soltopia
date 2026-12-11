@@ -42,6 +42,27 @@
     },
     {
       "kind": "card",
+      "id": "h1",
+      "phase": "learn",
+      "title": "Who founded Solana?",
+      "body": "Ravi grins. \"Every network has a founding story:\"\n- 2017: **Anatoly Yakovenko**, an ex-Qualcomm engineer, writes the **Proof of History** white paper.\n- He co-founds **Solana Labs** with **Raj Gokal**.\n- March 2020: **mainnet beta** goes live.\nThe name? **Solana Beach**, California.",
+      "why": "knowing who built a network helps you follow where it's heading.",
+      "art": "so.m1.card19",
+      "links": [
+        {
+          "name": "Anatoly Yakovenko on X",
+          "url": "https://x.com/aeyakovenko",
+          "note": "Solana co-founder. Their own posts, not advice."
+        },
+        {
+          "name": "Raj Gokal on X",
+          "url": "https://x.com/rajgokal",
+          "note": "Solana co-founder. Their own posts, not advice."
+        }
+      ]
+    },
+    {
+      "kind": "card",
       "id": "s2",
       "phase": "learn",
       "title": "Why is Solana fast?",
@@ -192,6 +213,28 @@
       "body": "Categories can **overlap**: one coin can sit in several. LSTs usually count in **DeFi** too: decentralised finance, money apps run by code instead of banks (next mission). Example: DeFi totals $100 billion, liquid staking $20 billion, so liquid staking is **20%** of DeFi.",
       "why": "a share shows how big a part is next to the whole.",
       "art": "so.m1.card7"
+    },
+    {
+      "kind": "choice",
+      "id": "qh1",
+      "phase": "practise",
+      "prompt": "Where does Solana's name come from?",
+      "choices": [
+        {
+          "id": "beach",
+          "label": "Solana Beach, California"
+        },
+        {
+          "id": "sun",
+          "label": "A word for a fast coin"
+        },
+        {
+          "id": "founder",
+          "label": "A founder's surname"
+        }
+      ],
+      "answer": "beach",
+      "explain": "Solana is named after Solana Beach, California. Its founders were Anatoly Yakovenko and Raj Gokal."
     },
     {
       "kind": "choice",

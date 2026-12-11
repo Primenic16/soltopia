@@ -16,6 +16,22 @@
     },
     {
       "kind": "card",
+      "id": "h1",
+      "phase": "learn",
+      "title": "Who made pools popular?",
+      "body": "Ravi sketches two pots. In **2018**, **Hayden Adams** launched **Uniswap** on Ethereum. Instead of buyers and sellers placing orders, you traded against a shared pot of tokens. It made the **automated market maker** popular, and most DEXs, Solana's included, now use the idea.",
+      "why": "the pools you're about to meet grew from that one design.",
+      "art": "so.m3.card14",
+      "links": [
+        {
+          "name": "Hayden Adams on X",
+          "url": "https://x.com/haydenzadams",
+          "note": "Uniswap founder. Their own posts, not advice."
+        }
+      ]
+    },
+    {
+      "kind": "card",
       "id": "c9",
       "phase": "learn",
       "title": "How to swap on a DEX",

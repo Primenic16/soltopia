@@ -16,6 +16,22 @@
     },
     {
       "kind": "card",
+      "id": "h1",
+      "phase": "learn",
+      "title": "Where do memecoins come from?",
+      "body": "Ravi laughs. \"Memecoins started as a joke.\"\n- Dec 2013: **Billy Markus** and **Jackson Palmer** create **Dogecoin** as a joke.\n- Dec 2022: **BONK** lands on Solana.\n- 2024: **pump.fun** makes launching a memecoin quick and easy.\nSollie: \"Easy to launch means easy to copy.\"",
+      "why": "so many coins launch daily that most are forgotten fast.",
+      "art": "so.m5.card10",
+      "links": [
+        {
+          "name": "Billy Markus on X",
+          "url": "https://x.com/BillyM2k",
+          "note": "Dogecoin co-creator. Their own posts, not advice."
+        }
+      ]
+    },
+    {
+      "kind": "card",
       "id": "c7",
       "phase": "learn",
       "title": "What moves a memecoin's price?",

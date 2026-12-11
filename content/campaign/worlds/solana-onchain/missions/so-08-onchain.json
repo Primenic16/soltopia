@@ -16,6 +16,15 @@
     },
     {
       "kind": "card",
+      "id": "h1",
+      "phase": "learn",
+      "title": "Where did block explorers come from?",
+      "body": "Ravi points to an old bookmark. **Etherscan** launched in **2015**, the year Ethereum went live, and became the place to look up Ethereum transactions. Solana has its own explorers, like **Solscan** and **Solana Explorer**. Same idea: a public window onto the chain.",
+      "why": "explorers turned a public chain into something anyone can check.",
+      "art": "so.m8.card11"
+    },
+    {
+      "kind": "card",
       "id": "c7",
       "phase": "learn",
       "title": "What does an explorer never show?",
