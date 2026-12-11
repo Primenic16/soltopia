@@ -59,7 +59,7 @@
       "id": "c2",
       "phase": "learn",
       "title": "How to measure a daily swing",
-      "body": "One way to measure a day's swing: take the day's high minus its low, divide by the day's open, then multiply by 100. Open 100, high 110, low 90 (example): (110 − 90) ÷ 100 × 100 = 20%. That's the daily swing as a percent, so you can compare coins with very different prices.",
+      "body": "One way to measure a day's swing:\n- Take the day's high minus its low.\n- Divide by the day's open.\n- Multiply by 100.\nOpen 100, high 110, low 90 (example): (110 − 90) ÷ 100 × 100 = 20%. That's the daily swing as a percent, so you can compare coins with very different prices.",
       "why": "a percent lets you compare a $1 coin with a $1,000 coin.",
       "art": "mf.m5.card2"
     },
@@ -68,7 +68,7 @@
       "id": "c3",
       "phase": "learn",
       "title": "Which coins are most volatile?",
-      "body": "Small coins that trade little usually swing more than big, busy ones like Bitcoin. Stablecoins aim to stay at $1, so they barely swing at all. Think of boats: a small dinghy rocks in a wave that a big ferry hardly notices. From calmest to jumpiest, usually: a stablecoin, Bitcoin, a small coin.",
+      "body": "Small coins that trade little usually swing more than big, busy ones like Bitcoin. Stablecoins aim to stay at $1, so they barely swing at all. Think of boats: a small dinghy rocks in a wave that a big ferry hardly notices. From calmest to jumpiest, usually:\n- A stablecoin\n- Bitcoin\n- A small coin",
       "why": "the type of coin hints at how jumpy it tends to be.",
       "art": "mf.m5.card3"
     },
@@ -86,7 +86,7 @@
       "id": "c5",
       "phase": "learn",
       "title": "How to find a typical day: the average",
-      "body": "One day can be unusual, so take an average. Add up several daily swings and divide by how many days there are. Swings of 2%, 4% and 3% over three days (examples) add up to 9%, and 9 ÷ 3 = 3%: a typical day. The real-data challenge does the same over 14 days.",
+      "body": "One day can be unusual, so take an average:\n- Add up several daily swings.\n- Divide by how many days there are.\nSwings of 2%, 4% and 3% over three days (examples) add up to 9%, and 9 ÷ 3 = 3%: a typical day. The real-data challenge does the same over 14 days.",
       "why": "an average shows what a normal day looks like for that coin.",
       "art": "mf.m5.card5"
     },
@@ -95,7 +95,7 @@
       "id": "c6",
       "phase": "learn",
       "title": "How to read a swing chart",
-      "body": "In the live challenge, each bar is one day's swing in %. To estimate a typical day, look at where most bars sit, and don't let one giant bar fool you. The tallest bar is the wildest day. Example: most bars near 3% and one at 11% (examples): a typical day is about 3%, the wildest 11%.",
+      "body": "In the live challenge, each bar is one day's swing in %.\n- Typical day: look at where most bars sit, and don't let one giant bar fool you.\n- Wildest day: the tallest bar.\nExample: most bars near 3% and one at 11% (examples): a typical day is about 3%, the wildest 11%.",
       "why": "this is exactly how you'll read SOL's real swings.",
       "art": "mf.m5.card6"
     },
@@ -243,7 +243,7 @@
       "id": "recap",
       "phase": "conquer",
       "title": "Recap: what you now know",
-      "body": "• Volatility = how much and how fast price swings.\n• Daily swing = (high − low) ÷ open × 100; average several days for a typical day.\n• Small coins usually swing more, stablecoins barely move, and big swings cut both ways."
+      "body": "- Volatility = how much and how fast price swings.\n- Daily swing = (high − low) ÷ open × 100; average several days for a typical day.\n- Small coins usually swing more, stablecoins barely move, and big swings cut both ways."
     },
     {
       "kind": "live",

@@ -27,7 +27,7 @@
       "id": "c8",
       "phase": "learn",
       "title": "What are realised and unrealised gains?",
-      "body": "While you still hold a coin, any gain or loss is unrealised, also called a paper gain or paper loss: it changes every time the price moves. It becomes realised, locked in for real, only when you sell. Example: bought at $200, now worth $230: a $30 paper gain. Sell, and it's a realised $30 gain, before fees.",
+      "body": "- Unrealised: while you still hold a coin, any gain or loss is unrealised, also called a paper gain or paper loss. It changes every time the price moves.\n- Realised: locked in for real, only when you sell.\nExample: bought at $200, now worth $230: a $30 paper gain. Sell, and it's a realised $30 gain, before fees.",
       "why": "paper gains can vanish before you ever sell.",
       "art": "mf.m11.card8"
     },
@@ -36,7 +36,7 @@
       "id": "c3",
       "phase": "learn",
       "title": "What is percentage gain?",
-      "body": "Percentage gain, also called your return, = profit ÷ buy price × 100. A $20 profit on a $40 buy is 20 ÷ 40 × 100 = 50% (example). Percent lets you compare trades of different sizes: $5 profit on $10 is a better result than $20 profit on $400. The steps: sell minus buy, divide by buy, multiply by 100.",
+      "body": "Percentage gain, also called your return, = profit ÷ buy price × 100. A $20 profit on a $40 buy is 20 ÷ 40 × 100 = 50% (example). Percent lets you compare trades of different sizes: $5 profit on $10 is a better result than $20 profit on $400. The steps:\n- Sell minus buy.\n- Divide by buy.\n- Multiply by 100.",
       "why": "percent makes small and big trades comparable.",
       "art": "mf.m11.card3"
     },
@@ -183,7 +183,7 @@
       "id": "recap",
       "phase": "conquer",
       "title": "Recap: what you now know",
-      "body": "• Profit = sell − buy; negative means a loss; unsold gains are only on paper.\n• % change = (new − old) ÷ old × 100; $100 × (1 + change) shows what $100 becomes.\n• Fees come off every trade and can flip a small gain into a loss."
+      "body": "- Profit = sell − buy; negative means a loss; unsold gains are only on paper.\n- % change = (new − old) ÷ old × 100; $100 × (1 + change) shows what $100 becomes.\n- Fees come off every trade and can flip a small gain into a loss."
     },
     {
       "kind": "live",

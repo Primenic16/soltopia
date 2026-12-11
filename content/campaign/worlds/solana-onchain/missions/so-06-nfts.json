@@ -18,7 +18,7 @@
       "id": "c2",
       "phase": "learn",
       "title": "What do you own when you buy an NFT?",
-      "body": "When Ellie the artist sells you an NFT of her painting, you own the token: a record on the chain saying it's in your wallet. The token carries metadata, a short description with a name and a link. The picture itself usually lives on a separate storage service at that link. You usually don't get the copyright either: Ellie can still sell prints unless the terms say otherwise.",
+      "body": "When Ellie the artist sells you an NFT of her painting:\n- You own the token: a record on the chain saying it's in your wallet.\n- The token carries metadata, a short description with a name and a link.\n- The picture itself usually lives on a separate storage service at that link.\n- You usually don't get the copyright either. Ellie can still sell prints unless the terms say otherwise.",
       "why": "know exactly what you're buying before you pay.",
       "art": "so.m6.card2"
     },
@@ -45,7 +45,7 @@
       "id": "c5",
       "phase": "learn",
       "title": "What else are NFTs used for?",
-      "body": "Many NFTs aren't art. A game can give you a sword as an NFT that you truly hold and can sell. An event can send tickets as NFTs that are hard to fake. Solana's tiny fees suit this: creating thousands of NFTs costs little. The same checks apply: verify the creator address before you buy.",
+      "body": "Many NFTs aren't art.\n- Games: a game can give you a sword as an NFT that you truly hold and can sell.\n- Tickets: an event can send tickets as NFTs that are hard to fake.\nSolana's tiny fees suit this: creating thousands of NFTs costs little. The same checks apply: verify the creator address before you buy.",
       "why": "NFTs are a tool for proving ownership, well beyond pictures.",
       "art": "so.m6.card5"
     },
@@ -163,7 +163,7 @@
       "id": "recap",
       "phase": "conquer",
       "title": "Recap: what you now know",
-      "body": "• An NFT is a one-of-a-kind token; every SOL is the same.\n• You own the token, usually not the stored picture or its copyright.\n• Check the verified collection or creator address; an NFT is worth only what buyers pay."
+      "body": "- An NFT is a one-of-a-kind token; every SOL is the same.\n- You own the token, usually not the stored picture or its copyright.\n- Check the verified collection or creator address; an NFT is worth only what buyers pay."
     },
     {
       "kind": "live",

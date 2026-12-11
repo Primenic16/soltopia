@@ -9,7 +9,7 @@
       "id": "c1",
       "phase": "learn",
       "title": "What are Bollinger Bands?",
-      "body": "Bollinger Bands, named after the trader John Bollinger, are three lines on a chart. The middle line is a simple moving average, usually of the last 20 periods. One band sits above it and one below. How far apart they sit depends on how much price has been swinging around that average lately.",
+      "body": "Bollinger Bands, named after the trader John Bollinger, are three lines on a chart.\n- Middle line: a simple moving average, usually of the last 20 periods.\n- Upper band: sits above it.\n- Lower band: sits below.\nHow far apart they sit depends on how much price has been swinging around that average lately.",
       "why": "the bands show at a glance how wide recent swings were.",
       "art": "rc.m7.card1"
     },
@@ -18,7 +18,7 @@
       "id": "c7",
       "phase": "learn",
       "title": "What is standard deviation?",
-      "body": "Standard deviation measures how spread out numbers are around their average. Example: closes of 99, 100 and 101 sit tightly around 100, so the standard deviation is small. Closes of 90, 100 and 110 are spread out, so it's bigger. The usual Bollinger Bands sit two standard deviations above and below the middle line. More spread means wider bands.",
+      "body": "Standard deviation measures how spread out numbers are around their average. Example:\n- Closes of 99, 100 and 101: tightly around 100, so the standard deviation is small.\n- Closes of 90, 100 and 110: spread out, so it's bigger.\nThe usual Bollinger Bands sit two standard deviations above and below the middle line. More spread means wider bands.",
       "why": "standard deviation is the ruler the bands use to measure swings.",
       "art": "rc.m7.card7"
     },
@@ -27,7 +27,7 @@
       "id": "c2",
       "phase": "learn",
       "title": "What do wide and narrow bands mean?",
-      "body": "When price swings a lot, the bands spread wide apart. When price is calm, they squeeze close together. That's volatility: how much and how fast price moves. The bands measure volatility, not direction. Wide bands don't mean up, narrow bands don't mean down. Like the sea at the harbour: big swell, wide bands; flat water, narrow ones.",
+      "body": "- Price swings a lot: the bands spread wide apart.\n- Price is calm: they squeeze close together.\nThat's volatility: how much and how fast price moves. The bands measure volatility, not direction. Wide bands don't mean up, narrow bands don't mean down. Like the sea at the harbour: big swell, wide bands; flat water, narrow ones.",
       "why": "the gap between the bands is a picture of how jumpy price has been.",
       "art": "rc.m7.card2"
     },
@@ -36,7 +36,7 @@
       "id": "c3",
       "phase": "learn",
       "title": "What does touching a band mean?",
-      "body": "When price touches the upper band, it's high compared with its recent average. At the lower band, it's low compared with it. That's all a touch means. In a strong trend, price can ride the upper or lower band for days. A touch is no sign that price must turn back towards the middle line.",
+      "body": "- Price touches the upper band: it's high compared with its recent average.\n- At the lower band: it's low compared with it.\nThat's all a touch means. In a strong trend, price can ride the upper or lower band for days. A touch is no sign that price must turn back towards the middle line.",
       "why": "a band touch describes position, not what comes next.",
       "art": "rc.m7.card3"
     },
@@ -54,7 +54,7 @@
       "id": "c5",
       "phase": "learn",
       "title": "How do you measure a day's swing?",
-      "body": "There's a simpler way to measure volatility: a day's swing. Take the day's high minus its low, divide by the open, then times 100. High $110, low $100, open $104 (example): 10 ÷ 104 × 100 ≈ 9.6%. Average that over 14 days and you get a typical day's swing for that coin.",
+      "body": "There's a simpler way to measure volatility: a day's swing.\n- Take the day's high minus its low.\n- Divide by the open.\n- Times 100.\nHigh $110, low $100, open $104 (example): 10 ÷ 104 × 100 ≈ 9.6%. Average that over 14 days and you get a typical day's swing for that coin.",
       "why": "today's real-data check uses exactly this measure.",
       "art": "rc.m7.card5"
     },
@@ -228,7 +228,7 @@
       "id": "recap",
       "phase": "conquer",
       "title": "Recap: what you now know",
-      "body": "• Bollinger Bands: a 20-period moving average in the middle, with a band above and below.\n• Wide bands mean big recent swings, a squeeze means calm; neither says which way next.\n• A day's swing = (high − low) ÷ open × 100; today's real-data check compares the typical swings of real coins."
+      "body": "- Bollinger Bands: a 20-period moving average in the middle, with a band above and below.\n- Wide bands mean big recent swings, a squeeze means calm; neither says which way next.\n- A day's swing = (high − low) ÷ open × 100; today's real-data check compares the typical swings of real coins."
     },
     {
       "kind": "live",

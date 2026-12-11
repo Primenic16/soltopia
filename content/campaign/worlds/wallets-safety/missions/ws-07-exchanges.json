@@ -36,7 +36,7 @@
       "id": "c4",
       "phase": "learn",
       "title": "What does each kind ask you to trust?",
-      "body": "A CEX is easy, has support and lets you buy with regular money, but you trust it, and it can freeze withdrawals. On a DEX you stay in control, but every mistake is yours, and anyone can list a token there, scams and copycats included. Example: many fake tokens appear on DEXs using famous names.",
+      "body": "Each kind asks for something different:\n- CEX: easy, has support and lets you buy with regular money, but you trust it, and it can freeze withdrawals.\n- DEX: you stay in control, but every mistake is yours, and anyone can list a token there, scams and copycats included.\nExample: many fake tokens appear on DEXs using famous names.",
       "why": "pick knowing what each one asks you to trust.",
       "art": "ws.m7.card3"
     },
@@ -54,7 +54,7 @@
       "id": "c6",
       "phase": "learn",
       "title": "What is liquidity?",
-      "body": "Liquidity means how easily you can buy or sell something quickly, near the price you see, without moving that price. A liquid market has many buyers and sellers waiting. In an illiquid (thin) market, a big order can push the price against you. Example: Ali sells his catch fast at the busy dawn market, but slowly, and cheaper, at dusk.",
+      "body": "Liquidity means how easily you can buy or sell something quickly, near the price you see, without moving that price.\n- Liquid: many buyers and sellers waiting.\n- Illiquid (thin): a big order can push the price against you.\nExample: Ali sells his catch fast at the busy dawn market, but slowly, and cheaper, at dusk.",
       "why": "high volume usually means better liquidity, not a better coin.",
       "art": "ws.m7.card5"
     },
@@ -175,7 +175,7 @@
       "id": "recap",
       "phase": "conquer",
       "title": "Recap: what you now know",
-      "body": "• CEX = a company that holds your keys; DEX = a blockchain program you swap on from your own wallet.\n• Volume = how much was traded (often in BTC for exchanges): activity, not safety.\n• A lower founding year means a longer track record, but no guarantee."
+      "body": "- CEX = a company that holds your keys; DEX = a blockchain program you swap on from your own wallet.\n- Volume = how much was traded (often in BTC for exchanges): activity, not safety.\n- A lower founding year means a longer track record, but no guarantee."
     },
     {
       "kind": "live",

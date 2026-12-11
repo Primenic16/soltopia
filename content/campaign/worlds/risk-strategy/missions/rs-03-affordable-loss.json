@@ -27,7 +27,7 @@
       "id": "c3",
       "phase": "learn",
       "title": "What is leverage?",
-      "body": "Leverage means adding borrowed money to your own so your position is bigger. It's written as 2x, 5x or 10x. At 10x, $100 of yours controls a $1,000 position (example). The rule: your gain or loss ≈ leverage × the price move. At 10x, a 5% move moves your own money about 50%. At 2x, a 10% move is about 20%. It works the same way up and down.",
+      "body": "Leverage means adding borrowed money to your own so your position is bigger. It's written as 2x, 5x or 10x. At 10x, $100 of yours controls a $1,000 position (example). The rule: your gain or loss ≈ leverage × the price move.\n- At 10x: a 5% move moves your own money about 50%.\n- At 2x: a 10% move is about 20%.\nIt works the same way up and down.",
       "why": "leverage multiplies every move, including the ones against you.",
       "art": "rs.m3.card3"
     },
@@ -54,7 +54,7 @@
       "id": "c5",
       "phase": "learn",
       "title": "How to turn a leveraged move into dollars",
-      "body": "To get dollars, apply your % move to your own stake. $300 at 4x, price falls 5% (example): 4 × 5% = 20%, and 20% of $300 = $60 lost. $50 at 10x, price rises 3% (example): 10 × 3% = 30%, so about $15 gained. The price moved only a little; your money moved a lot.",
+      "body": "To get dollars, apply your % move to your own stake:\n- $300 at 4x, price falls 5% (example): 4 × 5% = 20%, and 20% of $300 = $60 lost.\n- $50 at 10x, price rises 3% (example): 10 × 3% = 30%, so about $15 gained.\nThe price moved only a little; your money moved a lot.",
       "why": "the % tells you how hard it hits; your stake tells you how much.",
       "art": "rs.m3.card5"
     },
@@ -63,7 +63,7 @@
       "id": "c6",
       "phase": "learn",
       "title": "Example: the same week with and without leverage",
-      "body": "Without leverage, your money moves exactly as much as the price. A coin falls 8% in a week (example): $100 becomes $100 × (1 − 8%) = $92. With 5x leverage, the same week would be about 5 × 8% = 40% down: $100 becomes about $60. Crypto weeks can move far more than 8%.",
+      "body": "A coin falls 8% in a week (example):\n- Without leverage: your money moves exactly as much as the price. $100 becomes $100 × (1 − 8%) = $92.\n- With 5x leverage: the same week would be about 5 × 8% = 40% down. $100 becomes about $60.\nCrypto weeks can move far more than 8%.",
       "why": "the real-data step shows plain weeks; multiply in your head to see leverage.",
       "art": "rs.m3.card6"
     },
@@ -175,7 +175,7 @@
       "id": "recap",
       "phase": "conquer",
       "title": "Recap: what you now know",
-      "body": "• Only risk money you could lose completely; borrowed money is still owed at zero, plus interest.\n• Leverage rule: your gain or loss ≈ leverage × price move; margin is your own money in the position.\n• At 10x, a 10% fall wipes out the margin, and the platform liquidates you, often a little before that."
+      "body": "- Only risk money you could lose completely; borrowed money is still owed at zero, plus interest.\n- Leverage rule: your gain or loss ≈ leverage × price move; margin is your own money in the position.\n- At 10x, a 10% fall wipes out the margin, and the platform liquidates you, often a little before that."
     },
     {
       "kind": "live",

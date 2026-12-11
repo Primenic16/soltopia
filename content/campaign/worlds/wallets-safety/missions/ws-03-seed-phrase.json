@@ -36,7 +36,7 @@
       "id": "c4",
       "phase": "learn",
       "title": "Where should you store a seed phrase?",
-      "body": "Write the words on paper, or stamp them on metal, and keep them somewhere safe and private. No screenshots, notes apps, emails or cloud drives: if that phone or account is ever hacked, the words leak. Example: Bernie keeps his on paper in a locked drawer at home, never on his phone.",
+      "body": "Where to keep the words:\n- Do: write them on paper, or stamp them on metal, and keep them somewhere safe and private.\n- Don't: use screenshots, notes apps, emails or cloud drives. If that phone or account is ever hacked, the words leak.\nExample: Bernie keeps his on paper in a locked drawer at home, never on his phone.",
       "why": "words that are offline can't be stolen by a hacker far away.",
       "art": "ws.m3.card4"
     },
@@ -54,7 +54,7 @@
       "id": "c6",
       "phase": "learn",
       "title": "How do scammers ask for your seed phrase?",
-      "body": "Scammers know the seed phrase is everything, so they invent reasons to ask for it: a 'wallet upgrade', a 'prize claim', a 'sync error', a pop-up asking you to 'verify'. The story changes; the request doesn't. If anything asks for your words, it's a scam, however official it looks.",
+      "body": "Scammers know the seed phrase is everything, so they invent reasons to ask for it:\n- a 'wallet upgrade'\n- a 'prize claim'\n- a 'sync error'\n- a pop-up asking you to 'verify'\nThe story changes; the request doesn't. If anything asks for your words, it's a scam, however official it looks.",
       "why": "you don't need to understand the story to spot the request.",
       "art": "ws.m3.card6"
     },
@@ -180,7 +180,7 @@
       "id": "recap",
       "phase": "practise",
       "title": "Recap: what you now know",
-      "body": "• Seed phrase = 12 or 24 words that rebuild all your keys; whoever has it controls everything.\n• Never share it or type it into a site, chat or form. Real support never asks.\n• Write it on paper or metal, in the right order, and keep it offline."
+      "body": "- Seed phrase = 12 or 24 words that rebuild all your keys; whoever has it controls everything.\n- Never share it or type it into a site, chat or form. Real support never asks.\n- Write it on paper or metal, in the right order, and keep it offline."
     }
   ]
 }

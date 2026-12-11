@@ -18,7 +18,7 @@
       "id": "c2",
       "phase": "learn",
       "title": "How do you tell Solana and EVM addresses apart?",
-      "body": "EVM addresses start with 0x followed by 40 characters (0 to 9 and a to f). Solana addresses never start with 0x and are 32 to 44 characters, mixing capitals and small letters. Example (made up, shortened): 0x71C7…976F is an EVM address; 7xKX…sAsU is a Solana address.",
+      "body": "Check the start and the length:\n- EVM: addresses start with 0x followed by 40 characters (0 to 9 and a to f).\n- Solana: addresses never start with 0x and are 32 to 44 characters, mixing capitals and small letters.\nExample (made up, shortened): 0x71C7…976F is an EVM address; 7xKX…sAsU is a Solana address.",
       "why": "one look at the start tells you which network family an address belongs to.",
       "art": "ws.real.card1"
     },
@@ -36,7 +36,7 @@
       "id": "c4",
       "phase": "learn",
       "title": "Which wallets work with Solana?",
-      "body": "These are real, popular wallets for Solana, from their official sites. Phantom and Solflare are wallet apps built for Solana, on phone and browser. Backpack is a self-custody wallet for Solana, Ethereum, Base and more. Soltopia isn't paid by any of them, and this isn't advice: compare them and pick what suits you.",
+      "body": "These are real, popular wallets for Solana, from their official sites:\n- Phantom and Solflare: wallet apps built for Solana, on phone and browser.\n- Backpack: a self-custody wallet for Solana, Ethereum, Base and more.\nSoltopia isn't paid by any of them, and this isn't advice: compare them and pick what suits you.",
       "why": "knowing the real names makes fakes easier to spot.",
       "links": [
         {
@@ -61,7 +61,7 @@
       "id": "c5",
       "phase": "learn",
       "title": "Which wallets work with EVM networks?",
-      "body": "For Ethereum and other EVM networks, MetaMask is the best-known wallet, and Rabby is another wallet made for EVM networks. Both use one 0x address across EVM networks; you switch network inside the app. Ethereum's own site, ethereum.org, has a wallet finder that compares many more by feature and device.",
+      "body": "For Ethereum and other EVM networks:\n- MetaMask: the best-known wallet.\n- Rabby: another wallet made for EVM networks.\nBoth use one 0x address across EVM networks; you switch network inside the app. Ethereum's own site, ethereum.org, has a wallet finder that compares many more by feature and device.",
       "why": "one EVM wallet can hold your coins on Ethereum, Base, Arbitrum and Polygon.",
       "links": [
         {
@@ -240,7 +240,7 @@
       "id": "recap",
       "phase": "conquer",
       "title": "Recap: what you now know",
-      "body": "• EVM addresses start with 0x (Ethereum, Base, Arbitrum, Polygon); Solana addresses don't.\n• Your wallet address is where you receive; a token's address identifies the token and differs on each network.\n• Get wallets only from the official site, typed yourself or bookmarked."
+      "body": "- EVM addresses start with 0x (Ethereum, Base, Arbitrum, Polygon); Solana addresses don't.\n- Your wallet address is where you receive; a token's address identifies the token and differs on each network.\n- Get wallets only from the official site, typed yourself or bookmarked."
     },
     {
       "kind": "live",

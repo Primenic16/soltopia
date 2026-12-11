@@ -27,7 +27,7 @@
       "id": "c3",
       "phase": "learn",
       "title": "What is a hot wallet?",
-      "body": "A hot wallet is a wallet app on a device that's connected to the internet, like a phone app or a browser extension (a small add-on to your web browser). Example: the wallet app on your phone is a hot wallet. It's free and handy for everyday sends, but being online gives hackers and fake sites more chances to reach your keys.",
+      "body": "A hot wallet is a wallet app on a device that's connected to the internet, like a phone app or a browser extension (a small add-on to your web browser). Example: the wallet app on your phone is a hot wallet.\n- Pro: it's free and handy for everyday sends.\n- Con: being online gives hackers and fake sites more chances to reach your keys.",
       "why": "hot wallets trade some safety for convenience, so keep only pocket money there.",
       "art": "ws.m1.card3"
     },
@@ -36,7 +36,7 @@
       "id": "c4",
       "phase": "learn",
       "title": "What is a cold wallet?",
-      "body": "A cold wallet keeps your keys offline, away from the internet, so a hacker far away can't reach them. Keeping keys this way is also called cold storage. Example: many people split their crypto like money at home: a small amount in a hot wallet for spending, like pocket money, and the rest in a cold wallet, like savings in a locked drawer.",
+      "body": "A cold wallet keeps your keys offline, away from the internet, so a hacker far away can't reach them. Keeping keys this way is also called cold storage. Example: many people split their crypto like money at home:\n- Hot wallet: a small amount for spending, like pocket money.\n- Cold wallet: the rest, like savings in a locked drawer.",
       "why": "the more you hold, the more it's worth keeping the keys offline.",
       "art": "ws.m1.card7"
     },
@@ -45,7 +45,7 @@
       "id": "c5",
       "phase": "learn",
       "title": "What is a hardware wallet?",
-      "body": "A hardware wallet is the most common kind of cold wallet: a small device, a bit like a USB stick, that stores your keys inside it. When you send, you approve on the device's own screen, it signs the transaction inside itself, and only the signed message goes out. The keys never touch the internet. Example: Bernie keeps the rescue-boat key on his belt.",
+      "body": "A hardware wallet is the most common kind of cold wallet: a small device, a bit like a USB stick, that stores your keys inside it. When you send:\n- Approve: you approve on the device's own screen.\n- Sign: it signs the transaction inside itself.\n- Send: only the signed message goes out.\nThe keys never touch the internet. Example: Bernie keeps the rescue-boat key on his belt.",
       "why": "keys that never go online are much harder to steal.",
       "art": "ws.m1.card5"
     },
@@ -178,7 +178,7 @@
       "id": "recap",
       "phase": "practise",
       "title": "Recap: what you now know",
-      "body": "• A wallet holds keys; your coins are recorded on the blockchain.\n• Hot wallet = online app, handy; cold or hardware wallet = keys offline, safer.\n• Write down your backup: without keys or backup, nobody can restore your wallet."
+      "body": "- A wallet holds keys; your coins are recorded on the blockchain.\n- Hot wallet = online app, handy; cold or hardware wallet = keys offline, safer.\n- Write down your backup: without keys or backup, nobody can restore your wallet."
     }
   ]
 }

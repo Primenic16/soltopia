@@ -18,7 +18,7 @@
       "id": "c2",
       "phase": "learn",
       "title": "How do you work out percent change?",
-      "body": "Percent change = (new − old) ÷ old × 100. Subtract first, then divide by the old price, then multiply by 100. From 50 to 60 (example): 10 ÷ 50 = 0.2, times 100 = +20%. From 80 to 60: −20 ÷ 80 = −0.25, so −25%. A fall always gives a minus sign.",
+      "body": "Percent change = (new − old) ÷ old × 100.\n- Subtract first.\n- Then divide by the old price.\n- Then multiply by 100.\nFrom 50 to 60 (example): 10 ÷ 50 = 0.2, times 100 = +20%. From 80 to 60: −20 ÷ 80 = −0.25, so −25%. A fall always gives a minus sign.",
       "why": "one formula works for any coin, any price, up or down.",
       "art": "rc.m9.card2"
     },
@@ -196,7 +196,7 @@
       "id": "recap",
       "phase": "conquer",
       "title": "Recap: what you now know",
-      "body": "• Compare coins by percent change, (new − old) ÷ old × 100, over the same window.\n• Start × (1 + change) shows what an amount became; −50% then +50% leaves you below the start.\n• Past moves describe the past: no ranking says what comes next."
+      "body": "- Compare coins by percent change, (new − old) ÷ old × 100, over the same window.\n- Start × (1 + change) shows what an amount became; −50% then +50% leaves you below the start.\n- Past moves describe the past: no ranking says what comes next."
     },
     {
       "kind": "live",

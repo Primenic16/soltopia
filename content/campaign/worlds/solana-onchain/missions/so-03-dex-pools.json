@@ -54,7 +54,7 @@
       "id": "c8",
       "phase": "learn",
       "title": "Example: impermanent loss in numbers",
-      "body": "Example, in a simple pool: Mo adds 1 SOL and 100 USDC while SOL is $100, so $200 in all. SOL's price doubles to $200. Traders buy SOL from the pool until its price matches, leaving Mo's share at about 0.71 SOL and 141 USDC: about $283. Had he just held, he'd have 1 SOL and 100 USDC: $300. The $17 gap is his impermanent loss, before fees.",
+      "body": "Example, in a simple pool:\n- Start: Mo adds 1 SOL and 100 USDC while SOL is $100, so $200 in all.\n- Move: SOL's price doubles to $200. Traders buy SOL from the pool until its price matches.\n- In the pool: Mo's share is about 0.71 SOL and 141 USDC: about $283.\n- Just held: he'd have 1 SOL and 100 USDC: $300.\nThe $17 gap is his impermanent loss, before fees.",
       "why": "the bigger the price move, the bigger the gap.",
       "art": "so.m3.card8"
     },
@@ -63,7 +63,7 @@
       "id": "c6",
       "phase": "learn",
       "title": "What is pool depth?",
-      "body": "A pool's depth, also called its liquidity, is the money sitting in it. A deep pool of $50 million (example) barely notices a $5,000 swap, so the price slips very little. A shallow pool of $50,000 (example) shifts a lot. Like pouring a bucket of water into the sea versus into a paddling pool.",
+      "body": "A pool's depth, also called its liquidity, is the money sitting in it.\n- A deep pool of $50 million (example) barely notices a $5,000 swap, so the price slips very little.\n- A shallow pool of $50,000 (example) shifts a lot.\nLike pouring a bucket of water into the sea versus into a paddling pool.",
       "why": "deeper pools mean less slippage on the same swap.",
       "art": "so.m3.card6"
     },
@@ -185,7 +185,7 @@
       "id": "recap",
       "phase": "conquer",
       "title": "Recap: what you now know",
-      "body": "• A DEX swaps from your wallet against a liquidity pool of two tokens (an AMM); the pool's balance sets the price.\n• Liquidity providers earn swap fees but risk impermanent loss compared with just holding.\n• Deeper pools slip less; slippage tolerance caps it; volume ÷ depth shows how busy a pool is."
+      "body": "- A DEX swaps from your wallet against a liquidity pool of two tokens (an AMM); the pool's balance sets the price.\n- Liquidity providers earn swap fees but risk impermanent loss compared with just holding.\n- Deeper pools slip less; slippage tolerance caps it; volume ÷ depth shows how busy a pool is."
     },
     {
       "kind": "live",

@@ -27,7 +27,7 @@
       "id": "c3",
       "phase": "learn",
       "title": "What are money's three jobs?",
-      "body": "Money does three jobs. Swap: you trade it for things you want. Save: you keep it for later and it still buys things. Measure: prices use it to show what things are worth, like a $20 tag on a shirt.",
+      "body": "Money does three jobs:\n- Swap: you trade it for things you want.\n- Save: you keep it for later and it still buys things.\n- Measure: prices use it to show what things are worth, like a $20 tag on a shirt.",
       "why": "when people ask if crypto is 'real money', they're asking how well it does these three jobs.",
       "art": "cb.m1.card2"
     },
@@ -36,7 +36,7 @@
       "id": "c4",
       "phase": "learn",
       "title": "What makes good money?",
-      "body": "Good money is hard to copy, easy to split into small amounts and easy to carry. Gold is hard to fake but heavy. Paper notes are light but need special printing to stop forgers. Digital money is easy to carry but easy to copy, unless someone checks every payment.",
+      "body": "Good money is hard to copy, easy to split into small amounts and easy to carry. How each kind measures up:\n- Gold: hard to fake but heavy.\n- Paper notes: light but need special printing to stop forgers.\n- Digital money: easy to carry but easy to copy, unless someone checks every payment.",
       "why": "stopping copies is the big problem crypto had to solve.",
       "art": "cb.m1.card6"
     },
@@ -175,7 +175,7 @@
       "id": "recap",
       "phase": "practise",
       "title": "Recap: what you now know",
-      "body": "• Money is a shared agreement that does three jobs: swap, save and measure.\n• Today central banks issue it, and banks keep the records.\n• Crypto asks: could people keep that record together, with no bank?"
+      "body": "- Money is a shared agreement that does three jobs: swap, save and measure.\n- Today central banks issue it, and banks keep the records.\n- Crypto asks: could people keep that record together, with no bank?"
     }
   ]
 }

@@ -18,7 +18,7 @@
       "id": "c2",
       "phase": "learn",
       "title": "How do small candles build a daily candle?",
-      "body": "A day has 24 hours, so six 4-hour candles make one daily candle. The daily open is the first candle's open. The daily close is the last candle's close. The daily high is the highest high of the six, and the daily low is the lowest low. Nothing is lost: it's the same trading, summed up.",
+      "body": "A day has 24 hours, so six 4-hour candles make one daily candle.\n- Daily open: the first candle's open.\n- Daily close: the last candle's close.\n- Daily high: the highest high of the six.\n- Daily low: the lowest low.\nNothing is lost: it's the same trading, summed up.",
       "why": "this is how the real daily charts in this world are built.",
       "art": "mf.m6.card2",
       "demo": {
@@ -95,7 +95,7 @@
       "id": "c6",
       "phase": "learn",
       "title": "How does the trend rule work on the daily chart?",
-      "body": "The game's trend rule from Trends works on any timeframe. On the daily chart, compare the first candle's open with the last candle's close. 5% or more higher with the line rising: uptrend. 5% or more lower with it falling: downtrend. Within 2%: sideways. A messy 4-hour chart can hide a clear daily trend.",
+      "body": "The game's trend rule from Trends works on any timeframe. On the daily chart, compare the first candle's open with the last candle's close.\n- Uptrend: 5% or more higher with the line rising.\n- Downtrend: 5% or more lower with it falling.\n- Sideways: within 2%.\nA messy 4-hour chart can hide a clear daily trend.",
       "why": "the live challenge asks you to call the daily trend with this rule.",
       "art": "mf.m6.card6"
     },
@@ -244,7 +244,7 @@
       "id": "recap",
       "phase": "conquer",
       "title": "Recap: what you now know",
-      "body": "• The timeframe is how long each candle covers.\n• Six 4-hour candles make a day: first open, highest high, lowest low, last close.\n• Short timeframes are noisy; check two and name the one you read."
+      "body": "- The timeframe is how long each candle covers.\n- Six 4-hour candles make a day: first open, highest high, lowest low, last close.\n- Short timeframes are noisy; check two and name the one you read."
     },
     {
       "kind": "live",

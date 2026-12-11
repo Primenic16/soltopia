@@ -109,7 +109,7 @@
       "id": "c3",
       "phase": "learn",
       "title": "Why does the close matter more than the wick?",
-      "body": "A wick shows how far price reached during the candle; the close shows where it ended up. A wick past resistance that closes back inside means price got there and was pushed back, which traders call a rejection. A full close beyond the level means price was still there when the candle finished. So a close is stronger evidence than a wick.",
+      "body": "- Wick: shows how far price reached during the candle.\n- Close: shows where it ended up.\nA wick past resistance that closes back inside means price got there and was pushed back, which traders call a rejection. A full close beyond the level means price was still there when the candle finished. So a close is stronger evidence than a wick.",
       "why": "reading the close, not the wick, helps you tell breakouts from fakeouts.",
       "art": "rc.m2.card3"
     },
@@ -127,7 +127,7 @@
       "id": "c5",
       "phase": "learn",
       "title": "What is a breakdown?",
-      "body": "A breakdown is a breakout downwards: a candle closes below support. The same checks apply. A wick below support that closes back inside is a possible fakeout; a full close below it is stronger evidence. Example: support at $50, a daily candle closes at $47. Neither a breakout nor a breakdown tells you how far price will travel afterwards, or whether it will come back.",
+      "body": "A breakdown is a breakout downwards: a candle closes below support. The same checks apply.\n- A wick below support that closes back inside: a possible fakeout.\n- A full close below it: stronger evidence.\nExample: support at $50, a daily candle closes at $47. Neither a breakout nor a breakdown tells you how far price will travel afterwards, or whether it will come back.",
       "why": "a level can give way in either direction.",
       "art": "rc.m2.card5",
       "demo": {
@@ -352,7 +352,7 @@
       "id": "recap",
       "phase": "conquer",
       "title": "Recap: what you now know",
-      "body": "• A breakout closes beyond a level after a range; a fakeout pokes past and closes back inside.\n• Closes beat wicks, and high volume shows a lot of money changed hands, but any break can still fail.\n• Today's real-data check reviews Mission 1: the ceiling and floor a breakout would have to escape."
+      "body": "- A breakout closes beyond a level after a range; a fakeout pokes past and closes back inside.\n- Closes beat wicks, and high volume shows a lot of money changed hands, but any break can still fail.\n- Today's real-data check reviews Mission 1: the ceiling and floor a breakout would have to escape."
     },
     {
       "kind": "live",

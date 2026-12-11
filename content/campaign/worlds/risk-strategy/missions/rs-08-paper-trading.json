@@ -18,7 +18,7 @@
       "id": "c2",
       "phase": "learn",
       "title": "What are the limits of paper trading?",
-      "body": "Pretend money doesn't scare you. Real money does, and fear changes decisions. People also forget fees and slippage on paper, so paper results often look better than real ones would. Treat a good paper result as practice, never as proof that a plan will work with real money.",
+      "body": "Paper results often look better than real ones would:\n- No fear: pretend money doesn't scare you. Real money does, and fear changes decisions.\n- Forgotten costs: people forget fees and slippage on paper.\nTreat a good paper result as practice, never as proof that a plan will work with real money.",
       "why": "paper skips the feelings that make real trading hard.",
       "art": "rs.m8.card2"
     },
@@ -27,7 +27,7 @@
       "id": "c3",
       "phase": "learn",
       "title": "What is a trading journal?",
-      "body": "A trading journal is a notebook for every practice trade. Write why you entered, your stop, your exit, the result and how you felt. Kim the architect keeps notes on every building, because memory quietly forgets the awkward parts. Notes don't. A line or two per trade is enough.",
+      "body": "A trading journal is a notebook for every practice trade. Write:\n- why you entered\n- your stop and your exit\n- the result\n- how you felt.\nKim the architect keeps notes on every building, because memory quietly forgets the awkward parts. Notes don't. A line or two per trade is enough.",
       "why": "notes remember what you'd rather forget.",
       "art": "rs.m8.card3"
     },
@@ -54,7 +54,7 @@
       "id": "c5",
       "phase": "learn",
       "title": "How to count the costs",
-      "body": "To make paper results more honest, add the costs. If each practice trade would have cost $2 in fees (example) and you made 30, subtract $60. Note slippage too: planned exit $45, realistic exit $44 (example). The closer practice is to real life, the more it can teach you.",
+      "body": "To make paper results more honest, add the costs.\n- Fees: if each practice trade would have cost $2 in fees (example) and you made 30, subtract $60.\n- Slippage: note it too. Planned exit $45, realistic exit $44 (example).\nThe closer practice is to real life, the more it can teach you.",
       "why": "honest practice gives honest lessons.",
       "art": "rs.m8.card5"
     },
@@ -175,7 +175,7 @@
       "id": "recap",
       "phase": "practise",
       "title": "Recap: what you now know",
-      "body": "• Paper trading = pretend money, real prices; results can look better because there's no fear and costs get forgotten.\n• A journal records why you entered, your stop, your exit and how you felt.\n• Reviewing it shows repeated habits, which matter more than one lucky win."
+      "body": "- Paper trading = pretend money, real prices; results can look better because there's no fear and costs get forgotten.\n- A journal records why you entered, your stop, your exit and how you felt.\n- Reviewing it shows repeated habits, which matter more than one lucky win."
     }
   ]
 }

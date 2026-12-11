@@ -36,7 +36,7 @@
       "id": "c4",
       "phase": "learn",
       "title": "What is a test transaction?",
-      "body": "A test transaction is a small send you make first, to prove the address and network work before you send the rest. Example: before sending 200 USDC, send 1 USDC, check it arrived, then send the other 199. It costs one extra small fee. You can check any confirmed send on a block explorer by searching the address or the transaction.",
+      "body": "A test transaction is a small send you make first, to prove the address and network work before you send the rest. Example, before sending 200 USDC:\n- Send 1 USDC.\n- Check it arrived.\n- Send the other 199.\nIt costs one extra small fee. You can check any confirmed send on a block explorer by searching the address or the transaction.",
       "why": "a small test costs a tiny fee and can save the whole amount.",
       "art": "ws.m5.card4"
     },
@@ -171,7 +171,7 @@
       "id": "recap",
       "phase": "conquer",
       "title": "Recap: what you now know",
-      "body": "• Paste the address, check its first and last characters, and match the network on both sides.\n• Sends are final: test a small amount first, then check it on a block explorer.\n• Send to a wallet address, never to a token's address; a token has its own address on each network."
+      "body": "- Paste the address, check its first and last characters, and match the network on both sides.\n- Sends are final: test a small amount first, then check it on a block explorer.\n- Send to a wallet address, never to a token's address; a token has its own address on each network."
     },
     {
       "kind": "live",

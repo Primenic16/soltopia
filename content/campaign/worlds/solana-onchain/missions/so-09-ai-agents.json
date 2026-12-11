@@ -27,7 +27,7 @@
       "id": "c3",
       "phase": "learn",
       "title": "How to set limits for an agent",
-      "body": "Never give an agent your seed phrase or full access to your main wallet. Give it a small, separate wallet holding only what you could afford to lose. Add spending limits, and review what it's allowed to approve. Like a pocket-money card for a teenager: useful, capped, and never the keys to the house.",
+      "body": "Keep an agent on a short leash.\n- Never give it your seed phrase or full access to your main wallet.\n- Give it a small, separate wallet holding only what you could afford to lose.\n- Add spending limits, and review what it's allowed to approve.\nLike a pocket-money card for a teenager: useful, capped, and never the keys to the house.",
       "why": "limits cap the damage if the agent gets it wrong.",
       "art": "so.m9.card3"
     },
@@ -36,7 +36,7 @@
       "id": "c4",
       "phase": "learn",
       "title": "How to spot a fake AI trading bot",
-      "body": "Scammers love the word AI. 'Our bot guarantees 3% profit a day' (example) is a classic lie: no bot can promise profit, because nobody knows future prices. Other red flags: asking for your seed phrase, pressure to deposit fast, or showing only winning trades. If a promise sounds too good to be true, it is.",
+      "body": "Scammers love the word AI. 'Our bot guarantees 3% profit a day' (example) is a classic lie: no bot can promise profit, because nobody knows future prices. Other red flags:\n- asking for your seed phrase\n- pressure to deposit fast\n- showing only winning trades.\nIf a promise sounds too good to be true, it is.",
       "why": "a guarantee of profit is the surest sign of a scam.",
       "art": "so.m9.card4"
     },
@@ -170,7 +170,7 @@
       "id": "recap",
       "phase": "practise",
       "title": "Recap: what you now know",
-      "body": "• An AI agent acts within limits, reading data through APIs like CoinGecko's.\n• Never give it a seed phrase: use a small separate wallet with spending limits.\n• Agents can hallucinate or be tricked by prompt injection, and any guaranteed profit is a scam sign."
+      "body": "- An AI agent acts within limits, reading data through APIs like CoinGecko's.\n- Never give it a seed phrase: use a small separate wallet with spending limits.\n- Agents can hallucinate or be tricked by prompt injection, and any guaranteed profit is a scam sign."
     }
   ]
 }

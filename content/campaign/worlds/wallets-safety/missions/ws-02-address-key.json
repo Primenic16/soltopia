@@ -54,7 +54,7 @@
       "id": "c6",
       "phase": "learn",
       "title": "What do you share, and what do you hide?",
-      "body": "A simple rule: the address is for receiving, the private key is for spending. Share the address with anyone who pays you. Keep the key, and anything that can rebuild it, completely secret. If anyone asks for your private key, even a friend or 'support', the answer is no. Nobody needs it to send you money.",
+      "body": "A simple rule: the address is for receiving, the private key is for spending.\n- Address: share it with anyone who pays you.\n- Private key: keep it, and anything that can rebuild it, completely secret.\nIf anyone asks for your private key, even a friend or 'support', the answer is no. Nobody needs it to send you money.",
       "why": "one simple rule blocks most thefts.",
       "art": "ws.m2.card6"
     },
@@ -166,7 +166,7 @@
       "id": "recap",
       "phase": "practise",
       "title": "Recap: what you now know",
-      "body": "• Public address = for receiving, safe to share; anyone can see its balance and history.\n• Private key = signs your sends; whoever has it controls the wallet. Never share it.\n• The address is made from the key, and nobody can work the key out backwards."
+      "body": "- Public address = for receiving, safe to share; anyone can see its balance and history.\n- Private key = signs your sends; whoever has it controls the wallet. Never share it.\n- The address is made from the key, and nobody can work the key out backwards."
     }
   ]
 }

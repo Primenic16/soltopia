@@ -18,7 +18,7 @@
       "id": "c2",
       "phase": "learn",
       "title": "What is a rug pull?",
-      "body": "In a rug pull, a team launches a token and hypes it, buyers pile in, then the team takes the money and vanishes. Often they pull the liquidity, the money that lets holders sell, so the price collapses and nobody can get out. Warning signs: an anonymous team, and liquidity that isn't locked.",
+      "body": "In a rug pull, a team launches a token and hypes it, buyers pile in, then the team takes the money and vanishes. Often they pull the liquidity, the money that lets holders sell, so the price collapses and nobody can get out. Warning signs:\n- an anonymous team\n- liquidity that isn't locked",
       "why": "knowing the pattern helps you spot it before you buy in.",
       "art": "ws.m9.card2"
     },
@@ -27,7 +27,7 @@
       "id": "c3",
       "phase": "learn",
       "title": "What is locked liquidity?",
-      "body": "A token's liquidity often sits in a trading pool: money ready for people to buy and sell against. Locked liquidity is held by a smart contract, so the team can't take it out until a set date. Unlocked liquidity can be withdrawn by the team at any time. Example: pull it all, and holders are left with tokens nobody can buy.",
+      "body": "A token's liquidity often sits in a trading pool: money ready for people to buy and sell against.\n- Locked liquidity: held by a smart contract, so the team can't take it out until a set date.\n- Unlocked liquidity: can be withdrawn by the team at any time.\nExample: pull it all, and holders are left with tokens nobody can buy.",
       "why": "unlocked liquidity is the door a rug pull walks out of.",
       "art": "ws.m9.card5"
     },
@@ -36,7 +36,7 @@
       "id": "c4",
       "phase": "learn",
       "title": "What is a pump and dump?",
-      "body": "In a pump and dump, a group quietly buys a tiny coin, then hypes it everywhere. New buyers rush in and the price shoots up: the pump. The group sells everything to those late buyers and the price crashes: the dump. Example: a sudden volume spike on a tiny coin, with loud hype around it, is a warning sign.",
+      "body": "In a pump and dump, a group quietly buys a tiny coin, then hypes it everywhere.\n- The pump: new buyers rush in and the price shoots up.\n- The dump: the group sells everything to those late buyers and the price crashes.\nExample: a sudden volume spike on a tiny coin, with loud hype around it, is a warning sign.",
       "why": "if you hear about the pump, you're probably the late buyer.",
       "art": "ws.m9.card3"
     },
@@ -45,7 +45,7 @@
       "id": "c5",
       "phase": "learn",
       "title": "What is FOMO?",
-      "body": "FOMO, short for fear of missing out, is the worry that everyone else is getting rich without you. Scammers use it on purpose: 'Buy now before it's too late!', countdown timers, 'only 10 spots left'. It pushes you to act before you think. Honest projects don't rush you. Example: feel rushed? Close the app and come back tomorrow.",
+      "body": "FOMO, short for fear of missing out, is the worry that everyone else is getting rich without you. Scammers use it on purpose:\n- 'Buy now before it's too late!'\n- countdown timers\n- 'only 10 spots left'\nIt pushes you to act before you think. Honest projects don't rush you. Example: feel rushed? Close the app and come back tomorrow.",
       "why": "rushing you is how scammers stop you checking.",
       "art": "ws.m9.card4"
     },
@@ -63,7 +63,7 @@
       "id": "c7",
       "phase": "learn",
       "title": "What is an all-time high?",
-      "body": "A coin's all-time high, or peak, is the highest price it ever reached. Example: '80% below its peak' means it's now 80% lower, so a coin that peaked at $1 would be at $0.20. Less than 25% below is close to the peak; more than 75% below is very far. Past falls are history, not a forecast.",
+      "body": "A coin's all-time high, or peak, is the highest price it ever reached. Example: '80% below its peak' means it's now 80% lower, so a coin that peaked at $1 would be at $0.20.\n- Close to the peak: less than 25% below.\n- Very far: more than 75% below.\nPast falls are history, not a forecast.",
       "why": "buying at peak hype can mean a long way down.",
       "art": "ws.m9.card7"
     },
@@ -169,7 +169,7 @@
       "id": "recap",
       "phase": "conquer",
       "title": "Recap: what you now know",
-      "body": "• Guaranteed returns and pressure are red flags; slow down.\n• Rug pull: buyers pile in, the team pulls unlocked liquidity and vanishes. Pump and dump: hype, spike, crash.\n• Peak = all-time high; '% below peak' shows how far it fell. Compare swings by size, ignoring the sign."
+      "body": "- Guaranteed returns and pressure are red flags; slow down.\n- Rug pull: buyers pile in, the team pulls unlocked liquidity and vanishes. Pump and dump: hype, spike, crash.\n- Peak = all-time high; '% below peak' shows how far it fell. Compare swings by size, ignoring the sign."
     },
     {
       "kind": "live",

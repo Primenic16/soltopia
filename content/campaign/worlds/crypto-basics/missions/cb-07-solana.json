@@ -27,7 +27,7 @@
       "id": "c3",
       "phase": "learn",
       "title": "What is SOL, and what is staking?",
-      "body": "Solana's own coin is SOL. Every transaction pays its small fee in SOL. SOL is also used for staking: validators lock up SOL as a deposit that shows they'll play fair, and earn rewards for honest work. Holders can stake their SOL with a validator too.",
+      "body": "Solana's own coin is SOL. It has two jobs:\n- Fees: every transaction pays its small fee in SOL.\n- Staking: validators lock up SOL as a deposit that shows they'll play fair, and earn rewards for honest work. Holders can stake their SOL with a validator too.",
       "why": "SOL pays for the network and helps keep it secure.",
       "art": "cb.m7.card3"
     },
@@ -45,7 +45,7 @@
       "id": "c5",
       "phase": "learn",
       "title": "What is the 24-hour change?",
-      "body": "Prices usually come with a 24-hour change (24h change): how much the price moved since the same time yesterday, as a percentage. Examples: +3% means 3% higher than 24 hours ago; −8% means 8% lower. To find the biggest move, compare the size and ignore the plus or minus: −8% is a bigger move than +3%.",
+      "body": "Prices usually come with a 24-hour change (24h change): how much the price moved since the same time yesterday, as a percentage. Examples:\n- +3%: 3% higher than 24 hours ago.\n- −8%: 8% lower.\nTo find the biggest move, compare the size and ignore the plus or minus: −8% is a bigger move than +3%.",
       "why": "the real-data challenge shows today's real numbers, and you'll read them this way.",
       "art": "cb.m7.card5"
     },
@@ -166,7 +166,7 @@
       "id": "recap",
       "phase": "conquer",
       "title": "Recap: what you now know",
-      "body": "• Solana (2020) is built for speed, with tiny fees.\n• SOL pays the fees and is staked to help secure the network.\n• A 24h change shows a day's move (compare size, ignore the sign); volume is how much money was traded."
+      "body": "- Solana (2020) is built for speed, with tiny fees.\n- SOL pays the fees and is staked to help secure the network.\n- A 24h change shows a day's move (compare size, ignore the sign); volume is how much money was traded."
     },
     {
       "kind": "live",

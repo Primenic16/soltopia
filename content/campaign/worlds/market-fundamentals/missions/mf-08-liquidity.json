@@ -27,7 +27,7 @@
       "id": "c7",
       "phase": "learn",
       "title": "What are bids, asks and the order book?",
-      "body": "Buyers post bids: orders saying what they'll pay. Sellers post asks: orders saying what they want to receive. All the waiting bids and asks together make the order book, a live list kept by every exchange. Example: bids at 99, 98 and 97, asks at 101, 102 and 103. A trade happens when a buyer and a seller agree on a price.",
+      "body": "- Bids: buyers post orders saying what they'll pay.\n- Asks: sellers post orders saying what they want to receive.\n- Order book: all the waiting bids and asks together, a live list kept by every exchange.\nExample: bids at 99, 98 and 97, asks at 101, 102 and 103. A trade happens when a buyer and a seller agree on a price.",
       "why": "the order book shows the orders a big trade would have to eat through.",
       "art": "mf.m8.card7"
     },
@@ -36,7 +36,7 @@
       "id": "c3",
       "phase": "learn",
       "title": "What is the spread?",
-      "body": "The best bid is the highest one; the best ask is the lowest one. The bid-ask spread, or just the spread, is the gap between them. Highest bid 99, lowest ask 101 (example): a spread of 2. Buy right away and sell right away, and you lose about that gap. Liquid markets have small spreads; thin ones have wide, costly spreads.",
+      "body": "- Best bid: the highest bid.\n- Best ask: the lowest ask.\nThe bid-ask spread, or just the spread, is the gap between them. Highest bid 99, lowest ask 101 (example): a spread of 2. Buy right away and sell right away, and you lose about that gap. Liquid markets have small spreads; thin ones have wide, costly spreads.",
       "why": "a wide spread is a hidden cost every time you trade.",
       "art": "mf.m8.card3"
     },
@@ -175,7 +175,7 @@
       "id": "recap",
       "phase": "conquer",
       "title": "Recap: what you now know",
-      "body": "• Liquidity = how easily you trade without moving the price.\n• Spread = lowest ask − highest bid; thin markets have wide spreads and more slippage.\n• High volume is a good clue to a liquid market."
+      "body": "- Liquidity = how easily you trade without moving the price.\n- Spread = lowest ask − highest bid; thin markets have wide spreads and more slippage.\n- High volume is a good clue to a liquid market."
     },
     {
       "kind": "live",

@@ -45,7 +45,7 @@
       "id": "c4",
       "phase": "learn",
       "title": "How do you stop a feeling deciding for you?",
-      "body": "The fix has four steps. First, write your plan while calm. Later, when you feel a rush of fear or greed, notice it. Then pause and wait: walk, breathe, let it settle. Last, check your written plan and do only what it says. The pause lets the feeling pass so the plan decides.",
+      "body": "The fix has four steps:\n- Write: write your plan while calm.\n- Notice: later, when you feel a rush of fear or greed, notice it.\n- Pause: wait. Walk, breathe, let it settle.\n- Check: check your written plan and do only what it says.\nThe pause lets the feeling pass so the plan decides.",
       "why": "the plan you wrote calm is smarter than the feeling you have now.",
       "art": "rs.m7.card4"
     },
@@ -63,7 +63,7 @@
       "id": "c6",
       "phase": "learn",
       "title": "Example: what $100 became",
-      "body": "Turning a move into money makes it feel real. $100 × (1 + %) gives the new value. A week of −15% (example): $100 × (1 − 15%) = $85. A week of +15%: $115. Seeing dollars can set off fear and greed even more than percent does, which is why the plan should be written before you look.",
+      "body": "Turning a move into money makes it feel real. $100 × (1 + %) gives the new value.\n- A week of −15% (example): $100 × (1 − 15%) = $85.\n- A week of +15%: $115.\nSeeing dollars can set off fear and greed even more than percent does, which is why the plan should be written before you look.",
       "why": "you'll see real dollar swings next; notice how they feel.",
       "art": "rs.m7.card6"
     },
@@ -174,7 +174,7 @@
       "id": "recap",
       "phase": "conquer",
       "title": "Recap: what you now know",
-      "body": "• FOMO rushes in, panic selling rushes out, and revenge trading chases a loss.\n• The fix: write the plan, notice the rush, pause, then check the written plan.\n• % change = (new − old) ÷ old × 100, and $100 × (1 + %) shows what it became."
+      "body": "- FOMO rushes in, panic selling rushes out, and revenge trading chases a loss.\n- The fix: write the plan, notice the rush, pause, then check the written plan.\n- % change = (new − old) ÷ old × 100, and $100 × (1 + %) shows what it became."
     },
     {
       "kind": "live",

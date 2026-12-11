@@ -9,7 +9,7 @@
       "id": "c8",
       "phase": "learn",
       "title": "What is technical analysis?",
-      "body": "Technical analysis means studying a coin's past prices and volume on a chart to describe what the market did. It's different from fundamental analysis, which studies the project itself: its team, its use and its supply. Technical analysis uses tools called indicators. An indicator is a number or a line worked out from past prices, like an average of the last 7 closes (example).",
+      "body": "- Technical analysis: studying a coin's past prices and volume on a chart to describe what the market did.\n- Fundamental analysis: studying the project itself: its team, its use and its supply.\nTechnical analysis uses tools called indicators. An indicator is a number or a line worked out from past prices, like an average of the last 7 closes (example).",
       "why": "every tool in this world reads the past; none of them can see the future.",
       "art": "rc.m1.card8"
     },
@@ -18,7 +18,7 @@
       "id": "c1",
       "phase": "learn",
       "title": "What are support and resistance?",
-      "body": "Support is a price level where falls kept stopping in the past: a floor, where buyers stepped in. Resistance is a level where rises kept stopping: a ceiling, where sellers stepped in. Example: Ali's fish sells out whenever it drops to about $4, so $4 acts like support. On a chart, look for prices where the candles turned the same way again and again.",
+      "body": "- Support: a price level where falls kept stopping in the past: a floor, where buyers stepped in.\n- Resistance: a level where rises kept stopping: a ceiling, where sellers stepped in.\nExample: Ali's fish sells out whenever it drops to about $4, so $4 acts like support. On a chart, look for prices where the candles turned the same way again and again.",
       "why": "support and resistance give you names for the floors and ceilings you see on any chart.",
       "art": "rc.m1.card1",
       "demo": {
@@ -145,7 +145,7 @@
       "id": "c6",
       "phase": "learn",
       "title": "How do you find the recent range?",
-      "body": "Pick a stretch of candles, like the last 14 daily candles. The highest high, the top of the tallest upper wick, is the resistance people watch. The lowest low, the bottom of the deepest lower wick, is support. The range is everything in between: the band of prices the coin has been moving in.",
+      "body": "Pick a stretch of candles, like the last 14 daily candles.\n- Resistance: the highest high, the top of the tallest upper wick, is the one people watch.\n- Support: the lowest low, the bottom of the deepest lower wick.\n- Range: everything in between, the band of prices the coin has been moving in.",
       "why": "today's real-data check asks for exactly these two numbers.",
       "art": "rc.m1.card6"
     },
@@ -313,7 +313,7 @@
       "id": "recap",
       "phase": "conquer",
       "title": "Recap: what you now know",
-      "body": "• Support is a past floor, resistance a past ceiling; treat them as zones.\n• More touches mean more attention, but levels can break, and broken levels can flip roles.\n• The highest high and lowest low of a recent stretch frame the range; then say where the last close sits."
+      "body": "- Support is a past floor, resistance a past ceiling; treat them as zones.\n- More touches mean more attention, but levels can break, and broken levels can flip roles.\n- The highest high and lowest low of a recent stretch frame the range; then say where the last close sits."
     },
     {
       "kind": "live",
