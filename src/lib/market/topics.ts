@@ -256,9 +256,9 @@ export function buildTickerCheck(query: string, results: SearchCoin[], fetchedAt
     const opts = rotate([top, ...others].map((r) => ({ id: r.id, label: `${r.name} (${r.symbol.toUpperCase()})` })), seed(fetchedAt.slice(0, 10)) % 3);
     out.push({
       kind: "choice", id: "tick-original", phase: "conquer",
-      prompt: "Which one is the real, biggest one?",
+      prompt: "Which one has the biggest market cap (best rank)?",
       choices: opts, answer: top.id,
-      explain: `${top.name} is #${top.market_cap_rank}. Copycats borrow famous names.`,
+      explain: `${top.name} is #${top.market_cap_rank}. Copycats borrow famous names, so check the token address too.`,
       table: tickTable,
       data,
     } satisfies ChoiceStep);
@@ -268,11 +268,11 @@ export function buildTickerCheck(query: string, results: SearchCoin[], fetchedAt
     kind: "match", id: "tick-safe", phase: "conquer",
     prompt: `A DM says "${sym} is pumping!" Match each clue.`,
     pairs: [
-      { left: "Contract address", right: "Proves the token" },
+      { left: "Token (contract or mint) address", right: "Proves the token" },
       { left: "Ticker", right: "Easy to copy" },
       { left: "Unasked DM", right: "Warning sign" },
     ],
-    explain: "Only the contract address proves which token it is.",
+    explain: "Only the token address (contract, or mint on Solana) proves which token it is.",
     data,
   } satisfies MatchStep);
   return out;
@@ -334,7 +334,7 @@ export function buildHypeCheck(all: HypeRow[], categoryName: string, category: s
         prompt: "Tap the biggest 7-day swing, up or down.",
         bars: moved.map((r) => ({ label: r.name, value: r.price_change_percentage_7d_in_currency!, display: fmtPct(r.price_change_percentage_7d_in_currency!) })),
         answer: moved.indexOf(byMove[0]),
-        explain: `Swings like this are normal for ${categoryName} coins.`,
+        explain: `Past swings like this have been common for ${categoryName} coins. Past data, not a promise.`,
         data,
       } satisfies BarPickStep);
     }
