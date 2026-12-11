@@ -9,7 +9,7 @@
       "id": "c1",
       "phase": "learn",
       "title": "What is cryptocurrency?",
-      "body": "Cryptocurrency, or crypto, is digital money you send over the internet. Instead of a bank keeping the record, a network of computers keeps it, and they all check each other. Think of a group chat where everyone keeps a copy of who paid whom.",
+      "body": "Yesterday Sollie learned what money is. Today Ellie's overseas buyer offers to pay in crypto, and Sollie asks what that even is.\nCryptocurrency, or crypto, is digital money you send over the internet. Instead of a bank keeping the record, a network of computers keeps it, and they all check each other. Think of a group chat where everyone keeps a copy of who paid whom.",
       "why": "you don't need a bank's permission to send it, and no single company owns the record.",
       "art": "cb.m2.card1"
     },
@@ -18,7 +18,7 @@
       "id": "c2",
       "phase": "learn",
       "title": "What is cryptography?",
-      "body": "Cryptography is maths that locks information so only the right person can open or sign it. Crypto is named after it. You sign each payment with a secret key that only you hold, which makes a digital signature. Anyone can check the signature is real without ever seeing your key. Like a wax seal only you can make.",
+      "body": "Sollie asks how the network knows the payment really came from the buyer. Cryptography is maths that locks information so only the right person can open or sign it. Crypto is named after it. You sign each payment with a secret key that only you hold, which makes a digital signature. Anyone can check the signature is real without seeing your key. Like a wax seal only you can make.",
       "why": "cryptography proves a payment really came from the owner.",
       "art": "cb.m2.card2"
     },
@@ -27,7 +27,7 @@
       "id": "c3",
       "phase": "learn",
       "title": "What is the double-spend problem?",
-      "body": "Digital things are easy to copy: you can send one photo a thousand times. If money worked like that, you could spend the same coin twice. That risk is called the double-spend problem. Crypto solves it: the network checks every payment against the shared record. Example: you pay Ana 1 coin, then try to pay Ben the same coin. The second payment is refused.",
+      "body": "Sollie worries the buyer could just copy his coins. Digital things are easy to copy: you can send one photo a thousand times. If money worked like that, you could spend the same coin twice. That risk is called the double-spend problem. Crypto solves it: the network checks every payment against the shared record. Example: you pay Ana 1 coin, then try to pay Ben the same coin. The second payment is refused.",
       "why": "this is what lets digital money work with no bank checking.",
       "art": "cb.m2.card5"
     },
@@ -36,7 +36,7 @@
       "id": "c4",
       "phase": "learn",
       "title": "Which cryptocurrency came first?",
-      "body": "The first cryptocurrency was Bitcoin, launched in 2009. Today there are thousands. A few are huge, like Bitcoin, Ethereum and Solana, each used by millions of people. Many are small experiments, and many have already failed and are now worth almost nothing. Each one runs on its own rules, set by the people who built it.",
+      "body": "The buyer could pay with many different coins. The first cryptocurrency was Bitcoin, launched in 2009. Today there are thousands. A few are huge, like Bitcoin, Ethereum and Solana, each used by millions of people. Many are small experiments, and many have already failed and are now worth almost nothing. Each one runs on its own rules, set by the people who built it.",
       "why": "'crypto' isn't one thing. Each coin has its own network, rules and risks, so you judge them one by one.",
       "art": "cb.m2.card3"
     },
@@ -45,7 +45,7 @@
       "id": "c5",
       "phase": "learn",
       "title": "Who sets a crypto's price?",
-      "body": "Nobody fixes a crypto's price. It's whatever buyers and sellers agree on, trade after trade, and crypto markets never close, not even at night. More eager buyers push the price up; more eager sellers push it down. It can move a lot in a single day.",
+      "body": "Sollie asks who decides what the buyer's coins are worth. Nobody fixes a crypto's price. It's whatever buyers and sellers agree on, trade after trade, and crypto markets never close, not even at night. More eager buyers push the price up; more eager sellers push it down. It can move a lot in a single day.",
       "why": "no creator, company or website can promise what a coin will be worth.",
       "art": "cb.m2.card4"
     },
@@ -54,7 +54,7 @@
       "id": "c6",
       "phase": "learn",
       "title": "What is a ticker, and what is 0.01 BTC?",
-      "body": "Each coin has a short code called a ticker:\n- BTC: Bitcoin\n- ETH: Ethereum\n- SOL: Solana\nYou don't have to buy a whole coin, either. Crypto splits into tiny pieces, like a dollar splits into cents. Example with a made-up price: if 1 BTC cost $1,000, then 0.01 BTC would cost $10. Multiplying by 0.01 is the same as dividing by 100.",
+      "body": "On Ellie's screen, each coin has a short code called a ticker:\n- BTC: Bitcoin\n- ETH: Ethereum\n- SOL: Solana\nYou don't need a whole coin. Crypto splits into tiny pieces, like a dollar splits into cents. Example with a made-up price: if 1 BTC cost $1,000, then 0.01 BTC would cost $10. Multiplying by 0.01 is the same as dividing by 100.",
       "why": "prices are listed by ticker, and the real-data challenge asks you to price 0.01 BTC this way.",
       "art": "cb.m2.card6"
     },
@@ -63,7 +63,7 @@
       "id": "c7",
       "phase": "learn",
       "title": "What is market cap?",
-      "body": "Market capitalisation, or market cap, is the total value of all of a coin's coins in circulation. Coins in circulation, called the circulating supply, are the ones that exist and can be traded right now. The sum is: market cap = price × circulating supply. Example: a coin at $10 with 1 million coins in circulation has a market cap of $10 × 1 million = $10 million.",
+      "body": "Sollie asks which coin is the biggest. Market capitalisation, or market cap, is the total value of all of a coin's coins in circulation. Coins in circulation, called the circulating supply, are the ones that can be traded right now. The sum: market cap = price × circulating supply. Example: a coin at $10 with 1 million coins in circulation has a market cap of $10 × 1 million = $10 million.",
       "why": "market cap measures the size of the whole coin, not one piece of it. When people say 'the biggest crypto', they mean the biggest market cap.",
       "art": "cb.m2.card7"
     },
@@ -72,7 +72,7 @@
       "id": "c8",
       "phase": "learn",
       "title": "Example: why price alone misleads",
-      "body": "Two made-up coins:\n- Coin A: costs $1 and has 50 billion coins in circulation: $1 × 50 billion = $50 billion market cap.\n- Coin B: costs $500 with 10 million coins: $500 × 10 million = $5 billion.\nCoin A is ten times bigger, even though each coin is far cheaper. Real coins like USDC and Tether (USDT) cost about $1 each, yet are huge. The stablecoins mission, later in this world, explains why.",
+      "body": "Sollie bets the cheapest coin is the smallest. Two made-up coins:\n- Coin A: $1 with 50 billion coins in circulation: $1 × 50 billion = $50 billion market cap.\n- Coin B: $500 with 10 million coins: $500 × 10 million = $5 billion.\nCoin A is ten times bigger, though each coin is far cheaper. Real coins like USDC and Tether (USDT) cost about $1 each, yet are huge. The stablecoins mission, later in this world, explains why.",
       "why": "to find the biggest crypto, compare market caps, never prices. The real-data challenge shows real prices and coin counts from CoinGecko, a website that tracks crypto data.",
       "art": "cb.m2.card8"
     },
@@ -157,7 +157,7 @@
       "kind": "choice",
       "id": "q5",
       "phase": "practise",
-      "prompt": "A friend abroad wants to send you crypto at midnight on a Sunday. What does the payment need?",
+      "prompt": "Ellie's buyer abroad wants to send her crypto at midnight on a Sunday. What does the payment need?",
       "choices": [
         {
           "id": "network",
@@ -180,7 +180,7 @@
       "id": "recap",
       "phase": "conquer",
       "title": "Recap: what you now know",
-      "body": "- Crypto is digital money; a network of computers keeps the record, and cryptography proves who sent a payment.\n- The network solves the double-spend problem. Buyers and sellers set the price, and tickers like BTC name the coins.\n- Market cap = price × circulating supply. Compare market caps, not prices, to find the biggest."
+      "body": "- Crypto is digital money; a network of computers keeps the record, and cryptography proves who sent a payment.\n- The network solves the double-spend problem. Buyers and sellers set the price, and tickers like BTC name the coins.\n- Market cap = price × circulating supply. Compare market caps, not prices, to find the biggest.\nNext: the buyer's payment arrives, and Ellie shows Sollie the record book it's written in."
     },
     {
       "kind": "live",

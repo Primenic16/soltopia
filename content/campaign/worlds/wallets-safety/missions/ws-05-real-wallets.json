@@ -9,7 +9,7 @@
       "id": "c1",
       "phase": "learn",
       "title": "What is the EVM?",
-      "body": "The EVM, short for Ethereum Virtual Machine, is the engine that runs smart contracts on Ethereum. Other networks copied it, such as Base, Arbitrum and Polygon. They're separate networks, but they share the same address format, so one EVM wallet address works on all of them. Example: one phone number that works in several countries.",
+      "body": "Yesterday Sollie chose to hold his own keys. Today Lea asks for help: a friend wants to pay her in USDC on Base. What is Base? The EVM, short for Ethereum Virtual Machine, is the engine that runs smart contracts on Ethereum. Other networks copied it, such as Base, Arbitrum and Polygon. They're separate networks, but share the same address format, so one EVM wallet address works on all of them.",
       "why": "one EVM wallet covers many networks, but each send still happens on one chosen network.",
       "art": "ws.real.card2"
     },
@@ -18,7 +18,7 @@
       "id": "c2",
       "phase": "learn",
       "title": "How do you tell Solana and EVM addresses apart?",
-      "body": "Check the start and the length:\n- EVM: addresses start with 0x followed by 40 characters (0 to 9 and a to f).\n- Solana: addresses never start with 0x and are 32 to 44 characters, mixing capitals and small letters.\nExample (made up, shortened): 0x71C7…976F is an EVM address; 7xKX…sAsU is a Solana address.",
+      "body": "Lea has two addresses, one for Solana and one for EVM networks. How does she tell them apart? Check the start and the length:\n- EVM: addresses start with 0x followed by 40 characters (0 to 9 and a to f).\n- Solana: addresses never start with 0x and are 32 to 44 characters, mixing capitals and small letters.\nExample (made up, shortened): 0x71C7…976F is EVM; 7xKX…sAsU is Solana.",
       "why": "one look at the start tells you which network family an address belongs to.",
       "art": "ws.real.card1"
     },
@@ -27,7 +27,7 @@
       "id": "c3",
       "phase": "learn",
       "title": "What is a token address?",
-      "body": "A token address is the address of the smart contract that created a token; on Solana it's called the mint address. It identifies the token, like a barcode. Example: USDC exists on many networks, with a different token address on each. Your wallet address is a different thing: it's where you receive. You send to a wallet address, never to a token address.",
+      "body": "Her friend also finds a USDC 'token address'. Is that where to pay? A token address is the address of the smart contract that created a token; on Solana it's called the mint address. It identifies the token, like a barcode. Example: USDC exists on many networks, with a different token address on each. Your wallet address is where you receive. You send to a wallet address, never to a token address.",
       "why": "a token address tells you which token is real; it's never where you send money.",
       "art": "ws.real.card7"
     },
@@ -36,7 +36,7 @@
       "id": "c4",
       "phase": "learn",
       "title": "Which wallets work with Solana?",
-      "body": "These are real, popular wallets for Solana, from their official sites:\n- Phantom and Solflare: wallet apps built for Solana, on phone and browser.\n- Backpack: a self-custody wallet for Solana, Ethereum, Base and more.\nSoltopia isn't paid by any of them, and this isn't advice: compare them and pick what suits you.",
+      "body": "Now Sollie wants a wallet app of his own. These are real, popular wallets for Solana, from their official sites:\n- Phantom and Solflare: wallet apps built for Solana, on phone and browser.\n- Backpack: a self-custody wallet for Solana, Ethereum, Base and more.\nSoltopia isn't paid by any of them, and this isn't advice: compare them and pick what suits you.",
       "why": "knowing the real names makes fakes easier to spot.",
       "links": [
         {
@@ -61,7 +61,7 @@
       "id": "c5",
       "phase": "learn",
       "title": "Which wallets work with EVM networks?",
-      "body": "For Ethereum and other EVM networks:\n- MetaMask: the best-known wallet.\n- Rabby: another wallet made for EVM networks.\nBoth use one 0x address across EVM networks; you switch network inside the app. Ethereum's own site, ethereum.org, has a wallet finder that compares many more by feature and device.",
+      "body": "Lea's Base address needs an EVM wallet. For Ethereum and other EVM networks:\n- MetaMask: the best-known wallet.\n- Rabby: another wallet made for EVM networks.\nBoth use one 0x address across EVM networks; you switch network inside the app. Ethereum's own site, ethereum.org, has a wallet finder that compares many more by feature and device.",
       "why": "one EVM wallet can hold your coins on Ethereum, Base, Arbitrum and Polygon.",
       "links": [
         {
@@ -86,7 +86,7 @@
       "id": "c6",
       "phase": "learn",
       "title": "Which companies make hardware wallets?",
-      "body": "Ledger and Trezor make hardware wallets: small devices that keep your keys offline and work with Bitcoin, Ethereum, Solana and more. You connect only to approve a transaction on the device's own screen. Buy only from the maker's own site, never second-hand: a tampered device could come with keys someone else knows.",
+      "body": "Bernie keeps his savings offline, like his rescue-boat key. Ledger and Trezor make hardware wallets: small devices that keep your keys offline and work with Bitcoin, Ethereum, Solana and more. You connect only to approve a transaction on the device's own screen. Buy only from the maker's own site, never second-hand: a tampered device could come with keys someone else knows.",
       "why": "a hardware wallet is only safe if nobody touched it before you.",
       "links": [
         {
@@ -106,7 +106,7 @@
       "id": "c7",
       "phase": "learn",
       "title": "How do fake wallet apps trick people?",
-      "body": "Scammers publish fake wallets with real names, in search ads, app stores and DMs (direct messages: private chats on social apps). A fake wallet steals your seed phrase the moment you create or restore a wallet in it. Type the official site address yourself, or use a bookmark, and download from there. Example: 'Phantom' from a DM link is not Phantom.",
+      "body": "Then Sollie gets a link: 'Download Phantom here!' Scammers publish fake wallets with real names, in search ads, app stores and DMs (direct messages: private chats on social apps). A fake wallet steals your seed phrase the moment you create or restore a wallet in it. Type the official site address yourself, or use a bookmark, and download from there. Example: 'Phantom' from a DM link is not Phantom.",
       "why": "the right name from the wrong link is still the wrong app.",
       "art": "ws.real.card6"
     },
@@ -240,7 +240,7 @@
       "id": "recap",
       "phase": "conquer",
       "title": "Recap: what you now know",
-      "body": "- EVM addresses start with 0x (Ethereum, Base, Arbitrum, Polygon); Solana addresses don't.\n- Your wallet address is where you receive; a token's address identifies the token and differs on each network.\n- Get wallets only from the official site, typed yourself or bookmarked."
+      "body": "- EVM addresses start with 0x (Ethereum, Base, Arbitrum, Polygon); Solana addresses don't.\n- Your wallet address is where you receive; a token's address identifies the token and differs on each network.\n- Get wallets only from the official site, typed yourself or bookmarked.\nNext: Sollie watches Bernie make a real send, and learns the traps on the way."
     },
     {
       "kind": "live",

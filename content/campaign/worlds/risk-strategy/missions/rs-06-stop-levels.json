@@ -9,7 +9,7 @@
       "id": "c1",
       "phase": "learn",
       "title": "Why plan your exit first?",
-      "body": "The price you get in at is called your entry price. Before entering, decide the price at which you'd admit the idea was wrong. Paul the chess master plans his retreat before he attacks, not in the middle of a panic. Writing the exit down while calm means a scary moment later doesn't get to decide for you.",
+      "body": "Yesterday Sollie learned to pace his buying. Today he asks Paul what to do if an idea goes wrong. The price you get in at is called your entry price. Before entering, decide the price at which you'd admit the idea was wrong. Paul plans his retreat before he attacks, not in the middle of a panic. Writing the exit down while calm means a scary moment later doesn't get to decide for you.",
       "why": "calm choices made early beat panicked ones made late.",
       "art": "rs.m6.card1"
     },
@@ -18,7 +18,7 @@
       "id": "c2",
       "phase": "learn",
       "title": "What is a stop-loss?",
-      "body": "A stop-loss, or stop level, is that planned exit price below your entry. Stop distance = entry − stop. Stop % = stop distance ÷ entry × 100.\n- Enter at $80, stop at $72 (example): $8 ÷ $80 × 100 = 10%.\n- Enter at $200, stop at $190 (example): $10 ÷ $200 × 100 = 5%.\nThe same dollar gap is a different % at a different price.",
+      "body": "Paul turns Sollie's exit into a number. A stop-loss, or stop level, is that planned exit price below your entry. Stop distance = entry − stop. Stop % = stop distance ÷ entry × 100.\n- Enter at $80, stop at $72 (example): $8 ÷ $80 × 100 = 10%.\n- Enter at $200, stop at $190 (example): $10 ÷ $200 × 100 = 5%.\nThe same dollar gap is a different % at a different price.",
       "why": "always divide by the entry price; dollars are not percent.",
       "art": "rs.m6.card2"
     },
@@ -27,7 +27,7 @@
       "id": "c7",
       "phase": "learn",
       "title": "What is a stop-loss order?",
-      "body": "Many exchanges let you place a stop-loss order: an instruction that sells for you automatically once the price falls to your stop. You set it up at the start, so you don't have to watch the screen or decide in a panic. When the stop price is hit, it usually sells at the best price available at that moment, which may be a little lower.",
+      "body": "Sollie worries the price could drop while he's asleep. Many exchanges let you place a stop-loss order: an instruction that sells for you automatically once the price falls to your stop. You set it up at the start, so you don't have to watch the screen or decide in a panic. When the stop price is hit, it usually sells at the best price available at that moment, which may be a little lower.",
       "why": "the exit is decided in advance, even while you're asleep.",
       "art": "rs.m6.card7"
     },
@@ -36,7 +36,7 @@
       "id": "c3",
       "phase": "learn",
       "title": "What is position sizing?",
-      "body": "Position sizing means working out how big a position to take from your risk per trade and your stop. Units = risk ÷ stop distance. Risk $20, stop $5 below entry (example): $20 ÷ $5 = 4 units. At a $50 entry, that's a $200 position that risks only $20, if the stop holds. Risk and stop together decide the position size.",
+      "body": "Paul brings back Sollie's $20 risk from the Position size mission. Position sizing means working out how big a position to take from your risk per trade and your stop. Units = risk ÷ stop distance. Risk $20, stop $5 below entry (example): $20 ÷ $5 = 4 units. At a $50 entry, that's a $200 position that risks only $20, if the stop holds. Risk and stop together decide the position size.",
       "why": "this is how risk per idea becomes a position size.",
       "art": "rs.m6.card3"
     },
@@ -45,7 +45,7 @@
       "id": "c4",
       "phase": "learn",
       "title": "Why can a stop slip?",
-      "body": "Slippage is getting a worse price than you planned. Fast markets can jump straight past your stop, so you get out lower. Planned stop $45, but the price drops so fast that you're out at $42 (example): $3 of slippage per unit. A stop limits a loss; it doesn't make it exact. Wild moves and thin markets with few buyers make big slips more likely.",
+      "body": "Sollie asks if a stop always sells at exactly his price. Slippage is getting a worse price than you planned. Fast markets can jump straight past your stop, so you get out lower. Planned stop $45, but the price drops so fast that you're out at $42 (example): $3 of slippage per unit. A stop limits a loss; it doesn't make it exact. Wild moves and thin markets with few buyers make big slips more likely.",
       "why": "plan for the exit to be a little worse than written.",
       "art": "rs.m6.card4"
     },
@@ -54,7 +54,7 @@
       "id": "c5",
       "phase": "learn",
       "title": "What is market noise?",
-      "body": "Market noise means the ordinary up-and-down wiggles every coin makes, with no real news behind them. Remember the daily swing: (high − low) ÷ open × 100. If a coin typically swings 6% a day and a stop sits only 2% below entry (example), noise alone can reach it often. A stop closer than a normal day's swing tends to get hit by noise, not only by the idea being wrong.",
+      "body": "Paul warns Sollie about stops set too close. Market noise means the ordinary up-and-down wiggles every coin makes, with no real news behind them. Remember the daily swing: (high − low) ÷ open × 100. If a coin typically swings 6% a day and a stop sits only 2% below entry (example), noise alone can reach it often. A stop closer than a normal day's swing tends to get hit by noise, not only by the idea being wrong.",
       "why": "a coin's usual swing shows how much room an ordinary day takes.",
       "art": "rs.m6.card5"
     },
@@ -63,7 +63,7 @@
       "id": "c6",
       "phase": "learn",
       "title": "Why check the widest day?",
-      "body": "Typical isn't everything. A coin whose swings average 3% a day (example) can still have a 15% day. That's why it's worth checking the widest day of the last 14, not only the average. Stops don't predict where the price goes; they decide in advance where you get out.",
+      "body": "Paul adds one last check before Sollie writes his stop. Typical isn't everything. A coin whose swings average 3% a day (example) can still have a 15% day. That's why it's worth checking the widest day of the last 14, not only the average. Stops don't predict where the price goes; they decide in advance where you get out.",
       "why": "one wild day can blow through a stop that felt far away.",
       "art": "rs.m6.card6"
     },
@@ -169,7 +169,7 @@
       "id": "recap",
       "phase": "conquer",
       "title": "Recap: what you now know",
-      "body": "- Decide the exit before you enter; stop-loss % = stop distance ÷ entry × 100.\n- Position sizing: units = risk ÷ stop distance; a stop-loss order can exit for you.\n- Stops can slip, and a stop inside a coin's normal daily swing gets hit by noise."
+      "body": "- Decide the exit before you enter; stop-loss % = stop distance ÷ entry × 100.\n- Position sizing: units = risk ÷ stop distance; a stop-loss order can exit for you.\n- Stops can slip, and a stop inside a coin's normal daily swing gets hit by noise.\nNext: Paul shows Sollie the feelings that tempt people to break their plan."
     },
     {
       "kind": "live",

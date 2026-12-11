@@ -9,7 +9,7 @@
       "id": "m2-c1",
       "phase": "learn",
       "title": "What is a candlestick?",
-      "body": "A candlestick, or candle for short, sums up price over one time slot, like 30 minutes or a day. It uses four prices, called OHLC:\n- Open: the first price in the slot.\n- High: the top price.\n- Low: the bottom price.\n- Close: the last price.\nA candlestick chart is a row of these candles. Like a day at Ali's stall: first sale, best sale, cheapest sale, last sale.",
+      "body": "Yesterday Sollie learned a price is the last deal; today Ali shows him the slate where he notes each day's sales. A candlestick, or candle for short, sums up price over one time slot, like 30 minutes or a day. It uses four prices, called OHLC:\n- Open: the first price in the slot.\n- High: the top price.\n- Low: the bottom price.\n- Close: the last price.\nA candlestick chart is a row of these candles.",
       "why": "four numbers per candle tell the story of that slot at a glance.",
       "art": "mf.m2.card1",
       "demo": {
@@ -30,7 +30,7 @@
       "id": "m2-c8",
       "phase": "learn",
       "title": "What is a candle's body?",
-      "body": "The thick part of a candle is the body. It runs from the open price to the close price. If the close is higher, the body's top is the close; if the close is lower, the body's top is the open.\n- Tall body: price moved a lot between open and close.\n- Very thin body: it ended almost where it started.",
+      "body": "Ali draws his day as a candle, and Sollie asks about the thick part. The thick part of a candle is the body. It runs from the open price to the close price. If the close is higher, the body's top is the close; if the close is lower, the body's top is the open.\n- Tall body: price moved a lot between open and close.\n- Very thin body: it ended almost where it started.",
       "why": "the body shows how far price got from open to close.",
       "art": "mf.m2.card8"
     },
@@ -39,7 +39,7 @@
       "id": "m2-c2",
       "phase": "learn",
       "title": "What do bullish and bearish mean?",
-      "body": "A candle is one of two kinds:\n- Bullish: it closed above its open. Price rose in that slot, and it's usually drawn green.\n- Bearish: it closed below its open. Price fell, usually red.\nThe names come from how the animals fight: a bull thrusts its horns up, a bear swipes its paws down. Opens at 50, closes at 46 (example)? Close below open, so bearish.",
+      "body": "Ali colours some candles green and some red. A candle is one of two kinds:\n- Bullish: it closed above its open. Price rose in that slot, and it's usually drawn green.\n- Bearish: it closed below its open. Price fell, usually red.\nThe names come from how the animals fight: a bull thrusts its horns up, a bear swipes its paws down. Opens at 50, closes at 46 (example)? Close below open, so bearish.",
       "why": "bullish or bearish tells you instantly if a slot ended up or down.",
       "art": "mf.m2.card2",
       "demo": {
@@ -65,7 +65,7 @@
       "id": "m2-c3",
       "phase": "learn",
       "title": "What is a wick?",
-      "body": "The thin lines above and below the body are the wicks, also called shadows.\n- Upper wick: its tip is the highest price reached in the slot.\n- Lower wick: its bottom is the lowest.\nA long upper wick means price climbed high, then got pushed back down before the close. Wicks show where price visited, not where it stayed.",
+      "body": "'What are the thin lines?' Sollie asks. The thin lines above and below the body are the wicks, also called shadows.\n- Upper wick: its tip is the highest price reached in the slot.\n- Lower wick: its bottom is the lowest.\nA long upper wick means price climbed high, then got pushed back down before the close. Wicks show where price visited, not where it stayed.",
       "why": "wicks show the full reach of a slot, beyond the open and close.",
       "art": "mf.m2.card3",
       "demo": {
@@ -91,16 +91,25 @@
       "id": "m2-c4",
       "phase": "learn",
       "title": "What is a candle's range?",
-      "body": "A candle's range is its high minus its low, wicks included. High 120, low 90 (example): the range is 30. The tallest candle on a chart, wicks and all, has the widest range: the jumpiest slot. Short candles are quiet slots where price barely moved.",
+      "body": "Sollie measures one candle from tip to tip. A candle's range is its high minus its low, wicks included. High 120, low 90 (example): the range is 30. The tallest candle on a chart, wicks and all, has the widest range: the jumpiest slot. Short candles are quiet slots where price barely moved.",
       "why": "range is the first step to measuring how jumpy a coin is.",
       "art": "mf.m2.card4"
+    },
+    {
+      "kind": "card",
+      "id": "m2-c9",
+      "phase": "learn",
+      "title": "Example: Ali's day as one candle",
+      "body": "Sollie turns Ali's slate into one daily candle. First sale $5, best sale $7, cheapest sale $4, last sale $6 (examples).\n- Open 5, high 7, low 4, close 6.\n- Close above open: bullish, drawn green.\n- Body: from 5 up to 6.\n- Upper wick up to 7, lower wick down to 4.\n- Range: 7 − 4 = 3.\nOne small drawing holds the whole day.",
+      "why": "building one candle yourself makes every chart easier to read.",
+      "art": "mf.m2.card9"
     },
     {
       "kind": "card",
       "id": "m2-c5",
       "phase": "learn",
       "title": "How to read a row of candles",
-      "body": "Charts line candles up from left to right: oldest first, newest last. Count the colours for a quick feel.\n- Mostly green: most slots closed higher than they opened.\n- Mostly red: most closed lower.\nThe first candle's open and the last candle's close show where the whole chart started and ended.",
+      "body": "Ali pins a week of slates side by side. Charts line candles up the same way, from left to right: oldest first, newest last. Count the colours for a quick feel.\n- Mostly green: most slots closed higher than they opened.\n- Mostly red: most closed lower.\nThe first candle's open and the last candle's close show where the whole chart started and ended.",
       "why": "the live challenge asks you to read a whole row of real candles.",
       "art": "mf.m2.card5",
       "demo": {
@@ -144,7 +153,7 @@
       "id": "m2-c6",
       "phase": "learn",
       "title": "How long does one candle cover?",
-      "body": "The same coin can be drawn with 30-minute candles or daily ones.\n- 30-minute candle: covers just half an hour.\n- Daily candle: covers a whole day.\nAlways check the slot size before you read. The real chart in this mission uses 30-minute Solana candles, so each candle is half an hour of trading.",
+      "body": "Ali's slate covers a whole day, but Sollie learns a candle can be shorter. The same coin can be drawn with 30-minute candles or daily ones.\n- 30-minute candle: covers just half an hour.\n- Daily candle: covers a whole day.\nAlways check the slot size before you read. The real chart in this mission uses 30-minute Solana candles, so each candle is half an hour of trading.",
       "why": "a candle means little until you know how long it covers.",
       "art": "mf.m2.card6"
     },
@@ -153,7 +162,7 @@
       "id": "m2-c7",
       "phase": "learn",
       "title": "Do candles predict the next move?",
-      "body": "Candles are like Kim the architect's site photos: an exact record of what was built, not a plan of what comes next. A green candle shows that slot closed higher. It doesn't mean the next one will. Read candles to understand what happened, and remember that past data is not a promise.",
+      "body": "Sollie asks if a green slate means tomorrow will be green too. Candles are like Ali's old slates: an exact record of what was sold, not a plan of what comes next. A green candle shows that slot closed higher. It doesn't mean the next one will. Read candles to understand what happened, and remember that past data is not a promise.",
       "why": "it keeps you reading charts honestly.",
       "art": "mf.m2.card7"
     },
@@ -256,7 +265,7 @@
       "kind": "choice",
       "id": "m2-q5",
       "phase": "practise",
-      "prompt": "Paul reads a candle: open 80, high 95, low 78, close 82 (example). His friend says it closed at 95. What's right?",
+      "prompt": "Sollie reads a candle: open 80, high 95, low 78, close 82 (example). His friend says it closed at 95. What's right?",
       "choices": [
         {
           "id": "close82",
@@ -279,7 +288,7 @@
       "id": "recap",
       "phase": "conquer",
       "title": "Recap: what you now know",
-      "body": "- One candle = one time slot: open, high, low, close.\n- Close above open = bullish (green); close below open = bearish (red).\n- Wicks show the high and the low; range = high − low."
+      "body": "- One candle = one time slot: open, high, low, close.\n- Close above open = bullish (green); close below open = bearish (red).\n- Wicks show the high and the low; range = high − low.\nNext: Ali lines up a month of candles, and Sollie learns to spot a trend."
     },
     {
       "kind": "live",

@@ -9,7 +9,7 @@
       "id": "c1",
       "phase": "learn",
       "title": "Step 1: what is the trend?",
-      "body": "Start with the big picture. Look at the swings:\n- Higher highs and higher lows?\n- Lower highs and lower lows?\n- Sideways between a ceiling and a floor?\nThen zoom out to a longer timeframe to see whether it agrees. The trend is the background everything else sits in, like checking the weather before choosing your clothes.",
+      "body": "Yesterday Sollie compared coins fairly. Today Kim hands him her inspection list: read a whole chart in order, foundations first. Start with the big picture. Look at the swings:\n- Higher highs and higher lows?\n- Lower highs and lower lows?\n- Sideways between a ceiling and a floor?\nThen zoom out to a longer timeframe to see whether it agrees. The trend is the background everything else sits in.",
       "why": "every other clue means more once you know the trend.",
       "art": "rc.m10.card1"
     },
@@ -18,7 +18,7 @@
       "id": "c2",
       "phase": "learn",
       "title": "Step 2: where are the levels?",
-      "body": "Next, mark the support and resistance where price reacted before: the floors and ceilings, as zones. Then note where price sits between them. Near the top of the range, near the bottom, or in the middle? A candle pattern or an indicator reading means more near a level than in the middle of nowhere.",
+      "body": "Next, Kim and Sollie mark the walls. Mark the support and resistance where price reacted before: the floors and ceilings, as zones. Then note where price sits between them. Near the top of the range, near the bottom, or in the middle? A candle pattern or an indicator reading means more near a level than in the middle of nowhere.",
       "why": "levels turn the trend into a map.",
       "art": "rc.m10.card2"
     },
@@ -27,7 +27,7 @@
       "id": "c3",
       "phase": "learn",
       "title": "Step 3: what do volume and timeframe say?",
-      "body": "Then check volume: was a big move made on high volume, with a lot of money changing hands, or on quiet trading? And name your timeframe out loud. A 30-minute chart and a daily chart can disagree, and both be right: one shows the last few hours, the other the last few months.",
+      "body": "Then Sollie checks volume: was a big move made on high volume, with a lot of money changing hands, or on quiet trading? And name your timeframe out loud. A 30-minute chart and a daily chart can disagree, and both be right: one shows the last few hours, the other the last few months.",
       "why": "the same coin can tell two stories at two zooms.",
       "art": "rc.m10.card3"
     },
@@ -36,7 +36,7 @@
       "id": "c4",
       "phase": "learn",
       "title": "What is confluence?",
-      "body": "Last come the indicators and patterns: moving averages, RSI, Bollinger Bands, MACD, candle shapes. One reading is never enough. Confluence means several separate clues agreeing, like an uptrend, a bounce at support and a rising average together (example). Agreeing clues give a clearer picture. Even then, everything on the list describes the past: a careful reader ends with a description, not a prediction.",
+      "body": "Last come the finishing touches: indicators and patterns, like moving averages, RSI, Bollinger Bands, MACD and candle shapes. One reading is never enough. Confluence means several separate clues agreeing, like an uptrend, a bounce at support and a rising average together (example). Agreeing clues give a clearer picture. Even then, everything on the list describes the past: a careful reader ends with a description, not a prediction.",
       "why": "agreeing clues make a clearer picture, but never a promise.",
       "art": "rc.m10.card4"
     },
@@ -45,7 +45,7 @@
       "id": "c5",
       "phase": "learn",
       "title": "How do you sum up a reading?",
-      "body": "Sum up your reading in one plain sentence: 'Daily chart, downtrend, price near support, volume low, RSI 35' (example). Writing it down stops you seeing only what you hoped to see. It also makes it easy to compare with a friend's reading of the same chart, and spot what one of you missed.",
+      "body": "Kim signs off every inspection with one plain sentence, and Sollie copies her: 'Daily chart, downtrend, price near support, volume low, RSI 35' (example). Writing it down stops you seeing only what you hoped to see. It also makes it easy to compare with a friend's reading of the same chart, and spot what one of you missed.",
       "why": "a written reading keeps you honest.",
       "art": "rc.m10.card5"
     },
@@ -54,7 +54,7 @@
       "id": "c6",
       "phase": "learn",
       "title": "What is confirmation bias?",
-      "body": "Confirmation bias is noticing the clues that match what you already hoped, and ignoring the rest. Example: the trend is down, but a hammer appeared at support and RSI is low. Someone hoping for a rise sees only the hammer. The honest reading is 'mixed'. A chart doesn't owe you a clear answer, and 'unclear' is a valid result.",
+      "body": "Then Sollie spots a hammer and gets excited, so Kim slows him down. Confirmation bias is noticing the clues that match what you already hoped, and ignoring the rest. Example: the trend is down, but a hammer appeared at support and RSI is low. Someone hoping for a rise sees only the hammer. The honest reading is 'mixed'. A chart doesn't owe you a clear answer, and 'unclear' is a valid result.",
       "why": "admitting mixed clues protects you from wishful thinking.",
       "art": "rc.m10.card6"
     },
@@ -196,7 +196,7 @@
       "id": "recap",
       "phase": "conquer",
       "title": "Recap: what you now know",
-      "body": "- Trend first, then levels, then volume and timeframe, then indicators and patterns.\n- Several clues that agree beat one; 'mixed' or 'unclear' is an honest reading.\n- Today's real-data check is step one: 5% or more up or down, with the line heading that way, is a trend; within 2% is sideways."
+      "body": "- Trend first, then levels, then volume and timeframe, then indicators and patterns.\n- Several clues that agree beat one; 'mixed' or 'unclear' is an honest reading.\n- Today's real-data check is step one: 5% or more up or down, with the line heading that way, is a trend; within 2% is sideways.\nNext: Kim's final inspection, the Reading Charts mastery check."
     },
     {
       "kind": "live",

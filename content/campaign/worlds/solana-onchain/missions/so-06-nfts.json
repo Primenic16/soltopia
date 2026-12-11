@@ -9,7 +9,7 @@
       "id": "c1",
       "phase": "learn",
       "title": "What is an NFT?",
-      "body": "NFT stands for non-fungible token. Fungible means swappable: every SOL is the same, like two $10 notes. Each NFT is one of a kind, like a numbered concert ticket or a signed painting. NFTs are used for digital art, collectibles, game items, tickets and memberships. On Solana, each NFT has its own address on the chain.",
+      "body": "After the memecoin chat, Ellie visits the lookout: she wants to sell her painting as an NFT. Sollie asks what that is. NFT stands for non-fungible token. Fungible means swappable: every SOL is the same, like two $10 notes. Each NFT is one of a kind, like a numbered concert ticket or a signed painting. On Solana, each NFT has its own address on the chain.",
       "why": "an NFT proves you hold one specific item, not just an amount.",
       "art": "so.m6.card1"
     },
@@ -18,7 +18,7 @@
       "id": "c2",
       "phase": "learn",
       "title": "What do you own when you buy an NFT?",
-      "body": "When Ellie the artist sells you an NFT of her painting:\n- You own the token: a record on the chain saying it's in your wallet.\n- The token carries metadata, a short description with a name and a link.\n- The picture itself usually lives on a separate storage service at that link.\n- You usually don't get the copyright either. Ellie can still sell prints unless the terms say otherwise.",
+      "body": "Lea wants to buy it. When Ellie the artist sells you an NFT of her painting:\n- You own the token: a record on the chain saying it's in your wallet.\n- The token carries metadata, a short description with a name and a link.\n- The picture itself usually lives on a separate storage service at that link.\n- You usually don't get the copyright either. Ellie can still sell prints unless the terms say otherwise.",
       "why": "know exactly what you're buying before you pay.",
       "art": "so.m6.card2"
     },
@@ -27,7 +27,7 @@
       "id": "c3",
       "phase": "learn",
       "title": "How to spot a fake NFT collection",
-      "body": "Pictures are easy to copy. Scammers mint, meaning create, copies of popular collections and sell them cheaply as the real thing, and the picture can look identical. What can't be copied is the verified collection or creator address on the chain. Marketplaces show it; check it against the project's official site, just as you check a token's mint address.",
+      "body": "Then Lea spots a cheaper copy of Ellie's NFT. Pictures are easy to copy. Scammers mint, meaning create, copies of popular collections and sell them cheaply as the real thing, and the picture can look identical. What can't be copied is the verified collection or creator address on the chain. Marketplaces show it; check it against the project's official site, just as you check a token's mint address.",
       "why": "the address shows what's real, never the picture.",
       "art": "so.m6.card3"
     },
@@ -36,7 +36,7 @@
       "id": "c4",
       "phase": "learn",
       "title": "What is a floor price?",
-      "body": "An NFT has no fixed value: it's worth what the next buyer will pay. Marketplaces show a collection's floor price: the lowest price anyone is asking for one of its NFTs right now. Example: if the cheapest listing is 2 SOL, the floor is 2 SOL. When interest fades, buyers vanish, the floor falls, and selling can be slow or impossible.",
+      "body": "\"What's Ellie's NFT worth?\" Sollie asks. An NFT has no fixed value: it's worth what the next buyer will pay. Marketplaces show a collection's floor price: the lowest price anyone is asking for one of its NFTs right now. Example: if the cheapest listing is 2 SOL, the floor is 2 SOL. When interest fades, buyers vanish, the floor falls, and selling can be slow or impossible.",
       "why": "you can only sell an NFT if someone wants to buy it.",
       "art": "so.m6.card4"
     },
@@ -45,7 +45,7 @@
       "id": "c5",
       "phase": "learn",
       "title": "What else are NFTs used for?",
-      "body": "Many NFTs aren't art.\n- Games: a game can give you a sword as an NFT that you truly hold and can sell.\n- Tickets: an event can send tickets as NFTs that are hard to fake.\nSolana's tiny fees suit this: creating thousands of NFTs costs little. The same checks apply: verify the creator address before you buy.",
+      "body": "Sollie wonders if NFTs are only pictures. Many NFTs aren't art.\n- Games: a game can give you a sword as an NFT that you truly hold and can sell.\n- Tickets: an event can send tickets as NFTs that are hard to fake.\nSolana's tiny fees suit this: creating thousands of NFTs costs little. The same checks apply: verify the creator address before you buy.",
       "why": "NFTs are a tool for proving ownership, well beyond pictures.",
       "art": "so.m6.card5"
     },
@@ -54,7 +54,7 @@
       "id": "c6",
       "phase": "learn",
       "title": "What is the NFT category on CoinGecko?",
-      "body": "CoinGecko's NFT category doesn't add up every picture. It totals the market caps of coins tied to NFT projects, such as tokens of marketplaces and famous collections. Comparing it with memecoins or DEXs shows how much money sits in NFT-related coins today, next to other corners of crypto.",
+      "body": "Ravi checks how much money sits in NFTs overall. CoinGecko's NFT category doesn't add up every picture. It totals the market caps of coins tied to NFT projects, such as tokens of marketplaces and famous collections. Comparing it with memecoins or DEXs shows how much money sits in NFT-related coins today, next to other corners of crypto.",
       "why": "a category's size is a snapshot of today, not a verdict on the future.",
       "art": "so.m6.card6"
     },
@@ -163,7 +163,7 @@
       "id": "recap",
       "phase": "conquer",
       "title": "Recap: what you now know",
-      "body": "- An NFT is a one-of-a-kind token; every SOL is the same.\n- You own the token, usually not the stored picture or its copyright.\n- Check the verified collection or creator address; an NFT is worth only what buyers pay."
+      "body": "- An NFT is a one-of-a-kind token; every SOL is the same.\n- You own the token, usually not the stored picture or its copyright.\n- Check the verified collection or creator address; an NFT is worth only what buyers pay.\nNext: a free token lands in Sollie's wallet, and Ravi shows him how to tell a real airdrop from a trap."
     },
     {
       "kind": "live",

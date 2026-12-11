@@ -9,7 +9,7 @@
       "id": "c1",
       "phase": "learn",
       "title": "What does this final check cover?",
-      "body": "Time to show everything from Wallets and Safety:\n- Wallets: private keys and public addresses, the seed phrase, hot and cold wallets, custody.\n- Addresses: Solana vs EVM addresses, token addresses.\n- Moving crypto: sending safely, network fees, CEXs and DEXs.\n- Scams: phishing, copycat tokens, rug pulls and other too-good-to-be-true offers.\nNo new lessons here, just questions and real data.",
+      "body": "Bernie blows his whistle: time for Sollie's final test of Wallets and Safety.\n- Wallets: private keys, public addresses, the seed phrase, hot and cold, custody.\n- Addresses: Solana vs EVM, token addresses.\n- Moving crypto: sending, fees, CEXs and DEXs.\n- Scams: phishing, copycats, rug pulls.\nNo new lessons, just questions and real data.",
       "why": "pass it and World 3 opens.",
       "art": "ws.mastery.card1"
     },

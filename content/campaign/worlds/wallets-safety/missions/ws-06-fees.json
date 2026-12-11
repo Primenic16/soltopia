@@ -9,7 +9,7 @@
       "id": "c1",
       "phase": "learn",
       "title": "What is a network fee?",
-      "body": "A network fee, or transaction fee, is a small charge paid on every blockchain transaction. On Ethereum it's called gas. It pays the validators who check your transaction and add it to a block. Fees also stop spam: if sending were free, someone could flood the network with junk. Example: a basic Solana transaction costs about 0.000005 SOL.",
+      "body": "Yesterday Sollie watched a safe send. Today he spots a tiny extra charge on his own. A network fee, or transaction fee, is a small charge paid on every blockchain transaction. On Ethereum it's called gas. It pays the validators who check your transaction and add it to a block. Fees also stop spam: if sending were free, someone could flood the network with junk. Example: a basic Solana transaction costs about 0.000005 SOL.",
       "why": "fees pay the people running the network and keep it from being flooded.",
       "art": "ws.m6.card1"
     },
@@ -18,7 +18,7 @@
       "id": "c2",
       "phase": "learn",
       "title": "What are the base fee and the priority fee?",
-      "body": "Each transaction can pay two parts:\n- Base fee: the minimum every transaction pays.\n- Priority fee: an optional tip on top, to get processed sooner when the network is busy. Priority fees go to the validator.\nWallets usually set both for you. Example: on a calm day the tip is tiny or zero; at a busy moment, the wallet suggests a bigger one.",
+      "body": "Sollie's wallet splits the fee in two. Each transaction can pay two parts:\n- Base fee: the minimum every transaction pays.\n- Priority fee: an optional tip on top, to get processed sooner when the network is busy. Priority fees go to the validator.\nWallets usually set both for you. Example: on a calm day the tip is tiny or zero; at a busy moment, the wallet suggests a bigger one.",
       "why": "when you see a higher fee than usual, it's often the priority fee.",
       "art": "ws.m6.card8"
     },
@@ -27,7 +27,7 @@
       "id": "c3",
       "phase": "learn",
       "title": "What does 'burned' mean?",
-      "body": "Burned means destroyed for good: the coins can never be spent again, so the total supply shrinks a little.\n- Ethereum: every transaction's base fee is burned.\n- Solana: half of the base fee is burned and the other half goes to the validator.\nExample: a 0.000005 SOL base fee burns 0.0000025 SOL.",
+      "body": "'Where does my base fee go?' asks Sollie. Part of it is burned: destroyed for good, so it can never be spent again and the total supply shrinks a little.\n- Ethereum: every transaction's base fee is burned.\n- Solana: half of the base fee is burned and the other half goes to the validator.\nExample: a 0.000005 SOL base fee burns 0.0000025 SOL.",
       "why": "part of what you pay doesn't go to anyone: it leaves the supply.",
       "art": "ws.m6.card7"
     },
@@ -36,7 +36,7 @@
       "id": "c4",
       "phase": "learn",
       "title": "Why do you need the network's own coin?",
-      "body": "Fees are paid in the network's own coin: SOL on Solana, ETH on Ethereum. That's true even when you send a token. To send USDC on Solana, your wallet also needs a little SOL. With USDC but zero SOL, the send can't go through. Example: a bus that only takes its own tickets, not cash.",
+      "body": "Then Sollie tries to send USDC with zero SOL left, and it won't go through. Fees are paid in the network's own coin: SOL on Solana, ETH on Ethereum. That's true even when you send a token. To send USDC on Solana, your wallet also needs a little SOL. Example: a bus that only takes its own tickets, not cash.",
       "why": "keep a little of the network's coin in every wallet you use.",
       "art": "ws.m6.card2"
     },
@@ -45,7 +45,7 @@
       "id": "c5",
       "phase": "learn",
       "title": "What is network congestion?",
-      "body": "Network congestion means more people want to send transactions than a network has room for right now. Each block has limited space, so fees rise as people compete for it.\n- Solana: built for many transactions per second, so its fees usually stay tiny.\n- Ethereum: less room per block, so its busy hours cost more.\nExample: taxi fares at rush hour.",
+      "body": "Bernie compares it to the beach at noon, when everyone wants in at once. Network congestion means more people want to send transactions than a network has room for right now. Each block has limited space, so fees rise as people compete for it.\n- Solana: built for many transactions per second, so its fees usually stay tiny.\n- Ethereum: less room per block, so its busy hours cost more.",
       "why": "a fee depends on the network and on how busy it is right now.",
       "art": "ws.m6.card3"
     },
@@ -54,7 +54,7 @@
       "id": "c6",
       "phase": "learn",
       "title": "What is a withdrawal fee?",
-      "body": "A withdrawal fee is a charge an exchange sets when you move crypto out of your account. It can be bigger than the network fee. Example: withdraw 50 USDC with a 1 USDC withdrawal fee and 49 USDC arrive. Before you confirm, check the total: what you send plus every fee, and what will actually arrive.",
+      "body": "Exchanges add a charge of their own. A withdrawal fee is a charge an exchange sets when you move crypto out of your account. It can be bigger than the network fee. Example: withdraw 50 USDC with a 1 USDC withdrawal fee and 49 USDC arrive. Before you confirm, check the total: what you send plus every fee, and what will actually arrive.",
       "why": "the number that matters is what actually leaves your wallet.",
       "art": "ws.m6.card4"
     },
@@ -63,7 +63,7 @@
       "id": "c7",
       "phase": "learn",
       "title": "Why do fees matter more on small sends?",
-      "body": "A fee matters more on a small send. Example, a $2 fee:\n- On a $1,000 transfer: tiny.\n- On a $5 transfer: it eats 40% of it.\nThat's why tiny fees make small payments practical, and why it's worth checking the fee before you send a small amount on a busy network.",
+      "body": "'Does a $2 fee matter?' asks Sollie. It depends on the send. Example, a $2 fee:\n- On a $1,000 transfer: tiny.\n- On a $5 transfer: it eats 40% of it.\nThat's why tiny fees make small payments practical, and why it's worth checking the fee before you send a small amount on a busy network.",
       "why": "compare the fee to what you're sending, not just its size.",
       "art": "ws.m6.card5"
     },
@@ -72,7 +72,7 @@
       "id": "c8",
       "phase": "learn",
       "title": "Do failed transactions cost a fee?",
-      "body": "Yes, often. A transaction can fail, for example a swap whose price moved too far, or a very busy moment. It may still charge its fee, because validators did the work of processing it. Wallets usually show an estimated fee before you confirm. If it looks far higher than normal, it's fine to wait and try later.",
+      "body": "Sollie's swap fails at a busy moment. Did he still pay? Often, yes. A transaction can fail, for example a swap whose price moved too far. It may still charge its fee, because validators did the work of processing it. Wallets usually show an estimated fee before you confirm. If it looks far higher than normal, it's fine to wait and try later.",
       "why": "a fee pays for processing, not for success.",
       "art": "ws.m6.card6"
     },
@@ -184,7 +184,7 @@
       "id": "recap",
       "phase": "practise",
       "title": "Recap: what you now know",
-      "body": "- Every send pays a fee: part to validators, part burned on Ethereum and Solana.\n- Fees are paid in the chain's coin, so sending USDC on Solana needs a little SOL.\n- Fees rise when networks are busy; check the total, especially on small sends."
+      "body": "- Every send pays a fee: part to validators, part burned on Ethereum and Solana.\n- Fees are paid in the chain's coin, so sending USDC on Solana needs a little SOL.\n- Fees rise when networks are busy; check the total, especially on small sends.\nNext: Bernie shows Sollie the two kinds of crypto exchange, CEX and DEX."
     }
   ]
 }

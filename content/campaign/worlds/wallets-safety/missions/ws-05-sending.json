@@ -9,7 +9,7 @@
       "id": "c1",
       "phase": "learn",
       "title": "What is clipboard malware?",
-      "body": "Malware is harmful software that sneaks onto a phone or computer. One kind, clipboard malware, watches for crypto addresses you copy and quietly swaps in a thief's address when you paste. Example (made up): you copy 7xKX…sAsU but paste 9pQw…kLm2. So never type an address by hand; paste it, then check its first and last few characters against the original.",
+      "body": "Yesterday Sollie picked a real wallet. Today he watches Bernie move 200 USDC (example) from an exchange to his Solana wallet. First, Bernie copies his address. Malware is harmful software that sneaks onto a device. Clipboard malware watches for crypto addresses you copy and swaps in a thief's address when you paste. Example (made up): you copy 7xKX…sAsU but paste 9pQw…kLm2. So never type an address by hand; paste it, then check its first and last few characters.",
       "why": "a ten-second check catches typos and swapped addresses.",
       "art": "ws.m5.card1"
     },
@@ -18,7 +18,7 @@
       "id": "c2",
       "phase": "learn",
       "title": "What is a network mismatch?",
-      "body": "A network mismatch is sending a token on one network to a wallet that expects it on another. Example: you withdraw USDC from an exchange on Ethereum, but your receiving wallet is a Solana wallet. Exchanges show a network picker when you withdraw: pick the network your receiving wallet uses, on both sides. A mismatch can lose the funds.",
+      "body": "Next, the exchange asks which network to use. A network mismatch is sending a token on one network to a wallet that expects it on another. Example: you withdraw USDC from an exchange on Ethereum, but your receiving wallet is a Solana wallet. Exchanges show a network picker when you withdraw: pick the network your receiving wallet uses, on both sides. A mismatch can lose the funds.",
       "why": "the right address on the wrong network can still mean lost coins.",
       "art": "ws.m5.card2"
     },
@@ -27,7 +27,7 @@
       "id": "c3",
       "phase": "learn",
       "title": "Why are crypto sends final?",
-      "body": "A confirmed blockchain transaction is final, or irreversible: nobody can undo it, not Solana, not your wallet, not any support desk. If you send to a wrong address, the coins belong to whoever controls that address. Example: once a customer walks off with Ali's fish, there's no till to refund from.",
+      "body": "'What if Bernie gets it wrong?' asks Sollie. A confirmed blockchain transaction is final, or irreversible: nobody can undo it, not Solana, not your wallet, not any support desk. If you send to a wrong address, the coins belong to whoever controls that address. Example: once a customer walks off with Ali's fish, there's no till to refund from.",
       "why": "all the checking has to happen before you press send.",
       "art": "ws.m5.card3"
     },
@@ -36,7 +36,7 @@
       "id": "c4",
       "phase": "learn",
       "title": "What is a test transaction?",
-      "body": "A test transaction is a small send you make first, to prove the address and network work before you send the rest. Example, before sending 200 USDC:\n- Send 1 USDC.\n- Check it arrived.\n- Send the other 199.\nIt costs one extra small fee. You can check any confirmed send on a block explorer by searching the address or the transaction.",
+      "body": "So Bernie doesn't send all 200 USDC at once. A test transaction is a small send you make first, to prove the address and network work.\n- Send 1 USDC.\n- Check it arrived.\n- Send the other 199.\nIt costs one extra small fee. You can check any confirmed send on a block explorer by searching the address or the transaction.",
       "why": "a small test costs a tiny fee and can save the whole amount.",
       "art": "ws.m5.card4"
     },
@@ -45,7 +45,7 @@
       "id": "c5",
       "phase": "learn",
       "title": "Why never send to a token address?",
-      "body": "A token address, like USDC's on Solana, identifies the token itself. It isn't anyone's inbox, and coins sent there are usually lost for good. Send to a wallet address only. Example: if a 'deposit address' matches the token address listed on CoinGecko, stop and ask for a real wallet address.",
+      "body": "Sollie spots USDC's token address on CoinGecko. 'Could Bernie send there?' No. A token address, like USDC's on Solana, identifies the token itself. It isn't anyone's inbox, and coins sent there are usually lost for good. Send to a wallet address only. Example: if a 'deposit address' matches the token address listed on CoinGecko, stop and ask for a real wallet address.",
       "why": "token addresses are for checking which token is real, not for sending.",
       "art": "ws.m5.card5"
     },
@@ -54,7 +54,7 @@
       "id": "c6",
       "phase": "learn",
       "title": "Why does one token have many addresses?",
-      "body": "A token like Tether (USDT) has its own token address on each network: one on Ethereum, a different one on Solana, and others elsewhere. Read them like any address: no 0x means Solana, 0x means an EVM network, and check the first and last characters. Your own wallet address is a separate thing.",
+      "body": "Sollie is puzzled: CoinGecko lists several addresses for one token. A token like Tether (USDT) has its own token address on each network: one on Ethereum, a different one on Solana, and others elsewhere. Read them like any address: no 0x means Solana, 0x means an EVM network, and check the first and last characters. Your own wallet address is a separate thing.",
       "why": "reading an address carefully tells you which network and which token you're dealing with.",
       "art": "ws.m5.card6"
     },
@@ -63,7 +63,7 @@
       "id": "c7",
       "phase": "learn",
       "title": "What is address poisoning?",
-      "body": "Address poisoning is a trick where a scammer sends you a tiny or zero-value transfer from an address that starts and ends like one you often use, so it sits in your history. Example: you copy 'the last address' from your history and paste the look-alike. Copy addresses from the real source, never from your history, and check more than the first and last four characters.",
+      "body": "A week later, a tiny transfer Bernie doesn't recognise appears in his history. Address poisoning is a trick where a scammer sends you a tiny or zero-value transfer from an address that starts and ends like one you often use. Example: you copy 'the last address' from your history and paste the look-alike. Copy addresses from the real source, never from your history, and check more than the first and last four characters.",
       "why": "look-alikes are built to pass a quick glance.",
       "art": "ws.m5.card7"
     },
@@ -171,7 +171,7 @@
       "id": "recap",
       "phase": "conquer",
       "title": "Recap: what you now know",
-      "body": "- Paste the address, check its first and last characters, and match the network on both sides.\n- Sends are final: test a small amount first, then check it on a block explorer.\n- Send to a wallet address, never to a token's address; a token has its own address on each network."
+      "body": "- Paste the address, check its first and last characters, and match the network on both sides.\n- Sends are final: test a small amount first, then check it on a block explorer.\n- Send to a wallet address, never to a token's address; a token has its own address on each network.\nNext: Sollie asks why every send costs a small fee, and why some cost more."
     },
     {
       "kind": "live",

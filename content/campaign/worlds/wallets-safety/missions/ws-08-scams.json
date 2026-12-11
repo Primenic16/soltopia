@@ -9,7 +9,7 @@
       "id": "c1",
       "phase": "learn",
       "title": "What is phishing?",
-      "body": "Phishing means fake look-alike sites, apps and messages that copy a real one to steal your details. The web address is changed slightly:\n- one extra letter\n- two letters swapped\n- 'rn' posing as 'm'\n- a different ending\nExample: phantorn.app instead of phantom.app (made up). Use bookmarks, or type the address yourself. Skip links in messages, emails and search ads.",
+      "body": "Yesterday Sollie compared exchanges. Today his inbox fills with crypto messages, and Bernie spots sharks. The first link opens a look-alike site. Phishing means fake sites, apps and messages that copy a real one to steal your details. The web address is changed slightly:\n- one extra letter\n- two letters swapped\n- 'rn' posing as 'm'\n- a different ending\nExample: phantorn.app instead of phantom.app (made up). Use bookmarks, or type the address yourself.",
       "why": "one wrong letter in the address is the whole scam.",
       "art": "ws.m8.card1"
     },
@@ -18,7 +18,7 @@
       "id": "c2",
       "phase": "learn",
       "title": "What is a fake support scam?",
-      "body": "In a fake support scam, scammers wait in DMs, comments and group chats, posing as support for a wallet or exchange. They reply within seconds and sound helpful. Real support never:\n- DMs you first\n- asks for your seed phrase or private key\n- asks you to 'verify' your wallet on a website\nGet help only through the official app or site.",
+      "body": "Sollie asks a question in a group chat, and 'support' replies within seconds. In a fake support scam, scammers wait in DMs, comments and group chats, posing as support for a wallet or exchange, sounding helpful. Real support never:\n- DMs you first\n- asks for your seed phrase or private key\n- asks you to 'verify' your wallet on a website\nGet help only through the official app or site.",
       "why": "an unasked DM from 'support' is a warning sign on its own.",
       "art": "ws.m8.card2"
     },
@@ -27,7 +27,7 @@
       "id": "c3",
       "phase": "learn",
       "title": "What is a giveaway scam?",
-      "body": "A giveaway scam says: 'Send 1 SOL, get 2 back'. It copies famous names and faces, sometimes in deepfakes: fake videos made with AI. Whatever you send, they keep. Nobody real doubles your money for sending it first. Example: a 'live stream' of a famous founder with a wallet address on screen. If a giveaway needs you to pay first, it isn't a giveaway.",
+      "body": "Next, a 'live stream' of a famous founder shows a wallet address. A giveaway scam says: 'Send 1 SOL, get 2 back'. It copies famous names and faces, sometimes in deepfakes: fake videos made with AI. Whatever you send, they keep. Nobody real doubles your money for sending it first. If a giveaway needs you to pay first, it isn't a giveaway.",
       "why": "the 'send first' step is the scam, every time.",
       "art": "ws.m8.card3"
     },
@@ -36,7 +36,7 @@
       "id": "c4",
       "phase": "learn",
       "title": "What is a token approval?",
-      "body": "A token approval is a signature that lets a smart contract move a certain token from your wallet. A DEX needs one to swap for you. Connecting a wallet only shares your address; approving is different. A wallet drainer is a scam site that tricks you into approving everything, then empties your tokens. Read what your wallet says you're approving before you sign.",
+      "body": "Another site asks Sollie to connect and sign. A token approval is a signature that lets a smart contract move a certain token from your wallet. A DEX needs one to swap for you. Connecting a wallet only shares your address; approving is different. A wallet drainer is a scam site that tricks you into approving everything, then empties your tokens. Read what you're approving before you sign.",
       "why": "one careless signature can empty a wallet.",
       "art": "ws.m8.card4"
     },
@@ -45,7 +45,7 @@
       "id": "c5",
       "phase": "learn",
       "title": "What is a ticker?",
-      "body": "A ticker is a coin's short symbol, like SOL, BTC or PEPE. Anyone can create a new token and give it the same name and ticker as a famous one, and many people do. Searching one ticker can show dozens of coins. Example: the original is usually the biggest by market cap, so it has the best rank (#1 is the biggest coin of all), but always check further.",
+      "body": "Then a DM shouts: 'PEPE is pumping!' Sollie searches PEPE. A ticker is a coin's short symbol, like SOL, BTC or PEPE. Anyone can create a new token and give it the same name and ticker as a famous one, and many people do. Searching one ticker can show dozens of coins. Example: the original is usually the biggest by market cap, so it has the best rank (#1 is the biggest coin of all), but check further.",
       "why": "a matching ticker proves nothing about which token you're getting.",
       "art": "ws.m8.card5"
     },
@@ -54,7 +54,7 @@
       "id": "c6",
       "phase": "learn",
       "title": "What is a copycat token?",
-      "body": "A copycat token is a new token made with the same name, ticker and logo as a famous one, to fool buyers. Copycats can copy all of that, but never the token address. Check the address on the project's official site or on CoinGecko before you buy or accept a token. Example: two tokens called BONK with different addresses are two different tokens.",
+      "body": "Which of those PEPE coins is real? A copycat token is a new token made with the same name, ticker and logo as a famous one, to fool buyers. Copycats can copy all of that, but never the token address. Check the address on the project's official site or on CoinGecko before you buy or accept a token. Example: two tokens called BONK with different addresses are two different tokens.",
       "why": "the address is the one thing a copycat can't fake.",
       "art": "ws.m8.card6"
     },
@@ -63,7 +63,7 @@
       "id": "c7",
       "phase": "learn",
       "title": "Why is hype in your DMs a warning sign?",
-      "body": "'PEPE is pumping, buy now!' in an unasked DM is a warning sign. Pumping means the price is rising fast. Scammers pair a famous ticker with urgency and a link to their own copycat token or a fake site. Example: if you're curious, look the coin up yourself and check its token address. Or simply ignore the message: you lose nothing.",
+      "body": "Back to that DM. 'PEPE is pumping, buy now!' in an unasked DM is a warning sign. Pumping means the price is rising fast. Scammers pair a famous ticker with urgency and a link to their own copycat token or a fake site. Example: if you're curious, look the coin up yourself and check its token address. Or simply ignore the message: you lose nothing.",
       "why": "urgency plus a link you didn't ask for is a classic trap.",
       "art": "ws.m8.card7"
     },
@@ -175,7 +175,7 @@
       "id": "recap",
       "phase": "conquer",
       "title": "Recap: what you now know",
-      "body": "- Phishing sites change one letter; use bookmarks. Real support never DMs first.\n- 'Send first' giveaways keep your money; only sign on sites you trust.\n- A ticker is easy to copy; only the token address proves which token is real."
+      "body": "- Phishing sites change one letter; use bookmarks. Real support never DMs first.\n- 'Send first' giveaways keep your money; only sign on sites you trust.\n- A ticker is easy to copy; only the token address proves which token is real.\nNext: Bernie tells Sollie about offers that were too good to be true."
     },
     {
       "kind": "live",

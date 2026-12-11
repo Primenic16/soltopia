@@ -9,7 +9,7 @@
       "id": "m1-c1",
       "phase": "learn",
       "title": "What is a price?",
-      "body": "A price is the last deal struck between a buyer and a seller. Nobody sets it from above. At Ali's fish stall, if the last customer paid $5 for a fish (example), $5 is the price right now. The next deal can land a little higher or lower, and the price moves with it. Crypto prices work the same way, one deal after another.",
+      "body": "With his wallet safe thanks to Bernie, Sollie visits Ali's fish stall and asks why prices keep changing. A price is the last deal struck between a buyer and a seller. Nobody sets it from above. If Ali's last customer paid $5 for a fish (example), $5 is the price right now. The next deal can land a little higher or lower, and the price moves with it. Crypto prices work the same way, one deal after another.",
       "why": "every price you see is just the latest deal, not a fixed value.",
       "art": "mf.m1.card1"
     },
@@ -18,7 +18,7 @@
       "id": "m1-c8",
       "phase": "learn",
       "title": "What is an order?",
-      "body": "An order is an instruction to buy or sell: how many coins, and at what price.\n- Buy order: 'I'll pay up to $5 for one' (example).\n- Sell order: 'I'll sell one for $5 or more'.\nAn order is filled when someone takes the other side and the trade happens. Until then it just waits. Every price is made by orders meeting.",
+      "body": "A customer calls out: 'I'll pay $5 for a fish!' That's an order: an instruction to buy or sell, saying how many coins and at what price.\n- Buy order: 'I'll pay up to $5 for one' (example).\n- Sell order: 'I'll sell one for $5 or more'.\nAn order is filled when someone takes the other side and the trade happens. Until then it just waits. Every price is made by orders meeting.",
       "why": "orders are how buyers and sellers meet, so they are how prices move.",
       "art": "mf.m1.card8"
     },
@@ -27,7 +27,7 @@
       "id": "m1-c2",
       "phase": "learn",
       "title": "What is demand?",
-      "body": "Demand is how much people want to buy. When more people want to buy than to sell, buyers compete. To get their orders filled, they offer a little more, so each new deal lands higher. Picture a small catch at Ali's stall and a long queue of customers: the last fish goes to whoever pays most. That is how a price climbs.",
+      "body": "Sollie asks what happens when everyone wants fish at once. Demand is how much people want to buy. When more people want to buy than to sell, buyers compete. To get their orders filled, they offer a little more, so each new deal lands higher. With a small catch and a long queue at Ali's stall, the last fish goes to whoever pays most. That is how a price climbs.",
       "why": "more demand than supply is the basic reason a price rises.",
       "art": "mf.m1.card2"
     },
@@ -36,7 +36,7 @@
       "id": "m1-c3",
       "phase": "learn",
       "title": "What is supply?",
-      "body": "In a market, supply is how much people want to sell. The people who own a coin are called its holders. When more holders want to sell than people want to buy, sellers compete: they accept a little less to get their orders filled, so each deal lands lower. After a huge catch, Ali has more fish than customers, so he cuts his price before the day ends.",
+      "body": "Next morning the boats bring in a huge catch. In a market, supply is how much people want to sell. The people who own a coin are called its holders. When more holders want to sell than people want to buy, sellers compete: they accept a little less to get their orders filled, so each deal lands lower. With more fish than customers, Ali cuts his price before the day ends.",
       "why": "more supply than demand is the basic reason a price drops.",
       "art": "mf.m1.card3"
     },
@@ -45,7 +45,7 @@
       "id": "m1-c4",
       "phase": "learn",
       "title": "What is volume?",
-      "body": "Volume is the total money traded in a coin over a period, usually 24 hours. You met it in Crypto Basics. Here it tells you how much trading stands behind a price move.\n- High volume: a rise had lots of money behind it.\n- Very low volume: a rise came from only a little trading, so it can fade as fast as it came.",
+      "body": "Some mornings the harbour is packed, some it's empty, and Ali says that matters too. Volume is the total money traded in a coin over a period, usually 24 hours. You met it in Crypto Basics. Here it tells you how much trading stands behind a price move.\n- High volume: a rise had lots of money behind it.\n- Very low volume: a rise came from only a little trading, so it can fade as fast as it came.",
       "why": "volume tells you how much trading stands behind a move.",
       "art": "mf.m1.card4"
     },
@@ -54,7 +54,7 @@
       "id": "m1-c5",
       "phase": "learn",
       "title": "What is the 24h change?",
-      "body": "Coin pages show a 24h change in percent, like +4% or −6% (examples). It compares the price now with the price exactly 24 hours ago.\n- Plus: higher than this time yesterday.\n- Minus: lower.\nPercent lets you compare coins with very different prices: a $100 coin and a $1 coin can both move 4%.",
+      "body": "Ali chalks yesterday's price next to today's so customers can compare. Coin pages do the same with a 24h change in percent, like +4% or −6% (examples). It compares the price now with the price exactly 24 hours ago.\n- Plus: higher than this time yesterday.\n- Minus: lower.\nPercent lets you compare coins with very different prices: a $100 coin and a $1 coin can both move 4%.",
       "why": "it's the quickest way to see what buyers and sellers did today.",
       "art": "mf.m1.card5"
     },
@@ -63,7 +63,7 @@
       "id": "m1-c6",
       "phase": "learn",
       "title": "How to find the biggest move",
-      "body": "To find which coin moved most, compare the size of the numbers and ignore the plus or minus sign. If SOL shows −6%, BTC +2% and ETH +3% (examples), SOL made the biggest move, even though it went down. A big drop is just as big a move as a big rise.",
+      "body": "Sollie checks three coins on Ali's phone and asks which moved most. Compare the size of the numbers and ignore the plus or minus sign. If SOL shows −6%, BTC +2% and ETH +3% (examples), SOL made the biggest move, even though it went down. A big drop is just as big a move as a big rise.",
       "why": "the real-data challenge asks for the biggest move, up or down.",
       "art": "mf.m1.card6"
     },
@@ -72,7 +72,7 @@
       "id": "m1-c7",
       "phase": "learn",
       "title": "Does today's move predict tomorrow?",
-      "body": "Put it together.\n- Price went up over 24 hours: buyers pushed harder than sellers.\n- Price went down: sellers pushed harder.\n- Volume: adds how busy it was.\nAll of this describes the past day. It isn't a forecast: a coin that rose today can fall tomorrow, like yesterday's weather report can't promise next week's sun.",
+      "body": "'So will SOL drop again tomorrow?' Sollie asks. Ali shrugs. Put it together.\n- Price went up over 24 hours: buyers pushed harder than sellers.\n- Price went down: sellers pushed harder.\n- Volume: adds how busy it was.\nAll of this describes the past day. It isn't a forecast: a coin that rose today can fall tomorrow, like yesterday's weather report can't promise next week's sun.",
       "why": "read the numbers as a story of what happened, never as a promise.",
       "art": "mf.m1.card7"
     },
@@ -175,7 +175,7 @@
       "id": "recap",
       "phase": "conquer",
       "title": "Recap: what you now know",
-      "body": "- Price is the last deal; more buyers push it up, more sellers push it down.\n- The 24h change (%) compares now with 24 hours ago; the biggest move ignores the sign.\n- Volume is money traded; quiet moves can fade, and none of it predicts tomorrow."
+      "body": "- Price is the last deal; more buyers push it up, more sellers push it down.\n- The 24h change (%) compares now with 24 hours ago; the biggest move ignores the sign.\n- Volume is money traded; quiet moves can fade, and none of it predicts tomorrow.\nNext: Ali writes his day's sales on a slate, and Sollie learns to read it as a candle."
     },
     {
       "kind": "live",

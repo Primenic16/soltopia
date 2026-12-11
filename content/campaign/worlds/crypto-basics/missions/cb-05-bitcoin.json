@@ -9,7 +9,7 @@
       "id": "c1",
       "phase": "learn",
       "title": "What is Bitcoin?",
-      "body": "Bitcoin launched in January 2009, created by someone using the name Satoshi Nakamoto. Nobody knows for sure who that is. It arrived just after the 2008 banking crisis with a simple idea: money people can send directly to each other online, with no bank in between.",
+      "body": "Yesterday Sollie found out that nobody runs the network. Today Ellie shows him the very first one.\nBitcoin launched in January 2009, created by someone using the name Satoshi Nakamoto. Nobody knows for sure who that is. It arrived just after the 2008 banking crisis with a simple idea: money people can send directly to each other online, with no bank in between.",
       "why": "Bitcoin started the whole crypto world.",
       "art": "cb.m5.card1"
     },
@@ -18,7 +18,7 @@
       "id": "c2",
       "phase": "learn",
       "title": "What is mining?",
-      "body": "Bitcoin's validators are called miners. Their computers race to solve a hard maths puzzle. The winner adds the next block, about every 10 minutes, and earns newly made bitcoin plus transaction fees, the small charges people pay to get their payments into a block. Cheating would mean out-racing everyone else, which costs a fortune in electricity.",
+      "body": "Sollie asks who adds Bitcoin's blocks. Bitcoin's validators are called miners. Their computers race to solve a hard maths puzzle. The winner adds the next block, about every 10 minutes, and earns newly made bitcoin plus transaction fees, the small charges people pay to get their payments into a block. Cheating would mean out-racing everyone else, which costs a fortune in electricity.",
       "why": "mining keeps Bitcoin secure and is how new bitcoin is created.",
       "art": "cb.m5.card3"
     },
@@ -27,7 +27,7 @@
       "id": "c3",
       "phase": "learn",
       "title": "What is max supply?",
-      "body": "Max supply is the most coins that will ever exist. Bitcoin's rules set it at 21 million, a fixed limit called a hard cap. No government or company can print more. Compare dollars: a central bank can create more whenever it decides to.",
+      "body": "Ellie sells limited prints: once an edition is sold out, there are no more. Bitcoin works a bit like that. Max supply is the most coins that will ever exist. Bitcoin's rules set it at 21 million, a fixed limit called a hard cap. No government or company can print more. Compare dollars: a central bank can create more whenever it decides to.",
       "why": "this fixed limit is why some people call Bitcoin 'digital gold'.",
       "art": "cb.m5.card2"
     },
@@ -36,7 +36,7 @@
       "id": "c4",
       "phase": "learn",
       "title": "What is the halving?",
-      "body": "New bitcoin arrive slower and slower. About every four years, the reward for mining a block is cut in half, an event called the halving. Example, the reward per block:\n- 2009: 50 bitcoin\n- 2012: 25 bitcoin\n- 2016: 12.5 bitcoin, and so on.\nThe very last bitcoin won't be mined until around the year 2140.",
+      "body": "Sollie asks if all 21 million exist already. Not yet. New bitcoin arrive slower and slower. About every four years, the reward for mining a block is cut in half, an event called the halving. Example, the reward per block:\n- 2009: 50 bitcoin\n- 2012: 25 bitcoin\n- 2016: 12.5 bitcoin, and so on.\nThe very last bitcoin won't be mined until around the year 2140.",
       "why": "most of the 21 million already exist, and the rest trickle in more and more slowly.",
       "art": "cb.m5.card5"
     },
@@ -45,7 +45,7 @@
       "id": "c5",
       "phase": "learn",
       "title": "What's the difference between circulating and max supply?",
-      "body": "Two numbers describe a coin's supply:\n- Circulating supply: how many coins exist and can be traded right now.\n- Max supply: the most that will ever exist.\nBitcoin's max is 21 million, and its circulating supply grows with every block. Some coins, like Ethereum and Solana, have no fixed max.",
+      "body": "Ellie writes two numbers on her board. Together they describe a coin's supply:\n- Circulating supply: how many coins exist and can be traded right now.\n- Max supply: the most that will ever exist.\nBitcoin's max is 21 million, and its circulating supply grows with every block. Some coins, like Ethereum and Solana, have no fixed max.",
       "why": "you'll compare these two numbers with real data.",
       "art": "cb.m5.card6"
     },
@@ -54,7 +54,7 @@
       "id": "c6",
       "phase": "learn",
       "title": "What is a satoshi?",
-      "body": "One bitcoin splits into 100 million tiny pieces called satoshis, or sats, named after its creator. So 1 sat is 0.00000001 bitcoin. Example: 0.001 bitcoin is 100,000 sats. So you can own a small slice, or even just a few sats. It's like a dollar split into cents, only much finer.",
+      "body": "Sollie sighs that one whole bitcoin must cost a fortune. One bitcoin splits into 100 million tiny pieces called satoshis, or sats, named after its creator. So 1 sat is 0.00000001 bitcoin. Example: 0.001 bitcoin is 100,000 sats. So you can own a small slice, or even just a few sats. It's like a dollar split into cents, only much finer.",
       "why": "a high price for one whole bitcoin doesn't stop anyone owning a small slice.",
       "art": "cb.m5.card4"
     },
@@ -166,7 +166,7 @@
       "id": "recap",
       "phase": "conquer",
       "title": "Recap: what you now know",
-      "body": "- Bitcoin launched in 2009, created by Satoshi Nakamoto, and miners keep it secure.\n- Its max supply is 21 million; the halving slows down new coins.\n- Circulating supply is what's out now. 1 bitcoin = 100 million satoshis."
+      "body": "- Bitcoin launched in 2009, created by Satoshi Nakamoto, and miners keep it secure.\n- Its max supply is 21 million; the halving slows down new coins.\n- Circulating supply is what's out now. 1 bitcoin = 100 million satoshis.\nNext: Ellie dreams of an art shop that runs itself, and Sollie meets Ethereum."
     },
     {
       "kind": "live",

@@ -9,7 +9,7 @@
       "id": "c1",
       "phase": "learn",
       "title": "What does volume measure?",
-      "body": "Volume is how much money was traded in a coin over a period, often 24 hours, shown in dollars. It measures the size of the deals, not the number of people. One whale (a trader with a very large amount of money) can make as much volume as thousands of small traders. High volume means lots of money changed hands, not necessarily lots of people.",
+      "body": "Yesterday Sollie spotted trends; today the harbour is packed. Volume is how much money was traded in a coin over a period, often 24 hours, shown in dollars. It measures the size of the deals, not the number of people. One whale (a trader with a very large amount of money) can make as much volume as thousands of small traders. High volume means lots of money changed hands, not necessarily lots of people.",
       "why": "knowing what volume really counts stops you misreading it.",
       "art": "mf.m4.card1"
     },
@@ -18,7 +18,7 @@
       "id": "c2",
       "phase": "learn",
       "title": "What are volume bars?",
-      "body": "On many charts, volume bars sit under the candles, one bar per candle. Each bar shows how much was traded during that candle's slot.\n- Tall bar: a busy slot.\n- Short bar: a quiet one.\nLook for bars that stand out from their neighbours: something drew more trading than usual then.",
+      "body": "Ali keeps a tally of each hour's takings. On many charts, volume bars sit under the candles the same way, one bar per candle. Each bar shows how much was traded during that candle's slot.\n- Tall bar: a busy slot.\n- Short bar: a quiet one.\nLook for bars that stand out from their neighbours: something drew more trading than usual then.",
       "why": "volume bars show at a glance when the action happened.",
       "art": "mf.m4.card2"
     },
@@ -27,7 +27,7 @@
       "id": "c3",
       "phase": "learn",
       "title": "Why does volume matter for a move?",
-      "body": "- Big move on high volume: lots of money changed hands, so the move had real weight behind it.\n- Big move on low volume: little money traded, so it says less and can fade.\nThink of Ellie's paintings: one sale at a high price says less than twenty sales at that price.",
+      "body": "Sollie asks why the size of the crowd behind a move matters.\n- Big move on high volume: lots of money changed hands, so the move had real weight behind it.\n- Big move on low volume: little money traded, so it says less and can fade.\nThink of Ali's fish: one sale at a high price says less than twenty sales at that price.",
       "why": "volume helps you judge how much to trust a move.",
       "art": "mf.m4.card3"
     },
@@ -36,7 +36,7 @@
       "id": "c4",
       "phase": "learn",
       "title": "Does high volume show a direction?",
-      "body": "High volume tells you a period was busy. It doesn't tell you which way price goes next. Every trade has a buyer and a seller.\n- Heavy volume, red candle: a busy slot where sellers won.\n- Heavy volume, green candle: buyers won.\nRead volume together with the candle, and never as a prediction.",
+      "body": "'Does a busy day mean prices go up?' Sollie asks. High volume tells you a period was busy. It doesn't tell you which way price goes next. Every trade has a buyer and a seller.\n- Heavy volume, red candle: a busy slot where sellers won.\n- Heavy volume, green candle: buyers won.\nRead volume together with the candle, and never as a prediction.",
       "why": "volume adds detail to a candle but never predicts the next one.",
       "art": "mf.m4.card4"
     },
@@ -45,7 +45,7 @@
       "id": "c5",
       "phase": "learn",
       "title": "What is relative volume?",
-      "body": "Big or small depends on the coin. Bitcoin can trade billions of dollars a day, while a small coin may trade a few million (examples).\n- To find the busiest market: compare dollar volumes.\n- To judge a move: compare a coin with its own usual volume.\nTraders call this relative volume: twice its normal volume is a lot for that coin.",
+      "body": "Ali's small stall can't be judged against the big fish hall. Big or small depends on the coin too. Bitcoin can trade billions of dollars a day, while a small coin may trade a few million (examples).\n- To find the busiest market: compare dollar volumes.\n- To judge a move: compare a coin with its own usual volume.\nTraders call this relative volume: twice its normal volume is a lot for that coin.",
       "why": "relative volume is what makes a volume number meaningful.",
       "art": "mf.m4.card5"
     },
@@ -54,7 +54,7 @@
       "id": "c6",
       "phase": "learn",
       "title": "Example: spotting unusual volume",
-      "body": "Lea's coin normally trades about $10 million a day. Today it traded $30 million and rose 5% (examples). That's three times its usual volume, a volume spike, so far more money than normal stood behind the rise. If it had risen 5% on just $3 million, much less money would be behind the move, and it would say less.",
+      "body": "Sollie tries it on Lea's coin. It normally trades about $10 million a day. Today it traded $30 million and rose 5% (examples). That's three times its usual volume, a volume spike, so far more money than normal stood behind the rise. If it had risen 5% on just $3 million, much less money would be behind the move, and it would say less.",
       "why": "it turns a raw number into a useful comparison.",
       "art": "mf.m4.card6"
     },
@@ -143,7 +143,7 @@
       "kind": "choice",
       "id": "q5",
       "phase": "practise",
-      "prompt": "Bernie's coin usually trades about $20 million a day. Today it rose 6% on $60 million of volume (examples). What's the fairest reading?",
+      "prompt": "Ali's coin usually trades about $20 million a day. Today it rose 6% on $60 million of volume (examples). What's the fairest reading?",
       "choices": [
         {
           "id": "money",
@@ -166,7 +166,7 @@
       "id": "recap",
       "phase": "conquer",
       "title": "Recap: what you now know",
-      "body": "- Volume = money traded in a period, not the number of traders.\n- Judge a move against the coin's usual volume: more than usual means more trading behind it.\n- Volume says how busy it was, never which way price goes next."
+      "body": "- Volume = money traded in a period, not the number of traders.\n- Judge a move against the coin's usual volume: more than usual means more trading behind it.\n- Volume says how busy it was, never which way price goes next.\nNext: a storm rolls in, and Ali shows Sollie how to measure how jumpy a coin is."
     },
     {
       "kind": "live",

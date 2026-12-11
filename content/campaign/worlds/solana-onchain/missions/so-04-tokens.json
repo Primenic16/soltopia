@@ -9,7 +9,7 @@
       "id": "c1",
       "phase": "learn",
       "title": "What is an SPL token?",
-      "body": "Solana's own coin is SOL. Almost everything else you hold on Solana, like USDC or BONK, is a token. Most are made with Solana's standard token program, so they're called SPL tokens. Because they follow one standard, any Solana wallet can hold and show them, the way any phone can play a standard music file.",
+      "body": "After the pools, Ben runs up the lookout: his wallet shows two coins both called USDC. Ravi starts at the beginning. Solana's own coin is SOL. Almost everything else you hold on Solana, like USDC or BONK, is a token. Most are made with Solana's standard token program, so they're called SPL tokens. Because they follow one standard, any Solana wallet can hold and show them.",
       "why": "one standard means one wallet can hold many different tokens.",
       "art": "so.m4.card1"
     },
@@ -18,7 +18,7 @@
       "id": "c2",
       "phase": "learn",
       "title": "What is a mint address?",
-      "body": "Each SPL token has a mint address: its unique ID on Solana, like a passport number. On Ethereum and other EVM networks the same idea is called a contract address. One coin has a different token address on each network: USDC on Solana and USDC on Ethereum have different ones. Your wallet address is something else, and on EVM networks it stays the same everywhere.",
+      "body": "\"So how is each token told apart?\" Sollie asks. Each SPL token has a mint address: its unique ID on Solana, like a passport number. On Ethereum and other EVM networks the same idea is called a contract address. One coin has a different token address on each network: USDC on Solana and USDC on Ethereum have different ones. Your wallet address is something else, and on EVM networks it stays the same everywhere.",
       "why": "a token address says which token it is; a wallet address says whose wallet it is.",
       "art": "so.m4.card2"
     },
@@ -27,7 +27,7 @@
       "id": "c3",
       "phase": "learn",
       "title": "Who can make a token?",
-      "body": "Making a Solana token is cheap and takes minutes. Anyone can do it, with any name or logo they like, even one that copies a famous coin. Nobody checks the name. A hundred tokens can call themselves USDC, but each has its own mint address. Like printing a T-shirt with a famous brand's logo: easy to make, still not the real thing.",
+      "body": "\"But how can two coins share a name?\" Ben asks. Making a Solana token is cheap and takes minutes. Anyone can do it, with any name or logo they like, even one that copies a famous coin. Nobody checks the name. A hundred tokens can call themselves USDC, but each has its own mint address. Like printing a T-shirt with a famous brand's logo: easy to make, still not the real thing.",
       "why": "a familiar name on screen proves nothing.",
       "art": "so.m4.card3"
     },
@@ -36,7 +36,7 @@
       "id": "c4",
       "phase": "learn",
       "title": "How to check a token: the address, not the name",
-      "body": "Fakes copy names and logos exactly. Before you swap or accept a token:\n- Find its mint address on the project's official site, a trusted explorer, or a data site like CoinGecko.\n- Compare it with the one in your wallet or DEX.\n- Check the start and the end: a fake may differ by just one character.",
+      "body": "Ravi helps Ben check his two USDCs. Fakes copy names and logos exactly. Before you swap or accept a token:\n- Find its mint address on the project's official site, a trusted explorer, or a data site like CoinGecko.\n- Compare it with the one in your wallet or DEX.\n- Check the start and the end: a fake may differ by just one character.\nOne of Ben's two fails the check.",
       "why": "one careful check stops you swapping into a copy.",
       "art": "so.m4.card4"
     },
@@ -45,7 +45,7 @@
       "id": "c7",
       "phase": "learn",
       "title": "What are mint and freeze authority?",
-      "body": "Every SPL token records two powers:\n- Mint authority: the wallet allowed to create more of the token, which would shrink every holder's share.\n- Freeze authority: it can freeze the token in your wallet so you can't move or sell it.\nExplorers show both; 'revoked' means nobody holds that power. Big stablecoins like USDC keep them with the issuer. An unknown token keeping them is a warning sign.",
+      "body": "Ravi opens the real USDC on an explorer. Every SPL token records two powers:\n- Mint authority: the wallet allowed to create more of the token, which would shrink every holder's share.\n- Freeze authority: it can freeze the token in your wallet so you can't move or sell it.\n'Revoked' means nobody holds that power. Big stablecoins like USDC keep them with the issuer. An unknown token keeping them is a warning sign.",
       "why": "an active mint or freeze authority means someone else still controls your token.",
       "art": "so.m4.card7"
     },
@@ -54,7 +54,7 @@
       "id": "c5",
       "phase": "learn",
       "title": "Wallet address or token address: which one when?",
-      "body": "Two jobs, two addresses.\n- Sending: to send USDC to a friend, you use their wallet address, on the network they use.\n- Checking: to make sure the USDC is real, you use the token's address for that network.\nNever send coins to a token's address. Remember the formats: EVM addresses start with 0x; Solana addresses don't.",
+      "body": "Now Ben wants to send real USDC to Mia. Which address? Two jobs, two addresses.\n- Sending: to send USDC to a friend, you use their wallet address, on the network they use.\n- Checking: to make sure the USDC is real, you use the token's address for that network.\nNever send coins to a token's address. Remember the formats: EVM addresses start with 0x; Solana addresses don't.",
       "why": "the right address on the right network keeps your money safe.",
       "art": "so.m4.card5"
     },
@@ -63,7 +63,7 @@
       "id": "c6",
       "phase": "learn",
       "title": "Why does one coin have many token addresses?",
-      "body": "CoinGecko lists every network a coin lives on, with its token address on each. A big stablecoin like USDC lives on many networks. Think of one shop chain with branches in several towns: same name, a different street address for each branch. You use the branch, the network, that matches your wallet.",
+      "body": "Mia uses another network. CoinGecko lists every network a coin lives on, with its token address on each. A big stablecoin like USDC lives on many networks. Think of one shop chain with branches in several towns: same name, a different street address for each branch. You use the branch, the network, that matches your wallet. Ben checks the USDC address for Mia's network before anything else.",
       "why": "the real-data step shows USDC's real addresses this way.",
       "art": "so.m4.card6"
     },
@@ -92,7 +92,7 @@
       "kind": "choice",
       "id": "q2",
       "phase": "practise",
-      "prompt": "Two tokens called \"USDC\". How do you find the real one?",
+      "prompt": "Ben has two tokens called \"USDC\". How does he find the real one?",
       "choices": [
         {
           "id": "logo",
@@ -177,7 +177,7 @@
       "id": "recap",
       "phase": "conquer",
       "title": "Recap: what you now know",
-      "body": "- Most Solana tokens are SPL tokens, each with a unique mint address (a contract address on other networks).\n- One coin has a different token address on each network; your wallet address is a different thing.\n- Anyone can copy a name or logo, so check the mint on the official site or a trusted explorer."
+      "body": "- Most Solana tokens are SPL tokens, each with a unique mint address (a contract address on other networks).\n- One coin has a different token address on each network; your wallet address is a different thing.\n- Anyone can copy a name or logo, so check the mint on the official site or a trusted explorer.\nNext: Paul's cousin can't stop talking about a memecoin, and Ravi shows Sollie why they're so risky."
     },
     {
       "kind": "live",
