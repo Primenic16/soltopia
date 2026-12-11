@@ -37,6 +37,10 @@ type Props = {
   onPick?: (i: number) => void;
   picked?: number;
   correct?: number;
+  /** Name of the first tab (default "Question"). */
+  baseLabel?: string;
+  /** Footer note for the first tab. */
+  baseNote?: string;
 };
 
 const W = 360;
@@ -65,7 +69,7 @@ function path(series: Series, x: (i: number) => number, y: (v: number) => number
   return d;
 }
 
-export function ProChart({ candles: qCandles, candleSize, coin, coinName, hidden, highlight, onPick, picked, correct }: Props) {
+export function ProChart({ candles: qCandles, candleSize, coin, coinName, hidden, highlight, onPick, picked, correct, baseLabel = "Question", baseNote }: Props) {
   const [tf, setTf] = useState<"q" | Timeframe>("q");
   const [on, setOn] = useState<Set<Ind>>(new Set());
   const [data, setData] = useState<Partial<Record<Timeframe, TfData>>>({});
@@ -148,7 +152,7 @@ export function ProChart({ candles: qCandles, candleSize, coin, coinName, hidden
 
   const grid = [0, 0.25, 0.5, 0.75, 1].map((f) => hi - f * span);
   const tIdx = n > 1 ? [0, Math.floor(n / 3), Math.floor((2 * n) / 3), n - 1] : [0];
-  const tfLabel = tf === "q" ? `Question${candleSize ? ` · ${candleSize}` : ""}` : TF_LABEL[tf];
+  const tfLabel = tf === "q" ? `${baseLabel}${candleSize ? ` · ${candleSize}` : ""}` : TF_LABEL[tf];
 
   return (
     <figure className="pro" aria-label={`${hidden ? "Real coin" : coinName} chart, ${tfLabel}`}>
@@ -184,7 +188,7 @@ export function ProChart({ candles: qCandles, candleSize, coin, coinName, hidden
 
       <div className="pro__tabs" role="tablist" aria-label="Timeframe">
         <button type="button" role="tab" aria-selected={tf === "q"} className={tf === "q" ? "is-on" : ""} onClick={() => pickTf("q")}>
-          Question
+          {baseLabel}
         </button>
         {TIMEFRAMES.map((t) => (
           <button key={t} type="button" role="tab" aria-selected={tf === t} className={tf === t ? "is-on" : ""} disabled={locked} title={locked ? "Answer first" : undefined} onClick={() => pickTf(t)}>
@@ -332,7 +336,7 @@ export function ProChart({ candles: qCandles, candleSize, coin, coinName, hidden
       )}
       <figcaption className="pro__foot">
         <span className="pro__live" aria-hidden /> Real data ·{" "}
-        {tf === "q" ? `the candles this question is about${candleSize ? ` (${candleSize})` : ""}` : view?.status === "ready" ? view.note : "CoinGecko"}
+        {tf === "q" ? baseNote ?? `the candles this question is about${candleSize ? ` (${candleSize})` : ""}` : view?.status === "ready" ? view.note : "CoinGecko"}
         {" · "}
         <a href={coinPage(locked ? undefined : coin)} target="_blank" rel="noreferrer" className="pro__cg">
           <b className="cg__word">CoinGecko</b>

@@ -1276,3 +1276,52 @@ html:has(.play), body:has(.play) { background: #f6f3fc; }
 .pro__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-top: 6px; font-size: 0.72rem; color: var(--muted); }
 .pro__live { width: 7px; height: 7px; border-radius: 50%; background: #8dc63f; }
 .pro__cg { text-decoration: none; }
+
+/* Arnold's coin of the shift (CoinOfShift.tsx) */
+.desk--playing { padding: 0; max-width: none; }
+.desk__h { margin: 18px 0 0; font-size: 1.15rem; font-weight: 900; }
+.shift { display: grid; gap: 12px; margin: 14px 0 0; padding: 16px; border-radius: 26px; background: #fff; box-shadow: 0 12px 28px -20px rgb(31 22 54 / 0.55); }
+.shift__top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.shift__eyebrow { margin: 0; font-size: 0.75rem; font-weight: 900; letter-spacing: 0.1em; text-transform: uppercase; color: #6a3fd6; }
+.shift__band { font-size: 0.72rem; font-weight: 800; padding: 3px 10px; border-radius: 999px; }
+.shift__band--high { background: #dcfce7; color: #166534; }
+.shift__band--mid { background: #fef3c7; color: #92400e; }
+.shift__band--low { background: #fee2e2; color: #991b1b; }
+.shift__coin { display: flex; gap: 12px; align-items: center; }
+.shift__logo { width: 52px; height: 52px; border-radius: 50%; background: #f4f2fa; }
+.shift__coin h2 { margin: 0; font-size: 1.4rem; font-weight: 900; }
+.shift__coin h2 small { font-size: 0.85rem; color: #7b7596; }
+.shift__price { margin: 2px 0 0; display: flex; gap: 8px; align-items: baseline; }
+.shift__price b { font-size: 1.5rem; font-weight: 900; font-variant-numeric: tabular-nums; }
+.shift__price em { font-style: normal; font-size: 0.75rem; font-weight: 800; padding: 2px 8px; border-radius: 8px; background: #f1eef8; color: #7b7596; }
+.shift__changes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.shift__changes li { display: grid; text-align: center; padding: 6px 2px; border-radius: 12px; background: #f6f4fb; font-variant-numeric: tabular-nums; }
+.shift__changes span { font-size: 0.68rem; color: #7b7596; font-weight: 800; }
+.shift__changes b { font-size: 0.8rem; }
+.shift .is-up b, .shift dd.is-up { color: #16a34a; }
+.shift .is-down b, .shift dd.is-down { color: #e5484d; }
+.shift .pro { box-shadow: none; border: 1.5px solid #efecf6; }
+.shift__stats { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.shift__stats div { padding: 8px 10px; border-radius: 14px; background: #f8f6fc; }
+.shift__stats dt { font-size: 0.7rem; font-weight: 800; color: #7b7596; }
+.shift__stats dd { margin: 2px 0 0; font-weight: 900; font-variant-numeric: tabular-nums; }
+.shift__stats dd small { font-weight: 700; color: #7b7596; font-size: 0.72rem; }
+.shift__story { display: grid; grid-template-columns: 70px 1fr; gap: 8px; align-items: end; }
+.shift__arnold .ui-art { width: 70px; height: 96px; }
+.shift__arnold img { width: 100%; height: 100%; object-fit: contain; object-position: bottom; }
+.shift__bubble { padding: 12px 14px; border-radius: 20px 20px 20px 6px; background: #f3fbe9; }
+.shift__who { display: block; font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: #4f7a12; }
+.shift__intro { margin: 6px 0; padding: 0 0 0 10px; border-left: 3px solid #cfe9a8; }
+.shift__intro p { margin: 0; font-style: italic; }
+.shift__intro cite { display: block; margin-top: 4px; font-size: 0.72rem; font-style: normal; font-weight: 800; color: #7b7596; }
+.shift__facts { margin: 4px 0 0; }
+.shift__warn { margin: 0; padding: 10px 12px; border-radius: 14px; background: #f6f4fb; font-size: 0.85rem; color: #5b5577; }
+.shift__warn.is-strong { background: #fff1f1; color: #9b1c1c; font-weight: 700; }
+.shift__done, .shift__next { margin: 0; font-size: 0.85rem; color: #7b7596; text-align: center; }
+/* keep wide rows (indicator chips, change pills) inside the phone width */
+.desk, .shift, .shift > *, .pro, .pro > * { min-width: 0; }
+.shift { overflow: hidden; }
+.shift__changes { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.shift__changes b { font-size: 0.72rem; }
+.shift .pro__head { display: none; }
+.pro__tabs button { white-space: nowrap; }

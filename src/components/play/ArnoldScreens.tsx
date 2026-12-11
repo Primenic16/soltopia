@@ -4,6 +4,7 @@
 //   one-line reading of each coin. Meant for the home screen.
 // - DeskScreen: Arnold's Desk, one real market story and one question a day.
 // Real data only: if it doesn't load, we say so and never fill in numbers.
+import { CoinOfShift } from "./CoinOfShift";
 import { CoinGeckoCredit } from "./CoinGecko";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
@@ -106,6 +107,7 @@ export function DeskScreen({ campaign }: { campaign: CampaignIndex }) {
   const { load, retry } = useLive<DeskData>("/api/desk");
   const [view, setView] = useState<View>({ kind: "lobby" });
   const [doneToday, setDoneToday] = useState<string | null>(null);
+  const [coinPlaying, setCoinPlaying] = useState(false);
   useEffect(() => {
     if (load.status !== "ready") return;
     // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -141,12 +143,14 @@ export function DeskScreen({ campaign }: { campaign: CampaignIndex }) {
         }
         return (
           <>
-            <Hud p={p} campaign={campaign} />
-            <section className="desk">
-              <p className="territory__eyebrow">Arnold&apos;s Desk</p>
-              <h1 className="territory__title">One real story a day</h1>
-              <ArnoldBillboard deskHref={null} />
-              <div id="today" className="desk__today">
+            {!coinPlaying && <Hud p={p} campaign={campaign} />}
+            <section className={coinPlaying ? "desk desk--playing" : "desk"}>
+              {!coinPlaying && <p className="territory__eyebrow">Arnold&apos;s Desk</p>}
+              {!coinPlaying && <h1 className="territory__title">Real coins, real stories</h1>}
+              {!coinPlaying && <ArnoldBillboard deskHref={null} />}
+              <CoinOfShift p={p} onPlaying={setCoinPlaying} />
+              <div id="today" className="desk__today" hidden={coinPlaying}>
+                <h2 className="desk__h">Today&apos;s market story</h2>
                 {load.status === "loading" && <p>Arnold is reading today&apos;s market…</p>}
                 {load.status === "error" && (
                   <div className="live-error" role="alert">
