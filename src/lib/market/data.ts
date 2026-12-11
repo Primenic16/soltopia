@@ -2,9 +2,10 @@ import "server-only";
 // Cached CoinGecko reads. All players share one upstream call per cache window,
 // which keeps us far under the rate limit (keyless: about 5 calls a minute).
 import { cacheLife } from "next/cache";
-import { getCategories, getCategoryMarkets, getCoinPlatforms, getSolanaTokenPools, getSolanaTrendingPools, getExchanges, getGlobal, getMarketChart, getMarkets, getOhlcRows, searchCoins, type OhlcDays } from "@/lib/coingecko/client";
+import { getCategories, getCategoryMarkets, getCoinPlatforms, getSolanaTokenPools, getSolanaTrendingPools, getExchanges, getGlobal, getMarketChart, getMarkets, getOhlcRows, getTopMarkets, getTrendingCoins, searchCoins, type OhlcDays, type TopRow } from "@/lib/coingecko/client";
 import { toCandles } from "./candles";
-import { buildDailyRival, type RivalSeries } from "./rival";
+import { buildDailyRival, seeded, type RivalSeries } from "./rival";
+import { isCopy, isStable, type PoolCoin, type RivalMarket } from "./rivalPool";
 import { buildDesk, DESK_COINS } from "./desk";
 import { buildBillboard, BILLBOARD_COINS } from "./billboard";
 
@@ -82,20 +83,55 @@ export async function cachedTrendingPools() {
 
 const SOL_MINT = "So11111111111111111111111111111111111111112";
 
+const toPool = (r: TopRow): PoolCoin => ({
+  id: r.id, name: r.name, symbol: r.symbol, price: r.current_price, mcap: r.market_cap, vol: r.total_volume, rank: r.market_cap_rank,
+  circ: r.circulating_supply, max: r.max_supply, high24: r.high_24h, low24: r.low_24h,
+  ath: r.ath, athPct: r.ath_change_percentage, athDate: r.ath_date, atl: r.atl, spark: r.sparkline7d,
+  h1: r.change.h1, h24: r.change.h24, d7: r.change.d7, d30: r.change.d30, y1: r.change.y1,
+});
+
 /**
- * Today's Daily Rival, built once per UTC day from the cached 30-day 4-hour
- * candles. Only days closed before 00:00 UTC are used, so every player gets
- * the same questions all day.
+ * The Daily Rival's market snapshot for a UTC day: top 50 coins (every field,
+ * 7-day sparklines), the Solana ecosystem, trending searches and the global
+ * market. Taken once and kept all day, so everyone at a level gets the same quiz.
  */
-export async function cachedRival(day: string) {
+export async function cachedRivalMarket(day: string): Promise<RivalMarket> {
+  "use cache";
+  cacheLife({ stale: 3600, revalidate: 86400, expire: 2 * 86400 });
+  void day;
+  const [top, sol, trending, global] = await Promise.all([
+    getTopMarkets(50),
+    getTopMarkets(15, "solana-ecosystem").catch(() => [] as TopRow[]),
+    getTrendingCoins().catch(() => []),
+    getGlobal().catch(() => null),
+  ]);
+  return {
+    coins: top.map(toPool),
+    solana: sol.map(toPool),
+    trending: trending.map((t) => ({ id: t.id, name: t.name, symbol: t.symbol, rank: t.market_cap_rank })),
+    global: global ? { totalMarketCapUsd: global.totalMarketCapUsd, btcDominance: global.btcDominance, ethDominance: global.ethDominance, change24h: global.change24h } : null,
+    fetchedAt: new Date().toISOString(),
+  };
+}
+
+/**
+ * Today's Daily Rival at a level (worlds reached, 1 to 6). Chart questions use
+ * 30 days of 4-hour candles for 3 coins picked from the top 50 for the day
+ * (only days closed before 00:00 UTC); the rest come from the market snapshot.
+ */
+export async function cachedRival(day: string, level = 6) {
   "use cache";
   cacheLife({ stale: 3600, revalidate: 6 * 3600, expire: 2 * 86400 });
+  const market = await cachedRivalMarket(day);
+  const pool = market.coins.filter((c) => !isStable(c) && !isCopy(c)).slice(0, 30);
+  const rnd = seeded(`rival-featured-${day}`);
+  const featured = [...pool].sort((a, b) => a.id.localeCompare(b.id)).map((c) => ({ c, k: rnd() })).sort((a, b) => a.k - b.k).slice(0, 3).map((x) => x.c);
   const series: RivalSeries[] = [];
-  for (const c of RIVAL_COINS) {
+  for (const c of featured.length ? featured : RIVAL_COINS.map((x) => ({ id: x.id, name: x.name }))) {
     const { candles, fetchedAt } = await cachedOhlc(c.id, 30);
     series.push({ coin: c.id, coinName: c.name, candles4h: candles, fetchedAt });
   }
-  return buildDailyRival(day, series);
+  return buildDailyRival(day, series, market, level);
 }
 
 export const RIVAL_COINS = [

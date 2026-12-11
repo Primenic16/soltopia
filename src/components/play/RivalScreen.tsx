@@ -7,7 +7,8 @@ import type { QuestionStep } from "@/lib/lesson/types";
 import type { Score } from "@/lib/lesson/engine";
 import type { CampaignIndex } from "@/lib/campaign/types";
 import { effectiveRoast, rivalTally, type RivalAward } from "@/lib/progression";
-import { progression } from "@/lib/progressionStore";
+import { progression, useProgression } from "@/lib/progressionStore";
+import { computeUnlocks } from "@/lib/campaign/unlocks";
 import { rivalView, storyState } from "@/content/rival";
 import { doorHint, rivalReward } from "@/content/rivalFlirt";
 import { GENDERS, ONBOARDING_COPY } from "@/content/onboarding";
@@ -28,18 +29,22 @@ const fmtDay = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString(unde
 export function RivalScreen({ campaign }: { campaign: CampaignIndex }) {
   const [load, setLoad] = useState<Load>({ status: "loading" });
   const [view, setView] = useState<View>({ kind: "lobby" });
+  // Level = the furthest world the player has reached; Nathalie only asks about those worlds.
+  const prog = useProgression();
+  const locks = computeUnlocks(campaign, prog).worlds;
+  const level = Math.max(1, ...campaign.worlds.map((w, i) => (locks[w.id] === "open" || locks[w.id] === "complete" ? i + 1 : 1)));
 
   const fetchRival = useCallback(async () => {
     setLoad({ status: "loading" });
     try {
-      const res = await fetch("/api/rival", { cache: "no-store" });
+      const res = await fetch(`/api/rival?level=${level}`, { cache: "no-store" });
       const body = await res.json();
       if (!res.ok) throw new Error(body?.error ?? "Live data unavailable");
       setLoad({ status: "ready", data: body as RivalData });
     } catch (e) {
       setLoad({ status: "error", message: e instanceof Error ? e.message : "Live data unavailable" });
     }
-  }, []);
+  }, [level]);
   useEffect(() => {
     // Fetch on mount; the effect only kicks off the request.
     // eslint-disable-next-line react-hooks/set-state-in-effect
