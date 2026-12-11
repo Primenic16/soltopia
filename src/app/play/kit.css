@@ -806,11 +806,8 @@ a.sx-act:active { transform: translateY(var(--press)); box-shadow: var(--shadow-
    One flat page colour everywhere; world screens get a light tint of the world's colour at the top.
    No island backdrop, no scene behind the path, no textures. Cards and characters carry the colour. */
 html:has(.play), body:has(.play) { background: #f6f3fc; }
-/* Owner, 2026-12-11: "a cool background when the screen is pale, very subtle, and pale". The logo's
-   layered waves, splash drops and sparkles as a faint tile (public/art/bg/waves.svg, under 10% opacity)
-   over the flat page colour. Cards stay solid white, so it only shows in the gaps. */
-.play[data-theme="minimal"] { --bg-waves: url("/art/bg/waves.svg") 0 0 / 520px 520px repeat; min-height: 100dvh; background: var(--bg-waves), var(--c-bg-app); }
-.play[data-theme="minimal"].play--world { background: var(--bg-waves), linear-gradient(180deg, color-mix(in srgb, var(--w-soft, var(--c-accent-soft)) 75%, var(--c-bg-app)) 0, var(--c-bg-app) 560px) var(--c-bg-app); }
+.play[data-theme="minimal"] { min-height: 100dvh; background: var(--c-bg-app); }
+.play[data-theme="minimal"].play--world { background: linear-gradient(180deg, color-mix(in srgb, var(--w-soft, var(--c-accent-soft)) 75%, var(--c-bg-app)) 0, var(--c-bg-app) 560px) var(--c-bg-app); }
 /* the world stage as one rounded "moment" card */
 .play[data-theme="minimal"] .stage--card { margin: 0; border-radius: 28px; }
 
