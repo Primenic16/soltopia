@@ -1103,10 +1103,12 @@ html:has(.play), body:has(.play) { background: #f6f3fc; }
 /* coin name on real charts (owner 2026-12-11) */
 .chart__coin { margin: 0 0 6px; font-size: 0.85rem; font-weight: 800; color: var(--c-accent-deep, #6b2fd0); }
 
-/* "Meet <mentor>" card: Sollie and the mentor on one ground line (the panel's bottom edge).
-   Scale rule from src/content/scale.ts: Sollie = half a human; the mentor art is waist-up, so --sollie-k = 1. */
-.card__meet { position: relative; display: flex; align-items: flex-end; justify-content: center; aspect-ratio: 1.55; height: auto; padding: 0; overflow: hidden; }
-.card__meet .ui-art { height: 100%; width: auto; max-width: none; flex: none; }
-.card__meet .card__meet-mentor { height: 92%; margin-left: -6%; }
-.card__meet .card__meet-sollie { height: calc(92% * var(--sollie-k, 1)); position: relative; z-index: 1; }
+/* "Meet <mentor>" card (MeetStage.tsx): Sollie stands on a world prop, the mentor stands behind it.
+   Heights are % of the panel: prop 24% (its top surface at ~19%); mentor and Sollie pictures are
+   the same height (scale rule, src/content/scale.ts), so their heads line up. */
+.card__meet { position: relative; aspect-ratio: 1.55; height: auto; padding: 0; overflow: hidden; }
+.card__meet .ui-art { position: absolute; margin: 0; max-width: none; width: auto; }
+.card__meet .card__meet-mentor { right: 6%; bottom: 19%; height: 79%; }
+.card__meet .card__meet-sollie { left: 8%; bottom: 20.5%; height: calc(79% * var(--sollie-k, 1)); z-index: 2; }
+.card__meet-prop { position: absolute; left: 0; bottom: 0; width: 100%; height: 30%; z-index: 1; display: block; }
 .card__meet img { height: 100%; width: auto; object-fit: contain; object-position: bottom; display: block; }
