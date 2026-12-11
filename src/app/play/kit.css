@@ -1143,3 +1143,21 @@ html:has(.play), body:has(.play) { background: #f6f3fc; }
 .play[data-theme="minimal"] .billboard__desk { border-radius: 999px; }
 /* On the Desk page Arnold already speaks below the board, so the board shows only prices */
 .desk .billboard__arnold { display: none; }
+
+/* CoinGecko credits (CoinGecko.tsx). Brand green #8dc63f is CoinGecko's; text wordmark until the official logo file is added. */
+.cg { --cg: #8dc63f; --cg-ink: #4f7a12; font-weight: 700; }
+.cg__word { color: var(--cg-ink); font-weight: 900; letter-spacing: -0.01em; }
+.cg__logo { height: 1.25em; width: auto; vertical-align: -0.3em; }
+.cg--credit { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 4px; margin: 10px 0 0; font-size: 0.82rem; color: var(--ink-soft, #6b6585); }
+.cg--credit .cg__link { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 999px; background: color-mix(in srgb, var(--cg) 16%, #fff); text-decoration: none; }
+.cg--dark { color: #b9b0d6; justify-content: flex-start; }
+.cg--dark .cg__link { background: rgb(141 198 63 / 0.18); }
+.cg--dark .cg__word { color: #b6e86e; }
+.cg__pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--cg); box-shadow: 0 0 0 0 rgb(141 198 63 / 0.6); animation: cg-pulse 1.6s infinite; margin-right: 2px; }
+@keyframes cg-pulse { 70% { box-shadow: 0 0 0 8px rgb(141 198 63 / 0); } 100% { box-shadow: 0 0 0 0 rgb(141 198 63 / 0); } }
+.cg--button { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 12px 0 0; padding: 12px 16px; border-radius: 999px; background: #fff; border: 2px solid var(--cg); color: var(--ink, #2a2340); text-decoration: none; font-size: 0.95rem; }
+.cg--button:hover { background: color-mix(in srgb, var(--cg) 10%, #fff); }
+.cg--sponsor { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 12px auto 0; padding: 10px 16px; border-radius: 18px; background: color-mix(in srgb, var(--cg) 14%, #fff); color: var(--ink, #2a2340); text-decoration: none; font-size: 0.9rem; width: fit-content; }
+.cg--sponsor .cg__word { font-size: 1.05rem; }
+@media (prefers-reduced-motion: reduce) { .cg__pulse { animation: none; } }
+.cg--inline { padding: 1px 8px; border-radius: 999px; background: color-mix(in srgb, #8dc63f 16%, #fff); text-decoration: none; color: inherit; font-weight: 700; }

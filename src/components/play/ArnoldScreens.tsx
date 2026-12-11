@@ -4,6 +4,7 @@
 //   one-line reading of each coin. Meant for the home screen.
 // - DeskScreen: Arnold's Desk, one real market story and one question a day.
 // Real data only: if it doesn't load, we say so and never fill in numbers.
+import { CoinGeckoCredit } from "./CoinGecko";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import type { Mission, QuestionStep } from "@/lib/lesson/types";
@@ -76,9 +77,7 @@ export function ArnoldBillboard({ deskHref = "/play/desk" }: { deskHref?: string
                 </li>
               ))}
             </ul>
-            <p className="billboard__src">
-              CoinGecko · updated {timeOf(load.data.fetchedAt)}
-            </p>
+            <CoinGeckoCredit dark live lead="Live from" extra={`updated ${timeOf(load.data.fetchedAt)}`} />
           </>
         )}
       </div>

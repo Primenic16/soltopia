@@ -136,7 +136,7 @@ function Continue({ h }: { h: ReturnType<typeof homeData> }) {
       art={art}
       artAlt={mentor ? `${mentor.name}, ${world.title} mentor` : ""}
     >
-      <Chip tone="dark">{mastery ? `${missionCode(world.num, mission)} · Mastery challenge` : `Mission ${missionCode(world.num, mission)}`}</Chip>
+      <Chip tone="dark">{mastery ? `${missionCode(world.num, mission)} · CoinGecko Challenge` : `Mission ${missionCode(world.num, mission)}`}</Chip>
     </HeroCard>
   );
 }

@@ -1,4 +1,5 @@
 "use client";
+import { CoinGeckoCredit, SeeOnCoinGecko, coinPage } from "./CoinGecko";
 import { BEACH_KEYS, BeachStage, MeetStage } from "./MeetStage";
 import { sollieScale } from "@/content/scale";
 import type { CSSProperties } from "react";
@@ -277,7 +278,7 @@ function LiveIntro({ step, live, onLoad }: { step: Extract<Step, { kind: "live" 
           {live.status === "loading" ? "Fetching live data…" : "Load the real market"}
         </TactileButton>
       )}
-      <p className="card__source">Data powered by <a href="https://www.coingecko.com" target="_blank" rel="noreferrer">CoinGecko</a></p>
+      <CoinGeckoCredit live lead="Live market data from" />
     </article>
   );
 }
@@ -304,7 +305,11 @@ function QuestionView({ step, state, onAnswer, reactor }: { step: QuestionStep; 
       {(step.kind === "choice" || step.kind === "chart-pick") && step.chart && !step.chart.illustration && step.data && (
         <p className="chart__coin">
           {step.chart.nameHidden && !answered ? "Real coin, name hidden" : step.data.coinName}
-          {step.data.candleSize ? ` · ${step.data.candleSize} candles` : ""} · data from CoinGecko
+          {step.data.candleSize ? ` · ${step.data.candleSize} candles` : ""} ·{" "}
+          {/* While the name is hidden, link to CoinGecko's home page, not the coin's page (it would give the answer away). */}
+          <a className="cg cg__link cg--inline" href={coinPage(step.chart.nameHidden && !answered ? undefined : step.data.coin)} target="_blank" rel="noreferrer">
+            live from <b className="cg__word">CoinGecko</b>
+          </a>
         </p>
       )}
       {(step.kind === "choice" || step.kind === "chart-pick") && step.chart && (
@@ -411,6 +416,7 @@ function Feedback({ step, correct, explain, roast, onNext }: { step: QuestionSte
           </p>
         </div>
       )}
+      {step.data && <SeeOnCoinGecko coin={step.data.coin} coinName={step.data.coinName} />}
       <TactileButton big tone={correct ? "mint" : "danger"} onClick={onNext} autoFocus>
         Continue
         <NextArrow />

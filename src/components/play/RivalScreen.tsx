@@ -1,6 +1,7 @@
 "use client";
 // Daily Rival: today's real-data questions (same for everyone, built on the
 // server), played against a fictional rival's fixed score for the day.
+import { CoinGeckoSponsor } from "./CoinGecko";
 import { useCallback, useEffect, useState } from "react";
 import type { QuestionStep } from "@/lib/lesson/types";
 import type { Score } from "@/lib/lesson/engine";
@@ -272,12 +273,7 @@ export function RivalScreen({ campaign }: { campaign: CampaignIndex }) {
                 <li>{d.steps.length} questions from real CoinGecko data: daily candles from {fmtDay(d.window.from)} to {fmtDay(d.window.to)} (UTC).</li>
                 <li>Everyone gets the same questions today. Your first finished run is your official score.</li>
               </ul>
-              <p className="card__source">
-                Data powered by{" "}
-                <a href="https://www.coingecko.com" target="_blank" rel="noreferrer">
-                  CoinGecko
-                </a>
-              </p>
+              <CoinGeckoSponsor what="Daily Rival, powered by" />
             </section>
           </>
         );
