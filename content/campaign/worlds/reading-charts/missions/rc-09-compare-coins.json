@@ -9,7 +9,8 @@
       "id": "c1",
       "phase": "learn",
       "title": "Dollars don't compare",
-      "body": "$1 is huge for a $10 coin, tiny for a $1,000 coin. Compare coins by percent change.",
+      "body": "Imagine two coins each rose $1 today (examples). For a $10 coin, that's a big move: 10%. For a $1,000 coin, it's tiny: 0.1%. Dollar changes hide how big a move really was compared with the price. So to compare coins fairly, compare their percent change, not their dollar change.",
+      "why": "percent puts a cheap coin and an expensive coin on the same scale.",
       "art": "rc.m9.card1"
     },
     {
@@ -17,7 +18,8 @@
       "id": "c2",
       "phase": "learn",
       "title": "The formula",
-      "body": "(new - old) / old x 100 gives percent change. 50 to 60: 10 / 50 = +20%.",
+      "body": "Percent change = (new − old) ÷ old × 100. Subtract first, then divide by the old price, then multiply by 100. From 50 to 60 (example): 10 ÷ 50 = 0.2, times 100 = +20%. From 80 to 60: −20 ÷ 80 = −0.25, so −25%. A fall always gives a minus sign.",
+      "why": "one formula works for any coin, any price, up or down.",
       "art": "rc.m9.card2"
     },
     {
@@ -25,7 +27,8 @@
       "id": "c3",
       "phase": "learn",
       "title": "Same window",
-      "body": "Compare both coins over the same period, like the same 7 days. Mixed timeframes mean nothing.",
+      "body": "Compare both coins over the same period, like the same 7 days. Coin A's last week against coin B's last month means nothing: one had about four times longer to move. It's like comparing how far Tomas ran in a whole day with how far Kemi ran in one hour, then calling Tomas faster.",
+      "why": "fair comparisons need the same start and end dates.",
       "art": "rc.m9.card3"
     },
     {
@@ -33,8 +36,27 @@
       "id": "c4",
       "phase": "learn",
       "title": "Ups and downs aren't equal",
-      "body": "Down 50% then up 50% leaves 75%. Last week's biggest riser only tells you about last week.",
+      "body": "Down 50% then up 50% doesn't get you back. $100 (example) falls 50% to $50. Rising 50% from $50 adds only $25, ending at $75. After a 50% fall you'd need +100% to get back to $100. And last week's biggest riser only tells you about last week, not the next one.",
+      "why": "percent moves don't cancel out the way they seem to.",
       "art": "rc.m9.card4"
+    },
+    {
+      "kind": "card",
+      "id": "c5",
+      "phase": "learn",
+      "title": "What $100 became",
+      "body": "To turn a percent change into money: start × (1 + change). $100 that moved +8% (example) becomes $100 × 1.08 = $108. $100 that moved −8% becomes $100 × 0.92 = $92. Watch the sign: a minus means the amount shrank. Real trades would also pay fees, making the result a little smaller.",
+      "why": "today's real-data check asks what $100 would have become.",
+      "art": "rc.m9.card5"
+    },
+    {
+      "kind": "card",
+      "id": "c6",
+      "phase": "learn",
+      "title": "Ranking is not recommending",
+      "body": "With percent change you can line up many coins and see which moved most over the same days. That's a fair description of the past. The top riser isn't a 'better' coin, and it isn't more likely to rise again. A ranking only tells you what already happened in that window, like last season's football table.",
+      "why": "ranking past moves is maths, not a recommendation.",
+      "art": "rc.m9.card6"
     },
     {
       "kind": "order",
@@ -148,12 +170,41 @@
       "explain": "Percent change compares the past. It's no forecast or recommendation."
     },
     {
+      "kind": "choice",
+      "id": "q5",
+      "phase": "practise",
+      "prompt": "Tomas compares one week (examples): coin A went from $2 to $3, coin B from $100 to $120. Which rose more in percent?",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Coin A: +50% against +20%"
+        },
+        {
+          "id": "b",
+          "label": "Coin B: it rose $20"
+        },
+        {
+          "id": "same",
+          "label": "Neither: both rose"
+        }
+      ],
+      "answer": "a",
+      "explain": "A: 1 ÷ 2 = +50%. B: 20 ÷ 100 = +20%. Percent, not dollars, compares them fairly. It says nothing about next week."
+    },
+    {
+      "kind": "card",
+      "id": "recap",
+      "phase": "conquer",
+      "title": "Recap: what you now know",
+      "body": "• Compare coins by percent change, (new − old) ÷ old × 100, over the same window.\n• Start × (1 + change) shows what an amount became; −50% then +50% leaves you below the start.\n• Past moves describe the past: no ranking says what comes next."
+    },
+    {
       "kind": "live",
       "id": "live",
       "phase": "conquer",
       "challenge": "percent-change",
       "title": "Seven days in percent",
-      "intro": "Real daily closes from CoinGecko: work out how far a coin moved in percent over 7 days."
+      "intro": "Real daily closes from CoinGecko: work out how far a coin moved in percent over 7 days, and what $100 would have become."
     }
   ]
 }

@@ -9,7 +9,8 @@
       "id": "c1",
       "phase": "learn",
       "title": "Two averages",
-      "body": "MACD (Moving Average Convergence Divergence) uses a fast average, usually 12 periods, and a slow one, usually 26.",
+      "body": "MACD stands for Moving Average Convergence Divergence. It's built from two moving averages: a fast one over a short window, usually 12 periods, and a slow one over a longer window, usually 26. They're a type that gives recent closes extra weight. The fast one reacts quicker to new prices; the slow one shows the bigger picture.",
+      "why": "comparing a fast and a slow average shows whether recent prices are pulling away.",
       "art": "rc.m8.card1"
     },
     {
@@ -17,7 +18,8 @@
       "id": "c2",
       "phase": "learn",
       "title": "The gap is the line",
-      "body": "MACD line = fast minus slow. Above zero, recent prices are above the longer average; below, under it.",
+      "body": "The MACD line is simply the fast average minus the slow average. Fast 105, slow 100 (examples): MACD is +5. Above zero, the fast average is above the slow one, so recent prices sit above the longer-term norm. Below zero, the fast average is under the slow one. At zero, the two are equal.",
+      "why": "one number tells you which average is on top, and by how much.",
       "art": "rc.m8.card2"
     },
     {
@@ -25,7 +27,8 @@
       "id": "c3",
       "phase": "learn",
       "title": "Signal line and bars",
-      "body": "Signal line: an average of the MACD line, drawn on top. Bars show their gap growing or shrinking.",
+      "body": "MACD charts add a second line, the signal line: an average of the MACD line itself, usually over 9 periods. Bars, called a histogram, show the gap between the MACD line and the signal line. Taller bars mean the gap is growing; shorter bars mean it's shrinking. Everything here is built from averages of past prices.",
+      "why": "knowing the parts stops the chart looking like a mystery.",
       "art": "rc.m8.card3"
     },
     {
@@ -33,7 +36,8 @@
       "id": "c4",
       "phase": "learn",
       "title": "Late by design",
-      "body": "Made of averages, MACD reacts after price. In sideways markets its lines keep crossing. It doesn't predict.",
+      "body": "Because MACD is built from averages, it reacts after price moves, never before. In a choppy sideways market, the fast and slow averages keep crossing, so the lines flip back and forth and the crossings mean little. MACD describes how past averages compare with each other. It doesn't predict what comes next.",
+      "why": "an indicator built from the past can only describe the past.",
       "art": "rc.m8.card4",
       "demo": {
         "illustration": true,
@@ -76,6 +80,24 @@
           ]
         ]
       }
+    },
+    {
+      "kind": "card",
+      "id": "c5",
+      "phase": "learn",
+      "title": "Crossover names",
+      "body": "When the MACD line crosses above the signal line, people call it a bullish crossover; below, a bearish crossover. The names only say two averages swapped places. In a trend, crossings come late; in a sideways chart, they come constantly. Like a weather vane in gusty wind: it keeps swinging, and only shows where the wind already blew.",
+      "why": "crossover names sound like signals, but they're descriptions.",
+      "art": "rc.m8.card5"
+    },
+    {
+      "kind": "card",
+      "id": "c6",
+      "phase": "learn",
+      "title": "Back to one average",
+      "body": "MACD rests on Mission 4's simpler idea: comparing price with a moving average. Today's real-data check uses that simple version. It shows a real 7-day average and the last close: is the close above or below it? Then the average yesterday and today: is it rising or falling? Same reading, one average instead of two.",
+      "why": "the moving average is MACD's building block, so master it first.",
+      "art": "rc.m8.card6"
     },
     {
       "kind": "fill",
@@ -204,12 +226,41 @@
       "explain": "Averages lag, and MACD is made of averages."
     },
     {
+      "kind": "choice",
+      "id": "q5",
+      "phase": "practise",
+      "prompt": "Max's app shows MACD at −3 (example). What does that mean?",
+      "choices": [
+        {
+          "id": "under",
+          "label": "The fast average is under the slow one"
+        },
+        {
+          "id": "fall",
+          "label": "Price will fall 3%"
+        },
+        {
+          "id": "price",
+          "label": "The price is $3"
+        }
+      ],
+      "answer": "under",
+      "explain": "MACD = fast − slow. Below zero means the fast average is under the slow one. It describes the past, not the next move."
+    },
+    {
+      "kind": "card",
+      "id": "recap",
+      "phase": "conquer",
+      "title": "Recap: what you now know",
+      "body": "• MACD line = fast average (12) minus slow average (26); below zero means fast is under slow.\n• The signal line averages the MACD line; the bars show the gap between them. It lags and flips in sideways markets.\n• Today's real-data check reviews Mission 4: the last close against its 7-day average."
+    },
+    {
       "kind": "live",
       "id": "live",
       "phase": "conquer",
       "challenge": "moving-average",
-      "title": "Fast vs slow",
-      "intro": "MACD compares averages. Real daily closes from CoinGecko: where is the latest close against its 7-day average?"
+      "title": "Review: price vs its average",
+      "intro": "MACD is built from averages. This check reviews Mission 4 with real daily closes from CoinGecko: is the last close above or below its 7-day average, and is the average rising or falling?"
     }
   ]
 }

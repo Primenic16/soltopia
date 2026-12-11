@@ -9,7 +9,8 @@
       "id": "c1",
       "phase": "learn",
       "title": "Reading Charts: the big check",
-      "body": "Levels, breakouts, trends, averages, candle patterns, RSI, Bollinger Bands, MACD and percent change. All describe the past.",
+      "body": "Time to show everything from Reading Charts: support and resistance, breakouts and fakeouts, swing highs and lows, moving averages, candle patterns, RSI, Bollinger Bands, MACD, percent change and the chart checklist. No new lessons here, just questions and real data. Remember: every tool in this world describes the past, never the future.",
+      "why": "pass it and World 5 opens.",
       "art": "rc.mastery.card1"
     },
     {
@@ -164,6 +165,138 @@
           "right": "+10%"
         }
       ]
+    },
+    {
+      "kind": "choice",
+      "id": "mq6",
+      "phase": "practise",
+      "prompt": "Practice chart (example): it opened at $200 and closed at $212 a month later, with higher highs and higher lows. How does the real-data check score it?",
+      "choices": [
+        {
+          "id": "up",
+          "label": "Uptrend: +6%, heading up"
+        },
+        {
+          "id": "side",
+          "label": "Sideways"
+        },
+        {
+          "id": "down",
+          "label": "Downtrend"
+        }
+      ],
+      "answer": "up",
+      "explain": "(212 − 200) ÷ 200 × 100 = +6%: 5% or more, with the line heading up, so an uptrend."
+    },
+    {
+      "kind": "choice",
+      "id": "mq7",
+      "phase": "practise",
+      "prompt": "Daily closes of 10, 12, 14 and 16 (examples). What's their average?",
+      "choices": [
+        {
+          "id": "13",
+          "label": "13"
+        },
+        {
+          "id": "52",
+          "label": "52"
+        },
+        {
+          "id": "16",
+          "label": "16"
+        }
+      ],
+      "answer": "13",
+      "explain": "Add them: 52. Divide by how many there are, 4: 13."
+    },
+    {
+      "kind": "choice",
+      "id": "mq8",
+      "phase": "practise",
+      "prompt": "RSI reads 25 (example). What does that describe?",
+      "choices": [
+        {
+          "id": "losses",
+          "label": "Strong recent losses (oversold)"
+        },
+        {
+          "id": "bounce",
+          "label": "A bounce that's coming"
+        },
+        {
+          "id": "gains",
+          "label": "Strong recent gains"
+        }
+      ],
+      "answer": "losses",
+      "explain": "Below 30 is called oversold: recent losses outweighed gains. It can stay low, and it doesn't predict a bounce."
+    },
+    {
+      "kind": "choice",
+      "id": "mq9",
+      "phase": "practise",
+      "prompt": "A coin's Bollinger Bands have spread very wide (example). What does that describe?",
+      "choices": [
+        {
+          "id": "swings",
+          "label": "Big recent price swings"
+        },
+        {
+          "id": "rise",
+          "label": "A coming rise"
+        },
+        {
+          "id": "calm",
+          "label": "A calm spell"
+        }
+      ],
+      "answer": "swings",
+      "explain": "Bands widen with volatility. They describe how much price swung, not which way it goes next."
+    },
+    {
+      "kind": "choice",
+      "id": "mq10",
+      "phase": "practise",
+      "prompt": "Fast average 98, slow average 100 (examples). The MACD line is…",
+      "choices": [
+        {
+          "id": "minus2",
+          "label": "−2: the fast average is under the slow one"
+        },
+        {
+          "id": "plus2",
+          "label": "+2"
+        },
+        {
+          "id": "198",
+          "label": "198"
+        }
+      ],
+      "answer": "minus2",
+      "explain": "MACD = fast − slow = 98 − 100 = −2. Below zero: fast under slow."
+    },
+    {
+      "kind": "choice",
+      "id": "mq11",
+      "phase": "practise",
+      "prompt": "Lea opens a chart she's never seen. Where does the chart checklist start?",
+      "choices": [
+        {
+          "id": "trend",
+          "label": "The trend"
+        },
+        {
+          "id": "rsi",
+          "label": "One RSI reading"
+        },
+        {
+          "id": "pattern",
+          "label": "A single candle pattern"
+        }
+      ],
+      "answer": "trend",
+      "explain": "Trend first, then levels, then volume and timeframe, then indicators. No single signal decides."
     },
     {
       "kind": "live",

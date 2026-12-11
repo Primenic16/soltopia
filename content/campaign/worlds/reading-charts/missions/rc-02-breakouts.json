@@ -9,7 +9,8 @@
       "id": "c1",
       "phase": "learn",
       "title": "The breakout",
-      "body": "A breakout: price closes beyond support or resistance after a range. The range has ended, for now.",
+      "body": "Price can bounce between support and resistance for days. That's a range. A breakout is when a candle finally closes beyond one of those levels after the range: above resistance, or below support. The close is the candle's last price for its time slot. The range is over, for now: price has left the room it was stuck in.",
+      "why": "breakouts mark the moments a chart changes shape.",
       "art": "rc.m2.card1",
       "demo": {
         "illustration": true,
@@ -58,7 +59,8 @@
       "id": "c2",
       "phase": "learn",
       "title": "The fakeout",
-      "body": "Price pokes past a level, then falls straight back inside. That's a fakeout, or false breakout.",
+      "body": "Sometimes price pokes past a level, then falls straight back inside the range. That's a fakeout, also called a false breakout. It's like Tomas stepping out of the shop door, feeling the rain, and walking right back in. He touched outside, but he didn't leave. Charts do this often around busy levels that many people watch.",
+      "why": "not every poke past a level is a real break.",
       "art": "rc.m2.card2",
       "demo": {
         "illustration": true,
@@ -107,7 +109,8 @@
       "id": "c3",
       "phase": "learn",
       "title": "Closes beat wicks",
-      "body": "A wick past the level that closes back inside is weak. A full close says more.",
+      "body": "A wick shows how far price reached during the candle; the close shows where it ended up. A wick past resistance that closes back inside means price got there and was pushed back. A full close beyond the level means price was still there when the candle finished. So a close is stronger evidence than a wick.",
+      "why": "reading the close, not the wick, helps you tell breakouts from fakeouts.",
       "art": "rc.m2.card3"
     },
     {
@@ -115,8 +118,68 @@
       "id": "c4",
       "phase": "learn",
       "title": "Volume, then patience",
-      "body": "High volume means many people took part. It can still fail. It describes the past, not what's next.",
+      "body": "Volume is the money traded during a candle. A breakout on high volume means many people took part, so more of the market moved together. That's stronger evidence than a quiet breakout. But it can still fail: price can slip back inside a day later. Volume describes what already happened, not what comes next.",
+      "why": "high volume adds weight to a breakout but never guarantees it.",
       "art": "rc.m2.card4"
+    },
+    {
+      "kind": "card",
+      "id": "c5",
+      "phase": "learn",
+      "title": "Breaks go both ways",
+      "body": "Breakouts work downwards too. A candle that closes below support is a downside breakout, often called a breakdown. The same checks apply: a wick below support that closes back inside is a possible fakeout; a full close below it is stronger evidence. Neither tells you how far price will travel afterwards, or whether it will come back.",
+      "why": "a level can give way in either direction.",
+      "art": "rc.m2.card5",
+      "demo": {
+        "illustration": true,
+        "candles": [
+          [
+            106,
+            110,
+            103,
+            104
+          ],
+          [
+            104,
+            109,
+            101,
+            107
+          ],
+          [
+            107,
+            109,
+            100,
+            102
+          ],
+          [
+            102,
+            105,
+            101,
+            104
+          ],
+          [
+            104,
+            105,
+            95,
+            96
+          ],
+          [
+            96,
+            98,
+            92,
+            93
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "card",
+      "id": "c6",
+      "phase": "learn",
+      "title": "Wait for the close",
+      "body": "In the middle of a day, price can sit above resistance and look like a breakout. But a daily candle isn't finished until the day ends. Until then, its body and wicks can still change, and a breakout can turn into a fakeout. Careful chart readers wait for the close before calling anything. Like not judging a football match at half-time.",
+      "why": "an unfinished candle can still change its story.",
+      "art": "rc.m2.card6"
     },
     {
       "kind": "chart-pick",
@@ -171,7 +234,7 @@
       "kind": "choice",
       "id": "q2",
       "phase": "practise",
-      "prompt": "Practice chart: the ringed candle hit 113, then closed at 107. What is it?",
+      "prompt": "Practice chart: resistance is 110. The ringed candle hit 113, then closed at 107. What is it?",
       "choices": [
         {
           "id": "breakout",
@@ -263,12 +326,41 @@
       ]
     },
     {
+      "kind": "choice",
+      "id": "q5",
+      "phase": "practise",
+      "prompt": "On Lea's chart, resistance is at $20 (example). Today's candle reached $21, then closed at $19.50. What does she see?",
+      "choices": [
+        {
+          "id": "fake",
+          "label": "A possible fakeout: it closed back inside"
+        },
+        {
+          "id": "break",
+          "label": "A confirmed breakout"
+        },
+        {
+          "id": "support",
+          "label": "New support at $21"
+        }
+      ],
+      "answer": "fake",
+      "explain": "The wick poked past $20, but the close came back inside the range. That's a possible fakeout."
+    },
+    {
+      "kind": "card",
+      "id": "recap",
+      "phase": "conquer",
+      "title": "Recap: what you now know",
+      "body": "• A breakout closes beyond a level after a range; a fakeout pokes past and closes back inside.\n• Closes beat wicks, and high volume shows many took part, but any break can still fail.\n• Today's real-data check reviews Mission 1: the ceiling and floor a breakout would have to escape."
+    },
+    {
       "kind": "live",
       "id": "live",
       "phase": "conquer",
       "challenge": "range-finder",
       "title": "Mark the range",
-      "intro": "Real daily candles from CoinGecko: find the ceiling and floor a breakout would have to escape."
+      "intro": "A review of Mission 1. Real daily candles from CoinGecko, last 14 days: find the ceiling (resistance) and floor (support) a breakout would have to escape, and where the last close sits."
     }
   ]
 }
