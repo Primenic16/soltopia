@@ -24,6 +24,28 @@
       "art": "mf.m7.card7"
     },
     {
+      "kind": "choice",
+      "id": "k1",
+      "phase": "practise",
+      "prompt": "$3 per coin × 10 million coins (example). What's the market cap?",
+      "choices": [
+        {
+          "id": "30",
+          "label": "$30 million"
+        },
+        {
+          "id": "13",
+          "label": "$13 million"
+        },
+        {
+          "id": "3",
+          "label": "$3 million"
+        }
+      ],
+      "answer": "30",
+      "explain": "Market cap = price × circulating supply = $3 × 10 million = $30 million."
+    },
+    {
       "kind": "card",
       "id": "c2",
       "phase": "learn",
@@ -51,6 +73,28 @@
       "art": "mf.m7.card8"
     },
     {
+      "kind": "choice",
+      "id": "k2",
+      "phase": "practise",
+      "prompt": "Bitcoin and Ethereum, worth many billions, are…",
+      "choices": [
+        {
+          "id": "large",
+          "label": "Large caps"
+        },
+        {
+          "id": "small",
+          "label": "Small caps"
+        },
+        {
+          "id": "mid",
+          "label": "Mid caps"
+        }
+      ],
+      "answer": "large",
+      "explain": "The biggest coins by market cap are large caps."
+    },
+    {
       "kind": "card",
       "id": "c4",
       "phase": "learn",
@@ -69,6 +113,28 @@
       "art": "mf.m7.card5"
     },
     {
+      "kind": "choice",
+      "id": "k3",
+      "phase": "practise",
+      "prompt": "How do you rank coins by size?",
+      "choices": [
+        {
+          "id": "cap",
+          "label": "By market cap, biggest first"
+        },
+        {
+          "id": "price",
+          "label": "By price, highest first"
+        },
+        {
+          "id": "name",
+          "label": "By name, A to Z"
+        }
+      ],
+      "answer": "cap",
+      "explain": "Rank by market cap, never by price; #1 is the biggest."
+    },
+    {
       "kind": "card",
       "id": "c9",
       "phase": "learn",
@@ -85,6 +151,35 @@
       "body": "Ali sells half a tuna when a customer can't afford a whole one. You can buy **part of a coin** too. 0.01 means one hundredth, so 0.01 of a coin costs its price ÷ 100. 1 coin at $50,000 (example): 0.01 costs **$500**.",
       "why": "the live challenge starts with this quick slice sum.",
       "art": "mf.m7.card6"
+    },
+    {
+      "kind": "choice",
+      "id": "k4",
+      "phase": "practise",
+      "prompt": "A coin costs $2,000 (example). What does 0.01 of it cost?",
+      "choices": [
+        {
+          "id": "20",
+          "label": "$20"
+        },
+        {
+          "id": "200",
+          "label": "$200"
+        },
+        {
+          "id": "2",
+          "label": "$2"
+        }
+      ],
+      "answer": "20",
+      "explain": "0.01 is one hundredth: $2,000 ÷ 100 = $20."
+    },
+    {
+      "kind": "card",
+      "id": "recap",
+      "phase": "conquer",
+      "title": "Recap: what you now know",
+      "body": "- Market cap = price × circulating supply: the value of all the coins.\n- Rank coins by market cap, not price; a cheap coin can be huge.\n- Large caps take far more money to move; small caps usually swing more.\nNext: Ali tries to sell fish late at night, and you learn about liquidity."
     },
     {
       "kind": "fill",
@@ -188,13 +283,6 @@
       ],
       "answer": "cap",
       "explain": "A tiny price says nothing about size. With a huge supply, a $0.002 coin can have a big market cap."
-    },
-    {
-      "kind": "card",
-      "id": "recap",
-      "phase": "conquer",
-      "title": "Recap: what you now know",
-      "body": "- Market cap = price × circulating supply: the value of all the coins.\n- Rank coins by market cap, not price; a cheap coin can be huge.\n- Large caps take far more money to move; small caps usually swing more.\nNext: Ali tries to sell fish late at night, and you learn about liquidity."
     },
     {
       "kind": "live",

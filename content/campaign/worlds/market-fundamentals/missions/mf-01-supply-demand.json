@@ -58,6 +58,28 @@
       "art": "mf.m1.card1"
     },
     {
+      "kind": "choice",
+      "id": "k1",
+      "phase": "practise",
+      "prompt": "Who made the supply and demand chart famous in 1890?",
+      "choices": [
+        {
+          "id": "marshall",
+          "label": "Alfred Marshall"
+        },
+        {
+          "id": "ali",
+          "label": "Ali the fisherman"
+        },
+        {
+          "id": "sollie",
+          "label": "Sollie the dodo"
+        }
+      ],
+      "answer": "marshall",
+      "explain": "Alfred Marshall made the supply and demand chart famous in 1890; Adam Smith wrote in 1776."
+    },
+    {
       "kind": "card",
       "id": "m1-c9",
       "phase": "learn",
@@ -83,6 +105,28 @@
       "body": "An order is **filled** when someone takes the other side and the trade happens. Until then it just waits. Every price you see on a coin page was made by **orders meeting**, one deal at a time.",
       "why": "orders are how buyers and sellers meet, so they are how prices move.",
       "art": "mf.m1.card10"
+    },
+    {
+      "kind": "choice",
+      "id": "k2",
+      "phase": "practise",
+      "prompt": "When is an order filled?",
+      "choices": [
+        {
+          "id": "other",
+          "label": "When someone takes the other side and the trade happens"
+        },
+        {
+          "id": "placed",
+          "label": "As soon as you write it down"
+        },
+        {
+          "id": "never",
+          "label": "Never: orders only wait"
+        }
+      ],
+      "answer": "other",
+      "explain": "An order waits until someone takes the other side; then the trade happens."
     },
     {
       "kind": "card",
@@ -112,6 +156,44 @@
       "art": "mf.m1.card11"
     },
     {
+      "kind": "choice",
+      "id": "k3",
+      "phase": "practise",
+      "prompt": "More holders want to sell than people want to buy. Where does each deal tend to land?",
+      "choices": [
+        {
+          "id": "lower",
+          "label": "A little lower"
+        },
+        {
+          "id": "higher",
+          "label": "A little higher"
+        },
+        {
+          "id": "same",
+          "label": "Always at the same price"
+        }
+      ],
+      "answer": "lower",
+      "explain": "Sellers compete and accept a little less, so each deal lands lower."
+    },
+    {
+      "kind": "fill",
+      "id": "k4",
+      "phase": "practise",
+      "prompt": "Fill the gap.",
+      "explain": "Holders are the people who own a coin.",
+      "text": "The people who own a coin are called its ___.",
+      "options": [
+        "holders",
+        "buyers",
+        "bankers"
+      ],
+      "answer": [
+        "holders"
+      ]
+    },
+    {
       "kind": "card",
       "id": "m1-c4",
       "phase": "learn",
@@ -130,6 +212,28 @@
       "art": "mf.m1.card12"
     },
     {
+      "kind": "choice",
+      "id": "k5",
+      "phase": "practise",
+      "prompt": "What does volume measure?",
+      "choices": [
+        {
+          "id": "money",
+          "label": "The total money traded over a period"
+        },
+        {
+          "id": "price",
+          "label": "The coin's price right now"
+        },
+        {
+          "id": "coins",
+          "label": "How many coins will ever exist"
+        }
+      ],
+      "answer": "money",
+      "explain": "Volume is the total money traded in a coin over a period, usually 24 hours."
+    },
+    {
       "kind": "card",
       "id": "m1-c5",
       "phase": "learn",
@@ -146,6 +250,28 @@
       "body": "**Percent** lets you compare coins with very different prices. A $100 coin and a $1 coin (examples) can both move 4%. Sollie likes it: one scale for the whole market, big coins and small ones alike.",
       "why": "percent puts big and small coins on the same scale.",
       "art": "mf.m1.card13"
+    },
+    {
+      "kind": "choice",
+      "id": "k6",
+      "phase": "practise",
+      "prompt": "A coin page shows −6% for the 24h change (example). What does it mean?",
+      "choices": [
+        {
+          "id": "lower",
+          "label": "The price is 6% lower than 24 hours ago"
+        },
+        {
+          "id": "tomorrow",
+          "label": "The price will fall 6% tomorrow"
+        },
+        {
+          "id": "sold",
+          "label": "6% of all coins were sold"
+        }
+      ],
+      "answer": "lower",
+      "explain": "The 24h change compares the price now with exactly 24 hours ago; minus means lower."
     },
     {
       "kind": "card",
@@ -173,6 +299,35 @@
       "body": "'So will SOL drop again tomorrow?' you ask. Ali shrugs. All of this describes the **past day**. It isn't a **forecast**: a coin that rose today can fall tomorrow, like yesterday's weather report can't promise next week's sun.",
       "why": "read the numbers as a story of what happened, never as a promise.",
       "art": "mf.m1.card7"
+    },
+    {
+      "kind": "choice",
+      "id": "k7",
+      "phase": "practise",
+      "prompt": "A coin's price is down over 24 hours. Who pushed harder?",
+      "choices": [
+        {
+          "id": "sellers",
+          "label": "Sellers"
+        },
+        {
+          "id": "buyers",
+          "label": "Buyers"
+        },
+        {
+          "id": "nobody",
+          "label": "Nobody traded"
+        }
+      ],
+      "answer": "sellers",
+      "explain": "Price down over the day means sellers pushed harder than buyers."
+    },
+    {
+      "kind": "card",
+      "id": "recap",
+      "phase": "conquer",
+      "title": "Recap: what you now know",
+      "body": "- Price is the last deal; more buyers push it up, more sellers push it down.\n- The 24h change (%) compares now with 24 hours ago; the biggest move ignores the sign.\n- Volume is money traded; quiet moves can fade, and none of it predicts tomorrow.\nNext: Ali shows you his slate of the day's sales, and you learn to read it as a candle."
     },
     {
       "kind": "order",
@@ -267,13 +422,6 @@
       ],
       "answer": "sol",
       "explain": "Ignore the sign and compare sizes: a 7% drop is a bigger move than a 3% rise."
-    },
-    {
-      "kind": "card",
-      "id": "recap",
-      "phase": "conquer",
-      "title": "Recap: what you now know",
-      "body": "- Price is the last deal; more buyers push it up, more sellers push it down.\n- The 24h change (%) compares now with 24 hours ago; the biggest move ignores the sign.\n- Volume is money traded; quiet moves can fade, and none of it predicts tomorrow.\nNext: Ali shows you his slate of the day's sales, and you learn to read it as a candle."
     },
     {
       "kind": "live",

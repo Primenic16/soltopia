@@ -81,6 +81,50 @@
       "art": "mf.m3.card8"
     },
     {
+      "kind": "choice",
+      "id": "k1",
+      "phase": "practise",
+      "prompt": "In an uptrend, where does each dip stop?",
+      "choices": [
+        {
+          "id": "above",
+          "label": "Above the last dip"
+        },
+        {
+          "id": "below",
+          "label": "Below the last dip"
+        },
+        {
+          "id": "zero",
+          "label": "At zero"
+        }
+      ],
+      "answer": "above",
+      "explain": "Higher lows: each dip stops above the last one."
+    },
+    {
+      "kind": "choice",
+      "id": "k2",
+      "phase": "practise",
+      "prompt": "Who wrote about market trends around 1900?",
+      "choices": [
+        {
+          "id": "dow",
+          "label": "Charles Dow"
+        },
+        {
+          "id": "ali",
+          "label": "Ali the fisherman"
+        },
+        {
+          "id": "sollie",
+          "label": "Sollie the dodo"
+        }
+      ],
+      "answer": "dow",
+      "explain": "Charles Dow wrote about trends; his ideas became Dow Theory."
+    },
+    {
       "kind": "card",
       "id": "m3-c2",
       "phase": "learn",
@@ -190,6 +234,44 @@
       "art": "mf.m3.card9"
     },
     {
+      "kind": "choice",
+      "id": "k3",
+      "phase": "practise",
+      "prompt": "A level price keeps stopping at on the way down is a…",
+      "choices": [
+        {
+          "id": "floor",
+          "label": "Floor"
+        },
+        {
+          "id": "ceiling",
+          "label": "Ceiling"
+        },
+        {
+          "id": "wick",
+          "label": "Wick"
+        }
+      ],
+      "answer": "floor",
+      "explain": "A floor is where price keeps stopping on the way down; a ceiling on the way up."
+    },
+    {
+      "kind": "fill",
+      "id": "k4",
+      "phase": "practise",
+      "prompt": "Fill the gap.",
+      "explain": "Sideways, a range and consolidation all mean price is going nowhere for a while.",
+      "text": "Traders also call a sideways market a range or ___.",
+      "options": [
+        "consolidation",
+        "an uptrend",
+        "a downtrend"
+      ],
+      "answer": [
+        "consolidation"
+      ]
+    },
+    {
       "kind": "card",
       "id": "m3-c4",
       "phase": "learn",
@@ -206,6 +288,28 @@
       "body": "A coin can climb on the daily chart yet drop on the 30-minute chart for a couple of hours. A **short dip** doesn't break a longer trend. So name your chart: '**uptrend on the daily**'. This mission's real chart uses daily candles.",
       "why": "two people can read the same coin differently if they use different zooms.",
       "art": "mf.m3.card10"
+    },
+    {
+      "kind": "choice",
+      "id": "k5",
+      "phase": "practise",
+      "prompt": "What is a timeframe?",
+      "choices": [
+        {
+          "id": "long",
+          "label": "How long each candle on a chart covers"
+        },
+        {
+          "id": "coins",
+          "label": "How many coins are traded"
+        },
+        {
+          "id": "price",
+          "label": "The highest price of the month"
+        }
+      ],
+      "answer": "long",
+      "explain": "A timeframe is how long each candle covers, like 30 minutes or one day."
     },
     {
       "kind": "card",
@@ -226,6 +330,28 @@
       "art": "mf.m3.card6"
     },
     {
+      "kind": "choice",
+      "id": "k6",
+      "phase": "practise",
+      "prompt": "Opens at 100, last closes at 110, line heading up (example). What does the game's rule say?",
+      "choices": [
+        {
+          "id": "up",
+          "label": "Uptrend"
+        },
+        {
+          "id": "side",
+          "label": "Sideways"
+        },
+        {
+          "id": "down",
+          "label": "Downtrend"
+        }
+      ],
+      "answer": "up",
+      "explain": "110 is 10% above 100, with the line heading up: 5% or more, so an uptrend."
+    },
+    {
       "kind": "card",
       "id": "m3-c11",
       "phase": "learn",
@@ -242,6 +368,35 @@
       "body": "'So the uptrend will keep going?' you ask. A trend shows where price **has been**, not where it must go. Uptrends end, downtrends turn, sideways ranges break. Like Ali's catch log: great for understanding last season, **no guarantee** of the next.",
       "why": "it stops you treating a chart as a promise.",
       "art": "mf.m3.card7"
+    },
+    {
+      "kind": "choice",
+      "id": "k7",
+      "phase": "practise",
+      "prompt": "A chart is in an uptrend. What does that tell you?",
+      "choices": [
+        {
+          "id": "past",
+          "label": "Where price has been, not where it must go"
+        },
+        {
+          "id": "must",
+          "label": "Price must keep rising"
+        },
+        {
+          "id": "never",
+          "label": "Price can never fall again"
+        }
+      ],
+      "answer": "past",
+      "explain": "A trend describes the past; uptrends can end."
+    },
+    {
+      "kind": "card",
+      "id": "recap",
+      "phase": "conquer",
+      "title": "Recap: what you now know",
+      "body": "- Uptrend: higher highs and higher lows; downtrend: lower highs and lower lows.\n- Sideways: price stuck between a floor and a ceiling.\n- The game's rule: 5% or more with the line heading that way = trend; within 2% = sideways.\nNext: Ali shows you why a busy harbour tells a different story from a quiet one."
     },
     {
       "kind": "match",
@@ -382,13 +537,6 @@
       ],
       "answer": "sideways",
       "explain": "From 100 to 101 is only 1%, within 2% of the start: sideways. One green candle doesn't make a trend."
-    },
-    {
-      "kind": "card",
-      "id": "recap",
-      "phase": "conquer",
-      "title": "Recap: what you now know",
-      "body": "- Uptrend: higher highs and higher lows; downtrend: lower highs and lower lows.\n- Sideways: price stuck between a floor and a ceiling.\n- The game's rule: 5% or more with the line heading that way = trend; within 2% = sideways.\nNext: Ali shows you why a busy harbour tells a different story from a quiet one."
     },
     {
       "kind": "live",

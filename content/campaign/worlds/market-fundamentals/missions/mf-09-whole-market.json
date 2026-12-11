@@ -24,6 +24,28 @@
       "art": "mf.m9.card8"
     },
     {
+      "kind": "choice",
+      "id": "k1",
+      "phase": "practise",
+      "prompt": "What does total market cap add up?",
+      "choices": [
+        {
+          "id": "all",
+          "label": "The market cap of every coin"
+        },
+        {
+          "id": "btc",
+          "label": "Bitcoin's price only"
+        },
+        {
+          "id": "vol",
+          "label": "Today's volume"
+        }
+      ],
+      "answer": "all",
+      "explain": "Total market cap adds up every coin's market cap: the whole market's size."
+    },
+    {
       "kind": "card",
       "id": "c2",
       "phase": "learn",
@@ -42,6 +64,28 @@
       "art": "mf.m9.card7"
     },
     {
+      "kind": "choice",
+      "id": "k2",
+      "phase": "practise",
+      "prompt": "Which of these is an altcoin?",
+      "choices": [
+        {
+          "id": "sol",
+          "label": "Solana"
+        },
+        {
+          "id": "btc",
+          "label": "Bitcoin"
+        },
+        {
+          "id": "usd",
+          "label": "The US dollar"
+        }
+      ],
+      "answer": "sol",
+      "explain": "An altcoin is any cryptocurrency other than Bitcoin, like Solana."
+    },
+    {
       "kind": "card",
       "id": "c3",
       "phase": "learn",
@@ -58,6 +102,28 @@
       "body": "Yes. Dominance can **rise while every coin falls**, if Bitcoin falls least. Like Ali's share of the fish trade rising because the other stalls sold even less than he did.",
       "why": "dominance is a share, not a score.",
       "art": "mf.m9.card9"
+    },
+    {
+      "kind": "choice",
+      "id": "k3",
+      "phase": "practise",
+      "prompt": "Every coin falls today, but Bitcoin falls least. What can dominance do?",
+      "choices": [
+        {
+          "id": "rise",
+          "label": "Rise"
+        },
+        {
+          "id": "vanish",
+          "label": "Drop to zero"
+        },
+        {
+          "id": "nothing",
+          "label": "Nothing: it only changes when prices rise"
+        }
+      ],
+      "answer": "rise",
+      "explain": "Dominance is a share: if Bitcoin falls least, its share can rise."
     },
     {
       "kind": "card",
@@ -85,6 +151,35 @@
       "body": "Sollie jokes he'd need all week to count the stalls. CoinGecko tracks **thousands** of cryptocurrencies, yet a handful of big ones make up most of the value. Bitcoin and Ethereum together usually hold **well over half**. Most small coins are hairline slices.",
       "why": "a few giants move the whole market's numbers.",
       "art": "mf.m9.card6"
+    },
+    {
+      "kind": "choice",
+      "id": "k4",
+      "phase": "practise",
+      "prompt": "On the market donut, what does Bitcoin's slice show?",
+      "choices": [
+        {
+          "id": "dom",
+          "label": "Its dominance"
+        },
+        {
+          "id": "price",
+          "label": "Its price"
+        },
+        {
+          "id": "vol",
+          "label": "Its volume"
+        }
+      ],
+      "answer": "dom",
+      "explain": "Bitcoin's slice is its share of the total market cap: its dominance."
+    },
+    {
+      "kind": "card",
+      "id": "recap",
+      "phase": "conquer",
+      "title": "Recap: what you now know",
+      "body": "- Total market cap = every coin's market cap added up.\n- Bitcoin dominance = Bitcoin's share in %; rising means it did better than the rest.\n- Many coins move with the market's 24h change, so check it before judging one coin.\nNext: Ali opens one coin's page, and you read it from top to bottom."
     },
     {
       "kind": "fill",
@@ -188,13 +283,6 @@
       ],
       "answer": "share",
       "explain": "Dominance is a share. It can rise even when Bitcoin's price falls, as long as the rest fell more."
-    },
-    {
-      "kind": "card",
-      "id": "recap",
-      "phase": "conquer",
-      "title": "Recap: what you now know",
-      "body": "- Total market cap = every coin's market cap added up.\n- Bitcoin dominance = Bitcoin's share in %; rising means it did better than the rest.\n- Many coins move with the market's 24h change, so check it before judging one coin.\nNext: Ali opens one coin's page, and you read it from top to bottom."
     },
     {
       "kind": "live",

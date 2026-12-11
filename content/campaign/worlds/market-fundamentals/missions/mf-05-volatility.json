@@ -65,6 +65,28 @@
       "art": "mf.m5.card7"
     },
     {
+      "kind": "choice",
+      "id": "k1",
+      "phase": "practise",
+      "prompt": "What is a volatile coin?",
+      "choices": [
+        {
+          "id": "swings",
+          "label": "One whose price swings a lot"
+        },
+        {
+          "id": "rises",
+          "label": "One whose price always rises"
+        },
+        {
+          "id": "still",
+          "label": "One whose price never moves"
+        }
+      ],
+      "answer": "swings",
+      "explain": "Volatility is how much and how fast a price swings."
+    },
+    {
       "kind": "card",
       "id": "c2",
       "phase": "learn",
@@ -81,6 +103,28 @@
       "body": "Ali points at the boats. **Small coins** that trade little usually swing more than big, busy ones like Bitcoin. **Stablecoins** aim to stay at $1, so they barely swing. Calmest to jumpiest, usually:\n- A stablecoin\n- Bitcoin\n- A small coin",
       "why": "the type of coin hints at how jumpy it tends to be.",
       "art": "mf.m5.card3"
+    },
+    {
+      "kind": "choice",
+      "id": "k2",
+      "phase": "practise",
+      "prompt": "Open 200, high 210, low 190 (example). What's the daily swing?",
+      "choices": [
+        {
+          "id": "10",
+          "label": "10%"
+        },
+        {
+          "id": "20",
+          "label": "20%"
+        },
+        {
+          "id": "210",
+          "label": "210%"
+        }
+      ],
+      "answer": "10",
+      "explain": "(210 − 190) ÷ 200 × 100 = 10%."
     },
     {
       "kind": "card",
@@ -101,6 +145,28 @@
       "art": "mf.m5.card8"
     },
     {
+      "kind": "choice",
+      "id": "k3",
+      "phase": "practise",
+      "prompt": "High volatility means…",
+      "choices": [
+        {
+          "id": "both",
+          "label": "Bigger rises and bigger drops"
+        },
+        {
+          "id": "rises",
+          "label": "Only bigger rises"
+        },
+        {
+          "id": "profit",
+          "label": "Sure profit"
+        }
+      ],
+      "answer": "both",
+      "explain": "Big swings go both ways: volatility measures risk, not profit."
+    },
+    {
       "kind": "card",
       "id": "c5",
       "phase": "learn",
@@ -117,6 +183,29 @@
       "body": "Ali hands you a swing chart. Each bar is one day's swing in %.\n- Typical day: where most bars sit; don't let one giant bar fool you.\n- Wildest day: the **tallest bar**.\nMost bars near 3%, one at 11% (examples): typical about **3%**, wildest 11%.",
       "why": "this is exactly how you'll read SOL's real swings.",
       "art": "mf.m5.card6"
+    },
+    {
+      "kind": "fill",
+      "id": "k4",
+      "phase": "practise",
+      "prompt": "Fill the gap.",
+      "explain": "1 + 2 + 3 = 6, and 6 ÷ 3 = 2%.",
+      "text": "Swings of 1%, 2% and 3% (examples) give an average of ___.",
+      "options": [
+        "2%",
+        "6%",
+        "3%"
+      ],
+      "answer": [
+        "2%"
+      ]
+    },
+    {
+      "kind": "card",
+      "id": "recap",
+      "phase": "conquer",
+      "title": "Recap: what you now know",
+      "body": "- Volatility = how much and how fast price swings.\n- Daily swing = (high − low) ÷ open × 100; average several days for a typical day.\n- Small coins usually swing more, stablecoins barely move, and big swings cut both ways.\nNext: Ali shows you the same coin up close and from far away."
     },
     {
       "kind": "choice",
@@ -256,13 +345,6 @@
       ],
       "answer": "b",
       "explain": "A bigger typical swing means more volatility: bigger moves both ways. It says nothing about profit."
-    },
-    {
-      "kind": "card",
-      "id": "recap",
-      "phase": "conquer",
-      "title": "Recap: what you now know",
-      "body": "- Volatility = how much and how fast price swings.\n- Daily swing = (high − low) ÷ open × 100; average several days for a typical day.\n- Small coins usually swing more, stablecoins barely move, and big swings cut both ways.\nNext: Ali shows you the same coin up close and from far away."
     },
     {
       "kind": "live",

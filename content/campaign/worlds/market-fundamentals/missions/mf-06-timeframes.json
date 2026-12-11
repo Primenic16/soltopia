@@ -33,6 +33,27 @@
       "art": "mf.m6.card7"
     },
     {
+      "kind": "match",
+      "id": "k1",
+      "phase": "practise",
+      "prompt": "Match each Dow Theory move to its sea picture.",
+      "explain": "Dow compared big moves to tides, middle ones to waves and small ones to ripples.",
+      "pairs": [
+        {
+          "left": "Primary, months to years",
+          "right": "The tide"
+        },
+        {
+          "left": "Secondary, weeks to months",
+          "right": "The waves"
+        },
+        {
+          "left": "Minor, a few days",
+          "right": "The ripples"
+        }
+      ]
+    },
+    {
       "kind": "card",
       "id": "c2",
       "phase": "learn",
@@ -101,6 +122,50 @@
       "art": "mf.m6.card8"
     },
     {
+      "kind": "choice",
+      "id": "k2",
+      "phase": "practise",
+      "prompt": "Six 4-hour candles make one daily candle. What is the daily open?",
+      "choices": [
+        {
+          "id": "first",
+          "label": "The first candle's open"
+        },
+        {
+          "id": "last",
+          "label": "The last candle's open"
+        },
+        {
+          "id": "high",
+          "label": "The highest of the six opens"
+        }
+      ],
+      "answer": "first",
+      "explain": "The daily open is the first candle's open; the daily close is the last candle's close."
+    },
+    {
+      "kind": "choice",
+      "id": "k3",
+      "phase": "practise",
+      "prompt": "What do traders call the small, mostly meaningless wiggles on short charts?",
+      "choices": [
+        {
+          "id": "noise",
+          "label": "Noise"
+        },
+        {
+          "id": "trend",
+          "label": "A trend"
+        },
+        {
+          "id": "volume",
+          "label": "Volume"
+        }
+      ],
+      "answer": "noise",
+      "explain": "Short timeframes show every little wiggle: that's noise."
+    },
+    {
       "kind": "card",
       "id": "c4",
       "phase": "learn",
@@ -119,6 +184,28 @@
       "art": "mf.m6.card5"
     },
     {
+      "kind": "choice",
+      "id": "k4",
+      "phase": "practise",
+      "prompt": "Six 4-hour candles: the first opens at 30, the last closes at 33 (examples). What is the daily close?",
+      "choices": [
+        {
+          "id": "33",
+          "label": "33"
+        },
+        {
+          "id": "30",
+          "label": "30"
+        },
+        {
+          "id": "63",
+          "label": "63"
+        }
+      ],
+      "answer": "33",
+      "explain": "The daily close is the last candle's close: 33."
+    },
+    {
       "kind": "card",
       "id": "c6",
       "phase": "learn",
@@ -135,6 +222,35 @@
       "body": "- Uptrend: 5% or more higher with the line rising.\n- Downtrend: 5% or more lower with the line falling.\n- Sideways: within 2% of the start.\nA messy **4-hour** chart can hide a clear **daily** trend.",
       "why": "the live challenge asks you to call the daily trend with this rule.",
       "art": "mf.m6.card9"
+    },
+    {
+      "kind": "choice",
+      "id": "k5",
+      "phase": "practise",
+      "prompt": "Daily chart: first open 100, last close 106, line rising (example). What does the trend rule say?",
+      "choices": [
+        {
+          "id": "up",
+          "label": "Uptrend"
+        },
+        {
+          "id": "side",
+          "label": "Sideways"
+        },
+        {
+          "id": "down",
+          "label": "Downtrend"
+        }
+      ],
+      "answer": "up",
+      "explain": "106 is 6% above 100 with the line rising: 5% or more, so an uptrend."
+    },
+    {
+      "kind": "card",
+      "id": "recap",
+      "phase": "conquer",
+      "title": "Recap: what you now know",
+      "body": "- The timeframe is how long each candle covers.\n- Six 4-hour candles make a day: first open, highest high, lowest low, last close.\n- Short timeframes are noisy; check two and name the one you read.\nNext: Ali values his whole catch, not one fish, and shows you market cap in action."
     },
     {
       "kind": "fill",
@@ -275,13 +391,6 @@
       ],
       "answer": "dip",
       "explain": "A short dip on a small timeframe doesn't by itself break a daily trend. Name the timeframe you're reading."
-    },
-    {
-      "kind": "card",
-      "id": "recap",
-      "phase": "conquer",
-      "title": "Recap: what you now know",
-      "body": "- The timeframe is how long each candle covers.\n- Six 4-hour candles make a day: first open, highest high, lowest low, last close.\n- Short timeframes are noisy; check two and name the one you read.\nNext: Ali values his whole catch, not one fish, and shows you market cap in action."
     },
     {
       "kind": "live",
