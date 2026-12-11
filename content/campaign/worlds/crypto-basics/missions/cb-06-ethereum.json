@@ -19,7 +19,7 @@
       "id": "h1",
       "phase": "learn",
       "title": "Who created Ethereum?",
-      "body": "Ellie grins. \"A teenager dreamed this one up!\"\n- 2013: **Vitalik Buterin**, aged 19, proposes Ethereum in a white paper\n- Co-founders include **Gavin Wood**\n- **30 July 2015**: Ethereum launches\n- 2016: after **The DAO** hack, the network splits into Ethereum and **Ethereum Classic**",
+      "body": "Ellie grins: \"A teenager dreamed this one up!\"\n- 2013: **Vitalik Buterin**, aged 19, proposes Ethereum in a white paper\n- Co-founders include **Gavin Wood**\n- **30 July 2015**: Ethereum launches\n- 2016: after **The DAO** hack, the network splits into Ethereum and **Ethereum Classic**",
       "why": "one young programmer's idea turned blockchains into platforms for apps.",
       "art": "cb.m6.card8",
       "links": [
@@ -188,10 +188,25 @@
       "kind": "card",
       "id": "n1",
       "phase": "learn",
-      "title": "What is an NFT?",
-      "body": "Ellie's eyes light up: Ethereum can sell **art**. An **NFT** (non-fungible token) is a **one-of-a-kind token**. **Fungible** means swappable: one ETH is the same as any other ETH. An NFT isn't: each one is unique, like a signed painting.",
+      "title": "Ellie's paintings as NFTs",
+      "body": "Ellie's eyes light up: \"I could sell my paintings on Ethereum, one by one!\" She can turn each painting into an **NFT** (non-fungible token), a **one-of-a-kind token**. **Fungible** means swappable: one ETH is the same as any other ETH. An NFT isn't: each one is unique, like a signed painting.",
       "why": "NFTs let digital things be owned and traded one by one.",
       "art": "cb.m6.card9"
+    },
+    {
+      "kind": "card",
+      "id": "n1m",
+      "phase": "learn",
+      "title": "Ellie's first sale on a marketplace",
+      "body": "Ellie **mints** her sunset painting, which means she creates it as an NFT on the chain. Then she lists it on an **NFT marketplace**, a site where people list, buy and sell NFTs. A few well-known ones:\n- **OpenSea**: NFTs on Ethereum and many other chains.\n- **Magic Eden**: started on Solana.\n- **Tensor**: a Solana marketplace built for frequent traders.\nSollie: \"These are examples, not tips. Whatever the site, check the creator before you buy.\"",
+      "why": "a marketplace is where an NFT meets its buyers, so it's where most people first see NFTs.",
+      "links": [
+        {
+          "name": "OpenSea",
+          "url": "https://opensea.io",
+          "note": "An NFT marketplace. An example, not a recommendation."
+        }
+      ]
     },
     {
       "kind": "card",
@@ -291,7 +306,7 @@
         }
       ],
       "answer": "buyer",
-      "explain": "Nobody fixes an NFT's price. It's worth only what the next buyer will pay, which can be more or less than what you paid."
+      "explain": "Nobody fixes an NFT's price, not even Ellie. Her painting NFT is worth only what the next buyer will pay, which can be more or less than what someone paid before."
     },
     {
       "kind": "match",
