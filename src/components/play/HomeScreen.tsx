@@ -92,6 +92,7 @@ function Home({ p, campaign }: { p: ProgressionState; campaign: CampaignIndex })
 
       <section className="sx-section home__worlds" aria-label="My worlds">
         <div className="sx-section__head">
+          <span className="home__worlds-title">
           <h2>My worlds</h2>
           {met.length > 0 && (
             <FaceStack
@@ -103,6 +104,7 @@ function Home({ p, campaign }: { p: ProgressionState; campaign: CampaignIndex })
               })}
             />
           )}
+          </span>
           <span className="home__links">
             <Link className="cast-link" href="/play/learn">What you&apos;ll learn →</Link>
             <Link className="cast-link" href="/play/cast">Meet the cast →</Link>
