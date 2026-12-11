@@ -97,8 +97,9 @@ def bg_distance(a, key):
     return d + 2 * warm
 
 
-def cut_sheet(stem):
-    """Return (small RGB, small mask 0..255, HD RGBA float) for a sheet."""
+def cut_sheet(stem, keep_warm=False):
+    """Return (small RGB, small mask 0..255, HD RGBA float) for a sheet.
+    keep_warm: never take warm pale shapes (r - b > 15, e.g. a shell lobe) as halo slivers (props sheets)."""
     small = np.asarray(Image.open(ROOT / "drafts" / f"{stem}.png").convert("RGB")).astype(int)
     key = np.median(np.array([small[3, 3], small[3, -4], small[-4, 3], small[-4, -4]]), axis=0)
     d = bg_distance(small, key)
@@ -124,7 +125,8 @@ def cut_sheet(stem):
     for p in whites:
         hh, ww = np.ptp(p[:, 0]) + 1, np.ptp(p[:, 1]) + 1
         thin = min(hh, ww) <= 4 or len(p) / (hh * ww) < 0.45
-        if len(p) < 200 and thin and near_bg[p[:, 0], p[:, 1]].any():
+        warm = keep_warm and (small[p[:, 0], p[:, 1], 0] - small[p[:, 0], p[:, 1], 2]).mean() > 15
+        if len(p) < 200 and thin and not warm and near_bg[p[:, 0], p[:, 1]].any():
             bg[p[:, 0], p[:, 1]] = True
     # halo wedges in inward corners (QC 2026-12-11): a small pale, cool or neutral patch whose border is more
     # than a third background is halo. Eyes, teeth and buckles are mostly surrounded by art; tees, sneakers

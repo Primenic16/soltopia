@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<!-- Topia shop mock-up (phone width), 2026-12-11. Design board only, not game code: the UI session builds
+     the real screen. Prices, amounts and copy are placeholders for the owner to decide. Purple Minimal style
+     (docs/ui/STYLE_SYSTEM.md): flat page colour, pastel colour blocks, no outlines, soft shadows, big bold
+     numbers, dark pill nav. Art: public/art/flat/shop (chests) and public/art/flat/player (creator layers). -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Topia shop mock-up</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#f6f3fc; --ink:#2b1a3d; --ink-soft:#6b5a82; --purple:#9945ff; --mint:#14f195; --lilac:#d9c7ff; --butter:#fff0a6; --mint-soft:#bffbe4; --card:#fff; --shadow:0 8px 24px rgba(43,26,61,.10); }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#ddd; font-family:"Nunito Sans",system-ui,sans-serif; color:var(--ink); }
+  .phone { width:390px; min-height:844px; margin:0 auto; background:var(--bg); position:relative; padding:14px 16px 110px; overflow:hidden; }
+  .hud { display:flex; align-items:center; justify-content:space-between; background:var(--card); border-radius:22px; padding:10px 14px; box-shadow:var(--shadow); }
+  .hud b { font-weight:900; font-size:20px; }
+  .coin { width:26px; height:26px; border-radius:50%; background:radial-gradient(circle at 35% 35%,#ffe27a,#f2a20c); display:inline-block; vertical-align:middle; margin-right:6px; }
+  .back { width:38px; height:38px; border-radius:50%; background:#f0ebfb; display:grid; place-items:center; font-weight:900; }
+  h1 { font-weight:900; font-size:30px; margin:18px 2px 2px; letter-spacing:-.5px; }
+  h1 em { font-style:normal; color:var(--purple); }
+  .sub { color:var(--ink-soft); margin:0 2px 14px; font-weight:700; font-size:14px; }
+  h2 { font-weight:900; font-size:19px; margin:22px 2px 10px; }
+  .ph { background:repeating-linear-gradient(135deg,#ece6f7 0 6px,#f6f2fc 6px 12px); color:var(--ink-soft); border-radius:8px; padding:0 6px; font-weight:800; }
+  .chests { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; align-items:end; }
+  .chest { border-radius:22px; padding:8px 8px 10px; position:relative; box-shadow:var(--shadow); text-align:center; }
+  .chest img { width:100%; height:92px; object-fit:contain; margin-top:-26px; filter:drop-shadow(0 6px 6px rgba(43,26,61,.15)); }
+  .chest.small { background:var(--mint-soft); }
+  .chest.medium { background:var(--lilac); }
+  .chest.large { background:var(--butter); }
+  .chest.large img { height:110px; margin-top:-40px; }
+  .chest .name { font-weight:900; font-size:14px; margin-top:2px; }
+  .chest .amt { font-weight:900; font-size:22px; line-height:1.1; margin:2px 0 6px; }
+  .price { display:block; background:var(--ink); color:#fff; border-radius:999px; padding:7px 0; font-weight:900; font-size:14px; }
+  .price span { opacity:.55; }
+  .tag { z-index:2; position:absolute; top:-10px; right:-4px; background:var(--purple); color:#fff; font-weight:900; font-size:11px; border-radius:999px; padding:3px 8px; }
+  .tryon { display:grid; grid-template-columns:120px 1fr; gap:12px; background:var(--card); border-radius:22px; padding:12px; box-shadow:var(--shadow); }
+  .fig { position:relative; aspect-ratio:596/1440; width:100px; margin:0 auto; }
+  .fig img { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; }
+  .tabs { display:flex; gap:6px; margin:0 0 10px; }
+  .tabs span { padding:7px 12px; border-radius:999px; background:#efe9fa; font-weight:800; font-size:13px; }
+  .tabs span.on { background:var(--ink); color:#fff; }
+  .items { display:grid; grid-template-columns:repeat(2,1fr); gap:8px; }
+  .item { background:#f6f2fc; border-radius:16px; padding:8px; text-align:center; font-size:12px; font-weight:800; }
+  .item .slot { height:62px; border-radius:12px; border:2px dashed #cdbff0; display:grid; place-items:center; color:#a491cf; font-size:11px; margin-bottom:6px; }
+  .item .cost { display:inline-block; margin-top:4px; background:#fff; border-radius:999px; padding:3px 8px; }
+  .store { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:4px; }
+  .nav { position:absolute; left:50%; bottom:18px; transform:translateX(-50%); background:var(--ink); color:#fff; border-radius:999px; padding:12px 22px; display:flex; gap:26px; font-weight:800; font-size:13px; box-shadow:0 10px 24px rgba(43,26,61,.3); }
+  .nav .on { color:var(--mint); }
+  .note { width:390px; margin:10px auto 30px; font-size:12px; color:#555; }
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="hud">
+    <span class="back">‹</span>
+    <span><span class="coin"></span><b class="ph">0000</b> <span style="font-weight:800;color:var(--ink-soft)">Topia</span></span>
+    <span class="back">?</span>
+  </div>
+
+  <h1>Topia <em>shop</em></h1>
+  <p class="sub"><span class="ph">One line of copy: what Topia is for (owner's words)</span></p>
+
+  <h2>Chests</h2>
+  <div class="chests">
+    <div class="chest small"><img src="../../public/art/flat/shop/chest_small_closed.webp" alt="Small chest">
+      <div class="name">Small</div><div class="amt"><span class="ph">000</span></div><span class="price"><span>price</span></span></div>
+    <div class="chest medium"><img src="../../public/art/flat/shop/chest_medium_closed.webp" alt="Medium chest">
+      <div class="name">Medium</div><div class="amt"><span class="ph">000</span></div><span class="price"><span>price</span></span></div>
+    <div class="chest large"><span class="tag ph" style="background:var(--purple);color:#fff">tag</span><img src="../../public/art/flat/shop/chest_large_closed.webp" alt="Large chest">
+      <div class="name">Large</div><div class="amt"><span class="ph">000</span></div><span class="price"><span>price</span></span></div>
+  </div>
+
+  <h2>Island <em style="font-style:normal;color:var(--purple)">store</em></h2>
+  <div class="tryon">
+    <div class="fig">
+      <img src="../../public/art/flat/player/female/creator/build_athletic.webp" alt="">
+      <img src="../../public/art/flat/player/female/creator/hair_01_low_ponytail.webp" alt="Your character">
+    </div>
+    <div>
+      <div class="tabs"><span class="on">Clothes</span><span>Hats</span><span>Items</span></div>
+      <div class="items">
+        <div class="item"><div class="slot">outfit art</div>Island shirt<br><span class="cost"><span class="coin" style="width:14px;height:14px"></span><span class="ph">00</span></span></div>
+        <div class="item"><div class="slot">outfit art</div>Surf set<br><span class="cost"><span class="coin" style="width:14px;height:14px"></span><span class="ph">00</span></span></div>
+        <div class="item"><div class="slot">outfit art</div>Sundress<br><span class="cost"><span class="coin" style="width:14px;height:14px"></span><span class="ph">00</span></span></div>
+        <div class="item"><div class="slot">outfit art</div>Solana hoodie<br><span class="cost"><span class="coin" style="width:14px;height:14px"></span><span class="ph">00</span></span></div>
+      </div>
+    </div>
+  </div>
+
+  <h2>For your island home</h2>
+  <div class="store">
+    <div class="item"><div class="slot">item art</div><span class="ph">item</span></div>
+    <div class="item"><div class="slot">item art</div><span class="ph">item</span></div>
+    <div class="item"><div class="slot">item art</div><span class="ph">item</span></div>
+  </div>
+
+  <div class="nav"><span>Home</span><span>Worlds</span><span class="on">Shop</span><span>Me</span></div>
+</div>
+<p class="note">Mock-up only. Striped boxes and "price" pills are placeholders: the owner decides prices, amounts and copy. Clothes and item art come next; the try-on figure uses the real creator layers.</p>
+</body>
+</html>
