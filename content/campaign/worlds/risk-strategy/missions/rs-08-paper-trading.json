@@ -9,7 +9,8 @@
       "id": "c1",
       "phase": "learn",
       "title": "Paper trading",
-      "body": "Paper trading: practising with pretend money on real prices. Learn what goes wrong, losing nothing.",
+      "body": "Paper trading means practising with pretend money on real prices. You write down \"bought 2 units at $30\" (example) and follow the real price, but no real money moves. Mistakes cost nothing, so it's a safe place to try out a plan, your stops and your habits before anything is at stake.",
+      "why": "you can make your beginner mistakes for free.",
       "art": "rs.m8.card1"
     },
     {
@@ -17,7 +18,8 @@
       "id": "c2",
       "phase": "learn",
       "title": "Its limits",
-      "body": "Pretend money doesn't scare you. Fees and slippage get forgotten, so paper results can look better.",
+      "body": "Pretend money doesn't scare you. Real money does, and fear changes decisions. People also forget fees and slippage on paper, so paper results often look better than real ones would. Treat a good paper result as practice, never as proof that a plan will work with real money.",
+      "why": "paper skips the feelings that make real trading hard.",
       "art": "rs.m8.card2"
     },
     {
@@ -25,7 +27,8 @@
       "id": "c3",
       "phase": "learn",
       "title": "Keep a journal",
-      "body": "For each practice trade, note why you entered, your stop, your exit and feelings. Notes beat memory.",
+      "body": "A trading journal is a notebook for every practice trade. Write why you entered, your stop, your exit, the result and how you felt. Kim the architect keeps notes on every building, because memory quietly forgets the awkward parts. Notes don't. A line or two per trade is enough.",
+      "why": "notes remember what you'd rather forget.",
       "art": "rs.m8.card3"
     },
     {
@@ -33,8 +36,27 @@
       "id": "c4",
       "phase": "learn",
       "title": "Review and learn",
-      "body": "Reread your journal. Spot repeated mistakes, like ignoring stops. One bad habit found beats one win.",
+      "body": "Every week or two, reread your journal and look for repeats. Did you ignore your stop five times? Jump in late after big rises? One bad habit found is worth more than one lucky win, because a habit keeps repeating until you notice it and fix it.",
+      "why": "patterns in your own behaviour are the real lesson.",
       "art": "rs.m8.card4"
+    },
+    {
+      "kind": "card",
+      "id": "c5",
+      "phase": "learn",
+      "title": "Count the costs",
+      "body": "To make paper results more honest, add the costs. If each practice trade would have cost $2 in fees (example) and you made 30, subtract $60. Note slippage too: planned exit $45, realistic exit $44 (example). The closer practice is to real life, the more it can teach you.",
+      "why": "honest practice gives honest lessons.",
+      "art": "rs.m8.card5"
+    },
+    {
+      "kind": "card",
+      "id": "c6",
+      "phase": "learn",
+      "title": "Practice measures you",
+      "body": "Paper trading doesn't tell you what prices will do next. It shows how you behave: whether you follow your rules, how often you trade, what you do after a loss. A lucky streak teaches little. A habit you notice on paper is one you can fix before it costs real money.",
+      "why": "the market can't be practised, but your habits can.",
+      "art": "rs.m8.card6"
     },
     {
       "kind": "choice",
@@ -116,6 +138,35 @@
       ],
       "answer": "habit",
       "explain": "Spotting a repeated mistake is what a journal is for."
+    },
+    {
+      "kind": "choice",
+      "id": "q5",
+      "phase": "practise",
+      "prompt": "After a month of paper trading, Ali is up 30% (example). He never counted fees, and once doubled a trade after a loss. What's the honest takeaway?",
+      "choices": [
+        {
+          "id": "honest",
+          "label": "Real results would likely be worse, and there's a habit to fix"
+        },
+        {
+          "id": "ready",
+          "label": "He's ready to use real money at once"
+        },
+        {
+          "id": "proof",
+          "label": "Paper trading proves his plan works"
+        }
+      ],
+      "answer": "honest",
+      "explain": "Paper skips fees and fear, and doubling after a loss is revenge trading: a habit to fix."
+    },
+    {
+      "kind": "card",
+      "id": "recap",
+      "phase": "practise",
+      "title": "Recap: what you now know",
+      "body": "• Paper trading = pretend money, real prices; results can look better because there's no fear and costs get forgotten.\n• A journal records why you entered, your stop, your exit and how you felt.\n• Reviewing it shows repeated habits, which matter more than one lucky win."
     }
   ]
 }

@@ -9,7 +9,8 @@
       "id": "c1",
       "phase": "learn",
       "title": "Why write rules",
-      "body": "Rules made while calm protect you from excited or scared decisions. Unwritten rules bend easily.",
+      "body": "Rules made while calm protect you from decisions made while excited or scared. A rule kept in your head bends easily: \"just this once\". A rule written down is harder to argue with. Bernie the lifeguard follows the flag rules even on days the sea looks calm. That's the whole point of a rule.",
+      "why": "the calm you writes rules for the excited you.",
       "art": "rs.m10.card1"
     },
     {
@@ -17,7 +18,8 @@
       "id": "c2",
       "phase": "learn",
       "title": "What rules cover",
-      "body": "Good rules cover: total money, risk per idea, your exit, and when to stop for the day.",
+      "body": "A simple rule set covers four things: how much money in total you'll put at risk; your risk per idea, as a share of that total; your exit, decided before you enter; and when to stop for the day, for example after two losses (example). These are topics to cover, not a set of numbers to copy.",
+      "why": "these four answer the questions that come up in a rush.",
       "art": "rs.m10.card2"
     },
     {
@@ -25,7 +27,8 @@
       "id": "c3",
       "phase": "learn",
       "title": "Rules about yourself",
-      "body": "Add rules for feelings. Example: no new trade on a big-loss day; never act on strangers' tips.",
+      "body": "Add rules for your feelings. Examples: no new trade on a day with a big loss; no decision within ten minutes of seeing a big move; never act on tips from strangers online. Tips are often hype, or a scam by someone who wants you to buy what they're selling.",
+      "why": "feelings and tips cause many of the worst decisions.",
       "art": "rs.m10.card3"
     },
     {
@@ -33,8 +36,27 @@
       "id": "c4",
       "phase": "learn",
       "title": "Follow, review, adjust",
-      "body": "Follow your rules every time, even when boring. Review with your journal. Change them only while calm.",
+      "body": "Follow your rules every time, even when it's boring. Then review them with your journal. If a rule keeps failing, change it, but only while calm: never in the middle of a trade or right after a loss. A rule changed mid-trade is just a feeling holding a pen.",
+      "why": "rules only work if you change them slowly and calmly.",
       "art": "rs.m10.card4"
+    },
+    {
+      "kind": "card",
+      "id": "c5",
+      "phase": "learn",
+      "title": "A good rule is specific",
+      "body": "A good rule is specific: afterwards, you can tell whether you kept it. \"Risk at most 1% per idea\" (example) is checkable, because you can do the maths. \"Try to do well\" or \"trust my gut\" isn't: there's no way to tell if you broke it. If you can't check it, it isn't really a rule.",
+      "why": "a rule you can check is a rule you can keep.",
+      "art": "rs.m10.card5"
+    },
+    {
+      "kind": "card",
+      "id": "c6",
+      "phase": "learn",
+      "title": "Putting it together",
+      "body": "Your rules pull this whole world together: money you could lose, risk per idea, stops and size, spreading out, steady pacing like DCA, a pause when feelings rush, practice and a journal. Rules don't promise a profit. They make your decisions consistent, so you can learn from them instead of guessing every time.",
+      "why": "consistent decisions are the only ones you can learn from.",
+      "art": "rs.m10.card6"
     },
     {
       "kind": "order",
@@ -112,6 +134,35 @@
       ],
       "answer": "never",
       "explain": "Strangers' tips are often hype or scams; a rule stops you."
+    },
+    {
+      "kind": "choice",
+      "id": "q5",
+      "phase": "practise",
+      "prompt": "Ellie's written rule: \"No new trade on a day I've lost money.\" She loses $30 in the morning (example), then sees a coin jumping. What does following her rule look like?",
+      "choices": [
+        {
+          "id": "follow",
+          "label": "No new trade today; review tomorrow while calm"
+        },
+        {
+          "id": "quick",
+          "label": "One quick trade to win it back"
+        },
+        {
+          "id": "change",
+          "label": "Change the rule now, just for today"
+        }
+      ],
+      "answer": "follow",
+      "explain": "A rule only works if you follow it. Changing it in the moment is the feeling deciding."
+    },
+    {
+      "kind": "card",
+      "id": "recap",
+      "phase": "practise",
+      "title": "Recap: what you now know",
+      "body": "• Write rules while calm: total money, risk per idea, your exit, and when to stop for the day.\n• A good rule is specific and checkable; add rules for feelings and strangers' tips.\n• Follow them every time, review with your journal, and change them only while calm."
     }
   ]
 }

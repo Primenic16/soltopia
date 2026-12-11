@@ -9,7 +9,8 @@
       "id": "c1",
       "phase": "learn",
       "title": "Plan the exit first",
-      "body": "Before entering, decide the price where you'd admit you're wrong. Calm choices beat panic ones.",
+      "body": "Before entering, decide the price at which you'd admit the idea was wrong. Paul the chess master plans his retreat before he attacks, not in the middle of a panic. Writing the exit down while calm means a scary moment later doesn't get to decide for you.",
+      "why": "calm choices made early beat panicked ones made late.",
       "art": "rs.m6.card1"
     },
     {
@@ -17,7 +18,8 @@
       "id": "c2",
       "phase": "learn",
       "title": "What a stop level is",
-      "body": "A stop level is that exit price. Enter at $100, stop at $95: planned loss $5, or 5%.",
+      "body": "A stop level is that planned exit price. Stop distance = entry − stop. Stop % = stop distance ÷ entry × 100. Enter at $80, stop at $72 (example): $8 ÷ $80 × 100 = 10%. Enter at $200, stop at $190 (example): $10 ÷ $200 × 100 = 5%. The same dollar gap is a different % at a different price.",
+      "why": "always divide by the entry price; dollars are not percent.",
       "art": "rs.m6.card2"
     },
     {
@@ -25,7 +27,8 @@
       "id": "c3",
       "phase": "learn",
       "title": "Stops set your size",
-      "body": "Risk $20, stop $5 below entry: $20 ÷ $5 = 4 units. Risk and stop set size.",
+      "body": "Here your risk per idea meets your stop. Units = risk ÷ stop distance. Risk $20, stop $5 below entry (example): $20 ÷ $5 = 4 units. At a $50 entry, that's a $200 position that risks only $20, if the stop holds. Risk and stop together decide the position size.",
+      "why": "this is how risk per idea becomes a position size.",
       "art": "rs.m6.card3"
     },
     {
@@ -33,8 +36,27 @@
       "id": "c4",
       "phase": "learn",
       "title": "Slippage",
-      "body": "Fast markets can jump past your stop, giving a worse exit. A stop limits loss; it's not exact.",
+      "body": "Fast markets can jump straight past your stop, so you get out at a worse price. That's slippage. Planned stop $45, but the price gaps down and you're out at $42 (example). A stop limits a loss; it doesn't make it exact. Quick, wild moves and quiet markets with few buyers make big slips more likely.",
+      "why": "plan for the exit to be a little worse than written.",
       "art": "rs.m6.card4"
+    },
+    {
+      "kind": "card",
+      "id": "c5",
+      "phase": "learn",
+      "title": "Normal noise",
+      "body": "Every coin wiggles. Remember the daily swing: (high − low) ÷ open × 100. If a coin typically swings 6% a day and a stop sits only 2% below entry (example), ordinary wiggles can reach it often. A stop closer than a normal day's swing tends to get hit by everyday noise, not only by the idea being wrong.",
+      "why": "a coin's usual swing shows how much room an ordinary day takes.",
+      "art": "rs.m6.card5"
+    },
+    {
+      "kind": "card",
+      "id": "c6",
+      "phase": "learn",
+      "title": "The wildest day",
+      "body": "Typical isn't everything. A coin whose swings average 3% a day (example) can still have a 15% day. That's why it's worth checking the widest day of the last 14, not only the average. Stops don't predict where the price goes; they decide in advance where you get out.",
+      "why": "one wild day can blow through a stop that felt far away.",
+      "art": "rs.m6.card6"
     },
     {
       "kind": "order",
@@ -112,12 +134,41 @@
       ]
     },
     {
+      "kind": "choice",
+      "id": "q5",
+      "phase": "practise",
+      "prompt": "Kim enters at $100 with a stop at $97 (example). The coin's typical daily swing is 8%. What is likely?",
+      "choices": [
+        {
+          "id": "noise",
+          "label": "An ordinary day's wiggle could reach her stop"
+        },
+        {
+          "id": "never",
+          "label": "Her stop will never be reached"
+        },
+        {
+          "id": "rise",
+          "label": "The big swing means the price will rise"
+        }
+      ],
+      "answer": "noise",
+      "explain": "Her stop is 3% away, but a normal day swings about 8%. Everyday noise alone could hit it."
+    },
+    {
+      "kind": "card",
+      "id": "recap",
+      "phase": "conquer",
+      "title": "Recap: what you now know",
+      "body": "• Decide the exit before you enter; stop % = stop distance ÷ entry × 100.\n• Units = risk ÷ stop distance: that turns risk per idea into a position size.\n• Stops can slip, and a stop inside a coin's normal daily swing gets hit often."
+    },
+    {
       "kind": "live",
       "id": "live",
       "phase": "conquer",
       "challenge": "volatility-check",
       "title": "Normal noise",
-      "intro": "Real daily ranges from CoinGecko show how far prices move on an ordinary day, which matters when you think about where a stop sits."
+      "intro": "Real daily ranges from CoinGecko: find the wildest coin, a typical day's swing and the widest day. That's the noise any stop has to live with."
     }
   ]
 }

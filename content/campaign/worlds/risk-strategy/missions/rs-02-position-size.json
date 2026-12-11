@@ -2,30 +2,33 @@
   "id": "rs-02-position-size",
   "kind": "story",
   "title": "Position size",
-  "goal": "Risk only a small, fixed share of your money on any one idea.",
+  "goal": "Tell position size from risk per idea, and work out both as dollars and as a share.",
   "steps": [
     {
       "kind": "card",
       "id": "c1",
       "phase": "learn",
       "title": "What position size means",
-      "body": "Position size is how much you put into one idea. It sets what one mistake costs.",
+      "body": "Position size is how much money you put into one idea. Ali has $1,000 and puts $200 into one coin (example): his position size is $200. That is not the same as what he could lose. If he has planned an exit a little below his entry, a fall to that exit costs him only part of the $200.",
+      "why": "the money you put in and the money you could lose are two different numbers.",
       "art": "rs.m2.card1"
     },
     {
       "kind": "card",
       "id": "c2",
       "phase": "learn",
-      "title": "A small, fixed share",
-      "body": "Careful traders often limit risk per idea to a small fixed share, like 1% or 2%.",
+      "title": "Risk per idea",
+      "body": "Risk per idea is the most you plan to lose on one idea if it goes wrong. Some careful traders cap it at a small, fixed share of their total, like 1% or 2% (examples). This lesson shows how the maths works. It doesn't tell you what share to use, or whether to trade at all.",
+      "why": "a fixed cap means no single idea can do big damage.",
       "art": "rs.m2.card2"
     },
     {
       "kind": "card",
       "id": "c3",
       "phase": "learn",
-      "title": "The simple maths",
-      "body": "$1,000 with 2% risk per idea: $1,000 × 0.02 = $20. That's your planned maximum loss.",
+      "title": "From a share to dollars",
+      "body": "To turn a share into dollars, multiply: total × %. $1,000 with 2% risk per idea (example): $1,000 × 0.02 = $20. That $20 is the planned maximum loss, not the position size. How big a position it allows depends on where your exit sits. You'll work that out with a stop in the Stop levels mission.",
+      "why": "risk is set first; the position size comes from it later.",
       "art": "rs.m2.card3"
     },
     {
@@ -33,8 +36,27 @@
       "id": "c4",
       "phase": "learn",
       "title": "Why small shares protect you",
-      "body": "Ten 2% losses in a row leave over 80%. Ten 20% losses leave about 11%.",
+      "body": "Losses stack up. Lose 2% of what's left, ten times in a row, and you still keep over 80% of your money (example). Lose 20% ten times in a row and only about 11% is left. Small, fixed risks let you survive a losing run and keep learning. Big ones can end the game in a few bad moves.",
+      "why": "a losing run is survivable only if each loss is small.",
       "art": "rs.m2.card4"
+    },
+    {
+      "kind": "card",
+      "id": "c5",
+      "phase": "learn",
+      "title": "From dollars to a share",
+      "body": "Working backwards: share = amount ÷ total × 100. $20 out of $1,000 (example): 20 ÷ 1,000 = 0.02, and 0.02 × 100 = 2%. $50 out of $500 is 10%. This tells you how big one risk is compared with everything you have, so you can check any number against your total in seconds.",
+      "why": "it turns a scary-looking dollar amount into a clear share.",
+      "art": "rs.m2.card5"
+    },
+    {
+      "kind": "card",
+      "id": "c6",
+      "phase": "learn",
+      "title": "Measuring a real move",
+      "body": "A move in percent: (new − old) ÷ old × 100. A coin goes from $50 to $55 in a week (example): $5 ÷ $50 × 100 = +10%. To see what $100 would have become, multiply: $100 × (1 + 10%) = $110. A −10% week turns $100 into $100 × (1 − 10%) = $90.",
+      "why": "the real-data step asks for exactly these two sums.",
+      "art": "rs.m2.card6"
     },
     {
       "kind": "fill",
@@ -114,12 +136,41 @@
       ]
     },
     {
+      "kind": "choice",
+      "id": "q5",
+      "phase": "practise",
+      "prompt": "Kim has $2,000 (example). She puts $400 into one idea and plans to exit if she's down $20. What are her position size and her risk?",
+      "choices": [
+        {
+          "id": "right",
+          "label": "Position $400, risk $20"
+        },
+        {
+          "id": "flip",
+          "label": "Position $20, risk $400"
+        },
+        {
+          "id": "same",
+          "label": "Both are $400"
+        }
+      ],
+      "answer": "right",
+      "explain": "Position size is the money put in ($400). Risk is the planned loss if the exit is hit ($20)."
+    },
+    {
+      "kind": "card",
+      "id": "recap",
+      "phase": "conquer",
+      "title": "Recap: what you now know",
+      "body": "• Position size = money put in; risk per idea = the planned loss if it goes wrong.\n• Total × % gives dollars ($1,000 × 2% = $20); amount ÷ total × 100 gives the share.\n• % change = (new − old) ÷ old × 100, and $100 × (1 + %) shows what $100 became."
+    },
+    {
       "kind": "live",
       "id": "live",
       "phase": "conquer",
       "challenge": "percent-change",
       "title": "Real moves, real sizes",
-      "intro": "Real 7-day price changes from CoinGecko: see how much a position would have moved in one week."
+      "intro": "Real 7-day price changes from CoinGecko: work out the % move and what $100 would have become. Maths only, not advice."
     }
   ]
 }
