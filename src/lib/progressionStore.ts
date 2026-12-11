@@ -1,6 +1,7 @@
 "use client";
 // Browser storage for progression (localStorage). One key, versioned.
 // Kept separate from the pure rules so a server database can replace it later.
+import { buy, openChest, readTopia } from "./topia";
 import { useSyncExternalStore } from "react";
 import {
   applyMissionResult,
@@ -83,6 +84,22 @@ export const progression = {
     const { state, award } = applyRivalResult(load(), rivalDay, localDay(), score, total, rivalScore, new Date());
     save(state);
     return award;
+  },
+  /** Opens an earned $TOPIA chest; returns the $TOPIA it held (0 if already open). */
+  openChest(id: string) {
+    loaded = false;
+    const s = load();
+    const r = openChest(readTopia(s.topia), id, new Date());
+    save({ ...s, topia: r.state });
+    return r.topia;
+  },
+  /** Buys a store item with $TOPIA. */
+  buy(itemId: string, price: number) {
+    loaded = false;
+    const s = load();
+    const r = buy(readTopia(s.topia), itemId, price);
+    if (r.ok) save({ ...s, topia: r.state });
+    return r.ok;
   },
   /** Records today's Daily Quest; only the first finished run of a day pays XP. */
   quest(correct: number, total: number) {

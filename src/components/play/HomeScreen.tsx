@@ -1,6 +1,7 @@
 "use client";
 // Home: where you stand at a glance, built only from the UI kit and the real save.
 // Layout follows the owner's learning-dashboard reference, drawn in our sticker style.
+import { readTopia, unopened } from "@/lib/topia";
 import Link from "next/link";
 import { missionCode } from "@/lib/campaign/code";
 import type { CampaignIndex } from "@/lib/campaign/types";
@@ -112,6 +113,7 @@ function Home({ p, campaign }: { p: ProgressionState; campaign: CampaignIndex })
       </section>
 
       <QuestCard p={p} day={day} />
+      <TopiaCard p={p} />
       <RivalCard p={p} />
     </div>
   );
@@ -172,6 +174,25 @@ function WorldTile({ w }: { w: WorldCard }) {
         <Bar value={w.total ? w.done / w.total : 0} label={`${w.world.title}: ${w.done} of ${w.total}`} />
       )}
     </ActivityCard>
+  );
+}
+
+/** $TOPIA balance and chests waiting to be opened. */
+function TopiaCard({ p }: { p: ProgressionState }) {
+  const t = readTopia(p.topia);
+  const waiting = unopened(t).length;
+  return (
+    <Card href="/play/shop" className="home__topia" label="Topia shop">
+      <div className="home__rival-row">
+        <span className="home__topia-coin topia-coin" aria-hidden />
+        <div className="home__rival-text">
+          <p className="sx-eyebrow">Topia shop</p>
+          <h2 className="sx-title">{t.balance.toLocaleString("en-US")} $TOPIA</h2>
+          <p className="sx-sub">{waiting ? `${waiting} chest${waiting === 1 ? "" : "s"} waiting to open!` : "Earn chests in the Daily Quest, the Rival and CoinGecko Challenges."}</p>
+        </div>
+        <GoButton size="sm" tone="mint" />
+      </div>
+    </Card>
   );
 }
 

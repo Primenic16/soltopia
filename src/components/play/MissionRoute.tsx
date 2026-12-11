@@ -1,5 +1,6 @@
 "use client";
 // Plays any mission from content, then shows the rewards and the way on.
+import { TopiaLine } from "./TopiaLine";
 import { CoinGeckoSponsor } from "./CoinGecko";
 import { sollieScale } from "@/content/scale";
 import type { CSSProperties } from "react";
@@ -34,7 +35,7 @@ export function MissionRoute({ campaign, mission }: { campaign: CampaignIndex; m
   const world = campaign.worlds.find((w) => w.id === mission.world)!;
   const onDone = useCallback(
     (score: Score) => {
-      setDone({ score, award: progression.complete({ missionId: mission.id, stars: score.stars, conquered: score.conquered }) });
+      setDone({ score, award: progression.complete({ missionId: mission.id, stars: score.stars, conquered: score.conquered, mastery: mission.kind === "mastery" }) });
       play(mission.kind === "mastery" ? "levelup" : "clear");
     },
     [mission.id, mission.kind],
@@ -101,6 +102,7 @@ export function MissionRoute({ campaign, mission }: { campaign: CampaignIndex; m
                 </li>
               ))}
             </ul>
+            <TopiaLine gain={done.award.topia} />
             <CoinGeckoSponsor what={mission.kind === "mastery" ? "CoinGecko Challenge · rewards sponsored by" : "Rewards sponsored by"} />
             {done.award.fragment && (
               <div className="results__fragment">

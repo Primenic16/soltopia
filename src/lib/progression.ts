@@ -2,6 +2,8 @@
 // Rewards go through a ledger keyed by mission, so replaying a mission can
 // never pay its first-completion reward twice. Storage lives in progressionStore.ts.
 
+import { grant, readTopia, EARN, type TopiaGain, type TopiaState } from "./topia.ts";
+
 export const PROGRESSION_VERSION = 3;
 
 export type MissionRecord = {
@@ -66,6 +68,8 @@ export type ProgressionState = {
   /** XP earned on `today.day`, for the daily goal */
   today: { day: string | null; xp: number };
   missions: Record<string, MissionRecord>;
+  /** $TOPIA balance, earned chests and store items (optional: older saves have none). */
+  topia?: TopiaState;
   /** Daily Quest results by local day (optional: older saves have none). */
   quests?: Record<string, QuestRecord>;
   ledger: Ledger;
@@ -126,7 +130,7 @@ export function emptyProgression(): ProgressionState {
   };
 }
 
-export type MissionResult = { missionId: string; stars: 1 | 2 | 3; conquered: boolean };
+export type MissionResult = { missionId: string; stars: 1 | 2 | 3; conquered: boolean; /** A CoinGecko Challenge (world mastery): pays a Coral chest on first clear. */ mastery?: boolean };
 
 export type Award = {
   xp: number;
@@ -137,6 +141,8 @@ export type Award = {
   streakAfter: number;
   /** Why each XP line was paid, for the results screen */
   lines: { label: string; xp: number }[];
+  /** $TOPIA coins and chest earned by this run */
+  topia: TopiaGain;
 };
 
 /** Previous calendar day of a YYYY-MM-DD date string. */
@@ -207,8 +213,13 @@ export function applyMissionResult(
 
   const xp = lines.reduce((a, l) => a + l.xp, 0);
   const missionDays = { ...prev.missionDays, [today]: (prev.missionDays[today] ?? 0) + 1 };
-  const state: ProgressionState = { ...touchDay(prev, today, xp), missions: { ...prev.missions, [id]: record }, ledger, missionDays };
-  return { state, award: { xp, fragment, firstClear, newBestStars, conquerBonus, streakAfter: state.streak, lines } };
+  const topiaGain: TopiaGain = {
+    topia: (firstClear && !result.mastery ? EARN.missionFirstClear : 0) + (conquerBonus ? EARN.conquer : 0),
+    chest: firstClear && result.mastery ? "large" : null,
+  };
+  const topia = grant(readTopia(prev.topia), topiaGain, `mission-${id}`, now);
+  const state: ProgressionState = { ...touchDay(prev, today, xp), missions: { ...prev.missions, [id]: record }, ledger, missionDays, topia };
+  return { state, award: { xp, fragment, firstClear, newBestStars, conquerBonus, streakAfter: state.streak, lines, topia: topiaGain } };
 }
 
 /** Counts activity on `today`: adds XP, moves the streak (+1 on a new day, reset after a gap). */
@@ -221,7 +232,7 @@ export function touchDay(prev: ProgressionState, today: string, xp: number): Pro
 /** XP earned today (0 if the stored day is not today). */
 export const xpToday = (s: ProgressionState, today: string) => (s.today.day === today ? s.today.xp : 0);
 
-export type RivalAward = { counted: boolean; outcome: RivalRecord["outcome"]; xp: number; lines: { label: string; xp: number }[] };
+export type RivalAward = { counted: boolean; outcome: RivalRecord["outcome"]; xp: number; lines: { label: string; xp: number }[]; topia?: TopiaGain };
 
 /**
  * Records a Daily Rival run. The first finished run of a day is the official
@@ -229,29 +240,31 @@ export type RivalAward = { counted: boolean; outcome: RivalRecord["outcome"]; xp
  */
 export function applyRivalResult(prev: ProgressionState, rivalDay: string, today: string, score: number, total: number, rivalScore: number, now: Date): { state: ProgressionState; award: RivalAward } {
   const outcome: RivalRecord["outcome"] = score > rivalScore ? "win" : score < rivalScore ? "loss" : "draw";
-  if (prev.rival[rivalDay]) return { state: prev, award: { counted: false, outcome, xp: 0, lines: [] } };
+  if (prev.rival[rivalDay]) return { state: prev, award: { counted: false, outcome, xp: 0, lines: [], topia: { topia: 0, chest: null } } };
   const lines: { label: string; xp: number }[] = [{ label: "Daily Rival played", xp: REWARDS.rivalPlayXp }];
   if (outcome === "win") lines.push({ label: "Beat the rival", xp: REWARDS.rivalWinXp });
   const xp = lines.reduce((a, l) => a + l.xp, 0);
   const state = touchDay(prev, today, xp);
+  const gain: TopiaGain = { topia: EARN.rivalPlayed, chest: outcome === "win" ? "medium" : null };
   return {
-    state: { ...state, rival: { ...prev.rival, [rivalDay]: { score, total, rivalScore, outcome, at: now.toISOString() } } },
-    award: { counted: true, outcome, xp, lines },
+    state: { ...state, rival: { ...prev.rival, [rivalDay]: { score, total, rivalScore, outcome, at: now.toISOString() } }, topia: grant(readTopia(prev.topia), gain, `rival-${rivalDay}`, now) },
+    award: { counted: true, outcome, xp, lines, topia: gain },
   };
 }
 
 export type QuestRecord = { correct: number; total: number; at: string };
 
 /** Records the Daily Quest. The first finished run of a day pays XP once; replays are practice. */
-export function applyQuestResult(prev: ProgressionState, today: string, correct: number, total: number, now: Date): { state: ProgressionState; award: { counted: boolean; xp: number; lines: { label: string; xp: number }[] } } {
-  if (prev.quests?.[today]) return { state: prev, award: { counted: false, xp: 0, lines: [] } };
+export function applyQuestResult(prev: ProgressionState, today: string, correct: number, total: number, now: Date): { state: ProgressionState; award: { counted: boolean; xp: number; lines: { label: string; xp: number }[]; topia: TopiaGain } } {
+  if (prev.quests?.[today]) return { state: prev, award: { counted: false, xp: 0, lines: [], topia: { topia: 0, chest: null } } };
   const lines = [
     { label: "Daily Quest done", xp: REWARDS.questDoneXp },
     { label: `${correct} right answer${correct === 1 ? "" : "s"}`, xp: correct * REWARDS.questPerRightXp },
   ];
   const xp = lines.reduce((a, l) => a + l.xp, 0);
   const state = touchDay(prev, today, xp);
-  return { state: { ...state, quests: { ...(prev.quests ?? {}), [today]: { correct, total, at: now.toISOString() } } }, award: { counted: true, xp, lines } };
+  const gain: TopiaGain = { topia: 0, chest: "small" };
+  return { state: { ...state, quests: { ...(prev.quests ?? {}), [today]: { correct, total, at: now.toISOString() } }, topia: grant(readTopia(prev.topia), gain, `quest-${today}`, now) }, award: { counted: true, xp, lines, topia: gain } };
 }
 
 export function rivalTally(s: ProgressionState) {
@@ -285,6 +298,7 @@ export function migrate(raw: unknown): ProgressionState {
     ledger: { ...base.ledger, ...(r.ledger ?? {}) },
     rival: r.rival ?? {},
     ...(r.quests && typeof r.quests === "object" ? { quests: r.quests } : {}),
+    ...(r.topia ? { topia: readTopia(r.topia) } : {}),
     wallet: r.wallet ?? null,
     proofs: r.proofs ?? {},
     placement: r.placement ?? {},

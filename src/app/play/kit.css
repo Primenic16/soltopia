@@ -1325,3 +1325,46 @@ html:has(.play), body:has(.play) { background: #f6f3fc; }
 .shift__changes b { font-size: 0.72rem; }
 .shift .pro__head { display: none; }
 .pro__tabs button { white-space: nowrap; }
+
+/* Topia shop (ShopScreen.tsx) */
+.topia-coin { display: inline-block; width: 1em; height: 1em; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ffe58a, #f5b400 60%, #d18a00); box-shadow: inset 0 -2px 0 rgb(0 0 0 / 0.12); vertical-align: -0.15em; }
+.shop { padding: 8px 16px 110px; max-width: 620px; margin: 0 auto; display: grid; gap: 12px; }
+.shop__balance { justify-self: center; display: inline-flex; align-items: center; gap: 8px; padding: 8px 18px; border-radius: 999px; background: #fff; box-shadow: 0 8px 20px -14px rgb(31 22 54 / 0.5); font-size: 1.1rem; }
+.shop__balance .topia-coin { width: 26px; height: 26px; }
+.shop__balance b { font-size: 1.5rem; font-weight: 900; font-variant-numeric: tabular-nums; }
+.shop__balance span { font-weight: 800; color: #7b7596; }
+.shop__lead { margin: 0; color: var(--ink-soft, #6b6585); }
+.shop__h { margin: 10px 0 0; font-size: 1.2rem; font-weight: 900; }
+.shop__chests { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 10px; }
+.shop__chest { display: grid; justify-items: center; gap: 4px; padding: 10px 8px 12px; border-radius: 22px; text-align: center; }
+.shop__chest--small { background: #c9f7e2; }
+.shop__chest--medium { background: #e3d7ff; }
+.shop__chest--large { background: #fff1a8; }
+.shop__chest img { width: 100%; height: 92px; object-fit: contain; }
+.shop__chest b { font-weight: 900; font-size: 0.92rem; }
+.shop__chest span { font-weight: 900; font-variant-numeric: tabular-nums; }
+.shop__chest small { font-size: 0.72rem; font-weight: 800; color: #5b5577; }
+.shop__chest.is-locked img { filter: saturate(0.85); }
+.shop__opened { display: grid; justify-items: center; gap: 8px; padding: 16px; border-radius: 26px; background: #fff; text-align: center; box-shadow: 0 14px 30px -18px rgb(31 22 54 / 0.6); animation: shop-pop 0.5s cubic-bezier(.2,1.4,.4,1); }
+.shop__opened img { width: 180px; height: 150px; object-fit: contain; }
+.shop__opened p { margin: 0; font-size: 1.05rem; }
+.shop__opened b { color: #b07800; font-size: 1.3rem; }
+@keyframes shop-pop { from { transform: scale(0.8); opacity: 0; } }
+.shop__earn ul { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; }
+.shop__earn li { display: flex; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 14px; background: #fff; font-size: 0.88rem; }
+.shop__earn li b { text-align: right; color: #6a3fd6; }
+.shop__go { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+.shop__go .ui-btn { text-align: center; }
+.shop__store-row { display: grid; grid-template-columns: 110px 1fr; gap: 12px; align-items: center; padding: 14px; border-radius: 26px; background: #fff; margin-top: 8px; }
+.shop__fig { width: 110px; }
+.shop__soon b { font-weight: 900; }
+.shop__soon p { margin: 4px 0 8px; color: var(--ink-soft, #6b6585); font-size: 0.88rem; }
+@media (prefers-reduced-motion: reduce) { .shop__opened { animation: none; } }
+.topia-line { display: grid; gap: 8px; justify-items: center; margin: 10px 0 0; }
+.topia-line p { margin: 0; display: flex; align-items: center; gap: 8px; font-size: 1.05rem; }
+.topia-line b { color: #b07800; }
+.topia-line .topia-coin { width: 22px; height: 22px; }
+.topia-line__chest { padding: 8px 14px 8px 8px; border-radius: 18px; background: #fff7d1; }
+.topia-line__chest img { width: 56px; height: 48px; object-fit: contain; }
+.topia-line__chest a { font-weight: 800; color: #6a3fd6; }
+.home__topia-coin { width: 56px; height: 56px; flex: none; }

@@ -1,6 +1,7 @@
 "use client";
 // Daily Quest (owner, 2026-12-11): 8–10 random questions a day, mixed from every mission the
 // player has cleared. Built on the server from today's date and the cleared list.
+import { TopiaLine } from "./TopiaLine";
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import type { QuestionStep } from "@/lib/lesson/types";
@@ -15,7 +16,7 @@ import { MissionPlayer } from "./MissionPlayer";
 
 type Quest = { day: string; steps: QuestionStep[]; from: string[]; worlds: string[] };
 type Load = { status: "loading" } | { status: "error"; message: string } | { status: "ready"; data: Quest };
-type View = { kind: "lobby" } | { kind: "playing"; run: number } | { kind: "results"; score: Score; award: { counted: boolean; xp: number; lines: { label: string; xp: number }[] } };
+type View = { kind: "lobby" } | { kind: "playing"; run: number } | { kind: "results"; score: Score; award: { counted: boolean; xp: number; lines: { label: string; xp: number }[]; topia: import("@/lib/topia").TopiaGain } };
 
 export function QuestScreen({ campaign }: { campaign: CampaignIndex }) {
   const prog = useProgression();
@@ -75,6 +76,7 @@ export function QuestScreen({ campaign }: { campaign: CampaignIndex }) {
                     <StatTile icon={Icon.target} tone="mint" label="Right" value={view.score.correct} sub={`of ${view.score.total}`} />
                     <StatTile icon={Icon.bolt} tone="lilac" label="XP earned" value={`+${view.award.xp}`} unit="XP" sub={view.award.counted ? "today's quest" : "practice run"} />
                   </div>
+                  <TopiaLine gain={view.award.topia} />
                   <p className="quest__note">{view.award.counted ? "Come back tomorrow for a new mix." : "You already did today's quest, so this run was practice."}</p>
                   <Link className="ui-btn ui-btn--mint quest__cta" href="/play">Back home</Link>
                 </>

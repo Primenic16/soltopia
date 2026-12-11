@@ -1,6 +1,7 @@
 "use client";
 // Daily Rival: today's real-data questions (same for everyone, built on the
 // server), played against a fictional rival's fixed score for the day.
+import { TopiaLine } from "./TopiaLine";
 import { CoinGeckoSponsor } from "./CoinGecko";
 import { useCallback, useEffect, useState } from "react";
 import type { QuestionStep } from "@/lib/lesson/types";
@@ -172,6 +173,7 @@ export function RivalScreen({ campaign }: { campaign: CampaignIndex }) {
                     );
                   })}
                 </ol>
+                <TopiaLine gain={award.topia} />
                 {award.counted ? (
                   <ul className="results__lines">
                     {award.lines.map((l) => (
