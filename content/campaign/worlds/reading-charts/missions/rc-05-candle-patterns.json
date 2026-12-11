@@ -9,7 +9,7 @@
       "id": "c1",
       "phase": "learn",
       "title": "What is a doji?",
-      "body": "A doji is a candle whose open and close are almost equal, so its body is just a thin line, with wicks above and below. Buyers pushed up, sellers pushed down, and by the close they had ended roughly even. Like a tug-of-war where the rope ends up back where it started. It shows indecision in that time slot.",
+      "body": "Yesterday Kim smoothed the chart with averages. Today she zooms in on single bricks: \"Some candles have names.\" A doji is a candle whose open and close are almost equal, so its body is just a thin line, with wicks above and below. Buyers pushed up, sellers pushed down, and by the close they had ended roughly even, like a tug-of-war that ends where it started. It shows indecision in that time slot.",
       "why": "a doji says the slot ended in a tie, nothing more.",
       "art": "rc.m5.card1",
       "demo": {
@@ -29,7 +29,7 @@
       "id": "c2",
       "phase": "learn",
       "title": "What is a hammer?",
-      "body": "A hammer has a small body near the top of the candle and a long lower wick, at least twice the body's height. During that slot, sellers pushed price well down, then buyers pushed it back up near the open. People notice it most after a fall. It records a fight buyers won that time, not a promise of a rise.",
+      "body": "Sollie spots a candle shaped like Kim's hammer. A hammer has a small body near the top of the candle and a long lower wick, at least twice the body's height. During that slot, sellers pushed price well down, then buyers pushed it back up near the open. People notice it most after a fall. It records a fight buyers won that time, not a promise of a rise.",
       "why": "the shape records a rejected drop, not the next move.",
       "art": "rc.m5.card2",
       "demo": {
@@ -61,7 +61,7 @@
       "id": "c8",
       "phase": "learn",
       "title": "What is a shooting star?",
-      "body": "A shooting star is the hammer turned upside down: a small body near the bottom of the candle and a long upper wick, at least twice the body's height. During that slot, buyers pushed price well up, then sellers pushed it back down near the open. People notice it most after a rise. It records a fight sellers won that time, not a promise of a fall.",
+      "body": "\"Now flip my hammer over,\" says Kim. A shooting star is the hammer upside down: a small body near the bottom of the candle and a long upper wick, at least twice the body's height. During that slot, buyers pushed price well up, then sellers pushed it back down near the open. People notice it most after a rise. It records a fight sellers won that time, not a promise of a fall.",
       "why": "the shape records a rejected rise, not the next move.",
       "art": "rc.m5.card8"
     },
@@ -70,7 +70,7 @@
       "id": "c3",
       "phase": "learn",
       "title": "What is a bullish engulfing?",
-      "body": "Engulfing means swallowing. A bullish engulfing is two candles: first a bearish (red) one, then a bullish (green) one whose body fully covers the red body. The green candle opens below the red close and closes above the red open. Sellers led one slot; buyers took over completely in the next one.",
+      "body": "Next, Kim shows Sollie a pattern made of two bricks. Engulfing means swallowing. A bullish engulfing is two candles: first a bearish (red) one, then a bullish (green) one whose body fully covers the red body. The green candle opens below the red close and closes above the red open. Sellers led one slot; buyers took over completely in the next one.",
       "why": "it records a takeover by buyers across two past slots.",
       "art": "rc.m5.card3",
       "demo": {
@@ -102,7 +102,7 @@
       "id": "c4",
       "phase": "learn",
       "title": "Why does context matter for a pattern?",
-      "body": "A pattern means more in the right place. A hammer at a well-known support level, after a clear fall, is worth noticing. The same hammer in the middle of a range counts for little. Even in the right place, a pattern is never a reason to act on its own. It describes one or two candles, nothing more.",
+      "body": "\"So a hammer is good news?\" Sollie asks. Not on its own. A pattern means more in the right place. A hammer at a well-known support level, after a clear fall, is worth noticing. The same hammer in the middle of a range counts for little. Even in the right place, a pattern is never a reason to act on its own. It describes one or two candles, nothing more.",
       "why": "patterns need levels and trends around them to mean anything.",
       "art": "rc.m5.card4"
     },
@@ -111,7 +111,7 @@
       "id": "c5",
       "phase": "learn",
       "title": "What is a bearish engulfing?",
-      "body": "Bearish engulfing is the mirror image. First a bullish (green) candle, then a bearish (red) one whose body fully covers the green body: it opens above the green close and closes below the green open. Buyers led one slot; sellers took over completely in the next. The same limits apply: it describes a past takeover, not the future.",
+      "body": "Kim swaps the two bricks around. Bearish engulfing is the mirror image. First a bullish (green) candle, then a bearish (red) one whose body fully covers the green body: it opens above the green close and closes below the green open. Buyers led one slot; sellers took over completely in the next. The same limits apply: it describes a past takeover, not the future.",
       "why": "knowing both directions stops you seeing only half the picture.",
       "art": "rc.m5.card5",
       "demo": {
@@ -143,7 +143,7 @@
       "id": "c6",
       "phase": "learn",
       "title": "How do you read each candle?",
-      "body": "Before hunting for patterns, read each candle.\n- Close above open: bullish, usually green.\n- Close below open: bearish, usually red.\n- Full height: wicks included, runs from its low to its high, so the tallest candle had the widest swing.\nCount the greens and reds to see which side won more of the time slots.",
+      "body": "\"Back to basics,\" says Kim. Before hunting for patterns, read each candle.\n- Close above open: bullish, usually green.\n- Close below open: bearish, usually red.\n- Full height: wicks included, runs from its low to its high, so the tallest candle had the widest swing.\nCount the greens and reds to see which side won more of the time slots.",
       "why": "today's real-data check asks you to read real candles this way.",
       "art": "rc.m5.card6"
     },
@@ -152,7 +152,7 @@
       "id": "c7",
       "phase": "learn",
       "title": "Are real patterns always clear?",
-      "body": "On real charts, perfect patterns are rare. A body is 'almost' a doji, a wick is 'nearly' twice the body, and two readers can disagree. That's one more reason not to lean on a single pattern. Start with what every candle shows for sure: its open, close, high and low, and whether it was bullish or bearish.",
+      "body": "Sollie squints at a real chart: nothing looks like Kim's drawings. On real charts, perfect patterns are rare. A body is 'almost' a doji, a wick is 'nearly' twice the body, and two readers can disagree. That's one more reason not to lean on a single pattern. Start with what every candle shows for sure: its open, close, high and low, and whether it was bullish or bearish.",
       "why": "the basics are certain; pattern names are judgement calls.",
       "art": "rc.m5.card7"
     },
@@ -331,7 +331,7 @@
       "id": "recap",
       "phase": "conquer",
       "title": "Recap: what you now know",
-      "body": "- Doji: open ≈ close. Hammer: small body on top, lower wick at least twice the body.\n- Engulfing: one body fully covers the previous body of the opposite colour, bullish or bearish.\n- Patterns need context; today's real-data check goes back to basics: bullish or bearish, the tallest candle, which side won more."
+      "body": "- Doji: open ≈ close. Hammer: small body on top, lower wick at least twice the body.\n- Engulfing: one body fully covers the previous body of the opposite colour, bullish or bearish.\n- Patterns need context; today's real-data check goes back to basics: bullish or bearish, the tallest candle, which side won more.\nNext: Kim measures how hard price has been pushing, with a score called RSI."
     },
     {
       "kind": "live",
