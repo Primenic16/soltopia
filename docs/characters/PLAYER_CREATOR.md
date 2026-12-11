@@ -63,4 +63,5 @@ Prices, rarity and unlock rules are for the UI and lesson sessions.
 ## Option sheets status (2026-12-11)
 
 - `hair_female_v1.png`, `hair_male_v1a.png`/`v1b.png`, `builds_female_v1.png`, `builds_male_v1.png` drawn; board `creator_options_v1.jpg`. Sent to image QC.
-- Known: the male builds sheet drifts from the base face (rounder face, big grin, curlier hair); redraw the heads to match the base before cutting layers. Base fixes from QC (female left hand 4 digits; wristband side) still to do.
+- QC fixes done: `player_female_v2.png` (five-finger left hand, wristband on her right wrist everywhere); `player_male_v2.png` (wristband added in the thinking bust; cheer bust pasted back from v1 because the edit dropped its band; raw edit kept as `player_male_v2_raw_no_cheer_band.png`); `builds_male_v2.png` (base face locked).
+- Hair sheets: heads are not aligned between cells (QC); register each hair layer to the base by eye centre and eye gap when cutting. `hair_male_v1b.png` rejected by QC (female lashes).
