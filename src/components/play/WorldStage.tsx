@@ -6,11 +6,23 @@ import { motion, useReducedMotion } from "motion/react";
 import { asset } from "@/content/assets";
 import type { Mentor } from "@/content/mentors";
 import type { Stage } from "@/content/stages";
+import { WORLD_FIXES } from "@/content/worldFixes";
 
-export function WorldStage({ stage, mentor, eyebrow, title }: { stage: Stage; mentor: Mentor; eyebrow: string; title: string }) {
+/** How many of a world's broken spots are fixed: one more each time a share of the story missions
+ *  is cleared, and the last one (the landmark) when the mastery is passed. */
+export function fixedSpots(worldId: string, cleared: number, total: number, mastered: boolean) {
+  const n = WORLD_FIXES[worldId]?.spots.length ?? 0;
+  if (mastered) return n;
+  return total > 0 ? Math.min(n - 1, Math.floor((cleared / total) * (n - 1))) : 0;
+}
+
+export function WorldStage({ stage, mentor, eyebrow, title, worldId, fixed = 0 }: { stage: Stage; mentor: Mentor; eyebrow: string; title: string; worldId?: string; fixed?: number }) {
   const [i, setI] = useState(0);
   const reduce = useReducedMotion();
-  const scene = asset(stage.scene).file;
+  // The restored scene, with each spot the player hasn't fixed yet laid over it in its broken look.
+  const fixes = worldId ? WORLD_FIXES[worldId] : undefined;
+  const scene = fixes?.restored ?? asset(stage.scene).file;
+  const broken = fixes ? fixes.spots.slice(fixed).flat() : [];
   const art = asset(mentor.art);
   const say = stage.talk[i];
   const last = i === stage.talk.length - 1;
@@ -23,13 +35,23 @@ export function WorldStage({ stage, mentor, eyebrow, title }: { stage: Stage; me
     "--x": `${stage.x * 100}%`,
     "--x-phone": `${stage.xPhone * 100}%`,
   } as CSSProperties;
-  const backdrop = { backgroundImage: scene ? `url(${scene})` : undefined, backgroundPosition: stage.focus } as CSSProperties;
+  const [fx, fy] = stage.focus.split(" ");
+  const plate = { left: fx, top: fy, transform: `translate(-${fx}, -${fy})` } as CSSProperties;
   const mask = art.file ? { WebkitMaskImage: `url(${art.file})`, maskImage: `url(${art.file})` } : {};
 
   return (
     <section className={`stage stage--light-${stage.light}`} style={vars} aria-label={`${title}, ${mentor.name}'s world`}>
       {/* The scene sits slightly out of focus behind the mentor, so they read first. */}
-      <div className="stage__scene" style={backdrop} aria-hidden />
+      <div className="stage__scene" aria-hidden>
+        {scene && (
+          <div className="stage__plate" style={plate}>
+            <img src={scene} alt="" />
+            {broken.map((b) => (
+              <img key={b.file} src={b.file} alt="" className="stage__broken" style={{ left: `${b.x}%`, top: `${b.y}%`, width: `${b.w}%`, height: `${b.h}%` }} />
+            ))}
+          </div>
+        )}
+      </div>
       <div className="stage__title">
         <p className="stage__eyebrow">{eyebrow}</p>
         <h1>{title}</h1>

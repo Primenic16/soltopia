@@ -13,4 +13,6 @@ Each mission is a favour for an islander. Helping fills the Help meter, pays $TO
 4. Both scenes upscaled to 4K before locking; every pair goes to image QC and nothing ships before PASS. Run `tools/qc_art.py <broken> --pair <restored> --ref <locked 4K world scene>` (`--ref` checks the scene's own style, not the character rule), and also `<restored> --pair <locked scene>`: everything but the new fix spots must match (≥85% unchanged lines, no shift).
 5. The owner sees World 1's before and after first. The restored scenes replace the locked world scenes only with the owner's OK.
 
+**In the game (owner OK, 2026-12-11):** `tools/cut_fix_spots.py` cuts every broken spot (where broken and restored differ) into a feathered patch and writes `src/content/worldFixes.ts`. The world stage shows the restored scene with the unfixed patches laid over it. Spots are fixed left to right as a share of the story missions is cleared; the last spot (small leftover bits, or the last big spot) is fixed by the mastery. Matching each spot to its own mission waits for the help loop to land in the game. Re-run the tool after any change to the restore art.
+
 An earlier draft of this file picked spots from objects already in the scenes; it is replaced by the lesson session's list.

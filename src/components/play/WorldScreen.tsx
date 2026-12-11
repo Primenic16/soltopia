@@ -12,12 +12,13 @@ import { MentorSays } from "./MissionPlayer";
 import { mentorFor } from "@/content/mentors";
 import { STAGES } from "@/content/stages";
 import { asset } from "@/content/assets";
-import { WorldStage } from "./WorldStage";
+import { WorldStage, fixedSpots } from "./WorldStage";
+import { WORLD_FIXES } from "@/content/worldFixes";
 
 export function WorldScreen({ campaign, worldId }: { campaign: CampaignIndex; worldId: string }) {
   const w = campaign.worlds.find((x) => x.id === worldId)!;
   const stage = STAGES[w.id];
-  const sceneFile = stage ? asset(stage.scene).file : undefined;
+  const sceneFile = stage ? (WORLD_FIXES[w.id]?.restored ?? asset(stage.scene).file) : undefined;
   return (
     <PlayShell tone="twilight" tab="adventure" world={stage && sceneFile ? { scene: sceneFile, wash: stage.wash } : undefined}>
       {/* Phone: the world's stage, then the path below. Desktop: the stage stays pinned on the
@@ -42,7 +43,14 @@ export function WorldScreen({ campaign, worldId }: { campaign: CampaignIndex; wo
               <div className="territory__side">
               {STAGES[w.id] && mentorFor(w.id) && asset(STAGES[w.id].scene).file ? (
                 <>
-                  <WorldStage stage={STAGES[w.id]} mentor={mentorFor(w.id)!} eyebrow={`World ${w.num}`} title={w.title} />
+                  <WorldStage
+                    stage={STAGES[w.id]}
+                    mentor={mentorFor(w.id)!}
+                    eyebrow={`World ${w.num}`}
+                    title={w.title}
+                    worldId={w.id}
+                    fixed={fixedSpots(w.id, w.missions.filter((m) => p.missions[m.id]).length, w.missions.length, !!(w.mastery && p.missions[w.mastery.id]))}
+                  />
                   <p className="territory__blurb">{w.blurb}</p>
                 </>
               ) : (
