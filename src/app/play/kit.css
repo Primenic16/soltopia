@@ -1089,13 +1089,14 @@ html:has(.play), body:has(.play) { background: #f6f3fc; }
 }
 @media (prefers-reduced-motion: reduce) { .welcome2__shine { animation: none; display: none; } }
 
-/* card bullets (owner 2026-12-11) */
-.card__text > p { margin: 0; }
-.card__text > * + * { margin-top: 0.5em; }
-.card__list { margin: 0.5em 0 0; padding: 0; list-style: none; display: grid; gap: 0.4em; }
-.card__list li { position: relative; padding-left: 1.25em; }
-.card__list li::before { content: ""; position: absolute; left: 0.2em; top: 0.55em; width: 0.5em; height: 0.5em; border-radius: 50%; background: var(--c-accent, #9945ff); }
-.card__list b { color: var(--c-ink); }
+/* card bullets (owner 2026-12-11): RichText's list, round purple dots, same size as the card text */
+.play[data-theme="minimal"] .card__text + .card__text, .play[data-theme="minimal"] .card__bullets + .card__text { margin-top: 0.5em; }
+.play[data-theme="minimal"] .card__bullets { margin: 0.5em 0 0; padding: 0; list-style: none; display: grid; gap: 0.4em; font-size: 1.1rem; line-height: 1.5; color: var(--c-ink-soft); }
+.play[data-theme="minimal"] .card__bullets li { position: relative; padding-left: 1.25em; }
+.play[data-theme="minimal"] .card__bullets li::before { content: ""; position: absolute; left: 0.2em; top: 0.55em; width: 0.5em; height: 0.5em; border-radius: 50%; background: var(--c-accent, #9945ff); }
+.play[data-theme="minimal"] .card__bullets b, .play[data-theme="minimal"] .card__text b { color: var(--c-ink); }
+.play[data-theme="minimal"] .card__ask { margin-top: 14px; padding: 16px; border-radius: 20px; background: var(--c-accent-soft); }
+.play[data-theme="minimal"] .card__ask-prompt { font-size: 1.05rem; color: var(--c-ink); }
 
 /* coin name on real charts (owner 2026-12-11) */
 .chart__coin { margin: 0 0 6px; font-size: 0.85rem; font-weight: 800; color: var(--c-accent-deep, #6b2fd0); }

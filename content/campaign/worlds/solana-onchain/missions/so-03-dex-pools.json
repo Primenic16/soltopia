@@ -28,7 +28,7 @@
       "id": "c3",
       "phase": "learn",
       "title": "What is a liquidity provider?",
-      "body": "\"Who fills the pot?\" Mo, the island's baker, does. A liquidity provider (LP) is someone who fills a pool by adding both of its tokens, for example SOL and USDC of equal value. Every swap pays a small fee into the pool, often a fraction of a percent, and providers share those fees by how much they added. Like lending your stock to a market stall and taking a small cut of every sale.",
+      "body": "\"Who fills the pot?\" Kemi, the island's baker, does. A liquidity provider (LP) is someone who fills a pool by adding both of its tokens, for example SOL and USDC of equal value. Every swap pays a small fee into the pool, often a fraction of a percent, and providers share those fees by how much they added. Like lending your stock to a market stall and taking a small cut of every sale.",
       "why": "pools only exist because providers put money in.",
       "art": "so.m3.card3"
     },
@@ -46,7 +46,7 @@
       "id": "c5",
       "phase": "learn",
       "title": "What is impermanent loss?",
-      "body": "Mo earns fees, but Ravi warns him of a catch. When one token's price moves a lot, swaps rebalance the pool, so a provider ends up with more of the token that fell and less of the one that rose. Compared with simply keeping both tokens in a wallet, they can end up with less. That gap is impermanent loss. It shrinks if prices go back; it becomes real when the provider withdraws.",
+      "body": "Kemi earns fees, but Ravi warns her of a catch. When one token's price moves a lot, swaps rebalance the pool, so a provider ends up with more of the token that fell and less of the one that rose. Compared with simply keeping both tokens in a wallet, they can end up with less. That gap is impermanent loss. It shrinks if prices go back; it becomes real when the provider withdraws.",
       "why": "earning fees isn't free money: big price moves can cost providers more.",
       "art": "so.m3.card5"
     },
@@ -55,7 +55,7 @@
       "id": "c8",
       "phase": "learn",
       "title": "Example: impermanent loss in numbers",
-      "body": "Ravi works it out for Mo. Example, in a simple pool:\n- Start: Mo adds 1 SOL and 100 USDC while SOL is $100, so $200 in all.\n- Move: SOL's price doubles to $200. Traders buy SOL from the pool until its price matches.\n- In the pool: Mo's share is about 0.71 SOL and 141 USDC: about $283.\n- Just held: he'd have 1 SOL and 100 USDC: $300.\nThe $17 gap is his impermanent loss, before fees.",
+      "body": "Ravi works it out for Kemi. Example, in a simple pool:\n- Start: Kemi adds 1 SOL and 100 USDC while SOL is $100, so $200 in all.\n- Move: SOL's price doubles to $200. Traders buy SOL from the pool until its price matches.\n- In the pool: Kemi's share is about 0.71 SOL and 141 USDC: about $283.\n- Just held: she'd have 1 SOL and 100 USDC: $300.\nThe $17 gap is her impermanent loss, before fees.",
       "why": "the bigger the price move, the bigger the gap.",
       "art": "so.m3.card8"
     },

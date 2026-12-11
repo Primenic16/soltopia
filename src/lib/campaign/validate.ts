@@ -60,7 +60,15 @@ function parseStep(raw: unknown, where: string, errs: string[]): Step | null {
             return ok ? { name: l.name as string, url: l.url as string, note: l.note as string } : null;
           }).filter((l): l is { name: string; url: string; note: string } => l !== null);
       }
-      return { kind: "card", id: raw.id as string, phase: raw.phase as Phase, title: raw.title as string, body: raw.body as string, ...(str(raw.why) ? { why: raw.why } : {}), ...(str(raw.say) ? { say: raw.say } : {}), ...(str(raw.art) ? { art: raw.art } : {}), ...(demo ? { demo } : {}), ...(links ? { links } : {}) };
+      let ask;
+      if (raw.ask !== undefined) {
+        const a = raw.ask;
+        const opts = isObj(a) && Array.isArray(a.options) ? a.options : [];
+        const ok = isObj(a) && str(a.prompt) && opts.length >= 2 && opts.length <= 4 && opts.every((o) => isObj(o) && str(o.label) && str(o.reply) && (o.skipTest === undefined || typeof o.skipTest === "boolean"));
+        if (!ok) errs.push(`${at}: "ask" needs a "prompt" and 2 to 4 "options", each with "label" and "reply" (and optional "skipTest": true)`);
+        else ask = { prompt: a.prompt as string, options: opts.map((o) => { const x = o as Record<string, unknown>; return { label: x.label as string, reply: x.reply as string, ...(x.skipTest === true ? { skipTest: true } : {}) }; }) };
+      }
+      return { kind: "card", id: raw.id as string, phase: raw.phase as Phase, title: raw.title as string, body: raw.body as string, ...(str(raw.why) ? { why: raw.why } : {}), ...(str(raw.say) ? { say: raw.say } : {}), ...(str(raw.art) ? { art: raw.art } : {}), ...(demo ? { demo } : {}), ...(links ? { links } : {}), ...(ask ? { ask } : {}) };
     }
     case "choice":
     case "chart-pick": {
