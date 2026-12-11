@@ -9,17 +9,26 @@
       "id": "c1",
       "phase": "learn",
       "title": "What does the top of a coin page show?",
-      "body": "Yesterday Sollie saw the whole market; today Ali opens one coin's page and they read it together. It starts with the price and the 24h change: now versus the same time yesterday, in %. +5% means 5% higher than 24 hours ago. It looks back only; it is not a forecast for today. Like Ali's chalkboard: today's price next to yesterday's, never tomorrow's.",
+      "body": "Yesterday you saw the whole market. Today Ali wipes his hands and opens one coin's page with you. It starts with the price and the **24h change**: now versus this time yesterday, in %. +5% means 5% higher than 24 hours ago.",
       "why": "it's the first line you read, so read it right.",
-      "say": "One coin page, top to bottom. Let's read it like a fish label.",
+      "say": "Here's one coin page. You read it top to bottom, like a fish label.",
       "art": "mf.m10.card1"
+    },
+    {
+      "kind": "card",
+      "id": "c10",
+      "phase": "learn",
+      "title": "Does the 24h change predict today?",
+      "body": "The 24h change **looks back** only; it is **not a forecast** for today. Like Ali's chalkboard: today's price next to yesterday's, never tomorrow's.",
+      "why": "the chalkboard shows yesterday, never tomorrow.",
+      "art": "mf.m10.card10"
     },
     {
       "kind": "card",
       "id": "c2",
       "phase": "learn",
       "title": "Why read market cap and volume together?",
-      "body": "Sollie scrolls down. Next come market cap and 24h volume.\n- Market cap (price × circulating supply): tells you how big the coin is.\n- 24h volume (money traded in the last 24 hours): tells you how busy trading was.\nA big coin with tiny volume, or a small coin with huge volume, deserves a closer look.",
+      "body": "Scroll down: next come **market cap** and **24h volume**.\n- Market cap (price × circulating supply): how big the coin is.\n- 24h volume (money traded in the last 24 hours): how busy trading was.\nBig coin, tiny volume, or the reverse? Look closer.",
       "why": "size and busyness give the price its context.",
       "art": "mf.m10.card2"
     },
@@ -28,25 +37,43 @@
       "id": "c3",
       "phase": "learn",
       "title": "What is max supply?",
-      "body": "Sollie asks if new coins keep arriving, like fresh fish every morning.\n- Circulating supply: the coins out right now.\n- Max supply: the hard cap, a fixed limit on how many coins can ever exist. Bitcoin's is 21 million.\nSome coin pages show 'Max supply: none' (example), meaning there's no fixed limit, so new coins can keep being created.",
+      "body": "Fresh fish arrive every morning; do new coins? Two numbers tell you.\n- Circulating supply: the coins out right now.\n- Max supply: the hard cap, a **fixed limit** on how many coins can ever exist. Bitcoin's is **21 million**.",
       "why": "supply tells you whether more coins can keep arriving.",
       "art": "mf.m10.card3"
+    },
+    {
+      "kind": "card",
+      "id": "c11",
+      "phase": "learn",
+      "title": "What does 'Max supply: none' mean?",
+      "body": "Some coin pages show '**Max supply: none**' (example). It means there's **no fixed limit**, so new coins can keep being created, like fish that never stop arriving at Ali's stall.",
+      "why": "no cap means the supply can keep growing.",
+      "art": "mf.m10.card11"
     },
     {
       "kind": "card",
       "id": "c8",
       "phase": "learn",
       "title": "What is fully diluted valuation (FDV)?",
-      "body": "Ali points to a bigger number beside the market cap. Many coin pages also show a fully diluted valuation, or FDV: the price × the max supply. It's what the market cap would be if every coin that can ever exist were already out, at today's price. Example: $2 a coin, 50 million out, 100 million max: market cap $100 million, FDV $200 million. Without a max supply, sites count it differently.",
-      "why": "a big gap between market cap and FDV means many more coins may still arrive.",
+      "body": "Ali points to a bigger number beside the market cap: the **fully diluted valuation**, or FDV. It's price × **max supply**: what the market cap would be if every coin that can ever exist were already out, at today's price.",
+      "why": "FDV shows the size if every possible coin existed.",
       "art": "mf.m10.card8"
+    },
+    {
+      "kind": "card",
+      "id": "c12",
+      "phase": "learn",
+      "title": "Example: market cap vs FDV",
+      "body": "$2 a coin, 50 million coins out, 100 million max (examples): market cap **$100 million**, FDV **$200 million**. Without a max supply, sites count FDV differently.",
+      "why": "a big gap between market cap and FDV means more coins may arrive.",
+      "art": "mf.m10.card12"
     },
     {
       "kind": "card",
       "id": "c4",
       "phase": "learn",
       "title": "How to read a chart's range",
-      "body": "Further down, they reach the chart, which shows recent highs and lows. Over, say, the last 14 days:\n- Find the highest high and the lowest low: that's the range.\n- See where the last close sits: near the top, near the bottom, or in the middle.\n- Note the timeframe too, and how jumpy the candles are.\nA wide range means a jumpy fortnight.",
+      "body": "On the chart, over, say, the last 14 days:\n- Find the highest high and the lowest low: that's the **range**.\n- See where the **last close** sits: top, bottom or middle.\n- Note the timeframe too.\nA wide range means a jumpy fortnight.",
       "why": "where price sits in its range is a quick, honest summary of the recent past.",
       "art": "mf.m10.card4",
       "demo": {
@@ -102,25 +129,43 @@
       "id": "c9",
       "phase": "learn",
       "title": "What is UTC?",
-      "body": "Ali sets off fishing at 4 a.m., and Sollie wonders when a chart's day begins. UTC, Coordinated Universal Time, is the world's standard clock. It matches the time in London in winter. Soltopia builds each daily candle from midnight to midnight UTC, not your own midnight. So in Mauritius (UTC+4), a new daily candle starts at 4 a.m. (example). When a question shows dates with '(UTC)', the days are counted on that clock.",
-      "why": "it tells you exactly which hours a daily candle covers.",
+      "body": "Ali sets off fishing at 4 a.m., so you wonder when a chart's day begins. **UTC**, Coordinated Universal Time, is the world's standard clock. It matches the time in London in winter.",
+      "why": "one clock for the whole world keeps every chart in step.",
       "art": "mf.m10.card9"
+    },
+    {
+      "kind": "card",
+      "id": "c13",
+      "phase": "learn",
+      "title": "When does a daily candle start?",
+      "body": "Soltopia builds each daily candle from **midnight to midnight UTC**, not your own midnight. So in Mauritius (UTC+4), a new daily candle starts at **4 a.m.** (example). Dates marked '(UTC)' are counted on that clock.",
+      "why": "it tells you exactly which hours a daily candle covers.",
+      "art": "mf.m10.card13"
     },
     {
       "kind": "card",
       "id": "c5",
       "phase": "learn",
       "title": "What are support and resistance?",
-      "body": "Sollie spots two new words beside the chart.\n- Support: a price level where falling prices stopped before, because buyers stepped in.\n- Resistance: a level where rising prices stopped before, because sellers stepped in.\nHere we use simple versions: the recent lowest low is support, and the recent highest high is resistance. They're past levels, not walls: price can break through either one. World 4, Reading Charts, goes deeper.",
+      "body": "You spot two new words beside the chart.\n- Support: a price level where falling prices stopped before, because **buyers** stepped in.\n- Resistance: a level where rising prices stopped before, because **sellers** stepped in.",
       "why": "the live challenge uses these words, so now you know them.",
       "art": "mf.m10.card5"
+    },
+    {
+      "kind": "card",
+      "id": "c14",
+      "phase": "learn",
+      "title": "Simple support and resistance",
+      "body": "Here we use simple versions: the recent **lowest low** is support, and the recent **highest high** is resistance. They're past levels, not walls: price can break through either one. World 4, Reading Charts, goes deeper.",
+      "why": "they're past levels, not promises.",
+      "art": "mf.m10.card14"
     },
     {
       "kind": "card",
       "id": "c6",
       "phase": "learn",
       "title": "Example: near the top or the bottom",
-      "body": "Sollie tries it on a practice coin. Over 14 days it ranged from $40 to $50 (examples).\n- Last close of $49: near the top of that range, close to resistance.\n- Close of $41: near the bottom, close to support.\nBeing near a level says where price is now, not where it goes next.",
+      "body": "You try it on a practice coin. Over 14 days it ranged from $40 to $50 (examples).\n- Last close of $49: near the **top**, close to resistance.\n- Close of $41: near the **bottom**, close to support.\nThat's where price is, not where it goes.",
       "why": "it's exactly the question you'll answer on real data.",
       "art": "mf.m10.card6"
     },
@@ -129,7 +174,7 @@
       "id": "c7",
       "phase": "learn",
       "title": "How to read a coin page all together",
-      "body": "Sollie reads the whole page once more, top to bottom. A coin page is a quick check-up.\n- Price and 24h change: what happened today.\n- Market cap and volume: how big and how busy.\n- Supply: how many coins exist and whether more can come.\n- The chart's range: where price sits.\nNone of it is advice or a forecast; it's a clear picture of the past.",
+      "body": "A coin page is a **check-up**:\n- Price and 24h change: today.\n- Market cap and volume: how big, how busy.\n- Supply: how many coins, and if more can come.\n- Chart range: where price sits.\nNone of it is **advice** or a forecast.",
       "why": "putting the pieces together turns numbers into understanding.",
       "art": "mf.m10.card7"
     },
@@ -269,7 +314,7 @@
       "kind": "choice",
       "id": "q5",
       "phase": "practise",
-      "prompt": "Sollie opens a coin page: +12% in 24h, a small market cap and very low volume (examples). A friend says it'll keep climbing. What's the careful reading?",
+      "prompt": "You open a coin page: +12% in 24h, a small market cap and very low volume (examples). A friend says it'll keep climbing. What's the careful reading?",
       "choices": [
         {
           "id": "careful",
@@ -292,7 +337,7 @@
       "id": "recap",
       "phase": "conquer",
       "title": "Recap: what you now know",
-      "body": "- Price + 24h change: what happened since yesterday, not a forecast.\n- Market cap = size, 24h volume = busyness; max supply is a fixed limit, or none.\n- The chart range: recent high (resistance), recent low (support), and where price sits.\nNext: Ali sells his old fishing net, and Sollie works out profit and loss."
+      "body": "- Price + 24h change: what happened since yesterday, not a forecast.\n- Market cap = size, 24h volume = busyness; max supply is a fixed limit, or none.\n- The chart range: recent high (resistance), recent low (support), and where price sits.\nNext: Ali sells his old fishing net, and you work out profit and loss."
     },
     {
       "kind": "live",

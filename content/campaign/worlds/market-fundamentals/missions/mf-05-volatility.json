@@ -9,9 +9,9 @@
       "id": "c1",
       "phase": "learn",
       "title": "What is volatility?",
-      "body": "Yesterday Sollie weighed busy days against quiet ones; today a storm keeps Ali's boat in the harbour. Volatility is how much and how fast a price swings. A volatile coin (one with high volatility) moves a lot each day; a calm coin moves a little. On calm days the swell is gentle, on stormy days the waves are tall. Ali checks the waves before sailing; you can check volatility before reading a coin.",
-      "why": "it tells you how wild the ride on a coin can be.",
-      "say": "Storm's in. Some days the sea is calm, some days it's wild. Prices too.",
+      "body": "Yesterday you weighed busy days against quiet ones. Today a storm keeps Ali's boat in. **Volatility** is how much and how fast a price swings. A **volatile** coin (one with high volatility) moves a lot each day; a calm coin moves a little.",
+      "why": "volatility puts a word on how jumpy a price is.",
+      "say": "Storm's in, so you get my full attention. Some days the sea is calm, some days wild. Prices too.",
       "art": "mf.m5.card1",
       "demo": {
         "illustration": true,
@@ -57,10 +57,19 @@
     },
     {
       "kind": "card",
+      "id": "c7",
+      "phase": "learn",
+      "title": "Why check volatility?",
+      "body": "On calm days the swell is gentle; on stormy days the waves are tall. Ali checks the **waves** before sailing. In the same way, you can check a coin's **volatility** before reading its chart.",
+      "why": "it tells you how wild the ride on a coin can be.",
+      "art": "mf.m5.card7"
+    },
+    {
+      "kind": "card",
       "id": "c2",
       "phase": "learn",
       "title": "How to measure a daily swing",
-      "body": "Sollie asks how to put a number on a swing. One way to measure a day's swing:\n- Take the day's high minus its low.\n- Divide by the day's open.\n- Multiply by 100.\nOpen 100, high 110, low 90 (example): (110 − 90) ÷ 100 × 100 = 20%. That's the daily swing as a percent, so you can compare coins with very different prices.",
+      "body": "To put a number on a swing:\n- Take the day's **high minus low**.\n- Divide by the day's open.\n- Multiply by 100.\nOpen 100, high 110, low 90 (example): (110 − 90) ÷ 100 × 100 = **20%**, the daily swing as a percent.",
       "why": "a percent lets you compare a $1 coin with a $1,000 coin.",
       "art": "mf.m5.card2"
     },
@@ -69,7 +78,7 @@
       "id": "c3",
       "phase": "learn",
       "title": "Which coins are most volatile?",
-      "body": "Ali points at the boats in the harbour. Small coins that trade little usually swing more than big, busy ones like Bitcoin. Stablecoins aim to stay at $1, so they barely swing at all. A small dinghy rocks in a wave that a big ferry hardly notices. From calmest to jumpiest, usually:\n- A stablecoin\n- Bitcoin\n- A small coin",
+      "body": "Ali points at the boats. **Small coins** that trade little usually swing more than big, busy ones like Bitcoin. **Stablecoins** aim to stay at $1, so they barely swing. Calmest to jumpiest, usually:\n- A stablecoin\n- Bitcoin\n- A small coin",
       "why": "the type of coin hints at how jumpy it tends to be.",
       "art": "mf.m5.card3"
     },
@@ -78,17 +87,26 @@
       "id": "c4",
       "phase": "learn",
       "title": "Is high volatility good or bad?",
-      "body": "Sollie wonders if the wildest coins are the best ones. High volatility means bigger rises and bigger drops, in both directions. It measures risk, not profit. A coin that swung 10% up yesterday can swing 10% down today. Calm stretches can also be broken by one wild day. Volatility describes past swings; it doesn't predict the next move.",
+      "body": "'Are the wildest coins the best?' you ask. High volatility means bigger rises and bigger **drops**, in both directions. It measures **risk**, not profit. A coin that swung 10% up yesterday can swing 10% down today.",
       "why": "big swings can hurt as fast as they help.",
       "art": "mf.m5.card4"
+    },
+    {
+      "kind": "card",
+      "id": "c8",
+      "phase": "learn",
+      "title": "Does volatility predict the next swing?",
+      "body": "Calm stretches can be broken by **one wild day**. Volatility describes **past swings**; it doesn't predict the next move. Even Ali, after years at sea, gets surprised by a calm morning that turns.",
+      "why": "past swings describe a coin, they don't forecast it.",
+      "art": "mf.m5.card8"
     },
     {
       "kind": "card",
       "id": "c5",
       "phase": "learn",
       "title": "How to find a typical day: the average",
-      "body": "Ali never judges the sea by one day, and neither should you. One day can be unusual, so take an average:\n- Add up several daily swings.\n- Divide by how many days there are.\nSwings of 2%, 4% and 3% over three days (examples) add up to 9%, and 9 ÷ 3 = 3%: a typical day. The real-data challenge does the same over 14 days.",
-      "why": "an average shows what a normal day looks like for that coin.",
+      "body": "One day can be unusual, so take an **average**:\n- Add up several daily swings.\n- Divide by how many days there are.\nSwings of 2%, 4% and 3% over three days (examples) add up to 9%; 9 ÷ 3 = **3%**, a typical day.",
+      "why": "the real-data challenge averages 14 days the same way.",
       "art": "mf.m5.card5"
     },
     {
@@ -96,7 +114,7 @@
       "id": "c6",
       "phase": "learn",
       "title": "How to read a swing chart",
-      "body": "Ali hands Sollie a swing chart. In the live challenge, each bar is one day's swing in %.\n- Typical day: look at where most bars sit, and don't let one giant bar fool you.\n- Wildest day: the tallest bar.\nExample: most bars near 3% and one at 11% (examples): a typical day is about 3%, the wildest 11%.",
+      "body": "Ali hands you a swing chart. Each bar is one day's swing in %.\n- Typical day: where most bars sit; don't let one giant bar fool you.\n- Wildest day: the **tallest bar**.\nMost bars near 3%, one at 11% (examples): typical about **3%**, wildest 11%.",
       "why": "this is exactly how you'll read SOL's real swings.",
       "art": "mf.m5.card6"
     },
@@ -221,7 +239,7 @@
       "kind": "choice",
       "id": "q5",
       "phase": "practise",
-      "prompt": "Sollie compares two coins over 14 days: Coin A's typical day swings 1%, Coin B's 9% (examples). What does that tell him?",
+      "prompt": "You compare two coins over 14 days: Coin A's typical day swings 1%, Coin B's 9% (examples). What does that tell you?",
       "choices": [
         {
           "id": "b",
@@ -244,7 +262,7 @@
       "id": "recap",
       "phase": "conquer",
       "title": "Recap: what you now know",
-      "body": "- Volatility = how much and how fast price swings.\n- Daily swing = (high − low) ÷ open × 100; average several days for a typical day.\n- Small coins usually swing more, stablecoins barely move, and big swings cut both ways.\nNext: Ali shows Sollie the same coin up close and from far away."
+      "body": "- Volatility = how much and how fast price swings.\n- Daily swing = (high − low) ÷ open × 100; average several days for a typical day.\n- Small coins usually swing more, stablecoins barely move, and big swings cut both ways.\nNext: Ali shows you the same coin up close and from far away."
     },
     {
       "kind": "live",

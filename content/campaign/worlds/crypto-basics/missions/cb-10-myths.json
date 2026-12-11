@@ -9,18 +9,27 @@
       "id": "c1",
       "phase": "learn",
       "title": "Is crypto profit guaranteed?",
-      "body": "Yesterday Sollie learned that cheap isn't small. Today a stranger messages Ellie: 'Earn 5% a day, risk-free!' Sollie is excited; Ellie isn't.\nNobody can promise that a crypto will go up: not a friend, an influencer or an app. Prices depend on millions of buyers and sellers. When someone guarantees profit or 'risk-free' returns, they're either wrong or running a scam. That message makes a promise no honest person can make.",
-      "why": "a promise of guaranteed profit is one of the clearest red flags for a scam.",
-      "say": "Earn 5% a day, risk-free? Let's bust that one, and a few more myths.",
+      "body": "Yesterday you learned cheap isn't small. Today a stranger messages Ellie: 'Earn 5% a day, risk-free!' Nobody can **promise** a crypto will go up: not a friend, an influencer or an app. Prices depend on **millions** of buyers and sellers.",
+      "why": "nobody controls where millions of buyers and sellers push a price.",
+      "say": "Earn 5% a day, risk-free? Oh dear, no. Let's bust that one, and a few more myths.",
       "art": "cb.m10.card1"
+    },
+    {
+      "kind": "card",
+      "id": "c7",
+      "phase": "learn",
+      "title": "Why is 'risk-free' a red flag?",
+      "body": "When someone **guarantees profit** or 'risk-free' returns, they're either wrong or running a **scam**. That message makes a promise no honest person can make. Sollie: \"Block, delete, back to painting.\"",
+      "why": "a promise of guaranteed profit is one of the clearest scam red flags.",
+      "art": "cb.m10.card7"
     },
     {
       "kind": "card",
       "id": "c2",
       "phase": "learn",
       "title": "Is everyone getting rich?",
-      "body": "Sollie says everyone online seems to be getting rich. Stories of overnight crypto millionaires spread fast. You rarely hear from the many people who lost money, because nobody posts about that. The winners you see are the lucky few, not the normal result. Example: if one person posts a big win and twenty others quietly lose, you only ever see the one.",
-      "why": "hype makes big risks feel normal. Learning how it works first keeps you in control.",
+      "body": "Online, everyone seems to get rich. Overnight crypto millionaire stories spread fast; the many who **lost money** rarely post. The winners you see are the **lucky few**, not the normal result. Example: one person posts a big win, twenty quietly lose. You see one.",
+      "why": "hype makes big risks feel normal. Learning first keeps you in control.",
       "art": "cb.m10.card5"
     },
     {
@@ -28,26 +37,44 @@
       "id": "c3",
       "phase": "learn",
       "title": "Is crypto anonymous?",
-      "body": "Sollie asks if crypto at least hides who you are. Not really. Public blockchains record every payment forever, and anyone can read them. Addresses don't show names, but exchanges check your ID, and an address can often be linked to a person. Example: police have followed stolen crypto from address to address until it reached an exchange that knew the owner's name.",
-      "why": "crypto is often more traceable than cash, so treat your address history as something others could see.",
+      "body": "Does crypto hide who you are? Not really. Public blockchains record every payment **forever**, and anyone can read them. Addresses don't show names, but exchanges check your ID, so an address can often be **linked to a person**.",
+      "why": "crypto is often more traceable than cash.",
       "art": "cb.m10.card2"
+    },
+    {
+      "kind": "card",
+      "id": "c8",
+      "phase": "learn",
+      "title": "Example: following stolen crypto",
+      "body": "Police have followed **stolen crypto** from address to address until it reached an **exchange** that knew the owner's name. Sollie: \"On a public blockchain, the trail never washes off.\"",
+      "why": "treat your address history as something others could see.",
+      "art": "cb.m10.card8"
     },
     {
       "kind": "card",
       "id": "c4",
       "phase": "learn",
       "title": "Does crypto only go up?",
-      "body": "Sollie asks if crypto only goes up. Crypto prices swing hard both ways. Bitcoin, the biggest coin, has lost more than half its value several times, including in 2018 and 2022. Smaller coins can fall 90% or more and never come back. Example: a coin bought at $100 that falls 90% is worth $10. It then needs to rise 900% just to get back to $100.",
-      "why": "before putting real money in, you need to be ready for big drops, not just rises.",
+      "body": "No. Crypto prices **swing hard** both ways. Bitcoin, the biggest coin, has lost **more than half** its value several times, including in 2018 and 2022. Smaller coins can fall 90% or more and never come back.",
+      "why": "before putting real money in, be ready for big drops, not just rises.",
       "art": "cb.m10.card3"
+    },
+    {
+      "kind": "card",
+      "id": "c9",
+      "phase": "learn",
+      "title": "Example: a 90% fall",
+      "body": "A coin bought at $100 that falls **90%** is worth $10. It then needs to rise **900%** just to get back to $100. Sollie: \"Falling is quick. Climbing back is a very long walk.\"",
+      "why": "big losses need far bigger gains just to recover.",
+      "art": "cb.m10.card9"
     },
     {
       "kind": "card",
       "id": "c5",
       "phase": "learn",
       "title": "Is crypto only for criminals?",
-      "body": "Sollie has heard crypto is only for criminals. Crypto has been used for crime, and so has cash. Most activity is ordinary: payments, trading, games, apps and moving stablecoins. And because public blockchains are traceable, many criminals get caught. Example: every day, people send stablecoins to family abroad and pay for apps and games.",
-      "why": "crypto is a tool. Judge each use on its own, and watch out for the scams aimed at newcomers.",
+      "body": "Some say crypto is only for criminals. It has been used for **crime**, and so has cash. Most activity is **ordinary**: payments, trading, games, apps and moving stablecoins. Public blockchains are traceable, so many criminals get caught. Example: people send stablecoins to family abroad daily.",
+      "why": "crypto is a tool. Judge each use, and watch for scams aimed at newcomers.",
       "art": "cb.m10.card6"
     },
     {
@@ -55,7 +82,7 @@
       "id": "c6",
       "phase": "learn",
       "title": "How should you start?",
-      "body": "So how should Sollie start? Ellie's answer is simple. The safest start:\n- Learn how it works.\n- Practise with no real money, like here in Soltopia.\n- Never put in more than you can afford to lose.\n'Afford to lose' means money you could lose completely without hurting your rent, food or savings.",
+      "body": "So how should you start? Ellie's answer is simple:\n- **Learn** how it works.\n- **Practise** with no real money, like here in Soltopia.\n- Never put in more than you can afford to lose: money you could lose completely without hurting rent, food or savings.",
       "why": "crypto is risky, and good habits matter more than lucky picks.",
       "art": "cb.m10.card4"
     },
@@ -136,7 +163,7 @@
       "kind": "choice",
       "id": "q5",
       "phase": "practise",
-      "prompt": "A stranger messages Sollie: \"Double your crypto in a week, guaranteed!\" What's the right read?",
+      "prompt": "A stranger messages you: \"Double your crypto in a week, guaranteed!\" What's the right read?",
       "choices": [
         {
           "id": "flag",
@@ -159,7 +186,7 @@
       "id": "recap",
       "phase": "practise",
       "title": "Recap: what you now know",
-      "body": "- Nobody can guarantee profit; a promise like that is a scam red flag.\n- Crypto isn't anonymous, and big coins have halved many times.\n- Learn first, practise without money, and never put in more than you can afford to lose.\nNext: Ellie's final test, the Crypto Basics mastery, before Sollie heads to Bernie's lifeguard tower."
+      "body": "- Nobody can guarantee profit; a promise like that is a scam red flag.\n- Crypto isn't anonymous, and big coins have halved many times.\n- Learn first, practise without money, and never put in more than you can afford to lose.\nNext: Ellie sets your final test, the Crypto Basics mastery. Then Sollie walks you to Bernie's lifeguard tower."
     }
   ]
 }

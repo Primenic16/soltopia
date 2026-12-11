@@ -9,17 +9,26 @@
       "id": "c1",
       "phase": "learn",
       "title": "What does volume measure?",
-      "body": "Yesterday Sollie spotted trends; today the harbour is packed. Volume is how much money was traded in a coin over a period, often 24 hours, shown in dollars. It measures the size of the deals, not the number of people. One whale (a trader with a very large amount of money) can make as much volume as thousands of small traders. High volume means lots of money changed hands, not necessarily lots of people.",
-      "why": "knowing what volume really counts stops you misreading it.",
-      "say": "Busy harbour today! How much money changed hands matters.",
+      "body": "Yesterday you spotted trends. Today the harbour is packed, and Ali guts fish twice as fast. **Volume** is how much money was traded in a coin over a period, often 24 hours, shown in **dollars**.",
+      "why": "volume is the money behind the trading.",
+      "say": "Busy harbour today! Watch how much money changes hands.",
       "art": "mf.m4.card1"
+    },
+    {
+      "kind": "card",
+      "id": "c7",
+      "phase": "learn",
+      "title": "Does volume count people?",
+      "body": "Volume measures the **size of the deals**, not the number of people. One **whale** (a trader with a very large amount of money) can make as much volume as thousands of small traders.",
+      "why": "knowing what volume really counts stops you misreading it.",
+      "art": "mf.m4.card7"
     },
     {
       "kind": "card",
       "id": "c2",
       "phase": "learn",
       "title": "What are volume bars?",
-      "body": "Ali keeps a tally of each hour's takings. On many charts, volume bars sit under the candles the same way, one bar per candle. Each bar shows how much was traded during that candle's slot.\n- Tall bar: a busy slot.\n- Short bar: a quiet one.\nLook for bars that stand out from their neighbours: something drew more trading than usual then.",
+      "body": "Ali keeps a tally of each hour's takings. On many charts, **volume bars** sit under the candles the same way, one bar per candle.\n- Tall bar: a busy slot.\n- Short bar: a quiet one.\nA bar that **stands out** means more trading than usual.",
       "why": "volume bars show at a glance when the action happened.",
       "art": "mf.m4.card2"
     },
@@ -28,7 +37,7 @@
       "id": "c3",
       "phase": "learn",
       "title": "Why does volume matter for a move?",
-      "body": "Sollie asks why the size of the crowd behind a move matters.\n- Big move on high volume: lots of money changed hands, so the move had real weight behind it.\n- Big move on low volume: little money traded, so it says less and can fade.\nThink of Ali's fish: one sale at a high price says less than twenty sales at that price.",
+      "body": "Two big moves:\n- Big move on high volume: lots of money changed hands, so it had **real weight**.\n- Big move on low volume: little money traded, so it says less and can **fade**.\nOne sale at a high price says less than twenty.",
       "why": "volume helps you judge how much to trust a move.",
       "art": "mf.m4.card3"
     },
@@ -37,16 +46,34 @@
       "id": "c4",
       "phase": "learn",
       "title": "Does high volume show a direction?",
-      "body": "'Does a busy day mean prices go up?' Sollie asks. High volume tells you a period was busy. It doesn't tell you which way price goes next. Every trade has a buyer and a seller.\n- Heavy volume, red candle: a busy slot where sellers won.\n- Heavy volume, green candle: buyers won.\nRead volume together with the candle, and never as a prediction.",
-      "why": "volume adds detail to a candle but never predicts the next one.",
+      "body": "'Does a busy day mean prices go up?' you ask. High volume tells you a period was **busy**. It doesn't tell you which way price goes next. Every trade has a **buyer and a seller**.",
+      "why": "busy says nothing about direction.",
       "art": "mf.m4.card4"
+    },
+    {
+      "kind": "card",
+      "id": "c8",
+      "phase": "learn",
+      "title": "How to read volume with the candle",
+      "body": "- Heavy volume, red candle: a busy slot where **sellers** won.\n- Heavy volume, green candle: a busy slot where **buyers** won.\nRead volume together with the candle, and never as a **prediction**.",
+      "why": "volume adds detail to a candle but never predicts the next one.",
+      "art": "mf.m4.card8"
+    },
+    {
+      "kind": "card",
+      "id": "c9",
+      "phase": "learn",
+      "title": "Is big volume the same for every coin?",
+      "body": "Ali's small stall can't be judged against the big fish hall. Big or small depends on the coin too. Bitcoin can trade **billions** of dollars a day, while a small coin may trade a few **million** (examples).",
+      "why": "a big number for one coin is tiny for another.",
+      "art": "mf.m4.card9"
     },
     {
       "kind": "card",
       "id": "c5",
       "phase": "learn",
       "title": "What is relative volume?",
-      "body": "Ali's small stall can't be judged against the big fish hall. Big or small depends on the coin too. Bitcoin can trade billions of dollars a day, while a small coin may trade a few million (examples).\n- To find the busiest market: compare dollar volumes.\n- To judge a move: compare a coin with its own usual volume.\nTraders call this relative volume: twice its normal volume is a lot for that coin.",
+      "body": "- To find the busiest market: compare **dollar volumes**.\n- To judge a move: compare a coin with its **own usual** volume.\nTraders call this **relative volume**: twice its normal volume is a lot for that coin.",
       "why": "relative volume is what makes a volume number meaningful.",
       "art": "mf.m4.card5"
     },
@@ -55,9 +82,18 @@
       "id": "c6",
       "phase": "learn",
       "title": "Example: spotting unusual volume",
-      "body": "Sollie tries it on Lea's coin. It normally trades about $10 million a day. Today it traded $30 million and rose 5% (examples). That's three times its usual volume, a volume spike, so far more money than normal stood behind the rise. If it had risen 5% on just $3 million, much less money would be behind the move, and it would say less.",
+      "body": "You try it on Lea's coin. It normally trades about $10 million a day. Today it traded $30 million and rose 5% (examples). That's **three times** its usual volume: a **volume spike**.",
       "why": "it turns a raw number into a useful comparison.",
       "art": "mf.m4.card6"
+    },
+    {
+      "kind": "card",
+      "id": "c10",
+      "phase": "learn",
+      "title": "Example: a rise on thin volume",
+      "body": "With that spike, far more money than normal stood behind the rise. Had it risen 5% on just $3 million (example), much **less money** would be behind the move, and it would **say less**.",
+      "why": "the same rise means more with more money behind it.",
+      "art": "mf.m4.card10"
     },
     {
       "kind": "match",
@@ -167,7 +203,7 @@
       "id": "recap",
       "phase": "conquer",
       "title": "Recap: what you now know",
-      "body": "- Volume = money traded in a period, not the number of traders.\n- Judge a move against the coin's usual volume: more than usual means more trading behind it.\n- Volume says how busy it was, never which way price goes next.\nNext: a storm rolls in, and Ali shows Sollie how to measure how jumpy a coin is."
+      "body": "- Volume = money traded in a period, not the number of traders.\n- Judge a move against the coin's usual volume: more than usual means more trading behind it.\n- Volume says how busy it was, never which way price goes next.\nNext: a storm rolls in, and Ali shows you how to measure how jumpy a coin is."
     },
     {
       "kind": "live",

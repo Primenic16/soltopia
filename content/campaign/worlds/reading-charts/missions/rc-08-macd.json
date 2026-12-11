@@ -9,7 +9,7 @@
       "id": "c1",
       "phase": "learn",
       "title": "What is MACD?",
-      "body": "Yesterday's bands sat around one average. Today Kim watches two builders, one quick and one steady, and asks Sollie how far apart they are. MACD stands for Moving Average Convergence Divergence. It's built from two exponential moving averages:\n- Fast one: a short window, usually 12 periods. It reacts quicker to new prices.\n- Slow one: a longer window, usually 26. It shows the bigger picture.\nMACD compares the two.",
+      "body": "Yesterday's bands sat around one average. Today Kim watches two builders, one quick and one steady. **MACD**, Moving Average Convergence Divergence, compares two **exponential moving averages**:\n- Fast one: usually 12 periods; reacts quicker.\n- Slow one: usually 26; shows the bigger picture.",
       "why": "comparing a fast and a slow average shows whether recent prices are pulling away.",
       "say": "Two builders, one quick, one steady. How far apart are they?",
       "art": "rc.m8.card1"
@@ -19,17 +19,26 @@
       "id": "c7",
       "phase": "learn",
       "title": "What is an exponential moving average?",
-      "body": "\"What's exponential?\" Sollie asks. An exponential moving average, or EMA, is a moving average that gives the newest closes extra weight.\n- Simple moving average: counts every close in its window equally.\n- EMA: counts today's close more than older ones, so it turns sooner when price turns.\nExample: after a sudden jump, a 12-day EMA moves more than a 12-day SMA. It still lags.",
+      "body": "\"What's exponential?\" you ask. An **exponential moving average**, or EMA, gives the **newest closes** extra weight.\n- Simple moving average: counts every close in its window equally.\n- EMA: counts today's close more, so it turns **sooner** when price turns.",
       "why": "the EMA is the building block MACD is made from.",
       "art": "rc.m8.card7"
+    },
+    {
+      "kind": "card",
+      "id": "c9",
+      "phase": "learn",
+      "title": "Example: EMA against SMA",
+      "body": "After a sudden jump (example), a 12-day EMA moves more than a 12-day SMA. It turns sooner, but it's still built from past closes, so it **still lags**.",
+      "why": "the EMA is the building block MACD is made from.",
+      "art": "rc.m8.card9"
     },
     {
       "kind": "card",
       "id": "c2",
       "phase": "learn",
       "title": "What is the MACD line?",
-      "body": "Kim measures the gap between her two builders. The MACD line is simply the fast average minus the slow average. Fast 105, slow 100 (examples): MACD is +5.\n- Above zero: the fast average is above the slow one, so recent prices sit above the longer-term norm.\n- Below zero: the fast average is under the slow one.\n- At zero: the two are equal.",
-      "why": "one number tells you which average is on top, and by how much.",
+      "body": "Kim measures the gap between her builders. The **MACD line** is the fast average minus the slow average. Fast 105, slow 100 (examples): MACD is **+5**.\n- Above zero: fast above slow.\n- Below zero: fast under slow.\n- At zero: equal.",
+      "why": "above zero, recent prices sit above the longer-term norm.",
       "art": "rc.m8.card2"
     },
     {
@@ -37,7 +46,7 @@
       "id": "c8",
       "phase": "learn",
       "title": "What do convergence and divergence mean?",
-      "body": "Then Sollie sees the two lines drift. Converge means come together; diverge means move apart.\n- Converging: the fast and slow averages draw closer, and the MACD line heads towards zero.\n- Diverging: they pull apart, and the MACD line moves away from zero.\nExample: fast 105 and slow 100, then fast 103 and slow 101: the gap shrank from 5 to 2, so they converged.",
+      "body": "The lines drift. **Converge** means come together; **diverge** means move apart.\n- Converging: the MACD line heads towards zero.\n- Diverging: it moves away from zero.\nExample: fast 105, slow 100, then 103 and 101: the gap shrank from 5 to 2.",
       "why": "the name MACD simply describes two averages coming together and moving apart.",
       "art": "rc.m8.card8"
     },
@@ -46,8 +55,8 @@
       "id": "c3",
       "phase": "learn",
       "title": "What are the signal line and the histogram?",
-      "body": "Two more parts appear under Kim's chart. MACD charts add two extras.\n- Signal line: an average of the MACD line itself, usually over 9 periods.\n- Histogram: bars showing the gap between the MACD line and the signal line. Taller bars mean the gap is growing; shorter bars mean it's shrinking.\nEverything here is built from averages of past prices.",
-      "why": "knowing the parts stops the chart looking like a mystery.",
+      "body": "Two more parts appear under Kim's chart.\n- Signal line: an average of the MACD line itself, usually over 9 periods.\n- Histogram: bars showing the gap between the MACD line and the signal line. **Taller** bars: gap growing; **shorter**: shrinking.",
+      "why": "every part is built from averages of past prices.",
       "art": "rc.m8.card3"
     },
     {
@@ -55,7 +64,7 @@
       "id": "c4",
       "phase": "learn",
       "title": "Why is MACD always late?",
-      "body": "On a choppy day Sollie asks why the lines keep flipping. Because MACD is built from averages, it reacts after price moves, never before. In a choppy market, where price jumps up and down without going anywhere, the fast and slow averages keep crossing. So the lines flip back and forth, and the crossings mean little. MACD describes how past averages compare. It doesn't predict what comes next.",
+      "body": "On a choppy day you ask why the lines keep flipping. MACD is built from averages, so it reacts **after** price moves, never before. In a **choppy** market, the fast and slow averages keep crossing, and the crossings mean little.",
       "why": "an indicator built from the past can only describe the past.",
       "art": "rc.m8.card4",
       "demo": {
@@ -105,8 +114,8 @@
       "id": "c5",
       "phase": "learn",
       "title": "What is a bullish or bearish crossover?",
-      "body": "Where the MACD line meets the signal line, Sollie hears familiar names.\n- Bullish crossover: the MACD line crosses above the signal line.\n- Bearish crossover: it crosses below.\nLike the golden cross from Mission 4, the names only say two lines swapped places. In a trend, crossings come late; in a sideways chart, they come constantly. Like a weather vane in gusty wind: it only shows where the wind already blew.",
-      "why": "crossover names sound like signals, but they're descriptions.",
+      "body": "Where the MACD line meets the signal line, you hear familiar names.\n- Bullish crossover: the MACD line crosses above the signal line.\n- Bearish crossover: it crosses below.\nLike Mission 4's **golden cross**, the names only say two lines **swapped places**.",
+      "why": "in trends crossings come late; in sideways charts, constantly.",
       "art": "rc.m8.card5"
     },
     {
@@ -114,7 +123,7 @@
       "id": "c6",
       "phase": "learn",
       "title": "How does MACD link back to one average?",
-      "body": "Kim sends Sollie back to the foundations. MACD rests on Mission 4's simpler idea: comparing price with a moving average. Today's real-data check uses that simple version. It shows a real 7-day average and the last close: is the close above or below it? Then the average yesterday and today: is it rising or falling? Same reading, one average instead of two.",
+      "body": "Kim sends you back to the foundations: MACD rests on Mission 4's idea of price against **one moving average**. Today's real-data check uses it: is the last close **above or below** its 7-day average? Is that average rising or falling?",
       "why": "the moving average is MACD's building block, so master it first.",
       "art": "rc.m8.card6"
     },
@@ -271,7 +280,7 @@
       "id": "recap",
       "phase": "conquer",
       "title": "Recap: what you now know",
-      "body": "- MACD line = fast average (12) minus slow average (26); below zero means fast is under slow.\n- The signal line averages the MACD line; the bars show the gap between them. It lags and flips in sideways markets.\n- Today's real-data check reviews Mission 4: the last close against its 7-day average.\nNext: Kim lines up two coins side by side and shows Sollie how to compare them fairly."
+      "body": "- MACD line = fast average (12) minus slow average (26); below zero means fast is under slow.\n- The signal line averages the MACD line; the bars show the gap between them. It lags and flips in sideways markets.\n- Today's real-data check reviews Mission 4: the last close against its 7-day average.\nNext: Kim lines up two coins side by side and shows you how to compare them fairly."
     },
     {
       "kind": "live",

@@ -9,9 +9,9 @@
       "id": "c1",
       "phase": "learn",
       "title": "What does this check cover?",
-      "body": "Sollie's last day in Ellie's studio. Before he heads to Bernie's lifeguard tower, Ellie sets one final test on everything from Crypto Basics:\n- Money: what money does, and what crypto is.\n- The network: how blocks link into a chain, and who runs it.\n- The big three: Bitcoin's 21 million cap, Ethereum's smart contracts, Solana's speed.\n- Coins, tokens, stablecoins and market cap.\nNo new lessons, just questions and real data.",
+      "body": "Your last day in Ellie's studio. She sets your **final test** on Crypto Basics, and Sollie cheers from the doorway:\n- Money: what it does, and what crypto is.\n- The network: blocks, chains, and who runs it.\n- The big three: Bitcoin's 21 million cap, Ethereum's smart contracts, Solana's speed.\n- Coins, tokens, stablecoins and market cap.\nNo new lessons, just questions and real data.",
       "why": "pass it and World 2 opens.",
-      "say": "Last day in my studio! Show me everything you've learned.",
+      "say": "Last day in my studio! I'm so proud of you. Show me everything you've learned.",
       "art": "cb.mastery.card1"
     },
     {

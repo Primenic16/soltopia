@@ -9,26 +9,44 @@
       "id": "c1",
       "phase": "learn",
       "title": "What is a trading plan?",
-      "body": "Yesterday Sollie learned why most traders lose. Today Paul asks him to write rules, the way a chess player writes an opening plan. A trading plan is your written set of rules, made while calm, to guide decisions made while excited or scared. A rule kept in your head bends easily: \"just this once\". A rule written down is harder to argue with. Bernie the lifeguard follows the flag rules even on calm days.",
+      "body": "Yesterday you saw why most traders lose. Today Paul asks you to write rules, like a chess opening plan. A **trading plan** is your written set of rules, made **while calm**, to guide decisions made while excited or scared.",
       "why": "the calm you writes rules for the excited you.",
       "say": "Write your rules while you're calm, like an opening plan.",
       "art": "rs.m10.card1"
     },
     {
       "kind": "card",
+      "id": "c8",
+      "phase": "learn",
+      "title": "Why write rules down?",
+      "body": "A rule kept in your head bends easily: \"just this once\". A rule **written down** is harder to argue with. Bernie the lifeguard follows his **flag rules** even on calm days.",
+      "why": "paper doesn't bend the way a mood does.",
+      "art": "rs.m10.card8"
+    },
+    {
+      "kind": "card",
       "id": "c2",
       "phase": "learn",
       "title": "What should your rules cover?",
-      "body": "Sollie asks what his rules should cover. A simple rule set covers four things:\n- Total: how much money in total you'll put at risk.\n- Risk per trade: as a share of that total.\n- Stop-loss: decided before you enter.\n- Daily loss limit: the point where you stop for the day, for example after two losses (example).\nThese are topics to cover, not numbers to copy.",
-      "why": "these four answer the questions that come up in a rush.",
+      "body": "A simple rule set covers:\n- Total: how much you'll put at risk in all.\n- Risk per trade: as a share of that total.\n- Stop-loss: decided before you enter.\n- Daily loss limit: when you stop for the day (example: after two losses).",
+      "why": "four topics cover the questions you'll face.",
       "art": "rs.m10.card2"
+    },
+    {
+      "kind": "card",
+      "id": "c9",
+      "phase": "learn",
+      "title": "Are these numbers to copy?",
+      "body": "No. These are **topics to cover**, not numbers to copy. Each rule answers a question that comes up in a rush, so your answers are **yours**, written while calm.",
+      "why": "these four answer the questions that come up in a rush.",
+      "art": "rs.m10.card9"
     },
     {
       "kind": "card",
       "id": "c3",
       "phase": "learn",
       "title": "What rules cover your feelings?",
-      "body": "Paul adds a section Sollie hadn't thought of: rules for your feelings. Examples:\n- No new trade on a day with a big loss.\n- No decision within ten minutes of seeing a big move.\n- Never act on tips from strangers online.\nTips are often hype, or a scam by someone who wants you to buy what they're selling.",
+      "body": "Paul adds rules for **your feelings**. Examples:\n- No new trade on a day with a big loss.\n- No decision within ten minutes of a big move.\n- Never act on **tips from strangers** online: often hype, or a scam.",
       "why": "feelings and tips cause many of the worst decisions.",
       "art": "rs.m10.card3"
     },
@@ -37,16 +55,25 @@
       "id": "c4",
       "phase": "learn",
       "title": "How do you review and change rules?",
-      "body": "Sollie asks whether rules stay fixed forever. Follow your rules every time, even when it's boring. Then review them with your journal. If a rule keeps failing, change it, but only while calm: never in the middle of a trade or right after a loss. A rule changed mid-trade is just a feeling holding a pen.",
-      "why": "rules only work if you change them slowly and calmly.",
+      "body": "You ask if rules stay fixed forever. Follow them **every time**, even when it's boring, then review them with your journal. If a rule keeps failing, change it **while calm**, never mid-trade or right after a loss.",
+      "why": "a rule you keep is one you can test.",
       "art": "rs.m10.card4"
+    },
+    {
+      "kind": "card",
+      "id": "c10",
+      "phase": "learn",
+      "title": "Why change rules slowly?",
+      "body": "A rule changed mid-trade is just **a feeling holding a pen**. Change rules slowly, with your **journal** open, and the plan keeps getting better instead of bending.",
+      "why": "rules only work if you change them slowly and calmly.",
+      "art": "rs.m10.card10"
     },
     {
       "kind": "card",
       "id": "c5",
       "phase": "learn",
       "title": "What makes a rule good?",
-      "body": "Paul reads Sollie's first draft and circles the vague lines. A good rule is specific: afterwards, you can tell whether you kept it.\n- Checkable: \"Risk at most 1% per idea\" (example), because you can do the maths.\n- Not checkable: \"Try to do well\" or \"trust my gut\". There's no way to tell if you broke it.\nIf you can't check it, it isn't really a rule.",
+      "body": "Paul circles the vague lines in your first draft. A good rule is **specific**: afterwards, you can tell whether you kept it.\n- Checkable: \"Risk at most 1% per idea\" (example).\n- Not checkable: \"Try to do well\" or \"trust my gut\".",
       "why": "a rule you can check is a rule you can keep.",
       "art": "rs.m10.card5"
     },
@@ -54,19 +81,37 @@
       "kind": "card",
       "id": "c7",
       "phase": "learn",
-      "title": "Example: Sollie's practice rules",
-      "body": "Sollie writes his first rule set, for paper trading only (example):\n- Total: only his pretend $1,000.\n- Risk per trade: at most 1% of it, which is $10.\n- Stop-loss: written down before each entry.\n- Daily loss limit: stop for the day after two losses.\n- Feelings: wait ten minutes after any big move.\nEvery line can be checked afterwards. These are Sollie's practice rules, not numbers to copy.",
+      "title": "Example: your practice rules",
+      "body": "Sollie helps you write a first rule set, for **paper trading** only (example):\n- Total: only your pretend $1,000.\n- Risk per trade: at most 1% of it, which is $10.\n- Stop-loss: written down before each entry.",
       "why": "a worked example shows what a specific, checkable rule set looks like.",
       "art": "rs.m10.card7"
+    },
+    {
+      "kind": "card",
+      "id": "c11",
+      "phase": "learn",
+      "title": "Example: rules for losses and feelings",
+      "body": "Two more lines finish your practice set (example):\n- Daily loss limit: stop for the day after two losses.\n- Feelings: wait ten minutes after any big move.\nEvery line is **checkable**. These are **practice rules**, not numbers to copy.",
+      "why": "practice rules are for learning, not for copying.",
+      "art": "rs.m10.card11"
     },
     {
       "kind": "card",
       "id": "c6",
       "phase": "learn",
       "title": "How does it all fit together?",
-      "body": "Paul looks back across the board at everything Sollie learned. Your trading plan pulls this whole world together:\n- money you could lose\n- risk per trade, stops and position sizing\n- spreading out and steady pacing like DCA\n- a pause when feelings rush\n- practice and a journal.\nThat's risk management. Rules don't promise a profit. They make your decisions consistent, so you can learn from them.",
-      "why": "consistent decisions are the only ones you can learn from.",
+      "body": "Your **trading plan** pulls this whole world together:\n- money you could lose\n- risk per trade, stops and position sizing\n- spreading out and steady pacing like DCA\n- a pause when feelings rush\n- practice and a journal.\nThat's **risk management**.",
+      "why": "every lesson in this world becomes a line of your plan.",
       "art": "rs.m10.card6"
+    },
+    {
+      "kind": "card",
+      "id": "c12",
+      "phase": "learn",
+      "title": "Do rules promise a profit?",
+      "body": "Paul looks back across the board at everything you've learned. **Rules don't promise a profit**. They make your decisions **consistent**, so you can learn from them. Sollie salutes: one world left.",
+      "why": "consistent decisions are the only ones you can learn from.",
+      "art": "rs.m10.card12"
     },
     {
       "kind": "order",
@@ -172,7 +217,7 @@
       "id": "recap",
       "phase": "practise",
       "title": "Recap: what you now know",
-      "body": "- Write rules while calm: total money, risk per idea, your exit, and when to stop for the day.\n- A good rule is specific and checkable; add rules for feelings and strangers' tips.\n- Follow them every time, review with your journal, and change them only while calm.\nNext: Paul's final test, the Risk and Strategy mastery challenge."
+      "body": "- Write rules while calm: total money, risk per idea, your exit, and when to stop for the day.\n- A good rule is specific and checkable; add rules for feelings and strangers' tips.\n- Follow them every time, review with your journal, and change them only while calm.\nNext: Paul sets your final test, the Risk and Strategy mastery challenge."
     }
   ]
 }

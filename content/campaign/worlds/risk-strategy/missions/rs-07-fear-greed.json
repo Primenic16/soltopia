@@ -9,26 +9,44 @@
       "id": "c1",
       "phase": "learn",
       "title": "What is FOMO?",
-      "body": "Yesterday Sollie learned to plan his exit. Today the whole island is chattering about one coin, and Sollie feels the pull. FOMO means fear of missing out. A price soars, everyone in the group chat talks about it, and you feel you must get in right now, without a plan. The urge is loudest after the price has already jumped. Rushing in late, just because others are excited, is FOMO deciding for you.",
-      "why": "the louder the excitement, the more it's worth slowing down.",
+      "body": "Yesterday you planned your exit. Today the whole island chatters about one coin, and you feel the pull. **FOMO** means **fear of missing out**: a price soars, everyone talks about it, and you feel you must get in now, without a plan.",
+      "why": "a rush with no plan isn't a decision.",
       "say": "The whole island is shouting about one coin. Let's tap the clock and pause.",
       "art": "rs.m7.card1"
+    },
+    {
+      "kind": "card",
+      "id": "c8",
+      "phase": "learn",
+      "title": "When is FOMO loudest?",
+      "body": "The urge is loudest **after** the price has already jumped. Rushing in **late**, just because others are excited, is FOMO deciding for you. Sollie hides his phone under a chess box.",
+      "why": "the louder the excitement, the more it's worth slowing down.",
+      "art": "rs.m7.card8"
     },
     {
       "kind": "card",
       "id": "c2",
       "phase": "learn",
       "title": "What is panic selling?",
-      "body": "A week later the same coin drops, and the chatter turns scared. When prices drop fast, fear shouts \"get out now!\" Panic selling means selling because of that feeling, not because your plan said so. If your written stop wasn't hit and nothing in your plan changed, the fear is the only thing deciding. A planned exit and a panicked one can sell at the same price; the difference is who decided.",
-      "why": "fear is loud, but it isn't a plan.",
+      "body": "A week later the same coin drops, and fear shouts \"get out now!\" **Panic selling** means selling because of that feeling, not because **your plan** said so.",
+      "why": "a plan decides exits; a feeling just rushes them.",
       "art": "rs.m7.card2"
+    },
+    {
+      "kind": "card",
+      "id": "c9",
+      "phase": "learn",
+      "title": "Example: a planned exit or a panic?",
+      "body": "Your written stop wasn't hit and nothing in your plan changed? Then **fear** is the only thing deciding. A planned exit and a panicked one can sell at the same price; the difference is **who decided**.",
+      "why": "fear is loud, but it isn't a plan.",
+      "art": "rs.m7.card9"
     },
     {
       "kind": "card",
       "id": "c3",
       "phase": "learn",
       "title": "What is revenge trading?",
-      "body": "Sollie admits a loss would make him want to win it back fast. That's revenge trading: a bigger, rushed trade after a loss. Picture a dominoes player who loses a game and angrily doubles the bet on the next one. The rushed trade usually breaks the plan, so one loss turns into several.",
+      "body": "You admit a loss would make you want to win it back fast. That's **revenge trading**: a **bigger, rushed** trade after a loss. Picture a dominoes player who loses and angrily **doubles the bet**. One loss turns into several.",
       "why": "a loss is a reason to pause, not to go bigger.",
       "art": "rs.m7.card3"
     },
@@ -37,16 +55,25 @@
       "id": "c7",
       "phase": "learn",
       "title": "What is FUD?",
-      "body": "Paul reads out a scary message from the chatter. FUD stands for fear, uncertainty and doubt. It's scary, vague talk that spreads fast, like \"this coin is finished!\" or \"that exchange is about to collapse!\" with no source (examples). Some FUD is honest worry; some is spread on purpose to make people sell in a panic. Either way, check the source before fear decides. FUD is the scary opposite of hype.",
-      "why": "scary words aren't facts until a source backs them up.",
+      "body": "Paul reads you a scary message from the chatter. **FUD** stands for **fear, uncertainty and doubt**: scary, vague talk that spreads fast, like \"this coin is finished!\" or \"that exchange is about to collapse!\" with no source (examples).",
+      "why": "scary talk spreads faster than facts.",
       "art": "rs.m7.card7"
+    },
+    {
+      "kind": "card",
+      "id": "c10",
+      "phase": "learn",
+      "title": "Why check the source?",
+      "body": "Some FUD is **honest worry**; some is spread **on purpose** to make people sell in a panic. Either way, check the **source** before fear decides. FUD is the scary opposite of hype.",
+      "why": "scary words aren't facts until a source backs them up.",
+      "art": "rs.m7.card10"
     },
     {
       "kind": "card",
       "id": "c4",
       "phase": "learn",
       "title": "How do you stop a feeling deciding for you?",
-      "body": "Paul taps his chess clock: he pauses before every move. The fix has four steps:\n- Write: write your plan while calm.\n- Notice: later, when you feel a rush of fear or greed, notice it.\n- Pause: wait. Walk, breathe, let it settle.\n- Check: check your written plan and do only what it says.\nThe pause lets the feeling pass so the plan decides.",
+      "body": "Paul taps his chess clock. Four steps:\n- Write: write your plan while calm.\n- Notice: when fear or greed rushes in, notice it.\n- Pause: wait. Walk, breathe, let it settle.\n- Check: do only what your written plan says.",
       "why": "the plan you wrote calm is smarter than the feeling you have now.",
       "art": "rs.m7.card4"
     },
@@ -55,7 +82,7 @@
       "id": "c5",
       "phase": "learn",
       "title": "Example: how numbers stir feelings",
-      "body": "Paul does the maths on the coin everyone is chattering about. Feelings often follow percent moves. A coin up 25% in a week (example) can trigger FOMO; one down 25% can trigger panic. Working it out calmly helps: % change = (new − old) ÷ old × 100. From $80 to $100 is $20 ÷ $80 × 100 = +25% (example). A number is just a number until a feeling grabs it.",
+      "body": "Feelings follow percent moves: up 25% in a week (example) can trigger **FOMO**; down 25% can trigger **panic**. Work it out calmly: % change = (new − old) ÷ old × 100. From $80 to $100 is $20 ÷ $80 × 100 = **+25%** (example).",
       "why": "doing the maths slowly gives the feeling time to pass.",
       "art": "rs.m7.card5"
     },
@@ -64,7 +91,7 @@
       "id": "c6",
       "phase": "learn",
       "title": "Example: what $100 became",
-      "body": "Then Paul turns moves into dollars, to show Sollie how they feel. $100 × (1 + %) gives the new value.\n- A week of −15% (example): $100 × (1 − 15%) = $85.\n- A week of +15%: $115.\nSeeing dollars can set off fear and greed even more than percent does, which is why the plan should be written before you look.",
+      "body": "Then Paul turns moves into dollars: **$100 × (1 + %)**.\n- A week of −15% (example): $100 × (1 − 15%) = $85.\n- A week of +15%: $115.\nDollars stir **fear and greed** even more than percent, so write the plan **before you look**.",
       "why": "you'll see real dollar swings next; notice how they feel.",
       "art": "rs.m7.card6"
     },
@@ -175,7 +202,7 @@
       "id": "recap",
       "phase": "conquer",
       "title": "Recap: what you now know",
-      "body": "- FOMO rushes in, panic selling rushes out, and revenge trading chases a loss.\n- The fix: write the plan, notice the rush, pause, then check the written plan.\n- % change = (new − old) ÷ old × 100, and $100 × (1 + %) shows what it became.\nNext: Paul shows Sollie a safe place to practise all this with pretend money."
+      "body": "- FOMO rushes in, panic selling rushes out, and revenge trading chases a loss.\n- The fix: write the plan, notice the rush, pause, then check the written plan.\n- % change = (new − old) ÷ old × 100, and $100 × (1 + %) shows what it became.\nNext: Paul shows you a safe place to practise all this with pretend money."
     },
     {
       "kind": "live",

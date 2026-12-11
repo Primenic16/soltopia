@@ -9,9 +9,9 @@
       "id": "c1",
       "phase": "learn",
       "title": "Why doesn't price show a coin's size?",
-      "body": "Yesterday Sollie learned coins, tokens and stablecoins. Today he spots a coin costing a fraction of a cent and laughs: \"That one's tiny!\" Ellie isn't so sure.\nA coin's price is what one coin costs. On its own it says nothing about how big the whole project is, because coins come in very different amounts. The price of a slice doesn't tell you how big the pizza is.",
-      "why": "a $0.01 coin can be bigger than a $100 coin, and beginners often get this wrong.",
-      "say": "Tiny price, tiny coin? Careful, Sollie. Size hides in the supply.",
+      "body": "Yesterday you learned coins and tokens. Today Sollie shows you a coin priced at a fraction of a cent. \"Tiny, right?\" he teases. A coin's **price** is what **one coin** costs. Coins come in very different amounts, so price alone can't show size.",
+      "why": "the price of a slice doesn't tell you how big the pizza is.",
+      "say": "Tiny price, tiny coin? Careful! Size hides in the supply.",
       "art": "cb.m9.card1"
     },
     {
@@ -19,16 +19,25 @@
       "id": "c2",
       "phase": "learn",
       "title": "What is circulating supply?",
-      "body": "First, Ellie says, count the coins. Circulating supply is how many coins exist and can be traded right now. It leaves out coins that are locked away or not created yet. Some coins have a few million in circulation; others have hundreds of billions. Example: a made-up coin has 10 billion coins created, but 4 billion are locked away for years. Its circulating supply is the 6 billion that can be traded.",
-      "why": "supply is the second half of the size sum. Without it, the price tells you very little.",
+      "body": "First, Ellie says, count the coins. **Circulating supply** is how many coins exist and can be traded right now. It leaves out coins **locked away** or not created yet. Some coins have a few million out; others have hundreds of billions.",
+      "why": "supply is the second half of the size sum.",
       "art": "cb.m9.card2"
+    },
+    {
+      "kind": "card",
+      "id": "c7",
+      "phase": "learn",
+      "title": "Example: locked coins",
+      "body": "A made-up coin has **10 billion** coins created, but 4 billion are locked away for years. Its circulating supply is the **6 billion** that can be traded. Sollie: \"Locked coins don't count until they're free.\"",
+      "why": "without supply, the price tells you very little.",
+      "art": "cb.m9.card7"
     },
     {
       "kind": "card",
       "id": "c3",
       "phase": "learn",
       "title": "What is max supply?",
-      "body": "Sollie asks if more coins can appear later. Max supply is the most coins that will ever exist, if there's a limit. Bitcoin's max is 21 million. Some coins have no max and keep adding new coins over time, like Ethereum and Solana. Example: a made-up coin with a max of 1 billion and 600 million out can only ever add 400 million more.",
+      "body": "**Max supply** is the most coins that will ever exist, if there's a limit. Bitcoin's is 21 million; Ethereum and Solana have **no max** and keep adding coins. Example: a made-up coin capped at 1 billion, with 600 million out, can add 400 million more.",
       "why": "when supply grows, each coin is a smaller share of the whole network.",
       "art": "cb.m9.card5"
     },
@@ -37,8 +46,8 @@
       "id": "c4",
       "phase": "learn",
       "title": "What is market cap?",
-      "body": "Now Ellie puts price and supply together. Market cap, short for market capitalisation, is the total value of all the coins in circulation: price × circulating supply. Example: a coin at $5 with 4 billion coins out has a $20 billion market cap. Sites like CoinGecko rank coins by it, biggest first.",
-      "why": "market cap shows the size of the whole network, not just the cost of one coin.",
+      "body": "Now Ellie puts price and supply together. **Market cap** (market capitalisation) is the total value of all coins in circulation: **price × circulating supply**. Example: a coin at $5 with 4 billion coins out has a $20 billion market cap. CoinGecko ranks coins by it.",
+      "why": "market cap shows the size of the whole network, not one coin's cost.",
       "art": "cb.m9.card3"
     },
     {
@@ -46,7 +55,7 @@
       "id": "c5",
       "phase": "learn",
       "title": "How to work out big numbers fast",
-      "body": "Sollie's head spins at all the zeros. Big numbers get easier with words. 1 billion is 1,000 million. So (examples):\n- $1 × 50 billion coins = $50 billion\n- $500 × 1 million coins = $500 million, half a billion\nTo rank coins, work out each market cap first, then compare.",
+      "body": "Sollie's trick for all those zeros: use words. **1 billion** is **1,000 million**. So (examples):\n- $1 × 50 billion coins = $50 billion\n- $500 × 1 million coins = $500 million, half a billion\nWork out each market cap first, then compare.",
       "why": "the questions and the real-data challenge ask you to rank coins this way.",
       "art": "cb.m9.card6"
     },
@@ -55,8 +64,8 @@
       "id": "c6",
       "phase": "learn",
       "title": "Example: a cheap coin can be the bigger one",
-      "body": "Back to Sollie's 'tiny' coin. Two coins (examples):\n- Coin A: $1 × 100 billion coins = $100 billion.\n- Coin B: $1,000 × 1 million coins = $1 billion.\nCoin A is 100 times bigger, even though each coin costs far less. To see how many times bigger, divide: $100 billion ÷ $1 billion = 100.",
-      "why": "compare market caps, not prices. A low price doesn't make a coin small, a bargain, or more likely to rise.",
+      "body": "Back to Sollie's 'tiny' coin. Two coins (examples):\n- Coin A: $1 × 100 billion coins = $100 billion.\n- Coin B: $1,000 × 1 million coins = $1 billion.\nCoin A is **100 times bigger**, though far cheaper: $100 billion ÷ $1 billion = 100.",
+      "why": "a low price doesn't make a coin small, a bargain, or more likely to rise.",
       "art": "cb.m9.card4"
     },
     {
@@ -168,7 +177,7 @@
       "id": "recap",
       "phase": "conquer",
       "title": "Recap: what you now know",
-      "body": "- Price is one coin. Circulating supply is how many are out; max supply is the limit, if there is one.\n- Market cap = price × circulating supply.\n- Compare market caps, not prices: cheap isn't small.\nNext: a too-good-to-be-true message arrives, and Ellie helps Sollie bust the big crypto myths."
+      "body": "- Price is one coin. Circulating supply is how many are out; max supply is the limit, if there is one.\n- Market cap = price × circulating supply.\n- Compare market caps, not prices: cheap isn't small.\nNext: a too-good-to-be-true message arrives, and Ellie helps you bust the big crypto myths."
     },
     {
       "kind": "live",

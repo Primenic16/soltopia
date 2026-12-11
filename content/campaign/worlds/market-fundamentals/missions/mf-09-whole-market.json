@@ -9,17 +9,26 @@
       "id": "c1",
       "phase": "learn",
       "title": "What is total market cap?",
-      "body": "Yesterday Sollie saw why thin markets jump; today Ali takes him up the hill to look at the whole harbour market. Total market cap adds up the market cap of every coin. It's the size of the whole crypto market in dollars. If it grows, crypto as a whole is worth more than before; if it shrinks, it's worth less. Like adding up the value of every stall, not just Ali's.",
+      "body": "Yesterday you saw why thin markets jump. Today Ali leaves Sollie minding the stall and walks you up the hill. **Total market cap** adds up the market cap of every coin: the size of the whole crypto market in dollars.",
       "why": "it shows the big picture before you look at one coin.",
       "say": "Come up the hill. From here you can see the whole market.",
       "art": "mf.m9.card1"
     },
     {
       "kind": "card",
+      "id": "c8",
+      "phase": "learn",
+      "title": "What does a growing total mean?",
+      "body": "If the total grows, crypto as a whole is worth **more** than before; if it shrinks, it's worth **less**. Like adding up the value of every stall in the harbour, not just Ali's.",
+      "why": "one number tells you if the whole market grew.",
+      "art": "mf.m9.card8"
+    },
+    {
+      "kind": "card",
       "id": "c2",
       "phase": "learn",
       "title": "What is Bitcoin dominance?",
-      "body": "From the hill, Sollie sees one stall far bigger than the rest: Bitcoin's. Bitcoin dominance is Bitcoin's share of the total market cap, in %. If the market is worth 1,000 billion and Bitcoin 600 billion (examples), dominance is 600 ÷ 1,000 × 100 = 60%. Over 50% means Bitcoin alone is worth more than all the other coins put together.",
+      "body": "From the hill, one stall stands out: Bitcoin's. **Bitcoin dominance** is Bitcoin's share of the total market cap, in %. Market 1,000 billion, Bitcoin 600 billion (examples): 600 ÷ 1,000 × 100 = **60%**. Over 50% means Bitcoin outweighs all other coins together.",
       "why": "dominance shows how much of the market rests on one coin.",
       "art": "mf.m9.card2"
     },
@@ -28,7 +37,7 @@
       "id": "c7",
       "phase": "learn",
       "title": "What is an altcoin?",
-      "body": "Sollie asks what to call all the other stalls. An altcoin, short for alternative coin, is any cryptocurrency other than Bitcoin. Ethereum, Solana and stablecoins all count as altcoins. The word came about because Bitcoin was first and every later coin was an alternative to it. When people talk about 'altcoins rising', they mean coins other than Bitcoin, taken together.",
+      "body": "An **altcoin**, short for alternative coin, is any cryptocurrency other than Bitcoin. Ethereum, Solana and stablecoins all count. Bitcoin came first; every later coin was an **alternative** to it. 'Altcoins rising' means the other coins, taken together.",
       "why": "dominance is a tug of war between Bitcoin and the altcoins.",
       "art": "mf.m9.card7"
     },
@@ -37,16 +46,25 @@
       "id": "c3",
       "phase": "learn",
       "title": "What does rising or falling dominance mean?",
-      "body": "Ali checks whether the big stall's share is growing or shrinking.\n- Rising dominance: Bitcoin grew faster, or fell less, than the altcoins.\n- Falling dominance: altcoins gained share.\nIt compares; it doesn't judge. Dominance can even rise while every coin falls, if Bitcoin falls least. Like Ali's share of the fish trade rising because other stalls sold even less.",
+      "body": "Ali checks whether the big stall's share grows or shrinks.\n- Rising dominance: Bitcoin grew faster, or fell less, than the altcoins.\n- Falling dominance: altcoins gained share.\nIt **compares**; it doesn't judge.",
       "why": "it tells you where money moved inside crypto.",
       "art": "mf.m9.card3"
+    },
+    {
+      "kind": "card",
+      "id": "c9",
+      "phase": "learn",
+      "title": "Can dominance rise when everything falls?",
+      "body": "Yes. Dominance can **rise while every coin falls**, if Bitcoin falls least. Like Ali's share of the fish trade rising because the other stalls sold even less than he did.",
+      "why": "dominance is a share, not a score.",
+      "art": "mf.m9.card9"
     },
     {
       "kind": "card",
       "id": "c4",
       "phase": "learn",
       "title": "Do coins move with the whole market?",
-      "body": "Sollie sees SOL fell 3% and worries. Many coins move with the whole market, and the total market cap has a 24h change too.\n- Whole market fell 3%, SOL fell 3% (examples): SOL simply moved with the tide.\n- Market rose while SOL fell 10%: something specific may be going on with SOL.",
+      "body": "SOL fell 3% and you start to worry. Many coins move with the **whole market**, and the total market cap has a 24h change too.\n- Market −3%, SOL −3% (examples): SOL moved with the **tide**.\n- Market up, SOL −10%: something specific may be going on.",
       "why": "checking the whole market first stops you over-reading one coin.",
       "art": "mf.m9.card4"
     },
@@ -55,7 +73,7 @@
       "id": "c5",
       "phase": "learn",
       "title": "How to read the market donut",
-      "body": "Ali draws the market on his slate as a donut: one ring cut into slices. The live challenge shows it the same way.\n- Bitcoin's slice: its dominance.\n- Ethereum: often has the next one.\n- Thousands of other coins: share the rest.\nAdd up the slices and you get the total market cap. A slice bigger than half the ring is more than 50%.",
+      "body": "Ali draws the market on his slate as a **donut**: one ring cut into slices.\n- Bitcoin's slice: its dominance.\n- Ethereum: often the next one.\n- Thousands of others: share the rest.\nAll slices = the **total market cap**. Over half the ring = over 50%.",
       "why": "it's how you'll read the real numbers in a moment.",
       "art": "mf.m9.card5"
     },
@@ -64,7 +82,7 @@
       "id": "c6",
       "phase": "learn",
       "title": "How much do the biggest coins hold?",
-      "body": "Sollie counts the stalls and loses track. CoinGecko tracks thousands of cryptocurrencies, yet a handful of big ones make up most of the total value. Bitcoin and Ethereum together usually hold well over half of it. Most small coins are slices so thin you can barely see them on the donut.",
+      "body": "Sollie jokes he'd need all week to count the stalls. CoinGecko tracks **thousands** of cryptocurrencies, yet a handful of big ones make up most of the value. Bitcoin and Ethereum together usually hold **well over half**. Most small coins are hairline slices.",
       "why": "a few giants move the whole market's numbers.",
       "art": "mf.m9.card6"
     },
@@ -153,7 +171,7 @@
       "kind": "choice",
       "id": "q5",
       "phase": "practise",
-      "prompt": "Sollie reads that Bitcoin dominance rose from 52% to 55% this month (examples). What does that tell him?",
+      "prompt": "You read that Bitcoin dominance rose from 52% to 55% this month (examples). What does that tell you?",
       "choices": [
         {
           "id": "share",
@@ -176,7 +194,7 @@
       "id": "recap",
       "phase": "conquer",
       "title": "Recap: what you now know",
-      "body": "- Total market cap = every coin's market cap added up.\n- Bitcoin dominance = Bitcoin's share in %; rising means it did better than the rest.\n- Many coins move with the market's 24h change, so check it before judging one coin.\nNext: Ali opens one coin's page, and Sollie reads it from top to bottom."
+      "body": "- Total market cap = every coin's market cap added up.\n- Bitcoin dominance = Bitcoin's share in %; rising means it did better than the rest.\n- Many coins move with the market's 24h change, so check it before judging one coin.\nNext: Ali opens one coin's page, and you read it from top to bottom."
     },
     {
       "kind": "live",

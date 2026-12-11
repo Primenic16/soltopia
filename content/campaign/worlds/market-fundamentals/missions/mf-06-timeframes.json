@@ -9,18 +9,27 @@
       "id": "c1",
       "phase": "learn",
       "title": "What is a timeframe?",
-      "body": "Yesterday Sollie measured swings; today he and Ali look at SOL up close, then from far away. A candle can cover 30 minutes, 4 hours, a day or a week. That length is the timeframe. It's like Ali's sea charts: zoom in and you see every rock; zoom out and you see the whole coastline. Same sea, different detail. Same coin, different candles.",
+      "body": "Yesterday you measured swings. Today Ali shows you SOL up close, then from far away. A candle can cover 30 minutes, 4 hours, a day or a week. That length is the **timeframe**.",
       "why": "every chart reading starts with knowing the zoom.",
-      "say": "Same sea, different maps. Up close it looks rough, from far away calm.",
+      "say": "Let me show you the same sea on two maps. Up close it looks rough, from far away calm.",
       "art": "mf.m6.card1"
+    },
+    {
+      "kind": "card",
+      "id": "c7",
+      "phase": "learn",
+      "title": "How is a timeframe like a sea chart?",
+      "body": "Ali unrolls his sea charts. Zoom in and you see **every rock**; zoom out and you see the whole **coastline**. Same sea, different detail. Same coin, different candles.",
+      "why": "the zoom changes the detail, not the coin.",
+      "art": "mf.m6.card7"
     },
     {
       "kind": "card",
       "id": "c2",
       "phase": "learn",
       "title": "How do small candles build a daily candle?",
-      "body": "Sollie asks how small candles turn into big ones. A day has 24 hours, so six 4-hour candles make one daily candle.\n- Daily open: the first candle's open.\n- Daily close: the last candle's close.\n- Daily high: the highest high of the six.\n- Daily low: the lowest low.\nNothing is lost: it's the same trading, summed up.",
-      "why": "this is how the real daily charts in this world are built.",
+      "body": "A day has 24 hours, so six 4-hour candles make **one daily candle**:\n- Daily open: the first candle's open.\n- Daily close: the last candle's close.\n- Daily high: the highest high of the six.\n- Daily low: the lowest low.",
+      "why": "nothing is lost: the real daily charts here are built this way.",
       "art": "mf.m6.card2",
       "demo": {
         "illustration": true,
@@ -69,16 +78,25 @@
       "id": "c3",
       "phase": "learn",
       "title": "What is noise on a chart?",
-      "body": "Up close, Sollie sees SOL wiggle all over the place. Short timeframes show every little wiggle: one big order, a quick rush of selling, a calm hour. Traders call these small, mostly meaningless wiggles noise. Longer timeframes smooth the noise out and show the main direction. From noisiest to smoothest: 30 minutes, 4 hours, 1 day, 1 week. In Ali's boat you feel every wave; from the harbour wall you watch the tide come in.",
+      "body": "Up close, SOL wiggles all over the place. Short timeframes show every little wiggle: one big order, a quick rush of selling, a calm hour. Traders call these small, mostly meaningless wiggles **noise**.",
       "why": "noise on short charts can hide the bigger picture.",
       "art": "mf.m6.card3"
+    },
+    {
+      "kind": "card",
+      "id": "c8",
+      "phase": "learn",
+      "title": "Which timeframes are smoothest?",
+      "body": "Longer timeframes **smooth** the noise out and show the main direction. Noisiest to smoothest: 30 minutes, 4 hours, 1 day, 1 week. In Ali's boat you feel every wave; from the harbour wall you watch the **tide**.",
+      "why": "the longer the candle, the calmer the chart.",
+      "art": "mf.m6.card8"
     },
     {
       "kind": "card",
       "id": "c4",
       "phase": "learn",
       "title": "Why check two timeframes?",
-      "body": "Sollie says SOL is falling; Ali, reading the daily chart, says it's rising. A coin can fall on the 4-hour chart yet trend up on the daily. Both readings can be true at once. So check two timeframes and say which one you mean. If you say SOL is rising and a friend says it's falling, you may simply be looking at different zooms.",
+      "body": "You say SOL is falling; Ali, reading the daily chart, says it's rising. A coin can fall on the 4-hour chart yet trend up on the **daily**. Both can be true at once. So check **two timeframes** and say which one you mean.",
       "why": "naming your timeframe avoids arguments that aren't real.",
       "art": "mf.m6.card4"
     },
@@ -87,8 +105,8 @@
       "id": "c5",
       "phase": "learn",
       "title": "Example: building a daily candle",
-      "body": "Ali builds one daily candle in front of Sollie. Six 4-hour candles: the first opens at 50. Their highs are 52, 55, 54, 58, 56 and 53, and the last one closes at 54 (examples). The daily candle opens at 50, closes at 54, and its high is the biggest of those highs: 58. Find the daily low the same way: the smallest of the six lows.",
-      "why": "doing it once makes the real daily chart easy to trust.",
+      "body": "Ali builds one daily candle in front of you. Six 4-hour candles: the first opens at 50; their highs are 52, 55, 54, 58, 56 and 53; the last closes at 54 (examples). Daily: open **50**, close **54**, high **58**.",
+      "why": "the daily low works the same way: the smallest of the six lows.",
       "art": "mf.m6.card5"
     },
     {
@@ -96,9 +114,18 @@
       "id": "c6",
       "phase": "learn",
       "title": "How does the trend rule work on the daily chart?",
-      "body": "Now Sollie calls the daily trend himself. The game's trend rule from Trends works on any timeframe. On the daily chart, compare the first candle's open with the last candle's close.\n- Uptrend: 5% or more higher with the line rising.\n- Downtrend: 5% or more lower with it falling.\n- Sideways: within 2%.\nA messy 4-hour chart can hide a clear daily trend.",
-      "why": "the live challenge asks you to call the daily trend with this rule.",
+      "body": "Now you call the daily trend yourself, with Sollie peering over your shoulder. The game's **trend rule** from Trends works on any timeframe. On the daily chart, compare the first candle's open with the last candle's close.",
+      "why": "one rule, any timeframe.",
       "art": "mf.m6.card6"
+    },
+    {
+      "kind": "card",
+      "id": "c9",
+      "phase": "learn",
+      "title": "How to call the daily trend",
+      "body": "- Uptrend: 5% or more higher with the line rising.\n- Downtrend: 5% or more lower with the line falling.\n- Sideways: within 2% of the start.\nA messy **4-hour** chart can hide a clear **daily** trend.",
+      "why": "the live challenge asks you to call the daily trend with this rule.",
+      "art": "mf.m6.card9"
     },
     {
       "kind": "fill",
@@ -222,7 +249,7 @@
       "kind": "choice",
       "id": "q5",
       "phase": "practise",
-      "prompt": "Sollie sees a sharp drop on SOL's 30-minute chart. On the daily chart, SOL has made higher highs and higher lows for weeks. What's the fairest reading?",
+      "prompt": "You see a sharp drop on SOL's 30-minute chart. On the daily chart, SOL has made higher highs and higher lows for weeks. What's the fairest reading?",
       "choices": [
         {
           "id": "dip",
@@ -245,7 +272,7 @@
       "id": "recap",
       "phase": "conquer",
       "title": "Recap: what you now know",
-      "body": "- The timeframe is how long each candle covers.\n- Six 4-hour candles make a day: first open, highest high, lowest low, last close.\n- Short timeframes are noisy; check two and name the one you read.\nNext: Ali values his whole catch, not one fish, and Sollie meets market cap in action."
+      "body": "- The timeframe is how long each candle covers.\n- Six 4-hour candles make a day: first open, highest high, lowest low, last close.\n- Short timeframes are noisy; check two and name the one you read.\nNext: Ali values his whole catch, not one fish, and shows you market cap in action."
     },
     {
       "kind": "live",

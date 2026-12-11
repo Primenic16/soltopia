@@ -9,17 +9,26 @@
       "id": "c1",
       "phase": "learn",
       "title": "What is RSI?",
-      "body": "Yesterday Sollie read single candles. Today Kim holds up a gauge: \"How hard has price been pushing?\" RSI stands for Relative Strength Index. It compares the size of recent gains with the size of recent losses, usually over the last 14 candles. That stretch is called the lookback period, and each candle in it is one period. The result is a score from 0 to 100. It measures momentum: how strongly price has been moving one way lately.",
+      "body": "Yesterday you read single candles. Today Kim holds up a gauge: \"How hard has price been pushing?\" **RSI**, the Relative Strength Index, compares the size of recent **gains** with recent **losses**. The result is a score from 0 to 100.",
       "why": "RSI turns a stretch of chart into one number about recent momentum.",
       "say": "This gauge shows how hard price has been pushing. It shows the past, not the future.",
       "art": "rc.m6.card1"
     },
     {
       "kind": "card",
+      "id": "c8",
+      "phase": "learn",
+      "title": "What is the lookback period?",
+      "body": "RSI usually looks at the last **14 candles**. That stretch is the **lookback period**, and each candle in it is one period. RSI measures **momentum**: how strongly price has been moving one way lately.",
+      "why": "momentum describes recent pushing, not the next move.",
+      "art": "rc.m6.card8"
+    },
+    {
+      "kind": "card",
       "id": "c2",
       "phase": "learn",
       "title": "What do overbought and oversold mean?",
-      "body": "Kim shows Sollie the marks on her gauge.\n- Above 70: RSI is often called overbought; recent gains were much bigger than recent losses.\n- Below 30: it's called oversold; recent losses were much bigger.\n- Around 50: gains and losses were about even.\nThese are labels for what already happened. They are not instructions to sell or buy, whatever a video might say.",
+      "body": "Kim shows you the marks on her gauge.\n- Above 70: often called **overbought**; recent gains were much bigger than losses.\n- Below 30: **oversold**; recent losses were much bigger.\n- Around 50: about even.\nThey're labels for the past, not instructions.",
       "why": "the words sound like advice, but they only describe the past.",
       "art": "rc.m6.card2"
     },
@@ -28,7 +37,7 @@
       "id": "c3",
       "phase": "learn",
       "title": "Can RSI stay overbought for long?",
-      "body": "\"So at 75 it must come down?\" Sollie asks. No. In a strong trend, RSI can stay above 70, or below 30, for days or even weeks. A coin climbing steadily keeps posting gains, so its RSI keeps reading high. Waiting for 'overbought' to end can mean waiting a long time. Like a hot spell on the island: one hot day doesn't mean tomorrow must be cool.",
+      "body": "\"So at 75 it must come down?\" you ask. No. In a **strong trend**, RSI can stay above 70, or below 30, for days or even **weeks**. A coin climbing steadily keeps posting gains, so its RSI keeps reading high.",
       "why": "an extreme reading can last much longer than people expect.",
       "art": "rc.m6.card3"
     },
@@ -37,7 +46,7 @@
       "id": "c4",
       "phase": "learn",
       "title": "Why never use RSI alone?",
-      "body": "Kim never builds on one measurement, and RSI is no different. RSI uses only past prices. It measures how strongly price moved, not what happens next. It knows no news, nothing about who is buying, and nothing about tomorrow. That's why careful chart readers never act on RSI alone. They check it against the trend, the levels and other clues, and still treat the result as a description.",
+      "body": "Kim never builds on one measurement. RSI uses only **past prices**: it knows no news, nothing about who is buying, and nothing about tomorrow. Careful readers check it against the **trend** and levels, and **never act on RSI alone**.",
       "why": "one indicator is never a reason to act.",
       "art": "rc.m6.card4"
     },
@@ -46,7 +55,7 @@
       "id": "c5",
       "phase": "learn",
       "title": "How do you estimate RSI?",
-      "body": "\"Can I guess RSI by eye?\" asks Sollie. Roughly, yes: you don't need the full formula to get a feel for it. Picture 14 days (example):\n- 12 up days and 2 small down days: gains far outweigh losses, so RSI reads high, over 70.\n- Seven up days and seven down days of similar size: around 50.\n- Mostly big down days: low, under 30.",
+      "body": "\"Can I guess RSI by eye?\" you ask. Roughly, yes. Picture 14 days (example):\n- 12 up days, 2 small down days: RSI reads **high**, over 70.\n- Seven up, seven down, of similar size: around **50**.\n- Mostly big down days: **low**, under 30.",
       "why": "a rough estimate is enough to read RSI sensibly.",
       "art": "rc.m6.card5"
     },
@@ -55,17 +64,26 @@
       "id": "c7",
       "phase": "learn",
       "title": "How is RSI worked out?",
-      "body": "Kim shows him the full recipe anyway.\n- First: find the average gain and the average loss over the lookback period.\n- Then: divide the average gain by the average loss. That's the relative strength, RS.\n- Last: RSI = 100 − 100 ÷ (1 + RS).\nExample: average gain $2, average loss $1. RS = 2, so RSI = 100 − 100 ÷ 3 ≈ 67. Equal gains and losses give RS = 1 and RSI = 50.",
-      "why": "the formula shows RSI is just past gains measured against past losses.",
+      "body": "Kim shows you the full recipe anyway.\n- First: find the **average gain** and **average loss** over the lookback period.\n- Then: divide gain by loss. That's the relative strength, **RS**.\n- Last: RSI = 100 − 100 ÷ (1 + RS).",
+      "why": "three steps turn past gains and losses into one score.",
       "art": "rc.m6.card7"
+    },
+    {
+      "kind": "card",
+      "id": "c9",
+      "phase": "learn",
+      "title": "Example: working out RSI",
+      "body": "Average gain $2, average loss $1 (example). RS = 2, so RSI = 100 − 100 ÷ 3 ≈ **67**. Equal gains and losses give RS = 1 and RSI = **50**.",
+      "why": "the formula shows RSI is just past gains measured against past losses.",
+      "art": "rc.m6.card9"
     },
     {
       "kind": "card",
       "id": "c6",
       "phase": "learn",
       "title": "How are RSI and the trend linked?",
-      "body": "Sollie notices RSI looks a lot like Mission 3's trends. He's right: RSI and trend are linked.\n- Steady uptrend: piles up gains, so RSI tends to read high.\n- Steady downtrend: piles up losses, so RSI tends to read low.\n- Sideways chart: balanced gains and losses, so it tends to sit near 50.\nToday's real-data check reviews Mission 3's trend rule: 5% or more up or down is a trend.",
-      "why": "the direction of past moves and RSI tell the same story from two angles.",
+      "body": "You notice RSI looks a lot like Mission 3's trends. You're right: they're **linked**.\n- Steady uptrend: piles up gains, so RSI tends to read high.\n- Steady downtrend: piles up losses, so it reads low.\n- Sideways: balanced, near 50.",
+      "why": "today's real-data check reviews Mission 3's trend rule.",
       "art": "rc.m6.card6"
     },
     {
@@ -219,7 +237,7 @@
       "id": "recap",
       "phase": "conquer",
       "title": "Recap: what you now know",
-      "body": "- RSI scores recent gains against losses from 0 to 100, usually over 14 periods.\n- Above 70 'overbought', below 30 'oversold': labels for the past, and they can last in strong trends.\n- Today's real-data check reviews the trend rule: 5% or more up or down, with the line heading that way, is a trend; within 2% is sideways.\nNext: Kim wraps bands around an average to measure how wildly price swings."
+      "body": "- RSI scores recent gains against losses from 0 to 100, usually over 14 periods.\n- Above 70 'overbought', below 30 'oversold': labels for the past, and they can last in strong trends.\n- Today's real-data check reviews the trend rule: 5% or more up or down, with the line heading that way, is a trend; within 2% is sideways.\nNext: Kim shows you bands around an average that measure how wildly price swings."
     },
     {
       "kind": "live",

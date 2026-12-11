@@ -9,9 +9,9 @@
       "id": "m3-c1",
       "phase": "learn",
       "title": "What is an uptrend?",
-      "body": "Yesterday Sollie read single candles; today Ali shows him a month of them, and Sollie asks: are prices going up? An uptrend is a staircase going up. Price makes:\n- Higher highs: each peak tops the last one.\n- Higher lows: each dip stops above the last dip.\nIt still wobbles, with red candles on the way. What matters is that the peaks and the dips keep stepping higher, like steps up the harbour path.",
+      "body": "Yesterday you read single candles. Today Ali, still sorting his catch, shows you a month of them. An **uptrend** is a staircase going up. Price makes:\n- Higher highs: each peak tops the last one.\n- Higher lows: each dip stops above the last dip.",
       "why": "naming the trend is the first thing to read on any chart.",
-      "say": "A month of candles tells a story. Up, down or sideways?",
+      "say": "A month of candles tells a story. Up, down or sideways? You tell me.",
       "art": "mf.m3.card1",
       "demo": {
         "illustration": true,
@@ -57,10 +57,19 @@
     },
     {
       "kind": "card",
+      "id": "m3-c8",
+      "phase": "learn",
+      "title": "Does an uptrend wobble?",
+      "body": "An uptrend still **wobbles**, with red candles on the way. What matters is that the peaks and the dips keep **stepping higher**, like the steps up the harbour path. Sollie, puffing up those steps, agrees.",
+      "why": "one red candle doesn't end an uptrend.",
+      "art": "mf.m3.card8"
+    },
+    {
+      "kind": "card",
       "id": "m3-c2",
       "phase": "learn",
       "title": "What is a downtrend?",
-      "body": "Ali flips to a chart that slides the other way. A downtrend is the staircase going down. Price makes:\n- Lower highs: each bounce stops below the last peak.\n- Lower lows: each dip goes deeper than the last.\nGreen candles still appear, but every bounce fades before it reaches the last high. Picture Ali's fish prices sliding all week: small rebounds, yet each new low is lower.",
+      "body": "Ali flips to a chart sliding the other way. A **downtrend** is the staircase going down:\n- Lower highs: each bounce stops below the last peak.\n- Lower lows: each dip goes deeper than the last.\nGreen candles still appear, but every **bounce fades**.",
       "why": "lower highs and lower lows show sellers have had the upper hand.",
       "art": "mf.m3.card2",
       "demo": {
@@ -110,8 +119,8 @@
       "id": "m3-c3",
       "phase": "learn",
       "title": "What is a sideways market?",
-      "body": "'And this one goes nowhere,' says Sollie. Sometimes price bounces between:\n- A floor: a level it keeps stopping at on the way down.\n- A ceiling: a level it keeps stopping at on the way up.\nTraders call this a sideways market, a range, or consolidation. Neither buyers nor sellers win for long, like a moored boat drifting between the same two posts. No trend is a real answer too.",
-      "why": "calling sideways stops you seeing trends that aren't there.",
+      "body": "'This one goes nowhere,' Sollie jokes. Sometimes price bounces between:\n- A floor: a level it keeps stopping at on the way down.\n- A ceiling: a level it keeps stopping at on the way up.\nThat's a **sideways market**.",
+      "why": "floors and ceilings show where price keeps turning.",
       "art": "mf.m3.card3",
       "demo": {
         "illustration": true,
@@ -157,19 +166,37 @@
     },
     {
       "kind": "card",
+      "id": "m3-c9",
+      "phase": "learn",
+      "title": "What is consolidation?",
+      "body": "Traders also call a sideways market a **range** or **consolidation**. Neither buyers nor sellers win for long, like a moored boat drifting between the same two posts. **No trend** is a real answer too.",
+      "why": "calling sideways stops you seeing trends that aren't there.",
+      "art": "mf.m3.card9"
+    },
+    {
+      "kind": "card",
       "id": "m3-c4",
       "phase": "learn",
       "title": "What is a timeframe?",
-      "body": "Sollie spots a two-hour dip inside a rising month and frowns. A timeframe is how long each candle on a chart covers, like 30 minutes or one day. A trend belongs to a timeframe. A coin can climb on the daily chart yet drop on the 30-minute chart for a couple of hours. A short dip doesn't break a longer trend. So say which chart you mean: 'uptrend on the daily'. This mission's real chart uses daily candles.",
-      "why": "two people can read the same coin differently if they use different zooms.",
+      "body": "You spot a two-hour dip inside a rising month. A **timeframe** is how long each candle on a chart covers, like 30 minutes or one day. Every **trend** belongs to a timeframe.",
+      "why": "every trend reading needs its timeframe.",
       "art": "mf.m3.card4"
+    },
+    {
+      "kind": "card",
+      "id": "m3-c10",
+      "phase": "learn",
+      "title": "Does a short dip break a trend?",
+      "body": "A coin can climb on the daily chart yet drop on the 30-minute chart for a couple of hours. A **short dip** doesn't break a longer trend. So name your chart: '**uptrend on the daily**'. This mission's real chart uses daily candles.",
+      "why": "two people can read the same coin differently if they use different zooms.",
+      "art": "mf.m3.card10"
     },
     {
       "kind": "card",
       "id": "m3-c5",
       "phase": "learn",
       "title": "What is the game's trend rule?",
-      "body": "Real charts are messy, so Ali gives Sollie Soltopia's simple rule. Compare the first candle's open with the last candle's close.\n- Uptrend: ended 5% or more higher, with the line heading up.\n- Downtrend: ended 5% or more lower, with the line heading down.\n- Sideways: ended within 2% of the start.\nAnything in between, the game doesn't ask.",
+      "body": "Real charts are messy, so Ali gives you Soltopia's simple rule: compare the **first open** with the **last close**.\n- Uptrend: 5% or more higher, line heading up.\n- Downtrend: 5% or more lower, line heading down.\n- Sideways: within 2%.\nAnything between, the game doesn't ask.",
       "why": "it's exactly how the real-data question is scored.",
       "art": "mf.m3.card5"
     },
@@ -178,16 +205,25 @@
       "id": "m3-c6",
       "phase": "learn",
       "title": "Example: using the trend rule",
-      "body": "Sollie tries the rule on three practice charts. Start at 100 and each point is 1%.\n- Opens at 100, last closes at 108 (example): 8% higher, line rising, so an uptrend.\n- Opens at 100, closes at 101: only 1% away, so sideways.\n- Opens at 100, closes at 93: 7% lower and heading down, so a downtrend.\nThe highs and lows usually tell the same story.",
+      "body": "You try the rule on three practice charts. Start at 100, so each point is **1%**.\n- Opens at 100, last closes at 108 (example): 8% higher, line rising, so an **uptrend**.",
       "why": "practising the maths makes the real chart quick to read.",
       "art": "mf.m3.card6"
+    },
+    {
+      "kind": "card",
+      "id": "m3-c11",
+      "phase": "learn",
+      "title": "Example: sideways and down",
+      "body": "- Opens at 100, closes at 101: only 1% away, so **sideways**.\n- Opens at 100, closes at 93: 7% lower and heading down, so a **downtrend**.\nThe highs and lows usually tell the same story.",
+      "why": "the rule and the staircase usually agree.",
+      "art": "mf.m3.card11"
     },
     {
       "kind": "card",
       "id": "m3-c7",
       "phase": "learn",
       "title": "Do trends predict the future?",
-      "body": "'So the uptrend will keep going?' Sollie asks. A trend tells you where price has been, not where it must go. Uptrends end, downtrends turn around, and sideways ranges break. Reading a trend is like Ali reading last season's catch log: great for understanding what happened, but no guarantee of next season's fish.",
+      "body": "'So the uptrend will keep going?' you ask. A trend shows where price **has been**, not where it must go. Uptrends end, downtrends turn, sideways ranges break. Like Ali's catch log: great for understanding last season, **no guarantee** of the next.",
       "why": "it stops you treating a chart as a promise.",
       "art": "mf.m3.card7"
     },
@@ -313,7 +349,7 @@
       "kind": "choice",
       "id": "m3-q5",
       "phase": "practise",
-      "prompt": "Sollie's 30-day chart opened at 100 and last closed at 101 (example), bouncing between a floor and a ceiling. His friend calls it an uptrend because the last candle is green. What does the game's rule say?",
+      "prompt": "Your 30-day chart opened at 100 and last closed at 101 (example), bouncing between a floor and a ceiling. A friend calls it an uptrend because the last candle is green. What does the game's rule say?",
       "choices": [
         {
           "id": "sideways",
@@ -336,7 +372,7 @@
       "id": "recap",
       "phase": "conquer",
       "title": "Recap: what you now know",
-      "body": "- Uptrend: higher highs and higher lows; downtrend: lower highs and lower lows.\n- Sideways: price stuck between a floor and a ceiling.\n- The game's rule: 5% or more with the line heading that way = trend; within 2% = sideways.\nNext: Ali shows Sollie why a busy harbour tells a different story from a quiet one."
+      "body": "- Uptrend: higher highs and higher lows; downtrend: lower highs and lower lows.\n- Sideways: price stuck between a floor and a ceiling.\n- The game's rule: 5% or more with the line heading that way = trend; within 2% = sideways.\nNext: Ali shows you why a busy harbour tells a different story from a quiet one."
     },
     {
       "kind": "live",

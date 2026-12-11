@@ -9,17 +9,26 @@
       "id": "c1",
       "phase": "learn",
       "title": "What is profit?",
-      "body": "Yesterday Sollie read a whole coin page; today Ali sells his old fishing net, and Sollie asks how much he made. Ali bought it for $30 and sells it for $42 (examples): $12 profit. A shop buying a dress for $40 and selling it for $60 makes $20. Crypto works the same way: profit = sell price − buy price. The price you paid is called your cost basis, or entry price.",
+      "body": "Yesterday you read a whole coin page. Today Ali sells his old fishing net: bought for $30, sold for $42 (examples). That's a **$12 profit**. Crypto works the same way: **profit = sell price − buy price**.",
       "why": "every gain or loss you'll ever work out begins here.",
-      "say": "I'm selling my old net. Did I make a profit? Let's work it out.",
+      "say": "I'm selling my old net. Did I make a profit? You work it out.",
       "art": "mf.m11.card1"
+    },
+    {
+      "kind": "card",
+      "id": "c9",
+      "phase": "learn",
+      "title": "What is cost basis?",
+      "body": "A shop buying a dress for $40 and selling it for $60 (examples) makes $20. The price you paid is called your **cost basis**, or **entry price**. Every profit sum starts from it.",
+      "why": "your cost basis is the starting line for every sum.",
+      "art": "mf.m11.card9"
     },
     {
       "kind": "card",
       "id": "c2",
       "phase": "learn",
       "title": "What is a loss?",
-      "body": "Sollie asks what happens if Ali sells for less than he paid. Then profit = sell − buy gives a negative answer: that's a loss. Buy at $80, sell at $70 (examples): $70 − $80 = −$10, a $10 loss. The minus sign tells you money was lost, and the number tells you how much. Buy at $80, sell at $60: a $20 loss.",
+      "body": "Sell for less than you paid? Then sell − buy gives a negative answer: a **loss**. Buy $80, sell $70 (examples): $70 − $80 = −$10. The **minus sign** says money was lost; the number says how much. Buy $80, sell $60: a $20 loss.",
       "why": "the same subtraction tells you whether you won or lost, and by how much.",
       "art": "mf.m11.card2"
     },
@@ -28,25 +37,43 @@
       "id": "c8",
       "phase": "learn",
       "title": "What are realised and unrealised gains?",
-      "body": "Sollie asks if a gain counts before you sell.\n- Unrealised: while you still hold a coin, any gain or loss is unrealised, also called a paper gain or paper loss. It changes every time the price moves.\n- Realised: locked in for real, only when you sell.\nExample: bought at $200, now worth $230: a $30 paper gain. Sell, and it's a realised $30 gain, before fees.",
-      "why": "paper gains can vanish before you ever sell.",
+      "body": "'Does a gain count before you sell?' you ask.\n- Unrealised: while you still hold a coin, any gain or loss is a **paper gain** or paper loss. It changes every time the price moves.\n- Realised: locked in for real, only when you **sell**.",
+      "why": "only selling locks a gain in.",
       "art": "mf.m11.card8"
+    },
+    {
+      "kind": "card",
+      "id": "c10",
+      "phase": "learn",
+      "title": "Example: paper gain to real gain",
+      "body": "Bought at $200, now worth $230 (examples): a **$30 paper gain**. Sell, and it becomes a **realised** $30 gain, before fees. Until you sell, it can still shrink or vanish.",
+      "why": "paper gains can vanish before you ever sell.",
+      "art": "mf.m11.card10"
     },
     {
       "kind": "card",
       "id": "c3",
       "phase": "learn",
       "title": "What is percentage gain?",
-      "body": "Ali wants to compare his small net deal with bigger ones. Percentage gain, also called your return, = profit ÷ buy price × 100. A $20 profit on a $40 buy is 20 ÷ 40 × 100 = 50% (example). Percent lets you compare trades of different sizes: $5 profit on $10 is a better result than $20 profit on $400. The steps:\n- Sell minus buy.\n- Divide by buy.\n- Multiply by 100.",
-      "why": "percent makes small and big trades comparable.",
+      "body": "Ali wants to compare his small net deal with bigger ones. **Percentage gain**, also called your **return**, = profit ÷ buy price × 100. A $20 profit on a $40 buy is 20 ÷ 40 × 100 = 50% (example).",
+      "why": "return is profit measured against what you paid.",
       "art": "mf.m11.card3"
+    },
+    {
+      "kind": "card",
+      "id": "c11",
+      "phase": "learn",
+      "title": "How to compare trades with percent",
+      "body": "Percent lets you compare trades of **different sizes**: $5 profit on $10 is a better result than $20 profit on $400 (examples). The steps:\n- Sell minus buy.\n- Divide by buy.\n- Multiply by 100.",
+      "why": "percent makes small and big trades comparable.",
+      "art": "mf.m11.card11"
     },
     {
       "kind": "card",
       "id": "c4",
       "phase": "learn",
       "title": "How do fees change profit?",
-      "body": "The harbour charges Ali a small fee on his sales, and Sollie sees his profit shrink. Fees are charged on buys and on sells. A $20 gain with $3 in fees (examples) leaves $17. On small trades, fees can turn a tiny gain into a loss: gain $2, pay $3 in fees, and you're $1 down. Take fees off before calling any trade a win.",
+      "body": "The harbour takes a small **fee** from Ali's sales. Fees are charged on buys and on sells. A $20 gain with $3 in fees (examples) leaves $17. Gain $2, pay $3 in fees, and you're **$1 down**. Take fees off before calling it a win.",
       "why": "fees are the cost people most often forget.",
       "art": "mf.m11.card4"
     },
@@ -55,7 +82,7 @@
       "id": "c5",
       "phase": "learn",
       "title": "How to work out a percent change",
-      "body": "Sollie tries the same maths on a coin's price. The formula works for any price move: (new − old) ÷ old × 100. From $50 to $55 (example): 5 ÷ 50 × 100 = +10%. If the price drops, new minus old is negative, so the percent is negative: $50 to $45 is −10%. Always divide by the old, starting price.",
+      "body": "For any price move: **(new − old) ÷ old × 100**. $50 to $55 (example): 5 ÷ 50 × 100 = +10%. If price drops, the percent is negative: $50 to $45 is −10%. Always divide by the **old** price.",
       "why": "it lets you compare moves of coins with very different prices.",
       "art": "mf.m11.card5"
     },
@@ -64,7 +91,7 @@
       "id": "c6",
       "phase": "learn",
       "title": "How to work out what $100 becomes",
-      "body": "'So what would $100 have become?' Sollie asks. To see what a move does to money, multiply by (1 + the change). $100 that moves +8% becomes $100 × 1.08 = $108 (example). $100 that moves −8% becomes $100 × 0.92 = $92. Watch the sign: a drop makes the amount smaller, never bigger. Real trades would also pay fees.",
+      "body": "'So what would $100 have become?' you ask. Multiply by **(1 + the change)**. $100 at +8% becomes $100 × 1.08 = $108 (example). At −8%: $100 × 0.92 = $92. A drop makes it **smaller**, never bigger. Real trades would also pay fees.",
       "why": "the live challenge asks what $100 would have become.",
       "art": "mf.m11.card6"
     },
@@ -73,7 +100,7 @@
       "id": "c7",
       "phase": "learn",
       "title": "Does past profit predict future profit?",
-      "body": "Sollie wonders if last week's winner will win again. A coin that gained 10% last week can lose it this week. Working out profit or percent change is maths about what already happened. It says nothing certain about what comes next. Ali keeps last season's sales log to learn from it, not because next season will repeat it.",
+      "body": "'Will last week's winner win again?' you ask. A coin that gained 10% last week can **lose it** this week. Profit maths is about what **already happened**. Ali keeps last season's sales log to learn from it, not because next season will repeat it.",
       "why": "honest maths keeps your hopes in check.",
       "art": "mf.m11.card7"
     },
@@ -184,7 +211,7 @@
       "id": "recap",
       "phase": "conquer",
       "title": "Recap: what you now know",
-      "body": "- Profit = sell − buy; negative means a loss; unsold gains are only on paper.\n- % change = (new − old) ÷ old × 100; $100 × (1 + change) shows what $100 becomes.\n- Fees come off every trade and can flip a small gain into a loss.\nNext: Ali's final test, the Market Fundamentals mastery challenge."
+      "body": "- Profit = sell − buy; negative means a loss; unsold gains are only on paper.\n- % change = (new − old) ÷ old × 100; $100 × (1 + change) shows what $100 becomes.\n- Fees come off every trade and can flip a small gain into a loss.\nNext: Ali sets your final test, the Market Fundamentals mastery challenge."
     },
     {
       "kind": "live",

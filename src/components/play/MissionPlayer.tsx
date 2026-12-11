@@ -169,6 +169,7 @@ function CardView({ step, mentor, world, pick, onPick }: { step: Extract<Step, {
           <b>Why it matters:</b> <RichText text={step.why} />
         </p>
       )}
+      {step.ask && mentor && <MentorSays mentor={mentor} line={step.say ?? mentor.lines.lesson} side="right" face />}
       {step.ask && (
         <div className="card__ask">
           <p className="card__ask-prompt">
@@ -206,7 +207,7 @@ function CardView({ step, mentor, world, pick, onPick }: { step: Extract<Step, {
           ))}
         </ul>
       )}
-      {mentor && <MentorSays mentor={mentor} line={step.say ?? mentor.lines.lesson} side="right" face />}
+      {mentor && !step.ask && <MentorSays mentor={mentor} line={step.say ?? mentor.lines.lesson} side="right" face />}
     </article>
   );
 }
