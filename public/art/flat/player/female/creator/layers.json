@@ -1,0 +1,24 @@
+{
+ "builds": {
+  "slim": "/art/flat/player/female/creator/build_slim.webp",
+  "athletic": "/art/flat/player/female/creator/build_athletic.webp",
+  "curvy": "/art/flat/player/female/creator/build_curvy.webp",
+  "plus": "/art/flat/player/female/creator/build_plus.webp"
+ },
+ "hair": {
+  "low_ponytail": "/art/flat/player/female/creator/hair_01_low_ponytail.webp",
+  "sleek_bob": "/art/flat/player/female/creator/hair_02_sleek_bob.webp",
+  "long_waves": "/art/flat/player/female/creator/hair_03_long_waves.webp",
+  "curly_afro": "/art/flat/player/female/creator/hair_04_curly_afro.webp",
+  "box_braids": "/art/flat/player/female/creator/hair_05_box_braids.webp",
+  "pixie": "/art/flat/player/female/creator/hair_06_pixie.webp",
+  "space_buns": "/art/flat/player/female/creator/hair_07_space_buns.webp",
+  "curtain_bang_shag": "/art/flat/player/female/creator/hair_08_curtain_bang_shag.webp",
+  "side_braid": "/art/flat/player/female/creator/hair_09_side_braid.webp",
+  "short_coils_fade": "/art/flat/player/female/creator/hair_10_short_coils_fade.webp"
+ },
+ "ratio": [
+  540,
+  1440
+ ]
+}
