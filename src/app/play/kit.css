@@ -1467,3 +1467,49 @@ svg.icon-solid path { stroke: none !important; }
 .cast__grid > .cast__card:nth-child(even):not(.no-flip) .cast__pic .ui-art,
 .cast__grid > .cast__card.is-flipped .cast__pic .ui-art { transform: scaleX(-1); }
 .cast__grid > .cast__card.no-flip .cast__pic .ui-art { transform: none; }
+
+/* Table of contents (LearnScreen.tsx) */
+.toc { padding: 8px 16px 120px; max-width: 760px; margin: 0 auto; }
+.play .toc .territory__title { margin: 2px 0 16px; }
+.toc__totals { list-style: none; margin: 0 0 22px; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.toc__totals li { display: grid; justify-items: center; padding: 12px 4px; border-radius: 20px; background: #fff; box-shadow: 0 8px 20px -16px rgb(31 22 54 / 0.5); }
+.toc__totals b { font-size: 1.5rem; font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; }
+.toc__totals span { margin-top: 4px; font-size: 0.72rem; font-weight: 800; color: #7b7596; text-transform: uppercase; letter-spacing: 0.05em; }
+.toc__worlds { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; }
+.toc__world { border-radius: 28px; background: #fff; overflow: hidden; box-shadow: 0 12px 28px -20px rgb(31 22 54 / 0.55); }
+.toc__head { display: grid; grid-template-columns: 56px 1fr auto; gap: 12px; align-items: center; padding: 16px; background: var(--w-bg); }
+.toc__mentor { width: 56px; height: 56px; border-radius: 50%; overflow: hidden; background: #fff; }
+.toc__mentor img, .toc__mentor .ui-art { width: 100%; height: 100%; object-fit: cover; }
+.toc__num { margin: 0; font-size: 0.72rem; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase; color: var(--w-ink); }
+.toc__head h2 { margin: 2px 0 0; font-size: 1.2rem; font-weight: 900; line-height: 1.15; }
+.toc__theme { margin: 4px 0 0; font-size: 0.85rem; line-height: 1.35; color: #4b4463; }
+.toc__count { align-self: start; padding: 6px 10px; border-radius: 999px; background: #fff; font-size: 0.8rem; color: #7b7596; font-variant-numeric: tabular-nums; }
+.toc__count b { color: var(--w-ink); font-size: 1rem; }
+.toc__missions { list-style: none; margin: 0; padding: 8px; display: grid; gap: 6px; }
+.toc__mission details { border-radius: 18px; }
+.toc__mission details[open] { background: var(--w-soft); }
+.toc__mission summary { list-style: none; display: grid; grid-template-columns: 30px 1fr auto; gap: 10px; align-items: center; padding: 10px; border-radius: 18px; cursor: pointer; }
+.toc__mission summary::-webkit-details-marker { display: none; }
+.toc__mission summary:hover { background: var(--w-soft); }
+.toc__dot { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #f1eef8; color: #9a93b5; }
+.toc__dot svg { width: 16px; height: 16px; }
+.toc__mission.is-done .toc__dot { background: #16c784; color: #fff; }
+.toc__mission.is-now .toc__dot { background: var(--w-ink); box-shadow: 0 0 0 5px var(--w-bg); }
+.toc__mission.is-open .toc__dot { background: var(--w-bg); }
+.toc__mtext { display: grid; min-width: 0; }
+.toc__mtext small { font-size: 0.7rem; font-weight: 800; color: var(--w-ink); text-transform: uppercase; letter-spacing: 0.05em; }
+.toc__mtext b { font-size: 0.98rem; font-weight: 900; line-height: 1.25; }
+.toc__mission.is-locked .toc__mtext b { color: #6b6585; }
+.toc__n { min-width: 30px; padding: 3px 8px; border-radius: 999px; background: #f4f1fa; text-align: center; font-size: 0.78rem; font-weight: 800; color: #7b7596; }
+.toc__lessons { margin: 0; padding: 2px 16px 12px 52px; display: grid; gap: 7px; font-size: 0.92rem; line-height: 1.35; color: #3d3556; }
+.toc__lessons li::marker { color: var(--w-ink); font-weight: 800; }
+.toc__mission.is-locked .toc__lessons { color: #7b7596; }
+.toc__play { display: inline-block; margin: 0 0 12px 52px; font-weight: 900; color: var(--w-ink); text-decoration: none; }
+@media (max-width: 380px) { .toc__totals b { font-size: 1.25rem; } .toc__head { grid-template-columns: 46px 1fr auto; } .toc__mentor { width: 46px; height: 46px; } }
+.home__links { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.home__learn-icon { display: grid; place-items: center; width: 56px; height: 56px; flex: none; border-radius: 18px; background: #efe8ff; }
+.home__learn-icon svg { width: 32px; height: 32px; }
+.toc-link { display: block; margin: 16px 0 0; text-align: center; }
+.toc__world { scroll-margin-top: 90px; }
+.toc .toc__lessons { list-style: decimal; }
+.toc__test { margin: 0; padding: 2px 16px 12px 52px; font-size: 0.92rem; line-height: 1.4; color: #3d3556; }

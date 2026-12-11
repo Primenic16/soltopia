@@ -87,6 +87,7 @@ export function WorldScreen({ campaign, worldId }: { campaign: CampaignIndex; wo
               </div>
               <div className="territory__path">
               <MissionPath worldId={w.id} worldNum={w.num} stops={w.mastery ? [...w.missions, w.mastery] : w.missions} locks={u.missions} p={p} mentor={mentorFor(w.id)} />
+              <Link className="cast-link toc-link" href={`/play/learn#${w.id}`}>Every lesson in this world →</Link>
               </div>
             </section>
           </>

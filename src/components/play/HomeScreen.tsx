@@ -103,7 +103,10 @@ function Home({ p, campaign }: { p: ProgressionState; campaign: CampaignIndex })
               })}
             />
           )}
-          <Link className="cast-link" href="/play/cast">Meet the cast →</Link>
+          <span className="home__links">
+            <Link className="cast-link" href="/play/learn">What you&apos;ll learn →</Link>
+            <Link className="cast-link" href="/play/cast">Meet the cast →</Link>
+          </span>
         </div>
         <div className="home__acts">
           {h.worlds.map((w) => (
@@ -114,6 +117,7 @@ function Home({ p, campaign }: { p: ProgressionState; campaign: CampaignIndex })
 
       <QuestCard p={p} day={day} />
       <TopiaCard p={p} />
+      <LearnCard campaign={campaign} />
       <RivalCard p={p} />
     </div>
   );
@@ -174,6 +178,26 @@ function WorldTile({ w }: { w: WorldCard }) {
         <Bar value={w.total ? w.done / w.total : 0} label={`${w.world.title}: ${w.done} of ${w.total}`} />
       )}
     </ActivityCard>
+  );
+}
+
+/** The table of contents: everything the app teaches. */
+function LearnCard({ campaign }: { campaign: CampaignIndex }) {
+  const missions = campaign.worlds.reduce((n, w) => n + w.missions.length + (w.mastery ? 1 : 0), 0);
+  return (
+    <Card href="/play/learn" className="home__learn" label="What you'll learn">
+      <div className="home__rival-row">
+        <span className="home__learn-icon" aria-hidden>
+          <svg viewBox="0 0 24 24"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z" fill="#8b5cf6" /><path d="M13 4h5.5c.8 0 1.5.7 1.5 1.5v13c0 .8-.7 1.5-1.5 1.5H13z" fill="#c4b5fd" /><path d="M6.5 8h2.5M6.5 11h2.5M15.5 8h2M15.5 11h2" stroke="#fff" strokeWidth="1.6" strokeLinecap="round" /></svg>
+        </span>
+        <div className="home__rival-text">
+          <p className="sx-eyebrow">Table of contents</p>
+          <h2 className="sx-title">What you&apos;ll learn</h2>
+          <p className="sx-sub">{campaign.worlds.length} worlds, {missions} missions. See every lesson, from your first coin to on-chain data.</p>
+        </div>
+        <GoButton size="sm" tone="mint" />
+      </div>
+    </Card>
   );
 }
 
