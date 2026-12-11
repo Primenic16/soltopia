@@ -8,8 +8,8 @@
       "kind": "card",
       "id": "c1",
       "phase": "learn",
-      "title": "The big check",
-      "body": "Time to show everything from Wallets and Safety: keys and addresses, the seed phrase, hot and cold wallets, who holds the keys, Solana vs EVM addresses, sending safely, fees, exchanges, copycat tokens and too-good-to-be-true offers. No new lessons here, just questions and real data.",
+      "title": "What does this final check cover?",
+      "body": "Time to show everything from Wallets and Safety: wallets, private keys and public addresses, the seed phrase, hot and cold wallets, custody, Solana vs EVM addresses, token addresses, sending safely, network fees, CEXs and DEXs, phishing, copycat tokens, rug pulls and other too-good-to-be-true offers. No new lessons here, just questions and real data.",
       "why": "pass it and World 3 opens.",
       "art": "ws.mastery.card1"
     },

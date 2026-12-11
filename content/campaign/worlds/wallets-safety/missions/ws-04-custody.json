@@ -8,53 +8,62 @@
       "kind": "card",
       "id": "c1",
       "phase": "learn",
-      "title": "Custodial: someone holds the keys",
-      "body": "When your coins sit in an exchange account, the exchange holds the keys for you. That's called custodial: a company keeps custody. You log in with an email and password, and when you ask to send, the exchange signs with its keys. It's like keeping cash in a bank: handy, but the bank holds the vault.",
-      "why": "on an exchange, the company, not you, holds the keys.",
-      "art": "ws.m4.card1"
+      "title": "What is custody?",
+      "body": "Custody means who holds the keys to your crypto, and so who can actually move it. Holding the keys yourself is called self-custody. Letting a company hold them for you is called custodial. Example: cash in your own safe at home is in your custody; cash in a bank is in the bank's custody, even though it's still your money.",
+      "why": "custody decides who you're trusting with your coins.",
+      "art": "ws.m4.card7"
     },
     {
       "kind": "card",
       "id": "c2",
       "phase": "learn",
-      "title": "Self-custody: you hold the keys",
-      "body": "With your own wallet app or hardware wallet, only you hold the keys and the seed phrase. That's self-custody. Nobody can freeze your coins or block a send. But nobody can recover them for you either: lose the seed phrase and there's no password reset. It's like keeping cash in your own safe at home.",
-      "why": "self-custody means full control and full responsibility.",
-      "art": "ws.m4.card2"
+      "title": "What is a custodial account?",
+      "body": "A custodial account is one where a company holds the keys for you, usually a crypto exchange: a company where you buy, sell and store crypto. You log in with an email and password, and when you ask to send, the exchange signs with its own keys. Example: Paul's exchange screen shows 5 SOL, but the exchange's keys control those coins.",
+      "why": "on an exchange, the company, not you, holds the keys.",
+      "art": "ws.m4.card1"
     },
     {
       "kind": "card",
       "id": "c3",
       "phase": "learn",
-      "title": "Not your keys, not your coins",
-      "body": "If a company holds your keys, you're trusting it. If it's hacked, goes bust or freezes withdrawals, you may not get your coins out. This has happened: FTX, a big exchange, collapsed in 2022 and customers couldn't withdraw. Hence the saying 'not your keys, not your coins'.",
-      "why": "a balance on a screen is only as good as the company behind it.",
-      "art": "ws.m4.card3"
+      "title": "What is self-custody?",
+      "body": "Self-custody means only you hold the keys and the seed phrase, in your own wallet app or hardware wallet. Nobody can freeze your coins or block a send. But nobody can recover them for you either: lose the seed phrase and there's no password reset. Example: keeping cash in your own safe at home.",
+      "why": "self-custody means full control and full responsibility.",
+      "art": "ws.m4.card2"
     },
     {
       "kind": "card",
       "id": "c4",
       "phase": "learn",
-      "title": "Pick your trade-off",
-      "body": "Custodial is easier: you can reset a lost password and call support. Self-custody gives full control, but every mistake is yours. Many people use both: an exchange to buy, then they move what they keep long term to their own wallet, sometimes a hardware wallet that keeps the keys offline.",
-      "why": "neither is perfect, so choose knowing what you trade.",
-      "art": "ws.m4.card4"
+      "title": "What does 'not your keys, not your coins' mean?",
+      "body": "It means that if a company holds your keys, you're trusting it. If it's hacked, goes bust or freezes withdrawals (stops letting people take coins out), you may not get your coins back. Example: this happened in 2022, when FTX, a big exchange, collapsed and customers couldn't withdraw.",
+      "why": "a balance on a screen is only as good as the company behind it.",
+      "art": "ws.m4.card3"
     },
     {
       "kind": "card",
       "id": "c5",
       "phase": "learn",
-      "title": "Which one am I using?",
+      "title": "How do you choose between them?",
+      "body": "Custodial is easier: you can reset a lost password and call support. Self-custody gives full control, but every mistake is yours. Many people use both. Example: they buy on an exchange, then move what they keep long term to their own wallet, sometimes a hardware wallet that keeps the keys offline.",
+      "why": "neither is perfect, so choose knowing what you trade.",
+      "art": "ws.m4.card4"
+    },
+    {
+      "kind": "card",
+      "id": "c6",
+      "phase": "learn",
+      "title": "How can you tell which one you use?",
       "body": "An exchange account has a login, a password and a support desk, and it never shows you a seed phrase. A self-custody wallet shows you a seed phrase when you create it, and has no account to reset. Ask yourself: did I write down the words? If not, someone else holds your keys.",
       "why": "knowing which one you use tells you who you're trusting.",
       "art": "ws.m4.card5"
     },
     {
       "kind": "card",
-      "id": "c6",
+      "id": "c7",
       "phase": "learn",
-      "title": "Track record: the founding year",
-      "body": "Exchanges list the year they were founded. A lower year means an older exchange, with a longer track record of handling customers' coins. That's worth knowing, but it's no guarantee: Mt. Gox ran for years before it lost customers' bitcoin in 2014. Old or new, a custodial exchange still holds your keys.",
+      "title": "What does an exchange's founding year tell you?",
+      "body": "Exchanges list the year they were founded. A lower year means an older exchange, with a longer track record: a history of how it has handled customers' coins. That's worth knowing, but it's no guarantee. Example: Mt. Gox ran for years before it lost customers' bitcoin in 2014. Old or new, a custodial exchange still holds your keys.",
       "why": "a long history is a good sign, never a promise.",
       "art": "ws.m4.card6"
     },
