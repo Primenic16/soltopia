@@ -1513,3 +1513,25 @@ svg.icon-solid path { stroke: none !important; }
 .toc__world { scroll-margin-top: 90px; }
 .toc .toc__lessons { list-style: decimal; }
 .toc__test { margin: 0; padding: 2px 16px 12px 52px; font-size: 0.92rem; line-height: 1.4; color: #3d3556; }
+
+/* Onboarding options: the selected one was white text on a pale fill (unreadable). Solid purple, white text. */
+.play[data-theme="minimal"] .onboard .choice.is-selected,
+.play .onboard .choice.is-selected { background: #7c3aed; border-color: #5b21b6; color: #fff; box-shadow: 0 4px 0 #5b21b6; }
+.play .onboard .choice.is-selected b, .play .onboard .choice.is-selected .choice__sub { color: #fff; }
+.play .onboard .choice.is-selected .choice__sub { opacity: 0.9; }
+
+/* +N $TOPIA toast (TopiaLine.tsx) */
+.topia-toast { position: fixed; z-index: 80; top: 84px; left: 50%; display: flex; align-items: center; gap: 10px; padding: 10px 20px 10px 10px; border-radius: 999px; background: #1f1636; color: #ffe066; box-shadow: 0 14px 30px -12px rgb(31 22 54 / 0.7); transform: translateX(-50%); animation: topia-toast 3.2s cubic-bezier(.2,.9,.3,1.3) both; pointer-events: none; }
+.topia-toast img { width: 40px; height: 40px; animation: topia-spin 0.9s ease-out both; }
+.topia-toast b { white-space: nowrap; font-size: 1.3rem; font-weight: 900; font-variant-numeric: tabular-nums; }
+.topia-toast__spark { position: absolute; inset: 0; pointer-events: none; }
+.topia-toast__spark i { position: absolute; left: 30px; top: 50%; width: 8px; height: 8px; border-radius: 50%; background: #ffd23f; animation: topia-spark 0.9s ease-out both; }
+.topia-toast__spark i:nth-child(2) { --dx: -28px; --dy: -30px; } .topia-toast__spark i:nth-child(1) { --dx: 26px; --dy: -34px; }
+.topia-toast__spark i:nth-child(3) { --dx: -34px; --dy: 18px; } .topia-toast__spark i:nth-child(4) { --dx: 30px; --dy: 26px; } .topia-toast__spark i:nth-child(5) { --dx: 4px; --dy: -44px; background: #14f195; }
+@keyframes topia-toast { 0% { opacity: 0; transform: translate(-50%, -24px) scale(.7); } 12% { opacity: 1; transform: translate(-50%, 0) scale(1.06); } 20% { transform: translate(-50%, 0) scale(1); } 85% { opacity: 1; transform: translate(-50%, 0); } 100% { opacity: 0; transform: translate(-50%, -16px); } }
+@keyframes topia-spin { from { transform: rotateY(0) scale(.6); } to { transform: rotateY(720deg) scale(1); } }
+@keyframes topia-spark { from { opacity: 1; transform: translate(0, 0) scale(1); } to { opacity: 0; transform: translate(var(--dx, 0), var(--dy, 0)) scale(.3); } }
+@media (prefers-reduced-motion: reduce) { .topia-toast, .topia-toast img, .topia-toast__spark i { animation: none; } }
+.topia-line__parts { list-style: none; margin: 6px auto 0; padding: 0; display: grid; gap: 4px; max-width: 280px; font-size: 0.88rem; color: #4b4463; }
+.topia-line__parts li { display: flex; justify-content: space-between; gap: 16px; }
+.topia-line__parts b { color: #b7791f; font-variant-numeric: tabular-nums; }

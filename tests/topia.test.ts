@@ -26,10 +26,12 @@ test("Daily Quest pays a Palm basket; Daily Rival pays coins and a chest on a wi
   const q = applyQuestResult(emptyProgression(), day, 8, 10, now);
   assert.equal(q.state.topia?.chests[0].size, "small");
   const r = applyRivalResult(q.state, day, day, 6, 8, 4, now);
-  assert.equal(r.state.topia?.balance, 5);
+  // 8 quest answers + Rival played 5 + win 15 (a 1-day streak pays no extra)
+  assert.equal(q.state.topia?.balance, 8);
+  assert.equal(r.state.topia?.balance, 8 + 5 + 15);
   assert.equal(r.state.topia?.chests.length, 2);
   const again = applyRivalResult(r.state, day, day, 8, 8, 4, now);
-  assert.equal(again.state.topia?.balance, 5);
+  assert.equal(again.state.topia?.balance, 28);
 });
 
 test("opening a chest adds its $TOPIA once", () => {
@@ -51,4 +53,21 @@ test("$TOPIA survives a reload; junk becomes empty", () => {
   const a = applyMissionResult(emptyProgression(), { missionId: "x", stars: 1, conquered: true }, now, day);
   assert.equal(migrate(JSON.parse(JSON.stringify(a.state))).topia?.balance, 15);
   assert.deepEqual(readTopia({ balance: -3, chests: "no" }), emptyTopia());
+});
+
+test("earn mix: streak extra pays once a day, capped", async () => {
+  const { streakExtra, readTopia, EARN } = await import("../src/lib/topia.ts");
+  const t = readTopia(undefined);
+  assert.equal(streakExtra(t, "2026-12-11", 1).line, null);
+  const a = streakExtra(t, "2026-12-11", 3);
+  assert.equal(a.line?.topia, 3 * EARN.streakPerDay);
+  assert.equal(streakExtra(a.state, "2026-12-11", 3).line, null);
+  assert.equal(streakExtra(t, "2026-12-12", 99).line?.topia, EARN.streakMax);
+});
+
+test("earn mix: a world's worth of play affords the small chest", async () => {
+  const { EARN, CHESTS } = await import("../src/lib/topia.ts");
+  const world1 = 80 * EARN.perRightAnswer + 10 * EARN.missionFirstClear + EARN.worldRestored;
+  assert.ok(world1 >= CHESTS.small.topia);
+  assert.ok(10 * EARN.missionFirstClear < CHESTS.large.topia * 2);
 });
