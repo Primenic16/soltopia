@@ -467,3 +467,9 @@ button.landbar { cursor: pointer; text-align: left; font: inherit; }
 @keyframes lvl-glow { 50% { transform: scale(1.18); opacity: 0.6; } }
 .land__trail { filter: drop-shadow(0 4px 0 rgba(60,90,30,0.18)); }
 .land__prop { z-index: 2; width: 84px; height: auto; pointer-events: none; filter: drop-shadow(0 6px 8px rgba(120,80,20,0.18)); }
+
+/* ---------- the Soltopia logo (image) ---------- */
+.logo-img { display: block; height: auto; max-width: 100%; }
+.logo-img--sm { width: 96px; }
+.logo-img--md { width: 150px; }
+.logo-img--lg { width: min(70vw, 300px); }

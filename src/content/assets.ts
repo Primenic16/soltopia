@@ -17,7 +17,7 @@ const slot = (id: string, what: string, ratio: number, file?: string): AssetSlot
 export const ASSETS: Record<string, AssetSlot> = Object.fromEntries(
   [
     // Brand and character (existing approved Sollie art is reused until the new set lands)
-    slot("brand.logo", "Soltopia logo", 3),
+    slot("brand.logo", "Soltopia logo (logo 35, locked 2026-12-11)", 1200 / 731, "/brand/logo.webp"),
     slot("sollie.idle", "Sollie, flat 2D (locked 2026-12-10)", 924 / 1440, "/art/flat/sollie/idle.webp"),
     slot("arnold.idle", "Arnold the Gekko, flat 2D (locked 2026-12-10)", 1012 / 1440, "/art/flat/arnold/idle.webp"),
     slot("ellie.idle", "Ellie, artist entrepreneur, Crypto Basics mentor (Nathalie style, 2026-12-09)", 279 / 720, "/art/v2/ellie/full.webp"),
