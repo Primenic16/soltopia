@@ -120,7 +120,9 @@
 .lesson-card { display: grid; gap: 12px; }
 .card__art { border-radius: 18px; }
 .card__title, .question__prompt { font-size: clamp(1.35rem, 4.5vw, 1.8rem); }
-.card__text { margin: 0; font-size: 1.1rem; line-height: 1.5; color: #3d2a57; }
+.card__text { margin: 0; font-size: 1.1rem; line-height: 1.5; color: #3d2a57; white-space: pre-line; }
+.card__why { margin: 0; padding: 10px 14px; border-radius: 12px; background: rgba(124, 58, 237, 0.08); border-left: 4px solid var(--brand-purple); font-size: 1rem; line-height: 1.45; color: #3d2a57; }
+.card__why b { color: var(--brand-purple); }
 .card__eyebrow { margin: 0; font-weight: 800; color: var(--brand-purple); text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.8rem; }
 .card__source { margin: 0; font-size: 0.85rem; color: var(--ink-soft); }
 .card__source a { color: inherit; }
@@ -297,7 +299,7 @@ a.ui-btn { text-decoration: none; text-align: center; }
 
 /* questions inside twilight screens */
 .play--twilight .mission__phase { color: var(--ink); }
-.play--twilight .card__text { color: var(--ink); }
+.play--twilight .card__text, .play--twilight .card__why { color: var(--ink); }
 .play--twilight .question__hint { color: var(--text-soft); }
 .play--twilight .feedback { color: var(--ink); }
 .play--twilight .feedback__source { color: #6b5a82; }

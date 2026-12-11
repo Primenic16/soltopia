@@ -8,33 +8,64 @@
       "kind": "card",
       "id": "c1",
       "phase": "learn",
-      "title": "Fees add up",
-      "body": "Every trade costs. $2 per trade × 100 trades = $200: 20% of a $1,000 account.",
+      "title": "What are trading fees?",
+      "body": "A trading fee is what the exchange charges each time you buy or sell. $2 per trade × 100 trades = $200 (example). On a $1,000 account, that's $200 ÷ $1,000 × 100 = 20% gone before the price even moves. It's like a bus fare: one ride is cheap, but riding back and forth all day, every day, adds up fast.",
+      "why": "small costs, repeated, become big ones.",
       "art": "rs.m9.card1"
     },
     {
       "kind": "card",
       "id": "c2",
       "phase": "learn",
-      "title": "Overtrading and no plan",
-      "body": "Overtrading, even from boredom, piles up fees and mistakes. Without written rules, each decision is a guess.",
+      "title": "What is overtrading?",
+      "body": "Overtrading means trading too often, out of boredom, excitement or the urge to \"do something\". Every extra trade adds a fee and a fresh chance to make a mistake. Without written rules, each decision is a guess made in the moment, and guesses made in a hurry are often bad ones.",
+      "why": "more trades means more fees and more chances to slip.",
       "art": "rs.m9.card2"
     },
     {
       "kind": "card",
       "id": "c3",
       "phase": "learn",
-      "title": "Leverage and emotions",
-      "body": "Leverage turns small moves into big losses. Fear, greed and revenge trading break people's rules.",
+      "title": "Why are leverage and emotions a bad mix?",
+      "body": "Leverage turns small moves into big losses: at 10x, a 5% move against you is about 50% of your stake (example). Fear, greed and revenge trading make people break the rules they wrote. Put the two together, a leveraged trade plus a panicked decision, and a small mistake gets expensive fast.",
+      "why": "each trap is bad alone; together they're worse.",
       "art": "rs.m9.card3"
     },
     {
       "kind": "card",
       "id": "c4",
       "phase": "learn",
-      "title": "The odds are tough",
-      "body": "Studies often find most frequent traders lose money over time. Knowing why helps protect you.",
+      "title": "How many frequent traders lose?",
+      "body": "Studies of frequent traders often find that most lose money over time, after fees. That doesn't mean everyone who tries is foolish. It means the game is hard, and costs and emotions quietly add up. Knowing the common traps guarantees nothing, but it helps you spot them.",
+      "why": "knowing the traps is the first defence against them.",
       "art": "rs.m9.card4"
+    },
+    {
+      "kind": "card",
+      "id": "c7",
+      "phase": "learn",
+      "title": "What is survivorship bias?",
+      "body": "Survivorship bias means judging by the winners you hear about and forgetting the many who lost quietly. One person posts a huge gain; the hundred who lost on the same coin post nothing (example). So trading looks easier than it is. When you see a big win online, ask: how many people tried the same thing and lost?",
+      "why": "the winners are loud; the losers are quiet.",
+      "art": "rs.m9.card7"
+    },
+    {
+      "kind": "card",
+      "id": "c5",
+      "phase": "learn",
+      "title": "Why do big swings make mistakes cost more?",
+      "body": "Crypto swings a lot. Daily swing = (high − low) ÷ open × 100, averaged over 14 days for a typical day. If a coin's typical swing is 5% (example), an unplanned trade can lose that in a day, and with 5x leverage about 25%. The wilder the coin, the more each mistake costs.",
+      "why": "the real-data step shows how big real swings are.",
+      "art": "rs.m9.card5"
+    },
+    {
+      "kind": "card",
+      "id": "c6",
+      "phase": "learn",
+      "title": "How do small leaks add up?",
+      "body": "Most losses aren't one big disaster. They're leaks: a fee here, a slipped stop there, a rushed trade after a loss. Like a dripping tap, each drop looks harmless, but the bucket still empties. Writing fees and mistakes in a journal shows where your leaks are.",
+      "why": "you can only fix the leaks you can see.",
+      "art": "rs.m9.card6"
     },
     {
       "kind": "fill",
@@ -122,12 +153,41 @@
       "explain": "$50 ÷ $500 = 0.10, which is 10%."
     },
     {
+      "kind": "choice",
+      "id": "q5",
+      "phase": "practise",
+      "prompt": "Paul made 40 trades this month at $2.50 each (example) on a $500 account, many out of boredom. What is this, and what did it cost?",
+      "choices": [
+        {
+          "id": "over",
+          "label": "Overtrading: $100 in fees, 20% of his account"
+        },
+        {
+          "id": "dca",
+          "label": "DCA: $40 in fees"
+        },
+        {
+          "id": "div",
+          "label": "Diversifying: no cost"
+        }
+      ],
+      "answer": "over",
+      "explain": "Trading from boredom is overtrading. 40 × $2.50 = $100, and $100 ÷ $500 × 100 = 20%."
+    },
+    {
+      "kind": "card",
+      "id": "recap",
+      "phase": "conquer",
+      "title": "Recap: what you now know",
+      "body": "• Fees add up: count × fee, then ÷ account × 100 for the share.\n• Overtrading, no written rules, leverage and emotions are the common traps.\n• Wilder coins (a bigger daily swing) make every mistake cost more."
+    },
+    {
       "kind": "live",
       "id": "live",
       "phase": "conquer",
       "challenge": "volatility-check",
       "title": "Why it's hard",
-      "intro": "Real daily ranges from CoinGecko: with swings this size, small mistakes and leverage get costly fast."
+      "intro": "Real daily ranges from CoinGecko: find the wildest coin and size a typical day and the widest day. Swings this big make mistakes costly."
     }
   ]
 }

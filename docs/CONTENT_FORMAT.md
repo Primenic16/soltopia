@@ -71,7 +71,13 @@ The file name must be `<id>.json`. Ids use lowercase letters, digits and dashes,
   "demo": { "illustration": true, "labels": true, "candles": [[100, 112, 95, 108]] } }
 ```
 
+- `why` (optional): one "Why it matters" sentence, shown on its own highlighted line under the body. Lesson cards should have one.
 - `art` (optional): an art slot id for the illustration.
+- Line breaks (`\n`) in `body` are kept, so a recap can list one point per line.
+
+**Lesson cards (owner, 2026-12-11):** as many learn cards as the mission needs (usually 6–9), 40–75 words each: one idea, a plain explanation, an everyday example, and a `why` line. Use the real term and explain it. A card that teaches a term is titled plainly with it, e.g. "What is decentralisation?", "What is market cap?"; other cards get direct titles ("How to work out …", "Example: …"). No numbers in mission titles (the UI numbers missions 1.1, 1.2…). Every question, live ones included, must be answerable from cards placed before it in this or an earlier mission. Each story mission ends its practice with one scenario question (apply the idea to a situation) and a card with `"id": "recap"` titled "Recap: what you now know", 3 lines, placed just before the live step.
+
+**Glossary check:** `content/campaign/glossary.json` lists key terms with the mission that teaches them (`term`, `aliases`, `taughtIn`, optional `live` challenge ids). `npm test` (tests/glossary.test.ts) fails if a term is asked before its teaching card, in an earlier mission, or by an earlier live step that needs it. When you teach a new key term, add it.
 - `demo` (optional): a small drawn chart instead of art. `labels: true` labels Open/High/Low/Close on a single candle.
 
 ### Step: choice (multiple choice)

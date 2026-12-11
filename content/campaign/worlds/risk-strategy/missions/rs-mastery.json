@@ -8,8 +8,9 @@
       "kind": "card",
       "id": "c1",
       "phase": "learn",
-      "title": "The big check",
-      "body": "Everything in one go: risk/reward, size, affordable loss, diversification, DCA, stops, emotions, journals, rules.",
+      "title": "What does this final check cover?",
+      "body": "Time to show everything from Risk and Strategy: the risk/reward ratio, position size and risk per trade, drawdown, leverage, margin and liquidation, diversification and correlation, DCA, stop-losses and slippage, FOMO, FUD and panic selling, paper trading, win rate and journals, fees and overtrading, and your trading plan. No new lessons here, just questions and real data. None of it is advice.",
+      "why": "pass it and World 6 opens.",
       "art": "rs.mastery.card1"
     },
     {
@@ -116,12 +117,122 @@
       "explain": "Chasing a loss is revenge trading; a pause and your rules stop it."
     },
     {
+      "kind": "choice",
+      "id": "mq6",
+      "phase": "practise",
+      "prompt": "Risk $25 to aim for $75 (example). What's the risk/reward?",
+      "choices": [
+        {
+          "id": "13",
+          "label": "1:3"
+        },
+        {
+          "id": "31",
+          "label": "3:1"
+        },
+        {
+          "id": "12",
+          "label": "1:2"
+        }
+      ],
+      "answer": "13",
+      "explain": "$75 is three times $25, so it's 1:3. It's a plan, not a promise."
+    },
+    {
+      "kind": "choice",
+      "id": "mq7",
+      "phase": "practise",
+      "prompt": "Enter at $40, stop at $36 (example). How far below entry is the stop, in %?",
+      "choices": [
+        {
+          "id": "4",
+          "label": "4%"
+        },
+        {
+          "id": "10",
+          "label": "10%"
+        },
+        {
+          "id": "36",
+          "label": "36%"
+        }
+      ],
+      "answer": "10",
+      "explain": "$40 − $36 = $4, and $4 ÷ $40 × 100 = 10%."
+    },
+    {
+      "kind": "choice",
+      "id": "mq8",
+      "phase": "practise",
+      "prompt": "Why can paper-trading results look better than real ones?",
+      "choices": [
+        {
+          "id": "fear",
+          "label": "No real fear, and fees and slippage get forgotten"
+        },
+        {
+          "id": "fake",
+          "label": "Paper prices are made up"
+        },
+        {
+          "id": "win",
+          "label": "Paper trades always win"
+        }
+      ],
+      "answer": "fear",
+      "explain": "Prices are real, but without real fear or costs, practice looks easier than reality."
+    },
+    {
+      "kind": "choice",
+      "id": "mq9",
+      "phase": "practise",
+      "prompt": "$4 per trade × 25 trades on a $1,000 account (example). What share went on fees?",
+      "choices": [
+        {
+          "id": "1",
+          "label": "1%"
+        },
+        {
+          "id": "10",
+          "label": "10%"
+        },
+        {
+          "id": "25",
+          "label": "25%"
+        }
+      ],
+      "answer": "10",
+      "explain": "$4 × 25 = $100, and $100 ÷ $1,000 × 100 = 10%."
+    },
+    {
+      "kind": "choice",
+      "id": "mq10",
+      "phase": "practise",
+      "prompt": "Which rule is specific enough to check?",
+      "choices": [
+        {
+          "id": "stop",
+          "label": "Stop for the day after two losses"
+        },
+        {
+          "id": "care",
+          "label": "Be more careful"
+        },
+        {
+          "id": "feel",
+          "label": "Only trade when it feels right"
+        }
+      ],
+      "answer": "stop",
+      "explain": "A good rule lets you tell afterwards whether you kept it."
+    },
+    {
       "kind": "live",
       "id": "live1",
       "phase": "conquer",
       "challenge": "volatility-check",
       "title": "Swing check",
-      "intro": "Real daily ranges for BTC, ETH and SOL from CoinGecko: how big is a typical day's swing?"
+      "intro": "Real daily ranges for BTC, ETH and SOL from CoinGecko: find the wildest coin, a typical day's swing and the widest day."
     },
     {
       "kind": "live",
@@ -129,7 +240,7 @@
       "phase": "conquer",
       "challenge": "market-pulse",
       "title": "Market pulse",
-      "intro": "Real 24-hour moves for SOL, BTC and ETH from CoinGecko: did they move together?"
+      "intro": "Real 24-hour moves for SOL, BTC and ETH from CoinGecko: read the direction, the biggest move and the most traded coin."
     }
   ]
 }

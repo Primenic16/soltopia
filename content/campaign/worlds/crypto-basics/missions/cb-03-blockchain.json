@@ -8,32 +8,54 @@
       "kind": "card",
       "id": "c1",
       "phase": "learn",
-      "title": "A shared record book",
-      "body": "A blockchain is a record book of payments. Thousands of computers keep copies that must agree.",
+      "title": "What is a blockchain?",
+      "body": "A blockchain is a record book of every payment on a network. Thousands of computers each keep their own full copy, and the copies must agree. Picture a class notebook where every student holds an identical copy, all updated together.",
+      "why": "with so many matching copies, nobody has to trust one single record keeper.",
       "art": "cb.m3.card1"
     },
     {
       "kind": "card",
       "id": "c2",
       "phase": "learn",
-      "title": "Pages called blocks",
-      "body": "Payments are grouped into blocks, like pages. Each block points to the one before: a chain.",
+      "title": "What is a block?",
+      "body": "New payments are grouped into a block, like a new page in the book. Each block holds a batch of payments plus a link to the block before it. Block after block, they form a chain that runs back to the very first one.",
+      "why": "the order shows exactly which payment came first, so the same coin can't be spent twice.",
       "art": "cb.m3.card2"
     },
     {
       "kind": "card",
       "id": "c3",
       "phase": "learn",
-      "title": "Hard to change the past",
-      "body": "Change an old block: later links break and other copies disagree. The past is very hard to rewrite.",
-      "art": "cb.m3.card3"
+      "title": "What is a hash?",
+      "body": "A hash is a short code made by maths from any piece of data, like a fingerprint. Each block carries the hash of the block before it. Change even one letter in a block and its hash changes completely. Example: 'Pay Ana 5' and 'Pay Ana 6' give two totally different hashes. It works like a seal on an envelope that breaks if anyone opens it.",
+      "why": "these fingerprints are what tie the blocks together into a chain.",
+      "art": "cb.m3.card5"
     },
     {
       "kind": "card",
       "id": "c4",
       "phase": "learn",
-      "title": "Anyone can look",
-      "body": "On public blockchains like Bitcoin and Solana, anyone can read records. Addresses show, names don't.",
+      "title": "Why is the past hard to change?",
+      "body": "Say someone edits an old block. Its fingerprint changes, but the next block still holds the old one, so that link breaks, and every link after it breaks too. Meanwhile thousands of other copies still show the original, so they all disagree with the cheater.",
+      "why": "the past is extremely hard to rewrite, so the record can be trusted.",
+      "art": "cb.m3.card3"
+    },
+    {
+      "kind": "card",
+      "id": "c5",
+      "phase": "learn",
+      "title": "What is a transaction?",
+      "body": "A transaction is any action sent to a blockchain, like a payment. You send one and it's shared with the network. Computers check it: did the owner sign it, and are the coins unspent? Valid transactions go into the next block. Once that block is added, every copy updates, and the transaction is confirmed.",
+      "why": "a transaction only counts once it's in a block. That's what an app means when it says 'confirmed'.",
+      "art": "cb.m3.card6"
+    },
+    {
+      "kind": "card",
+      "id": "c6",
+      "phase": "learn",
+      "title": "What is a block explorer?",
+      "body": "A block explorer is a free website that lets anyone read every record on a public blockchain, like Bitcoin or Solana. You see addresses and amounts, but no names. An address is a long code of letters and numbers that can receive crypto, a bit like an account number.",
+      "why": "it's open and checkable, but not private. If someone links your name to your address, they can see its whole history.",
       "art": "cb.m3.card4"
     },
     {
@@ -106,7 +128,36 @@
         }
       ],
       "answer": "yes",
-      "explain": "Payments and addresses are public. Never share private keys."
+      "explain": "Payments and addresses are public. Names are not shown."
+    },
+    {
+      "kind": "choice",
+      "id": "q5",
+      "phase": "practise",
+      "prompt": "Sam secretly edits his own copy of the blockchain to give himself 100 extra coins. What happens?",
+      "choices": [
+        {
+          "id": "ignored",
+          "label": "His copy disagrees with all the others, so it's ignored"
+        },
+        {
+          "id": "rich",
+          "label": "He gets 100 coins"
+        },
+        {
+          "id": "everyone",
+          "label": "Every other copy updates to match his"
+        }
+      ],
+      "answer": "ignored",
+      "explain": "His edit breaks the fingerprint links, and thousands of other copies still show the real record. The network goes with them."
+    },
+    {
+      "kind": "card",
+      "id": "recap",
+      "phase": "practise",
+      "title": "Recap: what you now know",
+      "body": "• A blockchain is a shared record book that thousands of computers copy.\n• Blocks are linked by fingerprints (hashes), so changing the past breaks the chain.\n• Anyone can read it with a block explorer: addresses show, names don't."
     }
   ]
 }

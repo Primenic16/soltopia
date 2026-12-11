@@ -8,33 +8,55 @@
       "kind": "card",
       "id": "c1",
       "phase": "learn",
-      "title": "Address: like an inbox",
-      "body": "Your public address is a long code people send crypto to. Safe to share, like an email address.",
+      "title": "What is a public address?",
+      "body": "A public address, also called a wallet address, is a long string of letters and numbers that people use to send you crypto. It's safe to share, like an email address. Example: Ellie's stall number at the market. People need it to find her stall, but it doesn't open the stall. You can post your address, print it or text it.",
+      "why": "to receive crypto, you only ever give out your address.",
       "art": "ws.m2.card1"
     },
     {
       "kind": "card",
       "id": "c2",
       "phase": "learn",
-      "title": "Private key: the master key",
-      "body": "Your private key signs every transaction. Whoever has it controls your wallet. Never share it.",
+      "title": "What is a private key?",
+      "body": "A private key is a secret number, usually shown as a long string of characters, that controls a wallet. It signs every transaction you make, which proves you approved it. Whoever has it can sign as you and empty the wallet, with no password needed. Your wallet app keeps it hidden for you. Never share it, photograph it or paste it anywhere.",
+      "why": "anyone who sees your private key can take everything.",
       "art": "ws.m2.card2"
     },
     {
       "kind": "card",
       "id": "c3",
       "phase": "learn",
-      "title": "They come as a pair",
-      "body": "Your address is made from your key. Nobody can work the key out from the address.",
+      "title": "What is a public key?",
+      "body": "Your wallet makes a public key from your private key, using one-way maths: going forward is easy, going backwards is practically impossible. Your address comes from the public key; on Solana, the address simply is the public key. Example: a fruit smoothie is easy to blend, but nobody can turn it back into the exact fruit. So sharing your address never reveals your private key.",
+      "why": "that's why your address is safe to share and your private key isn't.",
       "art": "ws.m2.card3"
     },
     {
       "kind": "card",
       "id": "c4",
       "phase": "learn",
-      "title": "Addresses are public",
-      "body": "Anyone with your address can see its balance and history. Without the key, they can't move anything.",
+      "title": "What is a digital signature?",
+      "body": "A digital signature is a code your wallet makes with your private key for one transaction. Anyone can check it against your address, but nobody can make it without the key. Example: you press send, your wallet signs, and validators check that the signature matches your address before adding the transaction to a block. A forged signature fails the check, every time.",
+      "why": "signatures are how the network knows a send really came from you.",
+      "art": "ws.m2.card5"
+    },
+    {
+      "kind": "card",
+      "id": "c5",
+      "phase": "learn",
+      "title": "Who can see your address?",
+      "body": "The blockchain is public, so anyone with your address can look up its balance and every payment in and out, on a block explorer website. They can look, but without the private key they can't move a single coin. Example: a shop window. People see what's inside, but the door stays locked.",
+      "why": "share your address freely, but remember it shows your history to whoever has it.",
       "art": "ws.m2.card4"
+    },
+    {
+      "kind": "card",
+      "id": "c6",
+      "phase": "learn",
+      "title": "What do you share, and what do you hide?",
+      "body": "A simple rule: the address is for receiving, the private key is for spending. Share the address with anyone who pays you. Keep the key, and anything that can rebuild it, completely secret. If anyone asks for your private key, even a friend or 'support', the answer is no. Nobody needs it to send you money.",
+      "why": "one simple rule blocks most thefts.",
+      "art": "ws.m2.card6"
     },
     {
       "kind": "choice",
@@ -116,6 +138,35 @@
       ],
       "answer": "see",
       "explain": "The chain is public: they can look, but can't move anything."
+    },
+    {
+      "kind": "choice",
+      "id": "q5",
+      "phase": "practise",
+      "prompt": "Ali wants customers to pay for fish in SOL. What should he put on the sign at his stall?",
+      "choices": [
+        {
+          "id": "address",
+          "label": "His public address"
+        },
+        {
+          "id": "key",
+          "label": "His private key"
+        },
+        {
+          "id": "both",
+          "label": "Both, so payments go faster"
+        }
+      ],
+      "answer": "address",
+      "explain": "The public address is all anyone needs to pay him. The private key would let a customer take everything."
+    },
+    {
+      "kind": "card",
+      "id": "recap",
+      "phase": "practise",
+      "title": "Recap: what you now know",
+      "body": "• Public address = for receiving, safe to share; anyone can see its balance and history.\n• Private key = signs your sends; whoever has it controls the wallet. Never share it.\n• The address is made from the key, and nobody can work the key out backwards."
     }
   ]
 }

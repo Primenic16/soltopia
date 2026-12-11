@@ -8,33 +8,73 @@
       "kind": "card",
       "id": "c1",
       "phase": "learn",
-      "title": "A DEX: swap from your wallet",
-      "body": "A DEX (decentralised exchange) swaps tokens from your wallet. No company holds your funds.",
+      "title": "What is a DEX?",
+      "body": "A DEX, short for decentralised exchange, lets you swap one token for another straight from your own wallet. No company holds your money and there's no account to open. You connect your wallet, check the swap, and sign it. Compare a currency counter, where you hand your cash to a clerk, with a machine you feed yourself.",
+      "why": "you keep control of your coins the whole time.",
       "art": "so.m3.card1"
     },
     {
       "kind": "card",
       "id": "c2",
       "phase": "learn",
-      "title": "Swapping against a pool",
-      "body": "Many DEXs use pools of two tokens, like SOL/USDC. Swap one for the other; balance sets price.",
+      "title": "What is a liquidity pool?",
+      "body": "Many DEXs don't match you with another person. You swap against a liquidity pool: a pot holding two tokens, like SOL and USDC. A DEX that works this way is called an automated market maker (AMM), because code sets the price, not people. As SOL leaves the pool and USDC arrives, SOL gets pricier there. Like a fruit stall raising its price as the mangoes run low.",
+      "why": "the price you get comes from the pool's balance, not from a person.",
       "art": "so.m3.card2"
     },
     {
       "kind": "card",
       "id": "c3",
       "phase": "learn",
-      "title": "Liquidity providers",
-      "body": "Providers add both tokens and earn swap fees. Big price moves can leave them worse off: impermanent loss.",
+      "title": "What is a liquidity provider?",
+      "body": "A liquidity provider (LP) is someone who fills a pool by adding both of its tokens, for example SOL and USDC of equal value. Every swap pays a small fee into the pool, often a fraction of a percent, and providers share those fees by how much they added. Like lending your stock to a market stall and taking a small cut of every sale.",
+      "why": "pools only exist because providers put money in.",
       "art": "so.m3.card3"
     },
     {
       "kind": "card",
       "id": "c4",
       "phase": "learn",
-      "title": "Slippage",
-      "body": "Big swaps in small pools move the price. Expected vs got is slippage; your setting caps it.",
+      "title": "What is slippage?",
+      "body": "A big swap in a small pool shifts its balance a lot, so the price moves against you while you trade. The gap between the price you expected and the price you got is slippage. DEXs let you set a slippage tolerance: the most slippage you accept. Example: with a 1% tolerance, if the price moves more than 1%, the swap cancels instead of going through.",
+      "why": "your slippage setting stops a swap at a much worse price than you saw.",
       "art": "so.m3.card4"
+    },
+    {
+      "kind": "card",
+      "id": "c5",
+      "phase": "learn",
+      "title": "What is impermanent loss?",
+      "body": "When one token's price moves a lot, swaps rebalance the pool, so a provider ends up with more of the token that fell and less of the one that rose. Compared with simply keeping both tokens in a wallet, they can end up with less. That gap is impermanent loss. It's called impermanent because it shrinks if prices go back; it becomes real when the provider withdraws.",
+      "why": "earning fees isn't free money: big price moves can cost providers more.",
+      "art": "so.m3.card5"
+    },
+    {
+      "kind": "card",
+      "id": "c8",
+      "phase": "learn",
+      "title": "Example: impermanent loss in numbers",
+      "body": "Example, in a simple pool: Mo adds 1 SOL and 100 USDC while SOL is $100, so $200 in all. SOL's price doubles to $200. Traders buy SOL from the pool until its price matches, leaving Mo's share at about 0.71 SOL and 141 USDC: about $283. Had he just held, he'd have 1 SOL and 100 USDC: $300. The $17 gap is his impermanent loss, before fees.",
+      "why": "the bigger the price move, the bigger the gap.",
+      "art": "so.m3.card8"
+    },
+    {
+      "kind": "card",
+      "id": "c6",
+      "phase": "learn",
+      "title": "What is pool depth?",
+      "body": "A pool's depth, also called its liquidity, is the money sitting in it. A deep pool of $50 million (example) barely notices a $5,000 swap, so the price slips very little. A shallow pool of $50,000 (example) shifts a lot. Like pouring a bucket of water into the sea versus into a paddling pool.",
+      "why": "deeper pools mean less slippage on the same swap.",
+      "art": "so.m3.card6"
+    },
+    {
+      "kind": "card",
+      "id": "c7",
+      "phase": "learn",
+      "title": "How to measure a busy pool: volume ÷ depth",
+      "body": "A pool is named after its pair of tokens: SOL/USDC holds SOL and USDC. Each DEX, such as Orca or Raydium, keeps its own SOL/USDC pool with its own depth. A pool's 24-hour volume is the dollar value of all swaps through it in the last day. Divide volume by depth to see how busy it is. Example: $20 million through a $10 million pool gives 2: its money changed hands about twice.",
+      "why": "volume ÷ depth shows how hard a pool's money is working.",
+      "art": "so.m3.card7"
     },
     {
       "kind": "match",
@@ -116,7 +156,36 @@
         }
       ],
       "answer": "lp",
-      "explain": "When prices move, a pool share can be worth less than holding."
+      "explain": "When prices move, a provider's pool share can be worth less than just holding both tokens."
+    },
+    {
+      "kind": "choice",
+      "id": "q5",
+      "phase": "practise",
+      "prompt": "Ellie wants to swap $5,000 of USDC for SOL. Pool A holds $40 million, pool B holds $200,000 (examples). Which should slip less?",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Pool A: it's deeper"
+        },
+        {
+          "id": "b",
+          "label": "Pool B: it's smaller"
+        },
+        {
+          "id": "same",
+          "label": "Both the same"
+        }
+      ],
+      "answer": "a",
+      "explain": "The deeper pool barely notices $5,000, so its price moves less."
+    },
+    {
+      "kind": "card",
+      "id": "recap",
+      "phase": "conquer",
+      "title": "Recap: what you now know",
+      "body": "• A DEX swaps from your wallet against a liquidity pool of two tokens (an AMM); the pool's balance sets the price.\n• Liquidity providers earn swap fees but risk impermanent loss compared with just holding.\n• Deeper pools slip less; slippage tolerance caps it; volume ÷ depth shows how busy a pool is."
     },
     {
       "kind": "live",
@@ -124,7 +193,7 @@
       "phase": "conquer",
       "challenge": "pool-check",
       "title": "Real pools, real depth",
-      "intro": "Real SOL/USDC pools on Solana DEXs, from CoinGecko on-chain data: which is deepest, and how much flows through."
+      "intro": "Real SOL/USDC pools on Solana DEXs, from CoinGecko on-chain data: which is deepest, which slips less, and how busy it is."
     }
   ]
 }

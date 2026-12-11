@@ -8,33 +8,64 @@
       "kind": "card",
       "id": "c1",
       "phase": "learn",
-      "title": "Copy, paste, check",
-      "body": "Paste addresses, never type them. Check the first and last characters. Some malware swaps copied addresses.",
+      "title": "What is clipboard malware?",
+      "body": "Malware is harmful software that sneaks onto a phone or computer. One kind, clipboard malware, watches for crypto addresses you copy and quietly swaps in a thief's address when you paste. Example (made up): you copy 7xKX…sAsU but paste 9pQw…kLm2. So never type an address by hand; paste it, then check its first and last few characters against the original.",
+      "why": "a ten-second check catches typos and swapped addresses.",
       "art": "ws.m5.card1"
     },
     {
       "kind": "card",
       "id": "c2",
       "phase": "learn",
-      "title": "Match the network",
-      "body": "Tokens live on specific chains. Check the network matches both sides, like Solana to Solana. Mismatches lose funds.",
+      "title": "What is a network mismatch?",
+      "body": "A network mismatch is sending a token on one network to a wallet that expects it on another. Example: you withdraw USDC from an exchange on Ethereum, but your receiving wallet is a Solana wallet. Exchanges show a network picker when you withdraw: pick the network your receiving wallet uses, on both sides. A mismatch can lose the funds.",
+      "why": "the right address on the wrong network can still mean lost coins.",
       "art": "ws.m5.card2"
     },
     {
       "kind": "card",
       "id": "c3",
       "phase": "learn",
-      "title": "No undo button",
-      "body": "A Solana send usually can't be reversed. Wrong address? Nobody can pull it back.",
+      "title": "Why are crypto sends final?",
+      "body": "A confirmed blockchain transaction is final, or irreversible: nobody can undo it, not Solana, not your wallet, not any support desk. If you send to a wrong address, the coins belong to whoever controls that address. Example: once a customer walks off with Ali's fish, there's no till to refund from.",
+      "why": "all the checking has to happen before you press send.",
       "art": "ws.m5.card3"
     },
     {
       "kind": "card",
       "id": "c4",
       "phase": "learn",
-      "title": "Test first, then confirm",
-      "body": "Big amount? Send a small test first. Confirmed sends show on a block explorer, a public chain website.",
+      "title": "What is a test transaction?",
+      "body": "A test transaction is a small send you make first, to prove the address and network work before you send the rest. Example: before sending 200 USDC, send 1 USDC, check it arrived, then send the other 199. It costs one extra small fee. You can check any confirmed send on a block explorer by searching the address or the transaction.",
+      "why": "a small test costs a tiny fee and can save the whole amount.",
       "art": "ws.m5.card4"
+    },
+    {
+      "kind": "card",
+      "id": "c5",
+      "phase": "learn",
+      "title": "Why never send to a token address?",
+      "body": "A token address, like USDC's on Solana, identifies the token itself. It isn't anyone's inbox, and coins sent there are usually lost for good. Send to a wallet address only. Example: if a 'deposit address' matches the token address listed on CoinGecko, stop and ask for a real wallet address.",
+      "why": "token addresses are for checking which token is real, not for sending.",
+      "art": "ws.m5.card5"
+    },
+    {
+      "kind": "card",
+      "id": "c6",
+      "phase": "learn",
+      "title": "Why does one token have many addresses?",
+      "body": "A token like Tether (USDT) has its own token address on each network: one on Ethereum, a different one on Solana, and others elsewhere. Read them like any address: no 0x means Solana, 0x means an EVM network, and check the first and last characters. Your own wallet address is a separate thing.",
+      "why": "reading an address carefully tells you which network and which token you're dealing with.",
+      "art": "ws.m5.card6"
+    },
+    {
+      "kind": "card",
+      "id": "c7",
+      "phase": "learn",
+      "title": "What is address poisoning?",
+      "body": "Address poisoning is a trick where a scammer sends you a tiny or zero-value transfer from an address that starts and ends like one you often use, so it sits in your history. Example: you copy 'the last address' from your history and paste the look-alike. Copy addresses from the real source, never from your history, and check more than the first and last four characters.",
+      "why": "look-alikes are built to pass a quick glance.",
+      "art": "ws.m5.card7"
     },
     {
       "kind": "fill",
@@ -114,12 +145,41 @@
       ]
     },
     {
+      "kind": "choice",
+      "id": "q5",
+      "phase": "practise",
+      "prompt": "Bernie is withdrawing 200 USDC (example) from an exchange to his Solana wallet for the first time. What's the safest plan?",
+      "choices": [
+        {
+          "id": "plan",
+          "label": "Paste his address, check start and end, pick Solana, send a small test first"
+        },
+        {
+          "id": "type",
+          "label": "Type the address by hand and send it all at once"
+        },
+        {
+          "id": "eth",
+          "label": "Pick Ethereum: USDC is the same everywhere"
+        }
+      ],
+      "answer": "plan",
+      "explain": "Paste and check, match the network, then test small. Sends can't be undone."
+    },
+    {
+      "kind": "card",
+      "id": "recap",
+      "phase": "conquer",
+      "title": "Recap: what you now know",
+      "body": "• Paste the address, check its first and last characters, and match the network on both sides.\n• Sends are final: test a small amount first, then check it on a block explorer.\n• Send to a wallet address, never to a token's address; a token has its own address on each network."
+    },
+    {
       "kind": "live",
       "id": "live",
       "phase": "conquer",
       "challenge": "token-address",
       "title": "Check before you send",
-      "intro": "Tether's real addresses from CoinGecko: right network, every character.",
+      "intro": "Tether's real token addresses from CoinGecko: one per network. Read them like you would before any send.",
       "focus": "tether"
     }
   ]

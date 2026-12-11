@@ -8,33 +8,55 @@
       "kind": "card",
       "id": "c1",
       "phase": "learn",
-      "title": "Free tokens, sometimes real",
-      "body": "An airdrop sends tokens to many wallets, often rewarding early users. Some are real.",
+      "title": "What is an airdrop?",
+      "body": "An airdrop sends free tokens to many wallets at once. Real projects use airdrops to reward early users or spread a new token widely. A well-known Solana example is BONK, a memecoin given away to many Solana users in late 2022. Real airdrops are announced on a project's official channels, not in surprise messages.",
+      "why": "knowing how real airdrops work makes fakes easier to spot.",
       "art": "so.m7.card1"
     },
     {
       "kind": "card",
       "id": "c2",
       "phase": "learn",
-      "title": "Tokens you didn't ask for",
-      "body": "Anyone can send you tokens. A strange one proves nothing and is often bait: leave it.",
+      "title": "What are spam tokens?",
+      "body": "Anyone can send any token to your wallet address without asking. These unasked-for tokens are called spam tokens. One appearing proves nothing: it isn't a gift from anyone you know. It's often bait to make you curious. Like a parcel on your doorstep with a note: 'scan this code to claim your prize'. The safe move is to leave it alone.",
+      "why": "an unknown token is bait, and it only works if you take it.",
       "art": "so.m7.card2"
     },
     {
       "kind": "card",
       "id": "c3",
       "phase": "learn",
-      "title": "The malicious link",
-      "body": "Scam airdrops say \"claim your reward\" and link a site. Signing there can drain your wallet.",
+      "title": "What is a wallet drainer?",
+      "body": "Scam airdrops carry a message like 'claim your reward' and a link. The site looks real and asks you to connect your wallet and sign. Behind it sits a wallet drainer: a scam tool whose transaction moves your tokens to the scammer. Your wallet can be emptied in seconds, and a signed transaction on the chain can't be undone.",
+      "why": "the danger is the signature, not the token.",
       "art": "so.m7.card3"
     },
     {
       "kind": "card",
       "id": "c4",
       "phase": "learn",
-      "title": "Read before you sign",
-      "body": "Read every transaction you approve. Unexpected or unclear? Reject it. Never type your seed phrase anywhere.",
+      "title": "How to read a transaction before you sign",
+      "body": "Most wallets show what a transaction will do before you approve it. Read it. If it's unexpected, unclear, or moves more than you planned, reject it. Rejecting costs nothing. And never type your seed phrase into any site: no real airdrop, wallet or support team ever needs it.",
+      "why": "one careful 'no' protects everything in your wallet.",
       "art": "so.m7.card4"
+    },
+    {
+      "kind": "card",
+      "id": "c5",
+      "phase": "learn",
+      "title": "What is a ticker?",
+      "body": "A ticker is a coin's short trading name, like SOL, USDC or BONK. Tickers aren't unique: anyone making a token can call it BONK too, and scammers do, to ride a famous name. On CoinGecko, many coins can share one ticker. Only the token's contract or mint address proves which one is real.",
+      "why": "a ticker says what a token claims to be; the address says what it is.",
+      "art": "so.m7.card5"
+    },
+    {
+      "kind": "card",
+      "id": "c6",
+      "phase": "learn",
+      "title": "What is a market cap rank?",
+      "body": "CoinGecko gives each coin it tracks a market cap rank: #1 has the biggest market cap, #2 the next, and so on. When a search shows several coins with one ticker, the famous original usually ranks high, while copies sit far down or unranked. Rank is a clue for comparing, not proof: always confirm the address.",
+      "why": "the real-data step asks you to find the original this way.",
+      "art": "so.m7.card6"
     },
     {
       "kind": "order",
@@ -110,12 +132,41 @@
       "explain": "No real airdrop or support team ever needs your seed phrase."
     },
     {
+      "kind": "choice",
+      "id": "q5",
+      "phase": "practise",
+      "prompt": "A DM says \"BONK is pumping, get the real one here!\" with a link. Kim searches and finds several coins called BONK. What should she do?",
+      "choices": [
+        {
+          "id": "check",
+          "label": "Ignore the DM and check the mint address on official sources"
+        },
+        {
+          "id": "link",
+          "label": "Use the link: it says it's real"
+        },
+        {
+          "id": "cheap",
+          "label": "Pick the cheapest BONK"
+        }
+      ],
+      "answer": "check",
+      "explain": "Unasked DMs are a warning sign, and tickers copy easily. Only the address proves the token."
+    },
+    {
+      "kind": "card",
+      "id": "recap",
+      "phase": "conquer",
+      "title": "Recap: what you now know",
+      "body": "• Real airdrops reward users; spam tokens with 'claim' links are bait.\n• A wallet drainer needs just one signature: read it, reject the unclear, never type a seed phrase.\n• A ticker like BONK can be copied; rank is a clue, the mint or contract address is proof."
+    },
+    {
       "kind": "live",
       "id": "live",
       "phase": "conquer",
       "challenge": "ticker-check",
-      "title": "Real token or copy?",
-      "intro": "A real CoinGecko search for a famous Solana airdrop token: spot the copies.",
+      "title": "Real BONK or copy?",
+      "intro": "BONK was a famous Solana airdrop, so copycats borrow its ticker. A real CoinGecko search: how many share it, and which is the original?",
       "focus": "bonk"
     }
   ]

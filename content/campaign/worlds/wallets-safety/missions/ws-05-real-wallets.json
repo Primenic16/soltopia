@@ -8,24 +8,36 @@
       "kind": "card",
       "id": "c1",
       "phase": "learn",
-      "title": "Different networks, different addresses",
-      "body": "Solana addresses mix letters and numbers. Ethereum addresses start with 0x. Send on the matching network.",
-      "art": "ws.real.card1"
+      "title": "What is the EVM?",
+      "body": "The EVM, short for Ethereum Virtual Machine, is the engine that runs smart contracts on Ethereum. Other networks copied it, such as Base, Arbitrum and Polygon. They're separate networks, but they share the same address format, so one EVM wallet address works on all of them. Example: one phone number that works in several countries.",
+      "why": "one EVM wallet covers many networks, but each send still happens on one chosen network.",
+      "art": "ws.real.card2"
     },
     {
       "kind": "card",
       "id": "c2",
       "phase": "learn",
-      "title": "EVM: Ethereum Virtual Machine",
-      "body": "Ethereum's programs run on the EVM. Base, Arbitrum and Polygon use it too. One address works across them.",
-      "art": "ws.real.card2"
+      "title": "How do you tell Solana and EVM addresses apart?",
+      "body": "EVM addresses start with 0x followed by 40 characters (0 to 9 and a to f). Solana addresses never start with 0x and are 32 to 44 characters, mixing capitals and small letters. Example (made up, shortened): 0x71C7…976F is an EVM address; 7xKX…sAsU is a Solana address.",
+      "why": "one look at the start tells you which network family an address belongs to.",
+      "art": "ws.real.card1"
     },
     {
       "kind": "card",
       "id": "c3",
       "phase": "learn",
-      "title": "Wallets for Solana",
-      "body": "Real wallets from official sites. Soltopia isn't paid by them. Not advice: pick what suits you.",
+      "title": "What is a token address?",
+      "body": "A token address is the address of the smart contract that created a token; on Solana it's called the mint address. It identifies the token, like a barcode. Example: USDC exists on many networks, with a different token address on each. Your wallet address is a different thing: it's where you receive. You send to a wallet address, never to a token address.",
+      "why": "a token address tells you which token is real; it's never where you send money.",
+      "art": "ws.real.card7"
+    },
+    {
+      "kind": "card",
+      "id": "c4",
+      "phase": "learn",
+      "title": "Which wallets work with Solana?",
+      "body": "These are real, popular wallets for Solana, from their official sites. Phantom and Solflare are wallet apps built for Solana, on phone and browser. Backpack is a self-custody wallet for Solana, Ethereum, Base and more. Soltopia isn't paid by any of them, and this isn't advice: compare them and pick what suits you.",
+      "why": "knowing the real names makes fakes easier to spot.",
       "links": [
         {
           "name": "Phantom",
@@ -46,10 +58,11 @@
     },
     {
       "kind": "card",
-      "id": "c4",
+      "id": "c5",
       "phase": "learn",
-      "title": "Wallets for EVM networks",
-      "body": "These use 0x addresses across EVM networks. Ethereum's site lists more to compare.",
+      "title": "Which wallets work with EVM networks?",
+      "body": "For Ethereum and other EVM networks, MetaMask is the best-known wallet, and Rabby is another wallet made for EVM networks. Both use one 0x address across EVM networks; you switch network inside the app. Ethereum's own site, ethereum.org, has a wallet finder that compares many more by feature and device.",
+      "why": "one EVM wallet can hold your coins on Ethereum, Base, Arbitrum and Polygon.",
       "links": [
         {
           "name": "MetaMask",
@@ -70,10 +83,11 @@
     },
     {
       "kind": "card",
-      "id": "c5",
+      "id": "c6",
       "phase": "learn",
-      "title": "Hardware keeps keys offline",
-      "body": "Keeps your keys offline. Plug in only to approve transactions. Buy only from the maker's own site.",
+      "title": "Which companies make hardware wallets?",
+      "body": "Ledger and Trezor make hardware wallets: small devices that keep your keys offline and work with Bitcoin, Ethereum, Solana and more. You connect only to approve a transaction on the device's own screen. Buy only from the maker's own site, never second-hand: a tampered device could come with keys someone else knows.",
+      "why": "a hardware wallet is only safe if nobody touched it before you.",
       "links": [
         {
           "name": "Ledger",
@@ -89,10 +103,11 @@
     },
     {
       "kind": "card",
-      "id": "c6",
+      "id": "c7",
       "phase": "learn",
-      "title": "Fakes copy real names",
-      "body": "Fakes hide in ads, app stores, DMs. Use trusted links. Never type your seed phrase into a website.",
+      "title": "How do fake wallet apps trick people?",
+      "body": "Scammers publish fake wallets with real names, in search ads, app stores and DMs (direct messages: private chats on social apps). A fake wallet steals your seed phrase the moment you create or restore a wallet in it. Type the official site address yourself, or use a bookmark, and download from there. Example: 'Phantom' from a DM link is not Phantom.",
+      "why": "the right name from the wrong link is still the wrong app.",
       "art": "ws.real.card6"
     },
     {
@@ -143,8 +158,8 @@
       "id": "q3",
       "phase": "practise",
       "prompt": "Fill the gap.",
-      "explain": "They're separate networks sharing the EVM, so one address format works.",
-      "text": "Base, Arbitrum and Polygon all use the same ___, so one address works on each.",
+      "explain": "They're separate networks sharing the EVM, so one wallet address works on each.",
+      "text": "Base, Arbitrum and Polygon all use the same ___, so one wallet address works on each.",
       "options": [
         "EVM",
         "network",
@@ -174,7 +189,7 @@
         }
       ],
       "answer": "official",
-      "explain": "Scammers copy names in ads and DMs. Go to the official site."
+      "explain": "Scammers copy names in ads and DMs. Type the official site yourself, or use a bookmark."
     },
     {
       "kind": "choice",
@@ -199,12 +214,41 @@
       "explain": "Coins stay on-chain. A hardware wallet keeps keys offline, away from hackers."
     },
     {
+      "kind": "choice",
+      "id": "q6",
+      "phase": "practise",
+      "prompt": "Lea's friend wants to pay her in USDC on Base. Which address should Lea give him?",
+      "choices": [
+        {
+          "id": "wallet",
+          "label": "Her own 0x wallet address"
+        },
+        {
+          "id": "token",
+          "label": "USDC's token address on Base"
+        },
+        {
+          "id": "seed",
+          "label": "Her seed phrase, so he can check"
+        }
+      ],
+      "answer": "wallet",
+      "explain": "You receive at your wallet address. USDC's token address identifies the token itself; coins sent there are usually lost."
+    },
+    {
+      "kind": "card",
+      "id": "recap",
+      "phase": "conquer",
+      "title": "Recap: what you now know",
+      "body": "• EVM addresses start with 0x (Ethereum, Base, Arbitrum, Polygon); Solana addresses don't.\n• Your wallet address is where you receive; a token's address identifies the token and differs on each network.\n• Get wallets only from the official site, typed yourself or bookmarked."
+    },
+    {
       "kind": "live",
       "id": "live",
       "phase": "conquer",
       "challenge": "network-check",
       "title": "Which network is this?",
-      "intro": "USDC's real token addresses from CoinGecko: tell a Solana address from an EVM one.",
+      "intro": "USDC's real token addresses from CoinGecko: tell Solana from EVM, and count how many networks it's on.",
       "focus": "usd-coin"
     }
   ]

@@ -8,8 +8,9 @@
       "kind": "card",
       "id": "mfx-c1",
       "phase": "learn",
-      "title": "Mastery challenge",
-      "body": "Everything from this world, then two real market reads. Clear it to open the next world.",
+      "title": "How the mastery challenge works",
+      "body": "Time to show everything from Market Fundamentals: supply and demand, candles, trends, volume, volatility, timeframes, market cap, liquidity, the whole market, coin pages and profit. No new lessons here, just questions, then two real-data reads: Solana candles and a hidden coin's trend, called with the game's 5% / 2% rule.",
+      "why": "pass it and World 4 opens.",
       "art": "mf.mastery.card1"
     },
     {
@@ -109,6 +110,169 @@
       "explain": "Each bounce and dip lands lower: a downtrend."
     },
     {
+      "kind": "choice",
+      "id": "mfx-q5",
+      "phase": "practise",
+      "prompt": "A coin rose 6% on three times its usual volume (examples). Fairest reading?",
+      "choices": [
+        {
+          "id": "money",
+          "label": "Far more money than usual traded behind the rise"
+        },
+        {
+          "id": "people",
+          "label": "Three times more people bought it"
+        },
+        {
+          "id": "next",
+          "label": "It will rise again tomorrow"
+        }
+      ],
+      "answer": "money",
+      "explain": "Volume is money traded, compared with the coin's usual. It describes the past, not tomorrow."
+    },
+    {
+      "kind": "fill",
+      "id": "mfx-q6",
+      "phase": "practise",
+      "prompt": "Fill the gap.",
+      "explain": "(108 − 96) ÷ 100 × 100 = 12%.",
+      "text": "Open 100, high 108, low 96: a ___ daily swing.",
+      "options": [
+        "12%",
+        "8%",
+        "4%"
+      ],
+      "answer": [
+        "12%"
+      ]
+    },
+    {
+      "kind": "choice",
+      "id": "mfx-q7",
+      "phase": "practise",
+      "prompt": "Six 4-hour candles make one daily candle. The daily close is…",
+      "choices": [
+        {
+          "id": "last",
+          "label": "The last candle's close"
+        },
+        {
+          "id": "highest",
+          "label": "The highest close of the six"
+        },
+        {
+          "id": "first",
+          "label": "The first candle's open"
+        }
+      ],
+      "answer": "last",
+      "explain": "Daily candle: first open, highest high, lowest low, last close."
+    },
+    {
+      "kind": "choice",
+      "id": "mfx-q8",
+      "phase": "practise",
+      "prompt": "Coin A: $0.10 × 10 billion coins. Coin B: $100 × 1 million coins. Bigger market cap?",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Coin A"
+        },
+        {
+          "id": "b",
+          "label": "Coin B"
+        },
+        {
+          "id": "same",
+          "label": "They're equal"
+        }
+      ],
+      "answer": "a",
+      "explain": "A is $1 billion, B is $100 million. Price alone misleads."
+    },
+    {
+      "kind": "fill",
+      "id": "mfx-q9",
+      "phase": "practise",
+      "prompt": "Fill the gap.",
+      "explain": "Spread = lowest ask − highest bid = 50 − 49 = 1.",
+      "text": "Highest bid 49, lowest ask 50: the spread is ___.",
+      "options": [
+        "1",
+        "49",
+        "99"
+      ],
+      "answer": [
+        "1"
+      ]
+    },
+    {
+      "kind": "choice",
+      "id": "mfx-q10",
+      "phase": "practise",
+      "prompt": "Whole market 2,000 billion, Bitcoin 1,100 billion (examples). Bitcoin dominance?",
+      "choices": [
+        {
+          "id": "55",
+          "label": "55%"
+        },
+        {
+          "id": "11",
+          "label": "11%"
+        },
+        {
+          "id": "45",
+          "label": "45%"
+        }
+      ],
+      "answer": "55",
+      "explain": "1,100 ÷ 2,000 × 100 = 55%: more than half."
+    },
+    {
+      "kind": "match",
+      "id": "mfx-q11",
+      "phase": "practise",
+      "prompt": "Match each coin-page line to its meaning.",
+      "explain": "Each line on a coin page answers a different question.",
+      "pairs": [
+        {
+          "left": "24h change",
+          "right": "Now versus 24 hours ago"
+        },
+        {
+          "left": "Max supply",
+          "right": "A fixed limit on coins, if any"
+        },
+        {
+          "left": "Resistance",
+          "right": "A recent high where sellers stepped in"
+        }
+      ]
+    },
+    {
+      "kind": "choice",
+      "id": "mfx-q12",
+      "phase": "practise",
+      "prompt": "$100 of a coin moves −10%. What is it worth now (before fees)?",
+      "choices": [
+        {
+          "id": "90",
+          "label": "$90"
+        },
+        {
+          "id": "110",
+          "label": "$110"
+        },
+        {
+          "id": "100",
+          "label": "$100"
+        }
+      ],
+      "answer": "90",
+      "explain": "$100 × (1 − 0.10) = $90. A drop makes the amount smaller."
+    },
+    {
       "kind": "live",
       "id": "mfx-live1",
       "phase": "conquer",
@@ -122,7 +286,7 @@
       "phase": "conquer",
       "challenge": "trend-spotter",
       "title": "Real trend",
-      "intro": "A real 30-day chart from CoinGecko, coin name hidden."
+      "intro": "A real chart of about 30 daily candles from CoinGecko, coin name hidden. Call the trend with the game's 5% / 2% rule."
     }
   ]
 }

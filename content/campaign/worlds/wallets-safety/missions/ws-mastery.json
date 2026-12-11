@@ -8,8 +8,9 @@
       "kind": "card",
       "id": "c1",
       "phase": "learn",
-      "title": "The big check",
-      "body": "Everything from this world in one go: wallets, keys, seed phrases, custody, sending, fees, exchanges and scams.",
+      "title": "What does this final check cover?",
+      "body": "Time to show everything from Wallets and Safety: wallets, private keys and public addresses, the seed phrase, hot and cold wallets, custody, Solana vs EVM addresses, token addresses, sending safely, network fees, CEXs and DEXs, phishing, copycat tokens, rug pulls and other too-good-to-be-true offers. No new lessons here, just questions and real data.",
+      "why": "pass it and World 3 opens.",
       "art": "ws.mastery.card1"
     },
     {
@@ -114,6 +115,138 @@
       "answer": [
         "SOL"
       ]
+    },
+    {
+      "kind": "choice",
+      "id": "mq6",
+      "phase": "practise",
+      "prompt": "Your phone breaks. Where are your coins?",
+      "choices": [
+        {
+          "id": "chain",
+          "label": "Still on the blockchain; your backup restores the wallet"
+        },
+        {
+          "id": "phone",
+          "label": "Inside the broken phone"
+        },
+        {
+          "id": "company",
+          "label": "At the phone company"
+        }
+      ],
+      "answer": "chain",
+      "explain": "Coins are recorded on the blockchain. A wallet only holds the keys, and the backup rebuilds them."
+    },
+    {
+      "kind": "choice",
+      "id": "mq7",
+      "phase": "practise",
+      "prompt": "A friend wants to pay you USDC on Base. What do you send them?",
+      "choices": [
+        {
+          "id": "wallet",
+          "label": "Your 0x wallet address"
+        },
+        {
+          "id": "token",
+          "label": "USDC's token address on Base"
+        },
+        {
+          "id": "key",
+          "label": "Your private key"
+        }
+      ],
+      "answer": "wallet",
+      "explain": "You receive at your wallet address. A token's address identifies the token; it's never where you send."
+    },
+    {
+      "kind": "choice",
+      "id": "mq8",
+      "phase": "practise",
+      "prompt": "On a DEX, who holds the keys while you swap?",
+      "choices": [
+        {
+          "id": "you",
+          "label": "You, in your own wallet"
+        },
+        {
+          "id": "company",
+          "label": "The company running the DEX"
+        },
+        {
+          "id": "bank",
+          "label": "A bank"
+        }
+      ],
+      "answer": "you",
+      "explain": "A DEX is a program you swap on from your own wallet, so the keys stay with you."
+    },
+    {
+      "kind": "choice",
+      "id": "mq9",
+      "phase": "practise",
+      "prompt": "Two coins share the ticker FROG. How do you tell which is real?",
+      "choices": [
+        {
+          "id": "address",
+          "label": "Check the token address on the official site or CoinGecko"
+        },
+        {
+          "id": "ticker",
+          "label": "The ticker tells you"
+        },
+        {
+          "id": "logo",
+          "label": "Pick the nicer logo"
+        }
+      ],
+      "answer": "address",
+      "explain": "Tickers and logos are easy to copy. Only the token address proves the token."
+    },
+    {
+      "kind": "choice",
+      "id": "mq10",
+      "phase": "practise",
+      "prompt": "A team launches a token, buyers pile in, then the team pulls the unlocked liquidity and vanishes. What is that?",
+      "choices": [
+        {
+          "id": "rug",
+          "label": "A rug pull"
+        },
+        {
+          "id": "stake",
+          "label": "Staking"
+        },
+        {
+          "id": "fee",
+          "label": "A network fee"
+        }
+      ],
+      "answer": "rug",
+      "explain": "That's a rug pull. Unlocked liquidity lets the team take the money out at any time."
+    },
+    {
+      "kind": "choice",
+      "id": "mq11",
+      "phase": "practise",
+      "prompt": "You're about to send a big amount to a new address. What comes first?",
+      "choices": [
+        {
+          "id": "test",
+          "label": "Check start, end and network, then send a small test"
+        },
+        {
+          "id": "all",
+          "label": "Send it all at once to save fees"
+        },
+        {
+          "id": "type",
+          "label": "Type the address by hand to be sure"
+        }
+      ],
+      "answer": "test",
+      "explain": "Paste and check, match the network, test small. Sends can't be undone."
     },
     {
       "kind": "live",

@@ -8,8 +8,9 @@
       "kind": "card",
       "id": "c1",
       "phase": "learn",
-      "title": "Swing points",
-      "body": "Swing high: a peak between lower highs. Swing low: a dip between higher lows. Trends come from these.",
+      "title": "What are swing highs and swing lows?",
+      "body": "Price rarely moves in a straight line; it zigzags. A swing high is a peak: a high with lower highs on both sides of it. A swing low is a dip: a low with higher lows on both sides. Like waves at the beach, each one has a crest and a trough. Trends are read by comparing these peaks and dips with each other.",
+      "why": "swing points turn a messy zigzag into something you can compare.",
       "art": "rc.m3.card1",
       "demo": {
         "illustration": true,
@@ -57,25 +58,111 @@
       "kind": "card",
       "id": "c2",
       "phase": "learn",
-      "title": "Up and down structure",
-      "body": "Higher highs and higher lows: uptrend. Lower highs and lower lows: downtrend. Compare each swing with the last.",
+      "title": "What is market structure?",
+      "body": "Market structure is the pattern the swing highs and swing lows make. Higher highs and higher lows, each peak and dip above the last, is an uptrend structure. Lower highs and lower lows is a downtrend structure. Example: dips at $90, then $95, then $99 are higher lows. Like a staircase: going up, every step sits above the one before.",
+      "why": "comparing swings, not single candles, shows the chart's direction.",
       "art": "rc.m3.card2"
+    },
+    {
+      "kind": "card",
+      "id": "c8",
+      "phase": "learn",
+      "title": "What is a lower low?",
+      "body": "A lower low is a low that sits below the low before it; a higher low sits above it. You can compare swing lows, the dips, or simply compare each candle's low with the previous candle's low. Example: one candle's low is 105, the next candle's low is 103: that's a lower low. Highs work the same way: a higher high tops the high before it.",
+      "why": "spotting lower lows and higher highs is how you check a trend step by step.",
+      "art": "rc.m3.card8"
     },
     {
       "kind": "card",
       "id": "c3",
       "phase": "learn",
-      "title": "The first crack",
-      "body": "In an uptrend, the first lower low shows the pattern changed. That's past fact, not a forecast.",
+      "title": "What is a trend reversal?",
+      "body": "A trend reversal is when a trend changes direction. In an uptrend, watch the dips. The first lower low, a dip below the dip before it, shows the up structure has broken: an early sign of a possible reversal. That's a past fact about the chart. It is not a forecast: price might turn back up tomorrow, or keep falling.",
+      "why": "noticing a change is useful; pretending it predicts is not.",
       "art": "rc.m3.card3"
     },
     {
       "kind": "card",
       "id": "c4",
       "phase": "learn",
-      "title": "When points disagree",
-      "body": "Higher highs with lower lows means wider swings. When swings disagree, call it unclear.",
+      "title": "What if the swings disagree?",
+      "body": "Sometimes the swings disagree. Higher highs with lower lows means the swings are getting wider both ways. Lower highs with higher lows means they're getting tighter, a shape traders call a triangle. Neither is a clear trend. When peaks and dips point different ways, the honest reading is 'unclear'. Saying 'I can't tell' is a valid chart reading.",
+      "why": "forcing a trend onto a messy chart is how readers fool themselves.",
       "art": "rc.m3.card4"
+    },
+    {
+      "kind": "card",
+      "id": "c5",
+      "phase": "learn",
+      "title": "What is consolidation?",
+      "body": "Consolidation is a sideways stretch: peaks keep stopping at about the same ceiling and dips at about the same floor. Buyers and sellers are balanced, and the chart ends about where it started. Traders also call it a range. Like the island ferry crossing the bay and back all day: lots of movement, but no distance travelled by evening.",
+      "why": "sideways is a real reading, not a failure to find a trend.",
+      "art": "rc.m3.card5"
+    },
+    {
+      "kind": "card",
+      "id": "c6",
+      "phase": "learn",
+      "title": "How do you work out the change from start to end?",
+      "body": "A quick check: compare the chart's first open with its last close. Work out the change in percent: (last − first) ÷ first × 100. From $100 to $106 (example): 6 ÷ 100 × 100 = +6%. From $100 to $97: −3%. A plus sign means the chart ended higher than it started; a minus sign means it ended lower.",
+      "why": "the real-data check asks whether the chart ended higher or lower.",
+      "art": "rc.m3.card6"
+    },
+    {
+      "kind": "card",
+      "id": "c7",
+      "phase": "learn",
+      "title": "How does the live check score a trend?",
+      "body": "Real charts are messy, so the real-data check uses one simple rule. Uptrend: it ended 5% or more higher than it started, with the line heading up overall. Downtrend: 5% or more lower, with the line heading down. Sideways: it ended within 2% of where it started. Anything else counts as unclear and isn't asked.",
+      "why": "read the swings first, then check the start-to-end change against this rule.",
+      "art": "rc.m3.card7",
+      "demo": {
+        "illustration": true,
+        "candles": [
+          [
+            100,
+            103,
+            99,
+            102
+          ],
+          [
+            102,
+            105,
+            101,
+            104
+          ],
+          [
+            104,
+            105,
+            101,
+            102
+          ],
+          [
+            102,
+            106,
+            101,
+            105
+          ],
+          [
+            105,
+            108,
+            104,
+            107
+          ],
+          [
+            107,
+            107.5,
+            104,
+            105
+          ],
+          [
+            105,
+            109,
+            104,
+            108
+          ]
+        ]
+      }
     },
     {
       "kind": "choice",
@@ -150,7 +237,7 @@
       "kind": "chart-pick",
       "id": "q2",
       "phase": "practise",
-      "prompt": "Practice chart: tap the first candle that makes a lower low.",
+      "prompt": "Practice chart: compare each candle's low with the one before. Tap the first lower low.",
       "chart": {
         "illustration": true,
         "candles": [
@@ -199,13 +286,13 @@
         ]
       },
       "answer": 5,
-      "explain": "The sixth candle dipped to 103, below the last dip at 104."
+      "explain": "The sixth candle dipped to 103, below the previous candle's low of 105."
     },
     {
       "kind": "choice",
       "id": "q3",
       "phase": "practise",
-      "prompt": "Practice chart: lower highs and lower lows. What is it?",
+      "prompt": "Practice chart: look at the peaks and dips. What is it?",
       "choices": [
         {
           "id": "up",
@@ -286,12 +373,41 @@
       ]
     },
     {
+      "kind": "choice",
+      "id": "q5",
+      "phase": "practise",
+      "prompt": "A coin (example) opened at $50 and closed at $50.60 a month later, wobbling up and down. How would the real-data check score it?",
+      "choices": [
+        {
+          "id": "sideways",
+          "label": "Sideways: it ended within 2% of the start"
+        },
+        {
+          "id": "up",
+          "label": "Uptrend: it ended higher"
+        },
+        {
+          "id": "down",
+          "label": "Downtrend"
+        }
+      ],
+      "answer": "sideways",
+      "explain": "(50.60 − 50) ÷ 50 × 100 = +1.2%. That's within 2%, so the rule calls it sideways, even though it ended a little higher."
+    },
+    {
+      "kind": "card",
+      "id": "recap",
+      "phase": "conquer",
+      "title": "Recap: what you now know",
+      "body": "• Higher highs and higher lows = uptrend; lower highs and lower lows = downtrend; mixed swings = unclear.\n• The first lower low shows a change in the past, not a forecast.\n• The real-data check: 5% or more up or down, with the line heading that way, is a trend; within 2% is sideways."
+    },
+    {
       "kind": "live",
       "id": "live",
       "phase": "conquer",
       "challenge": "trend-spotter",
       "title": "Spot the structure",
-      "intro": "Real daily candles from CoinGecko, coin name hidden: read the trend from its highs and lows."
+      "intro": "Real daily candles from CoinGecko, coin name hidden. Read the swings, then use the rule: 5% or more up or down, with the line heading that way, is a trend; within 2% is sideways."
     }
   ]
 }

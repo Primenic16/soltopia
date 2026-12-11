@@ -8,33 +8,64 @@
       "kind": "card",
       "id": "c1",
       "phase": "learn",
-      "title": "Your wallet's backup words",
-      "body": "Your seed phrase, usually 12 or 24 words, rebuilds all your keys on any device.",
+      "title": "What is a seed phrase?",
+      "body": "A seed phrase, also called a recovery phrase, is a list of 12 or 24 ordinary words in a set order, picked from a standard list of 2,048 words. Your wallet shows it once, when you create the wallet. Those words can rebuild all your private keys in any compatible wallet app. Example: lose the phone, keep the words, and you get everything back.",
+      "why": "the seed phrase is the master backup of your whole wallet.",
       "art": "ws.m3.card1"
     },
     {
       "kind": "card",
       "id": "c2",
       "phase": "learn",
-      "title": "Seed phrase = full control",
-      "body": "Whoever has your seed phrase controls every coin in the wallet. No phone or password needed.",
+      "title": "What can someone do with your seed phrase?",
+      "body": "Whoever has your seed phrase controls every coin in that wallet. They don't need your phone, your password or your fingerprint: they type the words into their own wallet app and move everything out. Changing your app password doesn't help. Example: it's like handing someone a copy of every key you own.",
+      "why": "your seed phrase is worth exactly what your wallet holds.",
       "art": "ws.m3.card2"
     },
     {
       "kind": "card",
       "id": "c3",
       "phase": "learn",
-      "title": "Never share, never type it in",
-      "body": "Never share your seed phrase. Never type it into a website, chat or form. Real support never asks.",
+      "title": "What does restoring a wallet mean?",
+      "body": "Restoring a wallet means typing your seed phrase into a wallet app to rebuild your keys, for example on a new phone. That's the only time you ever type the words: into a wallet app you installed yourself from the official site. Never type them into a website, chat, form or email, and never share them. Real support from any wallet or exchange never asks for them.",
+      "why": "almost every 'helper' who asks for the words is a thief.",
       "art": "ws.m3.card3"
     },
     {
       "kind": "card",
       "id": "c4",
       "phase": "learn",
-      "title": "Store it offline",
-      "body": "Write it on paper or metal; keep it safe and private. No screenshots, notes apps, email or cloud.",
+      "title": "Where should you store a seed phrase?",
+      "body": "Write the words on paper, or stamp them on metal, and keep them somewhere safe and private. No screenshots, notes apps, emails or cloud drives: if that phone or account is ever hacked, the words leak. Example: Bernie keeps his on paper in a locked drawer at home, never on his phone.",
+      "why": "words that are offline can't be stolen by a hacker far away.",
       "art": "ws.m3.card4"
+    },
+    {
+      "kind": "card",
+      "id": "c5",
+      "phase": "learn",
+      "title": "Why do order and spelling matter?",
+      "body": "The words must be in the exact order and spelled exactly right. A wrong word or a swapped pair won't bring your wallet back. Check each word as you write it, then read your copy back against the screen before you continue. Example: some people keep two copies in two safe places, in case of fire or flood.",
+      "why": "a backup with a mistake is no backup at all.",
+      "art": "ws.m3.card5"
+    },
+    {
+      "kind": "card",
+      "id": "c6",
+      "phase": "learn",
+      "title": "How do scammers ask for your seed phrase?",
+      "body": "Scammers know the seed phrase is everything, so they invent reasons to ask for it: a 'wallet upgrade', a 'prize claim', a 'sync error', a pop-up asking you to 'verify'. The story changes; the request doesn't. If anything asks for your words, it's a scam, however official it looks.",
+      "why": "you don't need to understand the story to spot the request.",
+      "art": "ws.m3.card6"
+    },
+    {
+      "kind": "card",
+      "id": "c7",
+      "phase": "learn",
+      "title": "Is sharing only some of the words safe?",
+      "body": "No. A thief who knows most of your words can let a computer try the missing ones. Example: with 11 of your 12 words, there are only 2,048 choices for the last word, and a computer checks them all in seconds. So never share any part of your seed phrase, not one word, not half, not 'just to check'.",
+      "why": "part of the phrase can be almost as dangerous as all of it.",
+      "art": "ws.m3.card7"
     },
     {
       "kind": "match",
@@ -121,6 +152,35 @@
       ],
       "answer": "leave",
       "explain": "Never type your seed phrase into a website. Even part helps a thief."
+    },
+    {
+      "kind": "choice",
+      "id": "q5",
+      "phase": "practise",
+      "prompt": "A pop-up appears: \"Sync error. Enter your 12 words to fix your wallet.\" Kim wasn't restoring anything. What should she do?",
+      "choices": [
+        {
+          "id": "close",
+          "label": "Close it and never type the words"
+        },
+        {
+          "id": "type",
+          "label": "Type them in, it looks official"
+        },
+        {
+          "id": "chat",
+          "label": "Send them to support in a chat first"
+        }
+      ],
+      "answer": "close",
+      "explain": "Any request for the seed phrase is a scam, whatever the story. Only type it into a wallet app you installed yourself, to restore."
+    },
+    {
+      "kind": "card",
+      "id": "recap",
+      "phase": "practise",
+      "title": "Recap: what you now know",
+      "body": "• Seed phrase = 12 or 24 words that rebuild all your keys; whoever has it controls everything.\n• Never share it or type it into a site, chat or form. Real support never asks.\n• Write it on paper or metal, in the right order, and keep it offline."
     }
   ]
 }

@@ -8,33 +8,55 @@
       "kind": "card",
       "id": "c1",
       "phase": "learn",
-      "title": "Market cap recap",
-      "body": "Market cap is price × circulating supply: the value of all coins, not one.",
+      "title": "What is market cap?",
+      "body": "Market cap, short for market capitalisation, is price × circulating supply (the coins out right now). It's the value of all the coins together, not just one. $2 per coin × 50 million coins (example) = a $100 million market cap. Like valuing Ali's whole catch: the price of one fish tells you little until you know how many fish there are.",
+      "why": "market cap shows how big a coin really is.",
       "art": "mf.m7.card1"
     },
     {
       "kind": "card",
       "id": "c2",
       "phase": "learn",
-      "title": "Price alone misleads",
-      "body": "$0.01 isn't automatically cheap, nor $1,000 expensive. Tiny price plus huge supply can mean huge cap.",
+      "title": "Does a low price mean a small coin?",
+      "body": "$0.01 isn't automatically cheap, and $1,000 isn't automatically expensive. A tiny price with a huge supply can mean a huge market cap. A $1 stablecoin can be bigger than a coin costing over $100, because billions of stablecoins exist. Without the supply, price alone can't tell you which coin is bigger.",
+      "why": "comparing prices instead of caps is a very common beginner mistake.",
       "art": "mf.m7.card2"
     },
     {
       "kind": "card",
       "id": "c3",
       "phase": "learn",
-      "title": "Large caps and small caps",
-      "body": "Large caps like Bitcoin and Ethereum are big and busy. Small caps are smaller and usually swing more.",
+      "title": "What are large caps and small caps?",
+      "body": "Large caps are the biggest coins by market cap, like Bitcoin and Ethereum, each worth many billions of dollars. Small caps are worth far less, often just millions. Coins in between are called mid caps; the exact cut-offs differ from site to site. Large caps are usually busy and heavily traded. Small caps usually trade less and swing more, both up and down.",
+      "why": "a coin's size hints at how it tends to behave.",
       "art": "mf.m7.card3"
     },
     {
       "kind": "card",
       "id": "c4",
       "phase": "learn",
-      "title": "Moving a big ship",
-      "body": "Moving a large cap 10% takes far more money. That's one reason small caps jump more.",
+      "title": "Why do small caps move more?",
+      "body": "To move a coin's price 10%, a lot of buying or selling is needed compared with the coin's size. For a large cap, that takes enormous sums. For a small cap, much less money can do it. Picture a ferry and a rowing boat: the same push barely moves the ferry but sends the rowing boat spinning.",
+      "why": "it's one reason small caps jump more.",
       "art": "mf.m7.card4"
+    },
+    {
+      "kind": "card",
+      "id": "c5",
+      "phase": "learn",
+      "title": "How to rank coins by market cap",
+      "body": "To rank coins by size, sort them by market cap, biggest first, never by price. Sites show this as a rank: #1 is the biggest. Example: Coin P costs $50 with 2 million coins out, a $100 million cap. Coin Q costs $0.50 with 1 billion out, a $500 million cap (examples). Q ranks higher even though its price is far lower.",
+      "why": "the live challenge asks you to rank real coins by market cap.",
+      "art": "mf.m7.card5"
+    },
+    {
+      "kind": "card",
+      "id": "c6",
+      "phase": "learn",
+      "title": "How to price part of a coin",
+      "body": "Remember from Crypto Basics: you can buy part of a coin. 0.01 means one hundredth, so 0.01 of a coin costs its price divided by 100. If 1 coin costs $50,000 (example), 0.01 of it costs $500. Market cap works the other way round: it multiplies one coin's price by every coin that's out.",
+      "why": "the live challenge starts with this quick slice sum.",
+      "art": "mf.m7.card6"
     },
     {
       "kind": "fill",
@@ -118,12 +140,41 @@
       "explain": "X is $10 million, Y is $100 million."
     },
     {
+      "kind": "choice",
+      "id": "q5",
+      "phase": "practise",
+      "prompt": "Lea's friend says: \"Coin Z is only $0.002, so it's tiny.\" What should Lea check before agreeing?",
+      "choices": [
+        {
+          "id": "cap",
+          "label": "Its market cap: price × circulating supply"
+        },
+        {
+          "id": "nothing",
+          "label": "Nothing: a low price means a small coin"
+        },
+        {
+          "id": "logo",
+          "label": "How nice its logo looks"
+        }
+      ],
+      "answer": "cap",
+      "explain": "A tiny price says nothing about size. With a huge supply, a $0.002 coin can have a big market cap."
+    },
+    {
+      "kind": "card",
+      "id": "recap",
+      "phase": "conquer",
+      "title": "Recap: what you now know",
+      "body": "• Market cap = price × circulating supply: the value of all the coins.\n• Rank coins by market cap, not price; a cheap coin can be huge.\n• Large caps take far more money to move; small caps usually swing more."
+    },
+    {
       "kind": "live",
       "id": "live",
       "phase": "conquer",
       "challenge": "coin-ranking",
       "title": "Cap Ranking",
-      "intro": "Real prices and market caps for five big coins from CoinGecko: rank them by total value, not by price."
+      "intro": "Real prices and market caps from CoinGecko: price 0.01 BTC, rank the big blockchains by market cap, then compare SOL with a $1 stablecoin."
     }
   ]
 }

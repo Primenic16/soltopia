@@ -8,33 +8,64 @@
       "kind": "card",
       "id": "c1",
       "phase": "learn",
-      "title": "Tokens on Solana",
-      "body": "Most Solana tokens, like USDC, use the standard SPL token program. A wallet holds many.",
+      "title": "What is an SPL token?",
+      "body": "Solana's own coin is SOL. Almost everything else you hold on Solana, like USDC or BONK, is a token. Most are made with Solana's standard token program, so they're called SPL tokens. Because they follow one standard, any Solana wallet can hold and show them, the way any phone can play a standard music file.",
+      "why": "one standard means one wallet can hold many different tokens.",
       "art": "so.m4.card1"
     },
     {
       "kind": "card",
       "id": "c2",
       "phase": "learn",
-      "title": "The mint address",
-      "body": "Each SPL token has a mint address, its unique ID. Names can repeat; mint addresses can't.",
+      "title": "What is a mint address?",
+      "body": "Each SPL token has a mint address: its unique ID on Solana, like a passport number. On Ethereum and other EVM networks the same idea is called a contract address. One coin has a different token address on each network: USDC on Solana and USDC on Ethereum have different ones. Your wallet address is something else, and on EVM networks it stays the same everywhere.",
+      "why": "a token address says which token it is; a wallet address says whose wallet it is.",
       "art": "so.m4.card2"
     },
     {
       "kind": "card",
       "id": "c3",
       "phase": "learn",
-      "title": "Anyone can make a token",
-      "body": "Making a Solana token is cheap and quick. Anyone can, with any name or logo.",
+      "title": "Who can make a token?",
+      "body": "Making a Solana token is cheap and takes minutes. Anyone can do it, with any name or logo they like, even one that copies a famous coin. Nobody checks the name. A hundred tokens can call themselves USDC, but each has its own mint address. Like printing a T-shirt with a famous brand's logo: easy to make, still not the real thing.",
+      "why": "a familiar name on screen proves nothing.",
       "art": "so.m4.card3"
     },
     {
       "kind": "card",
       "id": "c4",
       "phase": "learn",
-      "title": "Check the address, not the name",
-      "body": "Fakes copy names and logos. Before swapping, check the mint with the official site or a trusted explorer.",
+      "title": "How to check a token: the address, not the name",
+      "body": "Fakes copy names and logos exactly. Before you swap or accept a token, find its mint address on the project's official site, a trusted explorer, or a data site like CoinGecko. Compare it with the one in your wallet or DEX. Check the start and the end: a fake may differ by just one character.",
+      "why": "one careful check stops you swapping into a copy.",
       "art": "so.m4.card4"
+    },
+    {
+      "kind": "card",
+      "id": "c7",
+      "phase": "learn",
+      "title": "What are mint and freeze authority?",
+      "body": "Every SPL token records two powers. The mint authority is the wallet allowed to create more of the token, which would shrink every holder's share. The freeze authority can freeze the token in your wallet so you can't move or sell it. Explorers show both; 'revoked' means nobody holds that power. Big stablecoins like USDC keep them with the issuer. An unknown token keeping them is a warning sign.",
+      "why": "an active mint or freeze authority means someone else still controls your token.",
+      "art": "so.m4.card7"
+    },
+    {
+      "kind": "card",
+      "id": "c5",
+      "phase": "learn",
+      "title": "Wallet address or token address: which one when?",
+      "body": "Two jobs, two addresses. To send USDC to a friend, you use their wallet address, on the network they use. To make sure the USDC is real, you use the token's address for that network. Never send coins to a token's address. Remember the formats: EVM addresses start with 0x; Solana addresses don't.",
+      "why": "the right address on the right network keeps your money safe.",
+      "art": "so.m4.card5"
+    },
+    {
+      "kind": "card",
+      "id": "c6",
+      "phase": "learn",
+      "title": "Why does one coin have many token addresses?",
+      "body": "CoinGecko lists every network a coin lives on, with its token address on each. A big stablecoin like USDC lives on many networks. Think of one shop chain with branches in several towns: same name, a different street address for each branch. You use the branch, the network, that matches your wallet.",
+      "why": "the real-data step shows USDC's real addresses this way.",
+      "art": "so.m4.card6"
     },
     {
       "kind": "match",
@@ -120,12 +151,41 @@
       ]
     },
     {
+      "kind": "choice",
+      "id": "q5",
+      "phase": "practise",
+      "prompt": "Ben sees a token called USDC on a Solana DEX, with the right logo. Its mint address doesn't match the one on USDC's official site. What does that mean?",
+      "choices": [
+        {
+          "id": "fake",
+          "label": "It's not the real USDC: the mint address is what counts"
+        },
+        {
+          "id": "fine",
+          "label": "It's fine: the logo matches"
+        },
+        {
+          "id": "other",
+          "label": "It's a wallet address, so it's safe"
+        }
+      ],
+      "answer": "fake",
+      "explain": "Names and logos copy easily. A different mint address means a different token."
+    },
+    {
+      "kind": "card",
+      "id": "recap",
+      "phase": "conquer",
+      "title": "Recap: what you now know",
+      "body": "• Most Solana tokens are SPL tokens, each with a unique mint address (a contract address on other networks).\n• One coin has a different token address on each network; your wallet address is a different thing.\n• Anyone can copy a name or logo, so check the mint on the official site or a trusted explorer."
+    },
+    {
       "kind": "live",
       "id": "live",
       "phase": "conquer",
       "challenge": "token-address",
       "title": "Find the real mint",
-      "intro": "USDC's real addresses from CoinGecko, including its Solana mint.",
+      "intro": "USDC's real token addresses from CoinGecko, one per network: find the Solana mint and spot a one-character fake.",
       "focus": "usd-coin"
     }
   ]

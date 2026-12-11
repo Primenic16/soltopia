@@ -43,6 +43,7 @@ function parseStep(raw: unknown, where: string, errs: string[]): Step | null {
   switch (raw.kind) {
     case "card": {
       if (!str(raw.title) || !str(raw.body)) errs.push(`${at}: a card needs "title" and "body"`);
+      if (raw.why !== undefined && !str(raw.why)) errs.push(`${at}: "why" must be a non-empty text`);
       let demo;
       if (raw.demo !== undefined) {
         if (!isObj(raw.demo) || raw.demo.illustration !== true) errs.push(`${at}: "demo" must have "illustration": true`);
@@ -58,7 +59,7 @@ function parseStep(raw: unknown, where: string, errs: string[]): Step | null {
             return ok ? { name: l.name as string, url: l.url as string, note: l.note as string } : null;
           }).filter((l): l is { name: string; url: string; note: string } => l !== null);
       }
-      return { kind: "card", id: raw.id as string, phase: raw.phase as Phase, title: raw.title as string, body: raw.body as string, ...(str(raw.art) ? { art: raw.art } : {}), ...(demo ? { demo } : {}), ...(links ? { links } : {}) };
+      return { kind: "card", id: raw.id as string, phase: raw.phase as Phase, title: raw.title as string, body: raw.body as string, ...(str(raw.why) ? { why: raw.why } : {}), ...(str(raw.art) ? { art: raw.art } : {}), ...(demo ? { demo } : {}), ...(links ? { links } : {}) };
     }
     case "choice":
     case "chart-pick": {

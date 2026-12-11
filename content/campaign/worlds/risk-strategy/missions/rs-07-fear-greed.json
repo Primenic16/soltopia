@@ -8,33 +8,64 @@
       "kind": "card",
       "id": "c1",
       "phase": "learn",
-      "title": "FOMO",
-      "body": "FOMO: fear of missing out. A price soars, everyone talks, you rush in late without a plan.",
+      "title": "What is FOMO?",
+      "body": "FOMO means fear of missing out. A price soars, everyone in the group chat talks about it, and you feel you must get in right now, without a plan. The urge is loudest after the price has already jumped. Rushing in late, just because others are excited, is FOMO deciding for you.",
+      "why": "the louder the excitement, the more it's worth slowing down.",
       "art": "rs.m7.card1"
     },
     {
       "kind": "card",
       "id": "c2",
       "phase": "learn",
-      "title": "Panic selling",
-      "body": "Prices drop fast and fear shouts \"get out now\". Panic selling follows feelings, not your plan.",
+      "title": "What is panic selling?",
+      "body": "Prices drop fast and fear shouts \"get out now!\" Panic selling means selling because of that feeling, not because your plan said so. If your written stop wasn't hit and nothing in your plan changed, the fear is the only thing deciding. A planned exit and a panicked one can sell at the same price; the difference is who decided.",
+      "why": "fear is loud, but it isn't a plan.",
       "art": "rs.m7.card2"
     },
     {
       "kind": "card",
       "id": "c3",
       "phase": "learn",
-      "title": "Revenge trading",
-      "body": "After a loss, chasing it back leads to bigger, rushed trades. One loss becomes several.",
+      "title": "What is revenge trading?",
+      "body": "After a loss, it's tempting to win it back fast with a bigger, rushed trade. That's revenge trading. Picture a dominoes player who loses a game and angrily doubles the bet on the next one. The rushed trade usually breaks the plan, so one loss turns into several.",
+      "why": "a loss is a reason to pause, not to go bigger.",
       "art": "rs.m7.card3"
+    },
+    {
+      "kind": "card",
+      "id": "c7",
+      "phase": "learn",
+      "title": "What is FUD?",
+      "body": "FUD stands for fear, uncertainty and doubt. It's scary, vague talk that spreads fast, like \"this coin is finished!\" or \"that exchange is about to collapse!\" with no source (examples). Some FUD is honest worry; some is spread on purpose to make people sell in a panic. Either way, check the source before fear decides. FUD is the scary opposite of hype.",
+      "why": "scary words aren't facts until a source backs them up.",
+      "art": "rs.m7.card7"
     },
     {
       "kind": "card",
       "id": "c4",
       "phase": "learn",
-      "title": "The fix: plan and pause",
-      "body": "Write your plan first. Feel a rush of fear or excitement? Stop and wait.",
+      "title": "How do you stop a feeling deciding for you?",
+      "body": "The fix has four steps. First, write your plan while calm. Later, when you feel a rush of fear or greed, notice it. Then pause and wait: walk, breathe, let it settle. Last, check your written plan and do only what it says. The pause lets the feeling pass so the plan decides.",
+      "why": "the plan you wrote calm is smarter than the feeling you have now.",
       "art": "rs.m7.card4"
+    },
+    {
+      "kind": "card",
+      "id": "c5",
+      "phase": "learn",
+      "title": "Example: how numbers stir feelings",
+      "body": "Feelings often follow percent moves. A coin up 25% in a week (example) can trigger FOMO; one down 25% can trigger panic. Working it out calmly helps: % change = (new − old) ÷ old × 100. From $80 to $100 is $20 ÷ $80 × 100 = +25% (example). A number is just a number until a feeling grabs it.",
+      "why": "doing the maths slowly gives the feeling time to pass.",
+      "art": "rs.m7.card5"
+    },
+    {
+      "kind": "card",
+      "id": "c6",
+      "phase": "learn",
+      "title": "Example: what $100 became",
+      "body": "Turning a move into money makes it feel real. $100 × (1 + %) gives the new value. A week of −15% (example): $100 × (1 − 15%) = $85. A week of +15%: $115. Seeing dollars can set off fear and greed even more than percent does, which is why the plan should be written before you look.",
+      "why": "you'll see real dollar swings next; notice how they feel.",
+      "art": "rs.m7.card6"
     },
     {
       "kind": "choice",
@@ -63,7 +94,7 @@
       "id": "q2",
       "phase": "practise",
       "prompt": "Match each pair.",
-      "explain": "Each one is a feeling taking over from the plan.",
+      "explain": "Each one is a feeling, or scary talk, taking over from the plan.",
       "pairs": [
         {
           "left": "FOMO",
@@ -76,6 +107,10 @@
         {
           "left": "Panic selling",
           "right": "Selling on fear, not your plan"
+        },
+        {
+          "left": "FUD",
+          "right": "Scary claims with no source"
         }
       ]
     },
@@ -113,12 +148,41 @@
       ]
     },
     {
+      "kind": "choice",
+      "id": "q5",
+      "phase": "practise",
+      "prompt": "Lea's coin falls 15% in a day (example). Her written stop is 20% below her entry and wasn't hit. She feels sick and wants to sell everything. What is this, and what helps?",
+      "choices": [
+        {
+          "id": "panic",
+          "label": "Panic selling: pause, then reread her plan"
+        },
+        {
+          "id": "fomo",
+          "label": "FOMO: buy more quickly"
+        },
+        {
+          "id": "dca",
+          "label": "DCA: sell on a schedule"
+        }
+      ],
+      "answer": "panic",
+      "explain": "Selling on fear when the plan hasn't changed is panic selling. A pause and the written plan let her decide calmly."
+    },
+    {
+      "kind": "card",
+      "id": "recap",
+      "phase": "conquer",
+      "title": "Recap: what you now know",
+      "body": "• FOMO rushes in, panic selling rushes out, and revenge trading chases a loss.\n• The fix: write the plan, notice the rush, pause, then check the written plan.\n• % change = (new − old) ÷ old × 100, and $100 × (1 + %) shows what it became."
+    },
+    {
       "kind": "live",
       "id": "live",
       "phase": "conquer",
       "challenge": "percent-change",
       "title": "Feel the swing",
-      "intro": "Real 7-day changes from CoinGecko: moves like these are what set off fear and greed."
+      "intro": "Real 7-day changes from CoinGecko: work out the % move and what $100 became, and notice how the number makes you feel."
     }
   ]
 }

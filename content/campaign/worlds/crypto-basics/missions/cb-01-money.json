@@ -8,32 +8,63 @@
       "kind": "card",
       "id": "c1",
       "phase": "learn",
-      "title": "Money is a shared agreement",
-      "body": "Money is whatever people agree to accept. Shells, gold, notes and bank-app numbers all worked.",
+      "title": "What is money?",
+      "body": "Money is anything people agree to accept as payment. Over history that meant shells, salt, gold coins, paper notes, and now numbers in a banking app. None of them is magic. A note works because the shop trusts the next person will take it too.",
+      "why": "crypto is a new kind of money, and it only works if people agree to use it.",
       "art": "cb.m1.card1"
     },
     {
       "kind": "card",
       "id": "c2",
       "phase": "learn",
-      "title": "Three jobs",
-      "body": "Money's three jobs: swap it for things, save it for later, measure what things are worth.",
-      "art": "cb.m1.card2"
+      "title": "What is barter?",
+      "body": "Before money, people swapped goods directly. That's called barter. A fisher who wants shoes has to find a shoemaker who wants fish, right now. That rarely lines up. Money fixes it: sell your fish to anyone, then buy shoes from anyone.",
+      "why": "money exists to make swapping easy, and any new money has to do that job well.",
+      "art": "cb.m1.card5"
     },
     {
       "kind": "card",
       "id": "c3",
       "phase": "learn",
-      "title": "Who runs today's money",
-      "body": "Central banks issue it. Commercial banks keep it. Paying by card, banks update their records.",
-      "art": "cb.m1.card3"
+      "title": "What are money's three jobs?",
+      "body": "Money does three jobs. Swap: you trade it for things you want. Save: you keep it for later and it still buys things. Measure: prices use it to show what things are worth, like a $20 tag on a shirt.",
+      "why": "when people ask if crypto is 'real money', they're asking how well it does these three jobs.",
+      "art": "cb.m1.card2"
     },
     {
       "kind": "card",
       "id": "c4",
       "phase": "learn",
-      "title": "Crypto's question",
-      "body": "What if money moved online between people, with no bank keeping the record? That's crypto.",
+      "title": "What makes good money?",
+      "body": "Good money is hard to copy, easy to split into small amounts and easy to carry. Gold is hard to fake but heavy. Paper notes are light but need special printing to stop forgers. Digital money is easy to carry but easy to copy, unless someone checks every payment.",
+      "why": "stopping copies is the big problem crypto had to solve.",
+      "art": "cb.m1.card6"
+    },
+    {
+      "kind": "card",
+      "id": "c5",
+      "phase": "learn",
+      "title": "What is a central bank?",
+      "body": "A central bank is the official bank that creates a country's money and decides how much of it exists. Examples: the US Federal Reserve for dollars, the European Central Bank for euros. Commercial banks, the ones you open accounts with, hold that money for you and keep the records of who owns what.",
+      "why": "in today's system, a few big institutions decide how much money exists and keep all the records.",
+      "art": "cb.m1.card3"
+    },
+    {
+      "kind": "card",
+      "id": "c6",
+      "phase": "learn",
+      "title": "What happens when you pay by card?",
+      "body": "When you tap your card, no coins move. Your bank lowers the number in your account and the shop's bank raises the number in theirs. Example: you pay $5 for lunch; your balance drops from $50 to $45, and the café's balance rises by $5. Your money is really a record in bank computers.",
+      "why": "most money is already digital. The real question is who keeps the record, and whether you have to trust them.",
+      "art": "cb.m1.card7"
+    },
+    {
+      "kind": "card",
+      "id": "c7",
+      "phase": "learn",
+      "title": "What question does crypto ask?",
+      "body": "Crypto asks: what if people could send money online straight to each other, with no bank in the middle keeping the record? Instead, thousands of computers keep the record together, and anyone can check it. Picture paying a friend abroad directly, with no bank transfer.",
+      "why": "that one question is what the rest of this world explains.",
       "art": "cb.m1.card4"
     },
     {
@@ -116,6 +147,35 @@
       ],
       "answer": "measure",
       "explain": "Prices use money to measure value."
+    },
+    {
+      "kind": "choice",
+      "id": "q5",
+      "phase": "practise",
+      "prompt": "Mia's banking app shows $50, but she has no notes or coins at home. Where is her money?",
+      "choices": [
+        {
+          "id": "record",
+          "label": "A record kept by her bank"
+        },
+        {
+          "id": "nowhere",
+          "label": "Nowhere, it isn't real money"
+        },
+        {
+          "id": "phone",
+          "label": "Stored inside her phone"
+        }
+      ],
+      "answer": "record",
+      "explain": "Most money today is a record in bank computers. Her app just shows what her bank's record says."
+    },
+    {
+      "kind": "card",
+      "id": "recap",
+      "phase": "practise",
+      "title": "Recap: what you now know",
+      "body": "• Money is a shared agreement that does three jobs: swap, save and measure.\n• Today central banks issue it, and banks keep the records.\n• Crypto asks: could people keep that record together, with no bank?"
     }
   ]
 }

@@ -8,33 +8,64 @@
       "kind": "card",
       "id": "c1",
       "phase": "learn",
-      "title": "Not all eggs in one basket",
-      "body": "Diversification means spreading money across different things, so one bad result can't sink everything.",
+      "title": "What is diversification?",
+      "body": "Diversification means spreading money across different things, so one bad result can't sink everything. Everything you hold together is called your portfolio. Ali the fisherman doesn't fish for only one kind of fish: if the tuna disappear, he still has snapper. A portfolio of just one coin means a bad day for that coin is a bad day for all your money.",
+      "why": "one bad result shouldn't be able to sink everything.",
       "art": "rs.m4.card1"
     },
     {
       "kind": "card",
       "id": "c2",
       "phase": "learn",
-      "title": "It only helps if they differ",
-      "body": "Spreading helps only if things move differently. Ten that move together act like one.",
+      "title": "When does diversification help?",
+      "body": "Spreading only helps if the things move differently. Owning ten umbrella stalls isn't diversification: they all do well on rainy days and badly on sunny ones. An umbrella stall and an ice-cream stall balance each other. Ten things that rise and fall together act like one big thing.",
+      "why": "what counts is how differently they move, not how many you hold.",
       "art": "rs.m4.card2"
     },
     {
       "kind": "card",
       "id": "c3",
       "phase": "learn",
-      "title": "Crypto often moves together",
-      "body": "Many coins follow Bitcoin. On bad crypto days, most coins often fall together.",
+      "title": "What is correlation?",
+      "body": "Correlation describes how closely two prices move together. If two coins usually rise on the same days and fall on the same days, they are highly correlated. If one coin's moves tell you little about the other's, they have low correlation. Many coins are highly correlated with Bitcoin: when Bitcoin has a bad day, most others often fall too.",
+      "why": "spreading money only helps across things with low correlation.",
       "art": "rs.m4.card3"
+    },
+    {
+      "kind": "card",
+      "id": "c7",
+      "phase": "learn",
+      "title": "What is an altcoin?",
+      "body": "An altcoin is any coin other than Bitcoin: the name is short for \"alternative coin\". Ether, SOL and thousands of smaller coins are altcoins. On market-wide bad days, small altcoins often fall further than Bitcoin (example: Bitcoin −5%, a small altcoin −12%). News about one coin can move it on its own, but big market moves tend to drag most of crypto along.",
+      "why": "owning many altcoins can still feel like owning one on a bad day.",
+      "art": "rs.m4.card7"
     },
     {
       "kind": "card",
       "id": "c4",
       "phase": "learn",
-      "title": "Many coins isn't safety",
-      "body": "If five coins drop together, you lose on all five. Diversifying reduces risk; it never removes it.",
+      "title": "Does owning many coins make you safe?",
+      "body": "If five coins all drop 20% together (example), you lose 20% on all five, just as if you held one. Diversifying reduces risk; it never removes it. Some people also spread beyond crypto, for example keeping savings elsewhere. Whatever the mix, nothing makes a loss impossible.",
+      "why": "spread out is not the same as safe.",
       "art": "rs.m4.card4"
+    },
+    {
+      "kind": "card",
+      "id": "c5",
+      "phase": "learn",
+      "title": "How to read a day's moves",
+      "body": "Each coin shows a 24-hour change, like +3% or −5% (examples). Plus means higher than 24 hours ago: buyers pushed harder than sellers. Minus means lower: sellers pushed harder. If SOL, BTC and ETH all show a minus, they moved together that day. The biggest move is the biggest number ignoring the sign: −5% beats +3%.",
+      "why": "it's how you check on real data whether coins moved together.",
+      "art": "rs.m4.card5"
+    },
+    {
+      "kind": "card",
+      "id": "c6",
+      "phase": "learn",
+      "title": "What is trading volume?",
+      "body": "Volume is the total money traded in a coin over 24 hours. If $3 billion of a coin changed hands today (example), its 24-hour volume is $3 billion. The most traded coin is the one with the highest volume, not the highest price. Volume shows how busy a coin is, not which way it will go next.",
+      "why": "the real-data step asks which coin was traded most.",
+      "art": "rs.m4.card6"
     },
     {
       "kind": "choice",
@@ -118,12 +149,41 @@
       ]
     },
     {
+      "kind": "choice",
+      "id": "q5",
+      "phase": "practise",
+      "prompt": "Lea owns five different coins and says she's \"fully protected\". Then Bitcoin has a bad day. What often happens?",
+      "choices": [
+        {
+          "id": "fall",
+          "label": "Most of her coins fall too"
+        },
+        {
+          "id": "flat",
+          "label": "Her coins stay flat because she has five"
+        },
+        {
+          "id": "only",
+          "label": "Only Bitcoin falls"
+        }
+      ],
+      "answer": "fall",
+      "explain": "Many coins follow Bitcoin, so on bad days most fall together. Five coins reduce risk; they don't remove it."
+    },
+    {
+      "kind": "card",
+      "id": "recap",
+      "phase": "conquer",
+      "title": "Recap: what you now know",
+      "body": "• Diversification spreads a portfolio so one bad result can't sink everything, but only across things with low correlation.\n• Most altcoins are highly correlated with Bitcoin, so spreading reduces risk, never removes it.\n• 24h change: plus = up, minus = down; the biggest move ignores the sign; volume = money traded."
+    },
+    {
       "kind": "live",
       "id": "live",
       "phase": "conquer",
       "challenge": "market-pulse",
       "title": "Do they move together?",
-      "intro": "Real 24-hour moves for SOL, BTC and ETH from CoinGecko: did they move the same way today?"
+      "intro": "Real 24-hour moves for SOL, BTC and ETH from CoinGecko. Read Solana's direction, the biggest move and the most traded coin, and notice whether all three moved the same way."
     }
   ]
 }

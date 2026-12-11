@@ -8,44 +8,75 @@
       "kind": "card",
       "id": "c1",
       "phase": "learn",
-      "title": "CEX: a company in the middle",
-      "body": "A CEX (centralised exchange) is run by a company. It usually checks your ID and holds your coins.",
+      "title": "What is a CEX?",
+      "body": "A CEX, or centralised exchange, is a company that runs a marketplace for crypto, like Coinbase or Kraken. You open an account and deposit money. It matches buyers with sellers, has a support desk, and is custodial: while your coins sit there, the exchange holds the keys. Example: a shop with staff behind the counter.",
+      "why": "a CEX is easy to start with, but you trust the company with your keys.",
       "art": "ws.m7.card1"
     },
     {
       "kind": "card",
       "id": "c2",
       "phase": "learn",
-      "title": "DEX: trading from your wallet",
-      "body": "A DEX (decentralised exchange) is a blockchain program. You swap from your own wallet and keep your keys.",
-      "art": "ws.m7.card2"
+      "title": "What is KYC?",
+      "body": "KYC, short for know your customer, is the identity check a regulated exchange runs before you can trade: a photo of your ID, sometimes a selfie and proof of address. Laws in many countries require it, to fight fraud and money laundering. Example: a bank asks for your passport before opening an account. It links your exchange account to your real name.",
+      "why": "on a CEX, your trades are tied to you, not anonymous.",
+      "art": "ws.m7.card7"
     },
     {
       "kind": "card",
       "id": "c3",
       "phase": "learn",
-      "title": "Each has trade-offs",
-      "body": "CEX: easy, has support, needs trust. DEX: your control, your mistakes, and anyone can list tokens, scams included.",
-      "art": "ws.m7.card3"
+      "title": "What is a DEX?",
+      "body": "A DEX, or decentralised exchange, is a set of smart contracts on a blockchain that swaps one token for another. You connect your own wallet and approve each swap yourself. No account, no KYC, and the keys stay with you. Example: a vending machine for tokens: put one in, get another out, no shopkeeper. Uniswap is a well-known DEX on Ethereum.",
+      "why": "on a DEX you keep custody, but there's nobody to call.",
+      "art": "ws.m7.card2"
     },
     {
       "kind": "card",
       "id": "c4",
       "phase": "learn",
-      "title": "Volume shows activity",
-      "body": "Volume is the amount traded in a period. High volume shows activity, not quality or safety.",
+      "title": "What does each kind ask you to trust?",
+      "body": "A CEX is easy, has support and lets you buy with regular money, but you trust it, and it can freeze withdrawals. On a DEX you stay in control, but every mistake is yours, and anyone can list a token there, scams and copycats included. Example: many fake tokens appear on DEXs using famous names.",
+      "why": "pick knowing what each one asks you to trust.",
+      "art": "ws.m7.card3"
+    },
+    {
+      "kind": "card",
+      "id": "c5",
+      "phase": "learn",
+      "title": "Why is exchange volume shown in BTC?",
+      "body": "Volume is the amount traded in a period, usually 24 hours. Exchange volume is often shown in BTC, so exchanges in different countries can be compared in one unit. Example: 50,000 BTC means trades worth 50,000 bitcoin changed hands that day. The busiest exchange is the one with the highest volume. High volume shows activity, not quality or safety.",
+      "why": "you'll spot the busiest exchange by volume in the real-data challenge.",
       "art": "ws.m7.card4"
+    },
+    {
+      "kind": "card",
+      "id": "c6",
+      "phase": "learn",
+      "title": "What is liquidity?",
+      "body": "Liquidity means how easily you can buy or sell something quickly, near the price you see, without moving that price. A liquid market has many buyers and sellers waiting. In an illiquid (thin) market, a big order can push the price against you. Example: Ali sells his catch fast at the busy dawn market, but slowly, and cheaper, at dusk.",
+      "why": "high volume usually means better liquidity, not a better coin.",
+      "art": "ws.m7.card5"
+    },
+    {
+      "kind": "card",
+      "id": "c7",
+      "phase": "learn",
+      "title": "What does a founding year tell you?",
+      "body": "Exchanges list the year they were founded. A lower year means an older exchange, with a longer track record of handling customers' money. That's worth knowing, but it's no guarantee. Example: FTX was a big, well-known exchange before it collapsed in 2022. Old or new, a CEX still holds your keys.",
+      "why": "track record is one clue, never proof of safety.",
+      "art": "ws.m7.card6"
     },
     {
       "kind": "match",
       "id": "q1",
       "phase": "practise",
       "prompt": "Match each term to its meaning.",
-      "explain": "A CEX holds your coins; a DEX is a program; volume measures trading.",
+      "explain": "A CEX holds the keys to your coins; a DEX is a program; volume measures trading.",
       "pairs": [
         {
           "left": "CEX",
-          "right": "A company that holds your coins"
+          "right": "A company that holds your keys"
         },
         {
           "left": "DEX",
@@ -118,12 +149,41 @@
       "explain": "Volume measures trading activity, nothing more."
     },
     {
+      "kind": "choice",
+      "id": "q5",
+      "phase": "practise",
+      "prompt": "Lea sees one exchange has the highest 24h volume today. A friend says, \"Busiest means safest.\" Is he right?",
+      "choices": [
+        {
+          "id": "no",
+          "label": "No: volume shows activity, not safety"
+        },
+        {
+          "id": "yes",
+          "label": "Yes: the busiest is always the safest"
+        },
+        {
+          "id": "profit",
+          "label": "Yes: high volume means guaranteed profit"
+        }
+      ],
+      "answer": "no",
+      "explain": "Volume measures how much was traded. It says nothing about whether an exchange or a coin is safe."
+    },
+    {
+      "kind": "card",
+      "id": "recap",
+      "phase": "conquer",
+      "title": "Recap: what you now know",
+      "body": "• CEX = a company that holds your keys; DEX = a blockchain program you swap on from your own wallet.\n• Volume = how much was traded (often in BTC for exchanges): activity, not safety.\n• A lower founding year means a longer track record, but no guarantee."
+    },
+    {
       "kind": "live",
       "id": "live",
       "phase": "conquer",
       "challenge": "exchange-check",
       "title": "Real exchanges, real volume",
-      "intro": "Real exchange data from CoinGecko: who trades the most, and who has been around longest.",
+      "intro": "Real exchange data from CoinGecko: tap the busiest by volume, then order them by founding year.",
       "focus": "exchanges"
     }
   ]

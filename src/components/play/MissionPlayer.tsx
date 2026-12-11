@@ -124,6 +124,11 @@ function CardView({ step, mentor }: { step: Extract<Step, { kind: "card" }>; men
         <HighlightLast text={step.title} />
       </h1>
       <p className="card__text">{step.body}</p>
+      {step.why && (
+        <p className="card__why">
+          <b>Why it matters:</b> {step.why}
+        </p>
+      )}
       {step.links && (
         <ul className="card__links">
           {step.links.map((l) => (
