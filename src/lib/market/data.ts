@@ -5,6 +5,8 @@ import { cacheLife } from "next/cache";
 import { getCategories, getCategoryMarkets, getCoinPlatforms, getSolanaTokenPools, getSolanaTrendingPools, getExchanges, getGlobal, getMarkets, getOhlcRows, searchCoins, type OhlcDays } from "@/lib/coingecko/client";
 import { toCandles } from "./candles";
 import { buildDailyRival, type RivalSeries } from "./rival";
+import { buildDesk, DESK_COINS } from "./desk";
+import { buildBillboard, BILLBOARD_COINS } from "./billboard";
 
 export async function cachedOhlc(id: string, days: OhlcDays) {
   "use cache";
@@ -94,3 +96,20 @@ export const RIVAL_COINS = [
   { id: "ethereum", name: "Ethereum" },
   { id: "solana", name: "Solana" },
 ];
+
+/** Arnold's billboard: live prices, refreshed every couple of minutes for everyone. */
+export async function cachedBillboard() {
+  const { rows, fetchedAt } = await cachedMarkets([...BILLBOARD_COINS]);
+  return buildBillboard(rows, fetchedAt);
+}
+
+/**
+ * Arnold's Desk for a UTC day: built from the first market snapshot of that
+ * day and kept all day, so every player answers the same question.
+ */
+export async function cachedDesk(day: string) {
+  "use cache";
+  cacheLife({ stale: 3600, revalidate: 86400, expire: 2 * 86400 });
+  const { rows, fetchedAt } = await cachedMarkets([...DESK_COINS]);
+  return buildDesk(day, rows, fetchedAt);
+}
