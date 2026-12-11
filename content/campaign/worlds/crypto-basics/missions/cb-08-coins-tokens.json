@@ -11,6 +11,7 @@
       "title": "What is a coin?",
       "body": "Yesterday Sollie met Solana and its coin, SOL. Today Ellie's buyer asks to pay in USDC, and Sollie asks: is that a coin too? Not quite.\nA coin is a blockchain's own money, built into its rules. Each one pays its own network's fees:\n- BTC: Bitcoin's coin\n- ETH: Ethereum's\n- SOL: Solana's\nExample: to use Solana, you pay the fee in SOL.",
       "why": "when someone says 'coin', they usually mean the built-in money of one specific blockchain.",
+      "say": "Coin, token, stablecoin... my buyer uses all three words. Let's sort them out.",
       "art": "cb.m8.card1"
     },
     {

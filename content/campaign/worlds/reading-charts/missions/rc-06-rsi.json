@@ -11,6 +11,7 @@
       "title": "What is RSI?",
       "body": "Yesterday Sollie read single candles. Today Kim holds up a gauge: \"How hard has price been pushing?\" RSI stands for Relative Strength Index. It compares the size of recent gains with the size of recent losses, usually over the last 14 candles. That stretch is called the lookback period, and each candle in it is one period. The result is a score from 0 to 100. It measures momentum: how strongly price has been moving one way lately.",
       "why": "RSI turns a stretch of chart into one number about recent momentum.",
+      "say": "This gauge shows how hard price has been pushing. It shows the past, not the future.",
       "art": "rc.m6.card1"
     },
     {

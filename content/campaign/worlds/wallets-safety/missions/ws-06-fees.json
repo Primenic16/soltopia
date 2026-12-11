@@ -11,6 +11,7 @@
       "title": "What is a network fee?",
       "body": "Yesterday Sollie watched a safe send. Today he spots a tiny extra charge on his own. A network fee, or transaction fee, is a small charge paid on every blockchain transaction. On Ethereum it's called gas. It pays the validators who check your transaction and add it to a block. Fees also stop spam: if sending were free, someone could flood the network with junk. Example: a basic Solana transaction costs about 0.000005 SOL.",
       "why": "fees pay the people running the network and keep it from being flooded.",
+      "say": "Every send pays a tiny toll. Let's see who gets it.",
       "art": "ws.m6.card1"
     },
     {

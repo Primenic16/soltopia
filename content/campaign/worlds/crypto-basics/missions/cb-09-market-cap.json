@@ -11,6 +11,7 @@
       "title": "Why doesn't price show a coin's size?",
       "body": "Yesterday Sollie learned coins, tokens and stablecoins. Today he spots a coin costing a fraction of a cent and laughs: \"That one's tiny!\" Ellie isn't so sure.\nA coin's price is what one coin costs. On its own it says nothing about how big the whole project is, because coins come in very different amounts. The price of a slice doesn't tell you how big the pizza is.",
       "why": "a $0.01 coin can be bigger than a $100 coin, and beginners often get this wrong.",
+      "say": "Tiny price, tiny coin? Careful, Sollie. Size hides in the supply.",
       "art": "cb.m9.card1"
     },
     {

@@ -11,6 +11,7 @@
       "title": "What is a block explorer?",
       "body": "After the scam token, Sollie wants to know who sent it. Ravi grins: this is what his lookout is for. Every Solana transaction is public and stays on the blockchain itself: we say it's on-chain. A block explorer, like Solscan or Solana Explorer, is a free website for looking it up. It shows addresses, not names. It never shows seed phrases or private keys, because those never go on the chain.",
       "why": "you can check anything on-chain yourself, without trusting a screenshot.",
+      "say": "Everything on Solana leaves a trail. Let's follow this one.",
       "art": "so.m8.card1"
     },
     {

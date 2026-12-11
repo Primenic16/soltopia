@@ -11,6 +11,7 @@
       "title": "What is a moving average?",
       "body": "Yesterday Sollie read trends from swings. Today the zigzags make him dizzy, so Kim draws one calm line. A moving average is the average of the most recent closing prices: add the closes up, then divide by how many there are. A 7-day average adds the last 7 daily closes and divides by 7. This plain version is called a simple moving average, or SMA. Example: closes of 10, 12 and 14 give 36 ÷ 3 = 12.",
       "why": "one number sums up where price has been lately.",
+      "say": "Too many zigzags? One calm line helps you see the shape.",
       "art": "rc.m4.card1"
     },
     {

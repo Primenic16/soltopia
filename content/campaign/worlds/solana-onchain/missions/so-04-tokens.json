@@ -11,6 +11,7 @@
       "title": "What is an SPL token?",
       "body": "After the pools, Ben runs up the lookout: his wallet shows two coins both called USDC. Ravi starts at the beginning. Solana's own coin is SOL. Almost everything else you hold on Solana, like USDC or BONK, is a token. Most are made with Solana's standard token program, so they're called SPL tokens. Because they follow one standard, any Solana wallet can hold and show them.",
       "why": "one standard means one wallet can hold many different tokens.",
+      "say": "Two coins, both called USDC? Only one address tells the truth.",
       "art": "so.m4.card1"
     },
     {
