@@ -2,7 +2,7 @@
 import type { Mentor } from "@/content/mentors";
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
-import { isQuestion, type DataTable, type Mission, type Phase, type QuestionStep, type Step } from "@/lib/lesson/types";
+import { isQuestion, type CardTv, type DataTable, type Mission, type Phase, type QuestionStep, type Step } from "@/lib/lesson/types";
 import * as engine from "@/lib/lesson/engine";
 import type { RoastLevel } from "@/lib/progression";
 import { sollieLine } from "@/content/sollie";
@@ -113,6 +113,41 @@ export function MissionPlayer({
   );
 }
 
+/** A real historical image on an old TV "from another dimension": scan lines, glow, static when the file isn't there yet. */
+export function TvScreen({ tv }: { tv: CardTv }) {
+  const [missing, setMissing] = useState(false);
+  return (
+    <figure className="tv">
+      <div className="tv__set">
+        <div className="tv__screen">
+          {missing ? (
+            <div className="tv__static" role="img" aria-label={`${tv.alt} (image coming)`}>
+              <span>NO SIGNAL</span>
+              <small>{tv.alt}</small>
+            </div>
+          ) : (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={tv.src} alt={tv.alt} onError={() => setMissing(true)} />
+          )}
+          <div className="tv__lines" aria-hidden />
+          <div className="tv__glow" aria-hidden />
+        </div>
+        <div className="tv__panel" aria-hidden>
+          <i />
+          <i />
+          <b />
+        </div>
+      </div>
+      <figcaption className="tv__caption">
+        {tv.caption && <span>{tv.caption} </span>}
+        <a href={tv.sourceUrl} target="_blank" rel="noopener noreferrer">
+          {tv.credit} ↗
+        </a>
+      </figcaption>
+    </figure>
+  );
+}
+
 /** Card text: lines starting "- " become bullets ("- Term: rest" bolds the term); **words** are bold. */
 export function RichText({ text, className }: { text: string; className?: string }) {
   const inline = (t: string): ReactNode[] => t.split(/(\*\*[^*]+\*\*)/g).map((part, i) => (part.startsWith("**") && part.endsWith("**") && part.length > 4 ? <b key={i}>{part.slice(2, -2)}</b> : <Fragment key={i}>{part}</Fragment>));
@@ -154,6 +189,8 @@ function CardView({ step, mentor, world, pick, onPick }: { step: Extract<Step, {
     <article className="lesson-card">
       {step.demo ? (
         <CandleChart candles={step.demo.candles} labels={step.demo.labels} illustration />
+      ) : step.tv ? (
+        <TvScreen tv={step.tv} />
       ) : (
         step.art && <ArtSlot id={step.art} className="card__art" />
       )}

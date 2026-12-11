@@ -90,6 +90,60 @@
       "art": "cb.m6.card4"
     },
     {
+      "kind": "card",
+      "id": "n1",
+      "phase": "learn",
+      "title": "What is an NFT?",
+      "body": "Ellie's eyes light up: Ethereum can sell **art**. An **NFT** (non-fungible token) is a **one-of-a-kind token**. **Fungible** means swappable: one ETH is the same as any other ETH. An NFT isn't: each one is unique, like a signed painting.",
+      "why": "NFTs let digital things be owned and traded one by one.",
+      "art": "cb.m6.card9"
+    },
+    {
+      "kind": "card",
+      "id": "n2",
+      "phase": "learn",
+      "title": "Where did NFTs begin?",
+      "body": "Ellie pulls up some pixel faces:\n- 2017: **CryptoPunks**, 10,000 pixel characters by Larva Labs, given away free.\n- 2017: **CryptoKitties**, collectable cats, got so popular they **clogged Ethereum**.\n- 2018: **ERC-721** becomes the standard for NFTs.",
+      "why": "early experiments set the rules every NFT still follows.",
+      "art": "cb.m6.card10"
+    },
+    {
+      "kind": "card",
+      "id": "n3",
+      "phase": "learn",
+      "title": "What was the 2021 NFT boom?",
+      "body": "In **2021**, NFTs went wild:\n- March: an NFT by the artist **Beeple** sold for **$69 million** at Christie's auction house.\n- April: **Bored Ape Yacht Club** launched: 10,000 cartoon apes that became a status symbol.\nSollie: \"Apes. Not even dodos.\"",
+      "why": "the boom shows how fast hype can lift prices.",
+      "art": "cb.m6.card11"
+    },
+    {
+      "kind": "card",
+      "id": "n4",
+      "phase": "learn",
+      "title": "What gives an NFT value?",
+      "body": "An NFT is worth what the **next buyer** will pay. Things that make buyers care:\n- Scarcity: how few exist.\n- Provenance: its proven history on the chain, back to the **creator**.\n- Community: who else holds it.\n- Utility: what it unlocks, like tickets or game items.",
+      "why": "value comes from people wanting it, not from the token itself.",
+      "art": "cb.m6.card12"
+    },
+    {
+      "kind": "card",
+      "id": "n5",
+      "phase": "learn",
+      "title": "Why do most NFTs lose value?",
+      "body": "In **2022**, NFT trading **crashed**, and most collections lost most of their value. One famous example: the NFT of the **first tweet** sold for $2.9 million in 2021; a year later, offers were only a few hundred dollars. Watch for **wash trading**: someone trading with themselves to fake demand.",
+      "why": "a high past price is no promise anyone will pay it again.",
+      "art": "cb.m6.card13"
+    },
+    {
+      "kind": "card",
+      "id": "n6",
+      "phase": "learn",
+      "title": "Which NFTs are the best known?",
+      "body": "Among the most famous Ethereum NFTs:\n- CryptoPunks: the early pixel classics.\n- Bored Ape Yacht Club: the 2021 status symbol.\n- Art Blocks: art drawn by code, like **Chromie Squiggle**.\n- Beeple's Everydays: the $69 million sale.\nFamous isn't the same as **safe**.",
+      "why": "knowing the classics helps you spot copies and hype.",
+      "art": "cb.m6.card14"
+    },
+    {
       "kind": "choice",
       "id": "qh1",
       "phase": "practise",
@@ -215,11 +269,55 @@
       "explain": "A smart contract runs exactly as written: it holds both payments and swaps them only when both are in. No middleman needed."
     },
     {
+      "kind": "choice",
+      "id": "qn1",
+      "phase": "practise",
+      "prompt": "What does non-fungible mean?",
+      "choices": [
+        {
+          "id": "unique",
+          "label": "One of a kind: it can't be swapped one-for-one with another"
+        },
+        {
+          "id": "cheap",
+          "label": "Very cheap to send"
+        },
+        {
+          "id": "same",
+          "label": "Exactly the same as every other one"
+        }
+      ],
+      "answer": "unique",
+      "explain": "Fungible means swappable, like one ETH for another. A non-fungible token is unique."
+    },
+    {
+      "kind": "choice",
+      "id": "qn2",
+      "phase": "practise",
+      "prompt": "An NFT collection's trading jumps, but the same two wallets keep selling to each other. What could this be?",
+      "choices": [
+        {
+          "id": "wash",
+          "label": "Wash trading: faking demand"
+        },
+        {
+          "id": "utility",
+          "label": "Utility: the NFT unlocks something"
+        },
+        {
+          "id": "provenance",
+          "label": "Provenance: its proven history"
+        }
+      ],
+      "answer": "wash",
+      "explain": "Trading back and forth with yourself makes demand look real. Check who is buying, not just how much."
+    },
+    {
       "kind": "card",
       "id": "recap",
       "phase": "conquer",
       "title": "Recap: what you now know",
-      "body": "- Ethereum (2015) runs smart contracts: code that runs exactly as written.\n- Dapps are apps built from them, and bugs run too.\n- ETH is Ethereum's coin. It pays gas, the fee that rises when the network is busy.\nNext: Ellie wants to sell cheap postcards, so she takes you to Solana, Soltopia's home."
+      "body": "- Ethereum (2015) runs smart contracts: code that runs exactly as written.\n- Dapps are apps built from them, and bugs run too. NFTs are one-of-a-kind tokens, worth only what the next buyer pays.\n- ETH is Ethereum's coin. It pays gas, the fee that rises when the network is busy.\nNext: Ellie wants to sell cheap postcards, so she takes you to Solana, Soltopia's home."
     },
     {
       "kind": "live",

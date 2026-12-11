@@ -68,7 +68,14 @@ function parseStep(raw: unknown, where: string, errs: string[]): Step | null {
         if (!ok) errs.push(`${at}: "ask" needs a "prompt" and 2 to 4 "options", each with "label" and "reply" (and optional "skipTest": true)`);
         else ask = { prompt: a.prompt as string, options: opts.map((o) => { const x = o as Record<string, unknown>; return { label: x.label as string, reply: x.reply as string, ...(x.skipTest === true ? { skipTest: true } : {}) }; }) };
       }
-      return { kind: "card", id: raw.id as string, phase: raw.phase as Phase, title: raw.title as string, body: raw.body as string, ...(str(raw.why) ? { why: raw.why } : {}), ...(str(raw.say) ? { say: raw.say } : {}), ...(str(raw.art) ? { art: raw.art } : {}), ...(demo ? { demo } : {}), ...(links ? { links } : {}), ...(ask ? { ask } : {}) };
+      let tv;
+      if (raw.tv !== undefined) {
+        const t = raw.tv;
+        const ok = isObj(t) && typeof t.src === "string" && /^\/history\/[a-z0-9-]+\.(jpg|png|webp)$/.test(t.src) && str(t.alt) && str(t.credit) && typeof t.sourceUrl === "string" && /^https:\/\/[a-z0-9.-]+\.[a-z]{2,}(\/|$)/i.test(t.sourceUrl) && (t.caption === undefined || str(t.caption));
+        if (!ok) errs.push(`${at}: "tv" needs "src" (/history/<name>.jpg|png|webp), "alt", "credit" and an https "sourceUrl"`);
+        else tv = { src: t.src as string, alt: t.alt as string, credit: t.credit as string, sourceUrl: t.sourceUrl as string, ...(str(t.caption) ? { caption: t.caption as string } : {}) };
+      }
+      return { kind: "card", id: raw.id as string, phase: raw.phase as Phase, title: raw.title as string, body: raw.body as string, ...(str(raw.why) ? { why: raw.why } : {}), ...(str(raw.say) ? { say: raw.say } : {}), ...(str(raw.art) ? { art: raw.art } : {}), ...(demo ? { demo } : {}), ...(links ? { links } : {}), ...(ask ? { ask } : {}), ...(tv ? { tv } : {}) };
     }
     case "choice":
     case "chart-pick": {

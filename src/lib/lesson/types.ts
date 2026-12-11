@@ -26,7 +26,12 @@ export type CardStep = {
   links?: CardLink[];
   /** Optional "what do you already know?" check: no wrong answer, the mentor replies to the pick. */
   ask?: CardAsk;
+  /** A real historical image (photo, NFT, document) shown on a retro TV. File in public/history/. */
+  tv?: CardTv;
 };
+
+/** Real image with its credit: `src` is "/history/<name>.(jpg|png|webp)", `sourceUrl` is where it came from (licence page). */
+export type CardTv = { src: string; alt: string; credit: string; sourceUrl: string; caption?: string };
 
 /** A level check on a card. Not scored. An option with `skipTest` offers the world's skip test. */
 export type CardAsk = { prompt: string; options: { label: string; reply: string; skipTest?: boolean }[] };
