@@ -51,7 +51,7 @@ export const PLAYER_OPTIONS: Record<PlayerBase, { builds: Option[]; hair: Option
 };
 
 /** Width / height of every creator layer (shared canvas). */
-export const LAYER_RATIO = 540 / 1440;
+export const LAYER_RATIO = 596 / 1440; // widened from 540 (QC 2026-12-11: plus-build thumb clipped)
 
 export const DEFAULT_LOOK: Record<PlayerBase, PlayerLook> = {
   female: { base: "female", build: "athletic", hair: "low_ponytail" },

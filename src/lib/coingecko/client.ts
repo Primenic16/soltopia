@@ -216,14 +216,14 @@ export type TopRow = MarketRow & {
 };
 
 /** Top `n` coins by market cap, one call: prices, supply, all-time high/low, 7-day sparkline, 1h–1y changes. */
-export async function getTopMarkets(n = 50, category?: string, vsCurrency = "usd"): Promise<TopRow[]> {
+export async function getTopMarkets(n = 50, category?: string, vsCurrency = "usd", page = 1): Promise<TopRow[]> {
   type Raw = MarketRow & Record<string, unknown> & { sparkline_in_7d?: { price?: number[] } };
   const rows = await cgGet<Raw[]>("/coins/markets", {
     vs_currency: vsCurrency,
     category,
     order: "market_cap_desc",
     per_page: Math.min(n, 250),
-    page: 1,
+    page,
     sparkline: true,
     price_change_percentage: "1h,24h,7d,30d,1y",
   });
@@ -265,4 +265,19 @@ export async function getTopMarkets(n = 50, category?: string, vsCurrency = "usd
 export async function getTrendingCoins(): Promise<{ id: string; name: string; symbol: string; market_cap_rank: number | null }[]> {
   const r = await cgGet<{ coins?: { item?: { id: string; name: string; symbol: string; market_cap_rank?: number | null } }[] }>("/search/trending");
   return (r.coins ?? []).flatMap((c) => (c.item ? [{ id: c.item.id, name: c.item.name, symbol: c.item.symbol, market_cap_rank: c.item.market_cap_rank ?? null }] : []));
+}
+
+/** A coin's own profile (/coins/{id}): CoinGecko's English description and a few facts. No market data. */
+export type CoinProfile = { id: string; name: string; description: string; genesisDate: string | null; categories: string[]; hashingAlgorithm: string | null; homepage: string | null; image: string | null };
+export async function getCoinProfile(id: string): Promise<CoinProfile> {
+  const r = await cgGet<{
+    id: string; name: string; description?: { en?: string }; genesis_date?: string | null; categories?: (string | null)[];
+    hashing_algorithm?: string | null; links?: { homepage?: string[] }; image?: { large?: string };
+  }>(`/coins/${encodeURIComponent(id)}`, { localization: false, tickers: false, market_data: false, community_data: false, developer_data: false, sparkline: false });
+  const home = (r.links?.homepage ?? []).find((u) => typeof u === "string" && /^https:\/\//.test(u)) ?? null;
+  return {
+    id: r.id, name: r.name, description: r.description?.en ?? "", genesisDate: r.genesis_date ?? null,
+    categories: (r.categories ?? []).filter((c): c is string => typeof c === "string" && c.length > 0),
+    hashingAlgorithm: r.hashing_algorithm ?? null, homepage: home, image: r.image?.large ?? null,
+  };
 }

@@ -2,11 +2,12 @@ import "server-only";
 // Cached CoinGecko reads. All players share one upstream call per cache window,
 // which keeps us far under the rate limit (keyless: about 5 calls a minute).
 import { cacheLife } from "next/cache";
-import { getCategories, getCategoryMarkets, getCoinPlatforms, getSolanaTokenPools, getSolanaTrendingPools, getExchanges, getGlobal, getMarketChart, getMarkets, getOhlcRows, getTopMarkets, getTrendingCoins, searchCoins, type OhlcDays, type TopRow } from "@/lib/coingecko/client";
+import { getCategories, getCategoryMarkets, getCoinPlatforms, getSolanaTokenPools, getSolanaTrendingPools, getExchanges, getGlobal, getMarketChart, getMarkets, getOhlcRows, getCoinProfile, getTopMarkets, getTrendingCoins, searchCoins, type OhlcDays, type TopRow } from "@/lib/coingecko/client";
 import { toCandles } from "./candles";
 import { buildDailyRival, seeded, type RivalSeries } from "./rival";
 import { isCopy, isStable, type PoolCoin, type RivalMarket } from "./rivalPool";
 import { buildDesk, DESK_COINS } from "./desk";
+import { bandOf, buildCoinDesk, pickCoin, shiftOf } from "./coinDesk";
 import { buildBillboard, BILLBOARD_COINS } from "./billboard";
 
 export async function cachedOhlc(id: string, days: OhlcDays) {
@@ -155,4 +156,28 @@ export async function cachedDesk(day: string) {
   cacheLife({ stale: 3600, revalidate: 86400, expire: 2 * 86400 });
   const { rows, fetchedAt } = await cachedMarkets([...DESK_COINS]);
   return buildDesk(day, rows, fetchedAt);
+}
+
+/**
+ * Arnold's Desk coin of the shift (8-hour UTC shift: high, mid, then low cap).
+ * The ranking is read once per shift; the coin's CoinGecko profile is cached a day.
+ */
+export async function cachedCoinDesk(shiftKey: string) {
+  "use cache";
+  cacheLife({ stale: 1800, revalidate: 8 * 3600, expire: 86400 });
+  const shift = shiftOf(new Date(`${shiftKey}:00:00Z`));
+  const band = bandOf(shift);
+  const pages = band === "low" ? [1, 2] : [1];
+  const rows = (await Promise.all(pages.map((p) => getTopMarkets(250, undefined, "usd", p)))).flat();
+  const fetchedAt = new Date().toISOString();
+  const coin = pickCoin(shift, rows);
+  if (!coin) return null;
+  const profile = await cachedCoinProfile(coin.id).catch(() => null);
+  return buildCoinDesk(shift, coin, profile, fetchedAt);
+}
+
+async function cachedCoinProfile(id: string) {
+  "use cache";
+  cacheLife({ stale: 3600, revalidate: 86400, expire: 7 * 86400 });
+  return getCoinProfile(id);
 }

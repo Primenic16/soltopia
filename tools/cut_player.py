@@ -45,7 +45,10 @@ SHEETS = {
                  face_hair=(135, 140, 265, 280), face_build=(530, 100, 640, 215), neck=215,
                  eyes_hair=((163.7, 189.4), (223.1, 190.7)), eyes_build=((566.7, 131.2), (608.0, 129.9))),
 }
-CANVAS_W, HEAD_X = 384, 150  # creator canvas width (small px); the matched face box sits at x=HEAD_X
+# creator canvas width (small px); the matched face box sits at x=HEAD_X. Widened 384 -> 424, +20 a side
+# (QC 2026-12-11: the plus build's thumb was cut flat by the canvas edge)
+PAD = 20
+CANVAS_W, HEAD_X = 384 + 2 * PAD, 150 + PAD
 
 
 def flood(near, seeds_from_edges=True):
@@ -248,7 +251,7 @@ def clear_crevice_halo(rgba):
 
 
 # wedges cut off from the outside by a wide blended band: cleared with a 7 px reach, only at these HD points
-WEDGE_HINTS = {"creator/female/build_plus.png": [(226, 2186)]}
+WEDGE_HINTS = {"creator/female/build_plus.png": [(226 + 4 * PAD, 2186)]}  # HD px on the creator canvas
 
 
 def clear_light_wedges(rgba, hints=()):
@@ -425,6 +428,13 @@ def main():
             canvas = np.zeros((small.shape[0] * S, CANVAS_W * S, 4))
             sx0, sx1 = max(0, x0), min(small.shape[1], x0 + CANVAS_W)
             canvas[:, (sx0 - x0) * S:(sx1 - x0) * S] = hd[:, sx0 * S:sx1 * S]
+            # the wider slice may catch a neighbour's hand: drop shapes centred in the added side bands
+            am = np.asarray(Image.fromarray((canvas[..., 3] > 8).astype(np.uint8) * 255).resize((CANVAS_W, small.shape[0]), Image.NEAREST)) > 0
+            _, parts = components(am)
+            for pt in parts:
+                if not PAD <= pt[:, 1].mean() < CANVAS_W - PAD:
+                    for y, x in pt:
+                        canvas[y * S:(y + 1) * S, x * S:(x + 1) * S, 3] = 0
             if dy:
                 canvas = np.roll(canvas, -dy * S, axis=0)
             neck = cfg["neck"] * S
