@@ -221,8 +221,13 @@ function CardView({ step, mentor, world, pick, onPick }: { step: Extract<Step, {
         <div className="card__islanders" aria-hidden>
           {islandersIn(`${step.title} ${step.body}`).map((id) => (
             <figure key={id} className="card__islander">
-              <ArtSlot id={islanderArt(id)} decorative />
-              <figcaption>{ISLANDERS.find((i) => i.id === id)!.name}</figcaption>
+              <span className="card__islander-face">
+                <ArtSlot id={islanderArt(id)} decorative />
+              </span>
+              <figcaption>
+                <b>{ISLANDERS.find((i) => i.id === id)!.name}</b>
+                <span>{ISLANDERS.find((i) => i.id === id)!.about}</span>
+              </figcaption>
             </figure>
           ))}
         </div>
