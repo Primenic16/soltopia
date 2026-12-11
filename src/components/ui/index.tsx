@@ -71,15 +71,9 @@ export function Tape({ children, tone = "gold", as: Tag = "p" }: { children: Rea
   );
 }
 
-/** The Soltopia wordmark: Luckiest Guy, thick comic outline, Solana purple-to-mint fill. Text, so it stays sharp at any size. */
+/** The Soltopia logo: paper-cut waves and sun behind white 3D letters (logo 35, locked 2026-12-11; 4K master in art/source/logo/final_4k). */
 export function Logo({ className = "", size = "md" }: { className?: string; size?: "sm" | "md" | "lg" }) {
-  return (
-    <span className={`logo-word logo-word--${size} ${className}`} role="img" aria-label="Soltopia">
-      <span className="logo-word__text" data-text="SOLTOPIA" aria-hidden>
-        SOLTOPIA
-      </span>
-    </span>
-  );
+  return <img src="/brand/logo.webp" alt="Soltopia" width={1200} height={731} className={`logo-img logo-img--${size} ${className}`} />;
 }
 
 export function ArtSlot({ id, className = "", decorative, alt }: { id: string; className?: string; decorative?: boolean; alt?: string }) {

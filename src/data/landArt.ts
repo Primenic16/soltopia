@@ -49,3 +49,10 @@ export const LAND_SPOTS: Record<LandId, { id: SpotId; who: CastId; label: string
   dunes: [],
   crater: [],
 };
+
+/** Painted props that stand beside the path (cut from one ChatGPT sheet per land, tied to its mentor (lifeguard = Bernie, minimal flat, no outlines)).
+ * Lands without a list keep the drawn-in-code bushes and rocks. */
+export const LAND_PROPS: Partial<Record<LandId, string[]>> = {
+  lifeguard: ["can", "palm", "chest", "flag", "bush", "tower", "shades", "pouch"],
+};
+export const propImg = (land: LandId, name: string) => `/art/props/${land}_${name}.webp`;

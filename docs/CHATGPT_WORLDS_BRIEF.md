@@ -1,5 +1,7 @@
 # Soltopia: one world for each character (brief for ChatGPT)
 
+> **Superseded 2026-12-10:** the game is now flat 2D with NO outlines. `docs/STYLE_BIBLE.md` wins over the style rules below. The six flat scenes are in `art/source/worlds/flat/` (prompts there too); the thick-outline rules here are kept only as history.
+
 Attach every image in `refs/` to the chat, then paste this brief.
 
 ---

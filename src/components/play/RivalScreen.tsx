@@ -7,9 +7,11 @@ import type { Score } from "@/lib/lesson/engine";
 import type { CampaignIndex } from "@/lib/campaign/types";
 import { effectiveRoast, rivalTally, type RivalAward } from "@/lib/progression";
 import { progression } from "@/lib/progressionStore";
-import { RIVAL } from "@/content/rival";
+import { rivalView, storyState } from "@/content/rival";
+import { doorHint, rivalReward } from "@/content/rivalFlirt";
+import { GENDERS, ONBOARDING_COPY } from "@/content/onboarding";
 import { ArtSlot, TactileButton, Tape } from "@/components/ui";
-import { Hud, PlayShell } from "./PlayShell";
+import { Hud, OptionList, PlayShell } from "./PlayShell";
 import { ArnoldSays, MissionPlayer } from "./MissionPlayer";
 import { PopIn } from "./Motion";
 import { ARNOLD } from "@/content/arnold";
@@ -45,6 +47,8 @@ export function RivalScreen({ campaign }: { campaign: CampaignIndex }) {
   return (
     <PlayShell tone="twilight" tab={playing ? undefined : "rival"}>
       {(p) => {
+        const seed = load.status === "ready" ? Number(load.data.day.replaceAll("-", "")) : 0;
+        const RIVAL = rivalView(p, campaign, seed);
         if (playing && load.status === "ready") {
           const d = load.data;
           return (
@@ -106,7 +110,7 @@ export function RivalScreen({ campaign }: { campaign: CampaignIndex }) {
             <>
               {header}
               <section className="rival rival--results">
-                {outcome && <Tape as="h2" tone={outcome === "win" ? "gold" : outcome === "draw" ? "mint" : "pink"}>{outcome === "win" ? "You win!" : outcome === "draw" ? "Draw!" : "She wins!"}</Tape>}
+                {outcome && <Tape as="h2" tone={outcome === "win" ? "gold" : outcome === "draw" ? "mint" : "pink"}>{outcome === "win" ? "You win!" : outcome === "draw" ? "Draw!" : `${RIVAL.they === "he" ? "He" : "She"} wins!`}</Tape>}
                 <p className="territory__eyebrow">Daily Rival · {fmtDay(d.day)}</p>
                 <h1 className="territory__title">{outcome === "win" ? `You beat ${RIVAL.name}!` : outcome === "draw" ? "It's a draw" : `${RIVAL.name} wins today`}</h1>
                 <div className="rival__vs">
@@ -118,7 +122,7 @@ export function RivalScreen({ campaign }: { campaign: CampaignIndex }) {
                   </div>
                   <i>vs</i>
                   <div>
-                    <ArtSlot id={RIVAL.art} className="rival__face" decorative />
+                    <ArtSlot id={RIVAL.face} className="rival__face" decorative />
                     <span>{RIVAL.name}</span>
                     <b>
                       {d.rivalScore}/{d.steps.length}
@@ -127,10 +131,10 @@ export function RivalScreen({ campaign }: { campaign: CampaignIndex }) {
                 </div>
                 {outcome && (
                   <PopIn delay={0.15} className="rival__react">
-                    <ArtSlot id={RIVAL.react[outcome]} alt={`${RIVAL.name} reacting`} />
+                    <ArtSlot id={RIVAL.react[outcome].art} alt={`${RIVAL.name} reacting`} />
                   </PopIn>
                 )}
-                <p className="rival__line">“{outcome ? RIVAL.lines[outcome] : RIVAL.intro}”</p>
+                <p className="rival__line">“{outcome ? RIVAL.react[outcome].line : RIVAL.intro}”</p>
                 <ol className="rival__table" aria-label="Question by question">
                   {d.steps.map((s, i) => {
                     const mine = score.firstTries.find((f) => f.id === s.id)?.correct;
@@ -166,6 +170,21 @@ export function RivalScreen({ campaign }: { campaign: CampaignIndex }) {
           );
         }
 
+        if (p.profile.gender === null) {
+          return (
+            <>
+              {header}
+              <section className="rival">
+                <p className="territory__eyebrow">Daily Rival</p>
+                <h1 className="territory__title">{ONBOARDING_COPY.askGender}</h1>
+                <OptionList items={GENDERS} value={null} onPick={(gender) => progression.setProfile({ gender })} />
+                <p className="onboard__note">{ONBOARDING_COPY.genderWhy}</p>
+              </section>
+            </>
+          );
+        }
+
+        const hint = doorHint(RIVAL.id, storyState(p, campaign).chapter, RIVAL.level, seed);
         return (
           <>
             {header}
@@ -173,12 +192,18 @@ export function RivalScreen({ campaign }: { campaign: CampaignIndex }) {
               <p className="territory__eyebrow">Daily Rival · {fmtDay(d.day)}</p>
               <h1 className="territory__title">Beat today&apos;s score</h1>
               <div className="rival__card">
-                <ArtSlot id={RIVAL.art} className="rival__portrait" alt={`${RIVAL.name} (fictional rival)`} />
+                <ArtSlot id={RIVAL.portrait} className="rival__portrait" alt={`${RIVAL.name} (fictional rival)`} />
                 <div>
                   <p className="rival__name">
                     {RIVAL.name} <span className="rival__tag">Fictional rival</span>
                   </p>
                   <p className="rival__line">“{RIVAL.intro}”</p>
+                  {hint && !p.profile.secretTipAt && (
+                    <p className="rival__door">
+                      <ArtSlot id="flat.door.closed" className="rival__door-art" decorative />
+                      <span>“{hint.line}”</span>
+                    </p>
+                  )}
                   <p className="rival__target">
                     Score to beat: <b>{d.rivalScore}</b> of {d.steps.length}
                   </p>
@@ -198,6 +223,13 @@ export function RivalScreen({ campaign }: { campaign: CampaignIndex }) {
                 <TactileButton big tone="mint" onClick={() => setView({ kind: "playing", run: Date.now() })}>
                   Play today&apos;s challenge
                 </TactileButton>
+              )}
+              {p.profile.secretTipAt && (
+                <div className="secret-tip secret-tip--kept">
+                  <p className="secret-tip__eyebrow">Your secret tip</p>
+                  <h2>{rivalReward.title}</h2>
+                  <p>{rivalReward.body}</p>
+                </div>
               )}
               <ArnoldSays line={ARNOLD.lines.rival} />
               <ul className="rival__facts">
