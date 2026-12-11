@@ -9,9 +9,9 @@
       "id": "c1",
       "phase": "learn",
       "title": "What is Ethereum?",
-      "body": "Yesterday Sollie met Bitcoin. Today Ellie dreams of an online art shop that runs itself, with no middleman.\nEthereum launched in 2015.\n- Bitcoin: mainly moves bitcoin from person to person. Think of a calculator.\n- Ethereum: can also run small programs, called smart contracts, on its blockchain. Think of a phone that can run apps.\nExample: a lending app or a game can run its rules on Ethereum itself.",
-      "why": "blockchains became platforms people build on, not just payment networks.",
-      "say": "Imagine a shop that runs itself, day and night. Ethereum made that possible.",
+      "body": "Yesterday you met Bitcoin. Today Ellie dreams of an online art shop that runs itself. **Ethereum** launched in 2015.\n- Bitcoin: mainly moves bitcoin between people, like a calculator.\n- Ethereum: also runs small programs, called **smart contracts**, like a phone running apps.",
+      "why": "blockchains became platforms to build on, for things like lending apps and games.",
+      "say": "Imagine a shop that runs itself, day and night! Ethereum made that possible. Let me show you.",
       "art": "cb.m6.card1"
     },
     {
@@ -19,7 +19,7 @@
       "id": "c2",
       "phase": "learn",
       "title": "What is a smart contract?",
-      "body": "Sollie asks how code could sell a painting. A smart contract is code stored on a blockchain that runs exactly as written, by itself, when its conditions are met. Like a vending machine: put in the right coins and the snack drops, no shopkeeper needed. Example: 'when both people pay in, swap their crypto'.",
+      "body": "How could code sell a painting? A **smart contract** is code stored on a blockchain that runs **exactly as written**, by itself, when its conditions are met. Like a vending machine: right coins in, snack out. Example: 'when both people pay in, swap their crypto'.",
       "why": "strangers can make deals without a middleman.",
       "art": "cb.m6.card2"
     },
@@ -28,8 +28,8 @@
       "id": "c3",
       "phase": "learn",
       "title": "Why can a smart contract be risky?",
-      "body": "Ellie points out the catch. Once a smart contract is live, it does what its code says, every time. That's its strength and its risk. If the code has a bug, a mistake in how it was written, the bug runs too, and people have lost money that way.",
-      "why": "'it's on the blockchain' doesn't mean 'it's safe'. Code that has been checked and used for years is less likely to hide surprises.",
+      "body": "The catch: once live, a smart contract does what its code says, every time. That's its strength and its risk. If the code has a **bug**, a mistake in how it was written, the bug runs too, and people have **lost money** that way.",
+      "why": "'on the blockchain' doesn't mean safe. Long-used, checked code hides fewer surprises.",
       "art": "cb.m6.card5"
     },
     {
@@ -37,16 +37,25 @@
       "id": "c4",
       "phase": "learn",
       "title": "What is a dapp?",
-      "body": "Ellie's shop would be one of these. Apps built from smart contracts are called dapps, short for decentralised apps. Examples:\n- Exchanges where you swap one crypto for another\n- Lending apps\n- Games\n- Art marketplaces\nYou use one by connecting a crypto wallet, an app that holds your crypto (World 2 explains), instead of signing up with an email.",
-      "why": "dapps are where most crypto activity happens, on Ethereum, Solana and other networks.",
+      "body": "Ellie's shop would be a **dapp**, short for decentralised app: an app built from smart contracts. Examples:\n- Exchanges where you swap one crypto for another\n- Lending apps\n- Games\n- Art marketplaces",
+      "why": "dapps are where most crypto activity happens, on Ethereum, Solana and more.",
       "art": "cb.m6.card3"
+    },
+    {
+      "kind": "card",
+      "id": "c7",
+      "phase": "learn",
+      "title": "How do you use a dapp?",
+      "body": "You don't sign up with an email. You connect a crypto **wallet**, an app that holds your crypto. Sollie: \"Bernie teaches wallets in World 2. Bring sunscreen, his tower is sunny.\"",
+      "why": "your wallet is your login for every dapp.",
+      "art": "cb.m6.card7"
     },
     {
       "kind": "card",
       "id": "c5",
       "phase": "learn",
       "title": "What is ETH?",
-      "body": "Sollie asks what Ethereum's own coin is called. It's ether, written ETH. You need ETH to pay for anything you do on Ethereum, from a simple payment to using a dapp. In 2022 Ethereum swapped mining for validators who lock up ETH, which cut its energy use dramatically.",
+      "body": "Ethereum's own coin is **ether**, written **ETH**. You need ETH to pay for anything you do on Ethereum, from a simple payment to using a dapp. In 2022 Ethereum swapped mining for validators who lock up ETH, which cut its energy use dramatically.",
       "why": "every blockchain has its own coin, and that coin pays its fees.",
       "art": "cb.m6.card6"
     },
@@ -55,7 +64,7 @@
       "id": "c6",
       "phase": "learn",
       "title": "What is gas?",
-      "body": "Sollie asks what each action in Ellie's shop would cost. Every action on Ethereum costs a fee called gas, paid in ETH. It pays the validators for their work. When lots of people use the network at once, they compete for space in each block and gas gets pricier, like surge pricing on a taxi app.",
+      "body": "Every action in Ellie's shop would cost a fee called **gas**, paid in ETH. It pays the validators for their work. When lots of people use the network at once, they compete for space and gas gets **pricier**, like surge pricing on a taxi app.",
       "why": "on busy days, a small action on Ethereum can cost more than it's worth.",
       "art": "cb.m6.card4"
     },
@@ -167,7 +176,7 @@
       "id": "recap",
       "phase": "conquer",
       "title": "Recap: what you now know",
-      "body": "- Ethereum (2015) runs smart contracts: code that runs exactly as written.\n- Dapps are apps built from them, and bugs run too.\n- ETH is Ethereum's coin. It pays gas, the fee that rises when the network is busy.\nNext: Ellie wants to sell cheap postcards, so she takes Sollie to Solana, Soltopia's home."
+      "body": "- Ethereum (2015) runs smart contracts: code that runs exactly as written.\n- Dapps are apps built from them, and bugs run too.\n- ETH is Ethereum's coin. It pays gas, the fee that rises when the network is busy.\nNext: Ellie wants to sell cheap postcards, so she takes you to Solana, Soltopia's home."
     },
     {
       "kind": "live",

@@ -9,18 +9,27 @@
       "id": "c1",
       "phase": "learn",
       "title": "What is a blockchain?",
-      "body": "Yesterday Sollie learned what crypto is. Today the buyer's payment arrives, and Sollie asks: where is it written down? Ellie keeps her sales in a notebook; crypto uses a blockchain.\nA blockchain is a record book of every payment on a network. Thousands of computers each keep their own full copy, and the copies must agree. Picture a class notebook where every student holds an identical copy, all updated together.",
-      "why": "with so many matching copies, nobody has to trust one single record keeper.",
-      "say": "The payment landed. But who wrote it down, and where? Let's open the record book.",
+      "body": "Yesterday you learned what crypto is. Today the buyer's payment lands. Where is it written down? Ellie keeps her sales in a notebook; crypto uses a **blockchain**: a **record book** of every payment on a network.",
+      "why": "it's the shared record that takes the bank's place.",
+      "say": "The payment landed! But who wrote it down, and where? Let's open the record book together.",
       "art": "cb.m3.card1"
+    },
+    {
+      "kind": "card",
+      "id": "c7",
+      "phase": "learn",
+      "title": "Who keeps the blockchain?",
+      "body": "**Thousands of computers** each keep their own full copy, and the copies must **agree**. Picture a class notebook where every student holds an identical copy, all updated together.",
+      "why": "with so many matching copies, nobody has to trust one record keeper.",
+      "art": "cb.m3.card7"
     },
     {
       "kind": "card",
       "id": "c2",
       "phase": "learn",
       "title": "What is a block?",
-      "body": "Ellie turns to a fresh page in her own notebook. New payments are grouped into a block, like a new page in the book. Each block holds a batch of payments plus a link to the block before it. Block after block, they form a chain that runs back to the very first one.",
-      "why": "the order shows exactly which payment came first, so the same coin can't be spent twice.",
+      "body": "Ellie turns a fresh notebook page. New payments are grouped into a **block**, like a new page. Each block holds a batch of payments plus a **link** to the block before it. Block after block, they form a chain back to the first.",
+      "why": "the order shows which payment came first, so no coin is spent twice.",
       "art": "cb.m3.card2"
     },
     {
@@ -28,16 +37,25 @@
       "id": "c3",
       "phase": "learn",
       "title": "What is a hash?",
-      "body": "Sollie asks what holds the pages together. A hash is a short code made by maths from any piece of data, like a fingerprint. Each block carries the hash of the block before it. Change even one letter in a block and its hash changes completely. Example: 'Pay Ana 5' and 'Pay Ana 6' give two totally different hashes. Like a seal that breaks if anyone opens the envelope.",
+      "body": "What holds the pages together? A **hash** is a short code made by maths from any piece of data, like a **fingerprint**. Each block carries the hash of the block before it.",
       "why": "these fingerprints are what tie the blocks together into a chain.",
       "art": "cb.m3.card5"
+    },
+    {
+      "kind": "card",
+      "id": "c8",
+      "phase": "learn",
+      "title": "Example: one letter changes the hash",
+      "body": "Change even one letter in a block and its hash **changes completely**. Example: 'Pay Ana 5' and 'Pay Ana 6' give two totally different hashes. Like a **seal** that breaks if anyone opens the envelope.",
+      "why": "any edit shows, so tampering is easy to spot.",
+      "art": "cb.m3.card8"
     },
     {
       "kind": "card",
       "id": "c4",
       "phase": "learn",
       "title": "Why is the past hard to change?",
-      "body": "Sollie asks: what if someone rubs out an old line? Say someone edits an old block. Its fingerprint changes, but the next block still holds the old one, so that link breaks, and every link after it breaks too. Meanwhile thousands of other copies still show the original, so they all disagree with the cheater.",
+      "body": "Sollie leans in: \"Here's the clever bit.\" Say someone **edits** an old block. Its fingerprint changes, but the next block still holds the old one, so that **link breaks**, and every link after it. Thousands of other copies still disagree with the cheater.",
       "why": "the past is extremely hard to rewrite, so the record can be trusted.",
       "art": "cb.m3.card3"
     },
@@ -46,18 +64,36 @@
       "id": "c5",
       "phase": "learn",
       "title": "What is a transaction?",
-      "body": "This is how the buyer's payment reached the book. A transaction is any action sent to a blockchain, like a payment.\n- Send: you send one and it's shared with the network.\n- Check: computers check it: did the owner sign it, and are the coins unspent?\n- Block: valid transactions go into the next block.\n- Confirm: once that block is added, every copy updates, and the transaction is confirmed.",
-      "why": "a transaction only counts once it's in a block. That's what an app means when it says 'confirmed'.",
+      "body": "This is how the buyer's payment reached the book. A **transaction** is any action sent to a blockchain, like a payment. It only counts once it's in a block. That's what an app means when it says **'confirmed'**.",
+      "why": "'confirmed' means your transaction is safely in a block.",
       "art": "cb.m3.card6"
+    },
+    {
+      "kind": "card",
+      "id": "c9",
+      "phase": "learn",
+      "title": "How does a transaction get confirmed?",
+      "body": "- Send: you send it and it's shared with the network.\n- Check: computers check: did the owner sign it, and are the coins unspent?\n- Block: valid transactions go into the next block.\n- Confirm: once that block is added, every copy updates.",
+      "why": "these steps explain why a payment can take a moment.",
+      "art": "cb.m3.card9"
     },
     {
       "kind": "card",
       "id": "c6",
       "phase": "learn",
       "title": "What is a block explorer?",
-      "body": "Ellie looks up the payment herself. A block explorer is a free website that lets anyone read every record on a public blockchain, like Bitcoin or Solana. You see addresses and amounts, but no names. An address is a long code of letters and numbers that can receive crypto, a bit like an account number.",
-      "why": "it's open and checkable, but not private. If someone links your name to your address, they can see its whole history.",
+      "body": "Ellie looks up the payment herself. A **block explorer** is a free website that lets anyone read every record on a public blockchain, like Bitcoin or Solana. You see **addresses** and amounts, but no names.",
+      "why": "anyone can check any payment, at any time.",
       "art": "cb.m3.card4"
+    },
+    {
+      "kind": "card",
+      "id": "c10",
+      "phase": "learn",
+      "title": "What is an address?",
+      "body": "An **address** is a long code of letters and numbers that can receive crypto, a bit like an account number. Sollie: \"Your address is **public**. Your name isn't, unless you share it.\"",
+      "why": "if someone links your name to your address, they see its whole history.",
+      "art": "cb.m3.card10"
     },
     {
       "kind": "fill",
@@ -158,7 +194,7 @@
       "id": "recap",
       "phase": "practise",
       "title": "Recap: what you now know",
-      "body": "- A blockchain is a shared record book that thousands of computers copy.\n- Blocks are linked by fingerprints (hashes), so changing the past breaks the chain.\n- Anyone can read it with a block explorer: addresses show, names don't.\nNext: Sollie asks who's in charge of all those copies, and Ellie shows him that nobody is."
+      "body": "- A blockchain is a shared record book that thousands of computers copy.\n- Blocks are linked by fingerprints (hashes), so changing the past breaks the chain.\n- Anyone can read it with a block explorer: addresses show, names don't.\nNext: who's in charge of all those copies? Ellie shows you that nobody is."
     }
   ]
 }

@@ -9,18 +9,27 @@
       "id": "c1",
       "phase": "learn",
       "title": "What is decentralisation?",
-      "body": "Yesterday Sollie saw the blockchain's shared record book. Today he asks Ellie: who's the boss of it? Nobody.\nDecentralisation means no single boss runs a network.\n- Centralised: one boss in charge, like a bank running its own records.\n- Decentralised: run by many independent computers, owned by different people in different countries, all following the same rules.\nExample: Bitcoin has no head office and no owner.",
+      "body": "Yesterday you saw the blockchain's shared record book. Today: who's the boss of it? Nobody. **Decentralisation** means **no single boss** runs a network. Sollie: \"Not even me, and I'm very important.\"",
       "why": "no one person or company can change the rules alone.",
-      "say": "No boss, no head office, yet it all keeps running. Let me show you how.",
+      "say": "No boss, no head office, yet it all keeps running. Isn't that wonderful? Let me show you.",
       "art": "cb.m4.card1"
+    },
+    {
+      "kind": "card",
+      "id": "c7",
+      "phase": "learn",
+      "title": "Example: centralised vs decentralised",
+      "body": "- Centralised: one boss in charge, like a bank running its own records.\n- Decentralised: many **independent computers**, owned by different people in different countries, all following the same rules.\nExample: **Bitcoin** has no head office and no owner.",
+      "why": "with owners spread everywhere, nobody can switch the network off.",
+      "art": "cb.m4.card7"
     },
     {
       "kind": "card",
       "id": "c2",
       "phase": "learn",
       "title": "What is a node?",
-      "body": "Sollie wonders whose computers keep all those copies. A node is a computer running the network's software. It does three jobs:\n- Store: it keeps a copy of the blockchain.\n- Pass on: it passes new payments on to other nodes.\n- Check: it checks that everything follows the rules.\nAnyone with a good enough computer and internet can run one.",
-      "why": "the more independent nodes there are, the harder it is for anyone to take over.",
+      "body": "A **node** is a computer running the network's software. Its three jobs:\n- Store: keeps a copy of the blockchain.\n- Pass on: passes new payments to other nodes.\n- Check: checks everything follows the rules.\n**Anyone** with a good enough computer and internet can run one.",
+      "why": "the more independent nodes, the harder it is for anyone to take over.",
       "art": "cb.m4.card5"
     },
     {
@@ -28,8 +37,8 @@
       "id": "c3",
       "phase": "learn",
       "title": "What is a validator?",
-      "body": "Someone still has to add each new page, Sollie notices. Some nodes do that extra job: they check payments and add new blocks. On Solana and Ethereum they're called validators; on Bitcoin, miners. They follow the same rules, so they agree on the next block, and they earn rewards for honest work.",
-      "why": "validators are the network's referees, and there are many of them, not one.",
+      "body": "Someone still has to add each new page. Some nodes check payments and add new blocks. On Solana and Ethereum they're called **validators**; on Bitcoin, **miners**. They follow the same rules, so they agree on the next block, and earn rewards for honest work.",
+      "why": "validators are the network's referees, and there are many, not one.",
       "art": "cb.m4.card2"
     },
     {
@@ -37,17 +46,26 @@
       "id": "c4",
       "phase": "learn",
       "title": "What is consensus?",
-      "body": "Sollie asks how they agree. Consensus is how thousands of computers agree with no boss. They follow a shared set of rules, and most of the network must accept a new block before it counts. Example: if 1 node out of 1,000 says a fake payment is real, the other 999 reject it. To cheat, someone would need to control a huge share of the whole network.",
+      "body": "How do they all agree? **Consensus** is how thousands of computers agree with no boss. They follow a shared set of **rules**, and **most of the network** must accept a new block before it counts.",
       "why": "agreement comes from rules and numbers, not from trusting one company.",
       "art": "cb.m4.card6"
+    },
+    {
+      "kind": "card",
+      "id": "c8",
+      "phase": "learn",
+      "title": "Example: one node lies",
+      "body": "If 1 node out of 1,000 says a fake payment is real, the other 999 **reject** it. To cheat, someone would need to control a **huge share** of the whole network. Sollie: \"Good luck with that.\"",
+      "why": "cheating needs most of the network, which is very hard.",
+      "art": "cb.m4.card8"
     },
     {
       "kind": "card",
       "id": "c5",
       "phase": "learn",
       "title": "What is a single point of failure?",
-      "body": "Sollie asks what happens if a computer breaks. A single point of failure is one part that stops the whole system if it breaks, like one bank's main computer. A decentralised network has none. If one node breaks, goes offline or tries to cheat, the others simply carry on with the correct record. Like a choir: one singer drops out and the song goes on.",
-      "why": "the network keeps running day and night, even when parts of it fail.",
+      "body": "A **single point of failure** is one part that stops the whole system if it breaks, like one bank's main computer. A decentralised network has **none**: if one node breaks, goes offline or cheats, the others carry on. Like a choir missing one singer.",
+      "why": "the network keeps running day and night, even when parts fail.",
       "art": "cb.m4.card3"
     },
     {
@@ -55,9 +73,18 @@
       "id": "c6",
       "phase": "learn",
       "title": "Why is there no help desk?",
-      "body": "Then Ellie adds a warning. No company in charge also means no help desk. If you send crypto to the wrong address, nobody can reverse it. With a bank you could call and ask for the money back; here there's no one to call. Example: you paste the wrong friend's address and send them your crypto. Only that person can choose to send it back.",
-      "why": "in crypto you are responsible for every payment, so you double-check before you press send.",
+      "body": "Then Ellie adds a warning. No company in charge also means **no help desk**. If you send crypto to the wrong address, nobody can **reverse** it. A bank might get it back for you; here there's no one to call.",
+      "why": "in crypto, you are responsible for every payment you send.",
       "art": "cb.m4.card4"
+    },
+    {
+      "kind": "card",
+      "id": "c9",
+      "phase": "learn",
+      "title": "Example: the wrong address",
+      "body": "You paste the wrong friend's address and send them your crypto. Only that person can choose to **send it back**. Sollie: \"That's why I **double-check** every address. Triple-check on Mondays.\"",
+      "why": "always double-check an address before you press send.",
+      "art": "cb.m4.card9"
     },
     {
       "kind": "match",
@@ -167,7 +194,7 @@
       "id": "recap",
       "phase": "practise",
       "title": "Recap: what you now know",
-      "body": "- Decentralised means many independent nodes and no single boss.\n- Validators (miners on Bitcoin) check payments and add blocks; consensus means most must agree.\n- There's no off switch, and no help desk: a wrong send can't be undone.\nNext: Ellie shows Sollie Bitcoin, the network that started it all."
+      "body": "- Decentralised means many independent nodes and no single boss.\n- Validators (miners on Bitcoin) check payments and add blocks; consensus means most must agree.\n- There's no off switch, and no help desk: a wrong send can't be undone.\nNext: Ellie shows you Bitcoin, the network that started it all."
     }
   ]
 }
