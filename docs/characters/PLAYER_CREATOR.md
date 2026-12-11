@@ -74,3 +74,16 @@ Made with `python3 tools/cut_player.py` (player) and `python3 tools/cut_player.p
 - `player/creator/<base>/build_<build>.png` + `hair_NN_<style>.png`: all on one 848x2048 canvas (widened from 768 on 2026-12-11 so the plus build's thumb is not clipped; web files 596x1440). Draw the build, then the hair layer on top at (0, 0). The build has its head removed above the neck line; the hair layer carries face, hair and neck, registered by eye centre and eye gap (per-style numbers in `layout.json`). Every hair layer fits every build of its base.
 - `islanders/<name>.png` and `islanders/moods/<name>_{worried,relieved,thankful}.png` for lea, kemi, ben, mia, tomas, cousin, buyer.
 - Known: the hair-sheet face is a little wider than the build sheets' face, so heads read slightly bigger than the original build heads. Busts keep the default hair (hackathon scope).
+
+## Skin tones and hair colours (owner request, 2026-12-11)
+
+Made with `python3 tools/recolor_player.py` (`--board <png>` for a check board). Colours are remapped in code from the 4K masters, so shapes, edges and alpha are exactly the QC-passed cut-outs. Skin keeps its shading by scaling each channel against the source base; hair (and both brows) maps by lightness onto a 3-colour ramp. Eyes, lashes, mouth, whites, the coral wristband, clothes and shoes don't change.
+
+- Skin tones: `fair`, `light`, `golden` (original), `tan`, `brown`, `deep`.
+- Hair colours: `black`, `dark_brown` (original), `brown`, `auburn`, `blonde`, `pink`.
+- Game files: `public/art/flat/player/<base>/creator/<skin>/build_<build>.webp` and `.../<skin>/<hairColour>/hair_NN_<style>.webp`. The head layer carries the face, so it changes with the skin as well as the hair colour. The same 596x1440 canvas and stacking order as before. `layers.json` lists `skins`, `hairColours`, the defaults and the path pattern.
+- Only the web files are stored (768 variants); the tool rebuilds them from the masters.
+
+## Clothes (next, needs ChatGPT)
+
+The build layer has skin and the default tee/shorts/trainers baked together. For clothes the plan is a body-only build per base and build (plain swimwear, so the shop outfits sit on top), cut on the same canvas and recoloured for skin the same way, plus one outfit layer per item between the body and the head. Needs a ChatGPT redraw of the builds sheets; waiting for its usage limit.
