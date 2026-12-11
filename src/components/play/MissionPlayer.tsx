@@ -1,4 +1,5 @@
 "use client";
+import { ISLANDERS, islanderArt, islandersIn } from "@/content/cast";
 import { CoinGeckoCredit, SeeOnCoinGecko, coinPage } from "./CoinGecko";
 import { BEACH_KEYS, BeachStage, MeetStage } from "./MeetStage";
 import { sollieScale } from "@/content/scale";
@@ -211,6 +212,17 @@ function CardView({ step, mentor, world, pick, onPick }: { step: Extract<Step, {
         <HighlightLast text={step.title} />
       </h1>
       <RichText text={step.body} className="card__text" />
+      {!step.art?.endsWith(".meet") && islandersIn(`${step.title} ${step.body}`).length > 0 && (
+        // Islanders named on the card pop in, so the story has faces (owner, 2026-12-11).
+        <div className="card__islanders" aria-hidden>
+          {islandersIn(`${step.title} ${step.body}`).map((id) => (
+            <figure key={id} className="card__islander">
+              <ArtSlot id={islanderArt(id)} decorative />
+              <figcaption>{ISLANDERS.find((i) => i.id === id)!.name}</figcaption>
+            </figure>
+          ))}
+        </div>
+      )}
       {step.why && (
         <p className="card__why">
           <b>Why it matters:</b> <RichText text={step.why} inlineOnly />

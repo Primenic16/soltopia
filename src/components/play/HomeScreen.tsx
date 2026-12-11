@@ -1,6 +1,7 @@
 "use client";
 // Home: where you stand at a glance, built only from the UI kit and the real save.
 // Layout follows the owner's learning-dashboard reference, drawn in our sticker style.
+import Link from "next/link";
 import { missionCode } from "@/lib/campaign/code";
 import type { CampaignIndex } from "@/lib/campaign/types";
 import { DAILY_GOAL_XP, liveStreak, missionWeek, rivalTally, xpToday, type ProgressionState } from "@/lib/progression";
@@ -101,6 +102,7 @@ function Home({ p, campaign }: { p: ProgressionState; campaign: CampaignIndex })
               })}
             />
           )}
+          <Link className="cast-link" href="/play/cast">Meet the cast →</Link>
         </div>
         <div className="home__acts">
           {h.worlds.map((w) => (

@@ -1161,3 +1161,32 @@ html:has(.play), body:has(.play) { background: #f6f3fc; }
 .cg--sponsor .cg__word { font-size: 1.05rem; }
 @media (prefers-reduced-motion: reduce) { .cg__pulse { animation: none; } }
 .cg--inline { padding: 1px 8px; border-radius: 999px; background: color-mix(in srgb, #8dc63f 16%, #fff); text-decoration: none; color: inherit; font-weight: 700; }
+
+/* Meet the cast (/play/cast) */
+.cast { padding: 8px 16px 110px; max-width: 760px; margin: 0 auto; }
+.cast__h { margin: 26px 0 10px; font-size: 1.25rem; font-weight: 900; }
+.cast__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+.cast__card { position: relative; background: #fff; border-radius: 24px; padding: 10px 12px 14px; box-shadow: 0 10px 24px -18px rgb(31 22 54 / 0.5); }
+.cast__pic { height: 170px; border-radius: 18px; background: linear-gradient(#f4efff, #e9f8f3); display: flex; align-items: flex-end; justify-content: center; overflow: hidden; }
+.cast__pic .ui-art { height: 94%; width: auto; max-width: 100%; }
+.cast__pic img { height: 100%; width: auto; max-width: 100%; object-fit: contain; object-position: bottom; }
+.cast__tag { display: inline-block; margin-top: 8px; padding: 2px 8px; border-radius: 999px; background: #efe8ff; color: #6a3fd6; font-size: 0.68rem; font-weight: 800; }
+.cast__card h3 { margin: 6px 0 2px; font-size: 1.02rem; font-weight: 900; }
+.cast__card p { margin: 0; font-size: 0.85rem; color: var(--ink-soft, #6b6585); line-height: 1.35; }
+.cast__you { display: grid; grid-template-columns: 120px 1fr; gap: 14px; align-items: end; background: #fff; border-radius: 28px; padding: 14px; box-shadow: 0 10px 24px -18px rgb(31 22 54 / 0.5); }
+.cast__you-fig { width: 120px; border-radius: 18px; background: linear-gradient(#f4efff, #e9f8f3); }
+.cast__you h2 { margin: 0; font-size: 1.3rem; font-weight: 900; }
+.cast__hint { margin: 2px 0 8px; color: var(--ink-soft, #6b6585); font-size: 0.88rem; }
+.cast__label { margin: 10px 0 4px; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #8a83a8; }
+.cast__seg, .cast__chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.cast__seg button, .cast__chips button { font: inherit; font-size: 0.82rem; font-weight: 700; padding: 6px 12px; border-radius: 999px; border: 0; background: #f2eefb; color: #2a2340; cursor: pointer; }
+.cast__seg button.is-on, .cast__chips button.is-on { background: #8b3dff; color: #fff; }
+@media (max-width: 420px) { .cast__grid { grid-template-columns: 1fr 1fr; } .cast__pic { height: 140px; } }
+/* Islanders named on a lesson card pop in under the text */
+.card__islanders { display: flex; gap: 10px; margin: 12px 0 4px; }
+.card__islander { margin: 0; display: grid; grid-template-columns: 54px auto; align-items: end; gap: 8px; padding: 6px 14px 6px 6px; border-radius: 20px; background: #f6f1ff; }
+.card__islander .ui-art { height: 72px; width: 54px; }
+.card__islander img { height: 100%; width: 100%; object-fit: contain; object-position: bottom; }
+.card__islander figcaption { font-weight: 800; font-size: 0.9rem; padding-bottom: 8px; }
+.cast-link { display: inline-flex; align-items: center; gap: 6px; font-weight: 800; color: #6a3fd6; text-decoration: none; font-size: 0.9rem; }
+.cast__open { display: block; text-align: center; margin: 12px 0; }

@@ -2,6 +2,7 @@
 // My Sollie: the companion profile. Sollie's greeting, roast intensity, the
 // player's preferences, stats and achievements. Layout is a functional
 // placeholder until the approved UI design lands.
+import Link from "next/link";
 import type { ReactNode } from "react";
 import type { CampaignIndex } from "@/lib/campaign/types";
 import { DAILY_GOAL_XP, effectiveRoast, liveStreak, rivalTally } from "@/lib/progression";
@@ -45,6 +46,8 @@ export function SollieScreen({ campaign }: { campaign: CampaignIndex }) {
                   {p.profile.goal && GOAL_LINES[p.profile.goal] && <p className="companion__goal">{GOAL_LINES[p.profile.goal]}</p>}
                 </div>
               </section>
+
+              <Link className="ui-btn ui-btn--mint cast__open" href="/play/cast">Meet the cast and make your look</Link>
 
               <section className="panel" aria-labelledby="roast-h">
                 <h2 id="roast-h">Roast intensity</h2>
