@@ -33,6 +33,28 @@
       "art": "so.m8.card7"
     },
     {
+      "kind": "choice",
+      "id": "k1",
+      "phase": "practise",
+      "prompt": "What does a block explorer never show?",
+      "choices": [
+        {
+          "id": "seed",
+          "label": "Seed phrases and private keys"
+        },
+        {
+          "id": "tx",
+          "label": "Transactions"
+        },
+        {
+          "id": "addr",
+          "label": "Wallet addresses"
+        }
+      ],
+      "answer": "seed",
+      "explain": "Seed phrases and keys never go on the chain."
+    },
+    {
       "kind": "card",
       "id": "c2",
       "phase": "learn",
@@ -51,6 +73,28 @@
       "art": "so.m8.card9"
     },
     {
+      "kind": "choice",
+      "id": "k2",
+      "phase": "practise",
+      "prompt": "What does a transaction signature work as?",
+      "choices": [
+        {
+          "id": "id",
+          "label": "The transaction's ID"
+        },
+        {
+          "id": "password",
+          "label": "Your password"
+        },
+        {
+          "id": "price",
+          "label": "A price tag"
+        }
+      ],
+      "answer": "id",
+      "explain": "Paste the signature into an explorer to see the whole transaction."
+    },
+    {
       "kind": "card",
       "id": "c3",
       "phase": "learn",
@@ -67,6 +111,28 @@
       "body": "An alert pings: a **whale**, a wallet holding a huge amount, just moved SOL. People watch whales with explorers and alert bots. But it might just be shifting coins between its own wallets, or to an exchange. The chain shows **what moved, never why**.",
       "why": "a whale move proves a transfer, nothing more: not a buy or sell signal.",
       "art": "so.m8.card4"
+    },
+    {
+      "kind": "choice",
+      "id": "k3",
+      "phase": "practise",
+      "prompt": "What does a token's top holders list show?",
+      "choices": [
+        {
+          "id": "most",
+          "label": "The wallets holding the most of it"
+        },
+        {
+          "id": "profit",
+          "label": "Who made the most profit"
+        },
+        {
+          "id": "next",
+          "label": "Who will buy next"
+        }
+      ],
+      "answer": "most",
+      "explain": "Top holders are the wallets with the biggest share."
     },
     {
       "kind": "card",
@@ -94,6 +160,35 @@
       "body": "No. Whatever happened today is **past data**, not a promise about tomorrow. Ravi taps his telescope: \"The chain tells you what happened. It never tells you what's **next**.\"",
       "why": "on-chain data describes the past; nobody can read the future from it.",
       "art": "so.m8.card10"
+    },
+    {
+      "kind": "choice",
+      "id": "k4",
+      "phase": "practise",
+      "prompt": "A pool had 900 buys and 300 sells today (example). What do you know for sure?",
+      "choices": [
+        {
+          "id": "count",
+          "label": "More buy trades happened; sells could still be more money"
+        },
+        {
+          "id": "money",
+          "label": "More money came in than went out"
+        },
+        {
+          "id": "rise",
+          "label": "The price will rise"
+        }
+      ],
+      "answer": "count",
+      "explain": "A trade count shows how many swaps, not how much money."
+    },
+    {
+      "kind": "card",
+      "id": "recap",
+      "phase": "conquer",
+      "title": "Recap: what you now know",
+      "body": "- Explorers show every public transaction (wallets, amounts, fee, result); seed phrases and keys are never on-chain.\n- Top holders and whale moves are information, not signals.\n- On-chain pool data shows age, trade counts and buys vs sells: trades counted, not money.\nNext: Ellie wants a robot helper to watch the chain for her, and Ravi shows you how AI agents work."
     },
     {
       "kind": "fill",
@@ -197,13 +292,6 @@
       ],
       "answer": "new",
       "explain": "Trades show activity, not safety. Two days is no track record, and past trades promise nothing."
-    },
-    {
-      "kind": "card",
-      "id": "recap",
-      "phase": "conquer",
-      "title": "Recap: what you now know",
-      "body": "- Explorers show every public transaction (wallets, amounts, fee, result); seed phrases and keys are never on-chain.\n- Top holders and whale moves are information, not signals.\n- On-chain pool data shows age, trade counts and buys vs sells: trades counted, not money.\nNext: Ellie wants a robot helper to watch the chain for her, and Ravi shows you how AI agents work."
     },
     {
       "kind": "live",

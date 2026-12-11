@@ -24,6 +24,28 @@
       "art": "so.m10.card7"
     },
     {
+      "kind": "choice",
+      "id": "k1",
+      "phase": "practise",
+      "prompt": "An app wants to use your tokens. What does your wallet do?",
+      "choices": [
+        {
+          "id": "approve",
+          "label": "Asks you to approve first"
+        },
+        {
+          "id": "auto",
+          "label": "Sends them automatically"
+        },
+        {
+          "id": "hide",
+          "label": "Hides them from you"
+        }
+      ],
+      "answer": "approve",
+      "explain": "Every approval passes through your wallet."
+    },
+    {
       "kind": "card",
       "id": "c2",
       "phase": "learn",
@@ -40,6 +62,28 @@
       "body": "Next door is the **lending** district. People lend tokens for **interest** or borrow against **collateral**, just like Ali did in the DeFi lesson. Sollie laughs: \"Sunday loans, open all week.\"",
       "why": "lending is DeFi's other big job, next to swapping.",
       "art": "so.m10.card8"
+    },
+    {
+      "kind": "choice",
+      "id": "k2",
+      "phase": "practise",
+      "prompt": "In a lending app, what do borrowers lock up?",
+      "choices": [
+        {
+          "id": "collateral",
+          "label": "Collateral"
+        },
+        {
+          "id": "seed",
+          "label": "Their seed phrase"
+        },
+        {
+          "id": "nfts",
+          "label": "Their wallet app"
+        }
+      ],
+      "answer": "collateral",
+      "explain": "Borrowers lock collateral, just like Ali did."
     },
     {
       "kind": "card",
@@ -60,6 +104,28 @@
       "art": "so.m10.card4"
     },
     {
+      "kind": "choice",
+      "id": "k3",
+      "phase": "practise",
+      "prompt": "A stablecoin slips to 95 cents (example). What is that called?",
+      "choices": [
+        {
+          "id": "depeg",
+          "label": "A depeg"
+        },
+        {
+          "id": "airdrop",
+          "label": "An airdrop"
+        },
+        {
+          "id": "staking",
+          "label": "Staking"
+        }
+      ],
+      "answer": "depeg",
+      "explain": "Slipping off the $1 target is a depeg."
+    },
+    {
       "kind": "card",
       "id": "c5",
       "phase": "learn",
@@ -76,6 +142,35 @@
       "body": "Which neighbourhood is biggest? CoinGecko's **categories** show each one's size: the total market cap of stablecoins, DeFi, DEXs or memecoins. Some belong to one network, like Solana meme coins, so you can see their **share** of all memecoins.",
       "why": "bigger isn't safer or better: category sizes are a snapshot of today, not a promise.",
       "art": "so.m10.card6"
+    },
+    {
+      "kind": "choice",
+      "id": "k4",
+      "phase": "practise",
+      "prompt": "Where do memecoins sit on the Solana map?",
+      "choices": [
+        {
+          "id": "noisy",
+          "label": "The noisy end, since cheap tokens are easy to launch"
+        },
+        {
+          "id": "base",
+          "label": "The base that keeps the network running"
+        },
+        {
+          "id": "watch",
+          "label": "The part that watches over everything"
+        }
+      ],
+      "answer": "noisy",
+      "explain": "Staking is the base, explorers watch, memecoins are the noisy end."
+    },
+    {
+      "kind": "card",
+      "id": "recap",
+      "phase": "conquer",
+      "title": "Recap: what you now know",
+      "body": "- Wallets like Phantom and Solflare are the front door; every app asks your approval.\n- DEXs and aggregators like Jupiter swap, lending apps lend, and stablecoins act as DeFi's dollars.\n- Category sizes show where value sits today; check every app before connecting.\nSollie looks back with you over the whole island he walked you round: Ellie's coins, Bernie's sharks, Ali's stall, Kim's charts, Paul's rules and Ravi's chain. Next: Ravi sets your final test, the last step of the journey."
     },
     {
       "kind": "match",
@@ -175,13 +270,6 @@
       ],
       "answer": "agg",
       "explain": "Aggregators search many pools and DEXs for a good route."
-    },
-    {
-      "kind": "card",
-      "id": "recap",
-      "phase": "conquer",
-      "title": "Recap: what you now know",
-      "body": "- Wallets like Phantom and Solflare are the front door; every app asks your approval.\n- DEXs and aggregators like Jupiter swap, lending apps lend, and stablecoins act as DeFi's dollars.\n- Category sizes show where value sits today; check every app before connecting.\nSollie looks back with you over the whole island he walked you round: Ellie's coins, Bernie's sharks, Ali's stall, Kim's charts, Paul's rules and Ravi's chain. Next: Ravi sets your final test, the last step of the journey."
     },
     {
       "kind": "live",

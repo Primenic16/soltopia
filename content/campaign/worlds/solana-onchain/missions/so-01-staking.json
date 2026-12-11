@@ -41,6 +41,28 @@
       "art": "so.m1.card14"
     },
     {
+      "kind": "choice",
+      "id": "k1",
+      "phase": "practise",
+      "prompt": "Who runs the Solana network?",
+      "choices": [
+        {
+          "id": "validators",
+          "label": "Validators around the world"
+        },
+        {
+          "id": "company",
+          "label": "One company"
+        },
+        {
+          "id": "bank",
+          "label": "A single bank"
+        }
+      ],
+      "answer": "validators",
+      "explain": "Validators around the world run Solana, so no single company can switch it off."
+    },
+    {
       "kind": "card",
       "id": "s2",
       "phase": "learn",
@@ -59,6 +81,44 @@
       "art": "so.m1.card16"
     },
     {
+      "kind": "choice",
+      "id": "q0",
+      "phase": "practise",
+      "prompt": "What does Proof of History do on Solana?",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Stamps each transaction with its place in line, so validators agree on the order faster"
+        },
+        {
+          "id": "b",
+          "label": "Stores the price history of SOL"
+        },
+        {
+          "id": "c",
+          "label": "Lets one company switch the network off"
+        }
+      ],
+      "answer": "a",
+      "explain": "Proof of History is a built-in clock: it orders transactions, which helps Solana add blocks in under half a second."
+    },
+    {
+      "kind": "fill",
+      "id": "k2",
+      "phase": "practise",
+      "prompt": "Splitting SOL.",
+      "explain": "A lamport is tiny: one billion of them make 1 SOL.",
+      "text": "1 SOL = ___ lamports.",
+      "options": [
+        "1,000,000,000",
+        "100",
+        "1,000"
+      ],
+      "answer": [
+        "1,000,000,000"
+      ]
+    },
+    {
       "kind": "card",
       "id": "s4",
       "phase": "learn",
@@ -75,6 +135,28 @@
       "body": "Ravi counts on his fingers. Here, you'll learn:\n- **Staking** and validators.\n- **DeFi**, pools and tokens.\n- Memecoins, NFTs and airdrops.\n- Reading the chain with an **explorer**.\n- AI agents and the wider ecosystem.\n\"First up: staking!\"",
       "why": "a map of the world helps each lesson click into place.",
       "art": "so.m1.card18"
+    },
+    {
+      "kind": "choice",
+      "id": "k3",
+      "phase": "practise",
+      "prompt": "What are apps on Solana called?",
+      "choices": [
+        {
+          "id": "programs",
+          "label": "Programs"
+        },
+        {
+          "id": "lamports",
+          "label": "Lamports"
+        },
+        {
+          "id": "blocks",
+          "label": "Blocks"
+        }
+      ],
+      "answer": "programs",
+      "explain": "Solana's apps are smart contracts called programs."
     },
     {
       "kind": "card",
@@ -104,6 +186,28 @@
       "art": "so.m1.card9"
     },
     {
+      "kind": "choice",
+      "id": "k4",
+      "phase": "practise",
+      "prompt": "In proof of stake, what gives a validator more say?",
+      "choices": [
+        {
+          "id": "stake",
+          "label": "More SOL staked with it"
+        },
+        {
+          "id": "logo",
+          "label": "A nicer logo"
+        },
+        {
+          "id": "new",
+          "label": "Being the newest"
+        }
+      ],
+      "answer": "stake",
+      "explain": "More stake means more voting weight and more blocks."
+    },
+    {
       "kind": "card",
       "id": "c3",
       "phase": "learn",
@@ -131,6 +235,28 @@
       "art": "so.m1.card10"
     },
     {
+      "kind": "choice",
+      "id": "k5",
+      "phase": "practise",
+      "prompt": "Your stake earns 20 SOL of rewards and the commission is 10% (example). What do you get?",
+      "choices": [
+        {
+          "id": "18",
+          "label": "18 SOL"
+        },
+        {
+          "id": "20",
+          "label": "20 SOL"
+        },
+        {
+          "id": "2",
+          "label": "2 SOL"
+        }
+      ],
+      "answer": "18",
+      "explain": "The validator keeps 10%, which is 2 SOL, so you get 18 SOL."
+    },
+    {
       "kind": "card",
       "id": "c8",
       "phase": "learn",
@@ -149,6 +275,28 @@
       "art": "so.m1.card11"
     },
     {
+      "kind": "choice",
+      "id": "k6",
+      "phase": "practise",
+      "prompt": "About how long is a Solana epoch?",
+      "choices": [
+        {
+          "id": "days",
+          "label": "Two to three days"
+        },
+        {
+          "id": "second",
+          "label": "One second"
+        },
+        {
+          "id": "year",
+          "label": "One year"
+        }
+      ],
+      "answer": "days",
+      "explain": "An epoch is a round of about two to three days."
+    },
+    {
       "kind": "card",
       "id": "c5",
       "phase": "learn",
@@ -165,6 +313,28 @@
       "body": "An LST works like a **coat-check ticket**: the coat is stored, the ticket travels with you. But it adds that **app's risk**: you trust its code with your SOL. You'll see liquid staking's real size in the data step.",
       "why": "a usable token is handy, but it comes with one more app to trust.",
       "art": "so.m1.card12"
+    },
+    {
+      "kind": "choice",
+      "id": "k7",
+      "phase": "practise",
+      "prompt": "What does a liquid staking token (LST) stand for?",
+      "choices": [
+        {
+          "id": "staked",
+          "label": "Your staked SOL plus rewards"
+        },
+        {
+          "id": "bonus",
+          "label": "A free bonus coin"
+        },
+        {
+          "id": "loan",
+          "label": "A loan from the validator"
+        }
+      ],
+      "answer": "staked",
+      "explain": "An LST stands for your staked SOL plus rewards, like a coat-check ticket."
     },
     {
       "kind": "card",
@@ -195,47 +365,32 @@
     },
     {
       "kind": "choice",
-      "id": "qh1",
+      "id": "k8",
       "phase": "practise",
-      "prompt": "Where does Solana's name come from?",
+      "prompt": "DeFi totals $100 billion and liquid staking $10 billion (example). What share of DeFi is liquid staking?",
       "choices": [
         {
-          "id": "beach",
-          "label": "Solana Beach, California"
+          "id": "10",
+          "label": "10%"
         },
         {
-          "id": "sun",
-          "label": "A word for a fast coin"
+          "id": "50",
+          "label": "50%"
         },
         {
-          "id": "founder",
-          "label": "A founder's surname"
+          "id": "1",
+          "label": "1%"
         }
       ],
-      "answer": "beach",
-      "explain": "Solana is named after Solana Beach, California. Its founders were Anatoly Yakovenko and Raj Gokal."
+      "answer": "10",
+      "explain": "$10 billion out of $100 billion is 10%."
     },
     {
-      "kind": "choice",
-      "id": "q0",
-      "phase": "practise",
-      "prompt": "What does Proof of History do on Solana?",
-      "choices": [
-        {
-          "id": "a",
-          "label": "Stamps each transaction with its place in line, so validators agree on the order faster"
-        },
-        {
-          "id": "b",
-          "label": "Stores the price history of SOL"
-        },
-        {
-          "id": "c",
-          "label": "Lets one company switch the network off"
-        }
-      ],
-      "answer": "a",
-      "explain": "Proof of History is a built-in clock: it orders transactions, which helps Solana add blocks in under half a second."
+      "kind": "card",
+      "id": "recap",
+      "phase": "conquer",
+      "title": "Recap: what you now know",
+      "body": "- Solana is a public blockchain; Proof of History helps it order transactions fast, and SOL (1 billion lamports) pays the fees.\n- Validators add blocks (proof of stake); delegated SOL stays yours but is locked, rewards vary minus commission, and unstaking waits for the epoch to end.\n- Liquid staking gives you a usable token (LST) for staked SOL; CoinGecko groups coins into categories with a total market cap.\nNext: Ali needs a loan on a Sunday, and Ravi shows you how DeFi lends with no bank at all."
     },
     {
       "kind": "match",
@@ -344,13 +499,6 @@
       ],
       "answer": "liquid",
       "explain": "Liquid staking hands back a token for her staked SOL. Normal staked SOL is locked until she unstakes."
-    },
-    {
-      "kind": "card",
-      "id": "recap",
-      "phase": "conquer",
-      "title": "Recap: what you now know",
-      "body": "- Solana is a public blockchain; Proof of History helps it order transactions fast, and SOL (1 billion lamports) pays the fees.\n- Validators add blocks (proof of stake); delegated SOL stays yours but is locked, rewards vary minus commission, and unstaking waits for the epoch to end.\n- Liquid staking gives you a usable token (LST) for staked SOL; CoinGecko groups coins into categories with a total market cap.\nNext: Ali needs a loan on a Sunday, and Ravi shows you how DeFi lends with no bank at all."
     },
     {
       "kind": "live",

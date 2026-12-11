@@ -40,6 +40,28 @@
       "art": "so.m3.card9"
     },
     {
+      "kind": "choice",
+      "id": "k1",
+      "phase": "practise",
+      "prompt": "On a DEX, who holds your money while you swap?",
+      "choices": [
+        {
+          "id": "you",
+          "label": "You do, in your own wallet"
+        },
+        {
+          "id": "company",
+          "label": "The DEX company"
+        },
+        {
+          "id": "bank",
+          "label": "A bank"
+        }
+      ],
+      "answer": "you",
+      "explain": "A DEX lets you swap straight from your own wallet."
+    },
+    {
       "kind": "card",
       "id": "c2",
       "phase": "learn",
@@ -56,6 +78,28 @@
       "body": "As SOL leaves the pool and USDC arrives, SOL gets **pricier** there. Like a fruit stall raising its price as the mangoes run low. The pool's **balance** sets the price.",
       "why": "the price you get comes from the pool's balance, not from a person.",
       "art": "so.m3.card10"
+    },
+    {
+      "kind": "choice",
+      "id": "k2",
+      "phase": "practise",
+      "prompt": "SOL leaves a pool and USDC arrives. What happens to SOL's price in that pool?",
+      "choices": [
+        {
+          "id": "up",
+          "label": "It rises"
+        },
+        {
+          "id": "down",
+          "label": "It falls"
+        },
+        {
+          "id": "same",
+          "label": "It stays the same"
+        }
+      ],
+      "answer": "up",
+      "explain": "As SOL runs low in the pool, the pool makes it pricier."
     },
     {
       "kind": "card",
@@ -85,6 +129,28 @@
       "art": "so.m3.card11"
     },
     {
+      "kind": "choice",
+      "id": "k3",
+      "phase": "practise",
+      "prompt": "Your slippage tolerance is 1% and the price moves 3% mid-swap (example). What happens?",
+      "choices": [
+        {
+          "id": "cancel",
+          "label": "The swap cancels"
+        },
+        {
+          "id": "through",
+          "label": "The swap goes through anyway"
+        },
+        {
+          "id": "refund",
+          "label": "You get a refund next week"
+        }
+      ],
+      "answer": "cancel",
+      "explain": "A move past your tolerance cancels the swap."
+    },
+    {
       "kind": "card",
       "id": "c5",
       "phase": "learn",
@@ -112,6 +178,22 @@
       "art": "so.m3.card8"
     },
     {
+      "kind": "fill",
+      "id": "k4",
+      "phase": "practise",
+      "prompt": "When does it count?",
+      "explain": "It can shrink if prices go back, but it's locked in when the provider withdraws.",
+      "text": "Impermanent loss becomes ___ when the provider withdraws.",
+      "options": [
+        "real",
+        "zero",
+        "smaller"
+      ],
+      "answer": [
+        "real"
+      ]
+    },
+    {
       "kind": "card",
       "id": "c6",
       "phase": "learn",
@@ -137,6 +219,35 @@
       "body": "Which pools are busiest? Divide **volume by depth**. Example: $20 million of swaps through a $10 million pool gives **2**: swaps worth twice the pool's money in one day. Sollie whistles: \"That pool never sleeps.\"",
       "why": "volume ÷ depth shows how hard a pool's money is working.",
       "art": "so.m3.card7"
+    },
+    {
+      "kind": "choice",
+      "id": "k5",
+      "phase": "practise",
+      "prompt": "A pool had $30 million of swaps in a day and holds $10 million (example). What is volume ÷ depth?",
+      "choices": [
+        {
+          "id": "3",
+          "label": "3"
+        },
+        {
+          "id": "30",
+          "label": "30"
+        },
+        {
+          "id": "0.3",
+          "label": "0.3"
+        }
+      ],
+      "answer": "3",
+      "explain": "$30 million ÷ $10 million = 3."
+    },
+    {
+      "kind": "card",
+      "id": "recap",
+      "phase": "conquer",
+      "title": "Recap: what you now know",
+      "body": "- A DEX swaps from your wallet against a liquidity pool of two tokens (an AMM); the pool's balance sets the price.\n- Liquidity providers earn swap fees but risk impermanent loss compared with just holding.\n- Deeper pools slip less; slippage tolerance caps it; volume ÷ depth shows how busy a pool is.\nNext: Ben finds two coins called USDC in his wallet, and Ravi shows you how to tell the real one."
     },
     {
       "kind": "match",
@@ -241,13 +352,6 @@
       ],
       "answer": "a",
       "explain": "The deeper pool barely notices $5,000, so its price moves less."
-    },
-    {
-      "kind": "card",
-      "id": "recap",
-      "phase": "conquer",
-      "title": "Recap: what you now know",
-      "body": "- A DEX swaps from your wallet against a liquidity pool of two tokens (an AMM); the pool's balance sets the price.\n- Liquidity providers earn swap fees but risk impermanent loss compared with just holding.\n- Deeper pools slip less; slippage tolerance caps it; volume ÷ depth shows how busy a pool is.\nNext: Ben finds two coins called USDC in his wallet, and Ravi shows you how to tell the real one."
     },
     {
       "kind": "live",

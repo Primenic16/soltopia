@@ -31,6 +31,50 @@
       ]
     },
     {
+      "kind": "choice",
+      "id": "k1",
+      "phase": "practise",
+      "prompt": "What is behind most memecoins?",
+      "choices": [
+        {
+          "id": "joke",
+          "label": "A joke or trend, with no product"
+        },
+        {
+          "id": "profits",
+          "label": "A big company's profits"
+        },
+        {
+          "id": "bank",
+          "label": "A bank's guarantee"
+        }
+      ],
+      "answer": "joke",
+      "explain": "Most memecoins have nothing behind them but the joke."
+    },
+    {
+      "kind": "choice",
+      "id": "k2",
+      "phase": "practise",
+      "prompt": "Which coin was created as a joke in 2013?",
+      "choices": [
+        {
+          "id": "doge",
+          "label": "Dogecoin"
+        },
+        {
+          "id": "bonk",
+          "label": "BONK"
+        },
+        {
+          "id": "usdc",
+          "label": "USDC"
+        }
+      ],
+      "answer": "doge",
+      "explain": "Dogecoin started as a joke in December 2013."
+    },
+    {
       "kind": "card",
       "id": "c7",
       "phase": "learn",
@@ -47,6 +91,28 @@
       "body": "\"Everyone online is winning!\" says the cousin. You hear about the rare memecoin that went up 100 times; the thousands that lost almost everything go quiet. Seeing only the survivors is **survivorship bias**: it makes winning look common. Like judging a lottery by its winners.",
       "why": "the stories you hear are not a fair sample.",
       "art": "so.m5.card2"
+    },
+    {
+      "kind": "choice",
+      "id": "k3",
+      "phase": "practise",
+      "prompt": "One famous post mentions a memecoin. What can happen?",
+      "choices": [
+        {
+          "id": "move",
+          "label": "Its price can move a lot in minutes"
+        },
+        {
+          "id": "nothing",
+          "label": "Nothing: posts can't move prices"
+        },
+        {
+          "id": "locked",
+          "label": "Its price is locked for a day"
+        }
+      ],
+      "answer": "move",
+      "explain": "Hype cuts both ways: one post can move a memecoin fast."
     },
     {
       "kind": "card",
@@ -67,6 +133,28 @@
       "art": "so.m5.card8"
     },
     {
+      "kind": "choice",
+      "id": "k4",
+      "phase": "practise",
+      "prompt": "In a rug pull, what can the creators take out?",
+      "choices": [
+        {
+          "id": "liquidity",
+          "label": "The liquidity from the coin's DEX pool"
+        },
+        {
+          "id": "logo",
+          "label": "The coin's logo"
+        },
+        {
+          "id": "phrases",
+          "label": "Holders' seed phrases"
+        }
+      ],
+      "answer": "liquidity",
+      "explain": "With the pool emptied, holders have nothing left to swap into."
+    },
+    {
       "kind": "card",
       "id": "c4",
       "phase": "learn",
@@ -85,6 +173,28 @@
       "art": "so.m5.card5"
     },
     {
+      "kind": "choice",
+      "id": "k5",
+      "phase": "practise",
+      "prompt": "A coin's peak was $2 and it's now 50 cents (example). How far below its peak is it?",
+      "choices": [
+        {
+          "id": "75",
+          "label": "75%"
+        },
+        {
+          "id": "25",
+          "label": "25%"
+        },
+        {
+          "id": "50",
+          "label": "50%"
+        }
+      ],
+      "answer": "75",
+      "explain": "It lost $1.50 of $2, which is 75%."
+    },
+    {
       "kind": "card",
       "id": "c6",
       "phase": "learn",
@@ -101,6 +211,35 @@
       "body": "A **7-day swing** compares today's price with a week ago. To find the **biggest swing**, compare the size of the move, up or down. A 30% drop is a bigger swing than a 20% rise.",
       "why": "a big swing either way means big risk.",
       "art": "so.m5.card9"
+    },
+    {
+      "kind": "choice",
+      "id": "k6",
+      "phase": "practise",
+      "prompt": "This week coin A rose 20% and coin B fell 30% (examples). Which had the bigger 7-day swing?",
+      "choices": [
+        {
+          "id": "b",
+          "label": "Coin B"
+        },
+        {
+          "id": "a",
+          "label": "Coin A"
+        },
+        {
+          "id": "same",
+          "label": "Both the same"
+        }
+      ],
+      "answer": "b",
+      "explain": "Compare the size of the move, up or down: 30% beats 20%."
+    },
+    {
+      "kind": "card",
+      "id": "recap",
+      "phase": "conquer",
+      "title": "Recap: what you now know",
+      "body": "- Memecoins run on attention, not products; survivorship bias makes winners look common.\n- Rug pulls and fading hype mean most lose almost all their value.\n- The peak is the all-time high (ATH); '80% below its peak' means $1 became 20 cents.\nNext: Ellie wants to sell her painting as an NFT, and Ravi shows you what a buyer really owns."
     },
     {
       "kind": "match",
@@ -200,13 +339,6 @@
       ],
       "answer": "past",
       "explain": "Hype can reverse in minutes, and a fast rise often leaves a coin far below its peak later."
-    },
-    {
-      "kind": "card",
-      "id": "recap",
-      "phase": "conquer",
-      "title": "Recap: what you now know",
-      "body": "- Memecoins run on attention, not products; survivorship bias makes winners look common.\n- Rug pulls and fading hype mean most lose almost all their value.\n- The peak is the all-time high (ATH); '80% below its peak' means $1 became 20 cents.\nNext: Ellie wants to sell her painting as an NFT, and Ravi shows you what a buyer really owns."
     },
     {
       "kind": "live",
