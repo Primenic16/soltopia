@@ -1121,3 +1121,25 @@ html:has(.play), body:has(.play) { background: #f6f3fc; }
 .card__beach .card__meet-sollie { left: 50%; transform: translateX(-50%); bottom: 14%; height: 80%; }
 .card__beach--two .card__meet-sollie { left: 12%; transform: none; }
 .card__meet .card__beach-arnold { right: 14%; bottom: 22%; height: 62%; z-index: 2; }
+
+/* Arnold's billboard in house style: a flat dark card (no wood frame), mint LIVE, Arnold below with a bubble */
+.play[data-theme="minimal"] .billboard { margin: 0; gap: 10px; }
+.play[data-theme="minimal"] .billboard__board {
+  border: 0; border-radius: 24px; padding: 16px 18px 12px; background: #1f1636;
+  box-shadow: 0 10px 24px -14px rgb(31 22 54 / 0.6);
+}
+.play[data-theme="minimal"] .billboard__board::after { display: none; }
+.play[data-theme="minimal"] .billboard__title { font-size: 0.75rem; letter-spacing: 0.1em; color: #4ff0b4; }
+.play[data-theme="minimal"] .billboard__live { background: #4ff0b4; }
+.play[data-theme="minimal"] .billboard__row { padding: 7px 8px; border-radius: 12px; font-weight: 700; }
+.play[data-theme="minimal"] .billboard__row b { color: #fff; }
+.play[data-theme="minimal"] .billboard__row.is-up i { color: #4ff0b4; }
+.play[data-theme="minimal"] .billboard__row.is-down i { color: #ff8aa5; }
+.play[data-theme="minimal"] .billboard__src { color: #b9b0d6; opacity: 1; }
+.play[data-theme="minimal"] .billboard__arnold { grid-template-columns: 76px 1fr; align-items: end; }
+.play[data-theme="minimal"] .billboard__gecko { width: 76px; height: 100px; }
+.play[data-theme="minimal"] .billboard__gecko img { width: 100%; height: 100%; object-fit: contain; object-position: bottom; }
+.play[data-theme="minimal"] .billboard__bubble { border-radius: 20px 20px 20px 6px; padding: 10px 14px; box-shadow: 0 6px 18px -10px rgb(31 22 54 / 0.35); }
+.play[data-theme="minimal"] .billboard__desk { border-radius: 999px; }
+/* On the Desk page Arnold already speaks below the board, so the board shows only prices */
+.desk .billboard__arnold { display: none; }

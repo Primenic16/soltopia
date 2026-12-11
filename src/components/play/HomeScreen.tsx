@@ -11,6 +11,7 @@ import { asset } from "@/content/assets";
 import { ActivityCard, Bar, BarChart, Card, Chip, FaceStack, GoButton, HeroCard, HighlightLast, Icon, Slider, StatTile } from "@/components/ui/kit";
 import { missionHref } from "./CampaignMap";
 import { PlayShell } from "./PlayShell";
+import { ArnoldBillboard } from "./ArnoldScreens";
 import { rivalFor, RIVALS } from "@/content/rivalFlirt";
 
 const DAY_LETTERS = ["M", "T", "W", "T", "F", "S", "S"];
@@ -59,6 +60,9 @@ function Home({ p, campaign }: { p: ProgressionState; campaign: CampaignIndex })
         <StatTile href="/play/sollie" icon={Icon.bolt} label="XP" value={p.xp} unit="Total" sub={xpToday(p, day) >= goal ? "Daily goal ✓" : `${xpToday(p, day)}/${goal} today`} />
         <StatTile href="/play/sollie" icon={Icon.flame} tone="sun" label="Streak" value={streak} unit={streak === 1 ? "day" : "days"} sub={streak ? "in a row" : "Play today"} />
       </div>
+
+      {/* Arnold's live board (owner picked "Billboard + Arnold's Desk", 2026-12-11). Real CoinGecko data or "No signal". */}
+      <ArnoldBillboard />
 
       <Card className="home__island" label="Island progress">
         <div className="sx-card__head">
