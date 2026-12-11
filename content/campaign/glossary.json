@@ -1,0 +1,1356 @@
+[
+  {
+    "term": "central bank",
+    "aliases": [
+      "central banks"
+    ],
+    "taughtIn": "cb-01-money"
+  },
+  {
+    "term": "barter",
+    "taughtIn": "cb-01-money"
+  },
+  {
+    "term": "cryptocurrency",
+    "aliases": [
+      "cryptocurrencies"
+    ],
+    "taughtIn": "cb-02-what-is-crypto"
+  },
+  {
+    "term": "cryptography",
+    "taughtIn": "cb-02-what-is-crypto"
+  },
+  {
+    "term": "digital signature",
+    "taughtIn": "cb-02-what-is-crypto"
+  },
+  {
+    "term": "double-spend problem",
+    "aliases": [
+      "double-spend",
+      "double spending"
+    ],
+    "taughtIn": "cb-02-what-is-crypto"
+  },
+  {
+    "term": "ticker",
+    "aliases": [
+      "tickers",
+      "ticker symbol"
+    ],
+    "taughtIn": "cb-02-what-is-crypto"
+  },
+  {
+    "term": "market cap",
+    "aliases": [
+      "market capitalisation",
+      "market capitalization",
+      "market caps"
+    ],
+    "taughtIn": "cb-02-what-is-crypto",
+    "live": [
+      "coin-ranking"
+    ]
+  },
+  {
+    "term": "circulating supply",
+    "aliases": [
+      "in circulation"
+    ],
+    "taughtIn": "cb-02-what-is-crypto",
+    "live": [
+      "coin-ranking",
+      "supply-check"
+    ]
+  },
+  {
+    "term": "blockchain",
+    "aliases": [
+      "blockchains"
+    ],
+    "taughtIn": "cb-03-blockchain"
+  },
+  {
+    "term": "hash",
+    "aliases": [
+      "hashes"
+    ],
+    "taughtIn": "cb-03-blockchain"
+  },
+  {
+    "term": "transaction",
+    "aliases": [
+      "transactions"
+    ],
+    "taughtIn": "cb-03-blockchain"
+  },
+  {
+    "term": "block explorer",
+    "taughtIn": "cb-03-blockchain"
+  },
+  {
+    "term": "decentralisation",
+    "aliases": [
+      "decentralised",
+      "decentralized",
+      "decentralization"
+    ],
+    "taughtIn": "cb-04-decentralisation"
+  },
+  {
+    "term": "node",
+    "aliases": [
+      "nodes"
+    ],
+    "taughtIn": "cb-04-decentralisation"
+  },
+  {
+    "term": "validator",
+    "aliases": [
+      "validators"
+    ],
+    "taughtIn": "cb-04-decentralisation"
+  },
+  {
+    "term": "consensus",
+    "taughtIn": "cb-04-decentralisation"
+  },
+  {
+    "term": "single point of failure",
+    "taughtIn": "cb-04-decentralisation"
+  },
+  {
+    "term": "mining",
+    "aliases": [
+      "miner",
+      "miners"
+    ],
+    "taughtIn": "cb-05-bitcoin"
+  },
+  {
+    "term": "max supply",
+    "aliases": [
+      "maximum supply",
+      "hard cap"
+    ],
+    "taughtIn": "cb-05-bitcoin",
+    "live": [
+      "supply-check"
+    ]
+  },
+  {
+    "term": "halving",
+    "taughtIn": "cb-05-bitcoin"
+  },
+  {
+    "term": "satoshi",
+    "aliases": [
+      "satoshis",
+      "sats"
+    ],
+    "taughtIn": "cb-05-bitcoin"
+  },
+  {
+    "term": "smart contract",
+    "aliases": [
+      "smart contracts"
+    ],
+    "taughtIn": "cb-06-ethereum"
+  },
+  {
+    "term": "dapp",
+    "aliases": [
+      "dapps"
+    ],
+    "taughtIn": "cb-06-ethereum"
+  },
+  {
+    "term": "gas",
+    "taughtIn": "cb-06-ethereum"
+  },
+  {
+    "term": "staking",
+    "aliases": [
+      "stake",
+      "staked"
+    ],
+    "taughtIn": "cb-07-solana"
+  },
+  {
+    "term": "testnet",
+    "aliases": [
+      "test network"
+    ],
+    "taughtIn": "cb-07-solana"
+  },
+  {
+    "term": "24-hour change",
+    "aliases": [
+      "24h change",
+      "24h move"
+    ],
+    "taughtIn": "cb-07-solana",
+    "live": [
+      "market-pulse"
+    ]
+  },
+  {
+    "term": "volume",
+    "aliases": [
+      "trading volume",
+      "24-hour volume"
+    ],
+    "taughtIn": "cb-07-solana",
+    "live": [
+      "market-pulse"
+    ]
+  },
+  {
+    "term": "token",
+    "aliases": [
+      "tokens"
+    ],
+    "taughtIn": "cb-08-coins-tokens"
+  },
+  {
+    "term": "stablecoin",
+    "aliases": [
+      "stablecoins"
+    ],
+    "taughtIn": "cb-08-coins-tokens",
+    "live": [
+      "stablecoin-peg"
+    ]
+  },
+  {
+    "term": "peg",
+    "taughtIn": "cb-08-coins-tokens",
+    "live": [
+      "stablecoin-peg"
+    ]
+  },
+  {
+    "term": "reserves",
+    "taughtIn": "cb-08-coins-tokens"
+  },
+  {
+    "term": "crypto wallet",
+    "aliases": [
+      "crypto wallets"
+    ],
+    "taughtIn": "ws-01-wallet"
+  },
+  {
+    "term": "hot wallet",
+    "aliases": [
+      "hot wallets"
+    ],
+    "taughtIn": "ws-01-wallet"
+  },
+  {
+    "term": "cold wallet",
+    "aliases": [
+      "cold wallets",
+      "cold storage"
+    ],
+    "taughtIn": "ws-01-wallet"
+  },
+  {
+    "term": "hardware wallet",
+    "aliases": [
+      "hardware wallets"
+    ],
+    "taughtIn": "ws-01-wallet"
+  },
+  {
+    "term": "public address",
+    "aliases": [
+      "public addresses",
+      "wallet address",
+      "wallet addresses"
+    ],
+    "taughtIn": "ws-02-address-key"
+  },
+  {
+    "term": "private key",
+    "aliases": [
+      "private keys"
+    ],
+    "taughtIn": "ws-02-address-key"
+  },
+  {
+    "term": "public key",
+    "aliases": [
+      "public keys"
+    ],
+    "taughtIn": "ws-02-address-key"
+  },
+  {
+    "term": "seed phrase",
+    "aliases": [
+      "seed phrases",
+      "recovery phrase",
+      "recovery phrases"
+    ],
+    "taughtIn": "ws-03-seed-phrase"
+  },
+  {
+    "term": "custodial",
+    "aliases": [
+      "custody"
+    ],
+    "taughtIn": "ws-04-custody",
+    "live": [
+      "exchange-check:custody"
+    ]
+  },
+  {
+    "term": "self-custody",
+    "taughtIn": "ws-04-custody"
+  },
+  {
+    "term": "evm",
+    "aliases": [
+      "ethereum virtual machine"
+    ],
+    "taughtIn": "ws-05-real-wallets",
+    "live": [
+      "network-check"
+    ]
+  },
+  {
+    "term": "token address",
+    "aliases": [
+      "token addresses",
+      "token's address",
+      "mint address"
+    ],
+    "taughtIn": "ws-05-real-wallets",
+    "live": [
+      "token-address",
+      "network-check"
+    ]
+  },
+  {
+    "term": "dm",
+    "aliases": [
+      "dms",
+      "direct message",
+      "direct messages"
+    ],
+    "taughtIn": "ws-05-real-wallets",
+    "live": [
+      "ticker-check"
+    ]
+  },
+  {
+    "term": "malware",
+    "aliases": [
+      "clipboard malware"
+    ],
+    "taughtIn": "ws-05-sending"
+  },
+  {
+    "term": "network mismatch",
+    "taughtIn": "ws-05-sending"
+  },
+  {
+    "term": "test transaction",
+    "aliases": [
+      "test transactions"
+    ],
+    "taughtIn": "ws-05-sending"
+  },
+  {
+    "term": "address poisoning",
+    "taughtIn": "ws-05-sending"
+  },
+  {
+    "term": "network fee",
+    "aliases": [
+      "network fees",
+      "transaction fee",
+      "transaction fees"
+    ],
+    "taughtIn": "ws-06-fees"
+  },
+  {
+    "term": "base fee",
+    "taughtIn": "ws-06-fees"
+  },
+  {
+    "term": "priority fee",
+    "aliases": [
+      "priority fees"
+    ],
+    "taughtIn": "ws-06-fees"
+  },
+  {
+    "term": "network congestion",
+    "aliases": [
+      "congestion",
+      "congested"
+    ],
+    "taughtIn": "ws-06-fees"
+  },
+  {
+    "term": "withdrawal fee",
+    "aliases": [
+      "withdrawal fees"
+    ],
+    "taughtIn": "ws-06-fees"
+  },
+  {
+    "term": "cex",
+    "aliases": [
+      "cexs",
+      "centralised exchange",
+      "centralized exchange"
+    ],
+    "taughtIn": "ws-07-exchanges"
+  },
+  {
+    "term": "dex",
+    "aliases": [
+      "dexs",
+      "decentralised exchange",
+      "decentralized exchange"
+    ],
+    "taughtIn": "ws-07-exchanges"
+  },
+  {
+    "term": "kyc",
+    "aliases": [
+      "know your customer"
+    ],
+    "taughtIn": "ws-07-exchanges"
+  },
+  {
+    "term": "liquidity",
+    "aliases": [
+      "liquid market"
+    ],
+    "taughtIn": "ws-07-exchanges"
+  },
+  {
+    "term": "phishing",
+    "taughtIn": "ws-08-scams"
+  },
+  {
+    "term": "token approval",
+    "aliases": [
+      "token approvals"
+    ],
+    "taughtIn": "ws-08-scams"
+  },
+  {
+    "term": "copycat token",
+    "aliases": [
+      "copycat tokens",
+      "copycat",
+      "copycats"
+    ],
+    "taughtIn": "ws-08-scams"
+  },
+  {
+    "term": "ponzi scheme",
+    "aliases": [
+      "ponzi"
+    ],
+    "taughtIn": "ws-09-too-good"
+  },
+  {
+    "term": "rug pull",
+    "aliases": [
+      "rug pulls"
+    ],
+    "taughtIn": "ws-09-too-good"
+  },
+  {
+    "term": "locked liquidity",
+    "aliases": [
+      "unlocked liquidity"
+    ],
+    "taughtIn": "ws-09-too-good"
+  },
+  {
+    "term": "pump and dump",
+    "taughtIn": "ws-09-too-good"
+  },
+  {
+    "term": "memecoin",
+    "aliases": [
+      "memecoins",
+      "meme coin",
+      "meme coins"
+    ],
+    "taughtIn": "ws-09-too-good",
+    "live": [
+      "hype-check"
+    ]
+  },
+  {
+    "term": "all-time high",
+    "taughtIn": "ws-09-too-good",
+    "live": [
+      "hype-check"
+    ]
+  },
+  {
+    "term": "2fa",
+    "aliases": [
+      "two-factor authentication"
+    ],
+    "taughtIn": "ws-10-checklist"
+  },
+  {
+    "term": "sim swap",
+    "taughtIn": "ws-10-checklist"
+  },
+  {
+    "term": "candlestick",
+    "aliases": [
+      "candlesticks",
+      "candle",
+      "candles"
+    ],
+    "taughtIn": "mf-02-candlesticks",
+    "live": [
+      "candle-reader"
+    ]
+  },
+  {
+    "term": "ohlc",
+    "aliases": [],
+    "taughtIn": "mf-02-candlesticks"
+  },
+  {
+    "term": "wick",
+    "aliases": [
+      "wicks"
+    ],
+    "taughtIn": "mf-02-candlesticks",
+    "live": [
+      "candle-reader"
+    ]
+  },
+  {
+    "term": "bullish",
+    "aliases": [],
+    "taughtIn": "mf-02-candlesticks",
+    "live": [
+      "candle-reader"
+    ]
+  },
+  {
+    "term": "bearish",
+    "aliases": [],
+    "taughtIn": "mf-02-candlesticks",
+    "live": [
+      "candle-reader"
+    ]
+  },
+  {
+    "term": "uptrend",
+    "aliases": [
+      "uptrends"
+    ],
+    "taughtIn": "mf-03-trends",
+    "live": [
+      "trend-spotter"
+    ]
+  },
+  {
+    "term": "downtrend",
+    "aliases": [
+      "downtrends"
+    ],
+    "taughtIn": "mf-03-trends",
+    "live": [
+      "trend-spotter"
+    ]
+  },
+  {
+    "term": "higher highs",
+    "aliases": [
+      "higher lows"
+    ],
+    "taughtIn": "mf-03-trends"
+  },
+  {
+    "term": "lower highs",
+    "aliases": [
+      "lower lows"
+    ],
+    "taughtIn": "mf-03-trends"
+  },
+  {
+    "term": "consolidation",
+    "aliases": [],
+    "taughtIn": "mf-03-trends"
+  },
+  {
+    "term": "timeframe",
+    "aliases": [
+      "timeframes"
+    ],
+    "taughtIn": "mf-03-trends"
+  },
+  {
+    "term": "relative volume",
+    "aliases": [],
+    "taughtIn": "mf-04-volume"
+  },
+  {
+    "term": "volatility",
+    "aliases": [
+      "volatile"
+    ],
+    "taughtIn": "mf-05-volatility"
+  },
+  {
+    "term": "large cap",
+    "aliases": [
+      "large caps"
+    ],
+    "taughtIn": "mf-07-market-cap"
+  },
+  {
+    "term": "small cap",
+    "aliases": [
+      "small caps"
+    ],
+    "taughtIn": "mf-07-market-cap"
+  },
+  {
+    "term": "mid cap",
+    "aliases": [
+      "mid caps"
+    ],
+    "taughtIn": "mf-07-market-cap"
+  },
+  {
+    "term": "thin market",
+    "aliases": [
+      "thin markets",
+      "illiquid"
+    ],
+    "taughtIn": "mf-08-liquidity"
+  },
+  {
+    "term": "order book",
+    "aliases": [],
+    "taughtIn": "mf-08-liquidity"
+  },
+  {
+    "term": "bid",
+    "aliases": [
+      "bids",
+      "highest bid"
+    ],
+    "taughtIn": "mf-08-liquidity"
+  },
+  {
+    "term": "bid-ask spread",
+    "aliases": [],
+    "taughtIn": "mf-08-liquidity"
+  },
+  {
+    "term": "slippage",
+    "aliases": [],
+    "taughtIn": "mf-08-liquidity"
+  },
+  {
+    "term": "market depth",
+    "aliases": [],
+    "taughtIn": "mf-08-liquidity"
+  },
+  {
+    "term": "total market cap",
+    "aliases": [],
+    "taughtIn": "mf-09-whole-market",
+    "live": [
+      "global-market"
+    ]
+  },
+  {
+    "term": "bitcoin dominance",
+    "aliases": [
+      "dominance"
+    ],
+    "taughtIn": "mf-09-whole-market",
+    "live": [
+      "global-market"
+    ]
+  },
+  {
+    "term": "altcoin",
+    "aliases": [
+      "altcoins"
+    ],
+    "taughtIn": "mf-09-whole-market"
+  },
+  {
+    "term": "fully diluted valuation",
+    "aliases": [
+      "fdv"
+    ],
+    "taughtIn": "mf-10-coin-page"
+  },
+  {
+    "term": "utc",
+    "aliases": [
+      "coordinated universal time"
+    ],
+    "taughtIn": "mf-10-coin-page",
+    "live": [
+      "range-finder"
+    ]
+  },
+  {
+    "term": "resistance",
+    "aliases": [],
+    "taughtIn": "mf-10-coin-page",
+    "live": [
+      "range-finder"
+    ]
+  },
+  {
+    "term": "cost basis",
+    "aliases": [
+      "entry price"
+    ],
+    "taughtIn": "mf-11-buy-sell-profit"
+  },
+  {
+    "term": "unrealised",
+    "aliases": [
+      "unrealized",
+      "realised",
+      "realized",
+      "paper gain",
+      "paper loss"
+    ],
+    "taughtIn": "mf-11-buy-sell-profit"
+  },
+  {
+    "term": "percentage gain",
+    "aliases": [],
+    "taughtIn": "mf-11-buy-sell-profit"
+  },
+  {
+    "term": "technical analysis",
+    "aliases": [],
+    "taughtIn": "rc-01-support-resistance"
+  },
+  {
+    "term": "indicator",
+    "aliases": [
+      "indicators"
+    ],
+    "taughtIn": "rc-01-support-resistance"
+  },
+  {
+    "term": "role reversal",
+    "aliases": [
+      "retest"
+    ],
+    "taughtIn": "rc-01-support-resistance"
+  },
+  {
+    "term": "breakout",
+    "aliases": [
+      "breakouts"
+    ],
+    "taughtIn": "rc-02-breakouts"
+  },
+  {
+    "term": "fakeout",
+    "aliases": [
+      "fakeouts",
+      "false breakout"
+    ],
+    "taughtIn": "rc-02-breakouts"
+  },
+  {
+    "term": "breakdown",
+    "aliases": [],
+    "taughtIn": "rc-02-breakouts"
+  },
+  {
+    "term": "swing high",
+    "aliases": [
+      "swing highs"
+    ],
+    "taughtIn": "rc-03-highs-lows"
+  },
+  {
+    "term": "swing low",
+    "aliases": [
+      "swing lows"
+    ],
+    "taughtIn": "rc-03-highs-lows"
+  },
+  {
+    "term": "market structure",
+    "aliases": [],
+    "taughtIn": "rc-03-highs-lows"
+  },
+  {
+    "term": "trend reversal",
+    "aliases": [],
+    "taughtIn": "rc-03-highs-lows"
+  },
+  {
+    "term": "moving average",
+    "aliases": [
+      "moving averages"
+    ],
+    "taughtIn": "rc-04-moving-averages"
+  },
+  {
+    "term": "simple moving average",
+    "aliases": [
+      "sma"
+    ],
+    "taughtIn": "rc-04-moving-averages"
+  },
+  {
+    "term": "lagging indicator",
+    "aliases": [
+      "lagging indicators"
+    ],
+    "taughtIn": "rc-04-moving-averages"
+  },
+  {
+    "term": "golden cross",
+    "aliases": [],
+    "taughtIn": "rc-04-moving-averages"
+  },
+  {
+    "term": "death cross",
+    "aliases": [],
+    "taughtIn": "rc-04-moving-averages"
+  },
+  {
+    "term": "crossover",
+    "aliases": [
+      "crossovers"
+    ],
+    "taughtIn": "rc-04-moving-averages"
+  },
+  {
+    "term": "doji",
+    "aliases": [],
+    "taughtIn": "rc-05-candle-patterns"
+  },
+  {
+    "term": "hammer",
+    "aliases": [],
+    "taughtIn": "rc-05-candle-patterns"
+  },
+  {
+    "term": "shooting star",
+    "aliases": [],
+    "taughtIn": "rc-05-candle-patterns"
+  },
+  {
+    "term": "engulfing",
+    "aliases": [
+      "bullish engulfing",
+      "bearish engulfing"
+    ],
+    "taughtIn": "rc-05-candle-patterns"
+  },
+  {
+    "term": "rsi",
+    "aliases": [
+      "relative strength index"
+    ],
+    "taughtIn": "rc-06-rsi"
+  },
+  {
+    "term": "overbought",
+    "aliases": [],
+    "taughtIn": "rc-06-rsi"
+  },
+  {
+    "term": "oversold",
+    "aliases": [],
+    "taughtIn": "rc-06-rsi"
+  },
+  {
+    "term": "lookback",
+    "aliases": [
+      "lookback period"
+    ],
+    "taughtIn": "rc-06-rsi"
+  },
+  {
+    "term": "momentum",
+    "aliases": [],
+    "taughtIn": "rc-06-rsi"
+  },
+  {
+    "term": "bollinger bands",
+    "aliases": [
+      "bollinger"
+    ],
+    "taughtIn": "rc-07-bollinger"
+  },
+  {
+    "term": "standard deviation",
+    "aliases": [
+      "standard deviations"
+    ],
+    "taughtIn": "rc-07-bollinger"
+  },
+  {
+    "term": "squeeze",
+    "aliases": [
+      "squeezed"
+    ],
+    "taughtIn": "rc-07-bollinger"
+  },
+  {
+    "term": "macd",
+    "aliases": [],
+    "taughtIn": "rc-08-macd"
+  },
+  {
+    "term": "exponential moving average",
+    "aliases": [
+      "ema"
+    ],
+    "taughtIn": "rc-08-macd"
+  },
+  {
+    "term": "signal line",
+    "aliases": [],
+    "taughtIn": "rc-08-macd"
+  },
+  {
+    "term": "histogram",
+    "aliases": [],
+    "taughtIn": "rc-08-macd"
+  },
+  {
+    "term": "outperform",
+    "aliases": [
+      "outperformed",
+      "underperformed"
+    ],
+    "taughtIn": "rc-09-compare-coins"
+  },
+  {
+    "term": "confluence",
+    "aliases": [],
+    "taughtIn": "rc-10-chart-checklist"
+  },
+  {
+    "term": "risk management",
+    "aliases": [],
+    "taughtIn": "rs-01-risk-reward"
+  },
+  {
+    "term": "risk/reward",
+    "aliases": [
+      "risk/reward ratio",
+      "risk-reward"
+    ],
+    "taughtIn": "rs-01-risk-reward"
+  },
+  {
+    "term": "break even",
+    "aliases": [
+      "breaking even",
+      "breakeven"
+    ],
+    "taughtIn": "rs-01-risk-reward"
+  },
+  {
+    "term": "position size",
+    "aliases": [
+      "position sizes"
+    ],
+    "taughtIn": "rs-02-position-size"
+  },
+  {
+    "term": "risk per trade",
+    "aliases": [
+      "risk per idea"
+    ],
+    "taughtIn": "rs-02-position-size"
+  },
+  {
+    "term": "drawdown",
+    "aliases": [
+      "drawdowns"
+    ],
+    "taughtIn": "rs-02-position-size"
+  },
+  {
+    "term": "leverage",
+    "aliases": [
+      "leveraged"
+    ],
+    "taughtIn": "rs-03-affordable-loss"
+  },
+  {
+    "term": "margin",
+    "aliases": [],
+    "taughtIn": "rs-03-affordable-loss"
+  },
+  {
+    "term": "liquidation",
+    "aliases": [
+      "liquidated",
+      "liquidates"
+    ],
+    "taughtIn": "rs-03-affordable-loss"
+  },
+  {
+    "term": "diversification",
+    "aliases": [
+      "diversify",
+      "diversifying"
+    ],
+    "taughtIn": "rs-04-diversification"
+  },
+  {
+    "term": "portfolio",
+    "aliases": [],
+    "taughtIn": "rs-04-diversification"
+  },
+  {
+    "term": "correlation",
+    "aliases": [
+      "correlated"
+    ],
+    "taughtIn": "rs-04-diversification"
+  },
+  {
+    "term": "dollar-cost averaging",
+    "aliases": [
+      "dca"
+    ],
+    "taughtIn": "rs-05-dca"
+  },
+  {
+    "term": "timing the market",
+    "aliases": [],
+    "taughtIn": "rs-05-dca"
+  },
+  {
+    "term": "average price",
+    "aliases": [
+      "average entry price"
+    ],
+    "taughtIn": "rs-05-dca"
+  },
+  {
+    "term": "lump sum",
+    "aliases": [],
+    "taughtIn": "rs-05-dca"
+  },
+  {
+    "term": "stop-loss",
+    "aliases": [
+      "stop level",
+      "stop-loss order"
+    ],
+    "taughtIn": "rs-06-stop-levels"
+  },
+  {
+    "term": "position sizing",
+    "aliases": [],
+    "taughtIn": "rs-06-stop-levels"
+  },
+  {
+    "term": "market noise",
+    "aliases": [],
+    "taughtIn": "rs-06-stop-levels"
+  },
+  {
+    "term": "fomo",
+    "aliases": [
+      "fear of missing out"
+    ],
+    "taughtIn": "ws-09-too-good"
+  },
+  {
+    "term": "panic selling",
+    "aliases": [],
+    "taughtIn": "rs-07-fear-greed"
+  },
+  {
+    "term": "revenge trading",
+    "aliases": [],
+    "taughtIn": "rs-07-fear-greed"
+  },
+  {
+    "term": "fud",
+    "aliases": [
+      "fear, uncertainty and doubt"
+    ],
+    "taughtIn": "rs-07-fear-greed"
+  },
+  {
+    "term": "paper trading",
+    "aliases": [
+      "demo account"
+    ],
+    "taughtIn": "rs-08-paper-trading"
+  },
+  {
+    "term": "trading journal",
+    "aliases": [],
+    "taughtIn": "rs-08-paper-trading"
+  },
+  {
+    "term": "win rate",
+    "aliases": [],
+    "taughtIn": "rs-08-paper-trading"
+  },
+  {
+    "term": "overtrading",
+    "aliases": [],
+    "taughtIn": "rs-09-why-traders-lose"
+  },
+  {
+    "term": "survivorship bias",
+    "aliases": [],
+    "taughtIn": "rs-09-why-traders-lose"
+  },
+  {
+    "term": "trading plan",
+    "aliases": [],
+    "taughtIn": "rs-10-your-rules"
+  },
+  {
+    "term": "daily loss limit",
+    "aliases": [],
+    "taughtIn": "rs-10-your-rules"
+  },
+  {
+    "term": "epoch",
+    "aliases": [
+      "epochs"
+    ],
+    "taughtIn": "so-01-staking"
+  },
+  {
+    "term": "commission",
+    "aliases": [],
+    "taughtIn": "so-01-staking"
+  },
+  {
+    "term": "delegating",
+    "aliases": [
+      "delegate",
+      "delegated"
+    ],
+    "taughtIn": "so-01-staking"
+  },
+  {
+    "term": "proof of stake",
+    "aliases": [],
+    "taughtIn": "so-01-staking"
+  },
+  {
+    "term": "liquid staking",
+    "aliases": [
+      "liquid staking token",
+      "lst"
+    ],
+    "taughtIn": "so-01-staking",
+    "live": [
+      "category-size:staking"
+    ]
+  },
+  {
+    "term": "defi",
+    "aliases": [
+      "decentralised finance",
+      "decentralized finance"
+    ],
+    "taughtIn": "so-01-staking",
+    "live": [
+      "category-size:staking",
+      "category-size:defi",
+      "category-size:ecosystem"
+    ]
+  },
+  {
+    "term": "collateral",
+    "aliases": [],
+    "taughtIn": "so-02-defi"
+  },
+  {
+    "term": "loan-to-value",
+    "aliases": [
+      "ltv"
+    ],
+    "taughtIn": "so-02-defi"
+  },
+  {
+    "term": "liquidation threshold",
+    "aliases": [],
+    "taughtIn": "so-02-defi"
+  },
+  {
+    "term": "audit",
+    "aliases": [
+      "audits",
+      "audited"
+    ],
+    "taughtIn": "so-02-defi"
+  },
+  {
+    "term": "liquidity pool",
+    "aliases": [
+      "liquidity pools"
+    ],
+    "taughtIn": "so-03-dex-pools"
+  },
+  {
+    "term": "automated market maker",
+    "aliases": [
+      "amm"
+    ],
+    "taughtIn": "so-03-dex-pools"
+  },
+  {
+    "term": "liquidity provider",
+    "aliases": [
+      "liquidity providers"
+    ],
+    "taughtIn": "so-03-dex-pools"
+  },
+  {
+    "term": "slippage tolerance",
+    "aliases": [],
+    "taughtIn": "so-03-dex-pools"
+  },
+  {
+    "term": "impermanent loss",
+    "aliases": [],
+    "taughtIn": "so-03-dex-pools"
+  },
+  {
+    "term": "spl token",
+    "aliases": [
+      "spl tokens"
+    ],
+    "taughtIn": "so-04-tokens"
+  },
+  {
+    "term": "contract address",
+    "aliases": [],
+    "taughtIn": "so-04-tokens"
+  },
+  {
+    "term": "mint authority",
+    "aliases": [],
+    "taughtIn": "so-04-tokens"
+  },
+  {
+    "term": "freeze authority",
+    "aliases": [],
+    "taughtIn": "so-04-tokens"
+  },
+  {
+    "term": "fungible",
+    "aliases": [
+      "non-fungible"
+    ],
+    "taughtIn": "so-06-nfts"
+  },
+  {
+    "term": "metadata",
+    "aliases": [],
+    "taughtIn": "so-06-nfts"
+  },
+  {
+    "term": "floor price",
+    "aliases": [],
+    "taughtIn": "so-06-nfts"
+  },
+  {
+    "term": "airdrop",
+    "aliases": [
+      "airdrops"
+    ],
+    "taughtIn": "so-07-airdrops"
+  },
+  {
+    "term": "spam tokens",
+    "aliases": [
+      "spam token"
+    ],
+    "taughtIn": "so-07-airdrops"
+  },
+  {
+    "term": "wallet drainer",
+    "aliases": [
+      "wallet drainers"
+    ],
+    "taughtIn": "ws-08-scams"
+  },
+  {
+    "term": "top holders",
+    "aliases": [],
+    "taughtIn": "so-08-onchain"
+  },
+  {
+    "term": "trending pools",
+    "aliases": [
+      "trending pool"
+    ],
+    "taughtIn": "so-08-onchain",
+    "live": [
+      "onchain-activity"
+    ]
+  },
+  {
+    "term": "ai agent",
+    "aliases": [
+      "ai agents"
+    ],
+    "taughtIn": "so-09-ai-agents"
+  },
+  {
+    "term": "api",
+    "aliases": [
+      "apis"
+    ],
+    "taughtIn": "so-09-ai-agents"
+  },
+  {
+    "term": "hallucinate",
+    "aliases": [
+      "hallucination",
+      "hallucinates"
+    ],
+    "taughtIn": "so-09-ai-agents"
+  },
+  {
+    "term": "prompt injection",
+    "aliases": [],
+    "taughtIn": "so-09-ai-agents"
+  },
+  {
+    "term": "swap aggregator",
+    "aliases": [
+      "aggregator",
+      "aggregators"
+    ],
+    "taughtIn": "so-10-ecosystem"
+  },
+  {
+    "term": "depeg",
+    "aliases": [],
+    "taughtIn": "so-10-ecosystem"
+  }
+]
