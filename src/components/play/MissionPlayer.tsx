@@ -1,4 +1,5 @@
 "use client";
+import { ProChart } from "@/components/chart/ProChart";
 import { ISLANDERS, islanderArt, islandersIn } from "@/content/cast";
 import { CoinGeckoCredit, SeeOnCoinGecko, coinPage } from "./CoinGecko";
 import { BEACH_KEYS, BeachStage, MeetStage } from "./MeetStage";
@@ -314,17 +315,20 @@ function QuestionView({ step, state, onAnswer, reactor }: { step: QuestionStep; 
     <article className={`question question--${step.kind}`}>
       {who && <ReactBubble who={who} mood={answered ? (answered.correct ? "cheer" : "wrong") : "think"} />}
       <h1 className="question__prompt">{step.prompt}</h1>
-      {(step.kind === "choice" || step.kind === "chart-pick") && step.chart && !step.chart.illustration && step.data && (
-        <p className="chart__coin">
-          {step.chart.nameHidden && !answered ? "Real coin, name hidden" : step.data.coinName}
-          {step.data.candleSize ? ` · ${step.data.candleSize} candles` : ""} ·{" "}
-          {/* While the name is hidden, link to CoinGecko's home page, not the coin's page (it would give the answer away). */}
-          <a className="cg cg__link cg--inline" href={coinPage(step.chart.nameHidden && !answered ? undefined : step.data.coin)} target="_blank" rel="noreferrer">
-            live from <b className="cg__word">CoinGecko</b>
-          </a>
-        </p>
-      )}
-      {(step.kind === "choice" || step.kind === "chart-pick") && step.chart && (
+      {(step.kind === "choice" || step.kind === "chart-pick") && step.chart && !step.chart.illustration && step.data ? (
+        // CoinGecko questions get the pro chart: timeframes, indicators, crosshair (owner, 2026-12-11).
+        <ProChart
+          candles={step.chart.candles}
+          candleSize={step.data.candleSize}
+          coin={step.data.coin}
+          coinName={step.data.coinName}
+          hidden={!!step.chart.nameHidden && !answered}
+          highlight={step.chart.highlight}
+          onPick={step.kind === "chart-pick" && !answered ? onAnswer : undefined}
+          picked={step.kind === "chart-pick" && answered ? Number(answered.given) : undefined}
+          correct={step.kind === "chart-pick" && answered ? step.answer : undefined}
+        />
+      ) : (step.kind === "choice" || step.kind === "chart-pick") && step.chart ? (
         <CandleChart
           candles={step.chart.candles}
           highlight={step.chart.highlight}
@@ -333,7 +337,7 @@ function QuestionView({ step, state, onAnswer, reactor }: { step: QuestionStep; 
           picked={step.kind === "chart-pick" && answered ? Number(answered.given) : undefined}
           correct={step.kind === "chart-pick" && answered ? step.answer : undefined}
         />
-      )}
+      ) : null}
       {step.kind !== "chart-pick" && step.visual && <VisualView visual={step.visual} />}
       {step.kind !== "chart-pick" && step.table && <DataTableView table={step.table} />}
       {step.kind === "chart-pick" && !answered && <p className="question__hint">Tap a candle on the chart.</p>}
