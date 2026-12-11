@@ -24,6 +24,28 @@
       "art": "cb.m4.card7"
     },
     {
+      "kind": "choice",
+      "id": "k1",
+      "phase": "practise",
+      "prompt": "Which of these is decentralised?",
+      "choices": [
+        {
+          "id": "btc",
+          "label": "Bitcoin: many independent computers and no owner"
+        },
+        {
+          "id": "bank",
+          "label": "A bank running its own records"
+        },
+        {
+          "id": "shop",
+          "label": "A shop with one boss and one till"
+        }
+      ],
+      "answer": "btc",
+      "explain": "Decentralised means many independent computers following the same rules, with no single boss."
+    },
+    {
       "kind": "card",
       "id": "c2",
       "phase": "learn",
@@ -42,6 +64,28 @@
       "art": "cb.m4.card2"
     },
     {
+      "kind": "choice",
+      "id": "k2",
+      "phase": "practise",
+      "prompt": "Who can run a node?",
+      "choices": [
+        {
+          "id": "anyone",
+          "label": "Anyone with a good enough computer and internet"
+        },
+        {
+          "id": "banks",
+          "label": "Only banks"
+        },
+        {
+          "id": "owner",
+          "label": "Only the network's owner"
+        }
+      ],
+      "answer": "anyone",
+      "explain": "Anyone can run a node; that's part of what keeps the network decentralised."
+    },
+    {
       "kind": "card",
       "id": "c4",
       "phase": "learn",
@@ -58,6 +102,28 @@
       "body": "If 1 node out of 1,000 says a fake payment is real, the other 999 **reject** it. To cheat, someone would need to control a **huge share** of the whole network. Sollie: \"Good luck with that.\"",
       "why": "cheating needs most of the network, which is very hard.",
       "art": "cb.m4.card8"
+    },
+    {
+      "kind": "choice",
+      "id": "k3",
+      "phase": "practise",
+      "prompt": "1 node out of 1,000 says a fake payment is real (example). What happens?",
+      "choices": [
+        {
+          "id": "reject",
+          "label": "The other 999 reject it"
+        },
+        {
+          "id": "through",
+          "label": "The fake payment goes through"
+        },
+        {
+          "id": "shutdown",
+          "label": "The whole network shuts down"
+        }
+      ],
+      "answer": "reject",
+      "explain": "Consensus: most of the network must accept a block, so one liar is outvoted."
     },
     {
       "kind": "card",
@@ -85,6 +151,57 @@
       "body": "You paste the wrong friend's address and send them your crypto. Only that person can choose to **send it back**. Sollie: \"That's why I **double-check** every address. Triple-check on Mondays.\"",
       "why": "always double-check an address before you press send.",
       "art": "cb.m4.card9"
+    },
+    {
+      "kind": "choice",
+      "id": "k4",
+      "phase": "practise",
+      "prompt": "Why is there no help desk to reverse a crypto payment?",
+      "choices": [
+        {
+          "id": "nocompany",
+          "label": "No company is in charge of the network"
+        },
+        {
+          "id": "weekend",
+          "label": "The help desk is closed at weekends"
+        },
+        {
+          "id": "small",
+          "label": "Payments are too small to check"
+        }
+      ],
+      "answer": "nocompany",
+      "explain": "With no single boss, there's nobody who can undo a payment for you."
+    },
+    {
+      "kind": "choice",
+      "id": "k5",
+      "phase": "practise",
+      "prompt": "You sent crypto to the wrong friend's address. Who can return it?",
+      "choices": [
+        {
+          "id": "friend",
+          "label": "Only that friend, if they choose to"
+        },
+        {
+          "id": "bank",
+          "label": "Your bank"
+        },
+        {
+          "id": "network",
+          "label": "The network, on request"
+        }
+      ],
+      "answer": "friend",
+      "explain": "Only the person who received it can send it back. Double-check addresses first."
+    },
+    {
+      "kind": "card",
+      "id": "recap",
+      "phase": "practise",
+      "title": "Recap: what you now know",
+      "body": "- Decentralised means many independent nodes and no single boss.\n- Validators (miners on Bitcoin) check payments and add blocks; consensus means most must agree.\n- There's no off switch, and no help desk: a wrong send can't be undone.\nNext: Ellie shows you Bitcoin, the network that started it all."
     },
     {
       "kind": "match",
@@ -188,13 +305,6 @@
       ],
       "answer": "continues",
       "explain": "Nodes are spread across many owners and countries. Lose some and the rest carry on with the same record."
-    },
-    {
-      "kind": "card",
-      "id": "recap",
-      "phase": "practise",
-      "title": "Recap: what you now know",
-      "body": "- Decentralised means many independent nodes and no single boss.\n- Validators (miners on Bitcoin) check payments and add blocks; consensus means most must agree.\n- There's no off switch, and no help desk: a wrong send can't be undone.\nNext: Ellie shows you Bitcoin, the network that started it all."
     }
   ]
 }

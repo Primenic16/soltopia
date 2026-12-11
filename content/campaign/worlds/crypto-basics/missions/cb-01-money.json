@@ -57,6 +57,28 @@
       "art": "cb.m1.card1"
     },
     {
+      "kind": "choice",
+      "id": "k1",
+      "phase": "practise",
+      "prompt": "Long ago, what did people use as money?",
+      "choices": [
+        {
+          "id": "shells",
+          "label": "Shells, salt and metal"
+        },
+        {
+          "id": "cards",
+          "label": "Bank cards"
+        },
+        {
+          "id": "apps",
+          "label": "Phone apps"
+        }
+      ],
+      "answer": "shells",
+      "explain": "Shells (cowries), salt and metal came long before coins and paper money."
+    },
+    {
       "kind": "card",
       "id": "c8",
       "phase": "learn",
@@ -73,6 +95,50 @@
       "body": "Before money, people swapped goods directly. That's called **barter**. A fisher who wants shoes has to find a shoemaker who wants fish, right now. That rarely lines up. **Money** fixes it: sell your fish to anyone, then buy shoes from anyone.",
       "why": "money makes swapping easy, and any new money has to do that job well.",
       "art": "cb.m1.card5"
+    },
+    {
+      "kind": "choice",
+      "id": "k2",
+      "phase": "practise",
+      "prompt": "Why does a note work as money?",
+      "choices": [
+        {
+          "id": "trust",
+          "label": "People trust the next person will take it too"
+        },
+        {
+          "id": "paper",
+          "label": "The paper is valuable"
+        },
+        {
+          "id": "magic",
+          "label": "Notes can't be refused"
+        }
+      ],
+      "answer": "trust",
+      "explain": "Money works on trust: you take a note because others will take it too."
+    },
+    {
+      "kind": "choice",
+      "id": "k3",
+      "phase": "practise",
+      "prompt": "A fisher wants shoes, but the shoemaker doesn't want fish. What's the problem with barter?",
+      "choices": [
+        {
+          "id": "match",
+          "label": "Both sides must want what the other has, right now"
+        },
+        {
+          "id": "heavy",
+          "label": "Fish are too heavy to swap"
+        },
+        {
+          "id": "price",
+          "label": "Shoes are always worth more than fish"
+        }
+      ],
+      "answer": "match",
+      "explain": "Barter only works when each side wants the other's goods at the same moment. Money fixes that."
     },
     {
       "kind": "card",
@@ -102,6 +168,44 @@
       "art": "cb.m1.card9"
     },
     {
+      "kind": "choice",
+      "id": "k4",
+      "phase": "practise",
+      "prompt": "Why can't a painting work well as money?",
+      "choices": [
+        {
+          "id": "split",
+          "label": "You can't split it into small amounts for change"
+        },
+        {
+          "id": "carry",
+          "label": "It's too easy to carry"
+        },
+        {
+          "id": "copy",
+          "label": "It's too hard to copy"
+        }
+      ],
+      "answer": "split",
+      "explain": "Good money splits into small amounts. You can't cut a painting in half for change."
+    },
+    {
+      "kind": "fill",
+      "id": "k5",
+      "phase": "practise",
+      "prompt": "Fill the gap.",
+      "explain": "Digital money is easy to copy, so someone has to check every payment.",
+      "text": "Digital money is easy to copy, unless someone ___ every payment.",
+      "options": [
+        "checks",
+        "deletes",
+        "prints"
+      ],
+      "answer": [
+        "checks"
+      ]
+    },
+    {
       "kind": "card",
       "id": "c5",
       "phase": "learn",
@@ -120,6 +224,23 @@
       "art": "cb.m1.card10"
     },
     {
+      "kind": "match",
+      "id": "k6",
+      "phase": "practise",
+      "prompt": "Match each bank to its job.",
+      "explain": "Central banks create a country's money; commercial banks hold your account and keep the records.",
+      "pairs": [
+        {
+          "left": "Central bank",
+          "right": "Creates a country's money"
+        },
+        {
+          "left": "Commercial bank",
+          "right": "Holds your account and keeps records"
+        }
+      ]
+    },
+    {
       "kind": "card",
       "id": "c6",
       "phase": "learn",
@@ -136,6 +257,35 @@
       "body": "Ellie has a buyer overseas who loves her paintings. **Crypto** asks: what if people could send money online straight to each other, with **no bank** keeping the record? Instead, thousands of computers keep it together, and anyone can check it.",
       "why": "that one question is what the rest of this world explains.",
       "art": "cb.m1.card4"
+    },
+    {
+      "kind": "choice",
+      "id": "k7",
+      "phase": "practise",
+      "prompt": "What question does crypto ask?",
+      "choices": [
+        {
+          "id": "nobank",
+          "label": "What if people could send money online with no bank keeping the record?"
+        },
+        {
+          "id": "print",
+          "label": "What if banks printed more money?"
+        },
+        {
+          "id": "barter",
+          "label": "What if we went back to barter?"
+        }
+      ],
+      "answer": "nobank",
+      "explain": "Crypto asks if people could pay each other directly, with many computers keeping the record instead of a bank."
+    },
+    {
+      "kind": "card",
+      "id": "recap",
+      "phase": "practise",
+      "title": "Recap: what you now know",
+      "body": "- Money is a shared agreement that does three jobs: swap, save and measure.\n- Today central banks issue it, and banks keep the records.\n- Crypto asks: could people keep that record together, with no bank?\nNext: Ellie's overseas buyer offers to pay in crypto, and Ellie shows you what that is."
     },
     {
       "kind": "match",
@@ -239,13 +389,6 @@
       ],
       "answer": "record",
       "explain": "Most money today is a record in bank computers. Her app just shows what her bank's record says."
-    },
-    {
-      "kind": "card",
-      "id": "recap",
-      "phase": "practise",
-      "title": "Recap: what you now know",
-      "body": "- Money is a shared agreement that does three jobs: swap, save and measure.\n- Today central banks issue it, and banks keep the records.\n- Crypto asks: could people keep that record together, with no bank?\nNext: Ellie's overseas buyer offers to pay in crypto, and Ellie shows you what that is."
     }
   ]
 }

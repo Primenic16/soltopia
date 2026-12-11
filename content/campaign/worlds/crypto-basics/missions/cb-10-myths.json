@@ -33,6 +33,50 @@
       "art": "cb.m10.card5"
     },
     {
+      "kind": "choice",
+      "id": "k1",
+      "phase": "practise",
+      "prompt": "Who can promise a crypto will go up?",
+      "choices": [
+        {
+          "id": "nobody",
+          "label": "Nobody"
+        },
+        {
+          "id": "influencer",
+          "label": "A popular influencer"
+        },
+        {
+          "id": "app",
+          "label": "A well-known app"
+        }
+      ],
+      "answer": "nobody",
+      "explain": "Prices depend on millions of buyers and sellers. Nobody can promise a rise."
+    },
+    {
+      "kind": "choice",
+      "id": "k2",
+      "phase": "practise",
+      "prompt": "Online, it looks like everyone gets rich from crypto. Why?",
+      "choices": [
+        {
+          "id": "quiet",
+          "label": "People who lost money rarely post"
+        },
+        {
+          "id": "true",
+          "label": "Everyone really does get rich"
+        },
+        {
+          "id": "rules",
+          "label": "Losing money isn't allowed"
+        }
+      ],
+      "answer": "quiet",
+      "explain": "You see the lucky few; the many who lost stay quiet."
+    },
+    {
       "kind": "card",
       "id": "c3",
       "phase": "learn",
@@ -49,6 +93,28 @@
       "body": "Police have followed **stolen crypto** from address to address until it reached an **exchange** that knew the owner's name. Sollie: \"On a public blockchain, the trail never washes off.\"",
       "why": "treat your address history as something others could see.",
       "art": "cb.m10.card8"
+    },
+    {
+      "kind": "choice",
+      "id": "k3",
+      "phase": "practise",
+      "prompt": "How have police followed stolen crypto?",
+      "choices": [
+        {
+          "id": "trail",
+          "label": "Address to address, until it reached an exchange that knew the owner"
+        },
+        {
+          "id": "cant",
+          "label": "They can't: crypto is invisible"
+        },
+        {
+          "id": "boss",
+          "label": "By asking the network's boss"
+        }
+      ],
+      "answer": "trail",
+      "explain": "Public blockchains keep every payment, so the trail can be followed."
     },
     {
       "kind": "card",
@@ -69,6 +135,28 @@
       "art": "cb.m10.card9"
     },
     {
+      "kind": "choice",
+      "id": "k4",
+      "phase": "practise",
+      "prompt": "A coin bought at $100 falls 90% (example). What's it worth now?",
+      "choices": [
+        {
+          "id": "10",
+          "label": "$10"
+        },
+        {
+          "id": "90",
+          "label": "$90"
+        },
+        {
+          "id": "1",
+          "label": "$1"
+        }
+      ],
+      "answer": "10",
+      "explain": "90% of $100 is $90, so $100 − $90 = $10 left."
+    },
+    {
       "kind": "card",
       "id": "c5",
       "phase": "learn",
@@ -85,6 +173,35 @@
       "body": "So how should you start? Ellie's answer is simple:\n- **Learn** how it works.\n- **Practise** with no real money, like here in Soltopia.\n- Never put in more than you can afford to lose: money you could lose completely without hurting rent, food or savings.",
       "why": "crypto is risky, and good habits matter more than lucky picks.",
       "art": "cb.m10.card4"
+    },
+    {
+      "kind": "choice",
+      "id": "k5",
+      "phase": "practise",
+      "prompt": "What is most crypto activity?",
+      "choices": [
+        {
+          "id": "ordinary",
+          "label": "Ordinary things: payments, trading, games and apps"
+        },
+        {
+          "id": "crime",
+          "label": "Mostly crime"
+        },
+        {
+          "id": "fake",
+          "label": "Nothing: it's all fake"
+        }
+      ],
+      "answer": "ordinary",
+      "explain": "Crypto has been used for crime, like cash, but most activity is ordinary."
+    },
+    {
+      "kind": "card",
+      "id": "recap",
+      "phase": "practise",
+      "title": "Recap: what you now know",
+      "body": "- Nobody can guarantee profit; a promise like that is a scam red flag.\n- Crypto isn't anonymous, and big coins have halved many times.\n- Learn first, practise without money, and never put in more than you can afford to lose.\nNext: Ellie sets your final test, the Crypto Basics mastery. Then Sollie walks you to Bernie's lifeguard tower."
     },
     {
       "kind": "match",
@@ -180,13 +297,6 @@
       ],
       "answer": "flag",
       "explain": "Guaranteed profit is one of the clearest scam signs. Followers can be bought, and real markets promise nothing."
-    },
-    {
-      "kind": "card",
-      "id": "recap",
-      "phase": "practise",
-      "title": "Recap: what you now know",
-      "body": "- Nobody can guarantee profit; a promise like that is a scam red flag.\n- Crypto isn't anonymous, and big coins have halved many times.\n- Learn first, practise without money, and never put in more than you can afford to lose.\nNext: Ellie sets your final test, the Crypto Basics mastery. Then Sollie walks you to Bernie's lifeguard tower."
     }
   ]
 }

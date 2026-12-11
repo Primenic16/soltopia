@@ -31,6 +31,28 @@
       ]
     },
     {
+      "kind": "choice",
+      "id": "k1",
+      "phase": "practise",
+      "prompt": "What do sites like CoinGecko rank coins by?",
+      "choices": [
+        {
+          "id": "cap",
+          "label": "Market cap"
+        },
+        {
+          "id": "price",
+          "label": "Price"
+        },
+        {
+          "id": "age",
+          "label": "Age"
+        }
+      ],
+      "answer": "cap",
+      "explain": "CoinMarketCap and CoinGecko rank coins by market cap, not price."
+    },
+    {
       "kind": "card",
       "id": "c2",
       "phase": "learn",
@@ -47,6 +69,28 @@
       "body": "A made-up coin has **10 billion** coins created, but 4 billion are locked away for years. Its circulating supply is the **6 billion** that can be traded. Sollie: \"Locked coins don't count until they're free.\"",
       "why": "without supply, the price tells you very little.",
       "art": "cb.m9.card7"
+    },
+    {
+      "kind": "choice",
+      "id": "k2",
+      "phase": "practise",
+      "prompt": "A made-up coin has 5 billion coins created, but 2 billion are locked away. What's its circulating supply?",
+      "choices": [
+        {
+          "id": "3b",
+          "label": "3 billion"
+        },
+        {
+          "id": "5b",
+          "label": "5 billion"
+        },
+        {
+          "id": "7b",
+          "label": "7 billion"
+        }
+      ],
+      "answer": "3b",
+      "explain": "Locked coins don't count: 5 billion − 2 billion = 3 billion."
     },
     {
       "kind": "card",
@@ -67,6 +111,28 @@
       "art": "cb.m9.card3"
     },
     {
+      "kind": "choice",
+      "id": "k3",
+      "phase": "practise",
+      "prompt": "A made-up coin is capped at 100 million, with 70 million out. How many more can be added?",
+      "choices": [
+        {
+          "id": "30m",
+          "label": "30 million"
+        },
+        {
+          "id": "70m",
+          "label": "70 million"
+        },
+        {
+          "id": "170m",
+          "label": "170 million"
+        }
+      ],
+      "answer": "30m",
+      "explain": "The cap is the ceiling: 100 million − 70 million = 30 million."
+    },
+    {
       "kind": "card",
       "id": "c5",
       "phase": "learn",
@@ -83,6 +149,29 @@
       "body": "Back to Sollie's 'tiny' coin. Two coins (examples):\n- Coin A: $1 × 100 billion coins = $100 billion.\n- Coin B: $1,000 × 1 million coins = $1 billion.\nCoin A is **100 times bigger**, though far cheaper: $100 billion ÷ $1 billion = 100.",
       "why": "a low price doesn't make a coin small, a bargain, or more likely to rise.",
       "art": "cb.m9.card4"
+    },
+    {
+      "kind": "fill",
+      "id": "k4",
+      "phase": "practise",
+      "prompt": "Fill the gap.",
+      "explain": "1 billion = 1,000 million.",
+      "text": "1 billion is ___ million.",
+      "options": [
+        "1,000",
+        "100",
+        "10"
+      ],
+      "answer": [
+        "1,000"
+      ]
+    },
+    {
+      "kind": "card",
+      "id": "recap",
+      "phase": "conquer",
+      "title": "Recap: what you now know",
+      "body": "- Price is one coin. Circulating supply is how many are out; max supply is the limit, if there is one.\n- Market cap = price × circulating supply.\n- Compare market caps, not prices: cheap isn't small.\nNext: a too-good-to-be-true message arrives, and Ellie helps you bust the big crypto myths."
     },
     {
       "kind": "choice",
@@ -187,13 +276,6 @@
       ],
       "answer": "x",
       "explain": "X: $0.10 × 20 billion = $2 billion. Y: $40 × 10 million = $400 million. The cheaper coin is five times bigger."
-    },
-    {
-      "kind": "card",
-      "id": "recap",
-      "phase": "conquer",
-      "title": "Recap: what you now know",
-      "body": "- Price is one coin. Circulating supply is how many are out; max supply is the limit, if there is one.\n- Market cap = price × circulating supply.\n- Compare market caps, not prices: cheap isn't small.\nNext: a too-good-to-be-true message arrives, and Ellie helps you bust the big crypto myths."
     },
     {
       "kind": "live",

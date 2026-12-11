@@ -43,6 +43,28 @@
       }
     },
     {
+      "kind": "choice",
+      "id": "k1",
+      "phase": "practise",
+      "prompt": "Who founded Solana?",
+      "choices": [
+        {
+          "id": "anatoly",
+          "label": "Anatoly Yakovenko"
+        },
+        {
+          "id": "vitalik",
+          "label": "Vitalik Buterin"
+        },
+        {
+          "id": "satoshi",
+          "label": "Satoshi Nakamoto"
+        }
+      ],
+      "answer": "anatoly",
+      "explain": "Anatoly Yakovenko wrote the Proof of History paper in 2017 and co-founded Solana Labs."
+    },
+    {
       "kind": "card",
       "id": "c7",
       "phase": "learn",
@@ -61,6 +83,22 @@
       "art": "cb.m7.card2"
     },
     {
+      "kind": "fill",
+      "id": "k2",
+      "phase": "practise",
+      "prompt": "Fill the gap.",
+      "explain": "Speed is how many actions a network handles each second.",
+      "text": "Network speed is often measured in transactions per ___.",
+      "options": [
+        "second",
+        "day",
+        "year"
+      ],
+      "answer": [
+        "second"
+      ]
+    },
+    {
       "kind": "card",
       "id": "c3",
       "phase": "learn",
@@ -77,6 +115,28 @@
       "body": "Like Ethereum, Solana runs smart contracts, called **programs** there: exchanges, games, payment apps, NFT collections (one-of-a-kind digital items). Soltopia records your achievements on Solana's **testnet**: a free practice copy of the network with play money, so nothing real is spent.",
       "why": "speed plus tiny fees suit apps with lots of small actions.",
       "art": "cb.m7.card4"
+    },
+    {
+      "kind": "choice",
+      "id": "k3",
+      "phase": "practise",
+      "prompt": "What is a testnet?",
+      "choices": [
+        {
+          "id": "practice",
+          "label": "A free practice copy of the network, with play money"
+        },
+        {
+          "id": "faster",
+          "label": "A faster version of Bitcoin"
+        },
+        {
+          "id": "exam",
+          "label": "An exam you must pass to use Solana"
+        }
+      ],
+      "answer": "practice",
+      "explain": "A testnet is a practice copy with play money, so nothing real is spent."
     },
     {
       "kind": "card",
@@ -104,6 +164,57 @@
       "body": "**Volume**, or trading volume, is the total money traded in a coin over a period, usually 24 hours. Example: if people traded $2 billion of a coin today, its 24-hour volume is $2 billion. A high price can come with **low volume**, and the other way round.",
       "why": "the 'most traded' coin has the highest volume, not the highest price.",
       "art": "cb.m7.card6"
+    },
+    {
+      "kind": "choice",
+      "id": "k4",
+      "phase": "practise",
+      "prompt": "Coin A moved +3% and Coin B −8% in 24 hours (examples). Which made the bigger move?",
+      "choices": [
+        {
+          "id": "b",
+          "label": "Coin B: 8 is bigger than 3"
+        },
+        {
+          "id": "a",
+          "label": "Coin A, because it went up"
+        },
+        {
+          "id": "same",
+          "label": "They're the same"
+        }
+      ],
+      "answer": "b",
+      "explain": "Compare the size and ignore the sign: 8% is a bigger move than 3%."
+    },
+    {
+      "kind": "choice",
+      "id": "k5",
+      "phase": "practise",
+      "prompt": "People traded $2 billion of a coin today (example). What is that number?",
+      "choices": [
+        {
+          "id": "volume",
+          "label": "Its 24-hour volume"
+        },
+        {
+          "id": "price",
+          "label": "Its price"
+        },
+        {
+          "id": "change",
+          "label": "Its 24-hour change"
+        }
+      ],
+      "answer": "volume",
+      "explain": "Volume is the total money traded over a period, usually 24 hours."
+    },
+    {
+      "kind": "card",
+      "id": "recap",
+      "phase": "conquer",
+      "title": "Recap: what you now know",
+      "body": "- Solana (2020) is built for speed, with tiny fees.\n- SOL pays the fees and is staked to help secure the network.\n- A 24h change shows a day's move (compare size, ignore the sign); volume is how much money was traded.\nNext: Ellie's buyer asks to pay in digital dollars, and you learn coins from tokens."
     },
     {
       "kind": "choice",
@@ -207,13 +318,6 @@
       ],
       "answer": "fee",
       "explain": "When the fee is a tiny fraction of a cent, it doesn't eat a 50-cent payment."
-    },
-    {
-      "kind": "card",
-      "id": "recap",
-      "phase": "conquer",
-      "title": "Recap: what you now know",
-      "body": "- Solana (2020) is built for speed, with tiny fees.\n- SOL pays the fees and is staked to help secure the network.\n- A 24h change shows a day's move (compare size, ignore the sign); volume is how much money was traded.\nNext: Ellie's buyer asks to pay in digital dollars, and you learn coins from tokens."
     },
     {
       "kind": "live",

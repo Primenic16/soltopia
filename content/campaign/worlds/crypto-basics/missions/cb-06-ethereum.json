@@ -43,6 +43,28 @@
       }
     },
     {
+      "kind": "choice",
+      "id": "qh1",
+      "phase": "practise",
+      "prompt": "Who proposed Ethereum in a 2013 white paper?",
+      "choices": [
+        {
+          "id": "vitalik",
+          "label": "Vitalik Buterin"
+        },
+        {
+          "id": "satoshi",
+          "label": "Satoshi Nakamoto"
+        },
+        {
+          "id": "bank",
+          "label": "A big bank"
+        }
+      ],
+      "answer": "vitalik",
+      "explain": "Vitalik Buterin proposed Ethereum in 2013, aged 19. Satoshi created Bitcoin."
+    },
+    {
       "kind": "card",
       "id": "c2",
       "phase": "learn",
@@ -59,6 +81,28 @@
       "body": "The catch: once live, a smart contract does what its code says, every time. That's its strength and its risk. If the code has a **bug**, a mistake in how it was written, the bug runs too, and people have **lost money** that way.",
       "why": "'on the blockchain' doesn't mean safe. Long-used, checked code hides fewer surprises.",
       "art": "cb.m6.card5"
+    },
+    {
+      "kind": "choice",
+      "id": "k1",
+      "phase": "practise",
+      "prompt": "A smart contract's code has a bug. What happens?",
+      "choices": [
+        {
+          "id": "runs",
+          "label": "The bug runs too, exactly as written"
+        },
+        {
+          "id": "fixes",
+          "label": "It fixes itself"
+        },
+        {
+          "id": "bank",
+          "label": "A bank undoes it"
+        }
+      ],
+      "answer": "runs",
+      "explain": "A smart contract does exactly what its code says, mistakes included."
     },
     {
       "kind": "card",
@@ -79,6 +123,28 @@
       "art": "cb.m6.card7"
     },
     {
+      "kind": "choice",
+      "id": "k2",
+      "phase": "practise",
+      "prompt": "How do you start using a dapp?",
+      "choices": [
+        {
+          "id": "wallet",
+          "label": "Connect a wallet app that holds your crypto"
+        },
+        {
+          "id": "email",
+          "label": "Sign up with your email"
+        },
+        {
+          "id": "branch",
+          "label": "Visit a bank branch"
+        }
+      ],
+      "answer": "wallet",
+      "explain": "Dapps don't use email sign-ups; you connect a wallet app instead."
+    },
+    {
       "kind": "card",
       "id": "c5",
       "phase": "learn",
@@ -97,6 +163,28 @@
       "art": "cb.m6.card4"
     },
     {
+      "kind": "choice",
+      "id": "k3",
+      "phase": "practise",
+      "prompt": "Lots of people use Ethereum at once. What happens to gas?",
+      "choices": [
+        {
+          "id": "pricier",
+          "label": "It gets pricier"
+        },
+        {
+          "id": "free",
+          "label": "It becomes free"
+        },
+        {
+          "id": "stops",
+          "label": "It stops being needed"
+        }
+      ],
+      "answer": "pricier",
+      "explain": "Busy network, more competition for space: gas rises, like surge pricing."
+    },
+    {
       "kind": "card",
       "id": "n1",
       "phase": "learn",
@@ -113,6 +201,50 @@
       "body": "Ellie pulls up some pixel faces:\n- 2017: **CryptoPunks**, 10,000 pixel characters by Larva Labs, given away free.\n- 2017: **CryptoKitties**, collectable cats, got so popular they **clogged Ethereum**.\n- 2018: **ERC-721** becomes the standard for NFTs.",
       "why": "early experiments set the rules every NFT still follows.",
       "art": "cb.m6.card10"
+    },
+    {
+      "kind": "choice",
+      "id": "qn1",
+      "phase": "practise",
+      "prompt": "What does non-fungible mean?",
+      "choices": [
+        {
+          "id": "unique",
+          "label": "One of a kind: it can't be swapped one-for-one with another"
+        },
+        {
+          "id": "cheap",
+          "label": "Very cheap to send"
+        },
+        {
+          "id": "same",
+          "label": "Exactly the same as every other one"
+        }
+      ],
+      "answer": "unique",
+      "explain": "Fungible means swappable, like one ETH for another. A non-fungible token is unique."
+    },
+    {
+      "kind": "choice",
+      "id": "k4",
+      "phase": "practise",
+      "prompt": "Which 2017 NFT collection got so popular it clogged Ethereum?",
+      "choices": [
+        {
+          "id": "kitties",
+          "label": "CryptoKitties"
+        },
+        {
+          "id": "apes",
+          "label": "Bored Ape Yacht Club"
+        },
+        {
+          "id": "dao",
+          "label": "The DAO"
+        }
+      ],
+      "answer": "kitties",
+      "explain": "CryptoKitties, collectable cats from 2017, clogged the network. Bored Apes came in 2021."
     },
     {
       "kind": "card",
@@ -140,6 +272,49 @@
       "art": "cb.m6.card12"
     },
     {
+      "kind": "choice",
+      "id": "k5",
+      "phase": "practise",
+      "prompt": "What is an NFT worth?",
+      "choices": [
+        {
+          "id": "buyer",
+          "label": "What the next buyer will pay"
+        },
+        {
+          "id": "paid",
+          "label": "Always what you paid for it"
+        },
+        {
+          "id": "fixed",
+          "label": "A fixed price set by Ethereum"
+        }
+      ],
+      "answer": "buyer",
+      "explain": "Nobody fixes an NFT's price: it's worth what the next buyer pays."
+    },
+    {
+      "kind": "match",
+      "id": "k6",
+      "phase": "practise",
+      "prompt": "Match what makes buyers care.",
+      "explain": "Scarcity, provenance and utility are reasons buyers may care about an NFT.",
+      "pairs": [
+        {
+          "left": "Scarcity",
+          "right": "How few exist"
+        },
+        {
+          "left": "Provenance",
+          "right": "Its proven history back to the creator"
+        },
+        {
+          "left": "Utility",
+          "right": "What it unlocks"
+        }
+      ]
+    },
+    {
       "kind": "card",
       "id": "n5",
       "phase": "learn",
@@ -159,25 +334,32 @@
     },
     {
       "kind": "choice",
-      "id": "qh1",
+      "id": "k7",
       "phase": "practise",
-      "prompt": "Who proposed Ethereum in a 2013 white paper?",
+      "prompt": "After NFT trading crashed in 2022, what happened to most collections?",
       "choices": [
         {
-          "id": "vitalik",
-          "label": "Vitalik Buterin"
+          "id": "lost",
+          "label": "They lost most of their value"
         },
         {
-          "id": "satoshi",
-          "label": "Satoshi Nakamoto"
+          "id": "doubled",
+          "label": "They doubled in value"
         },
         {
-          "id": "bank",
-          "label": "A big bank"
+          "id": "same",
+          "label": "Nothing changed"
         }
       ],
-      "answer": "vitalik",
-      "explain": "Vitalik Buterin proposed Ethereum in 2013, aged 19. Satoshi created Bitcoin."
+      "answer": "lost",
+      "explain": "Most collections lost most of their value. Famous isn't the same as safe."
+    },
+    {
+      "kind": "card",
+      "id": "recap",
+      "phase": "conquer",
+      "title": "Recap: what you now know",
+      "body": "- Ethereum (2015) runs smart contracts: code that runs exactly as written.\n- Dapps are apps built from them, and bugs run too. NFTs are one-of-a-kind tokens, worth only what the next buyer pays.\n- ETH is Ethereum's coin. It pays gas, the fee that rises when the network is busy.\nNext: Ellie wants to sell cheap postcards, so she takes you to Solana, Soltopia's home."
     },
     {
       "kind": "choice",
@@ -284,28 +466,6 @@
     },
     {
       "kind": "choice",
-      "id": "qn1",
-      "phase": "practise",
-      "prompt": "What does non-fungible mean?",
-      "choices": [
-        {
-          "id": "unique",
-          "label": "One of a kind: it can't be swapped one-for-one with another"
-        },
-        {
-          "id": "cheap",
-          "label": "Very cheap to send"
-        },
-        {
-          "id": "same",
-          "label": "Exactly the same as every other one"
-        }
-      ],
-      "answer": "unique",
-      "explain": "Fungible means swappable, like one ETH for another. A non-fungible token is unique."
-    },
-    {
-      "kind": "choice",
       "id": "qn2",
       "phase": "practise",
       "prompt": "An NFT collection's trading jumps, but the same two wallets keep selling to each other. What could this be?",
@@ -325,13 +485,6 @@
       ],
       "answer": "wash",
       "explain": "Trading back and forth with yourself makes demand look real. Check who is buying, not just how much."
-    },
-    {
-      "kind": "card",
-      "id": "recap",
-      "phase": "conquer",
-      "title": "Recap: what you now know",
-      "body": "- Ethereum (2015) runs smart contracts: code that runs exactly as written.\n- Dapps are apps built from them, and bugs run too. NFTs are one-of-a-kind tokens, worth only what the next buyer pays.\n- ETH is Ethereum's coin. It pays gas, the fee that rises when the network is busy.\nNext: Ellie wants to sell cheap postcards, so she takes you to Solana, Soltopia's home."
     },
     {
       "kind": "live",
