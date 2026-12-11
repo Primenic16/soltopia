@@ -131,7 +131,7 @@ export function buildDailyRival(day: string, series: RivalSeries[]): DailyRival 
           id: `rival-trend-${s.coin}`,
           phase: "conquer",
           prompt: `A real coin over the last ${WEEK} days, name hidden. What's the trend?`,
-          chart: { candles: week, illustration: false },
+          chart: { candles: week, illustration: false, nameHidden: true },
           choices: [
             { id: "up", label: "Uptrend: ended 5% or more higher" },
             { id: "down", label: "Downtrend: ended 5% or more lower" },

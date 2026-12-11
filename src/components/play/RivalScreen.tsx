@@ -221,7 +221,7 @@ export function RivalScreen({ campaign }: { campaign: CampaignIndex }) {
                   </figure>
                   <i className="rival__vs-badge">VS</i>
                   <figure className="rival__side rival__side--her">
-                    <ArtSlot id={RIVAL.portrait} className="rival__portrait" alt={`${RIVAL.name} (fictional rival)`} />
+                    <ArtSlot id={RIVAL.face} className="rival__portrait" alt={`${RIVAL.name} (fictional rival)`} />
                     <figcaption>
                       {RIVAL.name} <span className="rival__tag">Fictional rival</span>
                     </figcaption>

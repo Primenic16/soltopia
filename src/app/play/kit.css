@@ -188,7 +188,7 @@ a.sx-hero:active { transform: translateY(var(--press)); box-shadow: var(--shadow
 /* ---------- face stack ---------- */
 .sx-faces { display: inline-flex; align-items: center; }
 .sx-face {
-  width: 40px; height: 40px; border-radius: 50%; object-fit: cover; object-position: 50% 15%;
+  width: 40px; height: 40px; border-radius: 50%; object-fit: cover; object-position: center;
   background: var(--w-soft, var(--c-purple-soft)); border: var(--line) solid var(--c-ink);
 }
 .sx-faces .sx-face + .sx-face, .sx-faces .sx-faces__more { margin-left: -12px; }
@@ -300,7 +300,7 @@ a.sx-hero:active { transform: translateY(var(--press)); box-shadow: var(--shadow
 .home { max-width: 1080px; margin: 0 auto; display: grid; gap: var(--sp-5); }
 .home__hello { display: flex; align-items: center; gap: var(--sp-3); }
 .home__sollie { flex: none; width: 60px; height: 60px; overflow: hidden; border-radius: 50%; background: var(--c-sky-soft); border: var(--line-bold) solid var(--c-ink); box-shadow: var(--shadow-sm); }
-.home__sollie img { display: block; width: 150%; margin: -4% 0 0 -22%; }
+.home__sollie img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .home__hi { flex: 1; min-width: 0; display: grid; gap: 4px; }
 .home__hi h1 { margin: 0; font-size: var(--fs-2xl); line-height: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .home__progress { display: flex; align-items: center; gap: var(--sp-2); font-weight: 800; font-size: var(--fs-sm); color: var(--c-ink-soft); }
@@ -1088,3 +1088,14 @@ html:has(.play), body:has(.play) { background: #f6f3fc; }
   .welcome2__sollie img { height: 30vh; }
 }
 @media (prefers-reduced-motion: reduce) { .welcome2__shine { animation: none; display: none; } }
+
+/* card bullets (owner 2026-12-11) */
+.card__text > p { margin: 0; }
+.card__text > * + * { margin-top: 0.5em; }
+.card__list { margin: 0.5em 0 0; padding: 0; list-style: none; display: grid; gap: 0.4em; }
+.card__list li { position: relative; padding-left: 1.25em; }
+.card__list li::before { content: ""; position: absolute; left: 0.2em; top: 0.55em; width: 0.5em; height: 0.5em; border-radius: 50%; background: var(--c-accent, #9945ff); }
+.card__list b { color: var(--c-ink); }
+
+/* coin name on real charts (owner 2026-12-11) */
+.chart__coin { margin: 0 0 6px; font-size: 0.85rem; font-weight: 800; color: var(--c-accent-deep, #6b2fd0); }

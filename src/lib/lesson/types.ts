@@ -109,6 +109,8 @@ export type ChartSpec = {
   highlight?: number;
   /** True for hand-made teaching examples, false for real market data. */
   illustration: boolean;
+  /** Real chart whose coin is kept secret until the player answers (so the name can't give the trend away). */
+  nameHidden?: boolean;
 };
 
 /** Where a live question's numbers came from. Shown to the player. */

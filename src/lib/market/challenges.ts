@@ -197,7 +197,7 @@ export function buildTrendSpotter(series: TrendSeries[]): QuestionStep[] {
       id: "trend-read",
       phase: "conquer",
       prompt: "Real coin, name hidden. Our rule: 5% or more up or down, with the line heading that way, is a trend; within 2% is sideways. The trend?",
-      chart: { candles: s.candles, illustration: false },
+      chart: { candles: s.candles, illustration: false, nameHidden: true },
       choices: [
         { id: "up", label: "Uptrend: ended 5% or more higher" },
         { id: "down", label: "Downtrend: ended 5% or more lower" },

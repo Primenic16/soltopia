@@ -11,7 +11,8 @@ import { Bars, VisualView } from "@/components/chart/Visuals";
 import { FillView, MatchView, OrderView } from "@/components/play/Exercises";
 import { ArtSlot, ProgressBar, SoundToggle, TactileButton, Tape } from "@/components/ui";
 import { play } from "@/lib/sound";
-import { MoodFace, ReactBubble, type Reactor } from "./Motion";
+import { ReactBubble, type Reactor } from "./Motion";
+import { CardBody } from "./CardBody";
 import { HighlightLast, NextArrow } from "@/components/ui/kit";
 import { CardArt } from "@/components/cardart/CardArt";
 
@@ -123,7 +124,7 @@ function CardView({ step, mentor }: { step: Extract<Step, { kind: "card" }>; men
       <h1 className="card__title">
         <HighlightLast text={step.title} />
       </h1>
-      <p className="card__text">{step.body}</p>
+      <CardBody text={step.body} />
       {step.why && (
         <p className="card__why">
           <b>Why it matters:</b> {step.why}
@@ -190,6 +191,12 @@ function QuestionView({ step, state, onAnswer, reactor }: { step: QuestionStep; 
     <article className={`question question--${step.kind}`}>
       {who && <ReactBubble who={who} mood={answered ? (answered.correct ? "cheer" : "wrong") : "think"} />}
       <h1 className="question__prompt">{step.prompt}</h1>
+      {(step.kind === "choice" || step.kind === "chart-pick") && step.chart && !step.chart.illustration && step.data && (
+        <p className="chart__coin">
+          {step.chart.nameHidden && !answered ? "Real coin, name hidden" : step.data.coinName}
+          {step.data.candleSize ? ` · ${step.data.candleSize} candles` : ""} · data from CoinGecko
+        </p>
+      )}
       {(step.kind === "choice" || step.kind === "chart-pick") && step.chart && (
         <CandleChart
           candles={step.chart.candles}
@@ -289,7 +296,7 @@ function Feedback({ step, correct, explain, roast, onNext }: { step: QuestionSte
         <div className="feedback__data">
           <ArtSlot id={ARNOLD.art} className="arnold__face" decorative />
           <p className="feedback__source">
-            <b>{ARNOLD.name}:</b> {ARNOLD.lines.liveLoaded} Real data: CoinGecko {step.data.endpoint}
+            <b>{ARNOLD.name}:</b> {ARNOLD.lines.liveLoaded} Real data from CoinGecko: {step.data.coinName}
             {step.data.candleSize ? `, ${step.data.candleSize} candles` : ""}, fetched {when}.
           </p>
         </div>
@@ -307,7 +314,7 @@ export function MentorSays({ mentor, line, side = "left", face = false }: { ment
   return (
     <div className={`arnold mentor mentor--${mentor.tone} mentor--${side}${face ? " mentor--face" : ""}`}>
       {face ? (
-        <MoodFace who={mentor} mood="hello" className="arnold__art" />
+        <ArtSlot id={mentor.face} className="arnold__art" decorative />
       ) : (
         <ArtSlot id={mentor.art} className="arnold__art" alt={`${mentor.name}, ${mentor.role.toLowerCase()}`} />
       )}
@@ -330,3 +337,4 @@ export function ArnoldSays({ line }: { line: string }) {
     </div>
   );
 }
+

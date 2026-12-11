@@ -39,7 +39,7 @@ function Home({ p, campaign }: { p: ProgressionState; campaign: CampaignIndex })
     <div className="home">
       <header className="home__hello">
         <span className="home__sollie">
-          <img src={asset("sollie.idle").file} alt="Sollie" />
+          <img src={asset("sollie.face").file} alt="Sollie" />
         </span>
         <div className="home__hi">
           <h1>{p.profile.name ? `Hey, ${p.profile.name}!` : "Hey, you!"}</h1>
