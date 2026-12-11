@@ -8,8 +8,8 @@
       "kind": "card",
       "id": "c1",
       "phase": "learn",
-      "title": "What liquidity means",
-      "body": "Liquidity is how easily you can buy or sell without moving the price much. A liquid market has lots of buy and sell orders waiting close to the current price, so a trade fills near the price you see. Like a busy fish market at dawn: plenty of buyers and sellers, so a fair deal is easy to find.",
+      "title": "What is liquidity?",
+      "body": "Liquidity is how easily you can buy or sell without moving the price much. You met the idea with exchanges. A liquid market has lots of buy and sell orders waiting close to the current price, so a trade fills near the price you see. Like a busy fish market at dawn: plenty of buyers and sellers, so a fair deal is easy to find.",
       "why": "liquidity decides whether you get the price you see.",
       "art": "mf.m8.card1"
     },
@@ -17,17 +17,26 @@
       "kind": "card",
       "id": "c2",
       "phase": "learn",
-      "title": "Thin markets jump",
-      "body": "A thin market has few orders near the price. One big order can eat through them all, and price jumps or drops in seconds. Picture Ali's stall late at night with only two customers. If he must sell twenty fish right now, he has to keep cutting his price until someone takes them.",
+      "title": "What is a thin market?",
+      "body": "A thin market, also called illiquid, has few orders near the price, often far apart. One big order can eat through them all, and price jumps or drops in seconds. Picture Ali's stall late at night with only two customers. If he must sell twenty fish right now, he has to keep cutting his price until someone takes them.",
       "why": "thin markets explain many sudden, scary candles.",
       "art": "mf.m8.card2"
     },
     {
       "kind": "card",
+      "id": "c7",
+      "phase": "learn",
+      "title": "What are bids, asks and the order book?",
+      "body": "Buyers post bids: orders saying what they'll pay. Sellers post asks: orders saying what they want to receive. All the waiting bids and asks together make the order book, a live list kept by every exchange. Example: bids at 99, 98 and 97, asks at 101, 102 and 103. A trade happens when a buyer and a seller agree on a price.",
+      "why": "the order book shows the orders a big trade would have to eat through.",
+      "art": "mf.m8.card7"
+    },
+    {
+      "kind": "card",
       "id": "c3",
       "phase": "learn",
-      "title": "The spread",
-      "body": "Buyers post bids (what they'll pay); sellers post asks (what they want). The best buy offer is the highest bid; the best sell offer is the lowest ask. The spread is the gap between them. Highest bid 99, lowest ask 101 (example): a spread of 2. Liquid markets have small spreads; thin ones have wide, costly spreads.",
+      "title": "What is the spread?",
+      "body": "The best bid is the highest one; the best ask is the lowest one. The bid-ask spread, or just the spread, is the gap between them. Highest bid 99, lowest ask 101 (example): a spread of 2. Buy right away and sell right away, and you lose about that gap. Liquid markets have small spreads; thin ones have wide, costly spreads.",
       "why": "a wide spread is a hidden cost every time you trade.",
       "art": "mf.m8.card3"
     },
@@ -35,7 +44,7 @@
       "kind": "card",
       "id": "c4",
       "phase": "learn",
-      "title": "Volume hints at liquidity",
+      "title": "Does volume show liquidity?",
       "body": "Markets with high trading volume are usually more liquid: lots of money moving means lots of orders waiting. Very low volume can make it hard to sell without pushing the price down. Volume is only a clue, not a guarantee, but it's a good first check of how liquid a market is.",
       "why": "in the live challenge, the most traded coin is your best liquidity clue.",
       "art": "mf.m8.card4"
@@ -44,7 +53,7 @@
       "kind": "card",
       "id": "c5",
       "phase": "learn",
-      "title": "Slippage",
+      "title": "What is slippage?",
       "body": "Slippage is the gap between the price you expected and the price you actually got. In a thin market, a big order fills at worse and worse prices as it eats through the few orders waiting. You expect $10 a coin but pay $10.40 on average (example). In liquid markets, slippage is usually tiny.",
       "why": "slippage quietly makes trading in thin markets more expensive.",
       "art": "mf.m8.card5"
@@ -53,8 +62,8 @@
       "kind": "card",
       "id": "c6",
       "phase": "learn",
-      "title": "Big coins, small coins",
-      "body": "Large, busy coins like Bitcoin usually have deep liquidity: plenty of orders close to the price. Small, little-traded coins are often thin. That's another reason small coins jump more. A quick liquidity check is a coin's volume and its spread: tiny volume or a wide spread means a big order could move the price.",
+      "title": "What is market depth?",
+      "body": "Large, busy coins like Bitcoin usually have good market depth, or deep liquidity: plenty of orders stacked close to the price, so even a big order barely moves it. Small, little-traded coins are often thin. That's another reason small coins jump more. A quick liquidity check: a coin's volume and its spread. Tiny volume or a wide spread means a big order could move the price.",
       "why": "it links size, volume and liquidity into one picture.",
       "art": "mf.m8.card6"
     },
