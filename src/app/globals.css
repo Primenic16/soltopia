@@ -474,17 +474,17 @@ button.landbar { cursor: pointer; text-align: left; font: inherit; }
 .logo-img--md { width: 150px; }
 .logo-img--lg { width: min(70vw, 300px); }
 
-/* ---------- opening splash (owner, 2026-12-11): logo 67 builds itself on mint, then Sollie ---------- */
+/* ---------- opening splash (owner, 2026-12-11): logo 67 builds itself on purple ---------- */
 .splash-seen .splash { display: none; }
 .splash {
   position: fixed; inset: 0; z-index: 1000;
   display: grid; place-items: center;
-  background: radial-gradient(120% 90% at 50% 40%, #e6fff4 0%, #bffbe4 45%, #8ef0c6 100%);
+  background: radial-gradient(120% 90% at 50% 42%, #7b3cf0 0%, #4c1d95 55%, #2a0f5c 100%);
   cursor: pointer; overflow: hidden;
   transition: opacity 0.45s ease, transform 0.45s ease;
 }
 .splash--leaving { opacity: 0; transform: scale(1.04); pointer-events: none; }
-.splash__stage { display: flex; flex-direction: column; align-items: center; gap: clamp(4px, 2vh, 24px); width: min(92vw, 640px); }
+.splash__stage { width: min(92vw, 720px); }
 .splash__logo { position: relative; width: 100%; }
 .splash__logo img { position: absolute; display: block; height: auto; user-select: none; -webkit-user-drag: none; }
 .splash__waves {
@@ -499,15 +499,10 @@ button.landbar { cursor: pointer; text-align: left; font: inherit; }
   z-index: 3;
   animation: splash-coin-out 0.75s cubic-bezier(.2,1.35,.45,1) var(--delay) both, splash-bob var(--bob) ease-in-out calc(var(--delay) + 0.75s) infinite;
 }
-.splash__sollie {
-  height: clamp(150px, 32vh, 320px); width: auto;
-  animation: splash-sollie-in 0.7s cubic-bezier(.2,1.5,.4,1) 2.25s both, splash-hop 1.1s ease-in-out 3s infinite;
-  filter: drop-shadow(0 8px 0 rgba(60, 20, 110, .15));
-}
 .splash__skip {
   position: absolute; bottom: max(18px, env(safe-area-inset-bottom)); margin: 0;
   font: 800 13px var(--font-body), system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase;
-  color: rgba(60, 20, 110, .45); animation: splash-fade 0.5s ease 1.2s both;
+  color: rgba(255, 255, 255, .55); animation: splash-fade 0.5s ease 1.2s both;
 }
 
 @keyframes splash-waves-in {
@@ -528,14 +523,8 @@ button.landbar { cursor: pointer; text-align: left; font: inherit; }
   100% { opacity: 1; transform: none; }
 }
 @keyframes splash-bob { 0%, 100% { transform: none; } 50% { transform: translateY(-9%) rotate(6deg); } }
-@keyframes splash-sollie-in {
-  0% { opacity: 0; transform: translateY(70%) scale(.6); }
-  65% { opacity: 1; transform: translateY(-8%) scale(1.06); }
-  100% { opacity: 1; transform: none; }
-}
-@keyframes splash-hop { 0%, 100% { transform: none; } 40% { transform: translateY(-5%) rotate(-3deg); } }
 @keyframes splash-fade { from { opacity: 0; } to { opacity: 1; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .splash__waves, .splash__sun, .splash__coin, .splash__sollie, .splash__skip { animation: none; }
+  .splash__waves, .splash__sun, .splash__coin, .splash__skip { animation: none; }
 }

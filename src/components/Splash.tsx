@@ -3,8 +3,8 @@
 import { useEffect, useState } from "react";
 
 /**
- * Opening splash (owner, 2026-12-11): on a mint background only the official logo (logo 67) builds itself:
- * the paper waves pop in, the coin sun rises behind them, the $TOPIA coins fly out of it, then Sollie appears.
+ * Opening splash (owner, 2026-12-11): on a purple background only the official logo (logo 67) builds itself:
+ * the paper waves pop in, the coin sun rises behind them and the $TOPIA coins fly out of it. No Sollie (owner, 2026-12-11).
  * Plays once per browser session; tap anywhere to skip. Layers are cut from the 4K master into public/brand/splash.
  */
 
@@ -23,7 +23,7 @@ const SUN_CX = SUN.x + SUN.w / 2;
 const SUN_CY = SUN.y + SUN.h / 2;
 const pct = (v: number, of: number) => `${(v / of) * 100}%`;
 
-const TOTAL_MS = 4600;
+const TOTAL_MS = 3400;
 const KEY = "soltopia-splash-seen";
 
 export function Splash() {
@@ -85,7 +85,6 @@ export function Splash() {
           })}
           <img className="splash__waves" src="/brand/splash/waves.webp" alt="Soltopia" />
         </div>
-        <img className="splash__sollie" src="/art/flat/sollie/levelup.webp" alt="Sollie the dodo" />
       </div>
       <p className="splash__skip">tap to skip</p>
     </div>

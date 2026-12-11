@@ -223,4 +223,4 @@ Not built yet. Every screen must leave room for them, on phone and desktop.
 | Content format for ChatGPT | `docs/CONTENT_FORMAT.md` |
 | Art slots (placeholders until art is approved) | `src/content/assets.ts` |
 | Real-data challenges | `/api/challenge`, `src/lib/market/challenges.ts` |
-| Old island app (kept) | `/` |
+| Old island app (kept, old cast) | `/old` (`/` now opens `/play`, 2026-12-11) |

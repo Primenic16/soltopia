@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "Soltopia",
     short_name: "Soltopia",
     description: "A playful trading school: short lessons with Sollie the dodo, then practice on live market data.",
-    start_url: "/",
+    start_url: "/play",
     display: "standalone",
     orientation: "portrait",
     background_color: "#F7F2FF",
