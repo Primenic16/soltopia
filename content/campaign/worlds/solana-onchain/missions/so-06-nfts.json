@@ -124,7 +124,7 @@
       "id": "mkt",
       "phase": "learn",
       "title": "Where Ellie lists her NFTs: marketplaces",
-      "body": "Ellie lists her paintings on an **NFT marketplace**, a site where people list, buy and sell NFTs. You connect your wallet, and the sale happens on the chain. On Solana, well-known ones include:\n- **Magic Eden**: started on Solana in 2021.\n- **Tensor**: built for people who trade NFTs often.\n- **OpenSea**: the big Ethereum marketplace, which also supports Solana.\nSollie: \"Examples, not tips. The marketplace shows the floor price, but only the creator address proves it's Ellie's.\"",
+      "body": "Ellie lists her paintings on an **NFT marketplace**, a site where people list, buy and sell NFTs. You connect your wallet, and the sale happens on the chain. On Solana, well-known ones include:\n- **Tensor**: built for people who trade NFTs often.\n- **OpenSea**: the big Ethereum marketplace, which also supports Solana.\nSollie: \"Examples, not tips. The marketplace shows the floor price, but only the creator address proves it's Ellie's.\"",
       "why": "marketplaces are where NFTs are priced and traded, so knowing what they show helps you read an NFT's value.",
       "links": [
         {
