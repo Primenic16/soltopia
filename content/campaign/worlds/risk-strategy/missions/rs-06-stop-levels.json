@@ -24,6 +24,28 @@
       "art": "rs.m6.card8"
     },
     {
+      "kind": "choice",
+      "id": "k1",
+      "phase": "practise",
+      "prompt": "When should you decide your exit?",
+      "choices": [
+        {
+          "id": "before",
+          "label": "Before you enter, while calm"
+        },
+        {
+          "id": "panic",
+          "label": "In the middle of a panic"
+        },
+        {
+          "id": "after",
+          "label": "After the price has fallen"
+        }
+      ],
+      "answer": "before",
+      "explain": "Writing the exit down while calm stops a scary moment deciding."
+    },
+    {
       "kind": "card",
       "id": "c2",
       "phase": "learn",
@@ -40,6 +62,28 @@
       "body": "Enter at $200, stop at $190 (example): $10 ÷ $200 × 100 = **5%**. A dollar gap is a **different %** at a different price, so always divide by the entry.",
       "why": "dollars are not percent.",
       "art": "rs.m6.card9"
+    },
+    {
+      "kind": "choice",
+      "id": "k2",
+      "phase": "practise",
+      "prompt": "Enter at $40, stop at $38 (example). What's the stop %?",
+      "choices": [
+        {
+          "id": "5",
+          "label": "5%"
+        },
+        {
+          "id": "2",
+          "label": "2%"
+        },
+        {
+          "id": "38",
+          "label": "38%"
+        }
+      ],
+      "answer": "5",
+      "explain": "$2 ÷ $40 × 100 = 5%."
     },
     {
       "kind": "card",
@@ -69,6 +113,44 @@
       "art": "rs.m6.card10"
     },
     {
+      "kind": "choice",
+      "id": "k3",
+      "phase": "practise",
+      "prompt": "What does a stop-loss order do?",
+      "choices": [
+        {
+          "id": "auto",
+          "label": "Sells for you once the price falls to your stop"
+        },
+        {
+          "id": "profit",
+          "label": "Guarantees a profit"
+        },
+        {
+          "id": "buy",
+          "label": "Buys more when the price falls"
+        }
+      ],
+      "answer": "auto",
+      "explain": "It exits automatically, even while you sleep."
+    },
+    {
+      "kind": "fill",
+      "id": "k4",
+      "phase": "practise",
+      "prompt": "Fill the gap.",
+      "explain": "Units = risk ÷ stop distance.",
+      "text": "Position sizing uses your risk per trade and your stop ___.",
+      "options": [
+        "distance",
+        "mood",
+        "fees"
+      ],
+      "answer": [
+        "distance"
+      ]
+    },
+    {
       "kind": "card",
       "id": "c4",
       "phase": "learn",
@@ -85,6 +167,28 @@
       "body": "A stop **limits** a loss; it doesn't make it exact. **Wild moves** and **thin markets**, with few buyers, make big slips more likely. Sollie calls it the stop's wobble.",
       "why": "plan for the exit to be a little worse than written.",
       "art": "rs.m6.card11"
+    },
+    {
+      "kind": "choice",
+      "id": "k5",
+      "phase": "practise",
+      "prompt": "Planned stop $60, you're out at $57 (example). What is that $3 gap called?",
+      "choices": [
+        {
+          "id": "slip",
+          "label": "Slippage"
+        },
+        {
+          "id": "fee",
+          "label": "A fee"
+        },
+        {
+          "id": "profit",
+          "label": "Profit"
+        }
+      ],
+      "answer": "slip",
+      "explain": "Slippage is getting a worse price than you planned."
     },
     {
       "kind": "card",
@@ -112,6 +216,35 @@
       "body": "One last check before you write your stop. A coin whose swings **average 3%** a day (example) can still have a **15% day**. So check the **widest day** of the last 14, not only the average. Stops don't predict the price.",
       "why": "one wild day can blow through a stop that felt far away.",
       "art": "rs.m6.card6"
+    },
+    {
+      "kind": "choice",
+      "id": "k6",
+      "phase": "practise",
+      "prompt": "What is market noise?",
+      "choices": [
+        {
+          "id": "wiggle",
+          "label": "Ordinary up-and-down wiggles with no real news"
+        },
+        {
+          "id": "news",
+          "label": "A big news story"
+        },
+        {
+          "id": "trend",
+          "label": "A sure sign a trend is ending"
+        }
+      ],
+      "answer": "wiggle",
+      "explain": "Noise is the everyday wiggle every coin makes."
+    },
+    {
+      "kind": "card",
+      "id": "recap",
+      "phase": "conquer",
+      "title": "Recap: what you now know",
+      "body": "- Decide the exit before you enter; stop-loss % = stop distance ÷ entry × 100.\n- Position sizing: units = risk ÷ stop distance; a stop-loss order can exit for you.\n- Stops can slip, and a stop inside a coin's normal daily swing gets hit by noise.\nNext: Paul shows you the feelings that tempt people to break their plan."
     },
     {
       "kind": "order",
@@ -209,13 +342,6 @@
       ],
       "answer": "noise",
       "explain": "Her stop is 3% away, but a normal day swings about 8%. Everyday noise alone could hit it."
-    },
-    {
-      "kind": "card",
-      "id": "recap",
-      "phase": "conquer",
-      "title": "Recap: what you now know",
-      "body": "- Decide the exit before you enter; stop-loss % = stop distance ÷ entry × 100.\n- Position sizing: units = risk ÷ stop distance; a stop-loss order can exit for you.\n- Stops can slip, and a stop inside a coin's normal daily swing gets hit by noise.\nNext: Paul shows you the feelings that tempt people to break their plan."
     },
     {
       "kind": "live",

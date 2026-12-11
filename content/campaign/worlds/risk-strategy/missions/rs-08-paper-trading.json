@@ -33,6 +33,28 @@
       "art": "rs.m8.card8"
     },
     {
+      "kind": "choice",
+      "id": "k1",
+      "phase": "practise",
+      "prompt": "In paper trading, what does a mistake cost?",
+      "choices": [
+        {
+          "id": "nothing",
+          "label": "Nothing: no real money moves"
+        },
+        {
+          "id": "fee",
+          "label": "A small fee"
+        },
+        {
+          "id": "real",
+          "label": "Real money"
+        }
+      ],
+      "answer": "nothing",
+      "explain": "It's pretend money on real prices, so mistakes are free."
+    },
+    {
       "kind": "card",
       "id": "c2",
       "phase": "learn",
@@ -49,6 +71,28 @@
       "body": "Treat a good paper result as **practice**, never as **proof** that a plan will work with real money. Real money brings **fear**, and fear changes decisions.",
       "why": "paper skips the feelings that make real trading hard.",
       "art": "rs.m8.card9"
+    },
+    {
+      "kind": "choice",
+      "id": "k2",
+      "phase": "practise",
+      "prompt": "Your first pretend week looks great. What is it?",
+      "choices": [
+        {
+          "id": "practice",
+          "label": "Practice, not proof"
+        },
+        {
+          "id": "proof",
+          "label": "Proof the plan works with real money"
+        },
+        {
+          "id": "ready",
+          "label": "A sign to use real money now"
+        }
+      ],
+      "answer": "practice",
+      "explain": "Real money brings fear, and fear changes decisions."
     },
     {
       "kind": "card",
@@ -69,6 +113,28 @@
       "art": "rs.m8.card4"
     },
     {
+      "kind": "choice",
+      "id": "k3",
+      "phase": "practise",
+      "prompt": "What goes in a trading journal entry?",
+      "choices": [
+        {
+          "id": "all",
+          "label": "Why you entered, your stop, the result and how you felt"
+        },
+        {
+          "id": "wins",
+          "label": "Only your winning trades"
+        },
+        {
+          "id": "price",
+          "label": "Tomorrow's price"
+        }
+      ],
+      "answer": "all",
+      "explain": "Writing it all down shows repeats that memory forgets."
+    },
+    {
       "kind": "card",
       "id": "c7",
       "phase": "learn",
@@ -87,6 +153,22 @@
       "art": "rs.m8.card10"
     },
     {
+      "kind": "fill",
+      "id": "k4",
+      "phase": "practise",
+      "prompt": "Fill the gap.",
+      "explain": "6 ÷ 20 × 100 = 30%.",
+      "text": "6 winning trades out of 20 (example) is a ___ win rate.",
+      "options": [
+        "6%",
+        "30%",
+        "60%"
+      ],
+      "answer": [
+        "30%"
+      ]
+    },
+    {
       "kind": "card",
       "id": "c5",
       "phase": "learn",
@@ -103,6 +185,35 @@
       "body": "Paper trading doesn't show what prices will do next. It shows **how you behave**: whether you follow your rules, how often you trade, what you do after a loss. A lucky streak teaches little; a habit found on paper can be **fixed** early.",
       "why": "the market can't be practised, but your habits can.",
       "art": "rs.m8.card6"
+    },
+    {
+      "kind": "choice",
+      "id": "k5",
+      "phase": "practise",
+      "prompt": "$1 fee per practice trade, 40 trades (example). What do you subtract?",
+      "choices": [
+        {
+          "id": "40",
+          "label": "$40"
+        },
+        {
+          "id": "1",
+          "label": "$1"
+        },
+        {
+          "id": "4",
+          "label": "$4"
+        }
+      ],
+      "answer": "40",
+      "explain": "$1 × 40 trades = $40."
+    },
+    {
+      "kind": "card",
+      "id": "recap",
+      "phase": "practise",
+      "title": "Recap: what you now know",
+      "body": "- Paper trading = pretend money, real prices; results can look better because there's no fear and costs get forgotten.\n- A journal records why you entered, your stop, your exit and how you felt.\n- Reviewing it shows repeated habits, which matter more than one lucky win.\nNext: Paul shows you the common ways traders lose money."
     },
     {
       "kind": "choice",
@@ -206,13 +317,6 @@
       ],
       "answer": "honest",
       "explain": "Paper skips fees and fear, and doubling after a loss is revenge trading: a habit to fix."
-    },
-    {
-      "kind": "card",
-      "id": "recap",
-      "phase": "practise",
-      "title": "Recap: what you now know",
-      "body": "- Paper trading = pretend money, real prices; results can look better because there's no fear and costs get forgotten.\n- A journal records why you entered, your stop, your exit and how you felt.\n- Reviewing it shows repeated habits, which matter more than one lucky win.\nNext: Paul shows you the common ways traders lose money."
     }
   ]
 }
