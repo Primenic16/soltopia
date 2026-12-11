@@ -9,7 +9,8 @@
       "id": "c1",
       "phase": "learn",
       "title": "What volume measures",
-      "body": "Volume: how much traded in a period, often in dollars. It counts deals, not just buyers.",
+      "body": "Volume is how much money was traded in a coin over a period, often 24 hours, shown in dollars. It measures the size of the deals, not the number of people. One whale (a very big trader) can make as much volume as thousands of small traders. High volume means lots of money changed hands, not necessarily lots of people.",
+      "why": "knowing what volume really counts stops you misreading it.",
       "art": "mf.m4.card1"
     },
     {
@@ -17,15 +18,17 @@
       "id": "c2",
       "phase": "learn",
       "title": "Volume bars",
-      "body": "Volume bars sit under the candles, one per candle. Tall bar: busy. Short bar: quiet.",
+      "body": "On many charts, volume bars sit under the candles, one bar per candle. Each bar shows how much was traded during that candle's slot. A tall bar means a busy slot; a short bar means a quiet one. Look for bars that stand out from their neighbours: something drew more trading than usual then.",
+      "why": "volume bars show at a glance when the action happened.",
       "art": "mf.m4.card2"
     },
     {
       "kind": "card",
       "id": "c3",
       "phase": "learn",
-      "title": "Strong moves have crowds",
-      "body": "Big move on high volume: lots of money changed hands, so the move had real weight behind it. Low volume: little money traded, so the move says less.",
+      "title": "Strong moves have weight",
+      "body": "A big move on high volume means lots of money changed hands, so the move had real weight behind it. A big move on low volume means little money traded, so it says less and can fade. Think of Ellie's paintings: one sale at a high price says less than twenty sales at that price.",
+      "why": "volume helps you judge how much to trust a move.",
       "art": "mf.m4.card3"
     },
     {
@@ -33,19 +36,38 @@
       "id": "c4",
       "phase": "learn",
       "title": "Busy is not a direction",
-      "body": "High volume means busy, not which way price goes next. Read it with the candle.",
+      "body": "High volume tells you a period was busy. It doesn't tell you which way price goes next. Every trade has a buyer and a seller. Heavy volume with a red candle: a busy slot where sellers won. With a green candle: buyers won. Read volume together with the candle, and never as a prediction.",
+      "why": "volume adds detail to a candle but never predicts the next one.",
       "art": "mf.m4.card4"
+    },
+    {
+      "kind": "card",
+      "id": "c5",
+      "phase": "learn",
+      "title": "Compared with usual",
+      "body": "Big or small depends on the coin. Bitcoin can trade billions of dollars a day, while a small coin may trade a few million (examples). To find the busiest market, compare dollar volumes. To judge if a move has weight, compare a coin with its own usual volume. Twice its normal volume is a lot for that coin.",
+      "why": "'more than usual' is what makes a volume number meaningful.",
+      "art": "mf.m4.card5"
+    },
+    {
+      "kind": "card",
+      "id": "c6",
+      "phase": "learn",
+      "title": "Spotting unusual volume",
+      "body": "Lea's coin normally trades about $10 million a day. Today it traded $30 million and rose 5% (examples). That's three times its usual volume, so far more money than normal stood behind the rise. If it had risen 5% on just $3 million, much less money would be behind the move, and it would say less.",
+      "why": "it turns a raw number into a useful comparison.",
+      "art": "mf.m4.card6"
     },
     {
       "kind": "match",
       "id": "q1",
       "phase": "practise",
       "prompt": "Match each term to its meaning.",
-      "explain": "Volume is how much traded; bar height shows how busy.",
+      "explain": "Volume is how much money was traded; bar height shows how busy.",
       "pairs": [
         {
           "left": "Volume",
-          "right": "How much was traded"
+          "right": "How much money was traded"
         },
         {
           "left": "Tall volume bar",
@@ -93,7 +115,7 @@
         }
       ],
       "answer": "a",
-      "explain": "Coin A's rise came with much higher volume."
+      "explain": "Coin A's rise came with more volume than usual for that coin, so more money stood behind it."
     },
     {
       "kind": "choice",
@@ -118,12 +140,41 @@
       "explain": "Volume shows how busy it was, not what comes next."
     },
     {
+      "kind": "choice",
+      "id": "q5",
+      "phase": "practise",
+      "prompt": "Bernie's coin usually trades about $20 million a day. Today it rose 6% on $60 million of volume (examples). What's the fairest reading?",
+      "choices": [
+        {
+          "id": "money",
+          "label": "Far more money than usual traded behind the rise"
+        },
+        {
+          "id": "people",
+          "label": "Three times more people bought it"
+        },
+        {
+          "id": "next",
+          "label": "It will keep rising tomorrow"
+        }
+      ],
+      "answer": "money",
+      "explain": "Volume is money traded, not people, and it describes today, not tomorrow. Three times the usual volume means much more trading behind the move."
+    },
+    {
+      "kind": "card",
+      "id": "recap",
+      "phase": "conquer",
+      "title": "Recap: what you now know",
+      "body": "• Volume = money traded in a period, not the number of traders.\n• Judge a move against the coin's usual volume: more than usual means more trading behind it.\n• Volume says how busy it was, never which way price goes next."
+    },
+    {
       "kind": "live",
       "id": "live",
       "phase": "conquer",
       "challenge": "market-pulse",
       "title": "Market Pulse",
-      "intro": "Real 24-hour moves and volume for SOL, BTC and ETH from CoinGecko: find the busiest market."
+      "intro": "Real 24-hour moves and volume for SOL, BTC and ETH from CoinGecko: read SOL's direction, the biggest move (up or down) and the most traded coin."
     }
   ]
 }

@@ -9,7 +9,8 @@
       "id": "m1-c1",
       "phase": "learn",
       "title": "A price is a meeting point",
-      "body": "Price is the last deal between buyer and seller. Nobody sets it. New trades move it.",
+      "body": "A price is simply the last deal between a buyer and a seller. Nobody sets it from above. At Ali's fish stall, if the last customer paid $5 for a fish (example), that is the price right now. The next deal can land a little higher or lower, and the price moves with it. Crypto works the same way, deal after deal.",
+      "why": "every price you see is just the latest deal, not a fixed value.",
       "art": "mf.m1.card1"
     },
     {
@@ -17,7 +18,8 @@
       "id": "m1-c2",
       "phase": "learn",
       "title": "Demand pulls up",
-      "body": "More buyers than sellers? Buyers offer more to get filled, so price climbs.",
+      "body": "Demand means people who want to buy. When more people want to buy than to sell, buyers compete. To get their order filled, they offer a little more, so each new deal lands higher. Picture a small catch at Ali's stall and a long queue: the last fish goes to whoever pays most. That is how a price climbs.",
+      "why": "more buyers than sellers is the basic reason a price rises.",
       "art": "mf.m1.card2"
     },
     {
@@ -25,7 +27,8 @@
       "id": "m1-c3",
       "phase": "learn",
       "title": "Supply pushes down",
-      "body": "More sellers than buyers? Sellers accept less to get out, so price drops.",
+      "body": "Supply means coins people want to sell. When more people want to sell than to buy, sellers compete. To get out, they accept a little less, so each deal lands lower. After a huge catch, Ali has more fish than customers, so he cuts his price to sell before the day ends. Crypto prices fall the same way.",
+      "why": "more sellers than buyers is the basic reason a price drops.",
       "art": "mf.m1.card3"
     },
     {
@@ -33,8 +36,36 @@
       "id": "m1-c4",
       "phase": "learn",
       "title": "Volume shows how busy it is",
-      "body": "Volume is how much traded in a period. High-volume moves had crowds; low-volume moves can fade.",
+      "body": "Volume is how much money was traded in a period, usually 24 hours. A move on high volume had lots of money behind it. A move on very low volume came from only a little trading, so it can fade fast. One big jump in a quiet market can be undone just as quickly as it came.",
+      "why": "volume tells you how much trading stands behind a move.",
       "art": "mf.m1.card4"
+    },
+    {
+      "kind": "card",
+      "id": "m1-c5",
+      "phase": "learn",
+      "title": "The 24h change (%)",
+      "body": "Coin pages show a 24h change in percent, like +4% or −6% (examples). It compares the price now with the price exactly 24 hours ago. Plus means higher than this time yesterday; minus means lower. Percent lets you compare coins with very different prices: a $100 coin and a $1 coin can both move 4%.",
+      "why": "it's the quickest way to see what buyers and sellers did today.",
+      "art": "mf.m1.card5"
+    },
+    {
+      "kind": "card",
+      "id": "m1-c6",
+      "phase": "learn",
+      "title": "The biggest move, up or down",
+      "body": "To find which coin moved most, compare the size of the numbers and ignore the plus or minus sign. If SOL shows −6%, BTC +2% and ETH +3% (examples), SOL made the biggest move, even though it went down. A big drop is just as big a move as a big rise.",
+      "why": "the real-data challenge asks for the biggest move, up or down.",
+      "art": "mf.m1.card6"
+    },
+    {
+      "kind": "card",
+      "id": "m1-c7",
+      "phase": "learn",
+      "title": "Reading the day, not tomorrow",
+      "body": "Put it together. Price went up over 24 hours: buyers pushed harder than sellers. Price went down: sellers pushed harder. Volume adds how busy it was. All of this describes the past day. It isn't a forecast: a coin that rose today can fall tomorrow, like yesterday's weather report can't promise next week's sun.",
+      "why": "read the numbers as a story of what happened, never as a promise.",
+      "art": "mf.m1.card7"
     },
     {
       "kind": "order",
@@ -77,15 +108,15 @@
       "choices": [
         {
           "id": "strong",
-          "label": "Strong move, many agree"
+          "label": "Strong move, lots of money behind it"
         },
         {
           "id": "weak",
-          "label": "Few trades, may not hold"
+          "label": "Little trading, may not hold"
         }
       ],
       "answer": "weak",
-      "explain": "Low volume means few took part, so the move may fade."
+      "explain": "Low volume means little money was traded, so the move may fade."
     },
     {
       "kind": "match",
@@ -109,12 +140,41 @@
       ]
     },
     {
+      "kind": "choice",
+      "id": "m1-q5",
+      "phase": "practise",
+      "prompt": "Lea sees SOL at −7% and BTC at +3% for the day (examples). Her friend says BTC had the bigger move because it went up. Who's right?",
+      "choices": [
+        {
+          "id": "sol",
+          "label": "Lea: SOL moved more, because 7 is bigger than 3, sign ignored"
+        },
+        {
+          "id": "btc",
+          "label": "The friend: a rise always beats a drop"
+        },
+        {
+          "id": "same",
+          "label": "Neither: they moved the same"
+        }
+      ],
+      "answer": "sol",
+      "explain": "Ignore the sign and compare sizes: a 7% drop is a bigger move than a 3% rise."
+    },
+    {
+      "kind": "card",
+      "id": "recap",
+      "phase": "conquer",
+      "title": "Recap: what you now know",
+      "body": "• Price is the last deal; more buyers push it up, more sellers push it down.\n• The 24h change (%) compares now with 24 hours ago; the biggest move ignores the sign.\n• Volume is money traded; quiet moves can fade, and none of it predicts tomorrow."
+    },
+    {
       "kind": "live",
       "id": "m1-live",
       "phase": "conquer",
       "challenge": "market-pulse",
       "title": "Market Pulse",
-      "intro": "Real prices from CoinGecko, right now. Read what buyers and sellers did in the last 24 hours."
+      "intro": "Real SOL, BTC and ETH numbers from CoinGecko for the last 24 hours: read which way SOL moved, the biggest move (up or down) and the most traded coin."
     }
   ]
 }
