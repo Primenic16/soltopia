@@ -8,7 +8,7 @@
       "kind": "card",
       "id": "c1",
       "phase": "learn",
-      "title": "Price is just one coin",
+      "title": "Why doesn't price show a coin's size?",
       "body": "A coin's price is what one coin costs. On its own it says nothing about how big the whole project is, because coins come in very different amounts. The price of a slice doesn't tell you how big the pizza is.",
       "why": "a $0.01 coin can be bigger than a $100 coin, and beginners often get this wrong.",
       "art": "cb.m9.card1"
@@ -17,8 +17,8 @@
       "kind": "card",
       "id": "c2",
       "phase": "learn",
-      "title": "Circulating supply",
-      "body": "Circulating supply is how many coins exist and can be traded right now. It leaves out coins that are locked away or not created yet. Some coins have a few million in circulation; others have hundreds of billions.",
+      "title": "What is circulating supply?",
+      "body": "Circulating supply is how many coins exist and can be traded right now. It leaves out coins that are locked away or not created yet. Some coins have a few million in circulation; others have hundreds of billions. Example: a made-up coin has 10 billion coins created, but 4 billion are locked away for years. Its circulating supply is the 6 billion that can be traded.",
       "why": "supply is the second half of the size sum. Without it, the price tells you very little.",
       "art": "cb.m9.card2"
     },
@@ -26,8 +26,8 @@
       "kind": "card",
       "id": "c3",
       "phase": "learn",
-      "title": "Max supply",
-      "body": "Max supply is the most coins that will ever exist, if there's a limit. Bitcoin's max is 21 million. Some coins have no max and keep adding new coins over time, like Ethereum and Solana.",
+      "title": "What is max supply?",
+      "body": "Max supply is the most coins that will ever exist, if there's a limit. Bitcoin's max is 21 million. Some coins have no max and keep adding new coins over time, like Ethereum and Solana. Example: a made-up coin with a max of 1 billion and 600 million out can only ever add 400 million more.",
       "why": "when supply grows, each coin is a smaller share of the whole network.",
       "art": "cb.m9.card5"
     },
@@ -35,8 +35,8 @@
       "kind": "card",
       "id": "c4",
       "phase": "learn",
-      "title": "Market cap = price × supply",
-      "body": "Market cap is the total value of all the coins in circulation: price × circulating supply. Example: a coin at $5 with 4 billion coins out has a $20 billion market cap. Sites like CoinGecko rank coins by it.",
+      "title": "What is market cap?",
+      "body": "Market cap, short for market capitalisation, is the total value of all the coins in circulation: price × circulating supply. Example: a coin at $5 with 4 billion coins out has a $20 billion market cap. Sites like CoinGecko rank coins by it, biggest first.",
       "why": "market cap shows the size of the whole network, not just the cost of one coin.",
       "art": "cb.m9.card3"
     },
@@ -44,7 +44,7 @@
       "kind": "card",
       "id": "c5",
       "phase": "learn",
-      "title": "Doing the maths fast",
+      "title": "How to work out big numbers fast",
       "body": "Big numbers get easier with words. 1 billion is 1,000 million. So $1 × 50 billion coins = $50 billion, and $500 × 1 million coins = $500 million, half a billion (examples). To rank coins, work out each market cap first, then compare.",
       "why": "the questions and the real-data challenge ask you to rank coins this way.",
       "art": "cb.m9.card6"
@@ -53,8 +53,8 @@
       "kind": "card",
       "id": "c6",
       "phase": "learn",
-      "title": "Cheap isn't small",
-      "body": "Two coins (examples). Coin A: $1 × 100 billion coins = $100 billion. Coin B: $1,000 × 1 million coins = $1 billion. Coin A is 100 times bigger, even though each coin costs far less.",
+      "title": "Example: a cheap coin can be the bigger one",
+      "body": "Two coins (examples). Coin A: $1 × 100 billion coins = $100 billion. Coin B: $1,000 × 1 million coins = $1 billion. Coin A is 100 times bigger, even though each coin costs far less. To see how many times bigger, divide: $100 billion ÷ $1 billion = 100.",
       "why": "compare market caps, not prices. A low price doesn't make a coin small, a bargain, or more likely to rise.",
       "art": "cb.m9.card4"
     },

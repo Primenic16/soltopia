@@ -8,8 +8,8 @@
       "kind": "card",
       "id": "c1",
       "phase": "learn",
-      "title": "A blockchain that runs programs",
-      "body": "Ethereum launched in 2015. Bitcoin mainly moves bitcoin from person to person. Ethereum can also run small programs, called smart contracts, on its blockchain. Think of Bitcoin as a calculator and Ethereum as a phone that can run apps.",
+      "title": "What is Ethereum?",
+      "body": "Ethereum launched in 2015. Bitcoin mainly moves bitcoin from person to person. Ethereum can also run small programs, called smart contracts, on its blockchain. Think of Bitcoin as a calculator and Ethereum as a phone that can run apps. Example: a lending app or a game can run its rules on Ethereum itself.",
       "why": "blockchains became platforms people build on, not just payment networks.",
       "art": "cb.m6.card1"
     },
@@ -17,8 +17,8 @@
       "kind": "card",
       "id": "c2",
       "phase": "learn",
-      "title": "Smart contracts",
-      "body": "A smart contract is code stored on a blockchain that runs exactly as written, by itself, when its conditions are met. Like a vending machine: put in the right coins and the snack drops, no shopkeeper needed. Example: 'when both people pay in, swap their tokens'.",
+      "title": "What is a smart contract?",
+      "body": "A smart contract is code stored on a blockchain that runs exactly as written, by itself, when its conditions are met. Like a vending machine: put in the right coins and the snack drops, no shopkeeper needed. Example: 'when both people pay in, swap their crypto'.",
       "why": "strangers can make deals without a middleman.",
       "art": "cb.m6.card2"
     },
@@ -26,8 +26,8 @@
       "kind": "card",
       "id": "c3",
       "phase": "learn",
-      "title": "Code can't change its mind",
-      "body": "Once a smart contract is live, it does what its code says, every time. That's its strength and its risk. If the code has a bug, the bug runs too, and people have lost money that way.",
+      "title": "Why can a smart contract be risky?",
+      "body": "Once a smart contract is live, it does what its code says, every time. That's its strength and its risk. If the code has a bug, a mistake in how it was written, the bug runs too, and people have lost money that way.",
       "why": "'it's on the blockchain' doesn't mean 'it's safe'. Code that has been checked and used for years is less likely to hide surprises.",
       "art": "cb.m6.card5"
     },
@@ -35,8 +35,8 @@
       "kind": "card",
       "id": "c4",
       "phase": "learn",
-      "title": "Dapps: apps on a blockchain",
-      "body": "Apps built from smart contracts are called dapps, short for decentralised apps: exchanges where you swap tokens, lending apps, games, art marketplaces. You use one by connecting a crypto wallet instead of signing up with an email.",
+      "title": "What is a dapp?",
+      "body": "Apps built from smart contracts are called dapps, short for decentralised apps: exchanges where you swap one crypto for another, lending apps, games, art marketplaces. You use one by connecting a crypto wallet, an app that holds your crypto (World 2 explains), instead of signing up with an email.",
       "why": "dapps are where most crypto activity happens, on Ethereum, Solana and other networks.",
       "art": "cb.m6.card3"
     },
@@ -44,7 +44,7 @@
       "kind": "card",
       "id": "c5",
       "phase": "learn",
-      "title": "ETH, Ethereum's coin",
+      "title": "What is ETH?",
       "body": "Ethereum's own coin is ether, written ETH. You need ETH to pay for anything you do on Ethereum, from a simple payment to using a dapp. In 2022 Ethereum swapped mining for validators who lock up ETH, which cut its energy use dramatically.",
       "why": "every blockchain has its own coin, and that coin pays its fees.",
       "art": "cb.m6.card6"
@@ -53,7 +53,7 @@
       "kind": "card",
       "id": "c6",
       "phase": "learn",
-      "title": "Gas: the fee to run code",
+      "title": "What is gas?",
       "body": "Every action on Ethereum costs a fee called gas, paid in ETH. It pays the validators for their work. When lots of people use the network at once, they compete for space in each block and gas gets pricier, like surge pricing on a taxi app.",
       "why": "on busy days, a small action on Ethereum can cost more than it's worth.",
       "art": "cb.m6.card4"
@@ -143,7 +143,7 @@
       "kind": "choice",
       "id": "q5",
       "phase": "practise",
-      "prompt": "Two strangers want to swap tokens, but neither trusts the other to pay first. What can handle the swap?",
+      "prompt": "Two strangers want to swap crypto, but neither trusts the other to pay first. What can handle the swap?",
       "choices": [
         {
           "id": "contract",

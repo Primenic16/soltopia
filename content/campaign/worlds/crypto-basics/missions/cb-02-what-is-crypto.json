@@ -8,7 +8,7 @@
       "kind": "card",
       "id": "c1",
       "phase": "learn",
-      "title": "Digital money with no bank",
+      "title": "What is cryptocurrency?",
       "body": "Cryptocurrency, or crypto, is digital money you send over the internet. Instead of a bank keeping the record, a network of computers keeps it, and they all check each other. Think of a group chat where everyone keeps a copy of who paid whom.",
       "why": "you don't need a bank's permission to send it, and no single company owns the record.",
       "art": "cb.m2.card1"
@@ -17,8 +17,8 @@
       "kind": "card",
       "id": "c2",
       "phase": "learn",
-      "title": "Why it's called 'crypto'",
-      "body": "The name comes from cryptography: maths that locks information so only the right person can open or sign it. You sign each payment with a secret key, and anyone can check the signature without ever seeing the key. Like a wax seal only you can make.",
+      "title": "What is cryptography?",
+      "body": "Cryptography is maths that locks information so only the right person can open or sign it. Crypto is named after it. You sign each payment with a secret key that only you hold, which makes a digital signature. Anyone can check the signature is real without ever seeing your key. Like a wax seal only you can make.",
       "why": "cryptography proves a payment really came from the owner.",
       "art": "cb.m2.card2"
     },
@@ -26,8 +26,8 @@
       "kind": "card",
       "id": "c3",
       "phase": "learn",
-      "title": "Solving the copy problem",
-      "body": "Digital things are easy to copy: you can send one photo a thousand times. Money can't work like that, or you could spend the same coin twice. Crypto fixes this: the network checks every payment against the shared record and rejects any coin that's already been spent.",
+      "title": "What is the double-spend problem?",
+      "body": "Digital things are easy to copy: you can send one photo a thousand times. If money worked like that, you could spend the same coin twice. That risk is called the double-spend problem. Crypto solves it: the network checks every payment against the shared record. Example: you pay Ana 1 coin, then try to pay Ben the same coin. The second payment is refused.",
       "why": "this is what lets digital money work with no bank checking.",
       "art": "cb.m2.card5"
     },
@@ -35,8 +35,8 @@
       "kind": "card",
       "id": "c4",
       "phase": "learn",
-      "title": "Bitcoin came first",
-      "body": "The first cryptocurrency was Bitcoin, launched in 2009. Today there are thousands. A few are huge, like Bitcoin, Ethereum and Solana. Many are small experiments, and many have already failed.",
+      "title": "Which cryptocurrency came first?",
+      "body": "The first cryptocurrency was Bitcoin, launched in 2009. Today there are thousands. A few are huge, like Bitcoin, Ethereum and Solana, each used by millions of people. Many are small experiments, and many have already failed and are now worth almost nothing. Each one runs on its own rules, set by the people who built it.",
       "why": "'crypto' isn't one thing. Each coin has its own network, rules and risks, so you judge them one by one.",
       "art": "cb.m2.card3"
     },
@@ -44,7 +44,7 @@
       "kind": "card",
       "id": "c5",
       "phase": "learn",
-      "title": "Who sets the price",
+      "title": "Who sets a crypto's price?",
       "body": "Nobody fixes a crypto's price. It's whatever buyers and sellers agree on, trade after trade, and crypto markets never close, not even at night. More eager buyers push the price up; more eager sellers push it down. It can move a lot in a single day.",
       "why": "no creator, company or website can promise what a coin will be worth.",
       "art": "cb.m2.card4"
@@ -53,19 +53,28 @@
       "kind": "card",
       "id": "c6",
       "phase": "learn",
-      "title": "You can buy a slice",
-      "body": "You don't have to buy a whole coin. Crypto splits into tiny pieces, like a dollar splits into cents. If one coin costs $100 (example), then 0.01 of a coin costs $1: just divide the price by 100.",
-      "why": "a high price per coin doesn't stop anyone joining in, and you'll use this maths in the real-data challenge.",
+      "title": "What is a ticker, and what is 0.01 BTC?",
+      "body": "Each coin has a short code called a ticker: BTC for Bitcoin, ETH for Ethereum, SOL for Solana. You don't have to buy a whole coin, either. Crypto splits into tiny pieces, like a dollar splits into cents. Example with a made-up price: if 1 BTC cost $1,000, then 0.01 BTC would cost $10. Multiplying by 0.01 is the same as dividing by 100.",
+      "why": "prices are listed by ticker, and the real-data challenge asks you to price 0.01 BTC this way.",
       "art": "cb.m2.card6"
     },
     {
       "kind": "card",
       "id": "c7",
       "phase": "learn",
-      "title": "How big is a coin? Market cap",
-      "body": "To compare coins by size, people use market cap: price × the number of coins out there. A coin at $10 with 1 million coins (example) has a $10 million market cap. 'The biggest crypto' usually means the biggest market cap. Mission 9 goes deeper.",
-      "why": "the biggest coin isn't always the one with the highest price.",
+      "title": "What is market cap?",
+      "body": "Market capitalisation, or market cap, is the total value of all of a coin's coins in circulation. Coins in circulation, called the circulating supply, are the ones that exist and can be traded right now. The sum is: market cap = price × circulating supply. Example: a coin at $10 with 1 million coins in circulation has a market cap of $10 × 1 million = $10 million.",
+      "why": "market cap measures the size of the whole coin, not one piece of it. When people say 'the biggest crypto', they mean the biggest market cap.",
       "art": "cb.m2.card7"
+    },
+    {
+      "kind": "card",
+      "id": "c8",
+      "phase": "learn",
+      "title": "Example: why price alone misleads",
+      "body": "Two made-up coins. Coin A costs $1 and has 50 billion coins in circulation: $1 × 50 billion = $50 billion market cap. Coin B costs $500 with 10 million coins: $500 × 10 million = $5 billion. Coin A is ten times bigger, even though each coin is far cheaper. Real coins like USDC and Tether (USDT) cost about $1 each, yet are huge. The stablecoins mission, later in this world, explains why.",
+      "why": "to find the biggest crypto, compare market caps, never prices. The real-data challenge shows real prices and coin counts from CoinGecko, a website that tracks crypto data.",
+      "art": "cb.m2.card8"
     },
     {
       "kind": "match",
@@ -171,7 +180,7 @@
       "id": "recap",
       "phase": "conquer",
       "title": "Recap: what you now know",
-      "body": "• Crypto is digital money; a network of computers keeps the record.\n• Cryptography proves who sent a payment, and the network stops anyone spending a coin twice.\n• Buyers and sellers set the price. You can buy a slice of a coin, and market cap = price × coins."
+      "body": "• Crypto is digital money; a network of computers keeps the record, and cryptography proves who sent a payment.\n• The network solves the double-spend problem. Buyers and sellers set the price, and tickers like BTC name the coins.\n• Market cap = price × circulating supply. Compare market caps, not prices, to find the biggest."
     },
     {
       "kind": "live",

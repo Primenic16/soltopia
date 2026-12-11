@@ -8,8 +8,8 @@
       "kind": "card",
       "id": "c1",
       "phase": "learn",
-      "title": "Built for speed",
-      "body": "Solana launched in 2020. It was built to handle thousands of transactions a second, adding a new block in under half a second. Bitcoin adds one about every 10 minutes. Think express checkout versus the long queue.",
+      "title": "What is Solana?",
+      "body": "Solana launched in 2020. It was built to handle thousands of transactions a second, adding a new block in under half a second. Bitcoin adds one about every 10 minutes. Think express checkout versus the long queue. Speed is often measured in transactions per second: how many payments and other actions a network can handle each second.",
       "why": "fast confirmations make crypto feel like a normal app: you tap, and it's done.",
       "art": "cb.m7.card1"
     },
@@ -17,7 +17,7 @@
       "kind": "card",
       "id": "c2",
       "phase": "learn",
-      "title": "Tiny fees",
+      "title": "How much does a Solana transaction cost?",
       "body": "A normal Solana transaction usually costs a tiny fraction of a cent. On busy days, a simple action on Ethereum can cost dollars. With fees that small, you can send a small amount, play a game or collect an achievement without the fee eating the value.",
       "why": "when fees are tiny, small payments become practical.",
       "art": "cb.m7.card2"
@@ -26,7 +26,7 @@
       "kind": "card",
       "id": "c3",
       "phase": "learn",
-      "title": "SOL, Solana's coin",
+      "title": "What is SOL, and what is staking?",
       "body": "Solana's own coin is SOL. Every transaction pays its small fee in SOL. SOL is also used for staking: validators lock up SOL as a deposit that shows they'll play fair, and earn rewards for honest work. Holders can stake their SOL with a validator too.",
       "why": "SOL pays for the network and helps keep it secure.",
       "art": "cb.m7.card3"
@@ -35,8 +35,8 @@
       "kind": "card",
       "id": "c4",
       "phase": "learn",
-      "title": "Apps on Solana",
-      "body": "Like Ethereum, Solana runs smart contracts, which Solana calls programs. People build exchanges, games, payment apps and NFT collections on it. Soltopia records your achievements on Solana's test network, a free practice copy that uses play money.",
+      "title": "What runs on Solana, and what is a testnet?",
+      "body": "Like Ethereum, Solana runs smart contracts, which Solana calls programs. People build exchanges, games, payment apps and NFT collections (one-of-a-kind digital items) on it. Soltopia records your achievements on Solana's testnet: a free practice copy of the network that uses play money, so nothing real is spent.",
       "why": "speed plus tiny fees make Solana popular for apps with lots of small actions.",
       "art": "cb.m7.card4"
     },
@@ -44,8 +44,8 @@
       "kind": "card",
       "id": "c5",
       "phase": "learn",
-      "title": "The 24-hour change",
-      "body": "Prices usually come with a 24-hour change, like +3% or −8% (examples). Plus means higher than 24 hours ago; minus means lower. To find the biggest move, compare the size and ignore the sign: −8% is a bigger move than +3%.",
+      "title": "What is the 24-hour change?",
+      "body": "Prices usually come with a 24-hour change (24h change): how much the price moved since the same time yesterday, as a percentage. Examples: +3% means 3% higher than 24 hours ago; −8% means 8% lower. To find the biggest move, compare the size and ignore the plus or minus: −8% is a bigger move than +3%.",
       "why": "the real-data challenge shows today's real numbers, and you'll read them this way.",
       "art": "cb.m7.card5"
     },
@@ -53,8 +53,8 @@
       "kind": "card",
       "id": "c6",
       "phase": "learn",
-      "title": "Volume: how much was traded",
-      "body": "Volume is the total money traded in a coin over a period, usually 24 hours. If people bought and sold $2 billion of a coin today (example), its 24-hour volume is $2 billion.",
+      "title": "What is volume?",
+      "body": "Volume, or trading volume, is the total money traded in a coin over a period, usually 24 hours. Example: if people bought and sold $2 billion of a coin today, its 24-hour volume is $2 billion. A coin can have a high price but low volume, or a low price but huge volume.",
       "why": "volume shows where the action is. The 'most traded' coin is the one with the highest volume, not the highest price.",
       "art": "cb.m7.card6"
     },

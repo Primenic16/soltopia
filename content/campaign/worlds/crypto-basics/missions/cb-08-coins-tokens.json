@@ -8,8 +8,8 @@
       "kind": "card",
       "id": "c1",
       "phase": "learn",
-      "title": "Coins",
-      "body": "A coin is a blockchain's own money, built into its rules. BTC is Bitcoin's coin, ETH is Ethereum's and SOL is Solana's. Each one pays its own network's fees. Like each country having its own currency.",
+      "title": "What is a coin?",
+      "body": "A coin is a blockchain's own money, built into its rules. BTC is Bitcoin's coin, ETH is Ethereum's and SOL is Solana's. Each one pays its own network's fees. Like each country having its own currency. Example: to use Solana, you pay the fee in SOL; to use Ethereum, you pay it in ETH.",
       "why": "when someone says 'coin', they usually mean the built-in money of one specific blockchain.",
       "art": "cb.m8.card1"
     },
@@ -17,7 +17,7 @@
       "kind": "card",
       "id": "c2",
       "phase": "learn",
-      "title": "Tokens",
+      "title": "What is a token?",
       "body": "A token is made by a smart contract on someone else's blockchain, instead of having a blockchain of its own. Thousands of tokens run on Ethereum and Solana: game points, project tokens, digital dollars. Like a shop gift card that runs on a bank's card network.",
       "why": "the same token can exist on several blockchains, so you always check which network you're on.",
       "art": "cb.m8.card2"
@@ -26,8 +26,8 @@
       "kind": "card",
       "id": "c3",
       "phase": "learn",
-      "title": "Stablecoins",
-      "body": "A stablecoin is a token built to hold a steady price, usually $1. The company behind it keeps reserves, like dollars and short-term government bonds, to back every token. The biggest are USDT, from Tether, and USDC, from Circle. Both run on Ethereum and Solana, so they're tokens, not coins.",
+      "title": "What is a stablecoin?",
+      "body": "A stablecoin is a token built to hold a steady price, usually $1. The company behind it keeps reserves, like dollars and short-term government bonds (loans to a government, paid back soon), to back every token. The biggest are USDT, from Tether, and USDC, from Circle. Both run on Ethereum and Solana, so they're tokens, not coins.",
       "why": "you can hold dollars on a blockchain.",
       "art": "cb.m8.card3"
     },
@@ -35,7 +35,7 @@
       "kind": "card",
       "id": "c4",
       "phase": "learn",
-      "title": "What stablecoins are for",
+      "title": "What are stablecoins used for?",
       "body": "People use stablecoins to move dollars quickly, at any hour, across borders, and to hold value between trades without leaving the blockchain. Most crypto swings in price; a stablecoin is built not to. On a chart, a healthy stablecoin is an almost flat line at $1.",
       "why": "in a list of coins, the calmest one is almost always the stablecoin.",
       "art": "cb.m8.card5"
@@ -44,8 +44,8 @@
       "kind": "card",
       "id": "c5",
       "phase": "learn",
-      "title": "Holding the peg",
-      "body": "A stablecoin's link to $1 is called its peg. Tiny wobbles are normal: $0.999 or $1.001 still counts as holding the peg. More than a cent away, below $0.99 or above $1.01, is a warning sign worth noticing.",
+      "title": "What is a peg?",
+      "body": "A stablecoin's link to $1 is called its peg. Tiny wobbles are normal: $0.999 or $1.001 still counts as holding the peg. More than a cent away, below $0.99 or above $1.01, is a warning sign worth noticing. Example: USDC at $0.998 is holding its peg; USDC at $0.97 is three cents away, a warning sign.",
       "why": "the real-data challenge asks whether USDC is within a cent of $1 today.",
       "art": "cb.m8.card6"
     },
@@ -53,7 +53,7 @@
       "kind": "card",
       "id": "c6",
       "phase": "learn",
-      "title": "Stable isn't risk-free",
+      "title": "Is a stablecoin risk-free?",
       "body": "A stablecoin is only as good as its reserves. If people doubt the company really holds them, they rush to sell and the price can slip below $1. In March 2023, USDC briefly fell well below $1 when a bank holding part of its reserves failed.",
       "why": "'stable' is a design goal, not a guarantee.",
       "art": "cb.m8.card4"
