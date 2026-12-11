@@ -6,7 +6,7 @@ import { progression } from "@/lib/progressionStore";
 import { MENTORS } from "@/content/mentors";
 import { ARNOLD } from "@/content/arnold";
 import { ISLANDERS, islanderArt } from "@/content/cast";
-import { DEFAULT_LOOK, PLAYER_OPTIONS, type PlayerBase, type PlayerLook } from "@/content/playerLook";
+import { DEFAULT_LOOK, HAIR_COLORS, PLAYER_OPTIONS, SKIN_TONES, swatch, type PlayerBase, type PlayerLook } from "@/content/playerLook";
 import { ArtSlot } from "@/components/ui";
 import { PlayerFigure } from "@/components/PlayerFigure";
 import { Hud, PlayShell } from "./PlayShell";
@@ -62,6 +62,12 @@ export function CastScreen({ campaign }: { campaign: CampaignIndex }) {
                       </button>
                     ))}
                   </div>
+                  <p className="cast__label">Skin tone <span>{swatch(SKIN_TONES, look.skin).label}</span></p>
+                  <div className="cast__swatches" role="radiogroup" aria-label="Skin tone">
+                    {SKIN_TONES.map((s) => (
+                      <button key={s.id} type="button" role="radio" aria-checked={swatch(SKIN_TONES, look.skin).id === s.id} aria-label={s.label} title={s.label} style={{ background: s.show }} onClick={() => set({ skin: s.id })} />
+                    ))}
+                  </div>
                   <p className="cast__label">Hair</p>
                   <div className="cast__chips">
                     {opts.hair.map((o) => (
@@ -70,6 +76,13 @@ export function CastScreen({ campaign }: { campaign: CampaignIndex }) {
                       </button>
                     ))}
                   </div>
+                  <p className="cast__label">Hair colour <span>{swatch(HAIR_COLORS, look.hairColor).label}</span></p>
+                  <div className="cast__swatches" role="radiogroup" aria-label="Hair colour">
+                    {HAIR_COLORS.map((s) => (
+                      <button key={s.id} type="button" role="radio" aria-checked={swatch(HAIR_COLORS, look.hairColor).id === s.id} aria-label={s.label} title={s.label} style={{ background: s.show }} onClick={() => set({ hairColor: s.id })} />
+                    ))}
+                  </div>
+                  <p className="cast__soon">Clothes and eye styles are being drawn. They&apos;ll appear here, and in the shop.</p>
                 </div>
               </section>
 

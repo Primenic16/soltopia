@@ -1539,3 +1539,11 @@ svg.icon-solid path { stroke: none !important; }
 .topia-line__cut b { color: #1f1636; }
 .topia-line__cut.is-full b { color: #11845a; }
 .shop__cut { margin: 10px 2px 0; font-size: 0.88rem; line-height: 1.45; color: #5b5475; }
+
+/* Creator: skin tone and hair colour swatches */
+.cast__label span { margin-left: 6px; font-weight: 700; color: #7b7596; text-transform: none; letter-spacing: 0; }
+.cast__swatches { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 18px; }
+.cast__swatches button { width: 38px; height: 38px; padding: 0; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 0 0 1px rgb(31 22 54 / 0.15), 0 4px 10px -6px rgb(31 22 54 / 0.5); cursor: pointer; transition: transform .12s; }
+.cast__swatches button:hover { transform: scale(1.08); }
+.cast__swatches button[aria-checked="true"] { box-shadow: 0 0 0 3px #7c3aed, 0 4px 12px -4px rgb(124 58 237 / 0.6); transform: scale(1.08); }
+.cast__soon { margin: 4px 0 0; font-size: 0.85rem; line-height: 1.4; color: #7b7596; }

@@ -4,7 +4,37 @@
 
 export type PlayerBase = "female" | "male";
 
-export type PlayerLook = { base: PlayerBase; build: string; hair: string };
+export type PlayerLook = { base: PlayerBase; build: string; hair: string; skin?: string; hairColor?: string };
+
+/**
+ * Skin tones and hair colours: the drawn layers are recoloured in the browser (src/lib/recolor.ts),
+ * so these need no new art. "as-drawn" keeps the art's own colours.
+ */
+export type Swatch = { id: string; label: string; rgb: [number, number, number] | null; show: string };
+export const SKIN_TONES: Swatch[] = [
+  { id: "as-drawn", label: "Golden", rgb: null, show: "#f09040" },
+  { id: "porcelain", label: "Porcelain", rgb: [244, 214, 192], show: "#f4d6c0" },
+  { id: "fair", label: "Fair", rgb: [236, 196, 166], show: "#ecc4a6" },
+  { id: "warm", label: "Warm", rgb: [222, 166, 120], show: "#dea678" },
+  { id: "tan", label: "Tan", rgb: [198, 134, 90], show: "#c6865a" },
+  { id: "brown", label: "Brown", rgb: [150, 96, 62], show: "#96603e" },
+  { id: "deep", label: "Deep", rgb: [110, 68, 44], show: "#6e442c" },
+  { id: "ebony", label: "Ebony", rgb: [80, 50, 34], show: "#503222" },
+];
+export const HAIR_COLORS: Swatch[] = [
+  { id: "as-drawn", label: "Dark brown", rgb: null, show: "#5a2a1e" },
+  { id: "black", label: "Black", rgb: [28, 20, 18], show: "#1c1412" },
+  { id: "brown", label: "Brown", rgb: [120, 80, 50], show: "#785032" },
+  { id: "auburn", label: "Auburn", rgb: [150, 62, 34], show: "#963e22" },
+  { id: "ginger", label: "Ginger", rgb: [205, 100, 40], show: "#cd6428" },
+  { id: "blonde", label: "Blonde", rgb: [226, 184, 96], show: "#e2b860" },
+  { id: "platinum", label: "Platinum", rgb: [232, 222, 200], show: "#e8dec8" },
+  { id: "grey", label: "Silver", rgb: [170, 170, 176], show: "#aaaab0" },
+  { id: "pink", label: "Pink", rgb: [230, 120, 170], show: "#e678aa" },
+  { id: "blue", label: "Blue", rgb: [90, 140, 230], show: "#5a8ce6" },
+  { id: "mint", label: "Mint", rgb: [60, 200, 150], show: "#3cc896" },
+];
+export const swatch = (list: Swatch[], id?: string) => list.find((s) => s.id === id) ?? list[0];
 
 type Option = { id: string; label: string };
 
