@@ -14,6 +14,9 @@ export type Mentor = {
   tone: "lifeguard" | "boutique" | "fisher" | "blueprint" | "chess" | "neon";
   /** Expression art for each moment (see Mood). Missing art falls back to the face. */
   moods: Record<Mood, string>;
+  /** Moods whose art faces the viewer's right. Beside Sollie (who stands on the left) these are
+   *  mirrored so the mentor faces him (owner, 2026-12-11). */
+  facesRight?: Mood[];
   lines: {
     /** On the world screen. */
     world: string;
@@ -29,6 +32,7 @@ export const MENTORS: Record<string, Mentor> = {
     role: "Artist entrepreneur, Crypto Basics mentor",
     art: "flat.ellie.full",
     face: "flat.ellie.face",
+    facesRight: ["proud"],
     moods: { hello: "flat.ellie.hello", think: "flat.ellie.think", cheer: "flat.ellie.cheer", wrong: "flat.ellie.wrong", proud: "flat.ellie.proud" },
     tone: "boutique",
     lines: {
@@ -42,6 +46,7 @@ export const MENTORS: Record<string, Mentor> = {
     role: "Lifeguard, Wallets and Safety mentor",
     art: "flat.bernie.full",
     face: "flat.bernie.face",
+    facesRight: ["proud"],
     moods: { hello: "flat.bernie.hello", think: "flat.bernie.think", cheer: "flat.bernie.cheer", wrong: "flat.bernie.wrong", proud: "flat.bernie.proud" },
     tone: "lifeguard",
     lines: {
@@ -55,6 +60,7 @@ export const MENTORS: Record<string, Mentor> = {
     role: "Fisherman, Market Fundamentals mentor",
     art: "flat.ali.full",
     face: "flat.ali.face",
+    facesRight: ["proud"],
     moods: { hello: "flat.ali.hello", think: "flat.ali.think", cheer: "flat.ali.cheer", wrong: "flat.ali.wrong", proud: "flat.ali.proud" },
     tone: "fisher",
     lines: {
@@ -68,6 +74,7 @@ export const MENTORS: Record<string, Mentor> = {
     role: "Architect, Reading Charts mentor",
     art: "flat.kim.full",
     face: "flat.kim.face",
+    facesRight: ["proud"],
     moods: { hello: "flat.kim.hello", think: "flat.kim.think", cheer: "flat.kim.cheer", wrong: "flat.kim.wrong", proud: "flat.kim.proud" },
     tone: "blueprint",
     lines: {
@@ -93,6 +100,7 @@ export const MENTORS: Record<string, Mentor> = {
     role: "On-chain explorer, Solana and On-chain mentor",
     art: "flat.ravi.full",
     face: "flat.ravi.face",
+    facesRight: ["proud"],
     moods: { hello: "flat.ravi.hello", think: "flat.ravi.think", cheer: "flat.ravi.cheer", wrong: "flat.ravi.wrong", proud: "flat.ravi.proud" },
     tone: "neon",
     lines: {

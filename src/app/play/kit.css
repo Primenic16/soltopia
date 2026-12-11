@@ -702,8 +702,12 @@ a.sx-act:active { transform: translateY(var(--press)); box-shadow: var(--shadow-
 .play[data-theme="minimal"] .results__stage .tape__burst { display: none; }
 .play[data-theme="minimal"] .results__stage .tape__band { rotate: -3deg; padding: 14px 22px; border-radius: 22px; background: rgba(255, 255, 255, 0.8); color: var(--c-ink); font-family: var(--f-head); font-size: clamp(1.8rem, 8vw, 2.6rem); box-shadow: var(--shadow); }
 .play[data-theme="minimal"] .results__cast { position: relative; z-index: 1; margin-top: 4px; }
-.play[data-theme="minimal"] .results__cast .results__sollie { width: min(230px, 50vw); }
-.play[data-theme="minimal"] .results__mentor { width: min(200px, 42vw); }
+/* Sollie and the mentor at the same height, the mentor turned to face him (owner, 2026-12-11).
+   Both pictures get the same explicit height; widths follow each picture's own shape. */
+.play[data-theme="minimal"] .results__cast { --cast-h: min(250px, 44vw); align-items: end; }
+.play[data-theme="minimal"] .results__cast .results__sollie, .play[data-theme="minimal"] .results__mentor { width: auto; height: auto; }
+.play[data-theme="minimal"] .results__cast .results__sollie .ui-art, .play[data-theme="minimal"] .results__mentor .ui-art { width: auto; height: var(--cast-h); max-width: none; }
+.results__mentor.is-flipped { scale: -1 1; }
 .play[data-theme="minimal"] .results--cleared h1 { margin: -6px 0 0; font-family: var(--f-head); font-weight: var(--fw-head); letter-spacing: var(--ls-head); font-size: var(--fs-2xl); }
 .play[data-theme="minimal"] .results__lines li { border-radius: 18px; background: #fff; box-shadow: var(--shadow-sm); }
 .play[data-theme="minimal"] .results__lines b { color: var(--c-accent-deep); }

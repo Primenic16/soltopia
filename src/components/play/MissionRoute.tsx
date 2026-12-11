@@ -79,7 +79,7 @@ export function MissionRoute({ campaign, mission }: { campaign: CampaignIndex; m
                 <PopIn className="results__sollie">
                   <ArtSlot id="sollie.levelup" alt="Sollie celebrating" />
                 </PopIn>
-                {mentorFor(world.id) && <MoodFace who={mentorFor(world.id)!} mood="proud" className="results__mentor" />}
+                {mentorFor(world.id) && <MoodFace who={mentorFor(world.id)!} mood="proud" className={`results__mentor${mentorFor(world.id)!.facesRight?.includes("proud") ? " is-flipped" : ""}`} />}
               </div>
             </div>
             <p className="territory__eyebrow">{mission.kind === "mastery" ? "Mastery challenge" : world.title}</p>
