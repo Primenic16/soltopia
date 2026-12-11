@@ -54,6 +54,11 @@ export async function getOhlcRows(id: string, days: OhlcDays, vsCurrency = "usd"
   return cgGet<unknown>(`/coins/${encodeURIComponent(id)}/ohlc`, { vs_currency: vsCurrency, days });
 }
 
+/** /coins/{id}/market_chart: with days=1, a price about every 5 minutes. */
+export async function getMarketChart(id: string, days: 1, vsCurrency = "usd"): Promise<{ prices: [number, number][] }> {
+  return cgGet<{ prices: [number, number][] }>(`/coins/${encodeURIComponent(id)}/market_chart`, { vs_currency: vsCurrency, days });
+}
+
 /** Row of /coins/markets, trimmed to the fields we use. */
 export type MarketRow = {
   id: string;
