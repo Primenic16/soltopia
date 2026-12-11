@@ -8,7 +8,7 @@
       "kind": "card",
       "id": "c1",
       "phase": "learn",
-      "title": "What is dollar-cost averaging (DCA)?",
+      "title": "Same amount, regular times: DCA",
       "body": "Yesterday you learned to spread money out. Today you ask Paul which day is the right one to put it in. **Dollar-cost averaging**, or **DCA**, means putting in the **same amount** at regular times, whatever the price. For example, $50 every Monday.",
       "why": "the plan is set once, not redecided every day.",
       "say": "No one knows the perfect day. A steady schedule takes the guessing out.",
@@ -58,7 +58,7 @@
       "kind": "card",
       "id": "c2",
       "phase": "learn",
-      "title": "How many units does a fixed amount buy?",
+      "title": "Low prices buy more units",
       "body": "You try a schedule with pretend money. A fixed amount buys **more units** when the price is low. **Units = amount ÷ price**.\n- $100 at $10 (example) buys 10 units.\n- $100 at $20 buys 5.\nLike mangoes: a cheap week, more mangoes home.",
       "why": "cheap weeks bring home more units.",
       "art": "rs.m5.card2"
@@ -200,7 +200,7 @@
       "kind": "card",
       "id": "recap",
       "phase": "practise",
-      "title": "Recap: what you now know",
+      "title": "Recap: DCA, average price and lump sums",
       "body": "- DCA = the same amount at regular times; a fixed amount buys more units when the price is low.\n- Average price = total spent ÷ total units.\n- A lump sum rides on one day: $100 × (1 + %) shows what it became. No method guarantees a profit.\nNext: Paul shows you how to plan your exit before you even enter."
     },
     {

@@ -8,7 +8,7 @@
       "kind": "card",
       "id": "c1",
       "phase": "learn",
-      "title": "What is a DEX?",
+      "title": "Swapping from your wallet: the DEX",
       "body": "Yesterday you watched Ali borrow. Today: how do people swap coins with no exchange desk? Ravi shows you a **DEX**, a decentralised exchange: you swap one token for another straight from **your own wallet**. No company holds your money, and there's no account to open.",
       "why": "a DEX cuts out the middleman who holds your money.",
       "say": "No exchange desk, no clerk. So who's on the other side of your swap?",
@@ -34,7 +34,7 @@
       "kind": "card",
       "id": "c9",
       "phase": "learn",
-      "title": "How to swap on a DEX",
+      "title": "Connect, check, sign: a DEX swap",
       "body": "Swapping on a DEX takes three steps:\n- **Connect** your wallet.\n- **Check** the swap.\n- **Sign** it.\nSollie compares it to a currency counter: a clerk there, a machine you feed yourself here.",
       "why": "you keep control of your coins the whole time.",
       "art": "so.m3.card9"
@@ -105,7 +105,7 @@
       "kind": "card",
       "id": "c3",
       "phase": "learn",
-      "title": "What is a liquidity provider?",
+      "title": "Kemi fills the pot: liquidity provider",
       "body": "Kemi the baker fills the pot. A **liquidity provider (LP)** adds both of a pool's tokens, like SOL and USDC of equal value. Each swap pays a small **fee** into the pool, often under a percent, split among providers by stake.",
       "why": "pools only exist because providers put money in.",
       "art": "so.m3.card3"
@@ -123,7 +123,7 @@
       "kind": "card",
       "id": "c11",
       "phase": "learn",
-      "title": "What is slippage tolerance?",
+      "title": "A seatbelt for swaps: slippage tolerance",
       "body": "DEXs let you set a **slippage tolerance**: the most slippage you accept. Example: with a 1% tolerance, if the price moves more than 1%, the swap **cancels**. Sollie calls it a seatbelt for your swap.",
       "why": "your slippage setting stops a swap at a much worse price than you saw.",
       "art": "so.m3.card11"
@@ -163,7 +163,7 @@
       "kind": "card",
       "id": "c12",
       "phase": "learn",
-      "title": "When does impermanent loss become real?",
+      "title": "Withdrawing locks in impermanent loss",
       "body": "Kemi earns fees, but Ravi warns her about this catch. Impermanent loss **shrinks** if prices go back. It becomes **real** when the provider withdraws.",
       "why": "earning fees isn't free money: big price moves can cost providers more.",
       "art": "so.m3.card12"
@@ -197,7 +197,7 @@
       "kind": "card",
       "id": "c6",
       "phase": "learn",
-      "title": "What is pool depth?",
+      "title": "A bucket into the sea: pool depth",
       "body": "Why do some swaps slip more? A pool's **depth**, or **liquidity**, is the money sitting in it.\n- Deep: $50 million (example) barely notices a $5,000 swap.\n- Shallow: $50,000 (example) shifts a lot.\nA bucket into the sea versus into a paddling pool.",
       "why": "deeper pools mean less slippage on the same swap.",
       "art": "so.m3.card6"
@@ -215,7 +215,7 @@
       "kind": "card",
       "id": "c7",
       "phase": "learn",
-      "title": "How to measure a busy pool: volume ÷ depth",
+      "title": "Busiest pools: volume ÷ depth",
       "body": "Which pools are busiest? Divide **volume by depth**. Example: $20 million of swaps through a $10 million pool gives **2**: swaps worth twice the pool's money in one day. Sollie whistles: \"That pool never sleeps.\"",
       "why": "volume ÷ depth shows how hard a pool's money is working.",
       "art": "so.m3.card7"
@@ -246,7 +246,7 @@
       "kind": "card",
       "id": "recap",
       "phase": "practise",
-      "title": "Recap: what you now know",
+      "title": "Recap: pools, slippage and impermanent loss",
       "body": "- A DEX swaps from your wallet against a liquidity pool of two tokens (an AMM); the pool's balance sets the price.\n- Liquidity providers earn swap fees but risk impermanent loss compared with just holding.\n- Deeper pools slip less; slippage tolerance caps it; volume ÷ depth shows how busy a pool is.\nNext: Ben finds two coins called USDC in his wallet, and Ravi shows you how to tell the real one."
     },
     {

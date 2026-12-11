@@ -35,7 +35,7 @@
       "kind": "card",
       "id": "s1",
       "phase": "learn",
-      "title": "What is Solana?",
+      "title": "A public blockchain called Solana",
       "body": "Ravi taps a screen. \"You met **Solana** with Ellie. Now let's go deeper.\" Solana is a **public blockchain** that launched in 2020. Anyone can use it, and **validators** around the world run it, so no single company can switch it off.",
       "why": "it's the network this whole world, and Soltopia itself, lives on.",
       "art": "so.m1.card14"
@@ -66,7 +66,7 @@
       "kind": "card",
       "id": "s2",
       "phase": "learn",
-      "title": "Why is Solana fast?",
+      "title": "Solana's built-in clock: Proof of History",
       "body": "Solana adds a new block in **under half a second**. One reason is **Proof of History**: a built-in clock that stamps every transaction with its place in line, so validators agree on the **order** faster. Sollie: \"Like numbered tickets at Kemi's bakery.\"",
       "why": "agreeing on order quickly is what makes confirmations feel instant.",
       "art": "so.m1.card15"
@@ -75,7 +75,7 @@
       "kind": "card",
       "id": "s3",
       "phase": "learn",
-      "title": "What is SOL, and what is a lamport?",
+      "title": "SOL, split into lamports",
       "body": "**SOL** is Solana's own coin. Every transaction pays a tiny **fee** in SOL, usually a fraction of a cent. SOL splits into tiny units called **lamports**:\n- 1 SOL = 1,000,000,000 lamports.\nWallets and explorers often show fees in lamports.",
       "why": "you need a little SOL in your wallet for every action on Solana.",
       "art": "so.m1.card16"
@@ -131,7 +131,7 @@
       "kind": "card",
       "id": "s5",
       "phase": "learn",
-      "title": "What will you explore with Ravi?",
+      "title": "Ravi's plan for the journey",
       "body": "Ravi counts on his fingers. Here, you'll learn:\n- **Staking** and validators.\n- **DeFi**, pools and tokens.\n- Memecoins, NFTs and airdrops.\n- Reading the chain with an **explorer**.\n- AI agents and the wider ecosystem.\n\"First up: staking!\"",
       "why": "a map of the world helps each lesson click into place.",
       "art": "so.m1.card18"
@@ -171,7 +171,7 @@
       "kind": "card",
       "id": "c2",
       "phase": "learn",
-      "title": "What is a validator?",
+      "title": "Meet the validator",
       "body": "A **validator** is a computer that checks transactions and adds new blocks to Solana. Each one has SOL staked with it. More stake means more voting weight and more blocks. This is **proof of stake**: your say depends on how much is staked.",
       "why": "more stake means more say over the chain.",
       "art": "so.m1.card2"
@@ -211,7 +211,7 @@
       "kind": "card",
       "id": "c3",
       "phase": "learn",
-      "title": "What is delegating?",
+      "title": "Staking without a computer: delegating",
       "body": "Do you need your own computer? No. **Delegating** means staking your SOL with a validator you choose, straight from your wallet. Your SOL stays yours; the validator can never spend it. But staked SOL is **locked** until you unstake. Like a fixed-term savings box.",
       "why": "delegating lets anyone help secure Solana without running a computer.",
       "art": "so.m1.card3"
@@ -260,7 +260,7 @@
       "kind": "card",
       "id": "c8",
       "phase": "learn",
-      "title": "What is an epoch?",
+      "title": "Mind the timing: the epoch",
       "body": "Need your SOL back for a trip? Mind the timing. Solana counts time in **epochs**: rounds of about two to three days. Rewards are added once per epoch. When you **unstake**, your SOL usually unlocks when the current epoch ends, not instantly.",
       "why": "plan ahead: staked SOL can't be spent the same day you need it.",
       "art": "so.m1.card8"
@@ -340,7 +340,7 @@
       "kind": "card",
       "id": "c6",
       "phase": "learn",
-      "title": "What is a CoinGecko category?",
+      "title": "CoinGecko's groups of coins: categories",
       "body": "How big is liquid staking? Ravi opens **CoinGecko**, the data site Soltopia uses. It sorts coins into **categories**: groups such as liquid staking, stablecoins, memecoins, or NFTs (one-of-a-kind tokens, like digital collectibles).",
       "why": "comparing category sizes shows where the money in crypto sits.",
       "art": "so.m1.card6"
@@ -349,7 +349,7 @@
       "kind": "card",
       "id": "c13",
       "phase": "learn",
-      "title": "What is a category's market cap?",
+      "title": "Adding up a category: market cap",
       "body": "A category's **market cap** is the market caps of all its coins added up: the group's **total size**. Categories cover **every network**, not just Solana. Like a supermarket totalling its fruit sales.",
       "why": "one number shows how big a whole group of coins is.",
       "art": "so.m1.card13"
@@ -389,7 +389,7 @@
       "kind": "card",
       "id": "recap",
       "phase": "practise",
-      "title": "Recap: what you now know",
+      "title": "Recap: validators, epochs and LSTs",
       "body": "- Solana is a public blockchain; Proof of History helps it order transactions fast, and SOL (1 billion lamports) pays the fees.\n- Validators add blocks (proof of stake); delegated SOL stays yours but is locked, rewards vary minus commission, and unstaking waits for the epoch to end.\n- Liquid staking gives you a usable token (LST) for staked SOL; CoinGecko groups coins into categories with a total market cap.\nNext: Ali needs a loan on a Sunday, and Ravi shows you how DeFi lends with no bank at all."
     },
     {

@@ -8,7 +8,7 @@
       "kind": "card",
       "id": "c1",
       "phase": "learn",
-      "title": "What is volatility?",
+      "title": "Storm or calm: volatility",
       "body": "Yesterday you weighed busy days against quiet ones. Today a storm keeps Ali's boat in. **Volatility** is how much and how fast a price swings. A **volatile** coin (one with high volatility) moves a lot each day; a calm coin moves a little.",
       "why": "volatility puts a word on how jumpy a price is.",
       "say": "Storm's in, so you get my full attention. Some days the sea is calm, some days wild. Prices too.",
@@ -130,7 +130,7 @@
       "kind": "card",
       "id": "c4",
       "phase": "learn",
-      "title": "Is high volatility good or bad?",
+      "title": "Big swings both ways measure risk",
       "body": "'Are the wildest coins the best?' you ask. High volatility means bigger rises and bigger **drops**, in both directions. It measures **risk**, not profit. A coin that swung 10% up yesterday can swing 10% down today.",
       "why": "big swings can hurt as fast as they help.",
       "art": "mf.m5.card4"
@@ -170,7 +170,7 @@
       "kind": "card",
       "id": "c5",
       "phase": "learn",
-      "title": "How to find a typical day: the average",
+      "title": "A typical day: the average",
       "body": "One day can be unusual, so take an **average**:\n- Add up several daily swings.\n- Divide by how many days there are.\nSwings of 2%, 4% and 3% over three days (examples) add up to 9%; 9 ÷ 3 = **3%**, a typical day.",
       "why": "the real-data challenge averages 14 days the same way.",
       "art": "mf.m5.card5"
@@ -204,7 +204,7 @@
       "kind": "card",
       "id": "recap",
       "phase": "practise",
-      "title": "Recap: what you now know",
+      "title": "Recap: swings, averages and volatility",
       "body": "- Volatility = how much and how fast price swings.\n- Daily swing = (high − low) ÷ open × 100; average several days for a typical day.\n- Small coins usually swing more, stablecoins barely move, and big swings cut both ways.\nNext: Ali shows you the same coin up close and from far away."
     },
     {

@@ -49,7 +49,7 @@
       "kind": "card",
       "id": "c2",
       "phase": "learn",
-      "title": "What is KYC?",
+      "title": "Show your ID: KYC",
       "body": "To open an account, the CEX asks for your ID. **KYC**, short for know your customer, is the identity check a regulated exchange runs before you trade: ID photo, sometimes a selfie and proof of address. Many laws require it, against fraud and money laundering.",
       "why": "like a bank asking for your passport: your trades are tied to you.",
       "art": "ws.m7.card7"
@@ -58,7 +58,7 @@
       "kind": "card",
       "id": "c3",
       "phase": "learn",
-      "title": "What is a DEX?",
+      "title": "No account needed: the DEX",
       "body": "Is there a way without an account? A **DEX**, or decentralised exchange, is a set of smart contracts that swaps tokens. You connect your own wallet and approve each swap. No account, no KYC; the keys stay with you. **Uniswap** is a well-known DEX.",
       "why": "a DEX is a token vending machine: you keep custody, but nobody to call.",
       "art": "ws.m7.card2"
@@ -139,7 +139,7 @@
       "kind": "card",
       "id": "c4",
       "phase": "learn",
-      "title": "What does each kind ask you to trust?",
+      "title": "Trust compared: CEX vs DEX",
       "body": "Bernie lays them side by side:\n- CEX: easy, has support, buys with regular money; but you trust it, and it can freeze withdrawals.\n- DEX: you stay in control, but mistakes are yours, and anyone can list a token there, **scams** and **copycats** included.",
       "why": "many fake tokens on DEXs use famous names. Know what you trust.",
       "art": "ws.m7.card3"
@@ -157,7 +157,7 @@
       "kind": "card",
       "id": "c9",
       "phase": "learn",
-      "title": "What does high volume tell you?",
+      "title": "Busy isn't safe: high volume",
       "body": "The busiest exchange has the **highest volume**. But high volume shows **activity**, not quality or safety. Example: a crowded market is busy, not necessarily honest.",
       "why": "you'll spot the busiest exchange by volume in the real-data challenge.",
       "art": "ws.m7.card9"
@@ -181,7 +181,7 @@
       "kind": "card",
       "id": "c6",
       "phase": "learn",
-      "title": "What is liquidity?",
+      "title": "Ali explains liquidity",
       "body": "Ali knows this one. **Liquidity** is how easily you can buy or sell quickly, near the price you see, without moving it.\n- Liquid: many buyers and sellers.\n- Illiquid (thin): a big order pushes the price against you.\nExample: dawn market, fast sales; dusk, slow and cheaper.",
       "why": "high volume usually means better liquidity, not a better coin.",
       "art": "ws.m7.card5"
@@ -221,7 +221,7 @@
       "kind": "card",
       "id": "recap",
       "phase": "practise",
-      "title": "Recap: what you now know",
+      "title": "Recap: CEX, DEX and volume",
       "body": "- CEX = a company that holds your keys; DEX = a blockchain program you swap on from your own wallet.\n- Volume = how much was traded (often in BTC for exchanges): activity, not safety.\n- A lower founding year means a longer track record, but no guarantee.\nNext: Bernie shows you the sharks' favourite tricks: fake sites, fake support and fake tokens."
     },
     {

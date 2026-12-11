@@ -35,7 +35,7 @@
       "kind": "card",
       "id": "c1",
       "phase": "learn",
-      "title": "What are risk and reward?",
+      "title": "Paul weighs risk and reward",
       "body": "Kim taught you to read charts. Paul wants to know what you'd risk on them. Before every move, he weighs two things:\n- Risk: what you could lose.\n- Reward: what you hope to gain.",
       "why": "thinking about the loss first keeps one bad move from ending the game.",
       "art": "rs.m1.card1"
@@ -44,7 +44,7 @@
       "kind": "card",
       "id": "c7",
       "phase": "learn",
-      "title": "What is risk management?",
+      "title": "Planning your loss: risk management",
       "body": "Planning how much you could lose is called **risk management**. You can plan your risk. The **reward** is never known in advance, because it depends on what the price does.",
       "why": "you control the risk; the market decides the reward.",
       "art": "rs.m1.card7"
@@ -84,7 +84,7 @@
       "kind": "card",
       "id": "c8",
       "phase": "learn",
-      "title": "How to judge a big possible gain",
+      "title": "The honest question about a big gain",
       "body": "A **savings account** barely moves, so it can't surprise you either way. When someone shows you a huge possible gain, ask the honest question: how big is the **possible loss**?",
       "why": "the loss question always comes first.",
       "art": "rs.m1.card8"
@@ -124,7 +124,7 @@
       "kind": "card",
       "id": "c4",
       "phase": "learn",
-      "title": "What does break even mean?",
+      "title": "Back to the start: breaking even",
       "body": "**Breaking even** means getting back to exactly where you started: no gain, no loss. Careful: a percent **loss** and the same percent **gain** don't cancel out.",
       "why": "a big loss can take a huge gain just to break even.",
       "art": "rs.m1.card4"
@@ -173,7 +173,7 @@
       "kind": "card",
       "id": "c10",
       "phase": "learn",
-      "title": "What is a typical day's swing?",
+      "title": "Averaging 14 days: a typical swing",
       "body": "Work out the swing for each of the last **14 days** and take the average: that's a **typical day's swing**. One wild day can break a calm stretch, so check the **widest day** too.",
       "why": "the real-data step measures swings exactly this way.",
       "art": "rs.m1.card10"
@@ -229,7 +229,7 @@
       "kind": "card",
       "id": "recap",
       "phase": "practise",
-      "title": "Recap: what you now know",
+      "title": "Recap: risk, reward and the swing",
       "body": "- Risk = what you could lose; reward = what you hope to gain; a ratio like 1:3 is a plan, not a promise.\n- Big possible gains come with big possible losses, and a 50% fall needs a 100% rise to recover.\n- Daily swing = (high − low) ÷ open × 100; average 14 days for a typical day.\nNext: Paul shows you how much of your money one idea should be allowed to put at risk."
     },
     {

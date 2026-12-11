@@ -8,7 +8,7 @@
       "kind": "card",
       "id": "c1",
       "phase": "learn",
-      "title": "What does a wallet do in Solana apps?",
+      "title": "The front door to Solana: your wallet",
       "body": "Yesterday you met AI agents. Now Ravi and Sollie take you to the very top of the lookout: all of Solana spreads out like a map. It starts with a **wallet**, like Phantom or Solflare. Every Solana app, or **dApp** (decentralised app), connects through one.",
       "why": "one wallet is your way into every Solana app.",
       "say": "Welcome to the top! All of Solana, on one map.",
@@ -18,7 +18,7 @@
       "kind": "card",
       "id": "c7",
       "phase": "learn",
-      "title": "How does a wallet protect you in apps?",
+      "title": "A spyhole in the door: approvals",
       "body": "The wallet holds your **keys**. When an app wants to use your tokens, it asks you to **approve**. Like a front door with a spyhole: you see who's knocking before you open.",
       "why": "every approval passes through your wallet, so that's where you stay alert.",
       "art": "so.m10.card7"
@@ -58,7 +58,7 @@
       "kind": "card",
       "id": "c8",
       "phase": "learn",
-      "title": "Where do lending apps fit?",
+      "title": "Next door: lending apps",
       "body": "Next door is the **lending** district. People lend tokens for **interest** or borrow against **collateral**, just like Ali did in the DeFi lesson. Sollie laughs: \"Sunday loans, open all week.\"",
       "why": "lending is DeFi's other big job, next to swapping.",
       "art": "so.m10.card8"
@@ -98,7 +98,7 @@
       "kind": "card",
       "id": "c4",
       "phase": "learn",
-      "title": "What are NFT marketplaces and payment apps?",
+      "title": "Market streets: NFTs and payment apps",
       "body": "Ravi points to the market streets where Ellie's NFT sold. Solana's speed and tiny fees suit many small actions:\n- NFT marketplaces: trading collectibles and tickets.\n- Payment apps: shops accept stablecoins, **final in seconds**, no waiting days.\nEach app is another program you **trust**.",
       "why": "more apps, more to check: is it the real site? Read every approval.",
       "art": "so.m10.card4"
@@ -138,7 +138,7 @@
       "kind": "card",
       "id": "c6",
       "phase": "learn",
-      "title": "How to measure the map with categories",
+      "title": "Sizing each neighbourhood: categories",
       "body": "Which neighbourhood is biggest? CoinGecko's **categories** show each one's size: the total market cap of stablecoins, DeFi, DEXs or memecoins. Some belong to one network, like Solana meme coins, so you can see their **share** of all memecoins.",
       "why": "bigger isn't safer or better: category sizes are a snapshot of today, not a promise.",
       "art": "so.m10.card6"
@@ -169,7 +169,7 @@
       "kind": "card",
       "id": "recap",
       "phase": "practise",
-      "title": "Recap: what you now know",
+      "title": "Recap: wallets, apps and categories",
       "body": "- Wallets like Phantom and Solflare are the front door; every app asks your approval.\n- DEXs and aggregators like Jupiter swap, lending apps lend, and stablecoins act as DeFi's dollars.\n- Category sizes show where value sits today; check every app before connecting.\nSollie looks back with you over the whole island he walked you round: Ellie's coins, Bernie's sharks, Ali's stall, Kim's charts, Paul's rules and Ravi's chain. Next: Ravi sets your final test, the last step of the journey."
     },
     {

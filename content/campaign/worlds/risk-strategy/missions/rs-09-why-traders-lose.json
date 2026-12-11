@@ -8,7 +8,7 @@
       "kind": "card",
       "id": "c1",
       "phase": "learn",
-      "title": "What are trading fees?",
+      "title": "Paid on every trade: trading fees",
       "body": "Yesterday you started a journal; today you spot a fee on every pretend trade. A **trading fee** is what the exchange charges each time you buy or sell. Like a **bus fare**: one ride is cheap, but every day it adds up.",
       "why": "every trade pays it, win or lose.",
       "say": "Small leaks sink big boats. Let's find the leaks.",
@@ -89,7 +89,7 @@
       "kind": "card",
       "id": "c3",
       "phase": "learn",
-      "title": "Why are leverage and emotions a bad mix?",
+      "title": "A bad mix: leverage and emotions",
       "body": "Two things make a bad mix:\n- Leverage: it turns small moves into big losses. At 10x, a 5% move against you is about 50% of your stake (example).\n- Emotions: fear, greed and revenge trading break written rules.\nTogether, a small mistake gets **expensive fast**.",
       "why": "each trap is bad alone; together they're worse.",
       "art": "rs.m9.card3"
@@ -145,7 +145,7 @@
       "kind": "card",
       "id": "c7",
       "phase": "learn",
-      "title": "What is survivorship bias?",
+      "title": "Only hearing the winners: survivorship bias",
       "body": "\"But I see winners online all the time,\" you say. **Survivorship bias** means judging by the winners you hear about and forgetting the many who **lost quietly**. One person posts a huge gain; the hundred who lost post nothing (example).",
       "why": "you only ever see the survivors.",
       "art": "rs.m9.card7"
@@ -194,7 +194,7 @@
       "kind": "card",
       "id": "c6",
       "phase": "learn",
-      "title": "How do small leaks add up?",
+      "title": "A dripping tap: small leaks",
       "body": "Paul points at a dripping tap by the chess tables. Most losses aren't one disaster. They're **leaks**: a fee here, a slipped stop there, a rushed trade after a loss. Each drop looks harmless, but the bucket still empties.",
       "why": "most losses are drips, not one flood.",
       "art": "rs.m9.card6"
@@ -234,7 +234,7 @@
       "kind": "card",
       "id": "recap",
       "phase": "practise",
-      "title": "Recap: what you now know",
+      "title": "Recap: fees, traps and leaks",
       "body": "- Fees add up: count × fee, then ÷ account × 100 for the share.\n- Overtrading, no written rules, leverage and emotions are the common traps.\n- Wilder coins (a bigger daily swing) make every mistake cost more.\nNext: Paul helps you turn everything you've learned into your own written rules."
     },
     {

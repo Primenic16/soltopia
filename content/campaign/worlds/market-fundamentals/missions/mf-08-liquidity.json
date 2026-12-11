@@ -18,7 +18,7 @@
       "kind": "card",
       "id": "c8",
       "phase": "learn",
-      "title": "What is a liquid market?",
+      "title": "Busy dawn: a liquid market",
       "body": "A **liquid market** has lots of buy and sell orders waiting close to the current price, so a trade fills **near the price** you see. At dawn the fish market is busy, so a fair deal is easy to find.",
       "why": "lots of waiting orders mean fair, fast trades.",
       "art": "mf.m8.card8"
@@ -58,7 +58,7 @@
       "kind": "card",
       "id": "c7",
       "phase": "learn",
-      "title": "What are bids, asks and the order book?",
+      "title": "Ali's harbour board: the order book",
       "body": "Ali shows you the harbour board where buyers and sellers pin their offers.\n- Bids: buyers' orders saying what they'll pay.\n- Asks: sellers' orders saying what they want to receive.\n- Order book: all waiting bids and asks together, a **live list** on every exchange.",
       "why": "the order book shows the orders a big trade would have to eat through.",
       "art": "mf.m8.card7"
@@ -97,7 +97,7 @@
       "kind": "card",
       "id": "c3",
       "phase": "learn",
-      "title": "What is the spread?",
+      "title": "Mind the gap: the spread",
       "body": "You spot a gap on the board.\n- Best bid: the highest bid.\n- Best ask: the lowest ask.\nThe **bid-ask spread**, or just the **spread**, is the gap between them. Highest bid 99, lowest ask 101 (example): a spread of 2.",
       "why": "the spread is the gap between the best buyer and the best seller.",
       "art": "mf.m8.card3"
@@ -186,7 +186,7 @@
       "kind": "card",
       "id": "c6",
       "phase": "learn",
-      "title": "What is market depth?",
+      "title": "Deep harbour, shallow lagoon: depth",
       "body": "Ali compares the deep harbour with the shallow lagoon. Big, busy coins like Bitcoin usually have good **market depth**, or deep liquidity: plenty of orders stacked close to the price, so even a big order barely moves it.",
       "why": "depth is how much a market can take before price moves.",
       "art": "mf.m8.card6"
@@ -195,7 +195,7 @@
       "kind": "card",
       "id": "c12",
       "phase": "learn",
-      "title": "How to check liquidity quickly",
+      "title": "Volume and spread: a liquidity check",
       "body": "Small, little-traded coins are often **thin**: another reason small coins jump more. A quick check: a coin's **volume** and its **spread**. Tiny volume or a wide spread means a big order could move the price.",
       "why": "it links size, volume and liquidity into one picture.",
       "art": "mf.m8.card12"
@@ -226,7 +226,7 @@
       "kind": "card",
       "id": "recap",
       "phase": "practise",
-      "title": "Recap: what you now know",
+      "title": "Recap: liquidity, spread and slippage",
       "body": "- Liquidity = how easily you trade without moving the price.\n- Spread = lowest ask − highest bid; thin markets have wide spreads and more slippage.\n- High volume is a good clue to a liquid market.\nNext: Ali takes you up the harbour hill to see the whole market at once."
     },
     {

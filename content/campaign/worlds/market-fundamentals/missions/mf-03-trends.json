@@ -8,7 +8,7 @@
       "kind": "card",
       "id": "m3-c1",
       "phase": "learn",
-      "title": "What is an uptrend?",
+      "title": "A staircase going up: the uptrend",
       "body": "Yesterday you read single candles. Today Ali, still sorting his catch, shows you a month of them. An **uptrend** is a staircase going up. Price makes:\n- Higher highs: each peak tops the last one.\n- Higher lows: each dip stops above the last dip.",
       "why": "naming the trend is the first thing to read on any chart.",
       "say": "A month of candles tells a story. Up, down or sideways? You tell me.",
@@ -178,7 +178,7 @@
       "kind": "card",
       "id": "m3-c3",
       "phase": "learn",
-      "title": "What is a sideways market?",
+      "title": "Going nowhere: the sideways market",
       "body": "'This one goes nowhere,' Sollie jokes. Sometimes price bounces between:\n- A floor: a level it keeps stopping at on the way down.\n- A ceiling: a level it keeps stopping at on the way up.\nThat's a **sideways market**.",
       "why": "floors and ceilings show where price keeps turning.",
       "art": "mf.m3.card3",
@@ -275,7 +275,7 @@
       "kind": "card",
       "id": "m3-c4",
       "phase": "learn",
-      "title": "What is a timeframe?",
+      "title": "Every trend has a timeframe",
       "body": "You spot a two-hour dip inside a rising month. A **timeframe** is how long each candle on a chart covers, like 30 minutes or one day. Every **trend** belongs to a timeframe.",
       "why": "every trend reading needs its timeframe.",
       "art": "mf.m3.card4"
@@ -315,7 +315,7 @@
       "kind": "card",
       "id": "m3-c5",
       "phase": "learn",
-      "title": "What is the game's trend rule?",
+      "title": "First open, last close: the trend rule",
       "body": "Real charts are messy, so Ali gives you Soltopia's simple rule: compare the **first open** with the **last close**.\n- Uptrend: 5% or more higher, line heading up.\n- Downtrend: 5% or more lower, line heading down.\n- Sideways: within 2%.\nAnything between, the game doesn't ask.",
       "why": "it's exactly how the real-data question is scored.",
       "art": "mf.m3.card5"
@@ -395,7 +395,7 @@
       "kind": "card",
       "id": "recap",
       "phase": "practise",
-      "title": "Recap: what you now know",
+      "title": "Recap: up, down and sideways trends",
       "body": "- Uptrend: higher highs and higher lows; downtrend: lower highs and lower lows.\n- Sideways: price stuck between a floor and a ceiling.\n- The game's rule: 5% or more with the line heading that way = trend; within 2% = sideways.\nNext: Ali shows you why a busy harbour tells a different story from a quiet one."
     },
     {

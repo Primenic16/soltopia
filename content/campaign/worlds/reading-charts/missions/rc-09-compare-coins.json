@@ -18,7 +18,7 @@
       "kind": "card",
       "id": "c7",
       "phase": "learn",
-      "title": "Why compare in percent?",
+      "title": "A fair ruler: percent change",
       "body": "Dollar changes hide how big a move really was compared with the price. So to compare coins fairly, compare their **percent change**, not their **dollar change**.",
       "why": "percent puts a cheap coin and an expensive coin on the same scale.",
       "art": "rc.m9.card7"
@@ -120,7 +120,7 @@
       "kind": "card",
       "id": "c4",
       "phase": "learn",
-      "title": "What is a drawdown?",
+      "title": "Falling from a peak: drawdown",
       "body": "\"What about after a big fall?\" you ask. A **drawdown** is a fall from a peak, measured in percent. And down 50% then up 50% **doesn't get you back** where you started.",
       "why": "a drawdown measures how far below the peak you are.",
       "art": "rc.m9.card4"
@@ -160,7 +160,7 @@
       "kind": "card",
       "id": "c5",
       "phase": "learn",
-      "title": "How do you turn a percent change into money?",
+      "title": "From percent back to money",
       "body": "Next, Kim turns percents into money: start × (1 + change). $100 that moved +8% (example) becomes $100 × 1.08 = **$108**. −8% gives $100 × 0.92 = **$92**: a minus means it shrank. Real trades also pay **fees**.",
       "why": "today's real-data check asks what $100 would have become.",
       "art": "rc.m9.card5"
@@ -194,7 +194,7 @@
       "kind": "card",
       "id": "recap",
       "phase": "practise",
-      "title": "Recap: what you now know",
+      "title": "Recap: percent, windows and drawdowns",
       "body": "- Compare coins by percent change, (new − old) ÷ old × 100, over the same window.\n- Start × (1 + change) shows what an amount became; −50% then +50% leaves you below the start.\n- Past moves describe the past: no ranking says what comes next.\nNext: Kim hands you her full checklist for reading any chart."
     },
     {

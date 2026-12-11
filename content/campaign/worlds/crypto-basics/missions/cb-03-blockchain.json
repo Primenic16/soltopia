@@ -8,7 +8,7 @@
       "kind": "card",
       "id": "c1",
       "phase": "learn",
-      "title": "What is a blockchain?",
+      "title": "A record book called the blockchain",
       "body": "Yesterday you learned what crypto is. Today the buyer's payment lands. Where is it written down? Ellie keeps her sales in a notebook; crypto uses a **blockchain**: a **record book** of every payment on a network.",
       "why": "it's the shared record that takes the bank's place.",
       "say": "The payment landed! But who wrote it down, and where? Let's open the record book together.",
@@ -58,7 +58,7 @@
       "kind": "card",
       "id": "c2",
       "phase": "learn",
-      "title": "What is a block?",
+      "title": "A new page: the block",
       "body": "Ellie turns a fresh notebook page. New payments are grouped into a **block**, like a new page. Each block holds a batch of payments plus a **link** to the block before it. Block after block, they form a chain back to the first.",
       "why": "the order shows which payment came first, so no coin is spent twice.",
       "art": "cb.m3.card2"
@@ -132,7 +132,7 @@
       "kind": "card",
       "id": "c5",
       "phase": "learn",
-      "title": "What is a transaction?",
+      "title": "The buyer's payment: a transaction",
       "body": "This is how the buyer's payment reached the book. A **transaction** is any action sent to a blockchain, like a payment. It only counts once it's in a block. That's what an app means when it says **'confirmed'**.",
       "why": "'confirmed' means your transaction is safely in a block.",
       "art": "cb.m3.card6"
@@ -141,7 +141,7 @@
       "kind": "card",
       "id": "c9",
       "phase": "learn",
-      "title": "How does a transaction get confirmed?",
+      "title": "Send, check, block, confirmed",
       "body": "- Send: you send it and it's shared with the network.\n- Check: computers check: did the owner sign it, and are the coins unspent?\n- Block: valid transactions go into the next block.\n- Confirm: once that block is added, every copy updates.",
       "why": "these steps explain why a payment can take a moment.",
       "art": "cb.m3.card9"
@@ -181,7 +181,7 @@
       "kind": "card",
       "id": "c10",
       "phase": "learn",
-      "title": "What is an address?",
+      "title": "Your public crypto address",
       "body": "An **address** is a long code of letters and numbers that can receive crypto, a bit like an account number. Sollie: \"Your address is **public**. Your name isn't, unless you share it.\"",
       "why": "if someone links your name to your address, they see its whole history.",
       "art": "cb.m3.card10"
@@ -206,7 +206,7 @@
       "kind": "card",
       "id": "recap",
       "phase": "practise",
-      "title": "Recap: what you now know",
+      "title": "Recap: blocks, hashes and explorers",
       "body": "- A blockchain is a shared record book that thousands of computers copy.\n- Blocks are linked by fingerprints (hashes), so changing the past breaks the chain.\n- Anyone can read it with a block explorer: addresses show, names don't.\nNext: who's in charge of all those copies? Ellie shows you that nobody is."
     },
     {

@@ -49,7 +49,7 @@
       "kind": "card",
       "id": "c2",
       "phase": "learn",
-      "title": "How do you tell Solana and EVM addresses apart?",
+      "title": "0x or not: Solana vs EVM addresses",
       "body": "Lea has two addresses. Check start and length:\n- EVM: starts with **0x**, then 40 characters (0 to 9 and a to f).\n- Solana: never starts with 0x; 32 to 44 characters, capitals and small letters mixed.\nExample (made up): 0x71C7…976F is EVM; 7xKX…sAsU is Solana.",
       "why": "one look at the start tells you the network family.",
       "art": "ws.real.card1"
@@ -58,7 +58,7 @@
       "kind": "card",
       "id": "c3",
       "phase": "learn",
-      "title": "What is a token address?",
+      "title": "Meet the token address",
       "body": "Her friend also finds a USDC 'token address'. A **token address** is the address of the smart contract that created a token; on Solana it's called the **mint address**. It identifies the token, like a barcode.",
       "why": "a token address tells you which token is real.",
       "art": "ws.real.card7"
@@ -138,7 +138,7 @@
       "kind": "card",
       "id": "c5",
       "phase": "learn",
-      "title": "Which wallets work with EVM networks?",
+      "title": "For 0x addresses: an EVM wallet",
       "body": "Lea's Base address needs an **EVM wallet**:\n- MetaMask: the best-known wallet.\n- Rabby: another wallet made for EVM networks.\nBoth use one 0x address across EVM networks; you switch network in the app. **ethereum.org** has a wallet finder that compares many more.",
       "why": "one EVM wallet can hold coins on Ethereum, Base, Arbitrum and Polygon.",
       "links": [
@@ -163,7 +163,7 @@
       "kind": "card",
       "id": "c6",
       "phase": "learn",
-      "title": "Which companies make hardware wallets?",
+      "title": "Ledger and Trezor: hardware wallets",
       "body": "Bernie keeps his savings offline. **Ledger** and **Trezor** make hardware wallets: small devices that keep your keys offline, for Bitcoin, Ethereum, Solana and more. You approve each transaction on the device's own screen. Buy only from the maker's site, never **second-hand**.",
       "why": "a tampered device could come with keys someone else knows.",
       "links": [
@@ -205,7 +205,7 @@
       "kind": "card",
       "id": "c7",
       "phase": "learn",
-      "title": "How do fake wallet apps trick people?",
+      "title": "Real names, fake wallets",
       "body": "Then you get a link: 'Download Phantom here!' Scammers publish **fake wallets** with real names, in search ads, app stores and **DMs** (direct messages: private chats on social apps). A fake wallet steals your seed phrase the moment you create or restore a wallet.",
       "why": "a fake looks real until your words are gone.",
       "art": "ws.real.card6"
@@ -214,7 +214,7 @@
       "kind": "card",
       "id": "c10",
       "phase": "learn",
-      "title": "How to get a real wallet app",
+      "title": "Download only from the official site",
       "body": "Type the **official site** address yourself, or use a **bookmark**, and download from there. Never use a link someone sent you. Example: 'Phantom' from a DM link is not Phantom.",
       "why": "the right name from the wrong link is still the wrong app.",
       "art": "ws.real.card10"
@@ -245,7 +245,7 @@
       "kind": "card",
       "id": "recap",
       "phase": "practise",
-      "title": "Recap: what you now know",
+      "title": "Recap: addresses, networks and real wallets",
       "body": "- EVM addresses start with 0x (Ethereum, Base, Arbitrum, Polygon); Solana addresses don't.\n- Your wallet address is where you receive; a token's address identifies the token and differs on each network.\n- Get wallets only from the official site, typed yourself or bookmarked.\nNext: you watch Bernie make a real send, and learn the traps on the way."
     },
     {

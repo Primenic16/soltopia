@@ -8,7 +8,7 @@
       "kind": "card",
       "id": "c1",
       "phase": "learn",
-      "title": "What is a moving average?",
+      "title": "One calm line: the moving average",
       "body": "Yesterday you read trends from swings. Today the zigzags make you dizzy, so Kim draws one calm line. A **moving average** is the average of the most recent closing prices: add the closes up, then divide by how many.",
       "why": "an average turns many closes into one number.",
       "say": "Too many zigzags? One calm line helps you see the shape.",
@@ -27,7 +27,7 @@
       "kind": "card",
       "id": "c2",
       "phase": "learn",
-      "title": "What is noise, and why does an average smooth it?",
+      "title": "Smoothing out the noise",
       "body": "\"Why is your line so calm?\" you ask. **Noise** means the small, random-looking jumps in price from day to day. An average moves more **slowly**: one wild day is only one of seven numbers. **Longer** averages are smoother still.",
       "why": "smoothing helps you see the direction behind the daily noise.",
       "art": "rc.m4.card2"
@@ -52,7 +52,7 @@
       "kind": "card",
       "id": "c3",
       "phase": "learn",
-      "title": "What does price above or below its average mean?",
+      "title": "Price above or below the average",
       "body": "Next, Kim checks price against its average, like a wall against her plumb line.\n- Above a rising average: often goes with an **uptrend**.\n- Below a falling average: often a **downtrend**.\n- Crossing back and forth over a flat one: no clear trend.",
       "why": "rules of thumb that describe the chart, not promises about tomorrow.",
       "art": "rc.m4.card3",
@@ -219,7 +219,7 @@
       "kind": "card",
       "id": "c7",
       "phase": "learn",
-      "title": "What are a golden cross and a death cross?",
+      "title": "Golden cross vs death cross",
       "body": "Where Kim's two lines meet, you hear some scary names. A **crossover** is when two lines on a chart swap places.\n- Golden cross: a short average, often the 50-day, crosses above a long one, often the 200-day.\n- Death cross: it crosses below.",
       "why": "two lines swapping places has a name, nothing more.",
       "art": "rc.m4.card7"
@@ -258,7 +258,7 @@
       "kind": "card",
       "id": "recap",
       "phase": "practise",
-      "title": "Recap: what you now know",
+      "title": "Recap: averages, lag and crosses",
       "body": "- A moving average = the sum of recent closes ÷ how many; a 7-day one uses the last 7.\n- It smooths the noise (longer ones more) and rises when new closes beat the ones dropping out.\n- Above a rising average or below a falling one describes the past; averages always lag.\nNext: Kim shows you single bricks: the candle patterns worth knowing."
     },
     {

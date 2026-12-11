@@ -93,7 +93,7 @@
       "kind": "card",
       "id": "c1",
       "phase": "learn",
-      "title": "What is money?",
+      "title": "Anything people agree on: money",
       "body": "Ellie points at one of her paintings. \"Why can a bit of paper buy that?\" **Money** is anything people **agree** to accept as payment. Today it's often just numbers in a banking app.",
       "why": "crypto is new money, and it only works if people agree to use it.",
       "art": "cb.m1.card1"
@@ -124,7 +124,7 @@
       "kind": "card",
       "id": "c8",
       "phase": "learn",
-      "title": "Why does money work?",
+      "title": "Why money works: trust",
       "body": "None of those is magic. A note works because of **trust**: Ellie takes it because she trusts the next person will take it too. Sollie winks: \"Same reason everyone trusts my lessons.\"",
       "why": "money is a shared agreement, not something with magic value.",
       "art": "cb.m1.card8"
@@ -186,7 +186,7 @@
       "kind": "card",
       "id": "c3",
       "phase": "learn",
-      "title": "What are money's three jobs?",
+      "title": "Swap, save, measure: money's three jobs",
       "body": "Ellie taps the price tags on her wall. Money does three **jobs**:\n- Swap: trade it for things you want.\n- Save: keep it for later and it still buys things.\n- Measure: prices show what things are worth, like a $20 tag on a print.",
       "why": "asking if crypto is 'real money' means asking how well it does these jobs.",
       "art": "cb.m1.card2"
@@ -251,7 +251,7 @@
       "kind": "card",
       "id": "c5",
       "phase": "learn",
-      "title": "What is a central bank?",
+      "title": "Meet the central bank",
       "body": "So who makes the notes in Ellie's till? A **central bank** is the official bank that creates a country's money and decides how much of it exists. Examples: the US Federal Reserve for dollars, the European Central Bank for euros.",
       "why": "today, a few big institutions decide how much money exists.",
       "art": "cb.m1.card3"
@@ -286,7 +286,7 @@
       "kind": "card",
       "id": "c6",
       "phase": "learn",
-      "title": "What happens when you pay by card?",
+      "title": "Paying by card moves a record",
       "body": "You tap your card to buy a postcard from Ellie. No coins move. Example: it costs $5, so your bank lowers your balance from $50 to $45, and Ellie's bank raises hers by $5. Your money is really a **record** in bank computers.",
       "why": "most money is already digital. The question is who keeps the record.",
       "art": "cb.m1.card7"
@@ -295,7 +295,7 @@
       "kind": "card",
       "id": "c7",
       "phase": "learn",
-      "title": "What question does crypto ask?",
+      "title": "The question behind crypto",
       "body": "Ellie has a buyer overseas who loves her paintings. **Crypto** asks: what if people could send money online straight to each other, with **no bank** keeping the record? Instead, thousands of computers keep it together, and anyone can check it.",
       "why": "that one question is what the rest of this world explains.",
       "art": "cb.m1.card4"
@@ -326,7 +326,7 @@
       "kind": "card",
       "id": "recap",
       "phase": "practise",
-      "title": "Recap: what you now know",
+      "title": "Recap: money, banks and records",
       "body": "- Money is a shared agreement that does three jobs: swap, save and measure.\n- Today central banks issue it, and banks keep the records.\n- Crypto asks: could people keep that record together, with no bank?\nNext: Ellie's overseas buyer offers to pay in crypto, and Ellie shows you what that is."
     },
     {

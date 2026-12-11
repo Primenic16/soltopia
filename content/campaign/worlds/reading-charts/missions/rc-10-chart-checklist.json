@@ -58,7 +58,7 @@
       "kind": "card",
       "id": "c4",
       "phase": "learn",
-      "title": "What is confluence?",
+      "title": "Clues that agree: confluence",
       "body": "Last come **indicators and patterns**: moving averages, RSI, Bollinger Bands, MACD and candle shapes. One reading is never enough. **Confluence** means several separate clues agreeing, like an uptrend, a bounce at support and a rising average together (example).",
       "why": "several agreeing clues beat one clue on its own.",
       "art": "rc.m10.card4"
@@ -98,7 +98,7 @@
       "kind": "card",
       "id": "c5",
       "phase": "learn",
-      "title": "How do you sum up a reading?",
+      "title": "Sum it up in one sentence",
       "body": "Kim signs off every inspection with one **plain sentence**, and you copy her: 'Daily chart, downtrend, price near support, volume low, RSI 35' (example). Writing it down stops you seeing only what you **hoped** to see.",
       "why": "a written reading keeps you honest and is easy to compare.",
       "art": "rc.m10.card5"
@@ -147,7 +147,7 @@
       "kind": "card",
       "id": "recap",
       "phase": "practise",
-      "title": "Recap: what you now know",
+      "title": "Recap: the chart-reading checklist",
       "body": "- Trend first, then levels, then volume and timeframe, then indicators and patterns.\n- Several clues that agree beat one; 'mixed' or 'unclear' is an honest reading.\n- Today's real-data check is step one: 5% or more up or down, with the line heading that way, is a trend; within 2% is sideways.\nNext: Kim's final inspection: your Reading Charts mastery check."
     },
     {

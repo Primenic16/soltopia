@@ -8,7 +8,7 @@
       "kind": "card",
       "id": "c1",
       "phase": "learn",
-      "title": "What is Solana?",
+      "title": "Soltopia's home chain: Solana",
       "body": "Yesterday you saw Ethereum's fees can climb. Today Ellie wants to sell cheap postcards online, so she shows you **Solana**, Soltopia's home. It launched in 2020 and adds a new block in **under half a second**. Bitcoin adds one about every 10 minutes.",
       "why": "fast confirmations make crypto feel like a normal app: tap, and it's done.",
       "say": "My postcards cost a dollar, so the fee can't cost more! That's why I love Solana.",
@@ -68,7 +68,7 @@
       "kind": "card",
       "id": "c7",
       "phase": "learn",
-      "title": "How is a network's speed measured?",
+      "title": "Speed in transactions per second",
       "body": "Solana was built to handle **thousands of transactions a second**. Speed is often measured in **transactions per second**: how many actions a network can handle each second. Sollie: \"Faster than a dodo can blink.\"",
       "why": "more per second means less waiting when the network is busy.",
       "art": "cb.m7.card7"
@@ -77,7 +77,7 @@
       "kind": "card",
       "id": "c2",
       "phase": "learn",
-      "title": "How much does a Solana transaction cost?",
+      "title": "Ellie's postcards and tiny fees",
       "body": "Good news for Ellie's postcards. A normal Solana transaction usually costs a **tiny fraction of a cent**. On busy days, a simple Ethereum action can cost dollars. Fees that small let you send small amounts or play a game without the fee **eating the value**.",
       "why": "when fees are tiny, small payments become practical.",
       "art": "cb.m7.card2"
@@ -102,7 +102,7 @@
       "kind": "card",
       "id": "c3",
       "phase": "learn",
-      "title": "What is SOL, and what is staking?",
+      "title": "SOL's two jobs: fees and staking",
       "body": "Solana's own coin is **SOL**. It has two jobs:\n- Fees: every transaction pays its small fee in SOL.\n- Staking: validators lock up SOL as a deposit that shows they'll play fair, and earn rewards. Holders can **stake** their SOL with a validator too.",
       "why": "SOL pays for the network and helps keep it secure.",
       "art": "cb.m7.card3"
@@ -111,7 +111,7 @@
       "kind": "card",
       "id": "c4",
       "phase": "learn",
-      "title": "What runs on Solana, and what is a testnet?",
+      "title": "Solana programs and the practice testnet",
       "body": "Like Ethereum, Solana runs smart contracts, called **programs** there: exchanges, games, payment apps, NFT collections (one-of-a-kind digital items). Soltopia records your achievements on Solana's **testnet**: a free practice copy of the network with play money, so nothing real is spent.",
       "why": "speed plus tiny fees suit apps with lots of small actions.",
       "art": "cb.m7.card4"
@@ -151,7 +151,7 @@
       "kind": "card",
       "id": "c8",
       "phase": "learn",
-      "title": "How to find the biggest move",
+      "title": "Size, not sign: the biggest move",
       "body": "To find the biggest move, compare the **size** and **ignore the plus or minus**. Example: −8% is a bigger move than +3%. Sollie: \"A drop is a move too. Size is what counts.\"",
       "why": "the real-data challenge shows today's real numbers; read them this way.",
       "art": "cb.m7.card8"
@@ -213,7 +213,7 @@
       "kind": "card",
       "id": "recap",
       "phase": "practise",
-      "title": "Recap: what you now know",
+      "title": "Recap: Solana, SOL and volume",
       "body": "- Solana (2020) is built for speed, with tiny fees.\n- SOL pays the fees and is staked to help secure the network.\n- A 24h change shows a day's move (compare size, ignore the sign); volume is how much money was traded.\nNext: Ellie's buyer asks to pay in digital dollars, and you learn coins from tokens."
     },
     {

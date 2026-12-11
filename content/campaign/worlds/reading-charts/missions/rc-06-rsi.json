@@ -8,7 +8,7 @@
       "kind": "card",
       "id": "c1",
       "phase": "learn",
-      "title": "What is RSI?",
+      "title": "How hard price pushed: RSI",
       "body": "Yesterday you read single candles. Today Kim holds up a gauge: \"How hard has price been pushing?\" **RSI**, the Relative Strength Index, compares the size of recent **gains** with recent **losses**. The result is a score from 0 to 100.",
       "why": "RSI turns a stretch of chart into one number about recent momentum.",
       "say": "This gauge shows how hard price has been pushing. It shows the past, not the future.",
@@ -52,7 +52,7 @@
       "kind": "card",
       "id": "c2",
       "phase": "learn",
-      "title": "What do overbought and oversold mean?",
+      "title": "Overbought vs oversold",
       "body": "Kim shows you the marks on her gauge.\n- Above 70: often called **overbought**; recent gains were much bigger than losses.\n- Below 30: **oversold**; recent losses were much bigger.\n- Around 50: about even.\nThey're labels for the past, not instructions.",
       "why": "the words sound like advice, but they only describe the past.",
       "art": "rc.m6.card2"
@@ -101,7 +101,7 @@
       "kind": "card",
       "id": "c5",
       "phase": "learn",
-      "title": "How do you estimate RSI?",
+      "title": "By eye: a rough RSI",
       "body": "\"Can I guess RSI by eye?\" you ask. Roughly, yes. Picture 14 days (example):\n- 12 up days, 2 small down days: RSI reads **high**, over 70.\n- Seven up, seven down, of similar size: around **50**.\n- Mostly big down days: **low**, under 30.",
       "why": "a rough estimate is enough to read RSI sensibly.",
       "art": "rc.m6.card5"
@@ -150,7 +150,7 @@
       "kind": "card",
       "id": "c6",
       "phase": "learn",
-      "title": "How are RSI and the trend linked?",
+      "title": "RSI follows the trend",
       "body": "You notice RSI looks a lot like Mission 3's trends. You're right: they're **linked**.\n- Steady uptrend: piles up gains, so RSI tends to read high.\n- Steady downtrend: piles up losses, so it reads low.\n- Sideways: balanced, near 50.",
       "why": "today's real-data check reviews Mission 3's trend rule.",
       "art": "rc.m6.card6"
@@ -181,7 +181,7 @@
       "kind": "card",
       "id": "recap",
       "phase": "practise",
-      "title": "Recap: what you now know",
+      "title": "Recap: RSI, overbought and oversold",
       "body": "- RSI scores recent gains against losses from 0 to 100, usually over 14 periods.\n- Above 70 'overbought', below 30 'oversold': labels for the past, and they can last in strong trends.\n- Today's real-data check reviews the trend rule: 5% or more up or down, with the line heading that way, is a trend; within 2% is sideways.\nNext: Kim shows you bands around an average that measure how wildly price swings."
     },
     {

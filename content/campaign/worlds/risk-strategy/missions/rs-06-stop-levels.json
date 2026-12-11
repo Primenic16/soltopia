@@ -18,7 +18,7 @@
       "kind": "card",
       "id": "c8",
       "phase": "learn",
-      "title": "Why write the exit down?",
+      "title": "Retreat before attack: a written exit",
       "body": "Paul plans his **retreat** before he attacks, not in the middle of a panic. Writing the exit down **while calm** means a scary moment later doesn't get to decide for you.",
       "why": "calm choices made early beat panicked ones made late.",
       "art": "rs.m6.card8"
@@ -89,7 +89,7 @@
       "kind": "card",
       "id": "c7",
       "phase": "learn",
-      "title": "What is a stop-loss order?",
+      "title": "An automatic exit: the stop-loss order",
       "body": "Sollie warns you prices can drop while you sleep. Many exchanges offer a **stop-loss order**: it sells for you **automatically** once the price falls to your stop. When hit, it usually sells at the best price available then, maybe a little lower.",
       "why": "the exit is decided in advance, even while you're asleep.",
       "art": "rs.m6.card7"
@@ -154,7 +154,7 @@
       "kind": "card",
       "id": "c4",
       "phase": "learn",
-      "title": "Why can a stop slip?",
+      "title": "A worse price than planned: slippage",
       "body": "You ask if a stop always sells at exactly your price. **Slippage** is getting a worse price than you planned. Fast markets can **jump straight past** your stop. Planned stop $45, out at $42 (example): $3 of slippage per unit.",
       "why": "the written price isn't always the price you get.",
       "art": "rs.m6.card4"
@@ -194,7 +194,7 @@
       "kind": "card",
       "id": "c5",
       "phase": "learn",
-      "title": "What is market noise?",
+      "title": "Wiggles with no news: market noise",
       "body": "**Market noise** means the ordinary up-and-down wiggles every coin makes, with no real news behind them. A stop closer than a **normal day's swing** tends to get hit by noise, not only by the idea being wrong.",
       "why": "a tight stop gets hit by wiggles, not by being wrong.",
       "art": "rs.m6.card5"
@@ -243,7 +243,7 @@
       "kind": "card",
       "id": "recap",
       "phase": "practise",
-      "title": "Recap: what you now know",
+      "title": "Recap: exits, stops and position sizing",
       "body": "- Decide the exit before you enter; stop-loss % = stop distance ÷ entry × 100.\n- Position sizing: units = risk ÷ stop distance; a stop-loss order can exit for you.\n- Stops can slip, and a stop inside a coin's normal daily swing gets hit by noise.\nNext: Paul shows you the feelings that tempt people to break their plan."
     },
     {

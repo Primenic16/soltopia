@@ -8,7 +8,7 @@
       "kind": "card",
       "id": "c1",
       "phase": "learn",
-      "title": "What is MACD?",
+      "title": "Fast vs slow: MACD",
       "body": "Yesterday's bands sat around one average. Today Kim watches two builders, one quick and one steady. **MACD**, Moving Average Convergence Divergence, compares two **exponential moving averages**:\n- Fast one: usually 12 periods; reacts quicker.\n- Slow one: usually 26; shows the bigger picture.",
       "why": "comparing a fast and a slow average shows whether recent prices are pulling away.",
       "say": "Two builders, one quick, one steady. How far apart are they?",
@@ -89,7 +89,7 @@
       "kind": "card",
       "id": "c2",
       "phase": "learn",
-      "title": "What is the MACD line?",
+      "title": "Measuring the gap: the MACD line",
       "body": "Kim measures the gap between her builders. The **MACD line** is the fast average minus the slow average. Fast 105, slow 100 (examples): MACD is **+5**.\n- Above zero: fast above slow.\n- Below zero: fast under slow.\n- At zero: equal.",
       "why": "above zero, recent prices sit above the longer-term norm.",
       "art": "rc.m8.card2"
@@ -98,7 +98,7 @@
       "kind": "card",
       "id": "c8",
       "phase": "learn",
-      "title": "What do convergence and divergence mean?",
+      "title": "Convergence vs divergence",
       "body": "The lines drift. **Converge** means come together; **diverge** means move apart.\n- Converging: the MACD line heads towards zero.\n- Diverging: it moves away from zero.\nExample: fast 105, slow 100, then 103 and 101: the gap shrank from 5 to 2.",
       "why": "the name MACD simply describes two averages coming together and moving apart.",
       "art": "rc.m8.card8"
@@ -210,7 +210,7 @@
       "kind": "card",
       "id": "c5",
       "phase": "learn",
-      "title": "What is a bullish or bearish crossover?",
+      "title": "Familiar names: the MACD crossover",
       "body": "Where the MACD line meets the signal line, you hear familiar names.\n- Bullish crossover: the MACD line crosses above the signal line.\n- Bearish crossover: it crosses below.\nLike Mission 4's **golden cross**, the names only say two lines **swapped places**.",
       "why": "in trends crossings come late; in sideways charts, constantly.",
       "art": "rc.m8.card5"
@@ -219,7 +219,7 @@
       "kind": "card",
       "id": "c6",
       "phase": "learn",
-      "title": "How does MACD link back to one average?",
+      "title": "Back to one moving average",
       "body": "Kim sends you back to the foundations: MACD rests on Mission 4's idea of price against **one moving average**. Today's real-data check uses it: is the last close **above or below** its 7-day average? Is that average rising or falling?",
       "why": "the moving average is MACD's building block, so master it first.",
       "art": "rc.m8.card6"
@@ -250,7 +250,7 @@
       "kind": "card",
       "id": "recap",
       "phase": "practise",
-      "title": "Recap: what you now know",
+      "title": "Recap: MACD, signal line and lag",
       "body": "- MACD line = fast average (12) minus slow average (26); below zero means fast is under slow.\n- The signal line averages the MACD line; the bars show the gap between them. It lags and flips in sideways markets.\n- Today's real-data check reviews Mission 4: the last close against its 7-day average.\nNext: Kim lines up two coins side by side and shows you how to compare them fairly."
     },
     {

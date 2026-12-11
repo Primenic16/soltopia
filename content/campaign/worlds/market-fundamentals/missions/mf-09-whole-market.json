@@ -8,7 +8,7 @@
       "kind": "card",
       "id": "c1",
       "phase": "learn",
-      "title": "What is total market cap?",
+      "title": "All coins together: total market cap",
       "body": "Yesterday you saw why thin markets jump. Today Ali leaves Sollie minding the stall and walks you up the hill. **Total market cap** adds up the market cap of every coin: the size of the whole crypto market in dollars.",
       "why": "it shows the big picture before you look at one coin.",
       "say": "Come up the hill. From here you can see the whole market.",
@@ -49,7 +49,7 @@
       "kind": "card",
       "id": "c2",
       "phase": "learn",
-      "title": "What is Bitcoin dominance?",
+      "title": "Bitcoin's slice: dominance",
       "body": "From the hill, one stall stands out: Bitcoin's. **Bitcoin dominance** is Bitcoin's share of the total market cap, in %. Market 1,000 billion, Bitcoin 600 billion (examples): 600 ÷ 1,000 × 100 = **60%**. Over 50% means Bitcoin outweighs all other coins together.",
       "why": "dominance shows how much of the market rests on one coin.",
       "art": "mf.m9.card2"
@@ -89,7 +89,7 @@
       "kind": "card",
       "id": "c3",
       "phase": "learn",
-      "title": "What does rising or falling dominance mean?",
+      "title": "Rising vs falling dominance",
       "body": "Ali checks whether the big stall's share grows or shrinks.\n- Rising dominance: Bitcoin grew faster, or fell less, than the altcoins.\n- Falling dominance: altcoins gained share.\nIt **compares**; it doesn't judge.",
       "why": "it tells you where money moved inside crypto.",
       "art": "mf.m9.card3"
@@ -138,7 +138,7 @@
       "kind": "card",
       "id": "c5",
       "phase": "learn",
-      "title": "How to read the market donut",
+      "title": "One ring, many slices: the donut",
       "body": "Ali draws the market on his slate as a **donut**: one ring cut into slices.\n- Bitcoin's slice: its dominance.\n- Ethereum: often the next one.\n- Thousands of others: share the rest.\nAll slices = the **total market cap**. Over half the ring = over 50%.",
       "why": "it's how you'll read the real numbers in a moment.",
       "art": "mf.m9.card5"
@@ -178,7 +178,7 @@
       "kind": "card",
       "id": "recap",
       "phase": "practise",
-      "title": "Recap: what you now know",
+      "title": "Recap: total cap and Bitcoin dominance",
       "body": "- Total market cap = every coin's market cap added up.\n- Bitcoin dominance = Bitcoin's share in %; rising means it did better than the rest.\n- Many coins move with the market's 24h change, so check it before judging one coin.\nNext: Ali opens one coin's page, and you read it from top to bottom."
     },
     {

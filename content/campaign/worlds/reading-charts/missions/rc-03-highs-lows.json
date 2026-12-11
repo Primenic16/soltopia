@@ -8,7 +8,7 @@
       "kind": "card",
       "id": "c1",
       "phase": "learn",
-      "title": "What are swing highs and swing lows?",
+      "title": "Spotting swing highs and lows",
       "body": "Yesterday you caught a fakeout. Kim asks: \"Is this chart climbing, falling or going nowhere?\" Price **zigzags**, so first find the swings.\n- Swing high: a peak with lower highs on both sides.\n- Swing low: a dip with higher lows on both sides.",
       "why": "trends are read by comparing these peaks and dips with each other.",
       "say": "Is this tower rising floor by floor, or sinking? Check the swings.",
@@ -99,7 +99,7 @@
       "kind": "card",
       "id": "c8",
       "phase": "learn",
-      "title": "What is a lower low?",
+      "title": "Checking each step: the lower low",
       "body": "\"How do I check one step?\" you ask.\n- Lower low: a low that sits below the low before it.\n- Higher low: a low that sits above it.\nHighs work the same way: a **higher high** tops the high before it.",
       "why": "each step compares one low or high with the one before.",
       "art": "rc.m3.card8"
@@ -139,7 +139,7 @@
       "kind": "card",
       "id": "c3",
       "phase": "learn",
-      "title": "What is a trend reversal?",
+      "title": "When dips stop climbing: trend reversal",
       "body": "Then the dips on your chart stop climbing. A **trend reversal** is when a trend changes direction. In an uptrend, watch the dips: the first **lower low**, a dip below the dip before it, shows the up structure has broken.",
       "why": "the first lower low is where an uptrend's structure breaks.",
       "art": "rc.m3.card3"
@@ -188,7 +188,7 @@
       "kind": "card",
       "id": "c12",
       "phase": "learn",
-      "title": "What is the honest reading?",
+      "title": "The honest reading: unclear",
       "body": "When peaks and dips point different ways, the honest reading is **'unclear'**. Saying 'I can't tell' is a **valid** chart reading, not a failure. Kim says it about her own sketches all the time.",
       "why": "forcing a trend onto a messy chart is how readers fool themselves.",
       "art": "rc.m3.card12"
@@ -250,7 +250,7 @@
       "kind": "card",
       "id": "c6",
       "phase": "learn",
-      "title": "How do you work out the change from start to end?",
+      "title": "Measuring the start-to-end change",
       "body": "Kim's quick check is like measuring from the first brick to the last: compare the chart's **first open** with its **last close**.\nChange in percent = (last − first) ÷ first × 100.",
       "why": "one number sums up the whole chart's move.",
       "art": "rc.m3.card6"
@@ -340,7 +340,7 @@
       "kind": "card",
       "id": "recap",
       "phase": "practise",
-      "title": "Recap: what you now know",
+      "title": "Recap: swings, structure and trend",
       "body": "- Higher highs and higher lows = uptrend; lower highs and lower lows = downtrend; mixed swings = unclear.\n- The first lower low shows a change in the past, not a forecast.\n- The real-data check: 5% or more up or down, with the line heading that way, is a trend; within 2% is sideways.\nNext: Kim draws you one calm line through the zigzags: the moving average."
     },
     {

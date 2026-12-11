@@ -8,7 +8,7 @@
       "kind": "card",
       "id": "c1",
       "phase": "learn",
-      "title": "What does the top of a coin page show?",
+      "title": "First stop: price and 24h change",
       "body": "Yesterday you saw the whole market. Today Ali wipes his hands and opens one coin's page with you. It starts with the price and the **24h change**: now versus this time yesterday, in %. +5% means 5% higher than 24 hours ago.",
       "why": "it's the first line you read, so read it right.",
       "say": "Here's one coin page. You read it top to bottom, like a fish label.",
@@ -52,7 +52,7 @@
       "kind": "card",
       "id": "c3",
       "phase": "learn",
-      "title": "What is max supply?",
+      "title": "A fixed limit: max supply",
       "body": "Fresh fish arrive every morning; do new coins? Two numbers tell you.\n- Circulating supply: the coins out right now.\n- Max supply: the hard cap, a **fixed limit** on how many coins can ever exist. Bitcoin's is **21 million**.",
       "why": "supply tells you whether more coins can keep arriving.",
       "art": "mf.m10.card3"
@@ -92,7 +92,7 @@
       "kind": "card",
       "id": "c8",
       "phase": "learn",
-      "title": "What is fully diluted valuation (FDV)?",
+      "title": "If every coin were out: FDV",
       "body": "Ali points to a bigger number beside the market cap: the **fully diluted valuation**, or FDV. It's price × **max supply**: what the market cap would be if every coin that can ever exist were already out, at today's price.",
       "why": "FDV shows the size if every possible coin existed.",
       "art": "mf.m10.card8"
@@ -188,7 +188,7 @@
       "kind": "card",
       "id": "c9",
       "phase": "learn",
-      "title": "What is UTC?",
+      "title": "The world's standard clock: UTC",
       "body": "Ali sets off fishing at 4 a.m., so you wonder when a chart's day begins. **UTC**, Coordinated Universal Time, is the world's standard clock. It matches the time in London in winter.",
       "why": "one clock for the whole world keeps every chart in step.",
       "art": "mf.m10.card9"
@@ -277,7 +277,7 @@
       "kind": "card",
       "id": "c7",
       "phase": "learn",
-      "title": "How to read a coin page all together",
+      "title": "The full check-up: a coin page",
       "body": "A coin page is a **check-up**:\n- Price and 24h change: today.\n- Market cap and volume: how big, how busy.\n- Supply: how many coins, and if more can come.\n- Chart range: where price sits.\nNone of it is **advice** or a forecast.",
       "why": "putting the pieces together turns numbers into understanding.",
       "art": "mf.m10.card7"
@@ -308,7 +308,7 @@
       "kind": "card",
       "id": "recap",
       "phase": "practise",
-      "title": "Recap: what you now know",
+      "title": "Recap: reading a coin page",
       "body": "- Price + 24h change: what happened since yesterday, not a forecast.\n- Market cap = size, 24h volume = busyness; max supply is a fixed limit, or none.\n- The chart range: recent high (resistance), recent low (support), and where price sits.\nNext: Ali sells his old fishing net, and you work out profit and loss."
     },
     {

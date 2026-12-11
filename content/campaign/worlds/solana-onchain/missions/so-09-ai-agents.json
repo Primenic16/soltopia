@@ -8,7 +8,7 @@
       "kind": "card",
       "id": "c1",
       "phase": "learn",
-      "title": "What is an AI agent?",
+      "title": "Ellie's robot helper: the AI agent",
       "body": "After reading the chain, Ellie wonders: could a robot watch prices while she paints? An **AI agent** is a program using an AI model, like a chatbot's, to **act on its own**: it reads, decides, and uses tools, like messaging or swapping.",
       "why": "agents don't just answer; they act.",
       "say": "A robot helper is handy, but keep it on a short leash.",
@@ -49,7 +49,7 @@
       "kind": "card",
       "id": "c2",
       "phase": "learn",
-      "title": "What is an API?",
+      "title": "A doorway for data: the API",
       "body": "How does it know prices? An agent asks a data service through an **API**: a doorway that lets one program request data from another. CoinGecko has one; Soltopia uses it. An agent can't see the market: it's only as good as its **data and instructions**.",
       "why": "old prices or vague orders lead to bad actions.",
       "art": "so.m9.card2"
@@ -58,7 +58,7 @@
       "kind": "card",
       "id": "c3",
       "phase": "learn",
-      "title": "How to set limits for an agent",
+      "title": "Short leash: wallet and spending limits",
       "body": "Ellie sets up her agent. Keep it on a **short leash**:\n- Never give it your seed phrase or full access to your main wallet.\n- Give it a **small, separate wallet** holding only what you could afford to lose.\n- Add **spending limits**.",
       "why": "limits cap the damage if the agent gets it wrong.",
       "art": "so.m9.card3"
@@ -107,7 +107,7 @@
       "kind": "card",
       "id": "c5",
       "phase": "learn",
-      "title": "What is an AI hallucination?",
+      "title": "Confidently wrong: AI hallucination",
       "body": "Can a good agent still slip up? AI models can **hallucinate**: state something false with full confidence. They can misread data, pick a **look-alike token**, or repeat a trade. A signed transaction **can't be undone**, so agents need limits and you check their work.",
       "why": "an agent's mistake costs real money, so plan for it.",
       "art": "so.m9.card5"
@@ -169,7 +169,7 @@
       "kind": "card",
       "id": "recap",
       "phase": "practise",
-      "title": "Recap: what you now know",
+      "title": "Recap: agents, limits and prompt injection",
       "body": "- An AI agent acts within limits, reading data through APIs like CoinGecko's.\n- Never give it a seed phrase: use a small separate wallet with spending limits.\n- Agents can hallucinate or be tricked by prompt injection, and any guaranteed profit is a scam sign.\nNext: Ravi takes you to the very top of the lookout to see the whole Solana map at once."
     },
     {

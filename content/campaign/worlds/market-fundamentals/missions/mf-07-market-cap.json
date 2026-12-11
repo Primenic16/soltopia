@@ -8,7 +8,7 @@
       "kind": "card",
       "id": "c1",
       "phase": "learn",
-      "title": "What is market cap?",
+      "title": "Price times supply: market cap",
       "body": "Yesterday you zoomed in and out. Today you ask Ali which coin is bigger, a cheap one or a pricey one. **Market cap**, short for market capitalisation, is price × **circulating supply** (the coins out right now).",
       "why": "market cap shows how big a coin really is.",
       "say": "One fish or the whole catch? You'll see size is about more than price.",
@@ -58,7 +58,7 @@
       "kind": "card",
       "id": "c3",
       "phase": "learn",
-      "title": "What are large caps and small caps?",
+      "title": "Large caps vs small caps",
       "body": "Ali sorts the harbour boats by size; coins sort the same way.\n- Large caps: the biggest coins by **market cap**, like Bitcoin and Ethereum, worth many billions. Usually busy and heavily traded.\n- Small caps: worth far less, often millions. Trade less, **swing more**.",
       "why": "a coin's size hints at how it tends to behave.",
       "art": "mf.m7.card3"
@@ -107,7 +107,7 @@
       "kind": "card",
       "id": "c5",
       "phase": "learn",
-      "title": "How to rank coins by market cap",
+      "title": "Biggest first: the rank",
       "body": "You rank two coins on Ali's slate. To rank coins by size, sort them by **market cap**, biggest first, never by price. Sites show this as a **rank**: #1 is the biggest.",
       "why": "the live challenge asks you to rank real coins by market cap.",
       "art": "mf.m7.card5"
@@ -147,7 +147,7 @@
       "kind": "card",
       "id": "c6",
       "phase": "learn",
-      "title": "How to price part of a coin",
+      "title": "Half a tuna, part of a coin",
       "body": "Ali sells half a tuna when a customer can't afford a whole one. You can buy **part of a coin** too. 0.01 means one hundredth, so 0.01 of a coin costs its price ÷ 100. 1 coin at $50,000 (example): 0.01 costs **$500**.",
       "why": "the live challenge starts with this quick slice sum.",
       "art": "mf.m7.card6"
@@ -178,7 +178,7 @@
       "kind": "card",
       "id": "recap",
       "phase": "practise",
-      "title": "Recap: what you now know",
+      "title": "Recap: market cap and rank",
       "body": "- Market cap = price × circulating supply: the value of all the coins.\n- Rank coins by market cap, not price; a cheap coin can be huge.\n- Large caps take far more money to move; small caps usually swing more.\nNext: Ali tries to sell fish late at night, and you learn about liquidity."
     },
     {

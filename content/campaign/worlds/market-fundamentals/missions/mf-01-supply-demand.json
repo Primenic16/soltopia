@@ -51,7 +51,7 @@
       "kind": "card",
       "id": "m1-c1",
       "phase": "learn",
-      "title": "What is a price?",
+      "title": "The last deal sets the price",
       "body": "Ali weighs a fish without looking up. 'First lesson.' A **price** is the last deal struck between a buyer and a seller. Nobody sets it from above. If Ali's last customer paid $5 for a fish (example), $5 is the price right now.",
       "why": "every price you see is just the latest deal, not a fixed value.",
       "say": "Lots of fish and few buyers? Prices drop. Let's see why.",
@@ -92,7 +92,7 @@
       "kind": "card",
       "id": "m1-c8",
       "phase": "learn",
-      "title": "What is an order?",
+      "title": "A buyer calls out an order",
       "body": "'I'll pay $5 for a fish!' That's an **order**: an instruction to buy or sell, saying how many coins and at what price.\n- Buy order: 'I'll pay up to $5 for one' (example).\n- Sell order: 'I'll sell one for $5 or more'.",
       "why": "every trade starts as someone's order.",
       "art": "mf.m1.card8"
@@ -132,7 +132,7 @@
       "kind": "card",
       "id": "m1-c2",
       "phase": "learn",
-      "title": "What is demand?",
+      "title": "Long queue, rising demand",
       "body": "**Demand** is how much people want to buy. When more people want to buy than to sell, buyers compete: they offer a little more to get filled, so each deal lands **higher**. Small catch, long queue? The last fish goes to whoever pays most.",
       "why": "more demand than supply is the basic reason a price rises.",
       "art": "mf.m1.card2"
@@ -150,7 +150,7 @@
       "kind": "card",
       "id": "m1-c11",
       "phase": "learn",
-      "title": "What happens when sellers outnumber buyers?",
+      "title": "More sellers, lower price",
       "body": "When more holders want to sell than people want to buy, sellers compete. They accept a little less to get filled, so each deal lands **lower**. Too many fish, too few customers? Ali **cuts his price** before the day ends.",
       "why": "more supply than demand is the basic reason a price drops.",
       "art": "mf.m1.card11"
@@ -206,7 +206,7 @@
       "kind": "card",
       "id": "m1-c12",
       "phase": "learn",
-      "title": "How to read volume behind a move",
+      "title": "Quiet rises can fade: read volume",
       "body": "Ali nods at the queue. Read volume next to the move:\n- High volume: a rise had **lots of money** behind it.\n- Very low volume: a rise came from only a little trading, so it can **fade** as fast as it came.",
       "why": "a quiet rise is easier to undo than a busy one.",
       "art": "mf.m1.card12"
@@ -237,7 +237,7 @@
       "kind": "card",
       "id": "m1-c5",
       "phase": "learn",
-      "title": "What is the 24h change?",
+      "title": "Yesterday vs today: the 24h change",
       "body": "Ali chalks yesterday's price next to today's. Coin pages do the same with a **24h change** in percent, like +4% or −6% (examples). It compares the price now with exactly 24 hours ago.\n- Plus: higher than this time yesterday.\n- Minus: lower.",
       "why": "it's the quickest way to see what buyers and sellers did today.",
       "art": "mf.m1.card5"
@@ -286,7 +286,7 @@
       "kind": "card",
       "id": "m1-c14",
       "phase": "learn",
-      "title": "How to put the day together",
+      "title": "Ali sums up the day",
       "body": "Ali sums up the day while he scales a fish:\n- Price up over 24 hours: **buyers** pushed harder than sellers.\n- Price down: **sellers** pushed harder.\n- Volume: adds how busy it was.",
       "why": "the numbers tell you who pushed harder today.",
       "art": "mf.m1.card14"
@@ -326,7 +326,7 @@
       "kind": "card",
       "id": "recap",
       "phase": "practise",
-      "title": "Recap: what you now know",
+      "title": "Recap: price, 24h change and volume",
       "body": "- Price is the last deal; more buyers push it up, more sellers push it down.\n- The 24h change (%) compares now with 24 hours ago; the biggest move ignores the sign.\n- Volume is money traded; quiet moves can fade, and none of it predicts tomorrow.\nNext: Ali shows you his slate of the day's sales, and you learn to read it as a candle."
     },
     {
