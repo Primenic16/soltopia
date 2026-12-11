@@ -9,7 +9,8 @@
       "id": "c1",
       "phase": "learn",
       "title": "Profit in a shop",
-      "body": "A shop buys a dress at $40, sells at $60: $20 profit. Crypto too: sell minus buy.",
+      "body": "A shop buys a dress for $40 and sells it for $60 (examples): $20 profit. Crypto works the same way: profit = sell price − buy price. Ali buys a fishing net for $30 and later sells it for $42 (examples): $12 profit. Every trade's result starts with this one subtraction.",
+      "why": "every gain or loss you'll ever work out begins here.",
       "art": "mf.m11.card1"
     },
     {
@@ -17,7 +18,8 @@
       "id": "c2",
       "phase": "learn",
       "title": "Profit and loss",
-      "body": "Sell below what you paid: a loss. Unsold gains or losses are on paper and can change.",
+      "body": "If you sell for less than you paid, the answer is negative: a loss. Buy at $80, sell at $70 (examples): −$10, a $10 loss. While you still hold a coin, gains or losses are only on paper and change with the price. They become real, or realised, only when you sell.",
+      "why": "paper gains can vanish before you ever sell.",
       "art": "mf.m11.card2"
     },
     {
@@ -25,7 +27,8 @@
       "id": "c3",
       "phase": "learn",
       "title": "Percentage gain",
-      "body": "% gain = profit ÷ buy price × 100. $20 profit on a $40 buy is 50%.",
+      "body": "% gain = profit ÷ buy price × 100. A $20 profit on a $40 buy is 20 ÷ 40 × 100 = 50% (example). Percent lets you compare trades of different sizes: $5 profit on $10 is a better result than $20 profit on $400. The steps: sell minus buy, divide by buy, multiply by 100.",
+      "why": "percent makes small and big trades comparable.",
       "art": "mf.m11.card3"
     },
     {
@@ -33,8 +36,36 @@
       "id": "c4",
       "phase": "learn",
       "title": "Fees eat into profit",
-      "body": "Fees hit every buy and sell. $20 gain, $3 fees: $17. Fees can flip small gains to losses.",
+      "body": "Fees are charged on buys and on sells. A $20 gain with $3 in fees (examples) leaves $17. On small trades, fees can turn a tiny gain into a loss: gain $2, pay $3 in fees, and you're $1 down. Take fees off before calling any trade a win.",
+      "why": "fees are the cost people most often forget.",
       "art": "mf.m11.card4"
+    },
+    {
+      "kind": "card",
+      "id": "c5",
+      "phase": "learn",
+      "title": "Percent change of any price",
+      "body": "The same formula works for any price move: (new − old) ÷ old × 100. From $50 to $55 (example): 5 ÷ 50 × 100 = +10%. If the price drops, new minus old is negative, so the percent is negative: $50 to $45 is −10%. Always divide by the old, starting price.",
+      "why": "it lets you compare moves of coins with very different prices.",
+      "art": "mf.m11.card5"
+    },
+    {
+      "kind": "card",
+      "id": "c6",
+      "phase": "learn",
+      "title": "What $100 becomes",
+      "body": "To see what a move does to money, multiply by (1 + the change). $100 that moves +8% becomes $100 × 1.08 = $108 (example). $100 that moves −8% becomes $100 × 0.92 = $92. Watch the sign: a drop makes the amount smaller, never bigger. Real trades would also pay fees.",
+      "why": "the live challenge asks what $100 would have become.",
+      "art": "mf.m11.card6"
+    },
+    {
+      "kind": "card",
+      "id": "c7",
+      "phase": "learn",
+      "title": "Past results, not a promise",
+      "body": "A coin that gained 10% last week can lose it this week. Working out profit or percent change is maths about what already happened. It says nothing certain about what comes next. Paul studies his past chess games to learn, not because the next game will repeat them.",
+      "why": "honest maths keeps your hopes in check.",
+      "art": "mf.m11.card7"
     },
     {
       "kind": "fill",
@@ -117,12 +148,41 @@
       "explain": "Fees come off the gain: $10 − $4 = $6."
     },
     {
+      "kind": "choice",
+      "id": "q5",
+      "phase": "practise",
+      "prompt": "Lea bought a coin for $200. It's now worth $230, and selling would cost $5 in fees (examples). If she sold now, what profit would she keep?",
+      "choices": [
+        {
+          "id": "25",
+          "label": "$25"
+        },
+        {
+          "id": "30",
+          "label": "$30"
+        },
+        {
+          "id": "35",
+          "label": "$35"
+        }
+      ],
+      "answer": "25",
+      "explain": "$230 − $200 = $30 profit, minus $5 in fees = $25. Until she sells, it's only a paper gain."
+    },
+    {
+      "kind": "card",
+      "id": "recap",
+      "phase": "conquer",
+      "title": "Recap: what you now know",
+      "body": "• Profit = sell − buy; negative means a loss; unsold gains are only on paper.\n• % change = (new − old) ÷ old × 100; $100 × (1 + change) shows what $100 becomes.\n• Fees come off every trade and can flip a small gain into a loss."
+    },
+    {
       "kind": "live",
       "id": "live",
       "phase": "conquer",
       "challenge": "percent-change",
       "title": "Percent Change",
-      "intro": "Real 7-day price changes from CoinGecko: work out the percentage move and what $100 would have become."
+      "intro": "Real 7-day price moves from CoinGecko: work out the percentage change, then what $100 would have become (maths only, not advice)."
     }
   ]
 }

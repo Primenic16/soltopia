@@ -9,7 +9,8 @@
       "id": "c1",
       "phase": "learn",
       "title": "Every trade has two sides",
-      "body": "Risk is what you could lose. Reward is your hoped-for gain. Only risk can be set in advance.",
+      "body": "Risk is what you could lose. Reward is what you hope to gain. Paul the chess master thinks about both before every move: what could go wrong, and what could go right. You can plan how much you're willing to risk. The reward is never known in advance: it depends on what the price does, and nobody can tell you that.",
+      "why": "thinking about the loss first keeps one bad move from ending the game.",
       "art": "rs.m1.card1"
     },
     {
@@ -17,7 +18,8 @@
       "id": "c2",
       "phase": "learn",
       "title": "Bigger reward, bigger risk",
-      "body": "Things that can rise a lot can usually fall a lot too.",
+      "body": "Things that can rise a lot can usually fall a lot too. A coin that jumped 40% in a week (example) can drop just as fast. A savings account barely moves, so it can't surprise you either way. When someone shows you a huge possible gain, the honest question is: how big is the possible loss?",
+      "why": "big upside and big downside usually come as a pair.",
       "art": "rs.m1.card2"
     },
     {
@@ -25,7 +27,8 @@
       "id": "c3",
       "phase": "learn",
       "title": "The risk/reward ratio",
-      "body": "Risking $10 while aiming for $30 is 1:3 risk/reward. It compares plans; it's no promise.",
+      "body": "The risk/reward ratio compares what you plan to risk with what you hope to gain. Risk $10 to aim for $30 (example): $30 is three times $10, so it's 1:3. Risk $20 to aim for $40 (example) is 1:2. The ratio helps you compare plans side by side. It is not a promise: the gain may never come.",
+      "why": "it puts the possible loss on paper right next to the hope.",
       "art": "rs.m1.card3"
     },
     {
@@ -33,8 +36,27 @@
       "id": "c4",
       "phase": "learn",
       "title": "Losses are hard to undo",
-      "body": "$100 falls 50% to $50. Back to $100 needs +100%, not 50%. Big losses are hard to undo.",
+      "body": "Percent losses and gains don't cancel out. $100 falls 50% to $50 (example). A 50% rise only brings it to $75, because 50% of $50 is $25. To get back to $100, the $50 must double: a rise of 100%. The bigger the fall, the bigger the climb needed just to get back to where you started.",
+      "why": "a big loss can take a huge gain just to break even.",
       "art": "rs.m1.card4"
+    },
+    {
+      "kind": "card",
+      "id": "c5",
+      "phase": "learn",
+      "title": "Measuring a day's swing",
+      "body": "One way to see risk is the daily swing: (high − low) ÷ open × 100. Say a coin opens at $100, reaches $106 and dips to $98 that day (example). $106 − $98 = $8, and $8 ÷ $100 × 100 = 8%. Do this for each of the last 14 days and take the average: that's a typical day's swing.",
+      "why": "the real-data step measures swings exactly this way.",
+      "art": "rs.m1.card5"
+    },
+    {
+      "kind": "card",
+      "id": "c6",
+      "phase": "learn",
+      "title": "Wild coins, calm coins",
+      "body": "Compare swings to see which coin is wildest. If Coin A typically swings 2% a day and Coin B swings 6% (examples), Coin B is wilder: bigger rises and bigger drops. One wild day can break a calm stretch, so check the widest day too. Swings show past risk; they say nothing about which way the price goes next.",
+      "why": "a wilder coin can hurt you faster, in both directions.",
+      "art": "rs.m1.card6"
     },
     {
       "kind": "fill",
@@ -118,12 +140,41 @@
       ]
     },
     {
+      "kind": "choice",
+      "id": "q5",
+      "phase": "practise",
+      "prompt": "Ellie sees an advert: \"This coin could triple this month!\" What's the sensible first question?",
+      "choices": [
+        {
+          "id": "loss",
+          "label": "How much could I lose?"
+        },
+        {
+          "id": "fast",
+          "label": "How fast can I get in?"
+        },
+        {
+          "id": "safe",
+          "label": "Doesn't a big gain mean it's safe?"
+        }
+      ],
+      "answer": "loss",
+      "explain": "A big possible gain usually comes with a big possible loss. Ask about the downside first."
+    },
+    {
+      "kind": "card",
+      "id": "recap",
+      "phase": "conquer",
+      "title": "Recap: what you now know",
+      "body": "• Risk = what you could lose; reward = what you hope to gain; a ratio like 1:3 is a plan, not a promise.\n• Big possible gains come with big possible losses, and a 50% fall needs a 100% rise to recover.\n• Daily swing = (high − low) ÷ open × 100; average 14 days for a typical day."
+    },
+    {
       "kind": "live",
       "id": "live",
       "phase": "conquer",
       "challenge": "volatility-check",
       "title": "How big are real swings?",
-      "intro": "Real daily ranges for BTC, ETH and SOL from CoinGecko show how much risk a single day can hold."
+      "intro": "Real daily highs and lows for BTC, ETH and SOL from CoinGecko. Spot the wildest coin and size a typical day's swing and the widest day."
     }
   ]
 }

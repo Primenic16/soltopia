@@ -9,7 +9,8 @@
       "id": "m3-c1",
       "phase": "learn",
       "title": "Uptrend",
-      "body": "Higher highs and higher lows. Each dip stops above the last one.",
+      "body": "An uptrend is a staircase going up. Price makes higher highs (each peak tops the last one) and higher lows (each dip stops above the last dip). It still wobbles, with red candles on the way. What matters is that the peaks and the dips keep stepping higher, like the floors of a building Kim is designing.",
+      "why": "naming the trend is the first thing to read on any chart.",
       "art": "mf.m3.card1",
       "demo": {
         "illustration": true,
@@ -58,7 +59,8 @@
       "id": "m3-c2",
       "phase": "learn",
       "title": "Downtrend",
-      "body": "Lower highs and lower lows. Each bounce stops below the last one.",
+      "body": "A downtrend is the staircase going down. Price makes lower highs (each bounce stops below the last peak) and lower lows (each dip goes deeper than the last). Green candles still appear, but every bounce fades before it reaches the last high. Picture Ali's fish prices sliding all week: small rebounds, yet each new low is lower.",
+      "why": "lower highs and lower lows show sellers have had the upper hand.",
       "art": "mf.m3.card2",
       "demo": {
         "illustration": true,
@@ -77,19 +79,19 @@
           ],
           [
             107,
-            110,
+            111,
             105,
             109
           ],
           [
             109,
             110,
-            100,
-            101
+            101,
+            102
           ],
           [
-            101,
-            105,
+            102,
+            106,
             100,
             104
           ],
@@ -107,7 +109,8 @@
       "id": "m3-c3",
       "phase": "learn",
       "title": "Sideways",
-      "body": "Price bounces between a ceiling and a floor. No trend is also a reading.",
+      "body": "Sometimes price goes nowhere. It bounces between a floor (a level it keeps stopping at on the way down) and a ceiling (a level it keeps stopping at on the way up). Neither buyers nor sellers win for long, like Bernie pacing the same stretch of beach all day. No trend is a real answer too.",
+      "why": "calling sideways stops you seeing trends that aren't there.",
       "art": "mf.m3.card3",
       "demo": {
         "illustration": true,
@@ -156,8 +159,36 @@
       "id": "m3-c4",
       "phase": "learn",
       "title": "Zoom matters",
-      "body": "A coin can trend up on the daily chart, down on the 30-minute. Name your timeframe.",
+      "body": "A trend belongs to a timeframe. A coin can climb on the daily chart yet drop on the 30-minute chart for a couple of hours. A short dip doesn't break a longer trend. So say which chart you mean: 'uptrend on the daily'. The real chart in this mission uses daily candles: one candle per day.",
+      "why": "two people can read the same coin differently if they use different zooms.",
       "art": "mf.m3.card4"
+    },
+    {
+      "kind": "card",
+      "id": "m3-c5",
+      "phase": "learn",
+      "title": "The game's trend rule",
+      "body": "Real charts are messy, so Soltopia uses a simple rule. Compare the first candle's open with the last candle's close. Ended 5% or more higher, with the line heading up: uptrend. Ended 5% or more lower, with the line heading down: downtrend. Ended within 2% of the start: sideways. Anything in between, the game doesn't ask.",
+      "why": "it's exactly how the real-data question is scored.",
+      "art": "mf.m3.card5"
+    },
+    {
+      "kind": "card",
+      "id": "m3-c6",
+      "phase": "learn",
+      "title": "Using the rule",
+      "body": "Start at 100 and each point is 1%. A chart opens at 100 and last closes at 108 (example): 8% higher, line rising, so an uptrend. Opens at 100, closes at 101: only 1% away, so sideways. Opens at 100, closes at 93: 7% lower and heading down, so a downtrend. The highs and lows usually tell the same story.",
+      "why": "practising the maths makes the real chart quick to read.",
+      "art": "mf.m3.card6"
+    },
+    {
+      "kind": "card",
+      "id": "m3-c7",
+      "phase": "learn",
+      "title": "Trends describe the past",
+      "body": "A trend tells you where price has been, not where it must go. Uptrends end, downtrends turn around, and sideways ranges break. Reading a trend is like Paul replaying a finished chess game: great for understanding what happened, but no guarantee of the next move.",
+      "why": "it stops you treating a chart as a promise.",
+      "art": "mf.m3.card7"
     },
     {
       "kind": "match",
@@ -202,19 +233,19 @@
           ],
           [
             107,
-            110,
+            111,
             105,
             109
           ],
           [
             109,
             110,
-            100,
-            101
+            101,
+            102
           ],
           [
-            101,
-            105,
+            102,
+            106,
             100,
             104
           ],
@@ -278,12 +309,41 @@
       "explain": "A short dip on a small timeframe doesn't break a daily trend."
     },
     {
+      "kind": "choice",
+      "id": "m3-q5",
+      "phase": "practise",
+      "prompt": "Kim's 30-day chart opened at 100 and last closed at 101 (example), bouncing between a floor and a ceiling. Her friend calls it an uptrend because the last candle is green. What does the game's rule say?",
+      "choices": [
+        {
+          "id": "sideways",
+          "label": "Sideways: it ended within 2% of the start"
+        },
+        {
+          "id": "up",
+          "label": "Uptrend: the last candle is green"
+        },
+        {
+          "id": "down",
+          "label": "Downtrend"
+        }
+      ],
+      "answer": "sideways",
+      "explain": "From 100 to 101 is only 1%, within 2% of the start: sideways. One green candle doesn't make a trend."
+    },
+    {
+      "kind": "card",
+      "id": "recap",
+      "phase": "conquer",
+      "title": "Recap: what you now know",
+      "body": "• Uptrend: higher highs and higher lows; downtrend: lower highs and lower lows.\n• Sideways: price stuck between a floor and a ceiling.\n• The game's rule: 5% or more with the line heading that way = trend; within 2% = sideways."
+    },
+    {
       "kind": "live",
       "id": "m3-live",
       "phase": "conquer",
       "challenge": "trend-spotter",
       "title": "Trend Spotter",
-      "intro": "A real 30-day chart from CoinGecko, coin name hidden. Call the trend."
+      "intro": "A real chart of about 30 daily candles from CoinGecko, coin name hidden. Call the trend with the game's 5% / 2% rule, then say if it ended higher or lower."
     }
   ]
 }

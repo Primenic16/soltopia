@@ -9,31 +9,53 @@
       "id": "c1",
       "phase": "learn",
       "title": "Myth: guaranteed profit",
-      "body": "Nobody can promise crypto goes up. Anyone guaranteeing profit is wrong or trying to scam you.",
+      "body": "Nobody can promise that a crypto will go up: not a friend, an influencer or an app. Prices depend on millions of buyers and sellers. When someone guarantees profit or 'risk-free' returns, they're either wrong or running a scam.",
+      "why": "a promise of guaranteed profit is one of the clearest red flags for a scam.",
       "art": "cb.m10.card1"
     },
     {
       "kind": "card",
       "id": "c2",
       "phase": "learn",
-      "title": "Myth: it's anonymous",
-      "body": "Public blockchains show every payment. Exchanges know who you are. It's more traceable than cash.",
-      "art": "cb.m10.card2"
+      "title": "Myth: everyone's getting rich",
+      "body": "Stories of overnight crypto millionaires spread fast. You rarely hear from the many people who lost money, because nobody posts about that. The winners you see are the lucky few, not the normal result.",
+      "why": "hype makes big risks feel normal. Learning how it works first keeps you in control.",
+      "art": "cb.m10.card5"
     },
     {
       "kind": "card",
       "id": "c3",
       "phase": "learn",
-      "title": "Myth: it only goes up",
-      "body": "Big coins have lost over half their value many times. Prices swing hard both ways.",
-      "art": "cb.m10.card3"
+      "title": "Myth: it's anonymous",
+      "body": "Public blockchains record every payment forever, and anyone can read them. Addresses don't show names, but exchanges check your ID, and an address can often be linked to a person. Investigators trace crypto crimes this way.",
+      "why": "crypto is often more traceable than cash, so treat your address history as something others could see.",
+      "art": "cb.m10.card2"
     },
     {
       "kind": "card",
       "id": "c4",
       "phase": "learn",
-      "title": "Learn first",
-      "body": "Safest start: learn first, practise with no money, never invest more than you can afford to lose.",
+      "title": "Myth: it only goes up",
+      "body": "Crypto prices swing hard both ways. Bitcoin, the biggest coin, has lost more than half its value several times, including in 2018 and 2022. Smaller coins can fall 90% or more and never come back.",
+      "why": "before putting real money in, you need to be ready for big drops, not just rises.",
+      "art": "cb.m10.card3"
+    },
+    {
+      "kind": "card",
+      "id": "c5",
+      "phase": "learn",
+      "title": "Myth: it's only for criminals",
+      "body": "Crypto has been used for crime, and so has cash. Most activity is ordinary: payments, trading, games, apps and moving stablecoins. And because public blockchains are traceable, many criminals get caught.",
+      "why": "crypto is a tool. Judge each use on its own, and watch out for the scams aimed at newcomers.",
+      "art": "cb.m10.card6"
+    },
+    {
+      "kind": "card",
+      "id": "c6",
+      "phase": "learn",
+      "title": "Learn first, then decide",
+      "body": "The safest start: learn how it works, practise with no real money, like here in Soltopia, and never put in more than you can afford to lose. 'Afford to lose' means money you could lose completely without hurting your rent, food or savings.",
+      "why": "crypto is risky, and good habits matter more than lucky picks.",
       "art": "cb.m10.card4"
     },
     {
@@ -108,6 +130,35 @@
       "answer": [
         "lose"
       ]
+    },
+    {
+      "kind": "choice",
+      "id": "q5",
+      "phase": "practise",
+      "prompt": "A stranger online promises: \"Double your crypto in a week, guaranteed!\" What's the right read?",
+      "choices": [
+        {
+          "id": "flag",
+          "label": "A red flag: nobody can guarantee profit"
+        },
+        {
+          "id": "deal",
+          "label": "A good deal if you're quick"
+        },
+        {
+          "id": "safe",
+          "label": "Safe, if they have lots of followers"
+        }
+      ],
+      "answer": "flag",
+      "explain": "Guaranteed profit is one of the clearest scam signs. Followers can be bought, and real markets promise nothing."
+    },
+    {
+      "kind": "card",
+      "id": "recap",
+      "phase": "practise",
+      "title": "Recap: what you now know",
+      "body": "• Nobody can guarantee profit; a promise like that is a scam red flag.\n• Crypto isn't anonymous, and big coins have halved many times.\n• Learn first, practise without money, and never put in more than you can afford to lose."
     }
   ]
 }

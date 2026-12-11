@@ -118,11 +118,11 @@ export function buildTokenAddress(c: CoinPlatforms, fetchedAt: string): Question
     const [a, b] = evm;
     out.push({
       kind: "fill", id: "addr-different", phase: "conquer",
-      prompt: `${c.name}: ${netName(a)} ${short(c.platforms[a])} · ${netName(b)} ${short(c.platforms[b])}`,
-      text: "Each network has ___ address.",
+      prompt: `${c.name}'s token address: ${netName(a)} ${short(c.platforms[a])} · ${netName(b)} ${short(c.platforms[b])}`,
+      text: "On each network, the token has ___ token address.",
       options: ["its own", "the same"],
       answer: ["its own"],
-      explain: "Different addresses. Copy the one for the network you send on.",
+      explain: "A token's own address (its contract) is different on each network. Your wallet address is a different thing: on EVM networks it stays the same. You always send to a wallet address, never to a token's address.",
       data,
     } satisfies FillStep);
   }
@@ -130,10 +130,10 @@ export function buildTokenAddress(c: CoinPlatforms, fetchedAt: string): Question
   if (sol && isSolanaAddress(sol)) {
     out.push({
       kind: "choice", id: "addr-pick-network", phase: "conquer",
-      prompt: `Send ${c.name} to ${short(sol)}. Which network?`,
+      prompt: `${c.name}'s token address ${short(sol)}. Which network is it on?`,
       choices: rotate([{ id: "solana", label: "Solana" }, { id: "ethereum", label: "Ethereum" }, { id: "base", label: "Base" }], seed(sol) % 3),
       answer: "solana",
-      explain: "No 0x: Solana. The wrong network can lose the funds.",
+      explain: "No 0x: Solana. Token addresses prove which token is real; you still send to a wallet address, on the matching network. The wrong network can lose the funds.",
       data,
     } satisfies ChoiceStep);
   }
@@ -191,8 +191,8 @@ export function buildExchangeCheck(all: ExchangeRow[], fetchedAt: string, day: s
     if (byAge[0].year_established! < byAge[1].year_established! && byAge[1].year_established! < byAge[2].year_established!) {
       out.push({
         kind: "order", id: "ex-oldest", phase: "conquer",
-        prompt: "Oldest exchange first.",
-        items: byAge.map((r) => r.name),
+        prompt: "Oldest exchange first (year founded shown).",
+        items: byAge.map((r) => `${r.name} (founded ${r.year_established})`),
         ends: ["Oldest", "Newest"],
         explain: `${byAge.map((r) => `${r.name} ${r.year_established}`).join(" · ")}. Old or new, it still holds your keys.`,
         data,
@@ -256,9 +256,9 @@ export function buildTickerCheck(query: string, results: SearchCoin[], fetchedAt
     const opts = rotate([top, ...others].map((r) => ({ id: r.id, label: `${r.name} (${r.symbol.toUpperCase()})` })), seed(fetchedAt.slice(0, 10)) % 3);
     out.push({
       kind: "choice", id: "tick-original", phase: "conquer",
-      prompt: "Which one is the real, biggest one?",
+      prompt: "Which one has the biggest market cap (best rank)?",
       choices: opts, answer: top.id,
-      explain: `${top.name} is #${top.market_cap_rank}. Copycats borrow famous names.`,
+      explain: `${top.name} is #${top.market_cap_rank}. Copycats borrow famous names, so check the token address too.`,
       table: tickTable,
       data,
     } satisfies ChoiceStep);
@@ -268,11 +268,11 @@ export function buildTickerCheck(query: string, results: SearchCoin[], fetchedAt
     kind: "match", id: "tick-safe", phase: "conquer",
     prompt: `A DM says "${sym} is pumping!" Match each clue.`,
     pairs: [
-      { left: "Contract address", right: "Proves the token" },
+      { left: "Token (contract or mint) address", right: "Proves the token" },
       { left: "Ticker", right: "Easy to copy" },
       { left: "Unasked DM", right: "Warning sign" },
     ],
-    explain: "Only the contract address proves which token it is.",
+    explain: "Only the token address (contract, or mint on Solana) proves which token it is.",
     data,
   } satisfies MatchStep);
   return out;
@@ -334,7 +334,7 @@ export function buildHypeCheck(all: HypeRow[], categoryName: string, category: s
         prompt: "Tap the biggest 7-day swing, up or down.",
         bars: moved.map((r) => ({ label: r.name, value: r.price_change_percentage_7d_in_currency!, display: fmtPct(r.price_change_percentage_7d_in_currency!) })),
         answer: moved.indexOf(byMove[0]),
-        explain: `Swings like this are normal for ${categoryName} coins.`,
+        explain: `Past swings like this have been common for ${categoryName} coins. Past data, not a promise.`,
         data,
       } satisfies BarPickStep);
     }

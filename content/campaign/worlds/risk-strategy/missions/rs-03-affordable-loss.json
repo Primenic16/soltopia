@@ -9,7 +9,8 @@
       "id": "c1",
       "phase": "learn",
       "title": "Money you could lose",
-      "body": "Only risk money you could lose completely without harm. Rent, food, bills and emergency savings stay out.",
+      "body": "Only money you could lose completely without harm belongs at risk. Rent, food, bills and emergency savings stay out. Bernie the lifeguard never swims further out than he can swim back. A simple test: if this money went to zero tomorrow, would your daily life change? If yes, it isn't money to risk.",
+      "why": "losing spare money hurts; losing rent money harms.",
       "art": "rs.m3.card1"
     },
     {
@@ -17,15 +18,17 @@
       "id": "c2",
       "phase": "learn",
       "title": "Never borrow to invest",
-      "body": "Borrowed money must be repaid even if your buy hits zero. You can owe more than you had.",
+      "body": "Borrowed money must be repaid, even if what you bought falls to zero. Borrow $500 (example), buy a coin, and it collapses: the coin is worth nothing, but the $500 debt is still there, often with interest on top. That's how people end up owing more than they ever had.",
+      "why": "a loan doesn't shrink when the price does.",
       "art": "rs.m3.card2"
     },
     {
       "kind": "card",
       "id": "c3",
       "phase": "learn",
-      "title": "Leverage multiplies both ways",
-      "body": "Leverage adds borrowed money to yours. At 10x, a 10% move moves your money 100%, up or down.",
+      "title": "The leverage rule",
+      "body": "Leverage adds borrowed money to yours so your position is bigger. The rule: your gain or loss ≈ leverage × the price move. At 10x, a 5% move moves your own money about 50% (example). At 5x, a 10% move is about 50%. At 2x, a 10% move is about 20%. It works the same way up and down.",
+      "why": "leverage multiplies every move, including the ones against you.",
       "art": "rs.m3.card3"
     },
     {
@@ -33,8 +36,27 @@
       "id": "c4",
       "phase": "learn",
       "title": "Wiped out fast",
-      "body": "A small move against leveraged money can wipe out your stake. At 10x, a 10% fall can.",
+      "body": "A small move against leveraged money can wipe out your whole stake. At 10x, a 10% fall is 10 × 10% = 100%: everything you put in is gone (example). Platforms usually close a leveraged position automatically when your money is nearly used up, so you can lose it all even if the price bounces back later.",
+      "why": "with leverage, a normal-sized move can end the trade for good.",
       "art": "rs.m3.card4"
+    },
+    {
+      "kind": "card",
+      "id": "c5",
+      "phase": "learn",
+      "title": "From % to dollars",
+      "body": "To get dollars, apply your % move to your own stake. $300 at 4x, price falls 5% (example): 4 × 5% = 20%, and 20% of $300 = $60 lost. $50 at 10x, price rises 3% (example): 10 × 3% = 30%, so about $15 gained. The price moved only a little; your money moved a lot.",
+      "why": "the % tells you how hard it hits; your stake tells you how much.",
+      "art": "rs.m3.card5"
+    },
+    {
+      "kind": "card",
+      "id": "c6",
+      "phase": "learn",
+      "title": "No leverage: one to one",
+      "body": "Without leverage, your money moves exactly as much as the price. A coin falls 8% in a week (example): $100 becomes $100 × (1 − 8%) = $92. With 5x leverage, the same week would be about 5 × 8% = 40% down: $100 becomes about $60. Crypto weeks can move far more than 8%.",
+      "why": "the real-data step shows plain weeks; multiply in your head to see leverage.",
+      "art": "rs.m3.card6"
     },
     {
       "kind": "choice",
@@ -118,12 +140,41 @@
       ]
     },
     {
+      "kind": "choice",
+      "id": "q5",
+      "phase": "practise",
+      "prompt": "Paul's friend says: \"Use 20x leverage. A 3% rise gives you 60%!\" What has he left out?",
+      "choices": [
+        {
+          "id": "down",
+          "label": "A 3% fall loses about 60% too"
+        },
+        {
+          "id": "up",
+          "label": "Leverage only works upward"
+        },
+        {
+          "id": "free",
+          "label": "Borrowed money never needs repaying"
+        }
+      ],
+      "answer": "down",
+      "explain": "Leverage multiplies moves both ways: 20 × 3% ≈ 60%, up or down."
+    },
+    {
+      "kind": "card",
+      "id": "recap",
+      "phase": "conquer",
+      "title": "Recap: what you now know",
+      "body": "• Only risk money you could lose completely; borrowed money is still owed at zero.\n• Leverage rule: your gain or loss ≈ leverage × price move (10x and a 5% move ≈ 50%).\n• Apply that % to your own stake to get dollars; at 10x, a 10% fall can wipe it out."
+    },
+    {
       "kind": "live",
       "id": "live",
       "phase": "conquer",
       "challenge": "percent-change",
       "title": "What a week can do",
-      "intro": "Real 7-day changes from CoinGecko show how much money can move in one week, even with no leverage at all."
+      "intro": "Real 7-day changes from CoinGecko, with no leverage. Work out the % move and what $100 became, then picture it multiplied."
     }
   ]
 }

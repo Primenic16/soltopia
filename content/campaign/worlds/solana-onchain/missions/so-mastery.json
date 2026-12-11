@@ -9,7 +9,8 @@
       "id": "c1",
       "phase": "learn",
       "title": "Solana and On-chain: the big check",
-      "body": "Everything from this world: staking, DeFi, pools, tokens, memecoins, NFTs, airdrops, explorers, AI agents, ecosystem.",
+      "body": "Time to show everything from Solana and On-chain: staking and unstaking, DeFi loans and liquidation, pools and slippage, mint addresses, memecoin risks, NFTs, airdrop scams, explorers, AI agent limits and the ecosystem map. No new lessons here, just questions, then real data on meme coins and category sizes.",
+      "why": "pass it to complete World 6.",
       "art": "so.mastery.card1"
     },
     {
@@ -65,7 +66,7 @@
       "phase": "practise",
       "prompt": "Two tokens share a name.",
       "explain": "Names and logos can be copied; mint addresses are unique.",
-      "text": "To find the real one, check the ___ address.",
+      "text": "Two tokens are both called USDC. To find the real one, check the ___ address.",
       "options": [
         "mint",
         "logo",
@@ -120,12 +121,100 @@
       "explain": "Limits keep risk small, and nobody can promise profit."
     },
     {
+      "kind": "choice",
+      "id": "mq6",
+      "phase": "practise",
+      "prompt": "Kim's loan collateral falls too far in price. What does the lending app do?",
+      "choices": [
+        {
+          "id": "liq",
+          "label": "Sells the collateral to repay the loan"
+        },
+        {
+          "id": "wait",
+          "label": "Waits for the price to recover"
+        },
+        {
+          "id": "bank",
+          "label": "Calls her bank"
+        }
+      ],
+      "answer": "liq",
+      "explain": "That's liquidation: the smart contract sells collateral automatically."
+    },
+    {
+      "kind": "choice",
+      "id": "mq7",
+      "phase": "practise",
+      "prompt": "You buy an NFT of a painting. What do you usually own?",
+      "choices": [
+        {
+          "id": "token",
+          "label": "The token, not the copyright"
+        },
+        {
+          "id": "all",
+          "label": "The painting and all its rights"
+        },
+        {
+          "id": "nothing",
+          "label": "Nothing at all"
+        }
+      ],
+      "answer": "token",
+      "explain": "You own the token; art rights usually stay with the artist."
+    },
+    {
+      "kind": "choice",
+      "id": "mq8",
+      "phase": "practise",
+      "prompt": "What will a block explorer never show?",
+      "choices": [
+        {
+          "id": "seed",
+          "label": "Anyone's seed phrase"
+        },
+        {
+          "id": "fee",
+          "label": "A transaction's fee"
+        },
+        {
+          "id": "holders",
+          "label": "A token's top holders"
+        }
+      ],
+      "answer": "seed",
+      "explain": "Seed phrases and private keys are never on the chain."
+    },
+    {
+      "kind": "choice",
+      "id": "mq9",
+      "phase": "practise",
+      "prompt": "What does a swap aggregator like Jupiter do?",
+      "choices": [
+        {
+          "id": "route",
+          "label": "Searches many pools for a good route"
+        },
+        {
+          "id": "store",
+          "label": "Stores your seed phrase"
+        },
+        {
+          "id": "stake",
+          "label": "Runs a validator for you"
+        }
+      ],
+      "answer": "route",
+      "explain": "Aggregators compare pools and DEXs so your swap finds a good route."
+    },
+    {
       "kind": "live",
       "id": "live1",
       "phase": "conquer",
       "challenge": "hype-check",
       "title": "Hype check",
-      "intro": "Real Solana meme coins from CoinGecko.",
+      "intro": "The biggest Solana meme coins on CoinGecko: how far below their peaks, and how hard they swing.",
       "focus": "solana-meme-coins"
     },
     {
@@ -134,7 +223,7 @@
       "phase": "conquer",
       "challenge": "category-size",
       "title": "Category check",
-      "intro": "Real category sizes from CoinGecko.",
+      "intro": "Real CoinGecko category sizes: DeFi vs stablecoins, and DEXs vs NFTs.",
       "focus": "defi"
     }
   ]

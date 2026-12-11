@@ -9,7 +9,8 @@
       "id": "c1",
       "phase": "learn",
       "title": "Built for speed",
-      "body": "Solana launched in 2020. It's built for thousands of transactions a second, with sub-second blocks.",
+      "body": "Solana launched in 2020. It was built to handle thousands of transactions a second, adding a new block in under half a second. Bitcoin adds one about every 10 minutes. Think express checkout versus the long queue.",
+      "why": "fast confirmations make crypto feel like a normal app: you tap, and it's done.",
       "art": "cb.m7.card1"
     },
     {
@@ -17,24 +18,45 @@
       "id": "c2",
       "phase": "learn",
       "title": "Tiny fees",
-      "body": "A normal transaction costs a tiny fraction of a cent. Small payments and games become practical.",
+      "body": "A normal Solana transaction usually costs a tiny fraction of a cent. On busy days, a simple action on Ethereum can cost dollars. With fees that small, you can send a small amount, play a game or collect an achievement without the fee eating the value.",
+      "why": "when fees are tiny, small payments become practical.",
       "art": "cb.m7.card2"
     },
     {
       "kind": "card",
       "id": "c3",
       "phase": "learn",
-      "title": "SOL",
-      "body": "SOL is Solana's coin. It pays fees. Validators stake (lock up) SOL to help secure the network.",
+      "title": "SOL, Solana's coin",
+      "body": "Solana's own coin is SOL. Every transaction pays its small fee in SOL. SOL is also used for staking: validators lock up SOL as a deposit that shows they'll play fair, and earn rewards for honest work. Holders can stake their SOL with a validator too.",
+      "why": "SOL pays for the network and helps keep it secure.",
       "art": "cb.m7.card3"
     },
     {
       "kind": "card",
       "id": "c4",
       "phase": "learn",
-      "title": "Smart contracts too",
-      "body": "Like Ethereum, Solana runs programs: exchanges, NFTs, games. Soltopia records achievements on its test network.",
+      "title": "Apps on Solana",
+      "body": "Like Ethereum, Solana runs smart contracts, which Solana calls programs. People build exchanges, games, payment apps and NFT collections on it. Soltopia records your achievements on Solana's test network, a free practice copy that uses play money.",
+      "why": "speed plus tiny fees make Solana popular for apps with lots of small actions.",
       "art": "cb.m7.card4"
+    },
+    {
+      "kind": "card",
+      "id": "c5",
+      "phase": "learn",
+      "title": "The 24-hour change",
+      "body": "Prices usually come with a 24-hour change, like +3% or −8% (examples). Plus means higher than 24 hours ago; minus means lower. To find the biggest move, compare the size and ignore the sign: −8% is a bigger move than +3%.",
+      "why": "the real-data challenge shows today's real numbers, and you'll read them this way.",
+      "art": "cb.m7.card5"
+    },
+    {
+      "kind": "card",
+      "id": "c6",
+      "phase": "learn",
+      "title": "Volume: how much was traded",
+      "body": "Volume is the total money traded in a coin over a period, usually 24 hours. If people bought and sold $2 billion of a coin today (example), its 24-hour volume is $2 billion.",
+      "why": "volume shows where the action is. The 'most traded' coin is the one with the highest volume, not the highest price.",
+      "art": "cb.m7.card6"
     },
     {
       "kind": "choice",
@@ -116,6 +138,35 @@
       ],
       "answer": "small",
       "explain": "Tiny costs make tiny payments sensible. Low fees don't stop scams."
+    },
+    {
+      "kind": "choice",
+      "id": "q5",
+      "phase": "practise",
+      "prompt": "You want to send a friend 50 cents in crypto. Why does Solana suit a payment that small?",
+      "choices": [
+        {
+          "id": "fee",
+          "label": "Its fee is usually a tiny fraction of a cent"
+        },
+        {
+          "id": "cap",
+          "label": "It has a 21 million cap"
+        },
+        {
+          "id": "first",
+          "label": "It was the first crypto"
+        }
+      ],
+      "answer": "fee",
+      "explain": "When the fee is a tiny fraction of a cent, it doesn't eat a 50-cent payment."
+    },
+    {
+      "kind": "card",
+      "id": "recap",
+      "phase": "conquer",
+      "title": "Recap: what you now know",
+      "body": "• Solana (2020) is built for speed, with tiny fees.\n• SOL pays the fees and is staked to help secure the network.\n• A 24h change shows a day's move (compare size, ignore the sign); volume is how much money was traded."
     },
     {
       "kind": "live",

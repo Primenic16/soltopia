@@ -9,7 +9,8 @@
       "id": "c1",
       "phase": "learn",
       "title": "Custodial: someone holds the keys",
-      "body": "On an exchange, the exchange holds the keys. You log in with a password; it moves coins.",
+      "body": "When your coins sit in an exchange account, the exchange holds the keys for you. That's called custodial: a company keeps custody. You log in with an email and password, and when you ask to send, the exchange signs with its keys. It's like keeping cash in a bank: handy, but the bank holds the vault.",
+      "why": "on an exchange, the company, not you, holds the keys.",
       "art": "ws.m4.card1"
     },
     {
@@ -17,7 +18,8 @@
       "id": "c2",
       "phase": "learn",
       "title": "Self-custody: you hold the keys",
-      "body": "Only you have the keys and seed phrase. Nobody can freeze your coins, or recover them for you.",
+      "body": "With your own wallet app or hardware wallet, only you hold the keys and the seed phrase. That's self-custody. Nobody can freeze your coins or block a send. But nobody can recover them for you either: lose the seed phrase and there's no password reset. It's like keeping cash in your own safe at home.",
+      "why": "self-custody means full control and full responsibility.",
       "art": "ws.m4.card2"
     },
     {
@@ -25,7 +27,8 @@
       "id": "c3",
       "phase": "learn",
       "title": "Not your keys, not your coins",
-      "body": "A company holding your keys means trust. A hack, bust or withdrawal freeze can cost your coins.",
+      "body": "If a company holds your keys, you're trusting it. If it's hacked, goes bust or freezes withdrawals, you may not get your coins out. This has happened: FTX, a big exchange, collapsed in 2022 and customers couldn't withdraw. Hence the saying 'not your keys, not your coins'.",
+      "why": "a balance on a screen is only as good as the company behind it.",
       "art": "ws.m4.card3"
     },
     {
@@ -33,8 +36,27 @@
       "id": "c4",
       "phase": "learn",
       "title": "Pick your trade-off",
-      "body": "Custodial: easier, can reset passwords. Self-custody: full control, full responsibility. Hardware wallets keep keys offline.",
+      "body": "Custodial is easier: you can reset a lost password and call support. Self-custody gives full control, but every mistake is yours. Many people use both: an exchange to buy, then they move what they keep long term to their own wallet, sometimes a hardware wallet that keeps the keys offline.",
+      "why": "neither is perfect, so choose knowing what you trade.",
       "art": "ws.m4.card4"
+    },
+    {
+      "kind": "card",
+      "id": "c5",
+      "phase": "learn",
+      "title": "Which one am I using?",
+      "body": "An exchange account has a login, a password and a support desk, and it never shows you a seed phrase. A self-custody wallet shows you a seed phrase when you create it, and has no account to reset. Ask yourself: did I write down the words? If not, someone else holds your keys.",
+      "why": "knowing which one you use tells you who you're trusting.",
+      "art": "ws.m4.card5"
+    },
+    {
+      "kind": "card",
+      "id": "c6",
+      "phase": "learn",
+      "title": "Track record: the founding year",
+      "body": "Exchanges list the year they were founded. A lower year means an older exchange, with a longer track record of handling customers' coins. That's worth knowing, but it's no guarantee: Mt. Gox ran for years before it lost customers' bitcoin in 2014. Old or new, a custodial exchange still holds your keys.",
+      "why": "a long history is a good sign, never a promise.",
+      "art": "ws.m4.card6"
     },
     {
       "kind": "match",
@@ -83,7 +105,7 @@
       "kind": "choice",
       "id": "q3",
       "phase": "practise",
-      "prompt": "You lose your self-custody seed phrase. Who can restore it?",
+      "prompt": "You lose your self-custody seed phrase and your phone. Who can get your coins back?",
       "choices": [
         {
           "id": "nobody",
@@ -99,7 +121,7 @@
         }
       ],
       "answer": "nobody",
-      "explain": "Self-custody means full responsibility: nobody can reset it for you."
+      "explain": "Self-custody means full responsibility: nobody can restore the wallet for you."
     },
     {
       "kind": "fill",
@@ -118,12 +140,41 @@
       ]
     },
     {
+      "kind": "choice",
+      "id": "q5",
+      "phase": "practise",
+      "prompt": "Paul keeps his SOL on an exchange. One morning the exchange pauses all withdrawals. What does this show?",
+      "choices": [
+        {
+          "id": "trust",
+          "label": "He relied on the exchange, because it holds his keys"
+        },
+        {
+          "id": "deleted",
+          "label": "His coins were deleted from the blockchain"
+        },
+        {
+          "id": "seed",
+          "label": "He can move them himself with his seed phrase"
+        }
+      ],
+      "answer": "trust",
+      "explain": "On an exchange, the company holds the keys, so Paul can only withdraw when it lets him. Not your keys, not your coins."
+    },
+    {
+      "kind": "card",
+      "id": "recap",
+      "phase": "conquer",
+      "title": "Recap: what you now know",
+      "body": "• Custodial = the exchange holds your keys; easy, password resets, but you trust the company.\n• Self-custody = you hold the keys and seed phrase; full control, nobody can recover them.\n• An older exchange (lower founding year) has a longer track record, not a guarantee."
+    },
+    {
       "kind": "live",
       "id": "live",
       "phase": "conquer",
       "challenge": "exchange-check",
       "title": "Who holds the keys?",
-      "intro": "Real exchanges from CoinGecko: when your coins sit on one, whose keys are they?",
+      "intro": "Real exchanges from CoinGecko: who holds the keys, and which one was founded first (years shown)?",
       "focus": "custody"
     }
   ]

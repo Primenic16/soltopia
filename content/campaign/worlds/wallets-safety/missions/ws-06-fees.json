@@ -9,7 +9,8 @@
       "id": "c1",
       "phase": "learn",
       "title": "Every network charges a fee",
-      "body": "Every transaction pays a small fee to validators, the computers that process and record it.",
+      "body": "Every transaction pays a small network fee. Part goes to the validators that check it and add it to a block, as pay for their work. On Ethereum and Solana, part of the fee is also burned, destroyed for good. Fees also stop spam: if sending were free, someone could flood the network with junk.",
+      "why": "fees pay the people running the network and keep it from being flooded.",
       "art": "ws.m6.card1"
     },
     {
@@ -17,7 +18,8 @@
       "id": "c2",
       "phase": "learn",
       "title": "Paid in the chain's coin",
-      "body": "Fees use the chain's coin: SOL on Solana, ETH on Ethereum. USDC sends on Solana need some SOL.",
+      "body": "Fees are paid in the network's own coin: SOL on Solana, ETH on Ethereum. That's true even when you send a token. To send USDC on Solana, your wallet also needs a little SOL. With USDC but zero SOL, the send can't go through. Like a bus that only takes its own tickets, not cash.",
+      "why": "keep a little of the network's coin in every wallet you use.",
       "art": "ws.m6.card2"
     },
     {
@@ -25,7 +27,8 @@
       "id": "c3",
       "phase": "learn",
       "title": "Why Solana's fees are small",
-      "body": "Solana handles lots of transactions fast, so fees are usually tiny. Fees can rise when networks get busy.",
+      "body": "Solana was built to handle many transactions every second, so there's usually plenty of room, and a normal fee is a tiny fraction of a cent. When lots of people want in at once, fees rise on any network. Ethereum has less room per block, so its busy hours cost more. Like taxi fares at rush hour.",
+      "why": "a fee depends on the network and on how busy it is right now.",
       "art": "ws.m6.card3"
     },
     {
@@ -33,19 +36,38 @@
       "id": "c4",
       "phase": "learn",
       "title": "Check the total",
-      "body": "Fees are a cost, even small ones. Exchanges may add a withdrawal fee. Check the total first.",
+      "body": "Fees are a real cost, even small ones. When you withdraw from an exchange, it may add its own withdrawal fee on top of the network fee. Before you confirm, look at the total: what you send plus every fee. Ellie checks the final amount at the till, not just the price tag.",
+      "why": "the number that matters is what actually leaves your wallet.",
       "art": "ws.m6.card4"
+    },
+    {
+      "kind": "card",
+      "id": "c5",
+      "phase": "learn",
+      "title": "Fees and small amounts",
+      "body": "A fee matters more on a small send. A $2 fee (example) on a $1,000 transfer is tiny, but on a $5 transfer it eats 40% of it. That's why tiny fees make small payments practical, and why it's worth checking the fee before you send a small amount on a busy network.",
+      "why": "compare the fee to what you're sending, not just its size.",
+      "art": "ws.m6.card5"
+    },
+    {
+      "kind": "card",
+      "id": "c6",
+      "phase": "learn",
+      "title": "Failed can still cost",
+      "body": "A transaction can fail, for example because a price moved or the network was very busy. It may still charge its fee, because validators did the work of processing it. Wallets usually show an estimated fee before you confirm. If it looks far higher than normal, it's fine to wait and try later.",
+      "why": "a fee pays for processing, not for success.",
+      "art": "ws.m6.card6"
     },
     {
       "kind": "match",
       "id": "q1",
       "phase": "practise",
       "prompt": "Match each to its role in fees.",
-      "explain": "Validators get the fees, paid in each chain's own coin.",
+      "explain": "Validators receive part of each fee (some is burned on Ethereum and Solana), paid in each chain's own coin.",
       "pairs": [
         {
           "left": "Validators",
-          "right": "Receive network fees"
+          "right": "Receive part of each fee"
         },
         {
           "left": "SOL",
@@ -116,6 +138,35 @@
       ],
       "answer": "total",
       "explain": "Both fees cost you, so check the total before you confirm."
+    },
+    {
+      "kind": "choice",
+      "id": "q5",
+      "phase": "practise",
+      "prompt": "Ali wants to send $3 (example) to a friend on a network where the fee today is $2 (example). What's the problem?",
+      "choices": [
+        {
+          "id": "eats",
+          "label": "The fee eats most of the payment"
+        },
+        {
+          "id": "tiny",
+          "label": "Nothing, the fee is too small to matter"
+        },
+        {
+          "id": "big",
+          "label": "Fees are only charged on big sends"
+        }
+      ],
+      "answer": "eats",
+      "explain": "$2 on a $3 send is about two thirds of it. Compare the fee to the amount, or use a network with tiny fees."
+    },
+    {
+      "kind": "card",
+      "id": "recap",
+      "phase": "practise",
+      "title": "Recap: what you now know",
+      "body": "• Every send pays a fee: part to validators, part burned on Ethereum and Solana.\n• Fees are paid in the chain's coin, so sending USDC on Solana needs a little SOL.\n• Fees rise when networks are busy; check the total, especially on small sends."
     }
   ]
 }

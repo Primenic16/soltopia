@@ -9,7 +9,8 @@
       "id": "c1",
       "phase": "learn",
       "title": "An average with two bands",
-      "body": "A moving average, usually 20 periods, with a band above and below. Price swings set the gap.",
+      "body": "Bollinger Bands, named after the trader John Bollinger, are three lines on a chart. The middle line is a moving average, usually of the last 20 periods. One band sits above it and one below. How far apart they sit depends on how much price has been swinging around that average lately.",
+      "why": "the bands show at a glance how wide recent swings were.",
       "art": "rc.m7.card1"
     },
     {
@@ -17,7 +18,8 @@
       "id": "c2",
       "phase": "learn",
       "title": "Wide and narrow",
-      "body": "Big swings widen the bands; calm prices squeeze them. They measure volatility, not direction.",
+      "body": "When price swings a lot, the bands spread wide apart. When price is calm, they squeeze close together. That's volatility: how much and how fast price moves. The bands measure volatility, not direction. Wide bands don't mean up, narrow bands don't mean down. Like the sea at the harbour: big swell, wide bands; flat water, narrow ones.",
+      "why": "the gap between the bands is a picture of how jumpy price has been.",
       "art": "rc.m7.card2"
     },
     {
@@ -25,7 +27,8 @@
       "id": "c3",
       "phase": "learn",
       "title": "Touching a band",
-      "body": "Upper band means high versus the recent average. Strong trends can ride a band for days.",
+      "body": "When price touches the upper band, it's high compared with its recent average. At the lower band, it's low compared with it. That's all a touch means. In a strong trend, price can ride the upper or lower band for days. A touch is no sign that price must turn back towards the middle line.",
+      "why": "a band touch describes position, not what comes next.",
       "art": "rc.m7.card3"
     },
     {
@@ -33,8 +36,27 @@
       "id": "c4",
       "phase": "learn",
       "title": "A squeeze is not a forecast",
-      "body": "A squeeze shows a quiet spell. Those often end, but bands never say when, or which way.",
+      "body": "A squeeze, when the bands pinch tight, shows a quiet spell. Quiet spells often end at some point, but the bands never say when, or which way. Price can burst up, drop, or stay calm for longer still. Anyone who claims a squeeze tells you the direction is guessing, however confident they sound.",
+      "why": "calm in the past says nothing about the direction of the next move.",
       "art": "rc.m7.card4"
+    },
+    {
+      "kind": "card",
+      "id": "c5",
+      "phase": "learn",
+      "title": "Measuring a day's swing",
+      "body": "There's a simpler way to measure volatility: a day's swing. Take the day's high minus its low, divide by the open, then times 100. High $110, low $100, open $104 (example): 10 ÷ 104 × 100 ≈ 9.6%. Average that over 14 days and you get a typical day's swing for that coin.",
+      "why": "today's real-data check uses exactly this measure.",
+      "art": "rc.m7.card5"
+    },
+    {
+      "kind": "card",
+      "id": "c6",
+      "phase": "learn",
+      "title": "Calm coins, wild coins",
+      "body": "Coins don't swing equally. Big coins often swing less in a typical day than smaller ones. The coin with the biggest average daily swing is the wildest, and its Bollinger Bands would usually look wider too. One wild day can also break a calm stretch, so look at the widest day as well as the typical one.",
+      "why": "bigger swings mean bigger rises and bigger drops: more risk, both ways.",
+      "art": "rc.m7.card6"
     },
     {
       "kind": "choice",
@@ -171,12 +193,41 @@
       ]
     },
     {
+      "kind": "choice",
+      "id": "q5",
+      "phase": "practise",
+      "prompt": "Kemi sees a coin's bands squeezed tight for a week (example). Her cousin says it's about to shoot up. What's the careful reading?",
+      "choices": [
+        {
+          "id": "calm",
+          "label": "Price has been calm; bands don't say which way or when"
+        },
+        {
+          "id": "up",
+          "label": "It will rise soon"
+        },
+        {
+          "id": "down",
+          "label": "It will fall soon"
+        }
+      ],
+      "answer": "calm",
+      "explain": "A squeeze describes a quiet past. The next move could go either way, or not come for a while."
+    },
+    {
+      "kind": "card",
+      "id": "recap",
+      "phase": "conquer",
+      "title": "Recap: what you now know",
+      "body": "• Bollinger Bands: a 20-period moving average in the middle, with a band above and below.\n• Wide bands mean big recent swings, a squeeze means calm; neither says which way next.\n• A day's swing = (high − low) ÷ open × 100; today's real-data check compares the typical swings of real coins."
+    },
+    {
       "kind": "live",
       "id": "live",
       "phase": "conquer",
       "challenge": "volatility-check",
       "title": "Who swings the most?",
-      "intro": "Bands widen with volatility. Real BTC, ETH and SOL daily ranges from CoinGecko: which one swings the most?"
+      "intro": "Bands widen with volatility. Real BTC, ETH and SOL daily candles from CoinGecko: compare their average daily swing, (high − low) ÷ open, over 14 days."
     }
   ]
 }

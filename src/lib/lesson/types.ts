@@ -14,6 +14,8 @@ export type CardStep = {
   phase: Phase;
   title: string;
   body: string;
+  /** Optional "Why it matters" line, shown on its own line under the body. */
+  why?: string;
   /** Asset id from src/content/assets.ts. Shows a placeholder until the file exists. */
   art?: string;
   /** Optional small chart drawn from data on the card (e.g. a labelled candle). */

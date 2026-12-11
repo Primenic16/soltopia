@@ -9,7 +9,8 @@
       "id": "c1",
       "phase": "learn",
       "title": "Coins live on the chain",
-      "body": "Your crypto isn't in your phone. It's recorded on the blockchain, the network's shared record.",
+      "body": "Your crypto isn't stored inside your phone. It's recorded on the blockchain, the shared record that thousands of computers keep. Your phone only shows you what that record says, like a banking app shows a balance the bank keeps. If you drop your phone in the sea, the record doesn't change at all.",
+      "why": "losing a device doesn't mean losing your coins, as long as you can still reach your keys.",
       "art": "ws.m1.card1"
     },
     {
@@ -17,7 +18,8 @@
       "id": "c2",
       "phase": "learn",
       "title": "A wallet holds keys",
-      "body": "A wallet (app or device) holds your keys. They prove your coins are yours and move them.",
+      "body": "A wallet is an app or a small device that holds your keys. Keys are secret codes that prove the coins on the blockchain belong to you, and let you move them. Think of Ali's boat shed: the boat sits by the sea, but whoever holds the shed key decides who takes it out.",
+      "why": "whoever holds the keys controls the coins, so a wallet is really a key holder.",
       "art": "ws.m1.card2"
     },
     {
@@ -25,16 +27,36 @@
       "id": "c3",
       "phase": "learn",
       "title": "Hot and cold wallets",
-      "body": "Hot wallet: an app on an online device. Cold wallet, like hardware: keys offline, away from hackers.",
+      "body": "A hot wallet is an app on a device that's online, like a phone app or a browser extension. It's free and handy, but being online gives hackers and fake sites more chances. A cold wallet keeps the keys offline. Think pocket money versus savings: many people keep small amounts hot and the rest cold.",
+      "why": "you choose how much convenience to trade for safety.",
       "art": "ws.m1.card3"
     },
     {
       "kind": "card",
       "id": "c4",
       "phase": "learn",
-      "title": "Lose the backup, lose access",
-      "body": "Broken phone? Coins stay on-chain. A backup restores the wallet elsewhere. No backup? Nobody can get them back.",
+      "title": "Hardware wallets",
+      "body": "A hardware wallet is a small device, a bit like a USB stick, that keeps your keys offline. When you send, the device signs the transaction inside itself, and only the signed message goes out. The keys never touch the internet. Bernie keeps the rescue boat key on his belt, not hanging by the beach door.",
+      "why": "keys that never go online are much harder to steal.",
+      "art": "ws.m1.card5"
+    },
+    {
+      "kind": "card",
+      "id": "c5",
+      "phase": "learn",
+      "title": "Back it up on day one",
+      "body": "If your phone breaks, your coins stay on the blockchain. A backup lets you restore the wallet on a new device and reach them again. Most wallets give you this backup as a list of words, called a seed phrase (next mission). Write it down when you set up the wallet, long before you need it.",
+      "why": "the backup is your only way back in.",
       "art": "ws.m1.card4"
+    },
+    {
+      "kind": "card",
+      "id": "c6",
+      "phase": "learn",
+      "title": "No backup, no help desk",
+      "body": "There's no bank to call. If you lose your keys and your backup, nobody can get your coins back: not the wallet company, not the network, not Soltopia. The coins still sit on the blockchain, but nobody can ever move them again. It's like a safe whose only key fell to the bottom of the sea.",
+      "why": "with your own wallet, keeping the backup safe is your job.",
+      "art": "ws.m1.card6"
     },
     {
       "kind": "match",
@@ -119,6 +141,35 @@
       ],
       "answer": "nobody",
       "explain": "Only keys move coins. Without them or a backup, nobody can help."
+    },
+    {
+      "kind": "choice",
+      "id": "q5",
+      "phase": "practise",
+      "prompt": "Ellie keeps her savings in a phone wallet app and never wrote down the backup. Her phone breaks for good. What's true?",
+      "choices": [
+        {
+          "id": "company",
+          "label": "The wallet company will send her new keys"
+        },
+        {
+          "id": "nobody",
+          "label": "With no keys and no backup, nobody can restore her wallet"
+        },
+        {
+          "id": "phone",
+          "label": "Her coins were inside the phone, so they're destroyed"
+        }
+      ],
+      "answer": "nobody",
+      "explain": "Her coins are still on the blockchain, but only keys move them. With no backup, nobody can restore her wallet. Write the backup down on day one."
+    },
+    {
+      "kind": "card",
+      "id": "recap",
+      "phase": "practise",
+      "title": "Recap: what you now know",
+      "body": "• A wallet holds keys; your coins are recorded on the blockchain.\n• Hot wallet = online app, handy; cold or hardware wallet = keys offline, safer.\n• Write down your backup: without keys or backup, nobody can restore your wallet."
     }
   ]
 }

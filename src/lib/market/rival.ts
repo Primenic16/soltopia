@@ -133,9 +133,9 @@ export function buildDailyRival(day: string, series: RivalSeries[]): DailyRival 
           prompt: `A real coin over the last ${WEEK} days, name hidden. What's the trend?`,
           chart: { candles: week, illustration: false },
           choices: [
-            { id: "up", label: "Uptrend" },
-            { id: "down", label: "Downtrend" },
-            { id: "sideways", label: "Sideways" },
+            { id: "up", label: "Uptrend: ended 5% or more higher" },
+            { id: "down", label: "Downtrend: ended 5% or more lower" },
+            { id: "sideways", label: "Sideways: ended within 2% of the start" },
           ],
           answer: r.trend,
           explain: `It was ${s.coinName}: ${fmtPct(r.changePct)} over the week. Our rule: 5% or more with the line pointing the same way is a trend; within 2% is sideways.`,

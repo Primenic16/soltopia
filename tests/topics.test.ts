@@ -95,7 +95,7 @@ test("ticker check: shared ticker, the biggest real coin, check the address", ()
   const by = Object.fromEntries(buildTickerCheck("pepe", results, T).map((q) => [q.id, q]));
   assert.equal(by["tick-count"].answer, "more");
   assert.equal(by["tick-original"].answer, "pepe");
-  assert.match(String(key(by["tick-safe"])), /^Contract address=Proves the token/);
+  assert.match(String(key(by["tick-safe"])), /^Token \(contract or mint\) address=Proves the token/);
   for (const id of ["tick-count", "tick-original"]) assert.ok((by[id] as { table?: unknown }).table, id + " shows the search results");
   const rowsShown = (by["tick-count"] as { table: { rows: { cells: string[] }[] } }).table.rows;
   assert.equal(rowsShown.filter((r) => r.cells[1] === "PEPE").length, 2, "both PEPE tickers are visible");

@@ -9,7 +9,8 @@
       "id": "m2-c1",
       "phase": "learn",
       "title": "One candle, one time period",
-      "body": "A candle sums up one time slot, like 30 minutes or a day: open, high, low, close.",
+      "body": "A candlestick chart draws price as a row of candles. Each candle sums up one time slot, like 30 minutes or a day, with four prices: the open (first price), the high (top), the low (bottom) and the close (last price). Like a day at Ali's stall: first sale, best sale, cheapest sale, last sale.",
+      "why": "four numbers per candle tell the story of that slot at a glance.",
       "art": "mf.m2.card1",
       "demo": {
         "illustration": true,
@@ -29,7 +30,8 @@
       "id": "m2-c2",
       "phase": "learn",
       "title": "The body",
-      "body": "The body runs open to close. Close above open: bullish, green. Below: bearish, red.",
+      "body": "The thick part of a candle is the body. It runs from the open to the close. If the close is above the open, price rose in that slot: the candle is bullish, usually green. If the close is below the open, price fell: bearish, usually red. Opens at 50, closes at 46 (example)? Bearish.",
+      "why": "the body's colour tells you instantly if the slot ended up or down.",
       "art": "mf.m2.card2",
       "demo": {
         "illustration": true,
@@ -54,7 +56,8 @@
       "id": "m2-c3",
       "phase": "learn",
       "title": "The wicks",
-      "body": "Wicks show how far price reached. Upper wick top is the high. Lower wick bottom is the low.",
+      "body": "The thin lines above and below the body are the wicks. The top of the upper wick is the highest price reached in the slot; the bottom of the lower wick is the lowest. A long upper wick means price climbed high, then got pushed back down before the close. Wicks show where price visited, not where it stayed.",
+      "why": "wicks show the full reach of a slot, beyond the open and close.",
       "art": "mf.m2.card3",
       "demo": {
         "illustration": true,
@@ -79,8 +82,71 @@
       "id": "m2-c4",
       "phase": "learn",
       "title": "Range",
-      "body": "Range is high minus low, wicks included. Big ranges mean a busy, jumpy period.",
+      "body": "A candle's range is its high minus its low, wicks included. High 120, low 90 (example): the range is 30. The tallest candle on a chart, wicks and all, has the widest range: the jumpiest slot. Short candles are quiet slots where price barely moved.",
+      "why": "range is the first step to measuring how jumpy a coin is.",
       "art": "mf.m2.card4"
+    },
+    {
+      "kind": "card",
+      "id": "m2-c5",
+      "phase": "learn",
+      "title": "Reading a row of candles",
+      "body": "Charts line candles up from left to right: oldest first, newest last. Count the colours for a quick feel. Mostly green means most slots closed higher than they opened; mostly red means most closed lower. The first candle's open and the last candle's close show where the whole chart started and ended.",
+      "why": "the live challenge asks you to read a whole row of real candles.",
+      "art": "mf.m2.card5",
+      "demo": {
+        "illustration": true,
+        "candles": [
+          [
+            100,
+            104,
+            98,
+            103
+          ],
+          [
+            103,
+            107,
+            101,
+            106
+          ],
+          [
+            106,
+            108,
+            100,
+            101
+          ],
+          [
+            101,
+            106,
+            100,
+            105
+          ],
+          [
+            105,
+            110,
+            104,
+            109
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "card",
+      "id": "m2-c6",
+      "phase": "learn",
+      "title": "Check the slot size",
+      "body": "The same coin can be drawn with 30-minute candles or daily ones. A 30-minute candle covers just half an hour; a daily candle covers a whole day. Always check the slot size before you read. The real chart in this mission uses 30-minute Solana candles, so each candle is half an hour of trading.",
+      "why": "a candle means little until you know how long it covers.",
+      "art": "mf.m2.card6"
+    },
+    {
+      "kind": "card",
+      "id": "m2-c7",
+      "phase": "learn",
+      "title": "A record, not a forecast",
+      "body": "Candles are like Kim the architect's site photos: an exact record of what was built, not a plan of what comes next. A green candle shows that slot closed higher. It doesn't mean the next one will. Read candles to understand what happened, and remember that past data is not a promise.",
+      "why": "it keeps you reading charts honestly.",
+      "art": "mf.m2.card7"
     },
     {
       "kind": "fill",
@@ -178,12 +244,41 @@
       "explain": "Range = high − low = 120 − 90 = 30."
     },
     {
+      "kind": "choice",
+      "id": "m2-q5",
+      "phase": "practise",
+      "prompt": "Paul reads a candle: open 80, high 95, low 78, close 82 (example). His friend says it closed at 95. What's right?",
+      "choices": [
+        {
+          "id": "close82",
+          "label": "It closed at 82; 95 was the high"
+        },
+        {
+          "id": "close95",
+          "label": "It closed at 95"
+        },
+        {
+          "id": "close78",
+          "label": "It closed at 78"
+        }
+      ],
+      "answer": "close82",
+      "explain": "The close is the last price of the slot (82). The top of the upper wick, 95, is the high."
+    },
+    {
+      "kind": "card",
+      "id": "recap",
+      "phase": "conquer",
+      "title": "Recap: what you now know",
+      "body": "• One candle = one time slot: open, high, low, close.\n• Close above open = bullish (green); close below open = bearish (red).\n• Wicks show the high and the low; range = high − low."
+    },
+    {
       "kind": "live",
       "id": "m2-live",
       "phase": "conquer",
       "challenge": "candle-reader",
       "title": "Candle Reader",
-      "intro": "Real 30-minute Solana candles from CoinGecko. Read them like a pro."
+      "intro": "Real 30-minute Solana candles from CoinGecko: call one candle bullish or bearish, find the tallest, and say if most are green or red."
     }
   ]
 }

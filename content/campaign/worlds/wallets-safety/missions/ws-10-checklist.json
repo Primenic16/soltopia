@@ -9,7 +9,8 @@
       "id": "c1",
       "phase": "learn",
       "title": "Guard the secrets",
-      "body": "Seed phrase, private key: never share them or type them into a website or chat. Seed stays offline.",
+      "body": "Your seed phrase and private key are the whole wallet. Never share them, never type them into a website, chat or form, and never photograph them. Keep the seed phrase written on paper or metal, offline, somewhere private. Anyone asking for them, whatever the story, is trying to steal from you.",
+      "why": "guard these two and most scams can't touch you.",
       "art": "ws.m10.card1"
     },
     {
@@ -17,7 +18,8 @@
       "id": "c2",
       "phase": "learn",
       "title": "Check before you send",
-      "body": "Paste, check start and end. Match the network. Keep some SOL for fees. Sends usually can't be undone.",
+      "body": "Before every send: paste the address, check its first and last characters, and match the network on both sides. Send to a wallet address, never to a token's address. On Solana, keep a little SOL for fees. Big amount, new address? Send a small test first. Sends usually can't be undone.",
+      "why": "a minute of checking protects money you can't get back.",
       "art": "ws.m10.card2"
     },
     {
@@ -25,7 +27,8 @@
       "id": "c3",
       "phase": "learn",
       "title": "Know who holds the keys",
-      "body": "Exchange: the company holds them. Self-custody: you do. Many keep a small hot wallet, the rest offline.",
+      "body": "On an exchange, the company holds the keys: easy, but you trust it. In your own wallet, you hold them: full control, full responsibility. Many people keep a small amount in a hot wallet for everyday use and the rest offline in a cold wallet. Ellie keeps a small float in her till and the rest locked away.",
+      "why": "knowing who holds the keys tells you who you're trusting.",
       "art": "ws.m10.card3"
     },
     {
@@ -33,8 +36,27 @@
       "id": "c4",
       "phase": "learn",
       "title": "Slow down with offers",
-      "body": "Ignore \"support\" DMs, unknown links, giveaways. Guaranteed returns and pressure are red flags. In doubt, don't click.",
+      "body": "Ignore 'support' DMs, unknown links and giveaways that want you to send first. Guaranteed returns, countdowns and pressure are red flags. Never sign on a site you didn't open yourself. When in doubt, don't click: closing a tab costs nothing, while one wrong signature can cost everything.",
+      "why": "slowing down is free, and it beats most scams.",
       "art": "ws.m10.card4"
+    },
+    {
+      "kind": "card",
+      "id": "c5",
+      "phase": "learn",
+      "title": "Check the token, not the name",
+      "body": "Before you receive or swap a token, check it's the real one. Names and tickers are easy to copy; the token address isn't. A token like USDC has its own token address on each network, so check the one for the network you're using, on the official site or CoinGecko. No 0x means Solana.",
+      "why": "the right token on the right network is two checks, not one.",
+      "art": "ws.m10.card5"
+    },
+    {
+      "kind": "card",
+      "id": "c6",
+      "phase": "learn",
+      "title": "Safety is a habit",
+      "body": "Safety is habits, not luck. Bernie checks the flags before every swim, even on calm days. Do the same: check the address, the network, who's asking and why, every single time. Write your own rules down and keep them. Many losses come from one rushed step, not from a clever hacker.",
+      "why": "habits protect you on the day you're tired or in a hurry.",
+      "art": "ws.m10.card6"
     },
     {
       "kind": "match",
@@ -118,12 +140,41 @@
       "explain": "Solana fees are paid in SOL, even when you send USDC."
     },
     {
+      "kind": "choice",
+      "id": "q5",
+      "phase": "practise",
+      "prompt": "A message says: \"Your wallet is locked. Sign here within 10 minutes to unlock it.\" Paul didn't open that site himself. What should he do?",
+      "choices": [
+        {
+          "id": "close",
+          "label": "Don't sign: unasked message, pressure and an unknown site"
+        },
+        {
+          "id": "sign",
+          "label": "Sign quickly before the timer ends"
+        },
+        {
+          "id": "seed",
+          "label": "Reply with his seed phrase to prove the wallet is his"
+        }
+      ],
+      "answer": "close",
+      "explain": "Three red flags at once: an unasked message, a countdown and a site he didn't open. Close it."
+    },
+    {
+      "kind": "card",
+      "id": "recap",
+      "phase": "conquer",
+      "title": "Recap: what you now know",
+      "body": "• Guard your seed phrase and key; keep the seed offline.\n• Before sending: paste, check start and end, match the network, send to a wallet address, keep SOL for fees.\n• Check the token address, not the ticker, and slow down when anyone rushes you."
+    },
+    {
       "kind": "live",
       "id": "live",
       "phase": "conquer",
       "challenge": "token-address",
       "title": "Final check: the address",
-      "intro": "USDC's real addresses from CoinGecko: check them like you would before any send.",
+      "intro": "USDC's real token addresses from CoinGecko: one per network. Name the network and spot the fake.",
       "focus": "usd-coin"
     }
   ]
