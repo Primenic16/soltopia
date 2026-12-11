@@ -25,3 +25,39 @@ export function islandersIn(text: string): IslanderId[] {
     .slice(0, 2)
     .map((x) => x.id);
 }
+
+// ---------------------------------------------------------------------------------------------
+// Characters on lesson cards (owner, 2026-12-11: "I want the characters to appear more in the
+// explanations"). Any mentor or islander the card's text names pops in with their picture;
+// for mentors the expression follows the text ("Ellie's eyes light up" → cheer).
+import { MENTORS, type Mood } from "./mentors.ts";
+
+export type CardCharacter = { key: string; name: string; about: string; art: string; kind: "mentor" | "islander" };
+
+const MOOD_CUES: [Mood, RegExp][] = [
+  ["cheer", /\b(light(s)? up|grin(s|ning)?|beam(s|ing)?|laugh(s|ing)?|cheer(s)?|claps?|delighted|smil(es|ing)|excited|thrilled)\b/i],
+  ["wrong", /\b(frown(s)?|wince(s)?|sigh(s)?|shakes? (his|her|their) head|worried|groan(s)?|shudder(s)?)\b/i],
+  ["think", /\b(think(s)?|wonder(s)?|frowns? at|squint(s)?|taps? (his|her|their) chin|pause(s)?)\b/i],
+];
+
+/** The mood a sentence about a character suggests (hello when nothing does). */
+export function moodFor(text: string, name: string): Mood {
+  const near = text.split(/(?<=[.!?])\s+/).filter((s) => s.includes(name)).join(" ");
+  for (const [mood, cue] of MOOD_CUES) if (cue.test(near)) return mood;
+  return "hello";
+}
+
+/** Mentors and islanders a card's text names, in order of appearance (max 2). `skip` = the mentor already speaking on the card. */
+export function charactersIn(text: string, skip?: string): CardCharacter[] {
+  const found: (CardCharacter & { at: number })[] = [];
+  for (const m of Object.values(MENTORS)) {
+    if (m.name === skip) continue;
+    const at = text.search(new RegExp(`\\b${m.name}\\b(?!['’]s (overseas )?buyer)`));
+    if (at >= 0) found.push({ key: `mentor-${m.name}`, name: m.name, about: m.role.split(",")[0], art: m.moods[moodFor(text, m.name)] ?? m.face, kind: "mentor", at });
+  }
+  for (const i of ISLANDERS) {
+    const at = text.search(i.match);
+    if (at >= 0) found.push({ key: i.id, name: i.name, about: i.about, art: islanderArt(i.id), kind: "islander", at });
+  }
+  return found.sort((a, b) => a.at - b.at).slice(0, 2).map(({ at: _at, ...c }) => c);
+}

@@ -1,6 +1,6 @@
 "use client";
 import { ProChart } from "@/components/chart/ProChart";
-import { ISLANDERS, islanderArt, islandersIn } from "@/content/cast";
+import { charactersIn } from "@/content/cast";
 import { CoinGeckoCredit, SeeOnCoinGecko, coinPage } from "./CoinGecko";
 import { BEACH_KEYS, BeachStage, MeetStage } from "./MeetStage";
 import { sollieScale } from "@/content/scale";
@@ -163,10 +163,10 @@ const boldInline = (t: string): ReactNode[] =>
 
 /** Bold terms, and anything in quotes in italics: whenever anyone speaks, it reads as speech. */
 const speechInline = (t: string): ReactNode[] =>
-  t.split(/("[^"\n]+"|“[^”\n]+”)/g).map((part, i) => (/^["“]/.test(part) && part.length > 2 ? <em key={i} className="say-inline">{boldInline(part)}</em> : <Fragment key={i}>{boldInline(part)}</Fragment>));
+  t.split(/("[^"\n]+"|“[^”\n]+”|(?<=^|[\s(])'[^\n]+?[.!?,…]'(?=\s|$)|‘[^’\n]+’)/g).map((part, i) => (/^["“'‘]/.test(part) && part.length > 2 ? <em key={i} className="say-inline">{boldInline(part)}</em> : <Fragment key={i}>{boldInline(part)}</Fragment>));
 
 // "Sollie: \"...\"", "Sollie leans in: \"...\"", "Your friend says: \"...\"", "Lea's friend says: ..."
-const SPEECH = /(?<=^|\n|[.!?…]["”]?\s)((?:Your friend|[A-Z][a-z]+(?:['’]s friend)?)(?: [a-z][^:."“\n]{0,40})?):\s*("[^"\n]+"|“[^”\n]+”)/g;
+const SPEECH = /(?<=^|\n|[.!?…]["”]?\s)((?:Your friend|[A-Z][a-z]+(?:['’]s friend)?)(?: [a-z][^:."“\n]{0,40})?):\s*("[^"\n]+"|“[^”\n]+”|'[^\n]+?[.!?,…]'(?=\s|$)|‘[^’\n]+’)/g;
 const NOT_SPEAKERS = new Set(["Not", "Why", "Tip", "Note", "Answer", "Example", "Rule", "Remember"]);
 
 /** Splits a paragraph into plain parts and speech parts (who + the quoted line). */
@@ -256,17 +256,17 @@ function CardView({ step, mentor, world, pick, onPick }: { step: Extract<Step, {
         <HighlightLast text={step.title} />
       </h1>
       <RichText text={step.body} className="card__text" />
-      {!step.art?.endsWith(".meet") && islandersIn(`${step.title} ${step.body}`).length > 0 && (
-        // Islanders named on the card pop in, so the story has faces (owner, 2026-12-11).
+      {!step.art?.endsWith(".meet") && charactersIn(`${step.title} ${step.body}`, step.ask || mentor ? mentor?.name : undefined).length > 0 && (
+        // Mentors and islanders named on the card pop in, so the story has faces (owner, 2026-12-11).
         <div className="card__islanders" aria-hidden>
-          {islandersIn(`${step.title} ${step.body}`).map((id) => (
-            <figure key={id} className="card__islander">
+          {charactersIn(`${step.title} ${step.body}`, step.ask || mentor ? mentor?.name : undefined).map((ch) => (
+            <figure key={ch.key} className={`card__islander card__islander--${ch.kind}`}>
               <span className="card__islander-face">
-                <ArtSlot id={islanderArt(id)} decorative />
+                <ArtSlot id={ch.art} decorative />
               </span>
               <figcaption>
-                <b>{ISLANDERS.find((i) => i.id === id)!.name}</b>
-                <span>{ISLANDERS.find((i) => i.id === id)!.about}</span>
+                <b>{ch.name}</b>
+                <span>{ch.about}</span>
               </figcaption>
             </figure>
           ))}

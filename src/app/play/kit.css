@@ -1420,3 +1420,7 @@ html:has(.play), body:has(.play) { background: #f6f3fc; }
 /* Speech bubbles (Sollie, Arnold, mentors): the words in italics, the name tag stays upright. */
 .arnold__bubble { font-style: italic; }
 .arnold__bubble > b:first-child { font-style: normal; margin-bottom: 2px; }
+/* Mentor pop-ins use their expression art (roughly square), so crop from the top instead. */
+.card__islander--mentor { background: #fff0f6; }
+.card__islander--mentor .card__islander-face img, .card__islander--mentor .card__islander-face .ui-art { left: 0; top: 0; width: 100%; height: 100%; transform: none; object-fit: cover; object-position: 50% 6%; }
+.card__islander--mentor .card__islander-face img, .card__islander--mentor .card__islander-face .ui-art { left: 50%; top: 2%; width: 175%; height: auto; transform: translateX(-50%); object-fit: initial; }
