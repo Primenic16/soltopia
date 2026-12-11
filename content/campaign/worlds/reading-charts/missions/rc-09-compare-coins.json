@@ -9,26 +9,44 @@
       "id": "c1",
       "phase": "learn",
       "title": "Why don't dollar changes compare fairly?",
-      "body": "Yesterday Sollie compared two averages. Today Tomas boasts that his coin rose more, and Kim fetches a fair ruler. Imagine two coins each rose $1 today (examples). For a $10 coin, that's a big move: 10%. For a $1,000 coin, it's tiny: 0.1%. Dollar changes hide how big a move really was compared with the price. So to compare coins fairly, compare their percent change, not their dollar change.",
-      "why": "percent puts a cheap coin and an expensive coin on the same scale.",
+      "body": "Yesterday you compared two averages. Today Tomas boasts that his coin rose more, and Kim fetches a fair ruler. Imagine two coins each rose **$1** today (examples): for a $10 coin, that's **10%**; for a $1,000 coin, only **0.1%**.",
+      "why": "the same dollar move can be huge or tiny.",
       "say": "Tomas says his coin did better. Let's measure fairly, in percent.",
       "art": "rc.m9.card1"
+    },
+    {
+      "kind": "card",
+      "id": "c7",
+      "phase": "learn",
+      "title": "Why compare in percent?",
+      "body": "Dollar changes hide how big a move really was compared with the price. So to compare coins fairly, compare their **percent change**, not their **dollar change**.",
+      "why": "percent puts a cheap coin and an expensive coin on the same scale.",
+      "art": "rc.m9.card7"
     },
     {
       "kind": "card",
       "id": "c2",
       "phase": "learn",
       "title": "How do you work out percent change?",
-      "body": "\"How do I get the percent?\" Sollie asks. Percent change = (new − old) ÷ old × 100.\n- Subtract first.\n- Then divide by the old price.\n- Then multiply by 100.\nFrom 50 to 60 (example): 10 ÷ 50 = 0.2, times 100 = +20%. From 80 to 60: −20 ÷ 80 = −0.25, so −25%. A fall always gives a minus sign.",
-      "why": "one formula works for any coin, any price, up or down.",
+      "body": "\"How do I get the percent?\" you ask.\n**Percent change** = (new − old) ÷ old × 100.\n- Subtract first.\n- Then divide by the old price.\n- Then multiply by 100.\nThe same three steps work up or down.",
+      "why": "the order of the steps matters.",
       "art": "rc.m9.card2"
+    },
+    {
+      "kind": "card",
+      "id": "c8",
+      "phase": "learn",
+      "title": "Example: up and down",
+      "body": "From 50 to 60 (example): 10 ÷ 50 = 0.2, times 100 = **+20%**. From 80 to 60: −20 ÷ 80 = −0.25, so **−25%**. A fall always gives a **minus sign**.",
+      "why": "one formula works for any coin, any price, up or down.",
+      "art": "rc.m9.card8"
     },
     {
       "kind": "card",
       "id": "c3",
       "phase": "learn",
       "title": "Why use the same time window?",
-      "body": "Then Tomas sets one coin's month against another's week, and Kim stops him. Compare both coins over the same period, like the same 7 days. Coin A's last week against coin B's last month means nothing: one had about four times longer to move. It's like comparing how far Tomas ran in a whole day with how far Kemi ran in one hour, then calling Tomas faster.",
+      "body": "Then Tomas sets one coin's month against another's week, and Kim stops him. Compare both coins over the **same period**, like the same 7 days. Otherwise one coin had about **four times longer** to move.",
       "why": "fair comparisons need the same start and end dates.",
       "art": "rc.m9.card3"
     },
@@ -37,16 +55,25 @@
       "id": "c4",
       "phase": "learn",
       "title": "What is a drawdown?",
-      "body": "\"What about after a big fall?\" Sollie asks. A drawdown is a fall from a peak, measured in percent. Down 50% then up 50% doesn't get you back. Example: $100 falls 50% to $50, a 50% drawdown. Rising 50% from $50 adds only $25, ending at $75. After a 50% drawdown you'd need +100% to get back to $100. Bigger falls need much bigger rises to recover.",
-      "why": "percent moves don't cancel out the way they seem to.",
+      "body": "\"What about after a big fall?\" you ask. A **drawdown** is a fall from a peak, measured in percent. And down 50% then up 50% **doesn't get you back** where you started.",
+      "why": "a drawdown measures how far below the peak you are.",
       "art": "rc.m9.card4"
+    },
+    {
+      "kind": "card",
+      "id": "c9",
+      "phase": "learn",
+      "title": "Example: a 50% drawdown",
+      "body": "$100 falls 50% to $50 (example), a 50% drawdown. Rising 50% from $50 adds only $25, ending at **$75**. To get back to $100 you'd need **+100%**. Bigger falls need much bigger rises.",
+      "why": "percent moves don't cancel out the way they seem to.",
+      "art": "rc.m9.card9"
     },
     {
       "kind": "card",
       "id": "c5",
       "phase": "learn",
       "title": "How do you turn a percent change into money?",
-      "body": "Next, Kim turns percents into money: start × (1 + change). $100 that moved +8% (example) becomes $100 × 1.08 = $108. $100 that moved −8% becomes $100 × 0.92 = $92. Watch the sign: a minus means the amount shrank. Real trades would also pay fees, making the result a little smaller.",
+      "body": "Next, Kim turns percents into money: start × (1 + change). $100 that moved +8% (example) becomes $100 × 1.08 = **$108**. −8% gives $100 × 0.92 = **$92**: a minus means it shrank. Real trades also pay **fees**.",
       "why": "today's real-data check asks what $100 would have become.",
       "art": "rc.m9.card5"
     },
@@ -55,8 +82,8 @@
       "id": "c6",
       "phase": "learn",
       "title": "What does outperform mean?",
-      "body": "At last, coin A wins the week and Tomas cheers. When one coin's percent change beats another's over the same window, people say it outperformed; the other underperformed. Example: coin A rose 12% and coin B rose 4% in the same week, so A outperformed B. That's a fair description of the past. The top riser isn't a 'better' coin, and it isn't more likely to rise again.",
-      "why": "ranking past moves is maths, not a recommendation.",
+      "body": "At last, coin A wins the week and Tomas cheers. When one coin's percent change beats another's over the same window, it **outperformed**; the other **underperformed**. Example: coin A rose 12% and coin B rose 4%.",
+      "why": "the top riser isn't a 'better' coin, nor more likely to rise again.",
       "art": "rc.m9.card6"
     },
     {
@@ -197,7 +224,7 @@
       "id": "recap",
       "phase": "conquer",
       "title": "Recap: what you now know",
-      "body": "- Compare coins by percent change, (new − old) ÷ old × 100, over the same window.\n- Start × (1 + change) shows what an amount became; −50% then +50% leaves you below the start.\n- Past moves describe the past: no ranking says what comes next.\nNext: Kim hands Sollie her full checklist for reading any chart."
+      "body": "- Compare coins by percent change, (new − old) ÷ old × 100, over the same window.\n- Start × (1 + change) shows what an amount became; −50% then +50% leaves you below the start.\n- Past moves describe the past: no ranking says what comes next.\nNext: Kim hands you her full checklist for reading any chart."
     },
     {
       "kind": "live",

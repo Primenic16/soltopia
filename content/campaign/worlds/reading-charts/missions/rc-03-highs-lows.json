@@ -9,8 +9,8 @@
       "id": "c1",
       "phase": "learn",
       "title": "What are swing highs and swing lows?",
-      "body": "Yesterday Sollie caught a fakeout. Today Kim asks him: \"Is this chart climbing, falling or going nowhere?\" First, find the swings. Price rarely moves in a straight line; it zigzags.\n- Swing high: a peak, a high with lower highs on both sides of it.\n- Swing low: a dip, a low with higher lows on both sides.\nTrends are read by comparing these peaks and dips with each other.",
-      "why": "swing points turn a messy zigzag into something you can compare.",
+      "body": "Yesterday you caught a fakeout. Kim asks: \"Is this chart climbing, falling or going nowhere?\" Price **zigzags**, so first find the swings.\n- Swing high: a peak with lower highs on both sides.\n- Swing low: a dip with higher lows on both sides.",
+      "why": "trends are read by comparing these peaks and dips with each other.",
       "say": "Is this tower rising floor by floor, or sinking? Check the swings.",
       "art": "rc.m3.card1",
       "demo": {
@@ -60,43 +60,79 @@
       "id": "c2",
       "phase": "learn",
       "title": "What is market structure?",
-      "body": "Kim lines the swings up like the floors of a tower. Market structure is the pattern the swing highs and swing lows make.\n- Uptrend structure: higher highs and higher lows, each peak and dip above the last.\n- Downtrend structure: lower highs and lower lows.\nExample: dips at $90, then $95, then $99 are higher lows. Like a staircase: going up, every step sits above the one before.",
+      "body": "Kim lines the swings up like the floors of a tower. **Market structure** is the pattern the swing highs and swing lows make.\n- Uptrend structure: higher highs and higher lows.\n- Downtrend structure: lower highs and lower lows.",
       "why": "comparing swings, not single candles, shows the chart's direction.",
       "art": "rc.m3.card2"
+    },
+    {
+      "kind": "card",
+      "id": "c9",
+      "phase": "learn",
+      "title": "Example: a staircase",
+      "body": "Dips at $90, then $95, then $99 are **higher lows** (example). It's like a **staircase**: going up, every step sits above the one before, each peak and dip above the last.",
+      "why": "comparing swings, not single candles, shows the chart's direction.",
+      "art": "rc.m3.card9"
     },
     {
       "kind": "card",
       "id": "c8",
       "phase": "learn",
       "title": "What is a lower low?",
-      "body": "\"How do I check one step?\" asks Sollie.\n- Lower low: a low that sits below the low before it.\n- Higher low: a low that sits above it.\nYou can compare swing lows, the dips, or simply compare each candle's low with the previous candle's low. Example: one candle's low is 105, the next candle's low is 103: that's a lower low. Highs work the same way: a higher high tops the high before it.",
-      "why": "spotting lower lows and higher highs is how you check a trend step by step.",
+      "body": "\"How do I check one step?\" you ask.\n- Lower low: a low that sits below the low before it.\n- Higher low: a low that sits above it.\nHighs work the same way: a **higher high** tops the high before it.",
+      "why": "each step compares one low or high with the one before.",
       "art": "rc.m3.card8"
+    },
+    {
+      "kind": "card",
+      "id": "c10",
+      "phase": "learn",
+      "title": "Example: checking candle by candle",
+      "body": "You can compare swing lows, the dips, or simply compare each candle's low with the previous candle's low. Example: one candle's low is 105, the next candle's low is 103: that's a **lower low**.",
+      "why": "spotting lower lows and higher highs is how you check a trend step by step.",
+      "art": "rc.m3.card10"
     },
     {
       "kind": "card",
       "id": "c3",
       "phase": "learn",
       "title": "What is a trend reversal?",
-      "body": "Then the dips on Sollie's chart stop climbing. A trend reversal is when a trend changes direction. In an uptrend, watch the dips. The first lower low, a dip below the dip before it, shows the up structure has broken: an early sign of a possible reversal. That's a past fact about the chart. It is not a forecast: price might turn back up tomorrow, or keep falling.",
-      "why": "noticing a change is useful; pretending it predicts is not.",
+      "body": "Then the dips on your chart stop climbing. A **trend reversal** is when a trend changes direction. In an uptrend, watch the dips: the first **lower low**, a dip below the dip before it, shows the up structure has broken.",
+      "why": "the first lower low is where an uptrend's structure breaks.",
       "art": "rc.m3.card3"
+    },
+    {
+      "kind": "card",
+      "id": "c11",
+      "phase": "learn",
+      "title": "Is a lower low a forecast?",
+      "body": "No. The first lower low is an **early sign** of a possible reversal: a **past fact** about the chart. It is not a forecast: price might turn back up tomorrow, or keep falling.",
+      "why": "noticing a change is useful; pretending it predicts is not.",
+      "art": "rc.m3.card11"
     },
     {
       "kind": "card",
       "id": "c4",
       "phase": "learn",
       "title": "What if the swings disagree?",
-      "body": "Kim pulls out a messier chart. Sometimes the swings disagree.\n- Higher highs with lower lows: the swings are getting wider both ways.\n- Lower highs with higher lows: they're getting tighter, a shape traders call a triangle.\nNeither is a clear trend. When peaks and dips point different ways, the honest reading is 'unclear'. Saying 'I can't tell' is a valid chart reading.",
-      "why": "forcing a trend onto a messy chart is how readers fool themselves.",
+      "body": "Kim pulls out a messier chart where the swings **disagree**.\n- Higher highs with lower lows: the swings are getting wider both ways.\n- Lower highs with higher lows: they're getting tighter, a shape called a **triangle**.\nNeither is a clear trend.",
+      "why": "mixed swings don't make a trend.",
       "art": "rc.m3.card4"
+    },
+    {
+      "kind": "card",
+      "id": "c12",
+      "phase": "learn",
+      "title": "What is the honest reading?",
+      "body": "When peaks and dips point different ways, the honest reading is **'unclear'**. Saying 'I can't tell' is a **valid** chart reading, not a failure. Kim says it about her own sketches all the time.",
+      "why": "forcing a trend onto a messy chart is how readers fool themselves.",
+      "art": "rc.m3.card12"
     },
     {
       "kind": "card",
       "id": "c5",
       "phase": "learn",
       "title": "What is consolidation?",
-      "body": "\"And if it just goes sideways?\" Sollie asks. That's consolidation: peaks keep stopping at about the same ceiling and dips at about the same floor. Buyers and sellers are balanced, and the chart ends about where it started. Traders also call it a range. Like the island ferry crossing the bay and back all day: lots of movement, but no distance travelled by evening.",
+      "body": "\"And if it just goes sideways?\" you ask. That's **consolidation**, also called a **range**: peaks stop at about the same ceiling, dips at about the same floor. Buyers and sellers balance, and the chart ends about where it started.",
       "why": "sideways is a real reading, not a failure to find a trend.",
       "art": "rc.m3.card5"
     },
@@ -105,16 +141,25 @@
       "id": "c6",
       "phase": "learn",
       "title": "How do you work out the change from start to end?",
-      "body": "Kim's quick check is like measuring from the first brick to the last. Compare the chart's first open with its last close. Work out the change in percent: (last − first) ÷ first × 100. From $100 to $106 (example): 6 ÷ 100 × 100 = +6%. From $100 to $97: −3%. A plus sign means the chart ended higher than it started; a minus sign means it ended lower.",
-      "why": "the real-data check asks whether the chart ended higher or lower.",
+      "body": "Kim's quick check is like measuring from the first brick to the last: compare the chart's **first open** with its **last close**.\nChange in percent = (last − first) ÷ first × 100.",
+      "why": "one number sums up the whole chart's move.",
       "art": "rc.m3.card6"
+    },
+    {
+      "kind": "card",
+      "id": "c13",
+      "phase": "learn",
+      "title": "Example: the start-to-end change",
+      "body": "From $100 to $106 (example): 6 ÷ 100 × 100 = **+6%**. From $100 to $97: **−3%**. A plus sign means the chart ended higher than it started; a minus sign means it ended lower.",
+      "why": "the real-data check asks whether the chart ended higher or lower.",
+      "art": "rc.m3.card13"
     },
     {
       "kind": "card",
       "id": "c7",
       "phase": "learn",
       "title": "How does the live check score a trend?",
-      "body": "Real charts are messier than Kim's drawings, so the real-data check uses one simple rule.\n- Uptrend: it ended 5% or more higher than it started, with the line heading up overall.\n- Downtrend: 5% or more lower, with the line heading down.\n- Sideways: it ended within 2% of where it started.\nAnything else counts as unclear and isn't asked.",
+      "body": "The real-data check uses one **simple rule**:\n- Uptrend: ended 5% or more higher, line heading up overall.\n- Downtrend: 5% or more lower, line heading down.\n- Sideways: ended within 2% of the start.\nAnything else is **unclear** and isn't asked.",
       "why": "read the swings first, then check the start-to-end change against this rule.",
       "art": "rc.m3.card7",
       "demo": {
@@ -400,7 +445,7 @@
       "id": "recap",
       "phase": "conquer",
       "title": "Recap: what you now know",
-      "body": "- Higher highs and higher lows = uptrend; lower highs and lower lows = downtrend; mixed swings = unclear.\n- The first lower low shows a change in the past, not a forecast.\n- The real-data check: 5% or more up or down, with the line heading that way, is a trend; within 2% is sideways.\nNext: Kim draws one calm line through the zigzags: the moving average."
+      "body": "- Higher highs and higher lows = uptrend; lower highs and lower lows = downtrend; mixed swings = unclear.\n- The first lower low shows a change in the past, not a forecast.\n- The real-data check: 5% or more up or down, with the line heading that way, is a trend; within 2% is sideways.\nNext: Kim draws you one calm line through the zigzags: the moving average."
     },
     {
       "kind": "live",

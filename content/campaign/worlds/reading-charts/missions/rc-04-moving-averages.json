@@ -9,17 +9,26 @@
       "id": "c1",
       "phase": "learn",
       "title": "What is a moving average?",
-      "body": "Yesterday Sollie read trends from swings. Today the zigzags make him dizzy, so Kim draws one calm line. A moving average is the average of the most recent closing prices: add the closes up, then divide by how many there are. A 7-day average adds the last 7 daily closes and divides by 7. This plain version is called a simple moving average, or SMA. Example: closes of 10, 12 and 14 give 36 ÷ 3 = 12.",
-      "why": "one number sums up where price has been lately.",
+      "body": "Yesterday you read trends from swings. Today the zigzags make you dizzy, so Kim draws one calm line. A **moving average** is the average of the most recent closing prices: add the closes up, then divide by how many.",
+      "why": "an average turns many closes into one number.",
       "say": "Too many zigzags? One calm line helps you see the shape.",
       "art": "rc.m4.card1"
+    },
+    {
+      "kind": "card",
+      "id": "c8",
+      "phase": "learn",
+      "title": "What is a simple moving average?",
+      "body": "A **7-day average** adds the last 7 daily closes and divides by 7. This plain version is called a **simple moving average**, or SMA. Example: closes of 10, 12 and 14 give 36 ÷ 3 = 12.",
+      "why": "one number sums up where price has been lately.",
+      "art": "rc.m4.card8"
     },
     {
       "kind": "card",
       "id": "c2",
       "phase": "learn",
       "title": "What is noise, and why does an average smooth it?",
-      "body": "\"Why is your line so calm?\" Sollie asks. Noise means the small, random-looking jumps in price from day to day. An average moves more slowly than price, because one wild day is only one of seven numbers. That smooths out the noise and shows the general direction. Longer averages are smoother still: a 30-day average barely twitches when one day goes wild.",
+      "body": "\"Why is your line so calm?\" you ask. **Noise** means the small, random-looking jumps in price from day to day. An average moves more **slowly**: one wild day is only one of seven numbers. **Longer** averages are smoother still.",
       "why": "smoothing helps you see the direction behind the daily noise.",
       "art": "rc.m4.card2"
     },
@@ -28,8 +37,8 @@
       "id": "c3",
       "phase": "learn",
       "title": "What does price above or below its average mean?",
-      "body": "Next, Kim checks price against its average, like a wall against her plumb line.\n- Price above a rising average: often goes with an uptrend; recent closes beat the recent norm.\n- Price below a falling average: often goes with a downtrend.\n- Price crossing back and forth over a flat average: suggests no clear trend.\nThese are rules of thumb that describe the chart, not promises about tomorrow.",
-      "why": "price against its average is a fast first read of a chart.",
+      "body": "Next, Kim checks price against its average, like a wall against her plumb line.\n- Above a rising average: often goes with an **uptrend**.\n- Below a falling average: often a **downtrend**.\n- Crossing back and forth over a flat one: no clear trend.",
+      "why": "rules of thumb that describe the chart, not promises about tomorrow.",
       "art": "rc.m4.card3",
       "demo": {
         "illustration": true,
@@ -84,25 +93,43 @@
       "id": "c4",
       "phase": "learn",
       "title": "What is a lagging indicator?",
-      "body": "Sollie notices Kim's line turns after price does. That's because a moving average is a lagging indicator: it follows price instead of leading it. It's built only from past closes, so when price turns, the average turns later. It shows where price was, not where it's going. Think of footprints in the sand: they show where someone walked, not where they'll walk next. No average knows tomorrow's close.",
-      "why": "no average can tell you tomorrow's price.",
+      "body": "You notice Kim's line turns **after** price does. That's because a moving average is a **lagging indicator**: it's built only from past closes, so it follows price instead of leading it.",
+      "why": "when price turns, the average turns later.",
       "art": "rc.m4.card4"
+    },
+    {
+      "kind": "card",
+      "id": "c9",
+      "phase": "learn",
+      "title": "Example: footprints in the sand",
+      "body": "Think of **footprints** in the sand: they show where someone walked, not where they'll walk next. A moving average shows where price **was**, not where it's going. No average knows tomorrow's close.",
+      "why": "no average can tell you tomorrow's price.",
+      "art": "rc.m4.card9"
     },
     {
       "kind": "card",
       "id": "c5",
       "phase": "learn",
       "title": "Why is it called a moving average?",
-      "body": "\"Why is it called moving?\" asks Sollie. Each new day, the oldest close drops out of the 7-day window and the newest joins, so the window moves along the chart. If the new close is higher than the one dropping out, the average rises; if lower, it falls. Example: an average of $100 yesterday and $102 today is rising. Recent closes were higher than older ones.",
-      "why": "the real-data check asks which way the average is heading.",
+      "body": "\"Why is it called moving?\" you ask. Each new day, the **oldest close** drops out of the 7-day window and the **newest** joins, so the window moves along the chart.",
+      "why": "the window slides along one day at a time.",
       "art": "rc.m4.card5"
+    },
+    {
+      "kind": "card",
+      "id": "c10",
+      "phase": "learn",
+      "title": "Is the average rising or falling?",
+      "body": "If the new close is **higher** than the one dropping out, the average rises; if lower, it falls. Example: an average of $100 yesterday and $102 today is **rising**: recent closes were higher than older ones.",
+      "why": "the real-data check asks which way the average is heading.",
+      "art": "rc.m4.card10"
     },
     {
       "kind": "card",
       "id": "c6",
       "phase": "learn",
       "title": "Why use a short and a long average?",
-      "body": "Then Kim draws a second, slower line. Different lengths answer different questions.\n- A 7-day average: follows the last week closely.\n- A 30-day or 200-day average: shows the bigger picture, but reacts even later.\nChart readers often draw two at once. Neither is 'right'; they just smooth over different windows, like this week's weather compared with the whole season's.",
+      "body": "Then Kim draws a second, slower line.\n- A 7-day average: follows the last week closely.\n- A 30-day or 200-day average: shows the **bigger picture**, but reacts even later.\nNeither is 'right', like this week's weather against the season's.",
       "why": "longer windows give smoother lines and later reactions.",
       "art": "rc.m4.card6"
     },
@@ -111,9 +138,18 @@
       "id": "c7",
       "phase": "learn",
       "title": "What are a golden cross and a death cross?",
-      "body": "Where Kim's two lines meet, Sollie hears some scary names. A crossover is when two lines on a chart swap places.\n- Golden cross: a short average, often the 50-day, crosses above a long one, often the 200-day.\n- Death cross: it crosses below.\nDramatic names, but they only say recent closes moved above or below the longer-term average. Both come late, like every average.",
-      "why": "crossover names describe the past; they are not instructions.",
+      "body": "Where Kim's two lines meet, you hear some scary names. A **crossover** is when two lines on a chart swap places.\n- Golden cross: a short average, often the 50-day, crosses above a long one, often the 200-day.\n- Death cross: it crosses below.",
+      "why": "two lines swapping places has a name, nothing more.",
       "art": "rc.m4.card7"
+    },
+    {
+      "kind": "card",
+      "id": "c11",
+      "phase": "learn",
+      "title": "What do the crosses really say?",
+      "body": "Dramatic names, but they only say recent closes moved **above or below** the longer-term average. Both come **late**, like every average, so they describe the past.",
+      "why": "crossover names describe the past; they are not instructions.",
+      "art": "rc.m4.card11"
     },
     {
       "kind": "choice",
@@ -254,7 +290,7 @@
       "id": "recap",
       "phase": "conquer",
       "title": "Recap: what you now know",
-      "body": "- A moving average = the sum of recent closes ÷ how many; a 7-day one uses the last 7.\n- It smooths the noise (longer ones more) and rises when new closes beat the ones dropping out.\n- Above a rising average or below a falling one describes the past; averages always lag.\nNext: Kim zooms in on single bricks: the candle patterns worth knowing."
+      "body": "- A moving average = the sum of recent closes ÷ how many; a 7-day one uses the last 7.\n- It smooths the noise (longer ones more) and rises when new closes beat the ones dropping out.\n- Above a rising average or below a falling one describes the past; averages always lag.\nNext: Kim shows you single bricks: the candle patterns worth knowing."
     },
     {
       "kind": "live",

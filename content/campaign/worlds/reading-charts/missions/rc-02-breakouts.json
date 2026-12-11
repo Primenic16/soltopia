@@ -9,7 +9,7 @@
       "id": "c1",
       "phase": "learn",
       "title": "What is a breakout?",
-      "body": "Yesterday Sollie marked a range's floor and ceiling. Today he asks Kim: \"What if price climbs right out?\" A breakout is when a candle closes beyond a level that held price in a range: above resistance, or below support. The close is the candle's last price for its time slot. Example: price bounced between $100 and $110 for two weeks, then a daily candle closed at $114. For now, price has left the room it was stuck in.",
+      "body": "Sollie brings you back to the site. Yesterday you marked a range's floor and ceiling. What if price climbs right out? A **breakout** is a candle **closing** beyond a level that held price in a range: above resistance, or below support.",
       "why": "breakouts mark the moments a chart changes shape.",
       "say": "Price climbed out of the range? Wait for the close before you trust it.",
       "art": "rc.m2.card1",
@@ -57,10 +57,19 @@
     },
     {
       "kind": "card",
+      "id": "c7",
+      "phase": "learn",
+      "title": "Example: a breakout",
+      "body": "The **close** is a candle's last price for its time slot. Example: price bounced between $100 and $110 for two weeks, then a daily candle closed at **$114**. For now, price has left the room it was stuck in.",
+      "why": "a close beyond the level is what makes it a breakout.",
+      "art": "rc.m2.card7"
+    },
+    {
+      "kind": "card",
       "id": "c2",
       "phase": "learn",
       "title": "What is a fakeout?",
-      "body": "The next day, the same chart tricks Sollie. A fakeout, also called a false breakout, is when price pokes past a level, then falls straight back inside the range. Example: resistance at $110, a candle reaches $113 but closes at $107. It's like Tomas stepping out of the shop, feeling the rain and walking straight back in. He touched outside, but he didn't leave. Fakeouts are common around busy levels.",
+      "body": "The next day, the same chart tricks you. A **fakeout**, also called a false breakout, is when price pokes past a level, then falls straight back inside the range. Example: resistance at $110, a candle reaches $113 but closes at **$107**.",
       "why": "not every poke past a level is a real break.",
       "art": "rc.m2.card2",
       "demo": {
@@ -107,28 +116,55 @@
     },
     {
       "kind": "card",
+      "id": "c8",
+      "phase": "learn",
+      "title": "Example: Tomas and the rain",
+      "body": "A fakeout is like Tomas stepping out of the shop, feeling the rain and walking straight back in. He **touched** outside, but he didn't **leave**. Fakeouts are **common** around busy levels.",
+      "why": "not every poke past a level is a real break.",
+      "art": "rc.m2.card8"
+    },
+    {
+      "kind": "card",
       "id": "c3",
       "phase": "learn",
       "title": "Why does the close matter more than the wick?",
-      "body": "\"How do I tell them apart?\" Sollie asks. Kim points at two parts of the candle.\n- Wick: shows how far price reached during the candle.\n- Close: shows where it ended up.\nA wick past resistance that closes back inside means price got there and was pushed back, which traders call a rejection. A full close beyond the level means price was still there when the candle finished. So a close is stronger evidence than a wick.",
+      "body": "\"How do I tell them apart?\" you ask. Kim points at two parts of the candle.\n- Wick: shows how far price reached during the candle.\n- Close: shows where it ended up.\nSo a **close** is stronger evidence than a **wick**.",
       "why": "reading the close, not the wick, helps you tell breakouts from fakeouts.",
       "art": "rc.m2.card3"
+    },
+    {
+      "kind": "card",
+      "id": "c9",
+      "phase": "learn",
+      "title": "What is a rejection?",
+      "body": "A wick past resistance that closes back inside means price got there and was pushed back: traders call it a **rejection**. A full **close beyond** the level means price was still there when the candle finished.",
+      "why": "reading the close, not the wick, helps you tell breakouts from fakeouts.",
+      "art": "rc.m2.card9"
     },
     {
       "kind": "card",
       "id": "c4",
       "phase": "learn",
       "title": "What does volume add to a breakout?",
-      "body": "Kim adds a second check, like testing how much weight a beam can hold. Volume is the money traded during a candle, as Ali showed in Market Fundamentals. A breakout on high volume means a lot of money changed hands as price crossed the level, so the move had real weight behind it. A breakout on low volume says less. Either way it can still fail. Volume describes what happened, not what comes next.",
-      "why": "high volume adds weight to a breakout but never guarantees it.",
+      "body": "Kim adds a second check, like testing how much weight a beam can hold. **Volume** is the money traded during a candle, as Ali showed you. A breakout on **high volume** means a lot of money changed hands as price crossed the level.",
+      "why": "volume shows how much weight was behind the move.",
       "art": "rc.m2.card4"
+    },
+    {
+      "kind": "card",
+      "id": "c10",
+      "phase": "learn",
+      "title": "Can a high-volume breakout fail?",
+      "body": "A breakout on high volume had real weight behind it. A breakout on **low volume** says less. Either way, it **can still fail**: volume describes what happened, not what comes next.",
+      "why": "high volume adds weight to a breakout but never guarantees it.",
+      "art": "rc.m2.card10"
     },
     {
       "kind": "card",
       "id": "c5",
       "phase": "learn",
       "title": "What is a breakdown?",
-      "body": "\"Can a floor give way too?\" Sollie asks. Yes: a breakdown is a breakout downwards, a candle closing below support. The same checks apply.\n- A wick below support that closes back inside: a possible fakeout.\n- A full close below it: stronger evidence.\nExample: support at $50, a daily candle closes at $47. Neither a breakout nor a breakdown tells you how far price will travel afterwards, or whether it will come back.",
+      "body": "\"Can a floor give way too?\" you ask. Yes: a **breakdown** is a breakout downwards, a candle closing below support. The same checks apply.\n- A wick below support that closes back inside: a possible fakeout.\n- A full close below it: stronger evidence.",
       "why": "a level can give way in either direction.",
       "art": "rc.m2.card5",
       "demo": {
@@ -175,12 +211,30 @@
     },
     {
       "kind": "card",
+      "id": "c11",
+      "phase": "learn",
+      "title": "Example: a breakdown",
+      "body": "Support at $50, a daily candle closes at **$47** (example). Neither a breakout nor a breakdown tells you **how far** price will travel afterwards, or whether it will come back.",
+      "why": "a break describes the past, not the size of the next move.",
+      "art": "rc.m2.card11"
+    },
+    {
+      "kind": "card",
       "id": "c6",
       "phase": "learn",
       "title": "What is confirmation?",
-      "body": "At lunchtime Sollie wants to shout \"breakout!\", but Kim makes him wait. Confirmation means waiting for proof before you name what you see. A daily candle isn't finished until the day ends: until then, its body and wicks can still change. So a breakout is only confirmed once a candle has closed beyond the level. Mid-day, price above resistance is just a possible breakout. It's like not judging a football match at half-time.",
-      "why": "an unfinished candle can still change its story.",
+      "body": "At lunchtime you want to shout \"breakout!\", but Kim makes you wait. **Confirmation** means waiting for proof before you name what you see. A daily candle isn't **finished** until the day ends.",
+      "why": "proof only comes at the close.",
       "art": "rc.m2.card6"
+    },
+    {
+      "kind": "card",
+      "id": "c12",
+      "phase": "learn",
+      "title": "When is a breakout confirmed?",
+      "body": "Until the day ends, a candle's body and wicks can still change. So a breakout is only **confirmed** once a candle has **closed** beyond the level. Mid-day, it's just a possible breakout, like a football match at half-time.",
+      "why": "an unfinished candle can still change its story.",
+      "art": "rc.m2.card12"
     },
     {
       "kind": "chart-pick",
@@ -353,7 +407,7 @@
       "id": "recap",
       "phase": "conquer",
       "title": "Recap: what you now know",
-      "body": "- A breakout closes beyond a level after a range; a fakeout pokes past and closes back inside.\n- Closes beat wicks, and high volume shows a lot of money changed hands, but any break can still fail.\n- Today's real-data check reviews Mission 1: the ceiling and floor a breakout would have to escape.\nNext: Kim shows Sollie how a chart's peaks and dips build a trend, floor by floor."
+      "body": "- A breakout closes beyond a level after a range; a fakeout pokes past and closes back inside.\n- Closes beat wicks, and high volume shows a lot of money changed hands, but any break can still fail.\n- Today's real-data check reviews Mission 1: the ceiling and floor a breakout would have to escape.\nNext: Kim shows you how a chart's peaks and dips build a trend, floor by floor."
     },
     {
       "kind": "live",
