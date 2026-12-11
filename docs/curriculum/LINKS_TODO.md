@@ -6,4 +6,4 @@
 | so-06-nfts, card `mkt` ("Where Ellie lists her NFTs: marketplaces") | `https://opensea.io` | Same link as above. |
 | Mentor and history X handles | various `https://x.com/...` | Verify each handle before launch. |
 
-Platform facts used (checked 2026-12-11): OpenSea lists NFTs on Ethereum and many other chains, including Solana; Magic Eden began on Solana in 2021 and has refocused on Solana; Tensor is a Solana NFT marketplace for frequent traders. Re-check before launch, since marketplaces change chains often.
+Platform facts used (checked 2026-12-11; Magic Eden removed at the owner's request, it has closed): OpenSea lists NFTs on Ethereum and many other chains, including Solana; Tensor is a Solana NFT marketplace for frequent traders. Re-check before launch, since marketplaces change chains often.
