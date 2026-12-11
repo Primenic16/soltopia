@@ -73,7 +73,7 @@ The one cost of (b) is that UI changes ship through store review. Lesson content
 ## Everyday commands
 
 ```bash
-npm run mobile:build      # static export into out-mobile/ (set NEXT_PUBLIC_API_BASE first)
+npm run mobile:build      # static export into out-mobile/, calling the live API (override with NEXT_PUBLIC_API_BASE)
 npx cap sync              # copy it into android/ and ios/
 npm run mobile:assets     # regenerate icon + splash from logo 67 (tools/make_app_assets.py + @capacitor/assets)
 npx cap open android      # Android Studio
@@ -137,5 +137,10 @@ Use this in the store descriptions and the review notes. The app has no single A
 - Android (Pixel 8 emulator, Android 17 / API 37): the debug APK installs and runs. Splash, onboarding and Home work, and the live CoinGecko board loads through the API. `/api/rival`, `/api/desk`, `/api/market/candles` and `POST /api/quest` all return 200 from inside the app. Safe areas measure 51 px top and 24 px bottom, and the nav clears the home bar. The status-bar strip and icon colour follow the screen. Back on the first screen minimises the app.
 - On Android 12 and later, the system launch screen shows the app icon on purple (an Android rule), and then the web splash with the full logo plays.
 - iOS: the platform has been added and is portrait only, but it hasn't been run in the Simulator yet (Play first).
-- Cloudflare: builds, and runs in the local Workers runtime (website, every API, CORS). The Android emulator app got live CoinGecko data from it. Not deployed yet: that needs your Cloudflare account and OK.
-- Not done: deploying the API, signing, store accounts and screenshots for the listing. All of these need your OK or your accounts.
+- **Live on Cloudflare (deployed with the owner's OK): https://soltopia.machineprime.workers.dev**
+  - The website and every API return 200 (about 0.05 s), and the quest POST works.
+  - CORS admits only the app's origins, and the CoinGecko key appears in no response.
+  - The key is a Worker secret. KV namespace `soltopia-cache` holds the cache.
+- The Android app now calls the live API by default (`npm run mobile:build`), and the emulator shows live CoinGecko prices from it over the internet.
+- To redeploy after changes: `npm run cf:build && npm run cf:deploy`. The key stays set.
+- Not done: signing, store accounts, the privacy policy page and the listing screenshots. All of these need your OK or your accounts.

@@ -15,8 +15,8 @@
     { "binding": "WORKER_SELF_REFERENCE", "service": "soltopia" }
   ],
   "kv_namespaces": [
-    // OpenNext page + data cache. Wrangler creates the namespace on the first deploy (no id needed here).
-    { "binding": "NEXT_INC_CACHE_KV" }
+    // OpenNext page + data cache: KV namespace "soltopia-cache" (an id, not a secret).
+    { "binding": "NEXT_INC_CACHE_KV", "id": "5d10d2c4357141b89205e766e77f38a5" }
   ],
   "vars": {
     "COINGECKO_API_PLAN": "pro"
