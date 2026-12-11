@@ -9,9 +9,9 @@
       "id": "c1",
       "phase": "learn",
       "title": "How do you guard your seed phrase and private key?",
-      "body": "Yesterday Sollie learned the too-good-to-be-true tricks. Today he and Bernie write his safety checklist on the tower's board. Rule one: your seed phrase and private key are the whole wallet.\n- Never share them.\n- Never type them into a website, chat or form.\n- Never photograph them.\n- Keep the seed phrase written on paper or metal, offline, somewhere private.\nAnyone asking for them is trying to steal from you.",
-      "why": "guard these two and most scams can't touch you.",
-      "say": "Grab the marker, Sollie. We're writing your safety rules on the board.",
+      "body": "Yesterday you learned the too-good-to-be-true tricks. Today you and Bernie write your checklist. Rule one: your **seed phrase** and **private key** are the whole wallet.\n- Never share them.\n- Never type them into a site, chat or form.\n- Never photograph them.",
+      "why": "keep the seed on paper or metal, offline. Anyone asking is a thief.",
+      "say": "Grab the marker. We're writing your safety rules on the board.",
       "art": "ws.m10.card1"
     },
     {
@@ -19,8 +19,8 @@
       "id": "c2",
       "phase": "learn",
       "title": "How do you check a send?",
-      "body": "Rule two, before every send:\n- Paste the address, then check its first and last characters.\n- Match the network on both sides.\n- Send to a wallet address, never to a token address.\n- On Solana, keep a little SOL for fees.\n- Big amount, new address? Send a small test transaction first.\nSends usually can't be undone.",
-      "why": "a minute of checking protects money you can't get back.",
+      "body": "Rule two, before every **send**:\n- Paste the address; check first and last characters.\n- Match the network on both sides.\n- Send to a wallet address, never a token address.\n- On Solana, keep a little SOL for fees.\n- Big amount, new address? **Test** small first.",
+      "why": "sends can't be undone, so a minute of checking pays.",
       "art": "ws.m10.card2"
     },
     {
@@ -28,8 +28,8 @@
       "id": "c3",
       "phase": "learn",
       "title": "How do you split hot and cold?",
-      "body": "Rule three: know where your coins sit.\n- On an exchange: the company holds the keys. Easy, but you trust it.\n- In your own wallet: you hold them. Full control, full responsibility.\nMany people keep a small amount in a hot wallet for everyday use and the rest in a cold wallet. Example: Ellie keeps a small float in her till and the rest locked away.",
-      "why": "knowing who holds the keys tells you who you're trusting.",
+      "body": "Rule three: know where your coins sit.\n- On an exchange: the company holds the keys. Easy, but you trust it.\n- Own wallet: you hold them. Full control, full responsibility.\nMany keep a little in a **hot wallet** and the rest in a **cold wallet**.",
+      "why": "like Ellie: a small float in her till, the rest locked away.",
       "art": "ws.m10.card3"
     },
     {
@@ -37,8 +37,8 @@
       "id": "c4",
       "phase": "learn",
       "title": "How do you handle offers and DMs?",
-      "body": "Rule four, for offers and DMs:\n- Ignore 'support' DMs, unknown links and giveaways that want you to send first.\n- Guaranteed returns, countdowns and FOMO are red flags.\n- Screenshots of profits prove nothing: they're easy to fake.\n- Never sign on a site you didn't open yourself.\nWhen in doubt, don't click: closing a tab costs nothing, while one wrong signature can cost everything.",
-      "why": "slowing down is free, and it beats most scams.",
+      "body": "Rule four, for **offers** and **DMs**:\n- Ignore 'support' DMs, unknown links and send-first giveaways.\n- Guaranteed returns, countdowns and FOMO are red flags.\n- Profit screenshots prove nothing: they're easy to fake.\n- Never sign on a site you didn't open yourself.",
+      "why": "closing a tab costs nothing; one wrong signature can cost everything.",
       "art": "ws.m10.card4"
     },
     {
@@ -46,8 +46,8 @@
       "id": "c5",
       "phase": "learn",
       "title": "How do you check a token?",
-      "body": "Rule five: check the token before you receive or swap it. Names and tickers are easy to copy; the token address isn't. A token like USDC has its own token address on each network, so check the one for the network you're using, on the official site or CoinGecko. No 0x means Solana.",
-      "why": "the right token on the right network is two checks, not one.",
+      "body": "Rule five: check the **token** before you receive or swap it. Names and tickers are easy to copy; the **token address** isn't. USDC has its own token address on each network, so check the one for yours, on the official site or CoinGecko.",
+      "why": "no 0x means Solana: right token, right network, two checks.",
       "art": "ws.m10.card5"
     },
     {
@@ -55,17 +55,26 @@
       "id": "c6",
       "phase": "learn",
       "title": "What is two-factor authentication (2FA)?",
-      "body": "Rule six guards Sollie's exchange account. Two-factor authentication, or 2FA, means logging in needs two things: your password and a one-time code. Turn it on for every exchange account. Example: an authenticator app makes a new 6-digit code every 30 seconds. That's safer than codes by text message, because scammers can trick a phone company into moving your number to their SIM card: a SIM swap.",
+      "body": "Rule six guards your exchange account. **Two-factor authentication**, or **2FA**, means logging in needs your password plus a one-time code. Turn it on for every exchange account. Example: an authenticator app makes a new 6-digit code every 30 seconds.",
       "why": "a stolen password alone can't open an account protected by 2FA.",
       "art": "ws.m10.card7"
+    },
+    {
+      "kind": "card",
+      "id": "c8",
+      "phase": "learn",
+      "title": "What is a SIM swap?",
+      "body": "App codes are safer than **text-message** codes. Why? Scammers can trick a phone company into moving your number to their SIM card: a **SIM swap**. Then your texted codes go to them.",
+      "why": "an authenticator app keeps your codes off your phone number.",
+      "art": "ws.m10.card8"
     },
     {
       "kind": "card",
       "id": "c7",
       "phase": "learn",
       "title": "Why is safety a habit?",
-      "body": "'Is that the whole list?' asks Sollie. The last rule is a habit, not luck. Bernie checks the flags before every swim, even on calm days. Do the same: check the address, the network, who's asking and why, every single time. Write your own rules down and keep them. Example: many losses come from one rushed step, not from a clever hacker.",
-      "why": "habits protect you on the day you're tired or in a hurry.",
+      "body": "'Is that the whole list?' you ask. The last rule is a **habit**. Bernie checks the flags before every swim, even on calm days. Check the address, the network, who's asking and why, **every time**. Write your rules down.",
+      "why": "many losses come from one rushed step, not a clever hacker.",
       "art": "ws.m10.card6"
     },
     {
@@ -176,7 +185,7 @@
       "id": "recap",
       "phase": "conquer",
       "title": "Recap: what you now know",
-      "body": "- Guard your seed phrase and key; keep the seed offline.\n- Before sending: paste, check start and end, match the network, send to a wallet address, keep SOL for fees.\n- Check the token address, not the ticker, and slow down when anyone rushes you.\nNext: Bernie's final test for Wallets and Safety."
+      "body": "- Guard your seed phrase and key; keep the seed offline.\n- Before sending: paste, check start and end, match the network, send to a wallet address, keep SOL for fees.\n- Check the token address, not the ticker, and slow down when anyone rushes you.\nNext: Bernie sets your final test for Wallets and Safety."
     },
     {
       "kind": "live",

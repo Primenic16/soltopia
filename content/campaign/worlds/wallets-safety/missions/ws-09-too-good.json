@@ -9,18 +9,27 @@
       "id": "c1",
       "phase": "learn",
       "title": "What is a Ponzi scheme?",
-      "body": "Yesterday Sollie learned to spot fake sites and fake tokens. Today Mia shows him an offer: 'earn 5% a day, guaranteed'. A Ponzi scheme promises big, steady, often 'guaranteed' returns, then pays early members with money from newer members, not from real profit. It collapses when new money slows down. Prices swing both ways, so nobody can honestly guarantee a return. A guarantee means someone is lying, or doesn't understand the risk.",
-      "why": "a guarantee is the clearest red flag there is.",
+      "body": "Yesterday you learned to spot fakes. Today Mia shows you an offer: 'earn 5% a day, guaranteed'. A **Ponzi scheme** promises big, steady returns, then pays early members with newer members' money, not real profit. It collapses when new money slows down.",
+      "why": "old members get paid by new ones, until the new ones stop.",
       "say": "5% a day, guaranteed? When it sounds too good, it usually is.",
       "art": "ws.m9.card1"
+    },
+    {
+      "kind": "card",
+      "id": "c8",
+      "phase": "learn",
+      "title": "Why is a guarantee a red flag?",
+      "body": "Prices swing both ways, so nobody can honestly **guarantee** a return. A guarantee means someone is **lying**, or doesn't understand the risk.",
+      "why": "a guarantee is the clearest red flag there is.",
+      "art": "ws.m9.card8"
     },
     {
       "kind": "card",
       "id": "c2",
       "phase": "learn",
       "title": "What is a rug pull?",
-      "body": "Mia's chat also hypes a brand-new token. Bernie has seen this before. In a rug pull, a team launches a token and hypes it, buyers pile in, then the team takes the money and vanishes. Often they pull the liquidity, the money that lets holders sell, so the price collapses and nobody can get out. Warning signs:\n- an anonymous team\n- liquidity that isn't locked",
-      "why": "knowing the pattern helps you spot it before you buy in.",
+      "body": "Mia's chat hypes a new token. In a **rug pull**, a team hypes a token, buyers pile in, then the team takes the money and vanishes, often pulling the **liquidity** that lets holders sell. Warning signs:\n- an anonymous team\n- liquidity that isn't locked",
+      "why": "knowing the pattern helps you spot it early.",
       "art": "ws.m9.card2"
     },
     {
@@ -28,8 +37,8 @@
       "id": "c3",
       "phase": "learn",
       "title": "What is locked liquidity?",
-      "body": "'How can a team just take the money?' asks Sollie. A token's liquidity often sits in a trading pool: money ready for people to buy and sell against.\n- Locked liquidity: held by a smart contract, so the team can't take it out until a set date.\n- Unlocked liquidity: can be withdrawn by the team at any time.\nExample: pull it all, and holders are left with tokens nobody can buy.",
-      "why": "unlocked liquidity is the door a rug pull walks out of.",
+      "body": "'How can a team just take it?' you ask. A token's liquidity often sits in a **trading pool**: money ready for buying and selling.\n- Locked liquidity: a smart contract holds it until a set date.\n- Unlocked liquidity: the team can withdraw it anytime.",
+      "why": "pull it all, and holders keep tokens nobody can buy.",
       "art": "ws.m9.card5"
     },
     {
@@ -37,7 +46,7 @@
       "id": "c4",
       "phase": "learn",
       "title": "What is a pump and dump?",
-      "body": "Next, the chat starts shouting about a tiny coin. In a pump and dump, a group quietly buys a tiny coin, then hypes it everywhere.\n- The pump: new buyers rush in and the price shoots up.\n- The dump: the group sells everything to those late buyers and the price crashes.\nExample: a sudden volume spike on a tiny coin, with loud hype around it, is a warning sign.",
+      "body": "In a **pump and dump**, a group quietly buys a tiny coin, then hypes it.\n- The pump: buyers rush in, the price shoots up.\n- The dump: they sell to late buyers; the price crashes.\nWarning: a sudden **volume spike** plus hype.",
       "why": "if you hear about the pump, you're probably the late buyer.",
       "art": "ws.m9.card3"
     },
@@ -46,7 +55,7 @@
       "id": "c5",
       "phase": "learn",
       "title": "What is FOMO?",
-      "body": "Mia feels it already: everyone else seems to be getting rich. FOMO, short for fear of missing out, is that worry, and scammers use it on purpose:\n- 'Buy now before it's too late!'\n- countdown timers\n- 'only 10 spots left'\nIt pushes you to act before you think. Honest projects don't rush you. Example: feel rushed? Close the app and come back tomorrow.",
+      "body": "Mia feels everyone else is getting rich. **FOMO**, fear of missing out, is that worry, and scammers use it:\n- 'Buy now before it's too late!'\n- countdown timers\n- 'only 10 spots left'\nHonest projects don't rush you. Feel rushed? Close the app.",
       "why": "rushing you is how scammers stop you checking.",
       "art": "ws.m9.card4"
     },
@@ -55,7 +64,7 @@
       "id": "c6",
       "phase": "learn",
       "title": "What is a memecoin?",
-      "body": "The coin in Mia's chat is a memecoin. A memecoin is a coin built on a joke, a meme or an internet trend, often with no product behind it. Its price runs on attention, so it can swing 30% in a week, up or down (example). To compare swings, compare the size and ignore the sign: −40% is a bigger swing than +25%.",
+      "body": "The coin in Mia's chat is a **memecoin**: a coin built on a joke, meme or internet trend, often with no product. Its price runs on attention, so it can swing 30% in a week (example). Compare swings by size, ignoring the sign: −40% beats +25%.",
       "why": "hype-driven coins are where pumps, rugs and copycats gather.",
       "art": "ws.m9.card6"
     },
@@ -64,8 +73,8 @@
       "id": "c7",
       "phase": "learn",
       "title": "What is an all-time high?",
-      "body": "A month later, Mia's coin is far below its peak. A coin's all-time high, or peak, is the highest price it ever reached. Example: '80% below its peak' means it's now 80% lower, so a coin that peaked at $1 would be at $0.20.\n- Close to the peak: less than 25% below.\n- Very far: more than 75% below.\nPast falls are history, not a forecast.",
-      "why": "buying at peak hype can mean a long way down.",
+      "body": "Later, Mia's coin is far below its peak. A coin's **all-time high**, or peak, is the highest price it ever reached. '80% below its peak': a $1 peak is now $0.20 (example).\n- Close: less than 25% below.\n- Very far: more than 75% below.",
+      "why": "past falls are history, not a forecast.",
       "art": "ws.m9.card7"
     },
     {
@@ -170,7 +179,7 @@
       "id": "recap",
       "phase": "conquer",
       "title": "Recap: what you now know",
-      "body": "- Guaranteed returns and pressure are red flags; slow down.\n- Rug pull: buyers pile in, the team pulls unlocked liquidity and vanishes. Pump and dump: hype, spike, crash.\n- Peak = all-time high; '% below peak' shows how far it fell. Compare swings by size, ignoring the sign.\nNext: Sollie writes his own safety checklist with Bernie."
+      "body": "- Guaranteed returns and pressure are red flags; slow down.\n- Rug pull: buyers pile in, the team pulls unlocked liquidity and vanishes. Pump and dump: hype, spike, crash.\n- Peak = all-time high; '% below peak' shows how far it fell. Compare swings by size, ignoring the sign.\nNext: you write your own safety checklist with Bernie."
     },
     {
       "kind": "live",

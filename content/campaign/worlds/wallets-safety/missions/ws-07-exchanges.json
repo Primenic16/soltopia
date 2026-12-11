@@ -9,18 +9,27 @@
       "id": "c1",
       "phase": "learn",
       "title": "What is a CEX?",
-      "body": "Yesterday Sollie learned what fees cost. Today he asks where people actually trade crypto. A CEX, or centralised exchange, is a company that runs a marketplace for crypto, like Coinbase or Kraken. You open an account and deposit money. It matches buyers with sellers, has a support desk, and is custodial: while your coins sit there, the exchange holds the keys. Example: a shop with staff behind the counter.",
-      "why": "a CEX is easy to start with, but you trust the company with your keys.",
+      "body": "Yesterday you learned what fees cost. Today: where do people trade? A **CEX**, or centralised exchange, is a company that runs a crypto marketplace, like Coinbase or Kraken. You open an account and deposit money. It matches buyers with sellers and has a support desk.",
+      "why": "a CEX is the easy way to start.",
       "say": "Two kinds of market: one run by a company, one run by code.",
       "art": "ws.m7.card1"
+    },
+    {
+      "kind": "card",
+      "id": "c8",
+      "phase": "learn",
+      "title": "Who holds the keys on a CEX?",
+      "body": "A **CEX** is **custodial**: while your coins sit there, the exchange holds the keys, not you. Example: a shop with staff behind the counter, who keep the stock for you.",
+      "why": "on a CEX, you trust the company with your keys.",
+      "art": "ws.m7.card8"
     },
     {
       "kind": "card",
       "id": "c2",
       "phase": "learn",
       "title": "What is KYC?",
-      "body": "To open an account, the CEX asks Sollie for his ID. KYC, short for know your customer, is the identity check a regulated exchange runs before you can trade: a photo of your ID, sometimes a selfie and proof of address. Laws in many countries require it, to fight fraud and money laundering. Example: a bank asks for your passport before opening an account.",
-      "why": "on a CEX, your trades are tied to you, not anonymous.",
+      "body": "To open an account, the CEX asks for your ID. **KYC**, short for know your customer, is the identity check a regulated exchange runs before you trade: ID photo, sometimes a selfie and proof of address. Many laws require it, against fraud and money laundering.",
+      "why": "like a bank asking for your passport: your trades are tied to you.",
       "art": "ws.m7.card7"
     },
     {
@@ -28,8 +37,8 @@
       "id": "c3",
       "phase": "learn",
       "title": "What is a DEX?",
-      "body": "'Is there a way without an account?' asks Sollie. A DEX, or decentralised exchange, is a set of smart contracts on a blockchain that swaps one token for another. You connect your own wallet and approve each swap yourself. No account, no KYC, and the keys stay with you. Example: a vending machine for tokens, with no shopkeeper. Uniswap is a well-known DEX on Ethereum.",
-      "why": "on a DEX you keep custody, but there's nobody to call.",
+      "body": "Is there a way without an account? A **DEX**, or decentralised exchange, is a set of smart contracts that swaps tokens. You connect your own wallet and approve each swap. No account, no KYC; the keys stay with you. **Uniswap** is a well-known DEX.",
+      "why": "a DEX is a token vending machine: you keep custody, but nobody to call.",
       "art": "ws.m7.card2"
     },
     {
@@ -37,8 +46,8 @@
       "id": "c4",
       "phase": "learn",
       "title": "What does each kind ask you to trust?",
-      "body": "Bernie lays the two side by side:\n- CEX: easy, has support and lets you buy with regular money, but you trust it, and it can freeze withdrawals.\n- DEX: you stay in control, but every mistake is yours, and anyone can list a token there, scams and copycats included.\nExample: many fake tokens appear on DEXs using famous names.",
-      "why": "pick knowing what each one asks you to trust.",
+      "body": "Bernie lays them side by side:\n- CEX: easy, has support, buys with regular money; but you trust it, and it can freeze withdrawals.\n- DEX: you stay in control, but mistakes are yours, and anyone can list a token there, **scams** and **copycats** included.",
+      "why": "many fake tokens on DEXs use famous names. Know what you trust.",
       "art": "ws.m7.card3"
     },
     {
@@ -46,16 +55,25 @@
       "id": "c5",
       "phase": "learn",
       "title": "Why is exchange volume shown in BTC?",
-      "body": "Sollie finds a list of exchanges, each with a big number in BTC. Volume is the amount traded in a period, usually 24 hours. Exchange volume is often shown in BTC, so exchanges in different countries can be compared in one unit. Example: 50,000 BTC means trades worth 50,000 bitcoin changed hands that day. The busiest exchange has the highest volume. High volume shows activity, not quality or safety.",
-      "why": "you'll spot the busiest exchange by volume in the real-data challenge.",
+      "body": "You find a list of exchanges, each with a big number in BTC. **Volume** is the amount traded in a period, usually 24 hours. Exchanges often show it in **BTC**, to compare them in one unit. Example: 50,000 BTC traded that day.",
+      "why": "one unit lets you compare exchanges in different countries.",
       "art": "ws.m7.card4"
+    },
+    {
+      "kind": "card",
+      "id": "c9",
+      "phase": "learn",
+      "title": "What does high volume tell you?",
+      "body": "The busiest exchange has the **highest volume**. But high volume shows **activity**, not quality or safety. Example: a crowded market is busy, not necessarily honest.",
+      "why": "you'll spot the busiest exchange by volume in the real-data challenge.",
+      "art": "ws.m7.card9"
     },
     {
       "kind": "card",
       "id": "c6",
       "phase": "learn",
       "title": "What is liquidity?",
-      "body": "Ali knows this one from his fish stall. Liquidity means how easily you can buy or sell something quickly, near the price you see, without moving that price.\n- Liquid: many buyers and sellers waiting.\n- Illiquid (thin): a big order can push the price against you.\nExample: Ali sells his catch fast at the busy dawn market, but slowly, and cheaper, at dusk.",
+      "body": "Ali knows this one. **Liquidity** is how easily you can buy or sell quickly, near the price you see, without moving it.\n- Liquid: many buyers and sellers.\n- Illiquid (thin): a big order pushes the price against you.\nExample: dawn market, fast sales; dusk, slow and cheaper.",
       "why": "high volume usually means better liquidity, not a better coin.",
       "art": "ws.m7.card5"
     },
@@ -64,8 +82,8 @@
       "id": "c7",
       "phase": "learn",
       "title": "What does a founding year tell you?",
-      "body": "Last, Sollie checks each exchange's founding year. A lower year means an older exchange, with a longer track record of handling customers' money. That's worth knowing, but it's no guarantee. Example: FTX was a big, well-known exchange before it collapsed in 2022. Old or new, a CEX still holds your keys.",
-      "why": "track record is one clue, never proof of safety.",
+      "body": "Last, you check each exchange's **founding year**. A lower year means an older exchange, with a longer **track record**. Worth knowing, but no guarantee. Example: FTX was big and well known before it collapsed in 2022.",
+      "why": "old or new, a CEX still holds your keys.",
       "art": "ws.m7.card6"
     },
     {
@@ -176,7 +194,7 @@
       "id": "recap",
       "phase": "conquer",
       "title": "Recap: what you now know",
-      "body": "- CEX = a company that holds your keys; DEX = a blockchain program you swap on from your own wallet.\n- Volume = how much was traded (often in BTC for exchanges): activity, not safety.\n- A lower founding year means a longer track record, but no guarantee.\nNext: Bernie shows Sollie the sharks' favourite tricks: fake sites, fake support and fake tokens."
+      "body": "- CEX = a company that holds your keys; DEX = a blockchain program you swap on from your own wallet.\n- Volume = how much was traded (often in BTC for exchanges): activity, not safety.\n- A lower founding year means a longer track record, but no guarantee.\nNext: Bernie shows you the sharks' favourite tricks: fake sites, fake support and fake tokens."
     },
     {
       "kind": "live",

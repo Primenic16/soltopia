@@ -6,12 +6,38 @@
   "steps": [
     {
       "kind": "card",
+      "id": "meet",
+      "phase": "learn",
+      "title": "Meet Bernie",
+      "body": "Sollie walks you down the beach to the lifeguard tower. Bernie lowers his binoculars and groans: 'Another one, Sollie?' Then he looks you over, sighs, and hands you a spare whistle. Out here, sharks hunt careless wallets, and he'd rather you met him first.",
+      "say": "Another one, Sollie? Fine. Stay close: the sharks out here want your seed phrase.",
+      "ask": {
+        "prompt": "Bernie: what do you already know about wallets and staying safe?",
+        "options": [
+          {
+            "label": "Nothing yet",
+            "reply": "Good. No bad habits to fix. We start in the shallows."
+          },
+          {
+            "label": "A little",
+            "reply": "Then we'll check what you know and fill the gaps. Sharks love gaps."
+          },
+          {
+            "label": "Quite a lot",
+            "reply": "Big talk. Prove it: take my skip test, or stay and brush up.",
+            "skipTest": true
+          }
+        ]
+      },
+      "art": "ws.meet"
+    },
+    {
+      "kind": "card",
       "id": "c1",
       "phase": "learn",
       "title": "Where are your coins really kept?",
-      "body": "Sollie leans over the rail of Bernie's lifeguard tower and his phone slips into the sea. 'My coins!' After Ellie's lessons on what crypto is, Bernie shows him where coins really live. Your crypto isn't stored inside your phone. It's recorded on the blockchain, the shared record that thousands of computers keep. Your phone only shows what that record says, like a banking app shows a balance the bank keeps. The sea doesn't change the record at all.",
-      "why": "losing a device doesn't mean losing your coins, as long as you can still reach your keys.",
-      "say": "Your phone's in the sea, but your coins aren't. Let me explain.",
+      "body": "Sollie bumps your phone off the rail, and it sinks into the sea. Bernie shrugs. Your crypto isn't stored in your phone. It's recorded on the **blockchain**, the shared record that thousands of computers keep. Your phone only shows that record.",
+      "why": "the sea can't touch the record. Like a banking app, your phone just displays it.",
       "art": "ws.m1.card1"
     },
     {
@@ -19,7 +45,7 @@
       "id": "c2",
       "phase": "learn",
       "title": "What is a crypto wallet?",
-      "body": "'Then what was the app on my phone?' asks Sollie. A crypto wallet is an app or a small device that holds your keys, not your coins. Keys are secret codes that prove the coins recorded on the blockchain belong to you, and let you move them. Example: Ali's boat sits by the sea, but whoever holds the boat-shed key decides who takes it out.",
+      "body": "A **crypto wallet** is an app or small device that holds your **keys**, not your coins. Keys are secret codes that prove the coins on the blockchain are yours, and let you move them.",
       "why": "whoever holds the keys controls the coins, so a wallet is really a key holder.",
       "art": "ws.m1.card2"
     },
@@ -28,8 +54,8 @@
       "id": "c3",
       "phase": "learn",
       "title": "What is a hot wallet?",
-      "body": "The app Sollie dropped was a hot wallet. A hot wallet is a wallet app on a device that's connected to the internet, like a phone app or a browser extension (a small add-on to your web browser).\n- Pro: it's free and handy for everyday sends.\n- Con: being online gives hackers and fake sites more chances to reach your keys.",
-      "why": "hot wallets trade some safety for convenience, so keep only pocket money there.",
+      "body": "Your drowned phone ran a **hot wallet**: a wallet app on an online device, like a phone app or a browser extension (a small add-on to your web browser).\n- Pro: free and handy for everyday sends.\n- Con: online means more chances for hackers and fake sites.",
+      "why": "hot wallets trade some safety for convenience: keep only pocket money there.",
       "art": "ws.m1.card3"
     },
     {
@@ -37,7 +63,7 @@
       "id": "c4",
       "phase": "learn",
       "title": "What is a cold wallet?",
-      "body": "'Is there a safer kind?' asks Sollie. A cold wallet keeps your keys offline, away from the internet, so a hacker far away can't reach them. Keeping keys this way is also called cold storage. Example: many people split their crypto like money at home:\n- Hot wallet: a small amount for spending, like pocket money.\n- Cold wallet: the rest, like savings in a locked drawer.",
+      "body": "A **cold wallet** keeps your keys offline, so a hacker far away can't reach them. This is also called **cold storage**. Many people split:\n- Hot wallet: a little for spending, like pocket money.\n- Cold wallet: the rest, like savings in a locked drawer.",
       "why": "the more you hold, the more it's worth keeping the keys offline.",
       "art": "ws.m1.card7"
     },
@@ -46,17 +72,26 @@
       "id": "c5",
       "phase": "learn",
       "title": "What is a hardware wallet?",
-      "body": "Bernie taps the rescue-boat key on his belt: a hardware wallet works like that. It's the most common kind of cold wallet: a small device, a bit like a USB stick, that stores your keys inside it. When you send:\n- Approve: you approve on the device's own screen.\n- Sign: it signs the transaction inside itself.\n- Send: only the signed message goes out.\nThe keys never touch the internet.",
+      "body": "Bernie taps the rescue-boat key on his belt. A **hardware wallet** is the most common kind of cold wallet: a small device, a bit like a USB stick, that stores your keys inside it. The keys never touch the internet.",
       "why": "keys that never go online are much harder to steal.",
       "art": "ws.m1.card5"
+    },
+    {
+      "kind": "card",
+      "id": "c8",
+      "phase": "learn",
+      "title": "How does a hardware wallet send?",
+      "body": "When you send with a **hardware wallet**:\n- Approve: you approve on the device's own screen.\n- Sign: it signs the transaction inside itself.\n- Send: only the signed message goes out.\nYour **keys** stay inside the device the whole time.",
+      "why": "even a hacked computer never sees your keys.",
+      "art": "ws.m1.card8"
     },
     {
       "kind": "card",
       "id": "c6",
       "phase": "learn",
       "title": "What is a wallet backup?",
-      "body": "'So how do I get back in?' asks Sollie. A backup is a copy of what your wallet needs to rebuild your keys. If your phone breaks, your coins stay on the blockchain, and the backup lets you restore the wallet on a new device. Most wallets give you this backup as a list of words, called a seed phrase (mission 3). Write it down on the day you set up the wallet.",
-      "why": "the backup is your only way back in.",
+      "body": "How do you get back in? A **backup** is a copy of what your wallet needs to rebuild your keys. If your phone breaks, it restores your wallet on a new device. Most wallets give it as a list of words: a **seed phrase**.",
+      "why": "the backup is your only way back in. Write it down on day one.",
       "art": "ws.m1.card4"
     },
     {
@@ -64,7 +99,7 @@
       "id": "c7",
       "phase": "learn",
       "title": "What if you lose your keys and your backup?",
-      "body": "Luckily, Sollie wrote his backup down. Without one, there's no bank to call. If you lose your keys and your backup, nobody can get your coins back: not the wallet company, not the network, not Soltopia. The coins still sit on the blockchain, but nobody can ever move them again. Example: a safe whose only key fell to the bottom of the sea.",
+      "body": "If you lose your **keys** and your **backup**, nobody can get your coins back: not the wallet company, not the network, not Soltopia. The coins stay on the blockchain, but nobody can move them again. Example: a safe whose only key sank to the seabed.",
       "why": "with your own wallet, keeping the backup safe is your job.",
       "art": "ws.m1.card6"
     },
@@ -179,7 +214,7 @@
       "id": "recap",
       "phase": "practise",
       "title": "Recap: what you now know",
-      "body": "- A wallet holds keys; your coins are recorded on the blockchain.\n- Hot wallet = online app, handy; cold or hardware wallet = keys offline, safer.\n- Write down your backup: without keys or backup, nobody can restore your wallet.\nNext: Bernie shows Sollie which part of his wallet he can share, and which he must hide."
+      "body": "- A wallet holds keys; your coins are recorded on the blockchain.\n- Hot wallet = online app, handy; cold or hardware wallet = keys offline, safer.\n- Write down your backup: without keys or backup, nobody can restore your wallet.\nNext: Bernie shows you which part of your wallet you can share, and which you must hide."
     }
   ]
 }
