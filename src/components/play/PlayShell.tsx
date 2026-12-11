@@ -228,7 +228,7 @@ function Onboarding() {
         {step === 3 && (
           <>
             <h1>{ONBOARDING_COPY.askGender}</h1>
-            <OptionList items={GENDERS} value={gender} onPick={setGender} />
+            <OptionList items={GENDERS} value={gender} onPick={(g) => { setGender(g); if (g !== gender) setLook(null); }} />
             <p className="onboard__note">{ONBOARDING_COPY.genderWhy}</p>
             {nav(Boolean(gender))}
           </>
