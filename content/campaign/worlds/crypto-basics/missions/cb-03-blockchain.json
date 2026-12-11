@@ -16,6 +16,15 @@
     },
     {
       "kind": "card",
+      "id": "h1",
+      "phase": "learn",
+      "title": "Where does the blockchain idea come from?",
+      "body": "Ellie taps her notebook. \"The idea is older than Bitcoin.\" In **1991**, researchers **Stuart Haber** and **W. Scott Stornetta** chained **time-stamped** documents so nobody could fake a date. It's often called the **first blockchain** idea, and Bitcoin's white paper cites them.",
+      "why": "blockchains grew from one goal: records nobody can secretly change.",
+      "art": "cb.m3.card11"
+    },
+    {
+      "kind": "card",
       "id": "c7",
       "phase": "learn",
       "title": "Who keeps the blockchain?",

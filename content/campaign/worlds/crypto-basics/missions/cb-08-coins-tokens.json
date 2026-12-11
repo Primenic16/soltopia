@@ -34,6 +34,15 @@
     },
     {
       "kind": "card",
+      "id": "h1",
+      "phase": "learn",
+      "title": "Where did tokens and stablecoins come from?",
+      "body": "Ellie sketches a timeline:\n- 2014: **Tether** (USDT) launches\n- 2015: **Fabian Vogelsteller** proposes **ERC-20**, a shared recipe for Ethereum tokens\n- 2017: the **ICO boom**, a rush of new token sales; many tokens later failed\n- 2018: **USDC** launches, from Circle with Coinbase",
+      "why": "a shared recipe made tokens easy to launch, good ones and bad.",
+      "art": "cb.m8.card9"
+    },
+    {
+      "kind": "card",
       "id": "c7",
       "phase": "learn",
       "title": "What are reserves?",
