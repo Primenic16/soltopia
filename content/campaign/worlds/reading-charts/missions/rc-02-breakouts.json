@@ -8,7 +8,7 @@
       "kind": "card",
       "id": "c1",
       "phase": "learn",
-      "title": "What is a breakout?",
+      "title": "Price climbs out: the breakout",
       "body": "Sollie brings you back to the site. Yesterday you marked a range's floor and ceiling. What if price climbs right out? A **breakout** is a candle **closing** beyond a level that held price in a range: above resistance, or below support.",
       "why": "breakouts mark the moments a chart changes shape.",
       "say": "Price climbed out of the range? Wait for the close before you trust it.",
@@ -164,7 +164,7 @@
       "kind": "card",
       "id": "c3",
       "phase": "learn",
-      "title": "Why does the close matter more than the wick?",
+      "title": "Wick vs close",
       "body": "\"How do I tell them apart?\" you ask. Kim points at two parts of the candle.\n- Wick: shows how far price reached during the candle.\n- Close: shows where it ended up.\nSo a **close** is stronger evidence than a **wick**.",
       "why": "reading the close, not the wick, helps you tell breakouts from fakeouts.",
       "art": "rc.m2.card3"
@@ -173,7 +173,7 @@
       "kind": "card",
       "id": "c9",
       "phase": "learn",
-      "title": "What is a rejection?",
+      "title": "Pushed back: a rejection",
       "body": "A wick past resistance that closes back inside means price got there and was pushed back: traders call it a **rejection**. A full **close beyond** the level means price was still there when the candle finished.",
       "why": "reading the close, not the wick, helps you tell breakouts from fakeouts.",
       "art": "rc.m2.card9"
@@ -204,7 +204,7 @@
       "kind": "card",
       "id": "c4",
       "phase": "learn",
-      "title": "What does volume add to a breakout?",
+      "title": "Weighing a breakout with volume",
       "body": "Kim adds a second check, like testing how much weight a beam can hold. **Volume** is the money traded during a candle, as Ali showed you. A breakout on **high volume** means a lot of money changed hands as price crossed the level.",
       "why": "volume shows how much weight was behind the move.",
       "art": "rc.m2.card4"
@@ -244,7 +244,7 @@
       "kind": "card",
       "id": "c5",
       "phase": "learn",
-      "title": "What is a breakdown?",
+      "title": "When a floor gives way: breakdown",
       "body": "\"Can a floor give way too?\" you ask. Yes: a **breakdown** is a breakout downwards, a candle closing below support. The same checks apply.\n- A wick below support that closes back inside: a possible fakeout.\n- A full close below it: stronger evidence.",
       "why": "a level can give way in either direction.",
       "art": "rc.m2.card5",
@@ -365,7 +365,7 @@
       "kind": "card",
       "id": "recap",
       "phase": "practise",
-      "title": "Recap: what you now know",
+      "title": "Recap: breakouts, fakeouts and the close",
       "body": "- A breakout closes beyond a level after a range; a fakeout pokes past and closes back inside.\n- Closes beat wicks, and high volume shows a lot of money changed hands, but any break can still fail.\n- Today's real-data check reviews Mission 1: the ceiling and floor a breakout would have to escape.\nNext: Kim shows you how a chart's peaks and dips build a trend, floor by floor."
     },
     {

@@ -8,7 +8,7 @@
       "kind": "card",
       "id": "c1",
       "phase": "learn",
-      "title": "What is decentralisation?",
+      "title": "No single boss: decentralisation",
       "body": "Yesterday you saw the blockchain's shared record book. Today: who's the boss of it? Nobody. **Decentralisation** means **no single boss** runs a network. Sollie: \"Not even me, and I'm very important.\"",
       "why": "no one person or company can change the rules alone.",
       "say": "No boss, no head office, yet it all keeps running. Isn't that wonderful? Let me show you.",
@@ -58,7 +58,7 @@
       "kind": "card",
       "id": "c3",
       "phase": "learn",
-      "title": "What is a validator?",
+      "title": "Meet the validator",
       "body": "Someone still has to add each new page. Some nodes check payments and add new blocks. On Solana and Ethereum they're called **validators**; on Bitcoin, **miners**. They follow the same rules, so they agree on the next block, and earn rewards for honest work.",
       "why": "validators are the network's referees, and there are many, not one.",
       "art": "cb.m4.card2"
@@ -89,7 +89,7 @@
       "kind": "card",
       "id": "c4",
       "phase": "learn",
-      "title": "What is consensus?",
+      "title": "Agreeing with no boss: consensus",
       "body": "How do they all agree? **Consensus** is how thousands of computers agree with no boss. They follow a shared set of **rules**, and **most of the network** must accept a new block before it counts.",
       "why": "agreement comes from rules and numbers, not from trusting one company.",
       "art": "cb.m4.card6"
@@ -138,7 +138,7 @@
       "kind": "card",
       "id": "c6",
       "phase": "learn",
-      "title": "Why is there no help desk?",
+      "title": "No company, no help desk",
       "body": "Then Ellie adds a warning. No company in charge also means **no help desk**. If you send crypto to the wrong address, nobody can **reverse** it. A bank might get it back for you; here there's no one to call.",
       "why": "in crypto, you are responsible for every payment you send.",
       "art": "cb.m4.card4"
@@ -200,7 +200,7 @@
       "kind": "card",
       "id": "recap",
       "phase": "practise",
-      "title": "Recap: what you now know",
+      "title": "Recap: nodes, validators and consensus",
       "body": "- Decentralised means many independent nodes and no single boss.\n- Validators (miners on Bitcoin) check payments and add blocks; consensus means most must agree.\n- There's no off switch, and no help desk: a wrong send can't be undone.\nNext: Ellie shows you Bitcoin, the network that started it all."
     },
     {

@@ -8,7 +8,7 @@
       "kind": "card",
       "id": "c1",
       "phase": "learn",
-      "title": "What is DeFi?",
+      "title": "Ali's bank is shut: try DeFi",
       "body": "Yesterday you learned staking. Today Ali climbs the lookout: the harbour bank is shut for Sunday, and he needs dollars for a new net. Ravi grins: try **DeFi**, decentralised finance. Lending, borrowing and swapping coins with **no bank** in the middle.",
       "why": "DeFi swaps the bank clerk for code.",
       "say": "The bank's shut on Sunday, but Ali still needs a loan. Let me show you DeFi!",
@@ -71,7 +71,7 @@
       "kind": "card",
       "id": "c2",
       "phase": "learn",
-      "title": "What is a smart contract?",
+      "title": "Vending-machine code: the smart contract",
       "body": "A **smart contract** is a program stored on the chain. Like a vending machine, it follows its rules exactly: right tokens in, result out, no person in between. Anyone can read its code. But it does **exactly** what the code says, mistakes included.",
       "why": "in DeFi the code is the rulebook, so the code's quality is everything.",
       "art": "so.m2.card2"
@@ -111,7 +111,7 @@
       "kind": "card",
       "id": "c3",
       "phase": "learn",
-      "title": "How does DeFi lending work?",
+      "title": "Pots, interest and DeFi lending",
       "body": "So how does Ali borrow? In DeFi **lending**, lenders put tokens into a shared pot and earn **interest**: a fee borrowers pay for using the money. Interest rates rise and fall with demand.",
       "why": "lenders earn interest because borrowers pay to use the pot.",
       "art": "so.m2.card3"
@@ -151,7 +151,7 @@
       "kind": "card",
       "id": "c7",
       "phase": "learn",
-      "title": "What is loan-to-value (LTV)?",
+      "title": "Loan ÷ collateral: LTV",
       "body": "Is Ali's loan safe? **Loan-to-value (LTV)** compares a loan with its collateral: loan ÷ collateral. Example:\n- $100 loan against $150 of SOL: LTV about 67%.\n- SOL falls, collateral now $120: LTV about 83%.",
       "why": "LTV shows how stretched a loan is.",
       "art": "so.m2.card7"
@@ -191,7 +191,7 @@
       "kind": "card",
       "id": "c4",
       "phase": "learn",
-      "title": "What is an exploit?",
+      "title": "When the code is wrong: exploits",
       "body": "Ali has one more worry: what if the code is wrong? A smart contract with a **bug** can be **exploited**: an attacker finds the mistake and drains the money inside. There's usually no bank, insurance or help desk to refund you.",
       "why": "in DeFi you carry the risk of the code you use.",
       "art": "so.m2.card4"
@@ -225,7 +225,7 @@
       "kind": "card",
       "id": "c5",
       "phase": "learn",
-      "title": "What is liquidation?",
+      "title": "Selling the collateral: liquidation",
       "body": "What if SOL keeps falling? **Liquidation** is when a lending app sells a borrower's collateral to repay the loan, once the LTV crosses the liquidation threshold. The smart contract does it **automatically**, day or night, usually with an extra fee.",
       "why": "nobody calls you first: the code sells on its own.",
       "art": "so.m2.card5"
@@ -243,7 +243,7 @@
       "kind": "card",
       "id": "c6",
       "phase": "learn",
-      "title": "Which categories sit next to DeFi?",
+      "title": "DeFi and its neighbouring categories",
       "body": "Ravi zooms out. Remember CoinGecko's **categories**? Several sit side by side:\n- DeFi: coins of lending apps, exchanges and more.\n- Stablecoins: coins aiming at $1, DeFi's dollars.\n- DEXs: exchanges you use from your own wallet.\n- NFTs: one-of-a-kind tokens (more later).",
       "why": "comparing these categories shows which corners of crypto hold the most money.",
       "art": "so.m2.card6"
@@ -274,7 +274,7 @@
       "kind": "card",
       "id": "recap",
       "phase": "practise",
-      "title": "Recap: what you now know",
+      "title": "Recap: collateral, LTV and liquidation",
       "body": "- DeFi is lending, borrowing and swapping run by smart contracts, not banks.\n- Borrowers lock collateral; LTV is loan ÷ collateral, and past the liquidation threshold the collateral is sold (liquidation).\n- Bugs can drain apps and audits aren't a guarantee; CoinGecko groups DeFi, stablecoins, DEXs and NFTs as categories.\nNext: Ali swaps fish money for SOL, and Ravi shows you the pools behind every swap."
     },
     {

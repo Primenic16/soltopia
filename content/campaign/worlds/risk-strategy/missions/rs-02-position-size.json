@@ -8,7 +8,7 @@
       "kind": "card",
       "id": "c1",
       "phase": "learn",
-      "title": "What is position size?",
+      "title": "Money into one idea: position size",
       "body": "Yesterday you weighed risk against reward. Today Paul hands you a pretend $1,000 to plan with. **Position size** is how much money you put into one idea: put $200 into one coin (example), and your position size is $200.",
       "why": "it's the first number in every plan.",
       "say": "Here's a pretend $1,000. How much would you put on one idea?",
@@ -58,7 +58,7 @@
       "kind": "card",
       "id": "c3",
       "phase": "learn",
-      "title": "How to turn a share into dollars",
+      "title": "From a share to dollars",
       "body": "Your total money for trading is your **account**. To turn a share into dollars, multiply: account × %.\n- Your pretend $1,000 at 2% (example): $1,000 × 0.02 = $20.\n- That $20 is your planned **maximum loss**, not your position size.",
       "why": "risk comes first; Stop levels turns it into a position size.",
       "art": "rs.m2.card3"
@@ -98,7 +98,7 @@
       "kind": "card",
       "id": "c7",
       "phase": "learn",
-      "title": "What is a drawdown?",
+      "title": "Falling from the peak: a drawdown",
       "body": "A **drawdown** is how far your money has fallen from its **highest point**, in percent. It's measured from the peak, not from where you started. Peak $1,000, then $800 (example): $200 ÷ $1,000 × 100 = a 20% drawdown.",
       "why": "it shows how deep a losing run really went.",
       "art": "rs.m2.card7"
@@ -138,7 +138,7 @@
       "kind": "card",
       "id": "c5",
       "phase": "learn",
-      "title": "How to turn dollars into a share",
+      "title": "Dollars back into a share",
       "body": "Now you try the sum the other way round: **share = amount ÷ total × 100**.\n- $20 out of $1,000 (example): 20 ÷ 1,000 × 100 = 2%.\n- $50 out of $500: 10%.\nAny dollar risk can be checked against your total.",
       "why": "it turns a scary-looking dollar amount into a clear share.",
       "art": "rs.m2.card5"
@@ -203,7 +203,7 @@
       "kind": "card",
       "id": "recap",
       "phase": "practise",
-      "title": "Recap: what you now know",
+      "title": "Recap: position size, risk and drawdown",
       "body": "- Position size = money put in; risk per trade (risk per idea) = the planned loss if it goes wrong.\n- Account × % gives dollars ($1,000 × 2% = $20); amount ÷ account × 100 gives the share.\n- Drawdown = the fall from your peak, in %; % change = (new − old) ÷ old × 100.\nNext: Paul shows you which money should never be at risk at all."
     },
     {

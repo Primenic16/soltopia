@@ -18,7 +18,7 @@
       "kind": "card",
       "id": "c8",
       "phase": "learn",
-      "title": "How to test if money is spare",
+      "title": "The zero-tomorrow test for spare money",
       "body": "Like Bernie says: never swim further out than you can swim back. A simple test: if this money went to **zero tomorrow**, would your daily life change? If yes, it isn't **money to risk**.",
       "why": "losing spare money hurts; losing rent money harms.",
       "art": "rs.m3.card8"
@@ -89,7 +89,7 @@
       "kind": "card",
       "id": "c3",
       "phase": "learn",
-      "title": "What is leverage?",
+      "title": "Borrowed money on top: leverage",
       "body": "**Leverage** means adding borrowed money to your own so your position is bigger. It's written 2x, 5x or 10x. At 10x, $100 of yours controls a **$1,000 position** (example).",
       "why": "a small stake ends up carrying a big position's moves.",
       "art": "rs.m3.card3"
@@ -98,7 +98,7 @@
       "kind": "card",
       "id": "c10",
       "phase": "learn",
-      "title": "What is the leverage rule?",
+      "title": "One simple sum: the leverage rule",
       "body": "The rule: your gain or loss ≈ **leverage × the price move**.\n- At 10x: a 5% move moves your own money about 50%.\n- At 2x: a 10% move is about 20%.\nIt works the same way **up and down**.",
       "why": "leverage multiplies every move, including the ones against you.",
       "art": "rs.m3.card10"
@@ -163,7 +163,7 @@
       "kind": "card",
       "id": "c4",
       "phase": "learn",
-      "title": "What is liquidation?",
+      "title": "Closed by force: liquidation",
       "body": "\"And if the price keeps falling?\" you ask. **Liquidation** is when the platform closes your leveraged position by force, because losses have nearly used up your margin. At 10x, a 10% fall is 10 × 10% = **100%** (example).",
       "why": "at 10x, a 10% fall is enough to wipe the margin.",
       "art": "rs.m3.card4"
@@ -172,7 +172,7 @@
       "kind": "card",
       "id": "c12",
       "phase": "learn",
-      "title": "What happens after liquidation?",
+      "title": "No way back after liquidation",
       "body": "Platforms usually step in **a little before** all the margin is gone. Once you're liquidated you're **out**, even if the price bounces back later. There's no waiting for a recovery.",
       "why": "with leverage, a normal-sized move can end the trade for good.",
       "art": "rs.m3.card12"
@@ -203,7 +203,7 @@
       "kind": "card",
       "id": "c5",
       "phase": "learn",
-      "title": "How to turn a leveraged move into dollars",
+      "title": "A leveraged move in dollars",
       "body": "Apply your % move to **your own stake**:\n- $300 at 4x, falls 5% (example): 4 × 5% = 20%; 20% of $300 = $60 lost.\n- $50 at 10x, rises 3% (example): 10 × 3% = 30%, about $15 gained.\nSmall price move, **big money move**.",
       "why": "the % tells you how hard it hits; your stake tells you how much.",
       "art": "rs.m3.card5"
@@ -243,7 +243,7 @@
       "kind": "card",
       "id": "recap",
       "phase": "practise",
-      "title": "Recap: what you now know",
+      "title": "Recap: spare money, leverage and margin",
       "body": "- Only risk money you could lose completely; borrowed money is still owed at zero, plus interest.\n- Leverage rule: your gain or loss ≈ leverage × price move; margin is your own money in the position.\n- At 10x, a 10% fall wipes out the margin, and the platform liquidates you, often a little before that.\nNext: Paul shows you why spreading money out helps, and where it stops helping."
     },
     {

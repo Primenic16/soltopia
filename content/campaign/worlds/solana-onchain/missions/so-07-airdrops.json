@@ -8,7 +8,7 @@
       "kind": "card",
       "id": "c1",
       "phase": "learn",
-      "title": "What is an airdrop?",
+      "title": "Free tokens for many wallets: airdrops",
       "body": "Yesterday you met NFTs. A surprise token lands in your wallet: 'Claim your reward!' An **airdrop** sends free tokens to many wallets at once. Real projects use them to reward **early users** or spread a new token. Real ones are announced on **official channels**.",
       "why": "knowing how real airdrops work makes fakes easier to spot.",
       "say": "A free gift in your wallet? Don't click anything yet!",
@@ -67,7 +67,7 @@
       "kind": "card",
       "id": "c3",
       "phase": "learn",
-      "title": "What is a wallet drainer?",
+      "title": "Behind the claim link: a wallet drainer",
       "body": "What if you click the claim link? Scam airdrops say 'claim your reward' and link to a real-looking site that asks you to **connect and sign**. Behind it sits a **wallet drainer**: a scam tool whose transaction moves your tokens to the scammer.",
       "why": "the danger is the signature, not the token.",
       "art": "so.m7.card3"
@@ -129,7 +129,7 @@
       "kind": "card",
       "id": "c4",
       "phase": "learn",
-      "title": "How to read a transaction before you sign",
+      "title": "Ravi's one defence: read the transaction",
       "body": "Ravi's one defence: most wallets show what a transaction will do before you approve it.\n- Read it.\n- Unexpected, unclear, or more than you planned? **Reject**. It costs nothing.\n- Never type your **seed phrase** into any site.\nYou reject the claim.",
       "why": "one careful 'no' protects everything in your wallet.",
       "art": "so.m7.card4"
@@ -138,7 +138,7 @@
       "kind": "card",
       "id": "c5",
       "phase": "learn",
-      "title": "What is a ticker?",
+      "title": "Anyone can copy a ticker",
       "body": "Your token called itself BONK. A **ticker** is a coin's short trading name, like SOL, USDC or BONK. Tickers **aren't unique**: anyone can call a token BONK, and scammers do. Only the contract or mint **address** proves which one is real.",
       "why": "a ticker says what a token claims to be; the address says what it is.",
       "art": "so.m7.card5"
@@ -200,7 +200,7 @@
       "kind": "card",
       "id": "recap",
       "phase": "practise",
-      "title": "Recap: what you now know",
+      "title": "Recap: airdrops, drainers and tickers",
       "body": "- Real airdrops reward users; spam tokens with 'claim' links are bait.\n- A wallet drainer needs just one signature: read it, reject the unclear, never type a seed phrase.\n- A ticker like BONK can be copied; rank is a clue, the mint or contract address is proof.\nNext: you want to trace where that token came from, and Ravi shows you how to read the chain."
     },
     {

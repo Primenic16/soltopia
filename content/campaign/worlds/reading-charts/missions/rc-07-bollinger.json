@@ -8,7 +8,7 @@
       "kind": "card",
       "id": "c1",
       "phase": "learn",
-      "title": "What are Bollinger Bands?",
+      "title": "Three lines: Bollinger Bands",
       "body": "After yesterday's gauge, wind shakes the scaffolding: how wildly does price swing? **Bollinger Bands** are three lines.\n- Middle line: a **simple moving average**, usually of 20 periods.\n- Upper and lower bands: above and below it.",
       "why": "how far apart the bands sit depends on how much price swung lately.",
       "say": "Feel the wind on the scaffolding? These bands widen when price swings.",
@@ -65,7 +65,7 @@
       "kind": "card",
       "id": "c2",
       "phase": "learn",
-      "title": "What do wide and narrow bands mean?",
+      "title": "Bands that breathe: volatility",
       "body": "You watch the bands breathe in and out.\n- Price swings a lot: the bands spread **wide** apart.\n- Price is calm: they **squeeze** close together.\nThat's **volatility**: how much and how fast price moves. The bands measure volatility, not direction.",
       "why": "the gap between the bands is a picture of how jumpy price has been.",
       "art": "rc.m7.card2"
@@ -83,7 +83,7 @@
       "kind": "card",
       "id": "c4",
       "phase": "learn",
-      "title": "What is a squeeze?",
+      "title": "A quiet spell: the squeeze",
       "body": "Later the wind drops and the bands pinch together. A **squeeze** shows a quiet spell. Quiet spells often end at some point, but the bands never say **when**, or **which way**. Price can burst up, drop, or stay calm longer.",
       "why": "anyone who says a squeeze shows the direction is guessing.",
       "art": "rc.m7.card4"
@@ -170,7 +170,7 @@
       "kind": "card",
       "id": "recap",
       "phase": "practise",
-      "title": "Recap: what you now know",
+      "title": "Recap: bands, squeezes and swings",
       "body": "- Bollinger Bands: a 20-period moving average in the middle, with a band above and below.\n- Wide bands mean big recent swings, a squeeze means calm; neither says which way next.\n- A day's swing = (high − low) ÷ open × 100; today's real-data check compares the typical swings of real coins.\nNext: Kim shows you a fast and a slow average side by side: MACD."
     },
     {

@@ -8,7 +8,7 @@
       "kind": "card",
       "id": "c1",
       "phase": "learn",
-      "title": "What is custody?",
+      "title": "Who holds the keys: custody",
       "body": "Yesterday you wrote down your 12 words. Paul never got any from his exchange. **Custody** means who holds the keys to your crypto, and so who can move it.\n- Self-custody: you hold the keys yourself.\n- Custodial: a company holds them for you.",
       "why": "like cash in your own safe versus cash in a bank.",
       "say": "You wrote your words down. Paul never got any. So who's really holding his coins?",
@@ -58,7 +58,7 @@
       "kind": "card",
       "id": "c3",
       "phase": "learn",
-      "title": "What is self-custody?",
+      "title": "Your keys, your job: self-custody",
       "body": "Your wallet, with your own 12 words, is **self-custody**: only you hold the keys and the seed phrase. Nobody can freeze your coins or block a send. Nobody can recover them either: lose the seed phrase and there's no password reset.",
       "why": "self-custody means full control and full responsibility.",
       "art": "ws.m4.card2"
@@ -67,7 +67,7 @@
       "kind": "card",
       "id": "c4",
       "phase": "learn",
-      "title": "What does 'not your keys, not your coins' mean?",
+      "title": "Not your keys, not your coins",
       "body": "**Not your keys, not your coins**: if a company holds your keys, you're trusting it. If it's hacked, goes bust or **freezes withdrawals** (stops letting people take coins out), you may not get your coins back.",
       "why": "remember FTX: customers trusted it, then couldn't withdraw.",
       "art": "ws.m4.card3"
@@ -98,7 +98,7 @@
       "kind": "card",
       "id": "c5",
       "phase": "learn",
-      "title": "How do you choose between them?",
+      "title": "Custodial or self-custody: the trade-off",
       "body": "Each has a **trade-off**:\n- Custodial: easier. You can reset a lost password and call support.\n- Self-custody: full control, but every mistake is yours.\nMany people **use both**: buy on an exchange, then move long-term coins to their own wallet, sometimes a hardware wallet.",
       "why": "neither is perfect, so choose knowing what you trade.",
       "art": "ws.m4.card4"
@@ -116,7 +116,7 @@
       "kind": "card",
       "id": "c7",
       "phase": "learn",
-      "title": "What does an exchange's founding year tell you?",
+      "title": "Older exchange, longer track record",
       "body": "Paul says his exchange must be safe because it's old. A lower **founding year** means a longer **track record**: a history of how it has handled customers' coins. Worth knowing, but no guarantee. Remember Mt. Gox: it ran for years before its 2014 collapse.",
       "why": "old or new, a custodial exchange still holds your keys.",
       "art": "ws.m4.card6"
@@ -147,7 +147,7 @@
       "kind": "card",
       "id": "recap",
       "phase": "practise",
-      "title": "Recap: what you now know",
+      "title": "Recap: custodial vs self-custody",
       "body": "- Custodial = the exchange holds your keys; easy, password resets, but you trust the company.\n- Self-custody = you hold the keys and seed phrase; full control, nobody can recover them.\n- An older exchange (lower founding year) has a longer track record, not a guarantee.\nNext: Sollie helps you pick a real wallet app, and tell Solana and EVM addresses apart."
     },
     {

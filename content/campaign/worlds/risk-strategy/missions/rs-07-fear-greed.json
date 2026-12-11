@@ -8,7 +8,7 @@
       "kind": "card",
       "id": "c1",
       "phase": "learn",
-      "title": "What is FOMO?",
+      "title": "Fear of missing out: FOMO",
       "body": "Yesterday you planned your exit. Today the whole island chatters about one coin, and you feel the pull. **FOMO** means **fear of missing out**: a price soars, everyone talks about it, and you feel you must get in now, without a plan.",
       "why": "a rush with no plan isn't a decision.",
       "say": "The whole island is shouting about one coin. Let's tap the clock and pause.",
@@ -18,7 +18,7 @@
       "kind": "card",
       "id": "h1",
       "phase": "learn",
-      "title": "What was tulip mania?",
+      "title": "Centuries-old FOMO: tulip mania",
       "body": "Paul: FOMO is centuries old.\n- 1630s: in the **Netherlands**, people paid wild prices for rare **tulip bulbs**, hoping to resell higher.\n- 1637: prices crashed.\n**Tulip mania** is the classic **bubble**: excitement lifts prices far too high, then they pop.\nSollie: \"Flowers. Not even edible.\"",
       "why": "the same rush of excitement is far older than crypto.",
       "art": "rs.m7.card11",
@@ -105,7 +105,7 @@
       "kind": "card",
       "id": "c3",
       "phase": "learn",
-      "title": "What is revenge trading?",
+      "title": "Winning it back fast: revenge trading",
       "body": "You admit a loss would make you want to win it back fast. That's **revenge trading**: a **bigger, rushed** trade after a loss. Picture a dominoes player who loses and angrily **doubles the bet**. One loss turns into several.",
       "why": "a loss is a reason to pause, not to go bigger.",
       "art": "rs.m7.card3"
@@ -154,7 +154,7 @@
       "kind": "card",
       "id": "c4",
       "phase": "learn",
-      "title": "How do you stop a feeling deciding for you?",
+      "title": "Four steps: write, notice, pause, check",
       "body": "Paul taps his chess clock. Four steps:\n- Write: write your plan while calm.\n- Notice: when fear or greed rushes in, notice it.\n- Pause: wait. Walk, breathe, let it settle.\n- Check: do only what your written plan says.",
       "why": "the plan you wrote calm is smarter than the feeling you have now.",
       "art": "rs.m7.card4"
@@ -197,7 +197,7 @@
       "kind": "card",
       "id": "recap",
       "phase": "practise",
-      "title": "Recap: what you now know",
+      "title": "Recap: FOMO, panic and FUD",
       "body": "- FOMO rushes in, panic selling rushes out, and revenge trading chases a loss.\n- The fix: write the plan, notice the rush, pause, then check the written plan.\n- % change = (new − old) ÷ old × 100, and $100 × (1 + %) shows what it became.\nNext: Paul shows you a safe place to practise all this with pretend money."
     },
     {

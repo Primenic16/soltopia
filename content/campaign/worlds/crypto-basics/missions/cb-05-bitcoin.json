@@ -8,7 +8,7 @@
       "kind": "card",
       "id": "c1",
       "phase": "learn",
-      "title": "What is Bitcoin?",
+      "title": "Satoshi's 2009 invention: Bitcoin",
       "body": "Yesterday you found out that nobody runs the network. Today Ellie shows you the very first one. **Bitcoin** launched in January 2009, created by someone using the name **Satoshi Nakamoto**. Nobody knows for sure who that is.",
       "why": "Bitcoin started the whole crypto world.",
       "say": "Every story has a first chapter, and you're about to read crypto's. It's called Bitcoin!",
@@ -87,7 +87,7 @@
       "kind": "card",
       "id": "c2",
       "phase": "learn",
-      "title": "What is mining?",
+      "title": "Puzzle races: Bitcoin mining",
       "body": "Bitcoin's validators are called **miners**. Their computers race to solve a hard maths puzzle. The winner adds the next block, about every 10 minutes, and earns newly made bitcoin plus **transaction fees**: small charges people pay to get into a block.",
       "why": "mining keeps Bitcoin secure; cheating would cost a fortune in electricity.",
       "art": "cb.m5.card3"
@@ -96,7 +96,7 @@
       "kind": "card",
       "id": "c3",
       "phase": "learn",
-      "title": "What is max supply?",
+      "title": "Ellie's sold-out prints and max supply",
       "body": "Ellie sells limited prints: once an edition sells out, there are no more. **Max supply** is the most coins that will ever exist. Bitcoin's is **21 million**, a fixed limit called a **hard cap**. Nobody can print more, unlike dollars from a central bank.",
       "why": "this fixed limit is why some people call Bitcoin 'digital gold'.",
       "art": "cb.m5.card2"
@@ -127,7 +127,7 @@
       "kind": "card",
       "id": "c4",
       "phase": "learn",
-      "title": "What is the halving?",
+      "title": "Every four years: the halving",
       "body": "Not all 21 million exist yet. About every four years, the reward for mining a block is cut in half: the **halving**. Example, the reward per block:\n- 2009: 50 bitcoin\n- 2012: 25 bitcoin\n- 2016: 12.5 bitcoin, and so on.",
       "why": "new bitcoin trickle in slower and slower, until around the year 2140.",
       "art": "cb.m5.card5"
@@ -136,7 +136,7 @@
       "kind": "card",
       "id": "c5",
       "phase": "learn",
-      "title": "What's the difference between circulating and max supply?",
+      "title": "Circulating vs max supply",
       "body": "Ellie writes two numbers on her board:\n- Circulating supply: coins that exist and can be traded now.\n- Max supply: the most that will ever exist.\nBitcoin's max is 21 million; its circulating supply **grows** with every block. Ethereum and Solana have **no fixed max**.",
       "why": "you'll compare these two numbers with real data.",
       "art": "cb.m5.card6"
@@ -192,7 +192,7 @@
       "kind": "card",
       "id": "h2",
       "phase": "learn",
-      "title": "What was Bitcoin Pizza Day?",
+      "title": "The 10,000-bitcoin Pizza Day",
       "body": "Sollie licks his beak. \"My favourite story!\" On **22 May 2010**, **Laszlo Hanyecz** paid **10,000 bitcoin** for two pizzas, one of the first real purchases made with Bitcoin. Fans still celebrate **Bitcoin Pizza Day** every year.",
       "why": "early users had to prove Bitcoin could buy real things.",
       "art": "cb.m5.card9"
@@ -223,7 +223,7 @@
       "kind": "card",
       "id": "recap",
       "phase": "practise",
-      "title": "Recap: what you now know",
+      "title": "Recap: Bitcoin, halvings and sats",
       "body": "- Bitcoin launched in 2009, created by Satoshi Nakamoto, and miners keep it secure.\n- Its max supply is 21 million; the halving slows down new coins.\n- Circulating supply is what's out now. 1 bitcoin = 100 million satoshis.\nNext: Ellie dreams of an art shop that runs itself, and you meet Ethereum."
     },
     {

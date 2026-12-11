@@ -18,7 +18,7 @@
       "kind": "card",
       "id": "c8",
       "phase": "learn",
-      "title": "What is clipboard malware?",
+      "title": "Copy, paste, swap: clipboard malware",
       "body": "**Clipboard malware** watches for crypto addresses you copy and swaps in a thief's address when you paste. Example (made up): you copy 7xKX…sAsU but paste 9pQw…kLm2. Never type an address by hand: **paste** it, then **check** its first and last few characters.",
       "why": "a ten-second check catches typos and swapped addresses.",
       "art": "ws.m5.card8"
@@ -49,7 +49,7 @@
       "kind": "card",
       "id": "c2",
       "phase": "learn",
-      "title": "What is a network mismatch?",
+      "title": "Ethereum to Solana: a network mismatch",
       "body": "Next, the exchange asks which network. A **network mismatch** is sending a token on one network to a wallet that expects it on another. Example: USDC withdrawn on Ethereum to a Solana wallet. Pick the network your receiving wallet uses, on both sides.",
       "why": "the right address on the wrong network can still mean lost coins.",
       "art": "ws.m5.card2"
@@ -89,7 +89,7 @@
       "kind": "card",
       "id": "c4",
       "phase": "learn",
-      "title": "What is a test transaction?",
+      "title": "Send a little first: test transaction",
       "body": "So Bernie doesn't send all 200 USDC at once. A **test transaction** is a small send first, to prove the address and network work.\n- Send 1 USDC.\n- Check it on a **block explorer**.\n- Send the other 199.\nIt costs one extra small fee.",
       "why": "a small test costs a tiny fee and can save the whole amount.",
       "art": "ws.m5.card4"
@@ -107,7 +107,7 @@
       "kind": "card",
       "id": "c6",
       "phase": "learn",
-      "title": "Why does one token have many addresses?",
+      "title": "One token, many addresses",
       "body": "CoinGecko lists several addresses for one token. A token like **Tether (USDT)** has its own token address on each network: one on Ethereum, another on Solana. Read them like any address: no 0x means Solana, 0x means EVM.",
       "why": "your own wallet address is a separate thing.",
       "art": "ws.m5.card6"
@@ -162,7 +162,7 @@
       "kind": "card",
       "id": "c9",
       "phase": "learn",
-      "title": "How to beat address poisoning",
+      "title": "Bernie's rule against address poisoning",
       "body": "Bernie's rule against look-alike addresses:\n- Copy addresses from the **real source**, never from your history.\n- Check **more than** the first and last four characters.",
       "why": "a careful look beats a look-alike.",
       "art": "ws.m5.card9"
@@ -193,7 +193,7 @@
       "kind": "card",
       "id": "recap",
       "phase": "practise",
-      "title": "Recap: what you now know",
+      "title": "Recap: pasting, testing and final sends",
       "body": "- Paste the address, check its first and last characters, and match the network on both sides.\n- Sends are final: test a small amount first, then check it on a block explorer.\n- Send to a wallet address, never to a token's address; a token has its own address on each network.\nNext: Sollie shows you why every send costs a small fee, and why some cost more."
     },
     {

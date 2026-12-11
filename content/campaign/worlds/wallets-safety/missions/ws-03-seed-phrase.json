@@ -18,7 +18,7 @@
       "kind": "card",
       "id": "h1",
       "phase": "learn",
-      "title": "Who came up with seed phrases?",
+      "title": "Why words? The story of BIP-39",
       "body": "Sollie squints: 'Why words, not numbers?' Bernie explains. In **2013**, Bitcoin developers wrote **BIP-39**, a shared standard. It turns your wallet's secret into usually **12 or 24 words**, picked from a fixed list of **2,048** simple words.",
       "why": "one shared standard lets your words work in many wallet apps.",
       "art": "ws.m3.card9"
@@ -27,7 +27,7 @@
       "kind": "card",
       "id": "c8",
       "phase": "learn",
-      "title": "How does a seed phrase work?",
+      "title": "Inside a seed phrase",
       "body": "A **seed phrase** is 12 or 24 ordinary words in a **set order**, picked from a standard list of **2,048 words**. Your wallet shows it once, when you create the wallet.",
       "why": "you get one chance to write it down.",
       "art": "ws.m3.card8"
@@ -58,7 +58,7 @@
       "kind": "card",
       "id": "c2",
       "phase": "learn",
-      "title": "What can someone do with your seed phrase?",
+      "title": "Everything rides on your seed phrase",
       "body": "Whoever has your **seed phrase** controls every coin in that wallet. No phone, password or fingerprint needed: they type the words into their own wallet app and move everything out. Changing your app password doesn't help. It's like handing over **every key** you own.",
       "why": "your seed phrase is worth exactly what your wallet holds.",
       "art": "ws.m3.card2"
@@ -67,7 +67,7 @@
       "kind": "card",
       "id": "c3",
       "phase": "learn",
-      "title": "What does restoring a wallet mean?",
+      "title": "Getting it all back: restoring a wallet",
       "body": "Lose the phone, keep the words, and you get everything back. **Restoring** a wallet means typing your seed phrase into a wallet app to rebuild your keys, for example on a new phone. Only use an app you installed from the **official site**.",
       "why": "never type the words into a website, chat, form or email. Real support never asks.",
       "art": "ws.m3.card3"
@@ -107,7 +107,7 @@
       "kind": "card",
       "id": "c5",
       "phase": "learn",
-      "title": "Why do order and spelling matter?",
+      "title": "Every word counts: order and spelling",
       "body": "Copy your words slowly, one by one. They must be in the **exact order** and spelled exactly right: a wrong or swapped word won't bring your wallet back. Check each word, then read your copy back against the screen.",
       "why": "a backup with a mistake is no backup. Keep two copies against fire or flood.",
       "art": "ws.m3.card5"
@@ -153,7 +153,7 @@
       "kind": "card",
       "id": "c6",
       "phase": "learn",
-      "title": "How do scammers ask for your seed phrase?",
+      "title": "Sharks always want your seed phrase",
       "body": "Bernie points out to sea: sharks invent reasons to ask for your **seed phrase**:\n- a 'wallet upgrade'\n- a 'prize claim'\n- a 'sync error'\n- a pop-up asking you to 'verify'\nThe story changes; the request doesn't. Anything asking for them is a **scam**.",
       "why": "you don't need to understand the story to spot the request.",
       "art": "ws.m3.card6"
@@ -193,7 +193,7 @@
       "kind": "card",
       "id": "recap",
       "phase": "practise",
-      "title": "Recap: what you now know",
+      "title": "Recap: guarding your seed phrase",
       "body": "- Seed phrase = 12 or 24 words that rebuild all your keys; whoever has it controls everything.\n- Never share it or type it into a site, chat or form. Real support never asks.\n- Write it on paper or metal, in the right order, and keep it offline.\nNext: Sollie takes you to see who holds the keys when coins sit on an exchange."
     },
     {

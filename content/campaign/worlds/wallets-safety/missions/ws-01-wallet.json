@@ -44,7 +44,7 @@
       "kind": "card",
       "id": "c1",
       "phase": "learn",
-      "title": "Where are your coins really kept?",
+      "title": "Lost phone, safe coins: the blockchain",
       "body": "Sollie bumps your phone off the rail, and it sinks into the sea. Bernie shrugs. Your crypto isn't stored in your phone. It's recorded on the **blockchain**, the shared record that thousands of computers keep. Your phone only shows that record.",
       "why": "the sea can't touch the record. Like a banking app, your phone just displays it.",
       "art": "ws.m1.card1"
@@ -75,7 +75,7 @@
       "kind": "card",
       "id": "c2",
       "phase": "learn",
-      "title": "What is a crypto wallet?",
+      "title": "Keys, not coins: the crypto wallet",
       "body": "A **crypto wallet** is an app or small device that holds your **keys**, not your coins. Keys are secret codes that prove the coins on the blockchain are yours, and let you move them.",
       "why": "whoever holds the keys controls the coins, so a wallet is really a key holder.",
       "art": "ws.m1.card2"
@@ -93,7 +93,7 @@
       "kind": "card",
       "id": "c4",
       "phase": "learn",
-      "title": "What is a cold wallet?",
+      "title": "Keys kept offline: the cold wallet",
       "body": "A **cold wallet** keeps your keys offline, so a hacker far away can't reach them. This is also called **cold storage**. Many people split:\n- Hot wallet: a little for spending, like pocket money.\n- Cold wallet: the rest, like savings in a locked drawer.",
       "why": "the more you hold, the more it's worth keeping the keys offline.",
       "art": "ws.m1.card7"
@@ -139,7 +139,7 @@
       "kind": "card",
       "id": "c5",
       "phase": "learn",
-      "title": "What is a hardware wallet?",
+      "title": "Meet the hardware wallet",
       "body": "Bernie taps the rescue-boat key on his belt. A **hardware wallet** is the most common kind of cold wallet: a small device, a bit like a USB stick, that stores your keys inside it. The keys never touch the internet.",
       "why": "keys that never go online are much harder to steal.",
       "art": "ws.m1.card5"
@@ -148,7 +148,7 @@
       "kind": "card",
       "id": "c8",
       "phase": "learn",
-      "title": "How does a hardware wallet send?",
+      "title": "Sending with a hardware wallet",
       "body": "When you send with a **hardware wallet**:\n- Approve: you approve on the device's own screen.\n- Sign: it signs the transaction inside itself.\n- Send: only the signed message goes out.\nYour **keys** stay inside the device the whole time.",
       "why": "even a hacked computer never sees your keys.",
       "art": "ws.m1.card8"
@@ -179,7 +179,7 @@
       "kind": "card",
       "id": "c6",
       "phase": "learn",
-      "title": "What is a wallet backup?",
+      "title": "Getting back in: the wallet backup",
       "body": "How do you get back in? A **backup** is a copy of what your wallet needs to rebuild your keys. If your phone breaks, it restores your wallet on a new device. Most wallets give it as a list of words: a **seed phrase**.",
       "why": "the backup is your only way back in. Write it down on day one.",
       "art": "ws.m1.card4"
@@ -188,7 +188,7 @@
       "kind": "card",
       "id": "c7",
       "phase": "learn",
-      "title": "What if you lose your keys and your backup?",
+      "title": "What if you lose your backup?",
       "body": "If you lose your **keys** and your **backup**, nobody can get your coins back: not the wallet company, not the network, not Soltopia. The coins stay on the blockchain, but nobody can move them again. Example: a safe whose only key sank to the seabed.",
       "why": "with your own wallet, keeping the backup safe is your job.",
       "art": "ws.m1.card6"
@@ -219,7 +219,7 @@
       "kind": "card",
       "id": "recap",
       "phase": "practise",
-      "title": "Recap: what you now know",
+      "title": "Recap: wallets, hot and cold, backups",
       "body": "- A wallet holds keys; your coins are recorded on the blockchain.\n- Hot wallet = online app, handy; cold or hardware wallet = keys offline, safer.\n- Write down your backup: without keys or backup, nobody can restore your wallet.\nNext: Bernie shows you which part of your wallet you can share, and which you must hide."
     },
     {

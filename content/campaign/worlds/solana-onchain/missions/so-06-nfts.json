@@ -8,7 +8,7 @@
       "kind": "card",
       "id": "c1",
       "phase": "learn",
-      "title": "What is an NFT?",
+      "title": "Ellie's painting becomes an NFT",
       "body": "Yesterday you saw memecoins crash. Today Ellie wants to sell her painting as an **NFT** on Solana. Remember from her Ethereum lesson: **non-fungible** means one of a kind. Every SOL is the same, like two $10 notes; each NFT isn't.",
       "why": "fungible things are interchangeable; NFTs aren't.",
       "say": "Ellie's painting as an NFT? Let's see what you'd actually own.",
@@ -49,7 +49,7 @@
       "kind": "card",
       "id": "c7",
       "phase": "learn",
-      "title": "What makes an NFT one of a kind?",
+      "title": "Like a numbered ticket: each NFT",
       "body": "Each **NFT** is one of a kind, like a numbered concert ticket or a signed painting. On Solana, each NFT has its **own address** on the chain.",
       "why": "an NFT proves you hold one specific item, not just an amount.",
       "art": "so.m6.card7"
@@ -89,7 +89,7 @@
       "kind": "card",
       "id": "c8",
       "phase": "learn",
-      "title": "Who keeps the copyright?",
+      "title": "The ticket, not the copyright",
       "body": "You usually **don't get the copyright** either. Ellie can still sell prints of her painting unless the **terms** say otherwise. Sollie puts it simply: \"You own the ticket, not the band.\"",
       "why": "owning the token doesn't mean owning the art.",
       "art": "so.m6.card8"
@@ -123,7 +123,7 @@
       "kind": "card",
       "id": "c4",
       "phase": "learn",
-      "title": "What is a floor price?",
+      "title": "Worth what buyers pay: floor price",
       "body": "What's Ellie's NFT worth? Whatever the next buyer will pay. Marketplaces show a collection's **floor price**: the lowest price anyone asks right now. Example: cheapest listing 2 SOL, floor 2 SOL. When interest fades, the floor falls and selling can be **slow or impossible**.",
       "why": "you can only sell an NFT if someone wants to buy it.",
       "art": "so.m6.card4"
@@ -132,7 +132,7 @@
       "kind": "card",
       "id": "c5",
       "phase": "learn",
-      "title": "What else are NFTs used for?",
+      "title": "Beyond pictures: game and ticket NFTs",
       "body": "Are NFTs only pictures? No:\n- Games: a sword you truly hold and can sell.\n- Tickets: event tickets that are hard to fake.\nSolana's **tiny fees** make thousands of NFTs cheap to create. Same rule: **verify the creator address** before you buy.",
       "why": "NFTs are a tool for proving ownership, well beyond pictures.",
       "art": "so.m6.card5"
@@ -194,7 +194,7 @@
       "kind": "card",
       "id": "recap",
       "phase": "practise",
-      "title": "Recap: what you now know",
+      "title": "Recap: NFTs, ownership and floor prices",
       "body": "- An NFT is a one-of-a-kind token; every SOL is the same.\n- You own the token, usually not the stored picture or its copyright.\n- Check the verified collection or creator address; an NFT is worth only what buyers pay.\nNext: a free token lands in your wallet, and Ravi shows you how to tell a real airdrop from a trap."
     },
     {

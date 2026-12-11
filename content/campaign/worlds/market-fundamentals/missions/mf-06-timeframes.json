@@ -8,7 +8,7 @@
       "kind": "card",
       "id": "c1",
       "phase": "learn",
-      "title": "What is a timeframe?",
+      "title": "Up close or far away: the timeframe",
       "body": "Yesterday you measured swings. Today Ali shows you SOL up close, then from far away. A candle can cover 30 minutes, 4 hours, a day or a week. That length is the **timeframe**.",
       "why": "every chart reading starts with knowing the zoom.",
       "say": "Let me show you the same sea on two maps. Up close it looks rough, from far away calm.",
@@ -57,7 +57,7 @@
       "kind": "card",
       "id": "c2",
       "phase": "learn",
-      "title": "How do small candles build a daily candle?",
+      "title": "Six small candles, one daily candle",
       "body": "A day has 24 hours, so six 4-hour candles make **one daily candle**:\n- Daily open: the first candle's open.\n- Daily close: the last candle's close.\n- Daily high: the highest high of the six.\n- Daily low: the lowest low.",
       "why": "nothing is lost: the real daily charts here are built this way.",
       "art": "mf.m6.card2",
@@ -107,7 +107,7 @@
       "kind": "card",
       "id": "c3",
       "phase": "learn",
-      "title": "What is noise on a chart?",
+      "title": "Little meaningless wiggles: noise",
       "body": "Up close, SOL wiggles all over the place. Short timeframes show every little wiggle: one big order, a quick rush of selling, a calm hour. Traders call these small, mostly meaningless wiggles **noise**.",
       "why": "noise on short charts can hide the bigger picture.",
       "art": "mf.m6.card3"
@@ -209,7 +209,7 @@
       "kind": "card",
       "id": "c6",
       "phase": "learn",
-      "title": "How does the trend rule work on the daily chart?",
+      "title": "Daily chart, same trend rule",
       "body": "Now you call the daily trend yourself, with Sollie peering over your shoulder. The game's **trend rule** from Trends works on any timeframe. On the daily chart, compare the first candle's open with the last candle's close.",
       "why": "one rule, any timeframe.",
       "art": "mf.m6.card6"
@@ -249,7 +249,7 @@
       "kind": "card",
       "id": "recap",
       "phase": "practise",
-      "title": "Recap: what you now know",
+      "title": "Recap: timeframes, noise and daily candles",
       "body": "- The timeframe is how long each candle covers.\n- Six 4-hour candles make a day: first open, highest high, lowest low, last close.\n- Short timeframes are noisy; check two and name the one you read.\nNext: Ali values his whole catch, not one fish, and shows you market cap in action."
     },
     {

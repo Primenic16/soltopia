@@ -8,7 +8,7 @@
       "kind": "card",
       "id": "c1",
       "phase": "learn",
-      "title": "What is cryptocurrency?",
+      "title": "Ellie's buyer offers cryptocurrency",
       "body": "Yesterday you learned what money is. Today Ellie's buyer offers crypto. **Cryptocurrency** is digital money sent online. A **network** of computers keeps the record instead of a bank, and they all check each other, like a group chat where everyone keeps a copy.",
       "why": "you need no bank's permission, and no single company owns the record.",
       "say": "My buyer wants to pay in crypto! Pull up a stool and I'll show you how that works.",
@@ -58,7 +58,7 @@
       "kind": "card",
       "id": "c9",
       "phase": "learn",
-      "title": "What is a digital signature?",
+      "title": "Your wax seal: the digital signature",
       "body": "You sign each payment with a **secret key** that only you hold. That makes a **digital signature**. Anyone can check the signature is real without seeing your key, like a wax seal only you can make.",
       "why": "only the key holder can sign, so nobody can fake your payments.",
       "art": "cb.m2.card9"
@@ -89,7 +89,7 @@
       "kind": "card",
       "id": "c3",
       "phase": "learn",
-      "title": "What is the double-spend problem?",
+      "title": "Sollie's big puzzle: the double spend",
       "body": "Sollie nudges you: \"Here's the big puzzle.\" Digital things are easy to copy: you can send one photo a thousand times. If money worked like that, you could spend the same coin twice. That's the **double-spend problem**.",
       "why": "copying is easy online, so digital money needs protection against it.",
       "art": "cb.m2.card5"
@@ -129,7 +129,7 @@
       "kind": "card",
       "id": "c4",
       "phase": "learn",
-      "title": "Which cryptocurrency came first?",
+      "title": "First of thousands: Bitcoin",
       "body": "The first cryptocurrency was **Bitcoin**, launched in 2009. Today there are **thousands**. A few are huge, like Bitcoin, Ethereum and Solana, each used by millions. Many are small experiments, and many have failed and are now worth almost nothing.",
       "why": "each coin runs on its own rules and risks, so judge them one by one.",
       "art": "cb.m2.card3"
@@ -169,7 +169,7 @@
       "kind": "card",
       "id": "c6",
       "phase": "learn",
-      "title": "What is a ticker?",
+      "title": "Nicknames for coins: the ticker",
       "body": "On Ellie's screen, each coin has a short code called a **ticker**:\n- BTC: Bitcoin\n- ETH: Ethereum\n- SOL: Solana\nSollie: \"Nicknames for money. Mine would be DODO.\"",
       "why": "prices are listed by ticker, so you'll see these codes everywhere.",
       "art": "cb.m2.card6"
@@ -178,7 +178,7 @@
       "kind": "card",
       "id": "c11",
       "phase": "learn",
-      "title": "Example: what is 0.01 BTC?",
+      "title": "Example: the price of 0.01 BTC",
       "body": "You don't need a whole coin. Crypto **splits** into tiny pieces, like a dollar into cents. Example with a made-up price: if 1 BTC cost $1,000, then **0.01 BTC** would cost $10. Multiplying by 0.01 is the same as dividing by 100.",
       "why": "the real-data challenge asks you to price 0.01 BTC this way.",
       "art": "cb.m2.card11"
@@ -233,7 +233,7 @@
       "kind": "card",
       "id": "c12",
       "phase": "learn",
-      "title": "How to work out market cap",
+      "title": "Price times supply: market cap",
       "body": "The sum: **market cap = price × circulating supply**. Example: a coin at $10 with 1 million coins in circulation has a market cap of $10 × 1 million = $10 million.",
       "why": "market cap measures the whole coin, not one piece of it.",
       "art": "cb.m2.card12"
@@ -304,7 +304,7 @@
       "kind": "card",
       "id": "recap",
       "phase": "practise",
-      "title": "Recap: what you now know",
+      "title": "Recap: crypto, tickers and market cap",
       "body": "- Crypto is digital money; a network of computers keeps the record, and cryptography proves who sent a payment.\n- The network solves the double-spend problem. Buyers and sellers set the price, and tickers like BTC name the coins.\n- Market cap = price × circulating supply. Compare market caps, not prices, to find the biggest.\nNext: the buyer's payment arrives, and Ellie shows you the record book it's written in."
     },
     {

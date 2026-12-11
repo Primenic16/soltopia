@@ -8,7 +8,7 @@
       "kind": "card",
       "id": "c1",
       "phase": "learn",
-      "title": "What is a block explorer?",
+      "title": "Ravi's lookout tool: the block explorer",
       "body": "Who sent yesterday's scam token? Ravi grins: that's what his lookout is for. Every Solana transaction is public and stays on the blockchain: it's **on-chain**. A **block explorer**, like Solscan or Solana Explorer, is a free site to look it up.",
       "why": "you can check anything on-chain yourself, without trusting a screenshot.",
       "say": "Everything on Solana leaves a trail. Let's follow this one together!",
@@ -27,7 +27,7 @@
       "kind": "card",
       "id": "c7",
       "phase": "learn",
-      "title": "What does an explorer never show?",
+      "title": "Addresses, never names or seed phrases",
       "body": "An explorer shows **addresses, not names**. It never shows **seed phrases** or private keys, because those **never go on the chain**. Sollie taps your wallet: \"Safe in here.\"",
       "why": "your secrets stay off-chain, so an explorer can't leak them.",
       "art": "so.m8.card7"
@@ -98,7 +98,7 @@
       "kind": "card",
       "id": "c3",
       "phase": "learn",
-      "title": "What are top holders?",
+      "title": "Who holds the most: top holders",
       "body": "Now the token itself. The explorer lists its **top holders**: the wallets with the most. If three hold most of the supply, one selling can **drop the price** hard. Like one farmer growing most mangoes. Some top holders are pools or exchanges: read the labels.",
       "why": "a token held by a few can move hard on one sale.",
       "art": "so.m8.card3"
@@ -138,7 +138,7 @@
       "kind": "card",
       "id": "c5",
       "phase": "learn",
-      "title": "What is a trending pool?",
+      "title": "All eyes right now: trending pools",
       "body": "Pools live on the chain, so CoinGecko's on-chain data shows each pool's **age**, its 24-hour trades, and how many were buys or sells. **Trending pools** draw the most attention right now. Many are days old, with **no track record**.",
       "why": "new and trending often means untested.",
       "art": "so.m8.card5"
@@ -147,7 +147,7 @@
       "kind": "card",
       "id": "c6",
       "phase": "learn",
-      "title": "Trade count vs money: what's the difference?",
+      "title": "Money moved vs trade count",
       "body": "\"More buys than sells means it's good?\" Not quite. A **trade count** shows how many swaps happened, not how much **money** moved. 900 buys and 300 sells (example) can still lose to the sells in dollars: one big sell can outweigh many small buys.",
       "why": "counting trades and measuring money are two different questions.",
       "art": "so.m8.card6"
@@ -156,7 +156,7 @@
       "kind": "card",
       "id": "c10",
       "phase": "learn",
-      "title": "Is today's data a promise?",
+      "title": "No promise about tomorrow: past data",
       "body": "No. Whatever happened today is **past data**, not a promise about tomorrow. Ravi taps his telescope: \"The chain tells you what happened. It never tells you what's **next**.\"",
       "why": "on-chain data describes the past; nobody can read the future from it.",
       "art": "so.m8.card10"
@@ -187,7 +187,7 @@
       "kind": "card",
       "id": "recap",
       "phase": "practise",
-      "title": "Recap: what you now know",
+      "title": "Recap: explorers, whales and pool data",
       "body": "- Explorers show every public transaction (wallets, amounts, fee, result); seed phrases and keys are never on-chain.\n- Top holders and whale moves are information, not signals.\n- On-chain pool data shows age, trade counts and buys vs sells: trades counted, not money.\nNext: Ellie wants a robot helper to watch the chain for her, and Ravi shows you how AI agents work."
     },
     {

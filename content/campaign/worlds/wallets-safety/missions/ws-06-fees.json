@@ -49,7 +49,7 @@
       "kind": "card",
       "id": "c2",
       "phase": "learn",
-      "title": "What are the base fee and the priority fee?",
+      "title": "Two parts: base and priority fee",
       "body": "Your wallet splits the fee in two:\n- Base fee: the minimum every transaction pays.\n- Priority fee: an optional tip, to get processed sooner when the network is busy. It goes to the validator.\nWallets set both. Example: a tiny tip on calm days, bigger when busy.",
       "why": "a higher fee than usual is often the priority fee.",
       "art": "ws.m6.card8"
@@ -58,7 +58,7 @@
       "kind": "card",
       "id": "c3",
       "phase": "learn",
-      "title": "What does 'burned' mean?",
+      "title": "Where the base fee goes: burned",
       "body": "Where does the base fee go? Part is **burned**: destroyed for good, so the supply shrinks a little.\n- Ethereum: every base fee is burned.\n- Solana: half is burned, half goes to the validator.\nExample: a 0.000005 SOL base fee burns 0.0000025 SOL.",
       "why": "part of what you pay goes to nobody: it leaves the supply.",
       "art": "ws.m6.card7"
@@ -88,7 +88,7 @@
       "kind": "card",
       "id": "c4",
       "phase": "learn",
-      "title": "Why do you need the network's own coin?",
+      "title": "Fees need the network's own coin",
       "body": "Your USDC send fails: zero SOL left. Fees are paid in the network's **own coin**: SOL on Solana, ETH on Ethereum, even when you send a token. To send USDC on Solana, keep a little **SOL**. Like a bus that only takes its own tickets.",
       "why": "keep a little of the network's coin in every wallet you use.",
       "art": "ws.m6.card2"
@@ -128,7 +128,7 @@
       "kind": "card",
       "id": "c6",
       "phase": "learn",
-      "title": "What is a withdrawal fee?",
+      "title": "Exchanges add a withdrawal fee",
       "body": "Exchanges add their own charge. A **withdrawal fee** is set by an exchange when you move crypto out, and can be bigger than the network fee. Example: withdraw 50 USDC with a 1 USDC fee and 49 USDC arrive. Check the **total** before you confirm.",
       "why": "what matters is what leaves your wallet and what arrives.",
       "art": "ws.m6.card4"
@@ -137,7 +137,7 @@
       "kind": "card",
       "id": "c7",
       "phase": "learn",
-      "title": "Why do fees matter more on small sends?",
+      "title": "A $2 fee on small sends",
       "body": "Does a $2 fee matter? It depends on the send. Example, a $2 fee:\n- On a $1,000 transfer: tiny.\n- On a $5 transfer: it eats 40%.\nTiny fees make **small payments** practical. Check the fee before a small send on a busy network.",
       "why": "compare the fee to what you're sending, not just its size.",
       "art": "ws.m6.card5"
@@ -177,7 +177,7 @@
       "kind": "card",
       "id": "recap",
       "phase": "practise",
-      "title": "Recap: what you now know",
+      "title": "Recap: fees, burns and busy networks",
       "body": "- Every send pays a fee: part to validators, part burned on Ethereum and Solana.\n- Fees are paid in the chain's coin, so sending USDC on Solana needs a little SOL.\n- Fees rise when networks are busy; check the total, especially on small sends.\nNext: Bernie shows you the two kinds of crypto exchange, CEX and DEX."
     },
     {

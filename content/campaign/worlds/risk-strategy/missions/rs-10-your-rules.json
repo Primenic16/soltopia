@@ -8,7 +8,7 @@
       "kind": "card",
       "id": "c1",
       "phase": "learn",
-      "title": "What is a trading plan?",
+      "title": "Like a chess opening: a trading plan",
       "body": "Yesterday you saw why most traders lose. Today Paul asks you to write rules, like a chess opening plan. A **trading plan** is your written set of rules, made **while calm**, to guide decisions made while excited or scared.",
       "why": "the calm you writes rules for the excited you.",
       "say": "Write your rules while you're calm, like an opening plan.",
@@ -89,7 +89,7 @@
       "kind": "card",
       "id": "c3",
       "phase": "learn",
-      "title": "What rules cover your feelings?",
+      "title": "Rules for your feelings",
       "body": "Paul adds rules for **your feelings**. Examples:\n- No new trade on a day with a big loss.\n- No decision within ten minutes of a big move.\n- Never act on **tips from strangers** online: often hype, or a scam.",
       "why": "feelings and tips cause many of the worst decisions.",
       "art": "rs.m10.card3"
@@ -138,7 +138,7 @@
       "kind": "card",
       "id": "c5",
       "phase": "learn",
-      "title": "What makes a rule good?",
+      "title": "Specific and checkable: a good rule",
       "body": "Paul circles the vague lines in your first draft. A good rule is **specific**: afterwards, you can tell whether you kept it.\n- Checkable: \"Risk at most 1% per idea\" (example).\n- Not checkable: \"Try to do well\" or \"trust my gut\".",
       "why": "a rule you can check is a rule you can keep.",
       "art": "rs.m10.card5"
@@ -181,7 +181,7 @@
       "kind": "card",
       "id": "c6",
       "phase": "learn",
-      "title": "How does it all fit together?",
+      "title": "Everything in one trading plan",
       "body": "Your **trading plan** pulls this whole world together:\n- money you could lose\n- risk per trade, stops and position sizing\n- spreading out and steady pacing like DCA\n- a pause when feelings rush\n- practice and a journal.\nThat's **risk management**.",
       "why": "every lesson in this world becomes a line of your plan.",
       "art": "rs.m10.card6"
@@ -221,7 +221,7 @@
       "kind": "card",
       "id": "recap",
       "phase": "practise",
-      "title": "Recap: what you now know",
+      "title": "Recap: writing and keeping your rules",
       "body": "- Write rules while calm: total money, risk per idea, your exit, and when to stop for the day.\n- A good rule is specific and checkable; add rules for feelings and strangers' tips.\n- Follow them every time, review with your journal, and change them only while calm.\nNext: Paul sets your final test, the Risk and Strategy mastery challenge."
     },
     {

@@ -18,7 +18,7 @@
       "kind": "card",
       "id": "c2",
       "phase": "learn",
-      "title": "What is a fake support scam?",
+      "title": "Too fast to be real: fake support",
       "body": "You ask in a group chat; 'support' replies in seconds. **Fake support** scammers wait in DMs, comments and chats. Real support never:\n- DMs you first\n- asks for your seed phrase or private key\n- asks you to 'verify' your wallet on a site",
       "why": "get help only through the official app or site.",
       "art": "ws.m8.card2"
@@ -49,7 +49,7 @@
       "kind": "card",
       "id": "c3",
       "phase": "learn",
-      "title": "What is a giveaway scam?",
+      "title": "Send 1, get 2: the giveaway scam",
       "body": "Next, a 'live stream' of a famous founder shows a wallet address. A **giveaway scam** says 'Send 1 SOL, get 2 back'. It copies famous faces, sometimes in **deepfakes**: fake videos made with AI. Whatever you send, they keep.",
       "why": "if a giveaway needs you to pay first, it isn't a giveaway.",
       "art": "ws.m8.card3"
@@ -89,7 +89,7 @@
       "kind": "card",
       "id": "c5",
       "phase": "learn",
-      "title": "What is a ticker?",
+      "title": "PEPE, SOL, BTC: the ticker",
       "body": "Then a DM shouts 'PEPE is pumping!' You search PEPE. A **ticker** is a coin's short symbol, like SOL, BTC or PEPE. Anyone can make a token with a famous name and ticker, so one search can show dozens of coins.",
       "why": "a matching ticker proves nothing about which token you're getting.",
       "art": "ws.m8.card5"
@@ -138,7 +138,7 @@
       "kind": "card",
       "id": "c7",
       "phase": "learn",
-      "title": "Why is hype in your DMs a warning sign?",
+      "title": "Hype in your DMs: a warning sign",
       "body": "Back to that DM: 'PEPE is pumping, buy now!' **Pumping** means the price is rising fast. Scammers pair a famous ticker with **urgency** and a link to a copycat or fake site. Curious? Look it up yourself and check the address. Or ignore it.",
       "why": "urgency plus a link you didn't ask for is a classic trap.",
       "art": "ws.m8.card7"
@@ -169,7 +169,7 @@
       "kind": "card",
       "id": "recap",
       "phase": "practise",
-      "title": "Recap: what you now know",
+      "title": "Recap: phishing, fakes and copycat tokens",
       "body": "- Phishing sites change one letter; use bookmarks. Real support never DMs first.\n- 'Send first' giveaways keep your money; only sign on sites you trust.\n- A ticker is easy to copy; only the token address proves which token is real.\nNext: Bernie tells you about offers that were too good to be true."
     },
     {

@@ -67,7 +67,7 @@
       "kind": "card",
       "id": "c8",
       "phase": "learn",
-      "title": "What is technical analysis?",
+      "title": "Reading the past: technical analysis",
       "body": "Over tea, Kim pins a **price chart** beside her blueprints: \"It shows what already happened, not what's next.\"\n- Technical analysis: reading a coin's past prices and volume on a chart.\n- Fundamental analysis: studying the project itself: its team, its use and its supply.",
       "why": "every tool in this world reads the past; none of them can see the future.",
       "art": "rc.m1.card8"
@@ -107,7 +107,7 @@
       "kind": "card",
       "id": "c1",
       "phase": "learn",
-      "title": "What are support and resistance?",
+      "title": "Floors and ceilings: support and resistance",
       "body": "Kim taps the chart: \"Floors and ceilings, just like my buildings.\"\n- Support: a price level where falls kept stopping: a floor, where buyers stepped in.\n- Resistance: a level where rises kept stopping: a ceiling, where sellers stepped in.",
       "why": "these names describe the floors and ceilings on any chart.",
       "art": "rc.m1.card1",
@@ -221,7 +221,7 @@
       "kind": "card",
       "id": "c3",
       "phase": "learn",
-      "title": "What is a test of a level?",
+      "title": "Knocking on the wall: a test",
       "body": "Kim knocks on a wall to test it. Each time price comes back to a level and reacts, traders call it a **test**, or a touch. A level tested three times gets **more attention** than one tested once: more people mark it.",
       "why": "a busy level is worth watching.",
       "art": "rc.m1.card3"
@@ -261,7 +261,7 @@
       "kind": "card",
       "id": "c4",
       "phase": "learn",
-      "title": "What is a role reversal?",
+      "title": "Broken floors flip: role reversal",
       "body": "\"And when a floor or ceiling breaks?\" you ask. The old level doesn't vanish. Broken resistance can become new support, and broken support new resistance. This is called a **role reversal**.",
       "why": "an old level can matter again, just from the other side.",
       "art": "rc.m1.card4",
@@ -351,7 +351,7 @@
       "kind": "card",
       "id": "c6",
       "phase": "learn",
-      "title": "How do you find the recent range?",
+      "title": "Measuring the recent range",
       "body": "Kim hands you a tape measure. Pick a stretch, like the last **14 daily candles**.\n- Resistance: the highest high, top of the tallest upper wick.\n- Support: the lowest low, bottom of the deepest lower wick.\n- Range: the **band** of prices in between.",
       "why": "today's real-data check asks for exactly these two numbers.",
       "art": "rc.m1.card6"
@@ -416,7 +416,7 @@
       "kind": "card",
       "id": "recap",
       "phase": "practise",
-      "title": "Recap: what you now know",
+      "title": "Recap: floors, ceilings and the range",
       "body": "- Support is a past floor, resistance a past ceiling; treat them as zones.\n- More touches mean more attention, but levels can break, and broken levels can flip roles.\n- The highest high and lowest low of a recent stretch frame the range; then say where the last close sits.\nNext: Kim shows you what happens when price climbs right out of its range."
     },
     {

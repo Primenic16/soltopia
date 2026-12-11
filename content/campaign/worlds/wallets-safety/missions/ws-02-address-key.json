@@ -49,7 +49,7 @@
       "kind": "card",
       "id": "c2",
       "phase": "learn",
-      "title": "What is a private key?",
+      "title": "Meet the private key",
       "body": "'And the secret part?' you ask. A **private key** is a secret number, usually shown as a long string of characters, that controls a wallet. It **signs** every transaction you make, which proves you approved it. Your wallet app keeps it hidden.",
       "why": "whoever has it can sign as you and empty the wallet. Never share it.",
       "art": "ws.m2.card2"
@@ -58,7 +58,7 @@
       "kind": "card",
       "id": "h1",
       "phase": "learn",
-      "title": "Who invented public and private keys?",
+      "title": "1976: public-key cryptography",
       "body": "Bernie says the trick is older than crypto. In **1976**, **Whitfield Diffie** and **Martin Hellman** published **public-key cryptography**: a pair of keys, one you share and one you keep secret. Bitcoin built on that idea in 2009.",
       "why": "the idea behind your keys has been studied for about 50 years.",
       "art": "ws.m2.card10"
@@ -113,7 +113,7 @@
       "kind": "card",
       "id": "c3",
       "phase": "learn",
-      "title": "What is a public key?",
+      "title": "One-way maths: the public key",
       "body": "Can someone work your key out from your address? No. Your wallet makes a **public key** from your private key with **one-way maths**: forward is easy, backwards practically impossible. Your address comes from the public key; on Solana, the address is the public key.",
       "why": "like a smoothie: easy to blend, impossible to turn back into the fruit.",
       "art": "ws.m2.card3"
@@ -162,7 +162,7 @@
       "kind": "card",
       "id": "c5",
       "phase": "learn",
-      "title": "Who can see your address?",
+      "title": "Anyone can view your address",
       "body": "The blockchain is public, so anyone with your address can see its balance and payments on a **block explorer** website. They can look, but without the private key they can't move a coin. Example: a **shop window**: people see in, the door stays locked.",
       "why": "share your address freely, but it shows your history to whoever has it.",
       "art": "ws.m2.card4"
@@ -171,7 +171,7 @@
       "kind": "card",
       "id": "c6",
       "phase": "learn",
-      "title": "What do you share, and what do you hide?",
+      "title": "Share the address, hide the key",
       "body": "Bernie's rule: the address is for **receiving**, the private key is for **spending**.\n- Address: share it with anyone who pays you.\n- Private key: keep it, and anything that rebuilds it, secret.\nAnyone asking for your key, even 'support', gets a no.",
       "why": "nobody needs your key to send you money. One rule blocks most thefts.",
       "art": "ws.m2.card6"
@@ -197,7 +197,7 @@
       "kind": "card",
       "id": "recap",
       "phase": "practise",
-      "title": "Recap: what you now know",
+      "title": "Recap: addresses, keys and signatures",
       "body": "- Public address = for receiving, safe to share; anyone can see its balance and history.\n- Private key = signs your sends; whoever has it controls the wallet. Never share it.\n- The address is made from the key, and nobody can work the key out backwards.\nNext: Bernie shows you the 12 words that can rebuild every key."
     },
     {

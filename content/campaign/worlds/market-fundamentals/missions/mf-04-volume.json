@@ -8,7 +8,7 @@
       "kind": "card",
       "id": "c1",
       "phase": "learn",
-      "title": "What does volume measure?",
+      "title": "Dollars traded: that's volume",
       "body": "Yesterday you spotted trends. Today the harbour is packed, and Ali guts fish twice as fast. **Volume** is how much money was traded in a coin over a period, often 24 hours, shown in **dollars**.",
       "why": "volume is the money behind the trading.",
       "say": "Busy harbour today! Watch how much money changes hands.",
@@ -49,7 +49,7 @@
       "kind": "card",
       "id": "c2",
       "phase": "learn",
-      "title": "What are volume bars?",
+      "title": "One bar per candle: volume bars",
       "body": "Ali keeps a tally of each hour's takings. On many charts, **volume bars** sit under the candles the same way, one bar per candle.\n- Tall bar: a busy slot.\n- Short bar: a quiet one.\nA bar that **stands out** means more trading than usual.",
       "why": "volume bars show at a glance when the action happened.",
       "art": "mf.m4.card2"
@@ -98,7 +98,7 @@
       "kind": "card",
       "id": "c8",
       "phase": "learn",
-      "title": "How to read volume with the candle",
+      "title": "Heavy volume: read the candle",
       "body": "- Heavy volume, red candle: a busy slot where **sellers** won.\n- Heavy volume, green candle: a busy slot where **buyers** won.\nRead volume together with the candle, and never as a **prediction**.",
       "why": "volume adds detail to a candle but never predicts the next one.",
       "art": "mf.m4.card8"
@@ -138,7 +138,7 @@
       "kind": "card",
       "id": "c5",
       "phase": "learn",
-      "title": "What is relative volume?",
+      "title": "Compared with its usual: relative volume",
       "body": "- To find the busiest market: compare **dollar volumes**.\n- To judge a move: compare a coin with its **own usual** volume.\nTraders call this **relative volume**: twice its normal volume is a lot for that coin.",
       "why": "relative volume is what makes a volume number meaningful.",
       "art": "mf.m4.card5"
@@ -209,7 +209,7 @@
       "kind": "card",
       "id": "recap",
       "phase": "practise",
-      "title": "Recap: what you now know",
+      "title": "Recap: dollars traded and relative volume",
       "body": "- Volume = money traded in a period, not the number of traders.\n- Judge a move against the coin's usual volume: more than usual means more trading behind it.\n- Volume says how busy it was, never which way price goes next.\nNext: a storm rolls in, and Ali shows you how to measure how jumpy a coin is."
     },
     {

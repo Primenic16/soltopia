@@ -8,7 +8,7 @@
       "kind": "card",
       "id": "c1",
       "phase": "learn",
-      "title": "What is a coin?",
+      "title": "A blockchain's own money: the coin",
       "body": "Yesterday you met Solana and SOL. Today Ellie's buyer wants to pay in USDC. Is that a coin? Not quite. A **coin** is a blockchain's **own money**, built into its rules, and pays its network's fees:\n- BTC: Bitcoin's coin\n- ETH: Ethereum's\n- SOL: Solana's",
       "why": "'coin' usually means one blockchain's built-in money, like SOL for Solana's fees.",
       "say": "Coin, token, stablecoin... my buyer uses all three words! Let's sort them out together.",
@@ -49,7 +49,7 @@
       "kind": "card",
       "id": "c3",
       "phase": "learn",
-      "title": "What is a stablecoin?",
+      "title": "Built to hold $1: the stablecoin",
       "body": "USDC is a special kind of token: a **stablecoin**, built to hold a steady price, usually **$1**. The biggest are USDT, from Tether, and USDC, from Circle. Both run on Ethereum and Solana, so they're tokens, not coins.",
       "why": "you can hold dollars on a blockchain.",
       "art": "cb.m8.card3"
@@ -89,7 +89,7 @@
       "kind": "card",
       "id": "c7",
       "phase": "learn",
-      "title": "What are reserves?",
+      "title": "The piggy bank behind it: reserves",
       "body": "The company behind a stablecoin keeps **reserves** to back every token: things like dollars and short-term government bonds (loans to a government, paid back soon). Sollie: \"Like a piggy bank behind every coin.\"",
       "why": "the reserves are what make the $1 believable.",
       "art": "cb.m8.card7"
@@ -123,7 +123,7 @@
       "kind": "card",
       "id": "c5",
       "phase": "learn",
-      "title": "What is a peg?",
+      "title": "Within a cent of $1: the peg",
       "body": "Is Ellie's USDC really worth $1? A stablecoin's link to $1 is called its **peg**.\n- Holding: tiny wobbles are normal; $0.999 or $1.001 still holds the peg.\n- Warning sign: more than a cent away, below $0.99 or above $1.01.",
       "why": "the peg tells you if a stablecoin is doing its job.",
       "art": "cb.m8.card6"
@@ -172,7 +172,7 @@
       "kind": "card",
       "id": "recap",
       "phase": "practise",
-      "title": "Recap: what you now know",
+      "title": "Recap: coins, tokens and the peg",
       "body": "- Coins are a blockchain's own money; tokens run on someone else's chain.\n- Stablecoins like USDC and USDT are tokens built to stay at $1, backed by reserves.\n- Within a cent of $1 means the peg is holding. Stable isn't guaranteed.\nNext: Sollie shows you a coin that costs almost nothing, and Ellie explains why cheap isn't small."
     },
     {

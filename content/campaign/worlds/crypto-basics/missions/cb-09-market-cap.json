@@ -56,7 +56,7 @@
       "kind": "card",
       "id": "c2",
       "phase": "learn",
-      "title": "What is circulating supply?",
+      "title": "Count the coins: circulating supply",
       "body": "First, Ellie says, count the coins. **Circulating supply** is how many coins exist and can be traded right now. It leaves out coins **locked away** or not created yet. Some coins have a few million out; others have hundreds of billions.",
       "why": "supply is the second half of the size sum.",
       "art": "cb.m9.card2"
@@ -105,7 +105,7 @@
       "kind": "card",
       "id": "c4",
       "phase": "learn",
-      "title": "What is market cap?",
+      "title": "Price meets supply: market cap",
       "body": "Now Ellie puts price and supply together. **Market cap** (market capitalisation) is the total value of all coins in circulation: **price × circulating supply**. Example: a coin at $5 with 4 billion coins out has a $20 billion market cap. CoinGecko ranks coins by it.",
       "why": "market cap shows the size of the whole network, not one coin's cost.",
       "art": "cb.m9.card3"
@@ -136,7 +136,7 @@
       "kind": "card",
       "id": "c5",
       "phase": "learn",
-      "title": "How to work out big numbers fast",
+      "title": "Sollie's trick for big numbers",
       "body": "Sollie's trick for all those zeros: use words. **1 billion** is **1,000 million**. So (examples):\n- $1 × 50 billion coins = $50 billion\n- $500 × 1 million coins = $500 million, half a billion\nWork out each market cap first, then compare.",
       "why": "the questions and the real-data challenge ask you to rank coins this way.",
       "art": "cb.m9.card6"
@@ -170,7 +170,7 @@
       "kind": "card",
       "id": "recap",
       "phase": "practise",
-      "title": "Recap: what you now know",
+      "title": "Recap: supply, price and market cap",
       "body": "- Price is one coin. Circulating supply is how many are out; max supply is the limit, if there is one.\n- Market cap = price × circulating supply.\n- Compare market caps, not prices: cheap isn't small.\nNext: a too-good-to-be-true message arrives, and Ellie helps you bust the big crypto myths."
     },
     {

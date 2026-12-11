@@ -8,7 +8,7 @@
       "kind": "card",
       "id": "c1",
       "phase": "learn",
-      "title": "What is a memecoin?",
+      "title": "Built on a joke: the memecoin",
       "body": "Yesterday you caught a fake USDC. Now Paul's cousin bursts in: his memecoin rose 300% this month (example). A **memecoin** is a token built on a meme, joke, animal or trend. Most have **no product**, no business and no profits behind them.",
       "why": "most memecoins have nothing behind them but the joke.",
       "say": "Up 300% this month? Let me show you the ones nobody talks about.",
@@ -78,7 +78,7 @@
       "kind": "card",
       "id": "c7",
       "phase": "learn",
-      "title": "What moves a memecoin's price?",
+      "title": "Riding the crowd: attention and hype",
       "body": "A memecoin's price moves on **attention**: how many people are talking about it and want in. Like a viral dance: then the crowd moves on. **Hype** cuts both ways: one famous post can move a memecoin a lot in minutes.",
       "why": "with no product behind it, a memecoin's price rests on attention alone.",
       "art": "so.m5.card7"
@@ -118,7 +118,7 @@
       "kind": "card",
       "id": "c3",
       "phase": "learn",
-      "title": "What is a rug pull?",
+      "title": "Creators cash out: the rug pull",
       "body": "How can a memecoin crash in one night? In a **rug pull**, the creators cash out. They either:\n- sell their big pile of tokens all at once, or\n- **remove the liquidity**: take the tokens they put into the coin's DEX pool back out.",
       "why": "the people who launched a coin can also empty it.",
       "art": "so.m5.card3"
@@ -158,7 +158,7 @@
       "kind": "card",
       "id": "c4",
       "phase": "learn",
-      "title": "Why do most memecoins go to zero?",
+      "title": "Why most memecoins go to zero",
       "body": "Ravi shows you the bigger picture. Most memecoins lose almost all their value, many within weeks. Holders can **lose everything** they put in. Making Solana tokens is cheap, so **thousands** appear and few last. This describes risk; it's not a tip about any coin.",
       "why": "only money you could afford to lose completely belongs anywhere this risky.",
       "art": "so.m5.card4"
@@ -167,7 +167,7 @@
       "kind": "card",
       "id": "c5",
       "phase": "learn",
-      "title": "What is an all-time high (ATH)?",
+      "title": "A coin's peak: the all-time high",
       "body": "Its **all-time high (ATH)** is the highest price a coin ever traded at: its peak. Data sites show how far today's price sits below it. Example: peak $1, now 20 cents: **80% below its peak**, 80 cents of every dollar gone.",
       "why": "it shows how much people who bought at the top have lost.",
       "art": "so.m5.card5"
@@ -198,7 +198,7 @@
       "kind": "card",
       "id": "c6",
       "phase": "learn",
-      "title": "How to read '% below peak'",
+      "title": "Reading '% below peak'",
       "body": "Memecoins often sit far below their peaks. Three bands:\n- Under 25% below: still close to the top.\n- 25% to 75% below: a big fall.\n- Over 75% below: most value gone; $1 became under 25 cents (example).",
       "why": "the real-data step sorts real coins into these bands. It's past data, not a promise.",
       "art": "so.m5.card6"
@@ -238,7 +238,7 @@
       "kind": "card",
       "id": "recap",
       "phase": "practise",
-      "title": "Recap: what you now know",
+      "title": "Recap: memecoins, rug pulls and peaks",
       "body": "- Memecoins run on attention, not products; survivorship bias makes winners look common.\n- Rug pulls and fading hype mean most lose almost all their value.\n- The peak is the all-time high (ATH); '80% below its peak' means $1 became 20 cents.\nNext: Ellie wants to sell her painting as an NFT, and Ravi shows you what a buyer really owns."
     },
     {

@@ -8,7 +8,7 @@
       "kind": "card",
       "id": "c1",
       "phase": "learn",
-      "title": "What is profit?",
+      "title": "Ali's old net turns a profit",
       "body": "Yesterday you read a whole coin page. Today Ali sells his old fishing net: bought for $30, sold for $42 (examples). That's a **$12 profit**. Crypto works the same way: **profit = sell price − buy price**.",
       "why": "every gain or loss you'll ever work out begins here.",
       "say": "I'm selling my old net. Did I make a profit? You work it out.",
@@ -49,7 +49,7 @@
       "kind": "card",
       "id": "c2",
       "phase": "learn",
-      "title": "What is a loss?",
+      "title": "The minus sign: a loss",
       "body": "Sell for less than you paid? Then sell − buy gives a negative answer: a **loss**. Buy $80, sell $70 (examples): $70 − $80 = −$10. The **minus sign** says money was lost; the number says how much. Buy $80, sell $60: a $20 loss.",
       "why": "the same subtraction tells you whether you won or lost, and by how much.",
       "art": "mf.m11.card2"
@@ -58,7 +58,7 @@
       "kind": "card",
       "id": "c8",
       "phase": "learn",
-      "title": "What are realised and unrealised gains?",
+      "title": "Paper vs realised gains",
       "body": "'Does a gain count before you sell?' you ask.\n- Unrealised: while you still hold a coin, any gain or loss is a **paper gain** or paper loss. It changes every time the price moves.\n- Realised: locked in for real, only when you **sell**.",
       "why": "only selling locks a gain in.",
       "art": "mf.m11.card8"
@@ -138,7 +138,7 @@
       "kind": "card",
       "id": "c4",
       "phase": "learn",
-      "title": "How do fees change profit?",
+      "title": "The harbour's cut: fees",
       "body": "The harbour takes a small **fee** from Ali's sales. Fees are charged on buys and on sells. A $20 gain with $3 in fees (examples) leaves $17. Gain $2, pay $3 in fees, and you're **$1 down**. Take fees off before calling it a win.",
       "why": "fees are the cost people most often forget.",
       "art": "mf.m11.card4"
@@ -178,7 +178,7 @@
       "kind": "card",
       "id": "c6",
       "phase": "learn",
-      "title": "How to work out what $100 becomes",
+      "title": "Turning a percent into dollars",
       "body": "'So what would $100 have become?' you ask. Multiply by **(1 + the change)**. $100 at +8% becomes $100 × 1.08 = $108 (example). At −8%: $100 × 0.92 = $92. A drop makes it **smaller**, never bigger. Real trades would also pay fees.",
       "why": "the live challenge asks what $100 would have become.",
       "art": "mf.m11.card6"
@@ -218,7 +218,7 @@
       "kind": "card",
       "id": "recap",
       "phase": "practise",
-      "title": "Recap: what you now know",
+      "title": "Recap: profit, percent and fees",
       "body": "- Profit = sell − buy; negative means a loss; unsold gains are only on paper.\n- % change = (new − old) ÷ old × 100; $100 × (1 + change) shows what $100 becomes.\n- Fees come off every trade and can flip a small gain into a loss.\nNext: Ali sets your final test, the Market Fundamentals mastery challenge."
     },
     {

@@ -18,7 +18,7 @@
       "kind": "card",
       "id": "h1",
       "phase": "learn",
-      "title": "Where does the name 'Ponzi' come from?",
+      "title": "Boston, 1920: Charles Ponzi",
       "body": "Bernie has seen this wave before. In **1920**, in Boston, **Charles Ponzi** paid early investors with newer investors' money, and the trick took his name. Crypto has its own: **OneCoin** (2014–2017) was a huge crypto Ponzi, and its founder vanished in 2017.",
       "why": "the trick is a century old; only the costume changes.",
       "art": "ws.m9.card9",
@@ -65,7 +65,7 @@
       "kind": "card",
       "id": "c2",
       "phase": "learn",
-      "title": "What is a rug pull?",
+      "title": "Hype, then vanish: the rug pull",
       "body": "Mia's chat hypes a new token. In a **rug pull**, a team hypes a token, buyers pile in, then the team takes the money and vanishes, often pulling the **liquidity** that lets holders sell. Warning signs:\n- an anonymous team\n- liquidity that isn't locked",
       "why": "knowing the pattern helps you spot it early.",
       "art": "ws.m9.card2"
@@ -105,7 +105,7 @@
       "kind": "card",
       "id": "c4",
       "phase": "learn",
-      "title": "What is a pump and dump?",
+      "title": "Up fast, down faster: pump and dump",
       "body": "In a **pump and dump**, a group quietly buys a tiny coin, then hypes it.\n- The pump: buyers rush in, the price shoots up.\n- The dump: they sell to late buyers; the price crashes.\nWarning: a sudden **volume spike** plus hype.",
       "why": "if you hear about the pump, you're probably the late buyer.",
       "art": "ws.m9.card3"
@@ -114,7 +114,7 @@
       "kind": "card",
       "id": "c5",
       "phase": "learn",
-      "title": "What is FOMO?",
+      "title": "Mia's fear of missing out: FOMO",
       "body": "Mia feels everyone else is getting rich. **FOMO**, fear of missing out, is that worry, and scammers use it:\n- 'Buy now before it's too late!'\n- countdown timers\n- 'only 10 spots left'\nHonest projects don't rush you. Feel rushed? Close the app.",
       "why": "rushing you is how scammers stop you checking.",
       "art": "ws.m9.card4"
@@ -154,7 +154,7 @@
       "kind": "card",
       "id": "c7",
       "phase": "learn",
-      "title": "What is an all-time high?",
+      "title": "Mia's coin and its all-time high",
       "body": "Later, Mia's coin is far below its peak. A coin's **all-time high**, or peak, is the highest price it ever reached. '80% below its peak': a $1 peak is now $0.20 (example).\n- Close: less than 25% below.\n- Very far: more than 75% below.",
       "why": "past falls are history, not a forecast.",
       "art": "ws.m9.card7"
@@ -200,7 +200,7 @@
       "kind": "card",
       "id": "recap",
       "phase": "practise",
-      "title": "Recap: what you now know",
+      "title": "Recap: Ponzis, rug pulls and FOMO",
       "body": "- Guaranteed returns and pressure are red flags; slow down.\n- Rug pull: buyers pile in, the team pulls unlocked liquidity and vanishes. Pump and dump: hype, spike, crash.\n- Peak = all-time high; '% below peak' shows how far it fell. Compare swings by size, ignoring the sign.\nNext: you write your own safety checklist with Bernie."
     },
     {

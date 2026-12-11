@@ -8,7 +8,7 @@
       "kind": "card",
       "id": "c1",
       "phase": "learn",
-      "title": "What is Ethereum?",
+      "title": "More than a calculator: Ethereum",
       "body": "Yesterday you met Bitcoin. Today Ellie dreams of an online art shop that runs itself. **Ethereum** launched in 2015.\n- Bitcoin: mainly moves bitcoin between people, like a calculator.\n- Ethereum: also runs small programs, called **smart contracts**, like a phone running apps.",
       "why": "blockchains became platforms to build on, for things like lending apps and games.",
       "say": "Imagine a shop that runs itself, day and night! Ethereum made that possible. Let me show you.",
@@ -68,7 +68,7 @@
       "kind": "card",
       "id": "c2",
       "phase": "learn",
-      "title": "What is a smart contract?",
+      "title": "Like a vending machine: smart contracts",
       "body": "How could code sell a painting? A **smart contract** is code stored on a blockchain that runs **exactly as written**, by itself, when its conditions are met. Like a vending machine: right coins in, snack out. Example: 'when both people pay in, swap their crypto'.",
       "why": "strangers can make deals without a middleman.",
       "art": "cb.m6.card2"
@@ -77,7 +77,7 @@
       "kind": "card",
       "id": "c3",
       "phase": "learn",
-      "title": "Why can a smart contract be risky?",
+      "title": "The smart contract catch: bugs",
       "body": "The catch: once live, a smart contract does what its code says, every time. That's its strength and its risk. If the code has a **bug**, a mistake in how it was written, the bug runs too, and people have **lost money** that way.",
       "why": "'on the blockchain' doesn't mean safe. Long-used, checked code hides fewer surprises.",
       "art": "cb.m6.card5"
@@ -117,7 +117,7 @@
       "kind": "card",
       "id": "c7",
       "phase": "learn",
-      "title": "How do you use a dapp?",
+      "title": "Using a dapp: bring a wallet",
       "body": "You don't sign up with an email. You connect a crypto **wallet**, an app that holds your crypto. Sollie: \"Bernie teaches wallets in World 2. Bring sunscreen, his tower is sunny.\"",
       "why": "your wallet is your login for every dapp.",
       "art": "cb.m6.card7"
@@ -157,7 +157,7 @@
       "kind": "card",
       "id": "c6",
       "phase": "learn",
-      "title": "What is gas?",
+      "title": "Every action's fee: gas",
       "body": "Every action in Ellie's shop would cost a fee called **gas**, paid in ETH. It pays the validators for their work. When lots of people use the network at once, they compete for space and gas gets **pricier**, like surge pricing on a taxi app.",
       "why": "on busy days, a small action on Ethereum can cost more than it's worth.",
       "art": "cb.m6.card4"
@@ -250,7 +250,7 @@
       "kind": "card",
       "id": "n3",
       "phase": "learn",
-      "title": "What was the 2021 NFT boom?",
+      "title": "Beeple, apes and the NFT boom",
       "body": "In **2021**, NFTs went wild:\n- March: an NFT by the artist **Beeple** sold for **$69 million** at Christie's auction house.\n- April: **Bored Ape Yacht Club** launched: 10,000 cartoon apes that became a status symbol.\nSollie: \"Apes. Not even dodos.\"",
       "why": "the boom shows how fast hype can lift prices.",
       "art": "cb.m6.card11",
@@ -318,7 +318,7 @@
       "kind": "card",
       "id": "n5",
       "phase": "learn",
-      "title": "Why do most NFTs lose value?",
+      "title": "The 2022 NFT crash",
       "body": "In **2022**, NFT trading **crashed**, and most collections lost most of their value. One famous example: the NFT of the **first tweet** sold for $2.9 million in 2021; a year later, offers were only a few hundred dollars. Watch for **wash trading**: someone trading with themselves to fake demand.",
       "why": "a high past price is no promise anyone will pay it again.",
       "art": "cb.m6.card13"
@@ -327,7 +327,7 @@
       "kind": "card",
       "id": "n6",
       "phase": "learn",
-      "title": "Which NFTs are the best known?",
+      "title": "Punks, Apes and other famous NFTs",
       "body": "Among the most famous Ethereum NFTs:\n- CryptoPunks: the early pixel classics.\n- Bored Ape Yacht Club: the 2021 status symbol.\n- Art Blocks: art drawn by code, like **Chromie Squiggle**.\n- Beeple's Everydays: the $69 million sale.\nFamous isn't the same as **safe**.",
       "why": "knowing the classics helps you spot copies and hype.",
       "art": "cb.m6.card14"
@@ -358,7 +358,7 @@
       "kind": "card",
       "id": "recap",
       "phase": "practise",
-      "title": "Recap: what you now know",
+      "title": "Recap: contracts, dapps, gas and NFTs",
       "body": "- Ethereum (2015) runs smart contracts: code that runs exactly as written.\n- Dapps are apps built from them, and bugs run too. NFTs are one-of-a-kind tokens, worth only what the next buyer pays.\n- ETH is Ethereum's coin. It pays gas, the fee that rises when the network is busy.\nNext: Ellie wants to sell cheap postcards, so she takes you to Solana, Soltopia's home."
     },
     {
