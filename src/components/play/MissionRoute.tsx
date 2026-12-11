@@ -35,7 +35,7 @@ export function MissionRoute({ campaign, mission }: { campaign: CampaignIndex; m
   const world = campaign.worlds.find((w) => w.id === mission.world)!;
   const onDone = useCallback(
     (score: Score) => {
-      setDone({ score, award: progression.complete({ missionId: mission.id, stars: score.stars, conquered: score.conquered, mastery: mission.kind === "mastery", correct: score.correct }) });
+      setDone({ score, award: progression.complete({ missionId: mission.id, stars: score.stars, conquered: score.conquered, mastery: mission.kind === "mastery", correct: score.correct, total: score.total }) });
       play(mission.kind === "mastery" ? "levelup" : "clear");
     },
     [mission.id, mission.kind],

@@ -36,7 +36,23 @@ export const EARN = {
   /** Streak extra, paid on your first finished run of a day: per streak day, up to the cap. */
   streakPerDay: 2,
   streakMax: 20,
+  /**
+   * Better answers, bigger cut (owner, 2026-12-11: "bad answer = decreases their cut").
+   * The mission, world and Rival payouts are multiplied by your accuracy (right ÷ asked), so
+   * all right pays 100% and each wrong answer shrinks the cut. Never takes away $TOPIA you already have.
+   * Set to false to pay full amounts again.
+   */
+  scaleByAccuracy: true,
 } as const;
+
+/** Share of a payout you keep for `correct` right out of `total` (1 when scaling is off or nothing was asked). */
+export function cutOf(correct: number, total: number): number {
+  if (!EARN.scaleByAccuracy || total <= 0) return 1;
+  return Math.max(0, Math.min(1, correct / total));
+}
+
+/** A payout scaled by the cut, rounded to whole $TOPIA. */
+export const scaled = (base: number, cut: number) => Math.round(base * cut);
 
 export const EARN_RULES: { what: string; get: string }[] = [
   { what: "Each right answer, first try", get: `+${EARN.perRightAnswer} $TOPIA` },
@@ -48,6 +64,9 @@ export const EARN_RULES: { what: string; get: string }[] = [
   { what: "Beat the Daily Rival", get: `+${EARN.rivalWin} $TOPIA and a Driftwood chest` },
   { what: "Keep your streak", get: `+${EARN.streakPerDay} a day, up to ${EARN.streakMax}` },
 ];
+
+/** Shown under the rules: how accuracy sets your cut. */
+export const CUT_RULE = "Bonuses scale with your answers: all right keeps 100% of your cut, each wrong answer shrinks it. You never lose $TOPIA you already have.";
 
 export type Chest = { id: string; size: ChestSize; from: string; at: string; openedAt?: string };
 export type TopiaState = { balance: number; earned: number; chests: Chest[]; owned: string[]; /** Last day the streak extra was paid. */ streakDay?: string };
@@ -65,7 +84,7 @@ export function readTopia(raw: unknown): TopiaState {
   };
 }
 
-export type TopiaGain = { topia: number; chest: ChestSize | null; /** Why each amount was paid, for results screens. */ lines?: { label: string; topia: number }[] };
+export type TopiaGain = { topia: number; chest: ChestSize | null; /** Why each amount was paid, for results screens. */ lines?: { label: string; topia: number }[]; /** How many were right, and the share of the bonuses kept. */ cut?: { correct: number; total: number; pct: number } };
 
 /** Adds coins and/or a chest. A chest id is unique per source, so one source never pays twice. */
 export function grant(t: TopiaState, gain: TopiaGain, source: string, now: Date): TopiaState {
@@ -74,9 +93,14 @@ export function grant(t: TopiaState, gain: TopiaGain, source: string, now: Date)
 }
 
 /** Builds a gain from labelled amounts (zero lines dropped). */
-export function gainOf(lines: { label: string; topia: number }[], chest: ChestSize | null = null): TopiaGain {
+export function gainOf(lines: { label: string; topia: number }[], chest: ChestSize | null = null, cut?: { correct: number; total: number }): TopiaGain {
   const kept = lines.filter((l) => l.topia > 0);
-  return { topia: kept.reduce((a, l) => a + l.topia, 0), chest, lines: kept };
+  return {
+    topia: kept.reduce((a, l) => a + l.topia, 0),
+    chest,
+    lines: kept,
+    ...(cut && cut.total > 0 && EARN.scaleByAccuracy ? { cut: { ...cut, pct: Math.round(cutOf(cut.correct, cut.total) * 100) } } : {}),
+  };
 }
 
 /** The streak extra, once a day, from a 2-day streak up. Returns the line to add (or null) and the marked state. */

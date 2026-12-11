@@ -26,12 +26,12 @@ test("Daily Quest pays a Palm basket; Daily Rival pays coins and a chest on a wi
   const q = applyQuestResult(emptyProgression(), day, 8, 10, now);
   assert.equal(q.state.topia?.chests[0].size, "small");
   const r = applyRivalResult(q.state, day, day, 6, 8, 4, now);
-  // 8 quest answers + Rival played 5 + win 15 (a 1-day streak pays no extra)
+  // 8 quest answers; Rival 6/8 right keeps 75%: played round(5×.75)=4, win round(15×.75)=11
   assert.equal(q.state.topia?.balance, 8);
-  assert.equal(r.state.topia?.balance, 8 + 5 + 15);
+  assert.equal(r.state.topia?.balance, 8 + 4 + 11);
   assert.equal(r.state.topia?.chests.length, 2);
   const again = applyRivalResult(r.state, day, day, 8, 8, 4, now);
-  assert.equal(again.state.topia?.balance, 28);
+  assert.equal(again.state.topia?.balance, 23);
 });
 
 test("opening a chest adds its $TOPIA once", () => {
@@ -70,4 +70,16 @@ test("earn mix: a world's worth of play affords the small chest", async () => {
   const world1 = 80 * EARN.perRightAnswer + 10 * EARN.missionFirstClear + EARN.worldRestored;
   assert.ok(world1 >= CHESTS.small.topia);
   assert.ok(10 * EARN.missionFirstClear < CHESTS.large.topia * 2);
+});
+
+test("better answers, bigger cut; wrong answers shrink it but never take $TOPIA away", async () => {
+  const { EARN } = await import("../src/lib/topia.ts");
+  const run = (correct: number, total: number) =>
+    applyMissionResult(emptyProgression(), { missionId: "cb-01", stars: 3, conquered: false, correct, total }, now, day).award.topia;
+  const all = run(6, 6), five = run(5, 6), none = run(0, 6);
+  assert.equal(all.topia, 6 * EARN.perRightAnswer + EARN.missionFirstClear);
+  assert.equal(all.cut?.pct, 100);
+  assert.equal(five.topia, 5 * EARN.perRightAnswer + Math.round(EARN.missionFirstClear * 5 / 6));
+  assert.equal(five.cut?.pct, 83);
+  assert.ok(none.topia === 0 && all.topia > five.topia);
 });

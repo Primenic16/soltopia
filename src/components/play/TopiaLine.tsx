@@ -34,6 +34,11 @@ export function TopiaLine({ gain }: { gain?: TopiaGain }) {
       <TopiaToast amount={gain.topia} />
       {gain.topia > 0 && (
         <>
+          {gain.cut && (
+            <p className={`topia-line__cut${gain.cut.pct === 100 ? " is-full" : ""}`}>
+              <b>{gain.cut.correct}/{gain.cut.total} right:</b> you keep {gain.cut.pct}% of your cut
+            </p>
+          )}
           <p>
             <span className="topia-coin" aria-hidden /> <b>+{gain.topia} $TOPIA</b>
           </p>

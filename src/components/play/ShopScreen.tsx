@@ -6,7 +6,7 @@ import { useState } from "react";
 import Link from "next/link";
 import type { CampaignIndex } from "@/lib/campaign/types";
 import { progression } from "@/lib/progressionStore";
-import { CHESTS, EARN_RULES, readTopia, unopened, type ChestSize } from "@/lib/topia";
+import { CHESTS, CUT_RULE, EARN_RULES, readTopia, unopened, type ChestSize } from "@/lib/topia";
 import { DEFAULT_LOOK, type PlayerLook } from "@/content/playerLook";
 import { PlayerFigure } from "@/components/PlayerFigure";
 import { TactileButton } from "@/components/ui";
@@ -95,6 +95,7 @@ export function ShopScreen({ campaign }: { campaign: CampaignIndex }) {
                     </li>
                   ))}
                 </ul>
+                <p className="shop__cut">{CUT_RULE}</p>
                 <div className="shop__go">
                   <Link className="ui-btn ui-btn--mint" href="/play/quest">Daily Quest</Link>
                   <Link className="ui-btn" href="/play/rival">Daily Rival</Link>

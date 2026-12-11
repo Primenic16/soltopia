@@ -1535,3 +1535,7 @@ svg.icon-solid path { stroke: none !important; }
 .topia-line__parts { list-style: none; margin: 6px auto 0; padding: 0; display: grid; gap: 4px; max-width: 280px; font-size: 0.88rem; color: #4b4463; }
 .topia-line__parts li { display: flex; justify-content: space-between; gap: 16px; }
 .topia-line__parts b { color: #b7791f; font-variant-numeric: tabular-nums; }
+.topia-line__cut { margin: 0 0 4px; font-size: 0.92rem; color: #4b4463; }
+.topia-line__cut b { color: #1f1636; }
+.topia-line__cut.is-full b { color: #11845a; }
+.shop__cut { margin: 10px 2px 0; font-size: 0.88rem; line-height: 1.45; color: #5b5475; }
