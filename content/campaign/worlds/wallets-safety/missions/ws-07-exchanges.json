@@ -9,7 +9,8 @@
       "id": "c1",
       "phase": "learn",
       "title": "CEX: a company in the middle",
-      "body": "A CEX (centralised exchange) is run by a company. It usually checks your ID and holds your coins.",
+      "body": "A CEX, or centralised exchange, is a company that runs a marketplace for crypto. You open an account, usually prove your ID, and deposit money. While your coins sit there, the exchange holds the keys to them: that's custodial. It matches buyers with sellers and has a support desk, like a shop with staff.",
+      "why": "a CEX is easy to start with, but you trust the company with your keys.",
       "art": "ws.m7.card1"
     },
     {
@@ -17,7 +18,8 @@
       "id": "c2",
       "phase": "learn",
       "title": "DEX: trading from your wallet",
-      "body": "A DEX (decentralised exchange) is a blockchain program. You swap from your own wallet and keep your keys.",
+      "body": "A DEX, or decentralised exchange, is a program running on a blockchain: a smart contract. You connect your own wallet and swap one token for another directly. No account, no ID, and the keys stay with you. It's like a vending machine for tokens: put one in, get another out, no shopkeeper.",
+      "why": "on a DEX you keep custody, but there's nobody to call.",
       "art": "ws.m7.card2"
     },
     {
@@ -25,7 +27,8 @@
       "id": "c3",
       "phase": "learn",
       "title": "Each has trade-offs",
-      "body": "CEX: easy, has support, needs trust. DEX: your control, your mistakes, and anyone can list tokens, scams included.",
+      "body": "A CEX is easy, has support and lets you buy with regular money, but you trust it, and it can freeze withdrawals. On a DEX you stay in control, but every mistake is yours, and anyone can list a token there, scams and copycats included. Many fake tokens appear on DEXs using famous names.",
+      "why": "pick knowing what each one asks you to trust.",
       "art": "ws.m7.card3"
     },
     {
@@ -33,19 +36,38 @@
       "id": "c4",
       "phase": "learn",
       "title": "Volume shows activity",
-      "body": "Volume is the amount traded in a period. High volume shows activity, not quality or safety.",
+      "body": "Volume is the amount traded in a period, usually 24 hours. Exchange volume is often shown in BTC: 50,000 BTC (example) means trades worth 50,000 bitcoin changed hands that day. The busiest exchange is the one with the highest volume. High volume shows activity, not quality or safety.",
+      "why": "you'll spot the busiest exchange by volume in the real-data challenge.",
       "art": "ws.m7.card4"
+    },
+    {
+      "kind": "card",
+      "id": "c5",
+      "phase": "learn",
+      "title": "Busy markets are easier to trade",
+      "body": "Where lots of people trade, it's usually easier to buy or sell near the price you see, because someone is always on the other side. That's called liquidity. In a quiet market, a big order can push the price against you. Ali sells his catch fast at the busy dawn market, slowly at dusk.",
+      "why": "volume tells you how easy trading is, not whether a coin is any good.",
+      "art": "ws.m7.card5"
+    },
+    {
+      "kind": "card",
+      "id": "c6",
+      "phase": "learn",
+      "title": "Founding year and track record",
+      "body": "Exchanges list the year they were founded. A lower year means an older exchange, with a longer track record of handling customers' money. That's worth knowing, but it's no guarantee: FTX was a big, well-known exchange before it collapsed in 2022. Old or new, a CEX still holds your keys.",
+      "why": "track record is one clue, never proof of safety.",
+      "art": "ws.m7.card6"
     },
     {
       "kind": "match",
       "id": "q1",
       "phase": "practise",
       "prompt": "Match each term to its meaning.",
-      "explain": "A CEX holds your coins; a DEX is a program; volume measures trading.",
+      "explain": "A CEX holds the keys to your coins; a DEX is a program; volume measures trading.",
       "pairs": [
         {
           "left": "CEX",
-          "right": "A company that holds your coins"
+          "right": "A company that holds your keys"
         },
         {
           "left": "DEX",
@@ -118,12 +140,41 @@
       "explain": "Volume measures trading activity, nothing more."
     },
     {
+      "kind": "choice",
+      "id": "q5",
+      "phase": "practise",
+      "prompt": "Lea sees one exchange has the highest 24h volume today. A friend says, \"Busiest means safest.\" Is he right?",
+      "choices": [
+        {
+          "id": "no",
+          "label": "No: volume shows activity, not safety"
+        },
+        {
+          "id": "yes",
+          "label": "Yes: the busiest is always the safest"
+        },
+        {
+          "id": "profit",
+          "label": "Yes: high volume means guaranteed profit"
+        }
+      ],
+      "answer": "no",
+      "explain": "Volume measures how much was traded. It says nothing about whether an exchange or a coin is safe."
+    },
+    {
+      "kind": "card",
+      "id": "recap",
+      "phase": "conquer",
+      "title": "Recap: what you now know",
+      "body": "• CEX = a company that holds your keys; DEX = a blockchain program you swap on from your own wallet.\n• Volume = how much was traded (often in BTC for exchanges): activity, not safety.\n• A lower founding year means a longer track record, but no guarantee."
+    },
+    {
       "kind": "live",
       "id": "live",
       "phase": "conquer",
       "challenge": "exchange-check",
       "title": "Real exchanges, real volume",
-      "intro": "Real exchange data from CoinGecko: who trades the most, and who has been around longest.",
+      "intro": "Real exchange data from CoinGecko: tap the busiest by volume, then order them by founding year.",
       "focus": "exchanges"
     }
   ]

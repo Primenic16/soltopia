@@ -9,7 +9,8 @@
       "id": "c1",
       "phase": "learn",
       "title": "Phishing: fake look-alikes",
-      "body": "Copycat sites and apps tweak the address slightly. Use bookmarks or type it. Skip message and ad links.",
+      "body": "Phishing means fake look-alike sites and apps that copy a real one to steal your details. The web address is changed slightly: one extra letter, two letters swapped, 'rn' posing as 'm', or a different ending. Use bookmarks, or type the address yourself. Skip links in messages, emails and search ads.",
+      "why": "one wrong letter in the address is the whole scam.",
       "art": "ws.m8.card1"
     },
     {
@@ -17,7 +18,8 @@
       "id": "c2",
       "phase": "learn",
       "title": "Fake support",
-      "body": "Fakes lurk in DMs, comments, chats. Real support never DMs first or asks for seed phrases or keys.",
+      "body": "Scammers wait in DMs, comments and group chats, posing as support for a wallet or exchange. They reply within seconds and sound helpful. Real support never DMs you first, and never asks for your seed phrase, private key, or for you to 'verify' your wallet on a website. Get help only through the official app or site.",
+      "why": "an unasked DM from 'support' is a warning sign on its own.",
       "art": "ws.m8.card2"
     },
     {
@@ -25,7 +27,8 @@
       "id": "c3",
       "phase": "learn",
       "title": "Giveaways that take",
-      "body": "\"Send 1 SOL, get 2 back\" is always a scam. Fake celebrity or project giveaways keep it all.",
+      "body": "'Send 1 SOL, get 2 back' is always a scam. Fake giveaways copy famous names and faces, sometimes in fake videos made with AI. Whatever you send, they keep. Nobody real doubles your money for sending it first. If a giveaway needs you to pay first, it isn't a giveaway.",
+      "why": "the 'send first' step is the scam, every time.",
       "art": "ws.m8.card3"
     },
     {
@@ -33,8 +36,36 @@
       "id": "c4",
       "phase": "learn",
       "title": "Read before you sign",
-      "body": "Connecting isn't signing. A bad approval can let a site drain your tokens. Only sign on trusted sites.",
+      "body": "Connecting your wallet to a site only shares your address. Signing is different: it approves an action. Some signatures give a site permission to move your tokens, and a bad approval can let it drain them later. Read what your wallet says you're approving, and only sign on sites you trust and opened yourself.",
+      "why": "one careless signature can empty a wallet.",
       "art": "ws.m8.card4"
+    },
+    {
+      "kind": "card",
+      "id": "c5",
+      "phase": "learn",
+      "title": "Tickers are easy to copy",
+      "body": "A ticker is a coin's short symbol, like SOL, BTC or PEPE. Anyone can create a new token and give it the same name and ticker as a famous one, and many people do. Searching one ticker can show dozens of coins. The original is usually the biggest by market cap, ranked highest of them, but check further.",
+      "why": "a matching ticker proves nothing about which token you're getting.",
+      "art": "ws.m8.card5"
+    },
+    {
+      "kind": "card",
+      "id": "c6",
+      "phase": "learn",
+      "title": "The token address proves it",
+      "body": "Only the token's address, its contract (on Solana, its mint address), proves which token is real. Copycats can copy a name, a ticker and a logo, but never the address. Check the address on the project's official site or on CoinGecko before you buy or accept a token. Same ticker, different address: different token.",
+      "why": "the address is the one thing a copycat can't fake.",
+      "art": "ws.m8.card6"
+    },
+    {
+      "kind": "card",
+      "id": "c7",
+      "phase": "learn",
+      "title": "Hype in your DMs",
+      "body": "'PEPE is pumping, buy now!' in an unasked DM is a warning sign. Scammers pair a famous ticker with urgency and a link to their own copycat token or a fake site. If you're curious, look the coin up yourself and check its token address. Or simply ignore the message: you lose nothing.",
+      "why": "urgency plus a link you didn't ask for is a classic trap.",
+      "art": "ws.m8.card7"
     },
     {
       "kind": "match",
@@ -118,12 +149,41 @@
       "explain": "A bad approval can drain your tokens. Only sign on sites you trust."
     },
     {
+      "kind": "choice",
+      "id": "q5",
+      "phase": "practise",
+      "prompt": "A DM tells Paul \"BONK is pumping!\" with a link. The token there has the ticker BONK, but a different address from the one CoinGecko lists. What is it?",
+      "choices": [
+        {
+          "id": "copy",
+          "label": "A copycat: same ticker, different token"
+        },
+        {
+          "id": "real",
+          "label": "The real BONK, because the ticker matches"
+        },
+        {
+          "id": "new",
+          "label": "A newer, better version of BONK"
+        }
+      ],
+      "answer": "copy",
+      "explain": "Tickers are easy to copy. Only the token address proves which token is real."
+    },
+    {
+      "kind": "card",
+      "id": "recap",
+      "phase": "conquer",
+      "title": "Recap: what you now know",
+      "body": "• Phishing sites change one letter; use bookmarks. Real support never DMs first.\n• 'Send first' giveaways keep your money; only sign on sites you trust.\n• A ticker is easy to copy; only the token address proves which token is real."
+    },
+    {
       "kind": "live",
       "id": "live",
       "phase": "conquer",
       "challenge": "ticker-check",
       "title": "Spot the copycats",
-      "intro": "A real CoinGecko search: how many coins borrow one famous name?",
+      "intro": "A real CoinGecko search: how many coins share one famous ticker, and which one is the biggest?",
       "focus": "pepe"
     }
   ]

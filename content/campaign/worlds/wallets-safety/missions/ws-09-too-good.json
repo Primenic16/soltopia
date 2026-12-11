@@ -9,7 +9,8 @@
       "id": "c1",
       "phase": "learn",
       "title": "No guaranteed returns",
-      "body": "Prices swing. Anyone promising guaranteed returns, like \"double your money in a week\", is lying or misjudging risk.",
+      "body": "Prices swing both ways, so nobody can honestly guarantee a return. 'Double your money in a week' or 'a guaranteed 5% a day' means someone is lying, or doesn't understand the risk. Real investments can lose value. If Ali promised his catch would double every week, you'd laugh. Treat crypto promises the same way.",
+      "why": "a guarantee is the clearest red flag there is.",
       "art": "ws.m9.card1"
     },
     {
@@ -17,24 +18,54 @@
       "id": "c2",
       "phase": "learn",
       "title": "What a rug pull is",
-      "body": "A team launches a token, then takes the money and vanishes. Warning signs: anonymous team, unlocked liquidity.",
+      "body": "In a rug pull, a team launches a token and hypes it, buyers pile in, then the team takes the money and vanishes. Often they pull the liquidity, the money that lets holders sell, so the price collapses and nobody can get out. Warning signs: an anonymous team, and liquidity that isn't locked.",
+      "why": "knowing the pattern helps you spot it before you buy in.",
       "art": "ws.m9.card2"
     },
     {
       "kind": "card",
       "id": "c3",
       "phase": "learn",
-      "title": "Pump and dump",
-      "body": "A group hypes a tiny coin, then dumps on late buyers. A sudden volume spike is a warning.",
-      "art": "ws.m9.card3"
+      "title": "Locked vs unlocked liquidity",
+      "body": "Liquidity here means the money sitting in a token's trading pool, ready for people to buy and sell against. Locked liquidity is held by a contract, so the team can't take it out until a set date. Unlocked liquidity can be withdrawn by the team at any time, leaving holders with tokens nobody can buy.",
+      "why": "unlocked liquidity is the door a rug pull walks out of.",
+      "art": "ws.m9.card5"
     },
     {
       "kind": "card",
       "id": "c4",
       "phase": "learn",
+      "title": "Pump and dump",
+      "body": "In a pump and dump, a group quietly buys a tiny coin, then hypes it everywhere. New buyers rush in and the price shoots up. The group sells everything to those late buyers, and the price crashes. A sudden volume spike on a tiny coin, with loud hype around it, is a warning sign.",
+      "why": "if you hear about the pump, you're probably the late buyer.",
+      "art": "ws.m9.card3"
+    },
+    {
+      "kind": "card",
+      "id": "c5",
+      "phase": "learn",
       "title": "Pressure is a red flag",
-      "body": "\"Buy now before it's too late!\" is pressure. Honest projects don't rush you. Feel rushed? Slow down.",
+      "body": "'Buy now before it's too late!' is pressure. Countdown timers, 'only 10 spots left' and 'everyone's getting rich' push you to act before you think. Honest projects don't rush you. Feel rushed? Slow down, close the app and come back tomorrow. Nothing honest disappears in ten minutes.",
+      "why": "rushing you is how scammers stop you checking.",
       "art": "ws.m9.card4"
+    },
+    {
+      "kind": "card",
+      "id": "c6",
+      "phase": "learn",
+      "title": "Memecoins and big swings",
+      "body": "A memecoin is a coin built on a joke, a meme or an internet trend, often with no product behind it. Its price runs on attention, so it can swing 30% (example) in a week, up or down. To compare swings, compare the size and ignore the sign: −40% is a bigger swing than +25%.",
+      "why": "hype-driven coins are where pumps, rugs and copycats gather.",
+      "art": "ws.m9.card6"
+    },
+    {
+      "kind": "card",
+      "id": "c7",
+      "phase": "learn",
+      "title": "Peak and % below peak",
+      "body": "A coin's peak, or all-time high, is the highest price it ever reached. '80% below its peak' (example) means it's now 80% lower: a coin that peaked at $1 would be at $0.20. Less than 25% below is close to the peak; more than 75% below is very far. Past falls are history, not a forecast.",
+      "why": "buying at peak hype can mean a long way down.",
+      "art": "ws.m9.card7"
     },
     {
       "kind": "choice",
@@ -112,12 +143,41 @@
       ]
     },
     {
+      "kind": "choice",
+      "id": "q5",
+      "phase": "practise",
+      "prompt": "Kim sees a memecoin is 90% below its peak (example). A post says, \"It's so cheap now, it has to bounce back!\" What's true?",
+      "choices": [
+        {
+          "id": "history",
+          "label": "How far it fell is past data, not a promise it will rise"
+        },
+        {
+          "id": "must",
+          "label": "It must return to its peak"
+        },
+        {
+          "id": "double",
+          "label": "90% below means it's about to double"
+        }
+      ],
+      "answer": "history",
+      "explain": "A fall from the peak tells you what happened, not what will happen. Many hyped coins never return to their peak."
+    },
+    {
+      "kind": "card",
+      "id": "recap",
+      "phase": "conquer",
+      "title": "Recap: what you now know",
+      "body": "• Guaranteed returns and pressure are red flags; slow down.\n• Rug pull: buyers pile in, the team pulls unlocked liquidity and vanishes. Pump and dump: hype, spike, crash.\n• Peak = all-time high; '% below peak' shows how far it fell. Compare swings by size, ignoring the sign."
+    },
+    {
       "kind": "live",
       "id": "live",
       "phase": "conquer",
       "challenge": "hype-check",
       "title": "After the hype",
-      "intro": "Real meme coins from CoinGecko: how far they fell from their peaks.",
+      "intro": "Real memecoins from CoinGecko: how far below their peaks are they, and which swung most in 7 days?",
       "focus": "meme-token"
     }
   ]
