@@ -137,8 +137,13 @@ On the island, **Sollie guides you through 6 mentors**, one per world, to make y
 - She can also turn up in the story: on the world screens, after a mastery challenge, or when you pass her.
 - Navigation stays menus, the map and dioramas. **No character movement engine.**
 
+**$TOPIA, the island's money (project owner, 2026-12-11).** Players earn **$TOPIA**, Soltopia's own Solana token, by playing. On the island everyone pays in $TOPIA: players spend it to buy things in the shops and stalls of the worlds. The gold coins in the official logo (logo 67) are $TOPIA coins.
+- What it buys, the earn rates and the shop screens are still to design.
+- Whether $TOPIA is only an in-game currency or a real token on Solana is an open question for the owner (see below). Until then it is in-game only, so the hard rules hold: no real money, the app never moves funds, and no text says $TOPIA is worth money or will go up.
+
 **Open questions (project owner decides):**
 - **Atlas fragments.** The earlier story (Sollie lost "The Lost Atlas"; missions earn fragments) is still in the app as the fragment counter and reward. Keep it as a collectible, or replace it with something that fits the new story?
+- **$TOPIA on-chain or in-game?** A real Solana token needs a mint, wallet claims and a legal check, and clashes with "no real money" in the hard rules. An in-game balance works now with no wallet.
 
 ## 5. Campaign: 6 worlds, 60 story missions
 
@@ -174,7 +179,7 @@ Content is data, not code: every mission is a JSON file. ChatGPT writes missions
 
 ## 6. Rewards and modes
 
-- **XP, streaks, Atlas fragments** and **Solana achievements**.
+- **XP, streaks, Atlas fragments**, **Solana achievements** and **$TOPIA** (earned by playing, spent in island shops; see section 4).
 - First-clear rewards are paid **once**. Replays pay practice XP only.
 - **Daily Rival Challenge**: real CoinGecko data, against a **fictional rival character**. It is not simulated real online players and has no multiplayer.
 - **Personalised onboarding**: name, goal, experience level, roast intensity.
