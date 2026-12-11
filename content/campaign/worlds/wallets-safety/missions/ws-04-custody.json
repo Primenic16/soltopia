@@ -9,7 +9,7 @@
       "id": "c1",
       "phase": "learn",
       "title": "What is custody?",
-      "body": "Custody means who holds the keys to your crypto, and so who can actually move it. Holding the keys yourself is called self-custody. Letting a company hold them for you is called custodial. Example: cash in your own safe at home is in your custody; cash in a bank is in the bank's custody, even though it's still your money.",
+      "body": "Custody means who holds the keys to your crypto, and so who can actually move it.\n- Self-custody: holding the keys yourself.\n- Custodial: letting a company hold them for you.\nExample: cash in your own safe at home is in your custody; cash in a bank is in the bank's custody, even though it's still your money.",
       "why": "custody decides who you're trusting with your coins.",
       "art": "ws.m4.card7"
     },
@@ -45,7 +45,7 @@
       "id": "c5",
       "phase": "learn",
       "title": "How do you choose between them?",
-      "body": "Custodial is easier: you can reset a lost password and call support. Self-custody gives full control, but every mistake is yours. Many people use both. Example: they buy on an exchange, then move what they keep long term to their own wallet, sometimes a hardware wallet that keeps the keys offline.",
+      "body": "Each has a trade-off:\n- Custodial: easier. You can reset a lost password and call support.\n- Self-custody: full control, but every mistake is yours.\nMany people use both. Example: they buy on an exchange, then move what they keep long term to their own wallet, sometimes a hardware wallet that keeps the keys offline.",
       "why": "neither is perfect, so choose knowing what you trade.",
       "art": "ws.m4.card4"
     },
@@ -54,7 +54,7 @@
       "id": "c6",
       "phase": "learn",
       "title": "How can you tell which one you use?",
-      "body": "An exchange account has a login, a password and a support desk, and it never shows you a seed phrase. A self-custody wallet shows you a seed phrase when you create it, and has no account to reset. Ask yourself: did I write down the words? If not, someone else holds your keys.",
+      "body": "Look for these signs:\n- Exchange account: has a login, a password and a support desk, and never shows you a seed phrase.\n- Self-custody wallet: shows you a seed phrase when you create it, and has no account to reset.\nAsk yourself: did I write down the words? If not, someone else holds your keys.",
       "why": "knowing which one you use tells you who you're trusting.",
       "art": "ws.m4.card5"
     },
@@ -175,7 +175,7 @@
       "id": "recap",
       "phase": "conquer",
       "title": "Recap: what you now know",
-      "body": "• Custodial = the exchange holds your keys; easy, password resets, but you trust the company.\n• Self-custody = you hold the keys and seed phrase; full control, nobody can recover them.\n• An older exchange (lower founding year) has a longer track record, not a guarantee."
+      "body": "- Custodial = the exchange holds your keys; easy, password resets, but you trust the company.\n- Self-custody = you hold the keys and seed phrase; full control, nobody can recover them.\n- An older exchange (lower founding year) has a longer track record, not a guarantee."
     },
     {
       "kind": "live",

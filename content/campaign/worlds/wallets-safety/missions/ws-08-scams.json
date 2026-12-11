@@ -9,7 +9,7 @@
       "id": "c1",
       "phase": "learn",
       "title": "What is phishing?",
-      "body": "Phishing means fake look-alike sites, apps and messages that copy a real one to steal your details. The web address is changed slightly: one extra letter, two letters swapped, 'rn' posing as 'm', or a different ending. Example: phantorn.app instead of phantom.app (made up). Use bookmarks, or type the address yourself. Skip links in messages, emails and search ads.",
+      "body": "Phishing means fake look-alike sites, apps and messages that copy a real one to steal your details. The web address is changed slightly:\n- one extra letter\n- two letters swapped\n- 'rn' posing as 'm'\n- a different ending\nExample: phantorn.app instead of phantom.app (made up). Use bookmarks, or type the address yourself. Skip links in messages, emails and search ads.",
       "why": "one wrong letter in the address is the whole scam.",
       "art": "ws.m8.card1"
     },
@@ -18,7 +18,7 @@
       "id": "c2",
       "phase": "learn",
       "title": "What is a fake support scam?",
-      "body": "In a fake support scam, scammers wait in DMs, comments and group chats, posing as support for a wallet or exchange. They reply within seconds and sound helpful. Real support never DMs you first, and never asks for your seed phrase, private key, or for you to 'verify' your wallet on a website. Get help only through the official app or site.",
+      "body": "In a fake support scam, scammers wait in DMs, comments and group chats, posing as support for a wallet or exchange. They reply within seconds and sound helpful. Real support never:\n- DMs you first\n- asks for your seed phrase or private key\n- asks you to 'verify' your wallet on a website\nGet help only through the official app or site.",
       "why": "an unasked DM from 'support' is a warning sign on its own.",
       "art": "ws.m8.card2"
     },
@@ -175,7 +175,7 @@
       "id": "recap",
       "phase": "conquer",
       "title": "Recap: what you now know",
-      "body": "• Phishing sites change one letter; use bookmarks. Real support never DMs first.\n• 'Send first' giveaways keep your money; only sign on sites you trust.\n• A ticker is easy to copy; only the token address proves which token is real."
+      "body": "- Phishing sites change one letter; use bookmarks. Real support never DMs first.\n- 'Send first' giveaways keep your money; only sign on sites you trust.\n- A ticker is easy to copy; only the token address proves which token is real."
     },
     {
       "kind": "live",

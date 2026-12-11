@@ -45,7 +45,7 @@
       "id": "c5",
       "phase": "learn",
       "title": "What is a transaction?",
-      "body": "A transaction is any action sent to a blockchain, like a payment. You send one and it's shared with the network. Computers check it: did the owner sign it, and are the coins unspent? Valid transactions go into the next block. Once that block is added, every copy updates, and the transaction is confirmed.",
+      "body": "A transaction is any action sent to a blockchain, like a payment.\n- Send: you send one and it's shared with the network.\n- Check: computers check it: did the owner sign it, and are the coins unspent?\n- Block: valid transactions go into the next block.\n- Confirm: once that block is added, every copy updates, and the transaction is confirmed.",
       "why": "a transaction only counts once it's in a block. That's what an app means when it says 'confirmed'.",
       "art": "cb.m3.card6"
     },
@@ -157,7 +157,7 @@
       "id": "recap",
       "phase": "practise",
       "title": "Recap: what you now know",
-      "body": "• A blockchain is a shared record book that thousands of computers copy.\n• Blocks are linked by fingerprints (hashes), so changing the past breaks the chain.\n• Anyone can read it with a block explorer: addresses show, names don't."
+      "body": "- A blockchain is a shared record book that thousands of computers copy.\n- Blocks are linked by fingerprints (hashes), so changing the past breaks the chain.\n- Anyone can read it with a block explorer: addresses show, names don't."
     }
   ]
 }

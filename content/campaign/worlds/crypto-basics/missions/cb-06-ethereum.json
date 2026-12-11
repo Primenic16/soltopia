@@ -9,7 +9,7 @@
       "id": "c1",
       "phase": "learn",
       "title": "What is Ethereum?",
-      "body": "Ethereum launched in 2015. Bitcoin mainly moves bitcoin from person to person. Ethereum can also run small programs, called smart contracts, on its blockchain. Think of Bitcoin as a calculator and Ethereum as a phone that can run apps. Example: a lending app or a game can run its rules on Ethereum itself.",
+      "body": "Ethereum launched in 2015.\n- Bitcoin: mainly moves bitcoin from person to person. Think of a calculator.\n- Ethereum: can also run small programs, called smart contracts, on its blockchain. Think of a phone that can run apps.\nExample: a lending app or a game can run its rules on Ethereum itself.",
       "why": "blockchains became platforms people build on, not just payment networks.",
       "art": "cb.m6.card1"
     },
@@ -36,7 +36,7 @@
       "id": "c4",
       "phase": "learn",
       "title": "What is a dapp?",
-      "body": "Apps built from smart contracts are called dapps, short for decentralised apps: exchanges where you swap one crypto for another, lending apps, games, art marketplaces. You use one by connecting a crypto wallet, an app that holds your crypto (World 2 explains), instead of signing up with an email.",
+      "body": "Apps built from smart contracts are called dapps, short for decentralised apps. Examples:\n- Exchanges where you swap one crypto for another\n- Lending apps\n- Games\n- Art marketplaces\nYou use one by connecting a crypto wallet, an app that holds your crypto (World 2 explains), instead of signing up with an email.",
       "why": "dapps are where most crypto activity happens, on Ethereum, Solana and other networks.",
       "art": "cb.m6.card3"
     },
@@ -166,7 +166,7 @@
       "id": "recap",
       "phase": "conquer",
       "title": "Recap: what you now know",
-      "body": "• Ethereum (2015) runs smart contracts: code that runs exactly as written.\n• Dapps are apps built from them, and bugs run too.\n• ETH is Ethereum's coin. It pays gas, the fee that rises when the network is busy."
+      "body": "- Ethereum (2015) runs smart contracts: code that runs exactly as written.\n- Dapps are apps built from them, and bugs run too.\n- ETH is Ethereum's coin. It pays gas, the fee that rises when the network is busy."
     },
     {
       "kind": "live",

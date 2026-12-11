@@ -36,7 +36,7 @@
       "id": "c4",
       "phase": "learn",
       "title": "What is the halving?",
-      "body": "New bitcoin arrive slower and slower. About every four years, the reward for mining a block is cut in half, an event called the halving. Example: the reward was 50 bitcoin per block in 2009, then 25 from 2012, then 12.5 from 2016, and so on. The very last bitcoin won't be mined until around the year 2140.",
+      "body": "New bitcoin arrive slower and slower. About every four years, the reward for mining a block is cut in half, an event called the halving. Example, the reward per block:\n- 2009: 50 bitcoin\n- 2012: 25 bitcoin\n- 2016: 12.5 bitcoin, and so on.\nThe very last bitcoin won't be mined until around the year 2140.",
       "why": "most of the 21 million already exist, and the rest trickle in more and more slowly.",
       "art": "cb.m5.card5"
     },
@@ -45,7 +45,7 @@
       "id": "c5",
       "phase": "learn",
       "title": "What's the difference between circulating and max supply?",
-      "body": "Two numbers describe a coin's supply. Circulating supply: how many coins exist and can be traded right now. Max supply: the most that will ever exist. Bitcoin's max is 21 million, and its circulating supply grows with every block. Some coins, like Ethereum and Solana, have no fixed max.",
+      "body": "Two numbers describe a coin's supply:\n- Circulating supply: how many coins exist and can be traded right now.\n- Max supply: the most that will ever exist.\nBitcoin's max is 21 million, and its circulating supply grows with every block. Some coins, like Ethereum and Solana, have no fixed max.",
       "why": "you'll compare these two numbers with real data.",
       "art": "cb.m5.card6"
     },
@@ -166,7 +166,7 @@
       "id": "recap",
       "phase": "conquer",
       "title": "Recap: what you now know",
-      "body": "• Bitcoin launched in 2009, created by Satoshi Nakamoto, and miners keep it secure.\n• Its max supply is 21 million; the halving slows down new coins.\n• Circulating supply is what's out now. 1 bitcoin = 100 million satoshis."
+      "body": "- Bitcoin launched in 2009, created by Satoshi Nakamoto, and miners keep it secure.\n- Its max supply is 21 million; the halving slows down new coins.\n- Circulating supply is what's out now. 1 bitcoin = 100 million satoshis."
     },
     {
       "kind": "live",

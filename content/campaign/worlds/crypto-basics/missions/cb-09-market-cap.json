@@ -45,7 +45,7 @@
       "id": "c5",
       "phase": "learn",
       "title": "How to work out big numbers fast",
-      "body": "Big numbers get easier with words. 1 billion is 1,000 million. So $1 × 50 billion coins = $50 billion, and $500 × 1 million coins = $500 million, half a billion (examples). To rank coins, work out each market cap first, then compare.",
+      "body": "Big numbers get easier with words. 1 billion is 1,000 million. So (examples):\n- $1 × 50 billion coins = $50 billion\n- $500 × 1 million coins = $500 million, half a billion\nTo rank coins, work out each market cap first, then compare.",
       "why": "the questions and the real-data challenge ask you to rank coins this way.",
       "art": "cb.m9.card6"
     },
@@ -54,7 +54,7 @@
       "id": "c6",
       "phase": "learn",
       "title": "Example: a cheap coin can be the bigger one",
-      "body": "Two coins (examples). Coin A: $1 × 100 billion coins = $100 billion. Coin B: $1,000 × 1 million coins = $1 billion. Coin A is 100 times bigger, even though each coin costs far less. To see how many times bigger, divide: $100 billion ÷ $1 billion = 100.",
+      "body": "Two coins (examples):\n- Coin A: $1 × 100 billion coins = $100 billion.\n- Coin B: $1,000 × 1 million coins = $1 billion.\nCoin A is 100 times bigger, even though each coin costs far less. To see how many times bigger, divide: $100 billion ÷ $1 billion = 100.",
       "why": "compare market caps, not prices. A low price doesn't make a coin small, a bargain, or more likely to rise.",
       "art": "cb.m9.card4"
     },
@@ -167,7 +167,7 @@
       "id": "recap",
       "phase": "conquer",
       "title": "Recap: what you now know",
-      "body": "• Price is one coin. Circulating supply is how many are out; max supply is the limit, if there is one.\n• Market cap = price × circulating supply.\n• Compare market caps, not prices: cheap isn't small."
+      "body": "- Price is one coin. Circulating supply is how many are out; max supply is the limit, if there is one.\n- Market cap = price × circulating supply.\n- Compare market caps, not prices: cheap isn't small."
     },
     {
       "kind": "live",

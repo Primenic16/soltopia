@@ -9,7 +9,7 @@
       "id": "c1",
       "phase": "learn",
       "title": "What is a coin?",
-      "body": "A coin is a blockchain's own money, built into its rules. BTC is Bitcoin's coin, ETH is Ethereum's and SOL is Solana's. Each one pays its own network's fees. Like each country having its own currency. Example: to use Solana, you pay the fee in SOL; to use Ethereum, you pay it in ETH.",
+      "body": "A coin is a blockchain's own money, built into its rules. Each one pays its own network's fees:\n- BTC: Bitcoin's coin\n- ETH: Ethereum's\n- SOL: Solana's\nLike each country having its own currency. Example: to use Solana, you pay the fee in SOL; to use Ethereum, you pay it in ETH.",
       "why": "when someone says 'coin', they usually mean the built-in money of one specific blockchain.",
       "art": "cb.m8.card1"
     },
@@ -36,7 +36,7 @@
       "id": "c4",
       "phase": "learn",
       "title": "What are stablecoins used for?",
-      "body": "People use stablecoins to move dollars quickly, at any hour, across borders, and to hold value between trades without leaving the blockchain. Most crypto swings in price; a stablecoin is built not to. On a chart, a healthy stablecoin is an almost flat line at $1.",
+      "body": "People use stablecoins to:\n- Move dollars quickly, at any hour, across borders.\n- Hold value between trades without leaving the blockchain.\nMost crypto swings in price; a stablecoin is built not to. On a chart, a healthy stablecoin is an almost flat line at $1.",
       "why": "in a list of coins, the calmest one is almost always the stablecoin.",
       "art": "cb.m8.card5"
     },
@@ -45,7 +45,7 @@
       "id": "c5",
       "phase": "learn",
       "title": "What is a peg?",
-      "body": "A stablecoin's link to $1 is called its peg. Tiny wobbles are normal: $0.999 or $1.001 still counts as holding the peg. More than a cent away, below $0.99 or above $1.01, is a warning sign worth noticing. Example: USDC at $0.998 is holding its peg; USDC at $0.97 is three cents away, a warning sign.",
+      "body": "A stablecoin's link to $1 is called its peg.\n- Holding: tiny wobbles are normal. $0.999 or $1.001 still counts as holding the peg.\n- Warning sign: more than a cent away, below $0.99 or above $1.01, is worth noticing.\nExample: USDC at $0.998 is holding its peg; USDC at $0.97 is three cents away, a warning sign.",
       "why": "the real-data challenge asks whether USDC is within a cent of $1 today.",
       "art": "cb.m8.card6"
     },
@@ -161,7 +161,7 @@
       "id": "recap",
       "phase": "conquer",
       "title": "Recap: what you now know",
-      "body": "• Coins are a blockchain's own money; tokens run on someone else's chain.\n• Stablecoins like USDC and USDT are tokens built to stay at $1, backed by reserves.\n• Within a cent of $1 means the peg is holding. Stable isn't guaranteed."
+      "body": "- Coins are a blockchain's own money; tokens run on someone else's chain.\n- Stablecoins like USDC and USDT are tokens built to stay at $1, backed by reserves.\n- Within a cent of $1 means the peg is holding. Stable isn't guaranteed."
     },
     {
       "kind": "live",

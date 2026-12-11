@@ -9,7 +9,7 @@
       "id": "c1",
       "phase": "learn",
       "title": "What does this check cover?",
-      "body": "Time to show everything from Crypto Basics: what money does, what crypto is, how blocks link into a chain, who runs the network, Bitcoin's 21 million cap, Ethereum's smart contracts, Solana's speed, coins, tokens and stablecoins, and market cap. No new lessons here, just questions and real data.",
+      "body": "Time to show everything from Crypto Basics:\n- Money: what money does, and what crypto is.\n- The network: how blocks link into a chain, and who runs the network.\n- The big three: Bitcoin's 21 million cap, Ethereum's smart contracts, Solana's speed.\n- Coins, tokens and stablecoins, and market cap.\nNo new lessons here, just questions and real data.",
       "why": "pass it and World 2 opens.",
       "art": "cb.mastery.card1"
     },
