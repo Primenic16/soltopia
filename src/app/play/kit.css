@@ -1424,3 +1424,10 @@ html:has(.play), body:has(.play) { background: #f6f3fc; }
 .card__islander--mentor { background: #fff0f6; }
 .card__islander--mentor .card__islander-face img, .card__islander--mentor .card__islander-face .ui-art { left: 0; top: 0; width: 100%; height: 100%; transform: none; object-fit: cover; object-position: 50% 6%; }
 .card__islander--mentor .card__islander-face img, .card__islander--mentor .card__islander-face .ui-art { left: 50%; top: 2%; width: 175%; height: auto; transform: translateX(-50%); object-fit: initial; }
+
+/* Match questions (owner, 2026-12-11): every box the same size, and both columns start and end
+   level. One grid holds both lists (the <ul>s are display: contents), with equal 1fr rows. */
+.match__cols { grid-auto-flow: column; grid-template-rows: repeat(var(--rows, 4), 1fr); grid-template-columns: 1fr 1fr; gap: 10px; align-items: stretch; }
+.match__cols ul { display: contents; }
+.match__cols li { display: flex; min-width: 0; }
+.match__cols .tile { display: flex; align-items: center; height: 100%; }

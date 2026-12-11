@@ -52,7 +52,7 @@ export function MatchView({ step, answered, onAnswer }: { step: MatchStep; answe
   return (
     <div className="match">
       <p className="question__hint">{answered ? "The right pairs:" : "Tap one on the left, then its partner on the right."}</p>
-      <div className="match__cols">
+      <div className="match__cols" style={{ "--rows": step.pairs.length } as React.CSSProperties}>
         <ul>
           {step.pairs.map((p, i) => {
             const r = shown[i];
