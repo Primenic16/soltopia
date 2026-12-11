@@ -57,15 +57,6 @@
     },
     {
       "kind": "card",
-      "id": "h1",
-      "phase": "learn",
-      "title": "Who first wrote about trends?",
-      "body": "Kim unrolls an old newspaper. **Charles Dow**, co-founder of **Dow Jones** and the **Wall Street Journal**, wrote about market trends around **1900**. Later writers gathered his ideas into **Dow Theory**: trends move in waves of rising or falling highs and lows.",
-      "why": "the staircase you're about to learn is over 100 years old.",
-      "art": "rc.m3.card14"
-    },
-    {
-      "kind": "card",
       "id": "c2",
       "phase": "learn",
       "title": "What is market structure?",
