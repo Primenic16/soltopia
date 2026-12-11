@@ -8,7 +8,7 @@
       "kind": "card",
       "id": "c1",
       "phase": "learn",
-      "title": "Money you could lose",
+      "title": "What money can you afford to lose?",
       "body": "Only money you could lose completely without harm belongs at risk. Rent, food, bills and emergency savings stay out. Bernie the lifeguard never swims further out than he can swim back. A simple test: if this money went to zero tomorrow, would your daily life change? If yes, it isn't money to risk.",
       "why": "losing spare money hurts; losing rent money harms.",
       "art": "rs.m3.card1"
@@ -17,8 +17,8 @@
       "kind": "card",
       "id": "c2",
       "phase": "learn",
-      "title": "Never borrow to invest",
-      "body": "Borrowed money must be repaid, even if what you bought falls to zero. Borrow $500 (example), buy a coin, and it collapses: the coin is worth nothing, but the $500 debt is still there, often with interest on top. That's how people end up owing more than they ever had.",
+      "title": "Why never borrow to invest?",
+      "body": "Borrowed money must be repaid, even if what you bought falls to zero. Lenders also charge interest: an extra amount on top, for letting you use their money. Borrow $500 (example), buy a coin, and it collapses: the coin is worth nothing, but the $500 debt is still there, plus interest. That's how people end up owing more than they ever had.",
       "why": "a loan doesn't shrink when the price does.",
       "art": "rs.m3.card2"
     },
@@ -26,17 +26,26 @@
       "kind": "card",
       "id": "c3",
       "phase": "learn",
-      "title": "The leverage rule",
-      "body": "Leverage adds borrowed money to yours so your position is bigger. The rule: your gain or loss ≈ leverage × the price move. At 10x, a 5% move moves your own money about 50% (example). At 5x, a 10% move is about 50%. At 2x, a 10% move is about 20%. It works the same way up and down.",
+      "title": "What is leverage?",
+      "body": "Leverage means adding borrowed money to your own so your position is bigger. It's written as 2x, 5x or 10x. At 10x, $100 of yours controls a $1,000 position (example). The rule: your gain or loss ≈ leverage × the price move. At 10x, a 5% move moves your own money about 50%. At 2x, a 10% move is about 20%. It works the same way up and down.",
       "why": "leverage multiplies every move, including the ones against you.",
       "art": "rs.m3.card3"
     },
     {
       "kind": "card",
+      "id": "c7",
+      "phase": "learn",
+      "title": "What is margin?",
+      "body": "Margin is your own money that you put up to open a leveraged position. The platform lends the rest. $100 of margin at 5x opens a $500 position (example): $100 is yours and $400 is borrowed. Every loss on the full $500 comes out of your $100 first. A 20% fall on $500 is $100: the whole margin, gone.",
+      "why": "leverage makes your margin a thin cushion.",
+      "art": "rs.m3.card7"
+    },
+    {
+      "kind": "card",
       "id": "c4",
       "phase": "learn",
-      "title": "Wiped out fast",
-      "body": "A small move against leveraged money can wipe out your whole stake. At 10x, a 10% fall is 10 × 10% = 100%: everything you put in is gone (example). Platforms usually close a leveraged position automatically when your money is nearly used up, so you can lose it all even if the price bounces back later.",
+      "title": "What is liquidation?",
+      "body": "Liquidation is when the platform closes your leveraged position by force, because losses have nearly used up your margin. At 10x, a 10% fall is 10 × 10% = 100%: all your margin is gone (example). Platforms usually step in a little before that point. Once you're liquidated you're out, even if the price bounces back later.",
       "why": "with leverage, a normal-sized move can end the trade for good.",
       "art": "rs.m3.card4"
     },
@@ -44,7 +53,7 @@
       "kind": "card",
       "id": "c5",
       "phase": "learn",
-      "title": "From % to dollars",
+      "title": "How to turn a leveraged move into dollars",
       "body": "To get dollars, apply your % move to your own stake. $300 at 4x, price falls 5% (example): 4 × 5% = 20%, and 20% of $300 = $60 lost. $50 at 10x, price rises 3% (example): 10 × 3% = 30%, so about $15 gained. The price moved only a little; your money moved a lot.",
       "why": "the % tells you how hard it hits; your stake tells you how much.",
       "art": "rs.m3.card5"
@@ -53,7 +62,7 @@
       "kind": "card",
       "id": "c6",
       "phase": "learn",
-      "title": "No leverage: one to one",
+      "title": "Example: the same week with and without leverage",
       "body": "Without leverage, your money moves exactly as much as the price. A coin falls 8% in a week (example): $100 becomes $100 × (1 − 8%) = $92. With 5x leverage, the same week would be about 5 × 8% = 40% down: $100 becomes about $60. Crypto weeks can move far more than 8%.",
       "why": "the real-data step shows plain weeks; multiply in your head to see leverage.",
       "art": "rs.m3.card6"
@@ -166,7 +175,7 @@
       "id": "recap",
       "phase": "conquer",
       "title": "Recap: what you now know",
-      "body": "• Only risk money you could lose completely; borrowed money is still owed at zero.\n• Leverage rule: your gain or loss ≈ leverage × price move (10x and a 5% move ≈ 50%).\n• Apply that % to your own stake to get dollars; at 10x, a 10% fall can wipe it out."
+      "body": "• Only risk money you could lose completely; borrowed money is still owed at zero, plus interest.\n• Leverage rule: your gain or loss ≈ leverage × price move; margin is your own money in the position.\n• At 10x, a 10% fall wipes out the margin, and the platform liquidates you, often a little before that."
     },
     {
       "kind": "live",

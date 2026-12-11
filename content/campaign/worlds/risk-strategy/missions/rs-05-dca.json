@@ -8,8 +8,8 @@
       "kind": "card",
       "id": "c1",
       "phase": "learn",
-      "title": "Same amount, regular times",
-      "body": "Dollar-cost averaging, or DCA, means putting in the same amount at regular times, whatever the price. For example, $50 every Monday. Ellie the artist sets aside the same slice of her painting sales on the first of each month, without trying to guess the best day. The schedule decides, not the mood of the market.",
+      "title": "What is dollar-cost averaging (DCA)?",
+      "body": "Dollar-cost averaging, or DCA, means putting in the same amount at regular times, whatever the price. For example, $50 every Monday. Trying to pick the perfect day instead is called timing the market, and nobody can do it reliably. Ellie the artist sets aside the same slice of her painting sales on the first of each month. The schedule decides, not the mood of the market.",
       "why": "a fixed schedule takes the guessing about timing out of it.",
       "art": "rs.m5.card1"
     },
@@ -17,7 +17,7 @@
       "kind": "card",
       "id": "c2",
       "phase": "learn",
-      "title": "More units when cheaper",
+      "title": "How many units does a fixed amount buy?",
       "body": "A fixed amount buys more units when the price is low and fewer when it's high. Units = amount ÷ price. $100 at $10 (example) buys 10 units; $100 at $20 buys 5. It's like spending the same $10 on mangoes every week: in a cheap week, you carry more mangoes home.",
       "why": "this is why the average price comes out lower than you'd guess.",
       "art": "rs.m5.card2"
@@ -26,8 +26,8 @@
       "kind": "card",
       "id": "c3",
       "phase": "learn",
-      "title": "Working out the average",
-      "body": "Average price = total spent ÷ total units. $100 at $10 buys 10 units, and $100 at $20 buys 5 (example). Total spent: $200. Total units: 15. $200 ÷ 15 ≈ $13.33 per unit. That's not $15, the middle of the two prices, because more units were bought at the cheaper price.",
+      "title": "What is your average price?",
+      "body": "Your average price, also called your average entry price, is total spent ÷ total units. $100 at $10 buys 10 units, and $100 at $20 buys 5 (example). Total spent: $200. Total units: 15. $200 ÷ 15 ≈ $13.33 per unit. That's not $15, the middle of the two prices, because more units were bought at the cheaper price.",
       "why": "it tells you what each unit really cost you on average.",
       "art": "rs.m5.card3"
     },
@@ -35,7 +35,7 @@
       "kind": "card",
       "id": "c4",
       "phase": "learn",
-      "title": "A method, not a promise",
+      "title": "Does DCA guarantee a profit?",
       "body": "DCA removes the stress of picking the perfect moment. It does not stop losses. If the price keeps falling, every new buy is worth less than you paid, and you are still at a loss. DCA is a way to pace your buying, not a way to make a profit, and it says nothing about what to buy.",
       "why": "no method turns a falling price into a gain.",
       "art": "rs.m5.card4"
@@ -44,7 +44,7 @@
       "kind": "card",
       "id": "c5",
       "phase": "learn",
-      "title": "DCA versus all at once",
+      "title": "What is a lump sum?",
       "body": "Putting everything in on one day is called a lump sum. Its result rides on that one day's price. A $100 lump sum that rises 10% (example) becomes $100 × (1 + 10%) = $110; one that falls 10% becomes $90. DCA spreads the buys out, so no single day decides everything. Neither way is guaranteed.",
       "why": "the real-data step sizes a real lump sum from a week ago.",
       "art": "rs.m5.card5"
@@ -53,7 +53,7 @@
       "kind": "card",
       "id": "c6",
       "phase": "learn",
-      "title": "Reading % change",
+      "title": "How to work out % change",
       "body": "% change = (new − old) ÷ old × 100. A coin moves from $40 to $36 in a week (example): −$4 ÷ $40 × 100 = −10%. Minus means it fell. Percent lets you compare a $2 coin with a $60,000 coin fairly, because it measures each move against where that coin started.",
       "why": "you'll put a real week into this formula next.",
       "art": "rs.m5.card6"

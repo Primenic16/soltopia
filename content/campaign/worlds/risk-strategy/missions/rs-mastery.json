@@ -8,8 +8,8 @@
       "kind": "card",
       "id": "c1",
       "phase": "learn",
-      "title": "The big check",
-      "body": "Time to show everything from Risk and Strategy: risk vs reward, position size and risk per idea, money you could lose and leverage, spreading risk, DCA, stops and slippage, fear and greed, paper trading and journals, why traders lose, and your own rules. No new lessons here, just questions and real data. None of it is advice.",
+      "title": "What does this final check cover?",
+      "body": "Time to show everything from Risk and Strategy: the risk/reward ratio, position size and risk per trade, drawdown, leverage, margin and liquidation, diversification and correlation, DCA, stop-losses and slippage, FOMO, FUD and panic selling, paper trading, win rate and journals, fees and overtrading, and your trading plan. No new lessons here, just questions and real data. None of it is advice.",
       "why": "pass it and World 6 opens.",
       "art": "rs.mastery.card1"
     },

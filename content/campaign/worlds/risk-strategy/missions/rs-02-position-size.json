@@ -8,7 +8,7 @@
       "kind": "card",
       "id": "c1",
       "phase": "learn",
-      "title": "What position size means",
+      "title": "What is position size?",
       "body": "Position size is how much money you put into one idea. Ali has $1,000 and puts $200 into one coin (example): his position size is $200. That is not the same as what he could lose. If he has planned an exit a little below his entry, a fall to that exit costs him only part of the $200.",
       "why": "the money you put in and the money you could lose are two different numbers.",
       "art": "rs.m2.card1"
@@ -17,8 +17,8 @@
       "kind": "card",
       "id": "c2",
       "phase": "learn",
-      "title": "Risk per idea",
-      "body": "Risk per idea is the most you plan to lose on one idea if it goes wrong. Some careful traders cap it at a small, fixed share of their total, like 1% or 2% (examples). This lesson shows how the maths works. It doesn't tell you what share to use, or whether to trade at all.",
+      "title": "What is risk per trade?",
+      "body": "Risk per trade is the most you plan to lose on one trade if it goes wrong. In this world we also call it risk per idea. Some careful traders cap it at a small, fixed share of their total, like 1% or 2% (examples). This lesson shows how the maths works. It doesn't tell you what share to use, or whether to trade at all.",
       "why": "a fixed cap means no single idea can do big damage.",
       "art": "rs.m2.card2"
     },
@@ -26,8 +26,8 @@
       "kind": "card",
       "id": "c3",
       "phase": "learn",
-      "title": "From a share to dollars",
-      "body": "To turn a share into dollars, multiply: total × %. $1,000 with 2% risk per idea (example): $1,000 × 0.02 = $20. That $20 is the planned maximum loss, not the position size. How big a position it allows depends on where your exit sits. You'll work that out with a stop in the Stop levels mission.",
+      "title": "How to turn a share into dollars",
+      "body": "Your total money for trading is often called your account. To turn a share into dollars, multiply: account × %. $1,000 with 2% risk per trade (example): $1,000 × 0.02 = $20. That $20 is the planned maximum loss, not the position size. How big a position it allows depends on where your exit sits. You'll work that out in the Stop levels mission.",
       "why": "risk is set first; the position size comes from it later.",
       "art": "rs.m2.card3"
     },
@@ -35,16 +35,25 @@
       "kind": "card",
       "id": "c4",
       "phase": "learn",
-      "title": "Why small shares protect you",
+      "title": "Why do small shares protect you?",
       "body": "Losses stack up. Lose 2% of what's left, ten times in a row, and you still keep over 80% of your money (example). Lose 20% ten times in a row and only about 11% is left. Small, fixed risks let you survive a losing run and keep learning. Big ones can end the game in a few bad moves.",
       "why": "a losing run is survivable only if each loss is small.",
       "art": "rs.m2.card4"
     },
     {
       "kind": "card",
+      "id": "c7",
+      "phase": "learn",
+      "title": "What is a drawdown?",
+      "body": "A drawdown is how far your money has fallen from its highest point, in percent. Your account peaks at $1,000, then falls to $800 (example): $200 ÷ $1,000 × 100 = a 20% drawdown. It's measured from the peak, not from where you started. Ten 2% losses in a row is a drawdown of under 20%; ten 20% losses in a row is about 89%.",
+      "why": "the deeper the drawdown, the bigger the gain needed just to break even.",
+      "art": "rs.m2.card7"
+    },
+    {
+      "kind": "card",
       "id": "c5",
       "phase": "learn",
-      "title": "From dollars to a share",
+      "title": "How to turn dollars into a share",
       "body": "Working backwards: share = amount ÷ total × 100. $20 out of $1,000 (example): 20 ÷ 1,000 = 0.02, and 0.02 × 100 = 2%. $50 out of $500 is 10%. This tells you how big one risk is compared with everything you have, so you can check any number against your total in seconds.",
       "why": "it turns a scary-looking dollar amount into a clear share.",
       "art": "rs.m2.card5"
@@ -53,7 +62,7 @@
       "kind": "card",
       "id": "c6",
       "phase": "learn",
-      "title": "Measuring a real move",
+      "title": "How to measure a move in percent",
       "body": "A move in percent: (new − old) ÷ old × 100. A coin goes from $50 to $55 in a week (example): $5 ÷ $50 × 100 = +10%. To see what $100 would have become, multiply: $100 × (1 + 10%) = $110. A −10% week turns $100 into $100 × (1 − 10%) = $90.",
       "why": "the real-data step asks for exactly these two sums.",
       "art": "rs.m2.card6"
@@ -162,7 +171,7 @@
       "id": "recap",
       "phase": "conquer",
       "title": "Recap: what you now know",
-      "body": "• Position size = money put in; risk per idea = the planned loss if it goes wrong.\n• Total × % gives dollars ($1,000 × 2% = $20); amount ÷ total × 100 gives the share.\n• % change = (new − old) ÷ old × 100, and $100 × (1 + %) shows what $100 became."
+      "body": "• Position size = money put in; risk per trade (risk per idea) = the planned loss if it goes wrong.\n• Account × % gives dollars ($1,000 × 2% = $20); amount ÷ account × 100 gives the share.\n• Drawdown = the fall from your peak, in %; % change = (new − old) ÷ old × 100."
     },
     {
       "kind": "live",
