@@ -1431,3 +1431,7 @@ html:has(.play), body:has(.play) { background: #f6f3fc; }
 .match__cols ul { display: contents; }
 .match__cols li { display: flex; min-width: 0; }
 .match__cols .tile { display: flex; align-items: center; height: 100%; }
+
+/* The $TOPIA coin is the wave coin from the official logo (logo 67), cut from the 4K source
+   (owner, 2026-12-11). Replaces the plain gold gradient everywhere .topia-coin is used. */
+.topia-coin { background: url("/brand/topia-coin.webp") center / contain no-repeat; border-radius: 0; box-shadow: none; }

@@ -128,6 +128,9 @@ export const ASSETS: Record<string, AssetSlot> = Object.fromEntries(
     slot("flat.world.solana-onchain", "World scene: Ravi's neon street (flat 2D)", 3 / 2, "/art/flat/worlds/solana-onchain.webp"),
     slot("flat.nathalie.face", "Nathalie, face (flat 2D)", 1, "/art/flat/rivals/nathalie/avatar.webp"),
     slot("flat.dario.face", "Dario, face (flat 2D)", 1, "/art/flat/rivals/dario/avatar.webp"),
+    // Full-body base poses (art/characters_2d: nathalie.png; Dario cut from raw/dario.png, 2026-12-11) for the cast page.
+    slot("flat.nathalie.full", "Nathalie (flat 2D): full body, taunting", 877 / 1440, "/art/flat/rivals/nathalie/full.webp"),
+    slot("flat.dario.full", "Dario (flat 2D): full body, swagger walk", 858 / 1440, "/art/flat/rivals/dario/full.webp"),
     // Rivals Nathalie and Dario + the end-game door, flat 2D (art/characters_2d, art/props_2d)
     slot("flat.dario.cheer", "Dario (flat 2D, locked 2026-12-10): cheer", 502 / 720, "/art/flat/rivals/dario/cheer.webp"),
     slot("flat.dario.flirt_bow", "Dario (flat 2D, locked 2026-12-10): flirt bow", 728 / 720, "/art/flat/rivals/dario/flirt_bow.webp"),

@@ -86,8 +86,8 @@ export function CastScreen({ campaign }: { campaign: CampaignIndex }) {
 
               <h2 className="cast__h">Your rivals</h2>
               <ul className="cast__grid">
-                <Person art="flat.nathalie.hello" name="Nathalie" about="Daily Rival. Same questions as you, every day." tag="Rival" />
-                <Person art="flat.dario.hello" name="Dario" about="Daily Rival. He thinks he reads charts better than you." tag="Rival" />
+                <Person art="flat.nathalie.full" name="Nathalie" about="Daily Rival. Same questions as you, every day." tag="Rival" />
+                <Person art="flat.dario.full" name="Dario" about="Daily Rival. He thinks he reads charts better than you." tag="Rival" />
               </ul>
 
               <h2 className="cast__h">Islanders</h2>
