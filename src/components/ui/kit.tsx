@@ -26,15 +26,16 @@ export const Icon = {
       <path d="M13.8 1.5 4 13.8h6.6l3.2-4.2z" fill="#ffe066" />
     </svg>
   ),
+  // Owner, 2026-12-11: "all need to be in 2d", "no bold dark lines around objects". Flat, filled, no ink outlines.
   lock: (
-    <svg viewBox="0 0 24 24" aria-hidden>
+    <svg viewBox="0 0 24 24" className="icon-solid" aria-hidden>
+      <path d="M8 10.5V8a4 4 0 0 1 8 0v2.5h-2.4V8a1.6 1.6 0 0 0-3.2 0v2.5z" fill="currentColor" opacity="0.7" />
       <rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="currentColor" />
-      <path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" strokeWidth="2.6" />
     </svg>
   ),
   check: (
-    <svg viewBox="0 0 24 24" aria-hidden>
-      <path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
+    <svg viewBox="0 0 24 24" className="icon-solid" aria-hidden>
+      <path d="M9.4 18.4 4 13a1.7 1.7 0 0 1 2.4-2.4l3 3 8.2-8.2A1.7 1.7 0 0 1 20 7.8z" fill="currentColor" />
     </svg>
   ),
   up: (
@@ -43,22 +44,32 @@ export const Icon = {
     </svg>
   ),
   target: (
-    <svg viewBox="0 0 24 24" aria-hidden>
-      <circle cx="12" cy="12" r="9" fill="#fff" stroke={INK} strokeWidth="2" />
-      <circle cx="12" cy="12" r="5" fill="#ff7eb6" stroke={INK} strokeWidth="2" />
-      <circle cx="12" cy="12" r="1.6" fill={INK} />
+    <svg viewBox="0 0 24 24" className="icon-solid" aria-hidden>
+      <circle cx="12" cy="12" r="9.5" fill="#ff7eb6" />
+      <circle cx="12" cy="12" r="6.5" fill="#ffe3ef" />
+      <circle cx="12" cy="12" r="3.6" fill="#ff4f9a" />
     </svg>
   ),
   crown: (
-    <svg viewBox="0 0 24 24" aria-hidden>
-      <path d="M3.5 8.5 8 12l4-6 4 6 4.5-3.5-2 10h-13z" fill="#ffd23f" stroke={INK} strokeWidth="2" strokeLinejoin="round" />
+    <svg viewBox="0 0 24 24" className="icon-solid" aria-hidden>
+      <path d="M3 8.2 8 12l4-6.6 4 6.6 5-3.8-2 10.3H5z" fill="#ffc83d" />
+      <path d="M5.5 15.6h13l-.6 2.9H6.1z" fill="#f0a21c" />
+      <circle cx="12" cy="4.6" r="1.5" fill="#ffc83d" />
+      <circle cx="3" cy="7.6" r="1.4" fill="#ffc83d" />
+      <circle cx="21" cy="7.6" r="1.4" fill="#ffc83d" />
     </svg>
   ),
-  // nav icons: drawn with currentColor strokes (styled by .sx-nav__tab)
-  home: <path d="M4 11.5 12 4.5l8 7M6.5 10v9.5h4v-5h3v5h4V10" />,
-  map: <path d="M3.5 6.5 9 4.5l6 2 5.5-2v13l-5.5 2-6-2-5.5 2zM9 4.5v13M15 6.5v13" />,
-  rival: <path d="M13 2.5 4.5 14h7l-1 7.5 8.5-11.5h-7z" />,
-  sollie: <path d="M12 21c-4.4 0-8-3-8-7.5C4 8 7.6 3 12 3s8 5 8 10.5C20 18 16.4 21 12 21zM9 10h.01M15 10h.01M10 15c1.2.8 2.8.8 4 0" />,
+  // Nav icons: flat filled shapes in currentColor (the nav svg has no stroke).
+  home: <path fillRule="evenodd" d="M12.7 3.5a1.1 1.1 0 0 0-1.4 0l-8.4 7.2a1 1 0 0 0 .65 1.8H5.2V20a1 1 0 0 0 1 1h4.3v-5.2a.8.8 0 0 1 .8-.8h1.4a.8.8 0 0 1 .8.8V21h4.3a1 1 0 0 0 1-1v-7.5h1.65a1 1 0 0 0 .65-1.8z" />,
+  map: (
+    <>
+      <path d="M2.8 6.6c0-.4.25-.8.65-.95L8.4 3.9v14.6l-4.3 1.6a1 1 0 0 1-1.3-.95z" opacity="0.75" />
+      <path d="M9.6 3.9l4.8 1.8v14.5l-4.8-1.7z" />
+      <path d="M15.6 5.7l4.3-1.6a1 1 0 0 1 1.3.95v12.4c0 .4-.25.8-.65.95l-4.95 1.75z" opacity="0.75" />
+    </>
+  ),
+  rival: <path d="M13.6 1.8 4.2 13.7h6.9l-1.2 8.5 9.9-12.4h-7z" />,
+  sollie: <path fillRule="evenodd" d="M12 21.2c-4.6 0-8.2-3.2-8.2-7.7C3.8 7.9 7.5 2.8 12 2.8s8.2 5.1 8.2 10.7c0 4.5-3.6 7.7-8.2 7.7zM9.3 8.8a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6zm5.4 0a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6zm-5.2 5.1a.9.9 0 0 0-.3 1.2c1.7 1.4 4 1.4 5.6 0a.9.9 0 1 0-1.2-1.3c-1 .8-2.2.8-3.2 0a.9.9 0 0 0-.9.1z" />,
 };
 
 /** Sets the current world's colours (--w-main, --w-deep, --w-soft, --w-on) on its subtree. */

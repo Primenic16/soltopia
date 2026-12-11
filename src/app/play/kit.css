@@ -270,7 +270,7 @@ a.sx-hero:active { transform: translateY(var(--press)); box-shadow: var(--shadow
   position: relative; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%;
   color: #b7a9d1; text-decoration: none; transition: background 120ms, color 120ms;
 }
-.sx-nav__tab svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.sx-nav__tab svg { width: 26px; height: 26px; fill: currentColor; stroke: none; }
 .sx-nav__tab:hover { color: var(--c-cream); }
 .sx-nav__tab.is-active { background: var(--nav-active); color: var(--c-ink); border: var(--line) solid var(--c-cream); }
 .sx-nav__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -392,7 +392,7 @@ a.sx-hero:active { transform: translateY(var(--press)); box-shadow: var(--shadow
 .play[data-theme="minimal"] .sx-stat__corner { border-radius: 0 0 var(--r-lg) 0; left: 0; top: 0; }
 .play[data-theme="minimal"] .sx-stat { --tile: var(--c-accent-soft); }
 .play[data-theme="minimal"] .sx-stat--sun { --tile: var(--c-sun-soft); }
-.play[data-theme="minimal"] .sx-stat__corner svg path { stroke: var(--c-ink); }
+.play[data-theme="minimal"] .sx-stat__corner svg:not(.icon-solid) path { stroke: var(--c-ink); }
 .play[data-theme="minimal"] .sx-world__top { height: 72px; }
 .play[data-theme="minimal"] .sx-world.is-locked { background: #f7f8fb; }
 .play[data-theme="minimal"] .sx-world.is-done .sx-world__top::after { display: none; }
@@ -877,7 +877,7 @@ html:has(.play), body:has(.play) { background: #f6f3fc; }
 .trail__icon b { font-family: var(--f-head); font-weight: var(--fw-head, 900); font-size: 1.9rem; line-height: 1; }
 .trail__icon svg { width: 32px; height: 32px; display: block; }
 .trail__stop.is-done .trail__hex { --face: #8ff5c8; --side: #3fd896; --fg: var(--c-ink); }
-.trail__stop.is-done .trail__icon svg path { fill: none; stroke: var(--c-ink); stroke-width: 3.2; }
+.trail__stop.is-done .trail__icon svg { color: #0e8a5c; }
 .trail__stop.is-locked .trail__hex { --face: #fff; --side: #ddd5ec; --fg: #b4a9cf; }
 .trail__stop.is-current .trail__hex { --face: var(--c-accent); --side: var(--c-accent-deep); --fg: #fff; width: 100px; height: 106px; }
 .trail__stop.is-current .trail__hex::before { content: ""; position: absolute; inset: -12px -12px -6px; background: radial-gradient(circle, rgba(153, 69, 255, 0.22) 0 52%, transparent 70%); border-radius: 50%; }
@@ -897,7 +897,7 @@ html:has(.play), body:has(.play) { background: #f6f3fc; }
 .trail__stop.is-current .trail__labelcode { background: rgba(255, 255, 255, 0.18); color: #fff; }
 .trail__tick { flex: none; display: grid; place-items: center; width: 16px; height: 16px; border-radius: 50%; background: #2fd28c; }
 .trail__tick svg { width: 12px; height: 12px; }
-.trail__tick svg path { fill: none; stroke: #fff; stroke-width: 3.4; }
+.trail__tick svg { color: #fff; }
 .trail__stop .ui-stars svg { width: 14px; height: 14px; }
 .trail__go { position: absolute; top: -50px; left: 50%; translate: -50% 0; padding: 6px 14px; border-radius: 12px; background: var(--c-ink); color: #fff; font-weight: 900; font-size: 0.95rem; white-space: nowrap; box-shadow: var(--shadow-sm); z-index: 2; }
 .trail__stop.is-current { padding-top: 0; }
