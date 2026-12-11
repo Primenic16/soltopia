@@ -16,6 +16,15 @@
     },
     {
       "kind": "card",
+      "id": "h1",
+      "phase": "learn",
+      "title": "Who created MACD?",
+      "body": "Kim's two builders have a history. **Gerald Appel**, an American market analyst and author, created **MACD** in the late **1970s**. The usual **12** and **26** settings you just saw are still the common defaults on most chart apps.",
+      "why": "MACD has been around for decades; age doesn't make it a forecast.",
+      "art": "rc.m8.card10"
+    },
+    {
+      "kind": "card",
       "id": "c7",
       "phase": "learn",
       "title": "What is an exponential moving average?",

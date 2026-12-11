@@ -16,6 +16,15 @@
     },
     {
       "kind": "card",
+      "id": "h1",
+      "phase": "learn",
+      "title": "How did Bitcoin begin?",
+      "body": "Ellie unrolls a timeline:\n- 31 Oct 2008: Satoshi publishes the Bitcoin **white paper**\n- 3 Jan 2009: the first block (**genesis block**) carries a newspaper headline about **bank bailouts**\n- Jan 2009: **Hal Finney** receives the first Bitcoin payment\n- Around 2010–2011: Satoshi stops posting",
+      "why": "Bitcoin's very first block was a comment on trust in banks.",
+      "art": "cb.m5.card8"
+    },
+    {
+      "kind": "card",
       "id": "c7",
       "phase": "learn",
       "title": "Why was Bitcoin made?",
@@ -67,6 +76,15 @@
       "body": "Sollie: \"Relax, you don't need a whole bitcoin.\" One bitcoin splits into 100 million pieces called **satoshis**, or sats, after its creator. 1 sat is 0.00000001 bitcoin. Example: 0.001 bitcoin is **100,000 sats**. Like cents, only much finer.",
       "why": "a high price for one bitcoin doesn't stop anyone owning a slice.",
       "art": "cb.m5.card4"
+    },
+    {
+      "kind": "card",
+      "id": "h2",
+      "phase": "learn",
+      "title": "What was Bitcoin Pizza Day?",
+      "body": "Sollie licks his beak. \"My favourite story!\" On **22 May 2010**, **Laszlo Hanyecz** paid **10,000 bitcoin** for two pizzas, one of the first real purchases made with Bitcoin. Fans still celebrate **Bitcoin Pizza Day** every year.",
+      "why": "early users had to prove Bitcoin could buy real things.",
+      "art": "cb.m5.card9"
     },
     {
       "kind": "match",

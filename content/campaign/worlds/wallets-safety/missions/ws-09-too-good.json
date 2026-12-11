@@ -16,6 +16,15 @@
     },
     {
       "kind": "card",
+      "id": "h1",
+      "phase": "learn",
+      "title": "Where does the name 'Ponzi' come from?",
+      "body": "Bernie has seen this wave before. In **1920**, in Boston, **Charles Ponzi** paid early investors with newer investors' money, and the trick took his name. Crypto has its own: **OneCoin** (2014–2017) was a huge crypto Ponzi, and its founder vanished in 2017.",
+      "why": "the trick is a century old; only the costume changes.",
+      "art": "ws.m9.card9"
+    },
+    {
+      "kind": "card",
       "id": "c8",
       "phase": "learn",
       "title": "Why is a guarantee a red flag?",

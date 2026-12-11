@@ -16,6 +16,15 @@
     },
     {
       "kind": "card",
+      "id": "h1",
+      "phase": "learn",
+      "title": "Who tried digital money before Bitcoin?",
+      "body": "Sollie: \"Bitcoin wasn't the first try!\"\n- 1980s–90s: **David Chaum**'s **eCash** (DigiCash), run by one company\n- 1998: Wei Dai's **b-money**, an idea that never launched\n- Late 1990s: Nick Szabo's **bit gold**, also never launched\n- 2009: **Bitcoin** works with no company in charge",
+      "why": "each idea built on the last; Bitcoin finally made it work.",
+      "art": "cb.m2.card14"
+    },
+    {
+      "kind": "card",
       "id": "c2",
       "phase": "learn",
       "title": "What is cryptography?",

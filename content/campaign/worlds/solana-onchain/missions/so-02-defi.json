@@ -16,6 +16,15 @@
     },
     {
       "kind": "card",
+      "id": "h1",
+      "phase": "learn",
+      "title": "Where did DeFi begin?",
+      "body": "Ravi scrolls back through his notes. DeFi started on **Ethereum**:\n- 2017: **MakerDAO** launches **DAI**, a stablecoin borrowed against crypto, no bank involved.\n- 2020: **DeFi Summer**: lending and swapping apps grow fast, and lots of money pours in.\nSolana's DeFi apps came later.",
+      "why": "today's lending apps still copy ideas from those first experiments.",
+      "art": "so.m2.card13"
+    },
+    {
+      "kind": "card",
       "id": "c2",
       "phase": "learn",
       "title": "What is a smart contract?",

@@ -16,6 +16,15 @@
     },
     {
       "kind": "card",
+      "id": "h1",
+      "phase": "learn",
+      "title": "Who came up with seed phrases?",
+      "body": "Sollie squints: 'Why words, not numbers?' Bernie explains. In **2013**, Bitcoin developers wrote **BIP-39**, a shared standard. It turns your wallet's secret into usually **12 or 24 words**, picked from a fixed list of **2,048** simple words.",
+      "why": "one shared standard lets your words work in many wallet apps.",
+      "art": "ws.m3.card9"
+    },
+    {
+      "kind": "card",
       "id": "c8",
       "phase": "learn",
       "title": "How does a seed phrase work?",

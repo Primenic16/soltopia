@@ -16,6 +16,22 @@
     },
     {
       "kind": "card",
+      "id": "h1",
+      "phase": "learn",
+      "title": "Who built the market-cap sites?",
+      "body": "Sollie: \"Nobody does this maths by hand.\" Free sites rank coins by **market cap** for you:\n- 2013: **CoinMarketCap** starts\n- 2014: **CoinGecko**, founded by **TM Lee** and **Bobby Ong**\nSoltopia's live challenges use CoinGecko's data.",
+      "why": "these sites are where you'll check supply and market cap.",
+      "art": "cb.m9.card8",
+      "links": [
+        {
+          "name": "Bobby Ong on X",
+          "url": "https://x.com/bobbyong",
+          "note": "CoinGecko co-founder. Their own posts, not advice."
+        }
+      ]
+    },
+    {
+      "kind": "card",
       "id": "c2",
       "phase": "learn",
       "title": "What is circulating supply?",

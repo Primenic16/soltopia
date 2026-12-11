@@ -16,6 +16,22 @@
     },
     {
       "kind": "card",
+      "id": "h1",
+      "phase": "learn",
+      "title": "Where did NFTs begin?",
+      "body": "Ravi shows Ellie some pixel faces.\n- 2017: **Larva Labs** releases **CryptoPunks**, 10,000 pixel characters on Ethereum.\n- 2018: **ERC-721**, a standard for NFTs on Ethereum, is set.\n- March 2021: an NFT by the artist **Beeple** sells for **$69 million** at Christie's.",
+      "why": "one famous sale isn't a sign that NFTs keep their value.",
+      "art": "so.m6.card9",
+      "links": [
+        {
+          "name": "Beeple on X",
+          "url": "https://x.com/beeple",
+          "note": "Digital artist. Their own posts, not advice."
+        }
+      ]
+    },
+    {
+      "kind": "card",
       "id": "c7",
       "phase": "learn",
       "title": "What makes an NFT one of a kind?",

@@ -33,10 +33,19 @@
     },
     {
       "kind": "card",
+      "id": "h1",
+      "phase": "learn",
+      "title": "Where did money come from?",
+      "body": "Ellie pulls an old box off a shelf. \"Money is much older than you think!\"\n- Long ago: **shells** (cowries), **salt** and metal\n- About 600 BC: the first **coins**, in **Lydia** (modern Turkey)\n- About 1,000 years ago: **paper money** in China",
+      "why": "money keeps changing form; crypto is the newest chapter.",
+      "art": "cb.m1.card11"
+    },
+    {
+      "kind": "card",
       "id": "c1",
       "phase": "learn",
       "title": "What is money?",
-      "body": "Ellie points at one of her paintings. \"Why can a bit of paper buy that?\" **Money** is anything people **agree** to accept as payment. Over history: shells, salt, gold coins, paper notes, and now numbers in a banking app.",
+      "body": "Ellie points at one of her paintings. \"Why can a bit of paper buy that?\" **Money** is anything people **agree** to accept as payment. Today it's often just numbers in a banking app.",
       "why": "crypto is new money, and it only works if people agree to use it.",
       "art": "cb.m1.card1"
     },

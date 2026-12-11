@@ -33,6 +33,16 @@
     },
     {
       "kind": "card",
+      "id": "h1",
+      "phase": "learn",
+      "title": "Where does chart reading come from?",
+      "body": "Kim sips her tea: \"Chart reading is much older than crypto.\"\n- 1700s: Japanese **rice traders** tracked prices; **candlestick** charts trace back to them.\n- Around 1900: **Charles Dow** wrote about market trends.\n- 1970s–80s: popular **indicators** appeared.",
+      "why": "these tools are old trader habits, not magic formulas.",
+      "say": "Older than me, and I'm a dodo!",
+      "art": "rc.m1.card15"
+    },
+    {
+      "kind": "card",
       "id": "c8",
       "phase": "learn",
       "title": "What is technical analysis?",

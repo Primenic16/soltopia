@@ -16,6 +16,15 @@
     },
     {
       "kind": "card",
+      "id": "h1",
+      "phase": "learn",
+      "title": "Who created RSI?",
+      "body": "In **1978**, **J. Welles Wilder**, an American trader, introduced **RSI** in a book that also described other indicators still used today. He suggested the **14-period** lookback and the **70** and **30** marks you'll meet next.",
+      "why": "RSI is decades old: well known, widely used, still no crystal ball.",
+      "art": "rc.m6.card10"
+    },
+    {
+      "kind": "card",
       "id": "c8",
       "phase": "learn",
       "title": "What is the lookback period?",
@@ -85,6 +94,28 @@
       "body": "You notice RSI looks a lot like Mission 3's trends. You're right: they're **linked**.\n- Steady uptrend: piles up gains, so RSI tends to read high.\n- Steady downtrend: piles up losses, so it reads low.\n- Sideways: balanced, near 50.",
       "why": "today's real-data check reviews Mission 3's trend rule.",
       "art": "rc.m6.card6"
+    },
+    {
+      "kind": "choice",
+      "id": "qh1",
+      "phase": "practise",
+      "prompt": "Who introduced RSI, and when?",
+      "choices": [
+        {
+          "id": "wilder",
+          "label": "J. Welles Wilder, in 1978"
+        },
+        {
+          "id": "dow",
+          "label": "Charles Dow, around 1900"
+        },
+        {
+          "id": "crypto",
+          "label": "A crypto exchange, in 2017"
+        }
+      ],
+      "answer": "wilder",
+      "explain": "Wilder introduced RSI in his 1978 book, long before crypto existed."
     },
     {
       "kind": "fill",

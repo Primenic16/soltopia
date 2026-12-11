@@ -1,8 +1,8 @@
 {
   "id": "so-01-staking",
   "kind": "story",
-  "title": "SOL and staking",
-  "goal": "Explain validators, delegating, and why staking rewards and unstaking take care.",
+  "title": "Solana, SOL and staking",
+  "goal": "Explain what Solana is, what SOL does, and how validators, delegating, staking rewards and unstaking work.",
   "steps": [
     {
       "kind": "card",
@@ -33,10 +33,55 @@
     },
     {
       "kind": "card",
+      "id": "s1",
+      "phase": "learn",
+      "title": "What is Solana?",
+      "body": "Ravi taps a screen. \"You met **Solana** with Ellie. Now let's go deeper.\" Solana is a **public blockchain** that launched in 2020. Anyone can use it, and **validators** around the world run it, so no single company can switch it off.",
+      "why": "it's the network this whole world, and Soltopia itself, lives on.",
+      "art": "so.m1.card14"
+    },
+    {
+      "kind": "card",
+      "id": "s2",
+      "phase": "learn",
+      "title": "Why is Solana fast?",
+      "body": "Solana adds a new block in **under half a second**. One reason is **Proof of History**: a built-in clock that stamps every transaction with its place in line, so validators agree on the **order** faster. Sollie: \"Like numbered tickets at Kemi's bakery.\"",
+      "why": "agreeing on order quickly is what makes confirmations feel instant.",
+      "art": "so.m1.card15"
+    },
+    {
+      "kind": "card",
+      "id": "s3",
+      "phase": "learn",
+      "title": "What is SOL, and what is a lamport?",
+      "body": "**SOL** is Solana's own coin. Every transaction pays a tiny **fee** in SOL, usually a fraction of a cent. SOL splits into tiny units called **lamports**:\n- 1 SOL = 1,000,000,000 lamports.\nWallets and explorers often show fees in lamports.",
+      "why": "you need a little SOL in your wallet for every action on Solana.",
+      "art": "so.m1.card16"
+    },
+    {
+      "kind": "card",
+      "id": "s4",
+      "phase": "learn",
+      "title": "What runs on Solana?",
+      "body": "Apps on Solana are smart contracts called **programs**. Tiny fees suit lots of small actions:\n- Payments: stablecoins like USDC.\n- DeFi: lending apps and exchanges.\n- Tokens and memecoins.\n- NFTs and games.",
+      "why": "knowing what runs on a network shows what people use it for.",
+      "art": "so.m1.card17"
+    },
+    {
+      "kind": "card",
+      "id": "s5",
+      "phase": "learn",
+      "title": "What will you explore with Ravi?",
+      "body": "Ravi counts on his fingers. Here, you'll learn:\n- **Staking** and validators.\n- **DeFi**, pools and tokens.\n- Memecoins, NFTs and airdrops.\n- Reading the chain with an **explorer**.\n- AI agents and the wider ecosystem.\n\"First up: staking!\"",
+      "why": "a map of the world helps each lesson click into place.",
+      "art": "so.m1.card18"
+    },
+    {
+      "kind": "card",
       "id": "c1",
       "phase": "learn",
       "title": "What is staking?",
-      "body": "Ravi starts with **SOL**, Solana's own coin. It has two jobs:\n- Fees: every transaction pays a small fee in SOL.\n- Staking: SOL is locked up with a validator to help keep the network honest.\nLike a stall's deposit: it shows you'll play fair.",
+      "body": "Back to **SOL**'s two jobs:\n- Fees: every transaction pays a small fee in SOL.\n- Staking: SOL is locked up with a validator to help keep the network honest.\nLike a stall's deposit: it shows you'll play fair.",
       "why": "staking is how SOL holders help secure Solana and earn rewards.",
       "art": "so.m1.card1"
     },
@@ -147,6 +192,50 @@
       "body": "Categories can **overlap**: one coin can sit in several. LSTs usually count in **DeFi** too: decentralised finance, money apps run by code instead of banks (next mission). Example: DeFi totals $100 billion, liquid staking $20 billion, so liquid staking is **20%** of DeFi.",
       "why": "a share shows how big a part is next to the whole.",
       "art": "so.m1.card7"
+    },
+    {
+      "kind": "choice",
+      "id": "qh1",
+      "phase": "practise",
+      "prompt": "Where does Solana's name come from?",
+      "choices": [
+        {
+          "id": "beach",
+          "label": "Solana Beach, California"
+        },
+        {
+          "id": "sun",
+          "label": "A word for a fast coin"
+        },
+        {
+          "id": "founder",
+          "label": "A founder's surname"
+        }
+      ],
+      "answer": "beach",
+      "explain": "Solana is named after Solana Beach, California. Its founders were Anatoly Yakovenko and Raj Gokal."
+    },
+    {
+      "kind": "choice",
+      "id": "q0",
+      "phase": "practise",
+      "prompt": "What does Proof of History do on Solana?",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Stamps each transaction with its place in line, so validators agree on the order faster"
+        },
+        {
+          "id": "b",
+          "label": "Stores the price history of SOL"
+        },
+        {
+          "id": "c",
+          "label": "Lets one company switch the network off"
+        }
+      ],
+      "answer": "a",
+      "explain": "Proof of History is a built-in clock: it orders transactions, which helps Solana add blocks in under half a second."
     },
     {
       "kind": "match",
@@ -261,7 +350,7 @@
       "id": "recap",
       "phase": "conquer",
       "title": "Recap: what you now know",
-      "body": "- Validators check transactions and add blocks (proof of stake); delegated SOL stays yours but is locked while staked.\n- Rewards vary, the validator keeps a commission, and unstaking waits for the epoch to end (a few days).\n- Liquid staking gives you a usable token (LST) for staked SOL; CoinGecko groups coins into categories with a total market cap.\nNext: Ali needs a loan on a Sunday, and Ravi shows you how DeFi lends with no bank at all."
+      "body": "- Solana is a public blockchain; Proof of History helps it order transactions fast, and SOL (1 billion lamports) pays the fees.\n- Validators add blocks (proof of stake); delegated SOL stays yours but is locked, rewards vary minus commission, and unstaking waits for the epoch to end.\n- Liquid staking gives you a usable token (LST) for staked SOL; CoinGecko groups coins into categories with a total market cap.\nNext: Ali needs a loan on a Sunday, and Ravi shows you how DeFi lends with no bank at all."
     },
     {
       "kind": "live",

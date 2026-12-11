@@ -16,6 +16,27 @@
     },
     {
       "kind": "card",
+      "id": "h1",
+      "phase": "learn",
+      "title": "Who founded Solana?",
+      "body": "Sollie puffs up. \"Soltopia's own origin story!\"\n- 2017: **Anatoly Yakovenko**, an ex-Qualcomm engineer, writes the **Proof of History** white paper\n- He co-founds **Solana Labs** with **Raj Gokal**\n- March 2020: the network launches (mainnet beta)\n- The name comes from **Solana Beach**, California",
+      "why": "Solana was designed for speed from day one.",
+      "art": "cb.m7.card9",
+      "links": [
+        {
+          "name": "Anatoly Yakovenko on X",
+          "url": "https://x.com/aeyakovenko",
+          "note": "Solana co-founder. Their own posts, not advice."
+        },
+        {
+          "name": "Raj Gokal on X",
+          "url": "https://x.com/rajgokal",
+          "note": "Solana co-founder. Their own posts, not advice."
+        }
+      ]
+    },
+    {
+      "kind": "card",
       "id": "c7",
       "phase": "learn",
       "title": "How is a network's speed measured?",

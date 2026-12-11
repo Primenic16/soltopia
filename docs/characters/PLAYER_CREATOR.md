@@ -29,9 +29,9 @@ The art is flat colour with one shade per colour, so colours can be swapped in c
 | Skin tone | 8: porcelain, fair, light, warm tan, olive, medium brown, deep brown, very dark | Palette swap of the skin base and skin shade colours in the base art. |
 | Face shape | 3: oval, round, square | Three head drawings on the same neck point. |
 | Eyes | 4 shapes × 5 colours (brown, dark brown, hazel, green, grey) | Eye layer; iris colour by palette swap. |
-| Hair style | 6 per base (e.g. female: ponytail, bob, long waves, curly afro, braids, pixie; male: textured short, buzz, curls, locs, man-bun, side part) | Back-hair and front-hair layers drawn on the base head. |
+| Hair style | **10 per base** (owner, 2026-12-11). Female: low ponytail, sleek bob, long waves, curly afro, box braids, pixie, space buns, curtain-bang shag, side braid, short coils with fade. Male: textured short, buzz cut, curly top with fade, shoulder locs, man bun, side part, afro, slicked back, long wavy surfer hair, mohawk-lite. Sheets: `player/drafts/hair_female_v1.png`, `hair_male_v1a.png` (pick; alternate `hair_male_v1b.png`) | Back-hair and front-hair layers drawn on the base head. |
 | Hair colour | 8: black, dark brown, brown, auburn, ginger, blonde, platinum, pastel pink | Palette swap of hair base and hair shade. |
-| Body build | 2 per base (slim, broad/curvy) | Separate body drawing. Every outfit needs a version per build, so start with 1 and add the second later. |
+| Body build | **4 per base** (owner, 2026-12-11). Female: slim, athletic, curvy, plus-size. Male: slim, athletic, broad/muscular, plus-size. Sheets: `player/drafts/builds_female_v1.png`, `builds_male_v1.png` | Separate body drawing per build, same height, head and pose. Every outfit needs a version per build (8 shop items × 4 builds × 2 bases = 64 outfit cuts), so shop items may launch on fewer builds first. |
 
 **Order (back to front):** back hair → body (skin) → outfit bottom → shoes → outfit top → head (face shape) → eyes → front hair → hat or accessory.
 
@@ -59,3 +59,9 @@ $TOPIA is in-game points only, with no real value.
 | 8 | Gala night: evening dress (female) / tux jacket and bow tie (male) | full outfit | the rival's secret door |
 
 Prices, rarity and unlock rules are for the UI and lesson sessions.
+
+## Option sheets status (2026-12-11)
+
+- `hair_female_v1.png`, `hair_male_v1a.png`/`v1b.png`, `builds_female_v1.png`, `builds_male_v1.png` drawn; board `creator_options_v1.jpg`. Sent to image QC.
+- QC fixes done: `player_female_v2.png` (five-finger left hand, wristband on her right wrist everywhere); `player_male_v2.png` (wristband added in the thinking bust; cheer bust pasted back from v1 because the edit dropped its band; raw edit kept as `player_male_v2_raw_no_cheer_band.png`); `builds_male_v2.png` (base face locked).
+- Hair sheets: heads are not aligned between cells (QC); register each hair layer to the base by eye centre and eye gap when cutting. `hair_male_v1b.png` rejected by QC (female lashes).

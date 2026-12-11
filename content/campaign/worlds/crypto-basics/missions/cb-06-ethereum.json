@@ -16,6 +16,27 @@
     },
     {
       "kind": "card",
+      "id": "h1",
+      "phase": "learn",
+      "title": "Who created Ethereum?",
+      "body": "Ellie grins. \"A teenager dreamed this one up!\"\n- 2013: **Vitalik Buterin**, aged 19, proposes Ethereum in a white paper\n- Co-founders include **Gavin Wood**\n- **30 July 2015**: Ethereum launches\n- 2016: after **The DAO** hack, the network splits into Ethereum and **Ethereum Classic**",
+      "why": "one young programmer's idea turned blockchains into platforms for apps.",
+      "art": "cb.m6.card8",
+      "links": [
+        {
+          "name": "Vitalik Buterin on X",
+          "url": "https://x.com/VitalikButerin",
+          "note": "Ethereum co-founder. Their own posts, not advice."
+        },
+        {
+          "name": "Gavin Wood on X",
+          "url": "https://x.com/gavofyork",
+          "note": "Ethereum co-founder. Their own posts, not advice."
+        }
+      ]
+    },
+    {
+      "kind": "card",
       "id": "c2",
       "phase": "learn",
       "title": "What is a smart contract?",
@@ -67,6 +88,28 @@
       "body": "Every action in Ellie's shop would cost a fee called **gas**, paid in ETH. It pays the validators for their work. When lots of people use the network at once, they compete for space and gas gets **pricier**, like surge pricing on a taxi app.",
       "why": "on busy days, a small action on Ethereum can cost more than it's worth.",
       "art": "cb.m6.card4"
+    },
+    {
+      "kind": "choice",
+      "id": "qh1",
+      "phase": "practise",
+      "prompt": "Who proposed Ethereum in a 2013 white paper?",
+      "choices": [
+        {
+          "id": "vitalik",
+          "label": "Vitalik Buterin"
+        },
+        {
+          "id": "satoshi",
+          "label": "Satoshi Nakamoto"
+        },
+        {
+          "id": "bank",
+          "label": "A big bank"
+        }
+      ],
+      "answer": "vitalik",
+      "explain": "Vitalik Buterin proposed Ethereum in 2013, aged 19. Satoshi created Bitcoin."
     },
     {
       "kind": "choice",

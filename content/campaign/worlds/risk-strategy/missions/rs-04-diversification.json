@@ -16,6 +16,15 @@
     },
     {
       "kind": "card",
+      "id": "h1",
+      "phase": "learn",
+      "title": "Who showed why spreading helps?",
+      "body": "Paul tells you the idea is older than crypto. In **1952**, economist **Harry Markowitz** published **portfolio theory**: mixing things that don't move together can **lower risk** without giving up all the hoped-for reward. He later won a **Nobel prize**.",
+      "why": "spreading risk is a 70-year-old idea, not a crypto trick.",
+      "art": "rs.m4.card11"
+    },
+    {
+      "kind": "card",
       "id": "c8",
       "phase": "learn",
       "title": "What is a portfolio?",
@@ -94,6 +103,28 @@
       "body": "**Volume** is the total money traded in a coin over 24 hours, like $3 billion today (example). The **most traded** coin has the highest volume, not the highest price. Volume shows how **busy** a coin is, not where it goes next.",
       "why": "the real-data step asks which coin was traded most.",
       "art": "rs.m4.card6"
+    },
+    {
+      "kind": "choice",
+      "id": "qh1",
+      "phase": "practise",
+      "prompt": "Who published portfolio theory in 1952, showing why spreading money can lower risk?",
+      "choices": [
+        {
+          "id": "markowitz",
+          "label": "Harry Markowitz"
+        },
+        {
+          "id": "satoshi",
+          "label": "Satoshi Nakamoto"
+        },
+        {
+          "id": "dow",
+          "label": "Charles Dow"
+        }
+      ],
+      "answer": "markowitz",
+      "explain": "Harry Markowitz's 1952 portfolio theory showed that mixing things that move differently can lower risk."
     },
     {
       "kind": "choice",
