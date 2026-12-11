@@ -36,7 +36,7 @@
       "id": "c4",
       "phase": "learn",
       "title": "What are NFT marketplaces and payment apps?",
-      "body": "Solana's speed and tiny fees suit apps with many small actions. NFT marketplaces let people trade collectibles and tickets. Payment apps let shops accept stablecoins, settling in seconds: the payment is final, no waiting days. Each app you connect to is another program you're trusting. Check it's the real site, and read every approval before you sign.",
+      "body": "Solana's speed and tiny fees suit apps with many small actions.\n- NFT marketplaces: people trade collectibles and tickets.\n- Payment apps: shops accept stablecoins, settling in seconds. The payment is final, no waiting days.\nEach app you connect to is another program you're trusting. Check it's the real site, and read every approval before you sign.",
       "why": "more apps bring more convenience, and more to check.",
       "art": "so.m10.card4"
     },
@@ -45,7 +45,7 @@
       "id": "c5",
       "phase": "learn",
       "title": "Where do staking, memecoins and explorers fit?",
-      "body": "Staking sits at the base of the map: SOL staked with validators keeps the network running, and liquid staking turns it into usable tokens. Memecoins sit at the noisy end, because cheap tokens make launching thousands easy. Explorers watch over everything, so anyone can check what happened. One network, many neighbourhoods, each with its own risks.",
+      "body": "Each part of the map has its place.\n- Staking: sits at the base. SOL staked with validators keeps the network running, and liquid staking turns it into usable tokens.\n- Memecoins: sit at the noisy end, because cheap tokens make launching thousands easy.\n- Explorers: watch over everything, so anyone can check what happened.\nOne network, many neighbourhoods, each with its own risks.",
       "why": "knowing where an app sits tells you which risks to look for.",
       "art": "so.m10.card5"
     },
@@ -162,7 +162,7 @@
       "id": "recap",
       "phase": "conquer",
       "title": "Recap: what you now know",
-      "body": "• Wallets like Phantom and Solflare are the front door; every app asks your approval.\n• DEXs and aggregators like Jupiter swap, lending apps lend, and stablecoins act as DeFi's dollars.\n• Category sizes show where value sits today; check every app before connecting."
+      "body": "- Wallets like Phantom and Solflare are the front door; every app asks your approval.\n- DEXs and aggregators like Jupiter swap, lending apps lend, and stablecoins act as DeFi's dollars.\n- Category sizes show where value sits today; check every app before connecting."
     },
     {
       "kind": "live",

@@ -18,7 +18,7 @@
       "id": "c2",
       "phase": "learn",
       "title": "What is a transaction signature?",
-      "body": "Every Solana transaction has a signature: a long code that works as its ID. Paste it into an explorer and you'll see when it happened, which wallets were involved, what moved and how much, the fee paid in SOL, and whether it succeeded or failed. Like a line on a bank statement, except anyone can read it and nobody can edit it.",
+      "body": "Every Solana transaction has a signature: a long code that works as its ID. Paste it into an explorer and you'll see:\n- when it happened\n- which wallets were involved\n- what moved and how much\n- the fee paid in SOL\n- whether it succeeded or failed.\nLike a line on a bank statement, except anyone can read it and nobody can edit it.",
       "why": "a transaction's page proves what really happened.",
       "art": "so.m8.card2"
     },
@@ -166,7 +166,7 @@
       "id": "recap",
       "phase": "conquer",
       "title": "Recap: what you now know",
-      "body": "• Explorers show every public transaction (wallets, amounts, fee, result); seed phrases and keys are never on-chain.\n• Top holders and whale moves are information, not signals.\n• On-chain pool data shows age, trade counts and buys vs sells: trades counted, not money."
+      "body": "- Explorers show every public transaction (wallets, amounts, fee, result); seed phrases and keys are never on-chain.\n- Top holders and whale moves are information, not signals.\n- On-chain pool data shows age, trade counts and buys vs sells: trades counted, not money."
     },
     {
       "kind": "live",

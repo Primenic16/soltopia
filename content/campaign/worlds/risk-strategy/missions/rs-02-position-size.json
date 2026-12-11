@@ -36,7 +36,7 @@
       "id": "c4",
       "phase": "learn",
       "title": "Why do small shares protect you?",
-      "body": "Losses stack up. Lose 2% of what's left, ten times in a row, and you still keep over 80% of your money (example). Lose 20% ten times in a row and only about 11% is left. Small, fixed risks let you survive a losing run and keep learning. Big ones can end the game in a few bad moves.",
+      "body": "Losses stack up. Lose a share of what's left, ten times in a row (example):\n- 2% each time: you still keep over 80% of your money.\n- 20% each time: only about 11% is left.\nSmall, fixed risks let you survive a losing run and keep learning. Big ones can end the game in a few bad moves.",
       "why": "a losing run is survivable only if each loss is small.",
       "art": "rs.m2.card4"
     },
@@ -54,7 +54,7 @@
       "id": "c5",
       "phase": "learn",
       "title": "How to turn dollars into a share",
-      "body": "Working backwards: share = amount ÷ total × 100. $20 out of $1,000 (example): 20 ÷ 1,000 = 0.02, and 0.02 × 100 = 2%. $50 out of $500 is 10%. This tells you how big one risk is compared with everything you have, so you can check any number against your total in seconds.",
+      "body": "Working backwards: share = amount ÷ total × 100.\n- $20 out of $1,000 (example): 20 ÷ 1,000 = 0.02, and 0.02 × 100 = 2%.\n- $50 out of $500: 10%.\nThis tells you how big one risk is compared with everything you have, so you can check any number against your total in seconds.",
       "why": "it turns a scary-looking dollar amount into a clear share.",
       "art": "rs.m2.card5"
     },
@@ -63,7 +63,7 @@
       "id": "c6",
       "phase": "learn",
       "title": "How to measure a move in percent",
-      "body": "A move in percent: (new − old) ÷ old × 100. A coin goes from $50 to $55 in a week (example): $5 ÷ $50 × 100 = +10%. To see what $100 would have become, multiply: $100 × (1 + 10%) = $110. A −10% week turns $100 into $100 × (1 − 10%) = $90.",
+      "body": "A move in percent: (new − old) ÷ old × 100.\n- Up: a coin goes from $50 to $55 in a week (example): $5 ÷ $50 × 100 = +10%.\n- What $100 became: multiply, $100 × (1 + 10%) = $110.\n- Down: a −10% week turns $100 into $100 × (1 − 10%) = $90.",
       "why": "the real-data step asks for exactly these two sums.",
       "art": "rs.m2.card6"
     },
@@ -171,7 +171,7 @@
       "id": "recap",
       "phase": "conquer",
       "title": "Recap: what you now know",
-      "body": "• Position size = money put in; risk per trade (risk per idea) = the planned loss if it goes wrong.\n• Account × % gives dollars ($1,000 × 2% = $20); amount ÷ account × 100 gives the share.\n• Drawdown = the fall from your peak, in %; % change = (new − old) ÷ old × 100."
+      "body": "- Position size = money put in; risk per trade (risk per idea) = the planned loss if it goes wrong.\n- Account × % gives dollars ($1,000 × 2% = $20); amount ÷ account × 100 gives the share.\n- Drawdown = the fall from your peak, in %; % change = (new − old) ÷ old × 100."
     },
     {
       "kind": "live",

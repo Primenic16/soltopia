@@ -27,7 +27,7 @@
       "id": "c3",
       "phase": "learn",
       "title": "What is a rug pull?",
-      "body": "In a rug pull, the creators cash out. They sell their big pile of tokens all at once, or remove the pool's liquidity: they take the tokens they put into the token's DEX pool back out. Once the pool is empty, there's nothing left to swap into. The price collapses and holders can't sell. Like a market stall that vanishes overnight with the takings.",
+      "body": "In a rug pull, the creators cash out. They either:\n- sell their big pile of tokens all at once, or\n- remove the pool's liquidity: they take the tokens they put into the token's DEX pool back out.\nOnce the pool is empty, there's nothing left to swap into. The price collapses and holders can't sell. Like a market stall that vanishes overnight with the takings.",
       "why": "a token you can't sell is worth nothing to you.",
       "art": "so.m5.card3"
     },
@@ -54,7 +54,7 @@
       "id": "c6",
       "phase": "learn",
       "title": "How to read '% below peak' and a 7-day swing",
-      "body": "Three bands help. Less than 25% below the peak: still close to the top. 25% to 75% below: a big fall. More than 75% below: most of the value is gone, so $1 became less than 25 cents (example). A 7-day swing compares today's price with a week ago; for the biggest swing, compare the size, up or down.",
+      "body": "Three bands help.\n- Less than 25% below the peak: still close to the top.\n- 25% to 75% below: a big fall.\n- More than 75% below: most of the value is gone, so $1 became less than 25 cents (example).\nA 7-day swing compares today's price with a week ago; for the biggest swing, compare the size, up or down.",
       "why": "the real-data step sorts real coins into these bands. It's past data, not a promise.",
       "art": "so.m5.card6"
     },
@@ -162,7 +162,7 @@
       "id": "recap",
       "phase": "conquer",
       "title": "Recap: what you now know",
-      "body": "• Memecoins run on attention, not products; survivorship bias makes winners look common.\n• Rug pulls and fading hype mean most lose almost all their value.\n• The peak is the all-time high (ATH); '80% below its peak' means $1 became 20 cents."
+      "body": "- Memecoins run on attention, not products; survivorship bias makes winners look common.\n- Rug pulls and fading hype mean most lose almost all their value.\n- The peak is the all-time high (ATH); '80% below its peak' means $1 became 20 cents."
     },
     {
       "kind": "live",

@@ -36,7 +36,7 @@
       "id": "c4",
       "phase": "learn",
       "title": "How to check a token: the address, not the name",
-      "body": "Fakes copy names and logos exactly. Before you swap or accept a token, find its mint address on the project's official site, a trusted explorer, or a data site like CoinGecko. Compare it with the one in your wallet or DEX. Check the start and the end: a fake may differ by just one character.",
+      "body": "Fakes copy names and logos exactly. Before you swap or accept a token:\n- Find its mint address on the project's official site, a trusted explorer, or a data site like CoinGecko.\n- Compare it with the one in your wallet or DEX.\n- Check the start and the end: a fake may differ by just one character.",
       "why": "one careful check stops you swapping into a copy.",
       "art": "so.m4.card4"
     },
@@ -45,7 +45,7 @@
       "id": "c7",
       "phase": "learn",
       "title": "What are mint and freeze authority?",
-      "body": "Every SPL token records two powers. The mint authority is the wallet allowed to create more of the token, which would shrink every holder's share. The freeze authority can freeze the token in your wallet so you can't move or sell it. Explorers show both; 'revoked' means nobody holds that power. Big stablecoins like USDC keep them with the issuer. An unknown token keeping them is a warning sign.",
+      "body": "Every SPL token records two powers:\n- Mint authority: the wallet allowed to create more of the token, which would shrink every holder's share.\n- Freeze authority: it can freeze the token in your wallet so you can't move or sell it.\nExplorers show both; 'revoked' means nobody holds that power. Big stablecoins like USDC keep them with the issuer. An unknown token keeping them is a warning sign.",
       "why": "an active mint or freeze authority means someone else still controls your token.",
       "art": "so.m4.card7"
     },
@@ -54,7 +54,7 @@
       "id": "c5",
       "phase": "learn",
       "title": "Wallet address or token address: which one when?",
-      "body": "Two jobs, two addresses. To send USDC to a friend, you use their wallet address, on the network they use. To make sure the USDC is real, you use the token's address for that network. Never send coins to a token's address. Remember the formats: EVM addresses start with 0x; Solana addresses don't.",
+      "body": "Two jobs, two addresses.\n- Sending: to send USDC to a friend, you use their wallet address, on the network they use.\n- Checking: to make sure the USDC is real, you use the token's address for that network.\nNever send coins to a token's address. Remember the formats: EVM addresses start with 0x; Solana addresses don't.",
       "why": "the right address on the right network keeps your money safe.",
       "art": "so.m4.card5"
     },
@@ -177,7 +177,7 @@
       "id": "recap",
       "phase": "conquer",
       "title": "Recap: what you now know",
-      "body": "• Most Solana tokens are SPL tokens, each with a unique mint address (a contract address on other networks).\n• One coin has a different token address on each network; your wallet address is a different thing.\n• Anyone can copy a name or logo, so check the mint on the official site or a trusted explorer."
+      "body": "- Most Solana tokens are SPL tokens, each with a unique mint address (a contract address on other networks).\n- One coin has a different token address on each network; your wallet address is a different thing.\n- Anyone can copy a name or logo, so check the mint on the official site or a trusted explorer."
     },
     {
       "kind": "live",

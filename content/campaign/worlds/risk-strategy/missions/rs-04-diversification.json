@@ -27,7 +27,7 @@
       "id": "c3",
       "phase": "learn",
       "title": "What is correlation?",
-      "body": "Correlation describes how closely two prices move together. If two coins usually rise on the same days and fall on the same days, they are highly correlated. If one coin's moves tell you little about the other's, they have low correlation. Many coins are highly correlated with Bitcoin: when Bitcoin has a bad day, most others often fall too.",
+      "body": "Correlation describes how closely two prices move together.\n- Highly correlated: two coins usually rise on the same days and fall on the same days.\n- Low correlation: one coin's moves tell you little about the other's.\nMany coins are highly correlated with Bitcoin: when Bitcoin has a bad day, most others often fall too.",
       "why": "spreading money only helps across things with low correlation.",
       "art": "rs.m4.card3"
     },
@@ -54,7 +54,7 @@
       "id": "c5",
       "phase": "learn",
       "title": "How to read a day's moves",
-      "body": "Each coin shows a 24-hour change, like +3% or −5% (examples). Plus means higher than 24 hours ago: buyers pushed harder than sellers. Minus means lower: sellers pushed harder. If SOL, BTC and ETH all show a minus, they moved together that day. The biggest move is the biggest number ignoring the sign: −5% beats +3%.",
+      "body": "Each coin shows a 24-hour change, like +3% or −5% (examples).\n- Plus: higher than 24 hours ago. Buyers pushed harder than sellers.\n- Minus: lower. Sellers pushed harder.\nIf SOL, BTC and ETH all show a minus, they moved together that day. The biggest move is the biggest number ignoring the sign: −5% beats +3%.",
       "why": "it's how you check on real data whether coins moved together.",
       "art": "rs.m4.card5"
     },
@@ -175,7 +175,7 @@
       "id": "recap",
       "phase": "conquer",
       "title": "Recap: what you now know",
-      "body": "• Diversification spreads a portfolio so one bad result can't sink everything, but only across things with low correlation.\n• Most altcoins are highly correlated with Bitcoin, so spreading reduces risk, never removes it.\n• 24h change: plus = up, minus = down; the biggest move ignores the sign; volume = money traded."
+      "body": "- Diversification spreads a portfolio so one bad result can't sink everything, but only across things with low correlation.\n- Most altcoins are highly correlated with Bitcoin, so spreading reduces risk, never removes it.\n- 24h change: plus = up, minus = down; the biggest move ignores the sign; volume = money traded."
     },
     {
       "kind": "live",

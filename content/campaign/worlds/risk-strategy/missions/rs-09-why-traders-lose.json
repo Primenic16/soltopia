@@ -9,7 +9,7 @@
       "id": "c1",
       "phase": "learn",
       "title": "What are trading fees?",
-      "body": "A trading fee is what the exchange charges each time you buy or sell. $2 per trade × 100 trades = $200 (example). On a $1,000 account, that's $200 ÷ $1,000 × 100 = 20% gone before the price even moves. It's like a bus fare: one ride is cheap, but riding back and forth all day, every day, adds up fast.",
+      "body": "A trading fee is what the exchange charges each time you buy or sell.\n- Count × fee: $2 per trade × 100 trades = $200 (example).\n- Share: on a $1,000 account, that's $200 ÷ $1,000 × 100 = 20% gone before the price even moves.\nIt's like a bus fare: one ride is cheap, but riding back and forth all day, every day, adds up fast.",
       "why": "small costs, repeated, become big ones.",
       "art": "rs.m9.card1"
     },
@@ -27,7 +27,7 @@
       "id": "c3",
       "phase": "learn",
       "title": "Why are leverage and emotions a bad mix?",
-      "body": "Leverage turns small moves into big losses: at 10x, a 5% move against you is about 50% of your stake (example). Fear, greed and revenge trading make people break the rules they wrote. Put the two together, a leveraged trade plus a panicked decision, and a small mistake gets expensive fast.",
+      "body": "Two things make a bad mix:\n- Leverage: it turns small moves into big losses. At 10x, a 5% move against you is about 50% of your stake (example).\n- Emotions: fear, greed and revenge trading make people break the rules they wrote.\nPut the two together, a leveraged trade plus a panicked decision, and a small mistake gets expensive fast.",
       "why": "each trap is bad alone; together they're worse.",
       "art": "rs.m9.card3"
     },
@@ -179,7 +179,7 @@
       "id": "recap",
       "phase": "conquer",
       "title": "Recap: what you now know",
-      "body": "• Fees add up: count × fee, then ÷ account × 100 for the share.\n• Overtrading, no written rules, leverage and emotions are the common traps.\n• Wilder coins (a bigger daily swing) make every mistake cost more."
+      "body": "- Fees add up: count × fee, then ÷ account × 100 for the share.\n- Overtrading, no written rules, leverage and emotions are the common traps.\n- Wilder coins (a bigger daily swing) make every mistake cost more."
     },
     {
       "kind": "live",

@@ -18,7 +18,7 @@
       "id": "c2",
       "phase": "learn",
       "title": "How many units does a fixed amount buy?",
-      "body": "A fixed amount buys more units when the price is low and fewer when it's high. Units = amount ÷ price. $100 at $10 (example) buys 10 units; $100 at $20 buys 5. It's like spending the same $10 on mangoes every week: in a cheap week, you carry more mangoes home.",
+      "body": "A fixed amount buys more units when the price is low and fewer when it's high. Units = amount ÷ price.\n- $100 at $10 (example) buys 10 units.\n- $100 at $20 buys 5.\nIt's like spending the same $10 on mangoes every week: in a cheap week, you carry more mangoes home.",
       "why": "this is why the average price comes out lower than you'd guess.",
       "art": "rs.m5.card2"
     },
@@ -27,7 +27,7 @@
       "id": "c3",
       "phase": "learn",
       "title": "What is your average price?",
-      "body": "Your average price, also called your average entry price, is total spent ÷ total units. $100 at $10 buys 10 units, and $100 at $20 buys 5 (example). Total spent: $200. Total units: 15. $200 ÷ 15 ≈ $13.33 per unit. That's not $15, the middle of the two prices, because more units were bought at the cheaper price.",
+      "body": "Your average price, also called your average entry price, is total spent ÷ total units. $100 at $10 buys 10 units, and $100 at $20 buys 5 (example):\n- Total spent: $200.\n- Total units: 15.\n- Average price: $200 ÷ 15 ≈ $13.33 per unit.\nThat's not $15, the middle of the two prices, because more units were bought at the cheaper price.",
       "why": "it tells you what each unit really cost you on average.",
       "art": "rs.m5.card3"
     },
@@ -45,7 +45,7 @@
       "id": "c5",
       "phase": "learn",
       "title": "What is a lump sum?",
-      "body": "Putting everything in on one day is called a lump sum. Its result rides on that one day's price. A $100 lump sum that rises 10% (example) becomes $100 × (1 + 10%) = $110; one that falls 10% becomes $90. DCA spreads the buys out, so no single day decides everything. Neither way is guaranteed.",
+      "body": "Putting everything in on one day is called a lump sum. Its result rides on that one day's price. A $100 lump sum (example):\n- Rises 10%: it becomes $100 × (1 + 10%) = $110.\n- Falls 10%: it becomes $90.\nDCA spreads the buys out, so no single day decides everything. Neither way is guaranteed.",
       "why": "the real-data step sizes a real lump sum from a week ago.",
       "art": "rs.m5.card5"
     },
@@ -162,7 +162,7 @@
       "id": "recap",
       "phase": "conquer",
       "title": "Recap: what you now know",
-      "body": "• DCA = the same amount at regular times; a fixed amount buys more units when the price is low.\n• Average price = total spent ÷ total units.\n• A lump sum rides on one day: $100 × (1 + %) shows what it became. No method guarantees a profit."
+      "body": "- DCA = the same amount at regular times; a fixed amount buys more units when the price is low.\n- Average price = total spent ÷ total units.\n- A lump sum rides on one day: $100 × (1 + %) shows what it became. No method guarantees a profit."
     },
     {
       "kind": "live",

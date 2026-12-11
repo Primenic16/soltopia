@@ -36,7 +36,7 @@
       "id": "c7",
       "phase": "learn",
       "title": "What is loan-to-value (LTV)?",
-      "body": "Loan-to-value, or LTV, compares a loan with the collateral behind it: loan ÷ collateral. Example: Ali's $100 loan against $150 of SOL is an LTV of about 67%. If SOL falls and his collateral is worth only $120, his LTV rises to about 83%. Each lending app sets a limit called the liquidation threshold. Cross it, and the app can sell the collateral.",
+      "body": "Loan-to-value, or LTV, compares a loan with the collateral behind it: loan ÷ collateral. Example:\n- Ali's $100 loan against $150 of SOL is an LTV of about 67%.\n- If SOL falls and his collateral is worth only $120, his LTV rises to about 83%.\nEach lending app sets a limit called the liquidation threshold. Cross it, and the app can sell the collateral.",
       "why": "the lower your LTV, the further your collateral can fall before it's sold.",
       "art": "so.m2.card7"
     },
@@ -63,7 +63,7 @@
       "id": "c6",
       "phase": "learn",
       "title": "Which categories sit next to DeFi?",
-      "body": "Remember CoinGecko's categories? DeFi is one, holding the coins of lending apps, exchanges and more. Stablecoins are another: coins aiming at $1, which DeFi uses as its dollars. DEXs, exchanges where you swap from your own wallet, have their own category. You'll also see NFTs: one-of-a-kind tokens, like a numbered concert ticket (full lesson later).",
+      "body": "Remember CoinGecko's categories? Several sit next to each other:\n- DeFi: the coins of lending apps, exchanges and more.\n- Stablecoins: coins aiming at $1, which DeFi uses as its dollars.\n- DEXs: exchanges where you swap from your own wallet, with their own category.\n- NFTs: one-of-a-kind tokens, like a numbered concert ticket (full lesson later).",
       "why": "comparing these categories shows which corners of crypto hold the most money.",
       "art": "so.m2.card6"
     },
@@ -167,7 +167,7 @@
       "id": "recap",
       "phase": "conquer",
       "title": "Recap: what you now know",
-      "body": "• DeFi is lending, borrowing and swapping run by smart contracts, not banks.\n• Borrowers lock collateral; LTV is loan ÷ collateral, and past the liquidation threshold the collateral is sold (liquidation).\n• Bugs can drain apps and audits aren't a guarantee; CoinGecko groups DeFi, stablecoins, DEXs and NFTs as categories."
+      "body": "- DeFi is lending, borrowing and swapping run by smart contracts, not banks.\n- Borrowers lock collateral; LTV is loan ÷ collateral, and past the liquidation threshold the collateral is sold (liquidation).\n- Bugs can drain apps and audits aren't a guarantee; CoinGecko groups DeFi, stablecoins, DEXs and NFTs as categories."
     },
     {
       "kind": "live",
