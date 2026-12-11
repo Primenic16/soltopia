@@ -9,10 +9,26 @@
       "id": "c1",
       "phase": "learn",
       "title": "What are Bollinger Bands?",
-      "body": "After yesterday's gauge, wind shakes the scaffolding: how wildly does price swing? **Bollinger Bands**, named after trader John Bollinger, are three lines.\n- Middle line: a **simple moving average**, usually of 20 periods.\n- Upper and lower bands: above and below it.",
+      "body": "After yesterday's gauge, wind shakes the scaffolding: how wildly does price swing? **Bollinger Bands** are three lines.\n- Middle line: a **simple moving average**, usually of 20 periods.\n- Upper and lower bands: above and below it.",
       "why": "how far apart the bands sit depends on how much price swung lately.",
       "say": "Feel the wind on the scaffolding? These bands widen when price swings.",
       "art": "rc.m7.card1"
+    },
+    {
+      "kind": "card",
+      "id": "h1",
+      "phase": "learn",
+      "title": "Who created Bollinger Bands?",
+      "body": "**John Bollinger**, an American market analyst, created the bands in the **1980s**. Earlier bands sat a fixed distance from the average. His idea: let them **widen and narrow** with volatility, using the standard deviation, which you'll meet next.",
+      "why": "bands that adapt to calm and wild spells are why traders still use them.",
+      "art": "rc.m7.card8",
+      "links": [
+        {
+          "name": "John Bollinger on X",
+          "url": "https://x.com/bbands",
+          "note": "Creator of Bollinger Bands. Their own posts, not advice."
+        }
+      ]
     },
     {
       "kind": "card",

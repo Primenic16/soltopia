@@ -27,6 +27,16 @@
     },
     {
       "kind": "card",
+      "id": "h1",
+      "phase": "learn",
+      "title": "Where do candlesticks come from?",
+      "body": "Kim tells you a story from Japan.\n- 1700s: **rice traders** drew prices as candles; **Munehisa Homma** is often credited.\n- 1991: **Steve Nison**'s book brought candlesticks to Western traders.\nThat's why some names, like **doji**, are Japanese.",
+      "why": "the patterns you'll learn were named long before computers.",
+      "say": "So the doji is older than the island's oldest palm tree!",
+      "art": "rc.m5.card15"
+    },
+    {
+      "kind": "card",
       "id": "c9",
       "phase": "learn",
       "title": "What does a doji show?",
