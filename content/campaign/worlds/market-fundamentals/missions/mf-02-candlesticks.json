@@ -28,6 +28,15 @@
     },
     {
       "kind": "card",
+      "id": "h1",
+      "phase": "learn",
+      "title": "Where do candlesticks come from?",
+      "body": "Ali grins. 'Candles began at a market like mine.'\n- 1700s: Japanese **rice traders** drew them; **Munehisa Homma** is often credited.\n- 1991: **Steve Nison**'s book brought them to the West.\nSollie: 'Rice to crypto. Not bad for a doodle.'",
+      "why": "a market tool from the 1700s still draws almost every crypto chart.",
+      "art": "mf.m2.card17"
+    },
+    {
+      "kind": "card",
       "id": "m2-c10",
       "phase": "learn",
       "title": "What is OHLC?",
@@ -229,6 +238,28 @@
       "body": "'Will tomorrow be green too?' you ask. Candles are like Ali's old slates: an exact **record** of what was sold, not a **plan** of what comes next. A green candle shows that slot closed higher. It doesn't mean the next one will.",
       "why": "past data is a record, not a promise.",
       "art": "mf.m2.card7"
+    },
+    {
+      "kind": "choice",
+      "id": "qh1",
+      "phase": "practise",
+      "prompt": "Where did candlestick charts begin?",
+      "choices": [
+        {
+          "id": "rice",
+          "label": "Japanese rice trading, in the 1700s"
+        },
+        {
+          "id": "wall",
+          "label": "Wall Street, around 1900"
+        },
+        {
+          "id": "crypto",
+          "label": "The first Bitcoin exchanges"
+        }
+      ],
+      "answer": "rice",
+      "explain": "Japanese rice traders drew them in the 1700s; Munehisa Homma is often credited. Steve Nison brought them to the West in 1991."
     },
     {
       "kind": "fill",

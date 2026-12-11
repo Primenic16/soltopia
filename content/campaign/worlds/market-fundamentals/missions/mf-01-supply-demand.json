@@ -33,6 +33,15 @@
     },
     {
       "kind": "card",
+      "id": "h1",
+      "phase": "learn",
+      "title": "Who wrote down how markets work?",
+      "body": "Before the first fish, Ali taps a salt-stained old book. Markets are thousands of years old, but two thinkers put their rules into words:\n- 1776: **Adam Smith** wrote The Wealth of Nations.\n- 1890: **Alfred Marshall** made the **supply and demand** chart famous.",
+      "why": "the rules at Ali's stall were written down centuries ago.",
+      "art": "mf.m1.card15"
+    },
+    {
+      "kind": "card",
       "id": "m1-c1",
       "phase": "learn",
       "title": "What is a price?",

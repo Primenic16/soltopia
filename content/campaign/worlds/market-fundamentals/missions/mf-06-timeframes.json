@@ -16,6 +16,15 @@
     },
     {
       "kind": "card",
+      "id": "h1",
+      "phase": "learn",
+      "title": "Who compared trends to tides?",
+      "body": "Ali smiles. 'Remember Charles Dow? He saw the market like a sea.' **Dow Theory** splits moves into three sizes:\n- Primary: the **tide**, months to years.\n- Secondary: the **waves**, weeks to months.\n- Minor: the **ripples**, a few days.",
+      "why": "big and small moves happen at once; the timeframe picks which you see.",
+      "art": "mf.m6.card10"
+    },
+    {
+      "kind": "card",
       "id": "c7",
       "phase": "learn",
       "title": "How is a timeframe like a sea chart?",
