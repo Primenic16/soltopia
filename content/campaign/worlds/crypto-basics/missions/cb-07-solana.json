@@ -33,7 +33,14 @@
           "url": "https://x.com/rajgokal",
           "note": "Solana co-founder. Their own posts, not advice."
         }
-      ]
+      ],
+      "tv": {
+        "src": "/history/anatoly-yakovenko.jpg",
+        "alt": "Anatoly Yakovenko on stage at TechCrunch, 2022",
+        "credit": "TechCrunch, CC BY 2.0, via Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Anatoly_Yakovenko_(TechCrunch_2022).jpg",
+        "caption": "Anatoly Yakovenko, 2022."
+      }
     },
     {
       "kind": "card",

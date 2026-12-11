@@ -57,7 +57,14 @@
       "title": "Why do losses hurt so much?",
       "body": "Paul says two psychologists studied this. In **1979**, **Daniel Kahneman** and **Amos Tversky** published **prospect theory**:\n- Losses hurt about **twice as much** as equal gains feel good.\n- They called it **loss aversion**.\nKahneman later won a **Nobel prize**.",
       "why": "the sting of a loss can push you into rushed, costly choices.",
-      "art": "rs.m9.card12"
+      "art": "rs.m9.card12",
+      "tv": {
+        "src": "/history/daniel-kahneman.jpg",
+        "alt": "Daniel Kahneman",
+        "credit": "nrkbeta, CC BY-SA 2.0, via Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Daniel_Kahneman_(3283955327)_(cropped).jpg",
+        "caption": "Daniel Kahneman."
+      }
     },
     {
       "kind": "card",

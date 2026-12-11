@@ -60,7 +60,14 @@
           "url": "https://x.com/haydenzadams",
           "note": "Uniswap founder. Their own posts, not advice."
         }
-      ]
+      ],
+      "tv": {
+        "src": "/history/brian-armstrong.jpg",
+        "alt": "Brian Armstrong at TechCrunch Disrupt, 2018",
+        "credit": "TechCrunch, CC BY 2.0, via Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Brian_Armstrong_-_TechCrunch_Disrupt_2018_01.jpg",
+        "caption": "Brian Armstrong, 2018."
+      }
     },
     {
       "kind": "card",

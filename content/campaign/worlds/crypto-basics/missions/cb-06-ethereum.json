@@ -33,7 +33,14 @@
           "url": "https://x.com/gavofyork",
           "note": "Ethereum co-founder. Their own posts, not advice."
         }
-      ]
+      ],
+      "tv": {
+        "src": "/history/vitalik-buterin.jpg",
+        "alt": "Vitalik Buterin speaking in London, 2015",
+        "credit": "John Phillips / TechCrunch, CC BY 2.0, via Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vitalik_Buterin_TechCrunch_London_2015_(cropped).jpg",
+        "caption": "Vitalik Buterin, 2015."
+      }
     },
     {
       "kind": "card",
@@ -114,7 +121,14 @@
       "title": "What was the 2021 NFT boom?",
       "body": "In **2021**, NFTs went wild:\n- March: an NFT by the artist **Beeple** sold for **$69 million** at Christie's auction house.\n- April: **Bored Ape Yacht Club** launched: 10,000 cartoon apes that became a status symbol.\nSollie: \"Apes. Not even dodos.\"",
       "why": "the boom shows how fast hype can lift prices.",
-      "art": "cb.m6.card11"
+      "art": "cb.m6.card11",
+      "tv": {
+        "src": "/history/beeple.jpg",
+        "alt": "The artist Beeple at Art Basel Miami Beach, 2025",
+        "credit": "Jennifer 8. Lee / WikiPortraits, CC BY-SA 4.0, via Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Beeple,_Artist,_at_Art_Basel_Miami_Beach_2025_01.jpg",
+        "caption": "Beeple, the artist behind the $69 million NFT."
+      }
     },
     {
       "kind": "card",

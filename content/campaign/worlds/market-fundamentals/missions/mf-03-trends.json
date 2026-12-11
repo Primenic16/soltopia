@@ -62,7 +62,14 @@
       "title": "Where does the idea of trends come from?",
       "body": "Ali points at the staircase. 'This idea is older than my boat.'\n- Around 1900: **Charles Dow**, co-founder of Dow Jones and The Wall Street Journal, wrote about market **trends**.\n- His ideas became **Dow Theory**, still taught today.",
       "why": "trend reading is over a century old and still comes first.",
-      "art": "mf.m3.card12"
+      "art": "mf.m3.card12",
+      "tv": {
+        "src": "/history/charles-dow.jpg",
+        "alt": "Charles Dow, photographed before 1902",
+        "credit": "Unknown photographer, public domain, via Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Charles_Henry_Dow.jpg",
+        "caption": "Charles Dow."
+      }
     },
     {
       "kind": "card",

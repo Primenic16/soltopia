@@ -21,7 +21,14 @@
       "title": "What was tulip mania?",
       "body": "Paul: FOMO is centuries old.\n- 1630s: in the **Netherlands**, people paid wild prices for rare **tulip bulbs**, hoping to resell higher.\n- 1637: prices crashed.\n**Tulip mania** is the classic **bubble**: excitement lifts prices far too high, then they pop.\nSollie: \"Flowers. Not even edible.\"",
       "why": "the same rush of excitement is far older than crypto.",
-      "art": "rs.m7.card11"
+      "art": "rs.m7.card11",
+      "tv": {
+        "src": "/history/tulip-mania.jpg",
+        "alt": "Satire on Tulip Mania: monkeys dressed as tulip traders, about 1640",
+        "credit": "Jan Brueghel the Younger, Frans Hals Museum, public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jan_Brueghel_the_Younger,_Satire_on_Tulip_Mania,_c._1640.jpg",
+        "caption": "A painter mocks the tulip craze."
+      }
     },
     {
       "kind": "card",
