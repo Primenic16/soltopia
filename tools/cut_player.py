@@ -405,22 +405,38 @@ def hairish(rgb):
 
 
 def clear_hand_gaps(canvas):
-    """Pale slivers in the thumb gaps of the relaxed hands (2026-12-11): the generated gap is near-white, not
-    lilac, so the key misses it and Real-ESRGAN paints it pale yellow-green. In the hand band and outside the
-    torso, small thin pale shapes become transparent (the gap shows through, as drawn)."""
+    """Thumb gaps of the relaxed hands (2026-12-11). The generated gap is near-white, not lilac, so the key
+    misses it and Real-ESRGAN paints it pale. QC cdb258c: clearing it left a speckled pale rim that shows on dark
+    skins, so the sliver and its rim are painted in the surrounding skin colour instead, and tiny see-through
+    holes inside the hand band are closed."""
     H, W = canvas.shape[:2]
     y0, y1 = int(H * 0.44), int(H * 0.66)
     for x0, x1 in ((0, int(W * 0.3)), (int(W * 0.7), W)):
         reg = canvas[y0:y1, x0:x1]
-        pale = (reg[..., :3].min(axis=2) > 195) & (reg[..., 3] > 0)
+        pale = (reg[..., :3].min(axis=2) > 165) & (reg[..., 3] > 0)
         _, parts = components(pale)
         for pt in parts:
             hh, ww = np.ptp(pt[:, 0]) + 1, np.ptp(pt[:, 1]) + 1
             if len(pt) < 4000 and min(hh, ww) <= 28:
-                # with a 2 px soft rim
                 m = np.zeros(pale.shape, bool); m[pt[:, 0], pt[:, 1]] = True
-                rim = np.asarray(Image.fromarray((m * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(5))) > 0
-                reg[..., 3] = np.where(m, 0, np.where(rim & (reg[..., :3].min(axis=2) > 170), reg[..., 3] * 0.4, reg[..., 3]))
+                grown = np.asarray(Image.fromarray((m * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(7))) > 0
+                ring = grown & ~m & (reg[..., 3] > 200) & (reg[..., :3].min(axis=2) < 150)
+                if not ring.any():
+                    continue
+                col = np.median(reg[..., :3][ring], axis=0)
+                fill = grown & (reg[..., :3].min(axis=2) > 140)
+                reg[..., :3][fill] = col
+                reg[..., 3][fill] = 255
+        # see-through specks enclosed by the hand
+        holes = reg[..., 3] < 128
+        _, hp = components(holes)
+        for pt in hp:
+            if len(pt) < 200 and pt[:, 0].min() > 0 and pt[:, 1].min() > 0 and pt[:, 0].max() < reg.shape[0] - 1 and pt[:, 1].max() < reg.shape[1] - 1:
+                m = np.zeros(holes.shape, bool); m[pt[:, 0], pt[:, 1]] = True
+                ring = (np.asarray(Image.fromarray((m * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(3))) > 0) & ~m
+                if (reg[..., 3][ring] > 200).all():
+                    reg[..., :3][m] = np.median(reg[..., :3][ring], axis=0)
+                    reg[..., 3][m] = 255
 
 
 def main():

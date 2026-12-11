@@ -88,7 +88,15 @@ def smooth(x, a, b):
 
 
 def grow(mask, px):
-    return np.asarray(Image.fromarray((mask * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(2 * px + 1))) > 0
+    """Square dilation by px: a box sum from cumulative sums (a PIL MaxFilter of 2*px+1 took minutes at 4K)."""
+    if px <= 0:
+        return mask.astype(bool)
+    m = mask.astype(np.int32)
+    c = np.pad(m, ((px + 1, px), (px + 1, px))).cumsum(0).cumsum(1)
+    H, W = m.shape
+    k = 2 * px + 1
+    box = c[k:k + H, k:k + W] - c[:H, k:k + W] - c[k:k + H, :W] + c[:H, :W]
+    return box > 0
 
 
 def weights(rgba, head):
@@ -111,14 +119,18 @@ def weights(rgba, head):
         for p in comps:
             if len(p) > 6000 * scale:  # hair masses; brows, irises and lash lines are far smaller
                 big[p[:, 0], p[:, 1]] = True
-        # brows follow the hair colour too (a brow that touches the hair would otherwise change alone):
-        # mid-size dark shapes that do not touch the eye whites and sit above the eyes; the mouth sits below
+        # brows keep their drawn dark colour whatever the hair colour (owner 2026-12-11); see brow_overlay
         white = grow((s < 0.2) & (v > 0.85) & (a > 0), 3)
         eyes = [p for p in comps if 1000 * scale < len(p) <= 6000 * scale and white[p[:, 0], p[:, 1]].mean() > 0.05]
         if eyes:
             eye_y = min(p[:, 0].mean() for p in eyes)
+            # nape hair under the ear (owner 2026-12-11: stayed dark on light colours): dark shapes below the
+            # eyes that touch the head's outline. Mouth, irises and lash lines sit inside the face.
+            edge = grow(a == 0, 3)
             for p in comps:
-                if 1000 * scale < len(p) <= 8000 * scale and white[p[:, 0], p[:, 1]].mean() < 0.02 and p[:, 0].mean() < eye_y:
+                # hair-dark and dull (nape s ~0.5, v ~0.23); the saturated jaw shadow also touches the outline
+                if (len(p) > 300 * scale and p[:, 0].mean() > eye_y and edge[p[:, 0], p[:, 1]].any()
+                        and s[p[:, 0], p[:, 1]].mean() < 0.62 and v[p[:, 0], p[:, 1]].mean() < 0.32):
                     big[p[:, 0], p[:, 1]] = True
         region = grow(big, 4)
         w_hair = region * warm * (1 - w_skin) * smooth(1 - v, 0.15, 0.4) * (s > 0.2) * (1 - smooth(s, 0.74, 0.8) * smooth(v, 0.46, 0.5))
@@ -153,7 +165,9 @@ def skin_map(rgb, src, dst):
     sh, ss, sv = (x.item() for x in hsv(src[None, None, :]))
     dh, ds, dv = (x.item() for x in hsv(dst[None, None, :]))
     # saturation moves by twice the source's shift (not a ratio): pale tones keep warm, not grey, shadows
-    rel = hsv_to_rgb(dh + (h - sh), np.clip(ds + 2 * (s - ss), 0, 1), np.clip(dv * v / max(sv, 1e-3), 0, 1))
+    # below the source saturation (stubble, soft edges) it scales instead: a shift greyed them on pale skins
+    sat = np.where(s >= ss, ds + 2 * (s - ss), ds * s / max(ss, 1e-3))
+    rel = hsv_to_rgb(dh + (h - sh), np.clip(sat, 0, 1), np.clip(dv * v / max(sv, 1e-3), 0, 1))
     L = (rgb @ LUM) / (src @ LUM)
     lum = dst * np.minimum(L, 1)[..., None]
     t = np.clip((1 - (dst @ LUM) / (src @ LUM)) * 1.6, 0, 1)
@@ -177,7 +191,7 @@ def recolor(rgba, skin, hair, stats):
     act = ((w_skin > 0) if skin is not None else False) | ((w_hair > 0) if hair is not None else False) | (m > 0)
     out = rgba.copy()
     if not np.any(act):
-        return out
+        return paint_brows(out, stats, skin)
     rgb = rgba[..., :3][act].astype(float)
     ws, wh, mm = w_skin[act][:, None], w_hair[act][:, None], m[act][:, None]
     o = rgb.copy()
@@ -192,14 +206,169 @@ def recolor(rgba, skin, hair, stats):
         fade = h_part + a[act][:, None] * (s_part - h_part)
         o = o * (1 - mm) + fade * mm
     out[..., :3][act] = o.round().clip(0, 255).astype(np.uint8)
+    return paint_brows(out, stats, skin)
+
+
+def paint_brows(out, stats, skin=None):
+    """Brows on top, but under the fringe: only where the head pixel is not hair (forced brows: always).
+    Always clearly darker than the chosen skin, or they vanish on ebony and deep."""
+    if not stats.get("brows"):
+        return out
+    al, col, force = stats["brows"]
+    sk = np.array(skin if skin is not None else stats["skin_src"], float)
+    col = np.minimum(col, sk * 0.45)
+    al = np.maximum(al * (1 - np.clip(stats["w"][1] * 2, 0, 1)), force) * (out[..., 3] > 0)
+    o = out[..., :3].astype(float)
+    out = out.copy()
+    out[..., :3] = (o * (1 - al[..., None]) + col * al[..., None]).round().clip(0, 255).astype(np.uint8)
     return out
 
 
-def analyse(rgba, head):
+def find_brows(rgba):
+    """Brows and eyes of a head layer (4K): the right brow is a free dark shape above the eyes; the female left
+    brow is drawn tucked under the fringe in every hairstyle (owner: "one eyebrow got cut off")."""
+    # the face area only (4K rows 250..900, cols 400..1300): labelling the whole canvas took minutes a head
+    k = rgba.shape[0] / 4096
+    FY, FX = int(250 * k), int(400 * k)
+    face = rgba[FY:int(900 * k), FX:int(1300 * k)]
+    rgb, a = face[..., :3].astype(float), face[..., 3]
+    h, s, v = hsv(rgb)
+    warm = ((h < 45) | (h > 340)) & (a > 0)
+    dark = warm & (v < 0.6) & (s > 0.3) & ~((s > 0.72) & (v > 0.48))
+    _, comps = cp.components(dark)
+    sc = (rgba.shape[0] / 4096) ** 2
+    white = grow((s < 0.2) & (v > 0.85) & (a > 0), 3)
+    eyes = [p for p in comps if 1000 * sc < len(p) <= 6000 * sc and white[p[:, 0], p[:, 1]].mean() > 0.05]
+    if len(eyes) < 2:
+        return None
+    # the irises: the two biggest eye shapes (lash lines are smaller), left to right
+    eyes = sorted(sorted(eyes, key=len)[-2:], key=lambda p: p[:, 1].mean())
+    ey = min(p[:, 0].mean() for p in eyes)
+    brows = [p for p in comps if 1000 * sc < len(p) <= 8000 * sc and white[p[:, 0], p[:, 1]].mean() < 0.02
+             and p[:, 0].mean() < ey]
+    # a brow joined to the hair by a thin link (the male right brow at the temple): cut the link by erosion
+    # in a box above that eye, keep the brow-sized piece, grow it back inside the dark shape
+    joined = []
+    for e in eyes:
+        if any(abs(p[:, 1].mean() - e[:, 1].mean()) < 120 * (rgba.shape[0] / 4096) for p in brows):
+            continue
+        ly, lx = e[:, 0].mean(), e[:, 1].mean()
+        y0, y1, x0, x1 = int(ly - 190), int(ly - 40), int(lx - 110), int(lx + 110)
+        box = dark[y0:y1, x0:x1]
+        er = np.asarray(Image.fromarray((box * 255).astype(np.uint8)).filter(ImageFilter.MinFilter(9))) > 0
+        _, cc = cp.components(er)
+        cand = [p for p in cc if 300 * sc < len(p) < 5000 * sc and p[:, 0].min() > 0 and p[:, 1].min() > 0
+                and p[:, 1].max() < box.shape[1] - 1]
+        if cand:
+            p = max(cand, key=len)
+            m = np.zeros(box.shape, bool); m[p[:, 0], p[:, 1]] = True
+            m = (np.asarray(Image.fromarray((m * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(11))) > 0) & box
+            ys, xs = np.nonzero(m)
+            joined.append(np.stack([ys + y0, xs + x0], axis=1))
+    off = np.array([FY, FX])
+    return [e + off for e in eyes], [p + off for p in brows], [j + off for j in joined]
+
+
+_REF = {}
+
+
+def _ref_brow(base, side="right"):
+    """A complete brow of the reference head (hair_01), relative to that side's iris, and its colour.
+    Male uses both sides (free + split); female only the free right one."""
+    key = (base, side)
+    if key not in _REF:
+        f = next((ART / "hd" / "creator" / base).glob("hair_01_*.png"))
+        ra = np.asarray(Image.open(f).convert("RGBA"))
+        found = find_brows(ra)
+        _REF[key] = None
+        if found:
+            eyes, brows, joined = found
+            mid = np.mean([e[:, 1].mean() for e in eyes])
+            pick = [p for p in brows + joined if (p[:, 1].mean() > mid) == (side == "right")]
+            if pick:
+                eye = eyes[-1] if side == "right" else eyes[0]
+                c = np.array([eye[:, 0].mean(), eye[:, 1].mean()])
+                col = np.median(ra[pick[0][:, 0], pick[0][:, 1], :3].astype(float), axis=0)
+                _REF[key] = (0.0, 0.0, np.round(pick[0] - c).astype(int), col)
+    return _REF[key]
+
+
+def brow_overlay(rgba, base):
+    """(alpha, rgb) to paint over the recoloured head: the drawn brows in their own dark colour, so they never
+    follow the hair; on the female heads the left brow is the right one mirrored about the eyes."""
+    found = find_brows(rgba)
+    if not found:
+        return None
+    eyes, brows, joined = found
+    ref_force = False
+    if base == "male":
+        # a side with no brow found (long wavy surfer: both join the hair) takes the reference brow
+        mid = np.mean([e[:, 1].mean() for e in eyes])
+        for side, eye in (("left", eyes[0]), ("right", eyes[-1])):
+            if not any((p[:, 1].mean() > mid) == (side == "right") for p in brows + joined):
+                ref = _ref_brow(base, side)
+                if ref is not None:
+                    pts = ref[2] + np.round([eye[:, 0].mean(), eye[:, 1].mean()]).astype(int)
+                    joined = joined + [pts]
+    if base == "female":
+        joined = []  # the female left brow is tucked under the fringe: mirrored below instead
+        right = [p for p in brows if p[:, 1].mean() > np.mean([e[:, 1].mean() for e in eyes])]
+        if not right:
+            # this style's right brow joins the hair (curtain bang): the brow of the reference style, placed by
+            # the iris (all heads are registered by the eyes), painted dark even over the joined hair
+            ref = _ref_brow(base)
+            if ref is not None:
+                dy, dx, rp_, ref_col = ref
+                ri = eyes[-1]
+                brows = brows + [rp_ + np.round([ri[:, 0].mean() + dy, ri[:, 1].mean() + dx]).astype(int)]
+                ref_force = True
+    H, W = rgba.shape[:2]
+    alpha = np.zeros((H, W)); col = np.zeros((H, W, 3))
+    force = np.zeros((H, W))  # joined brows are painted even where they counted as hair
+    rgb = rgba[..., :3].astype(float)
+    for p in brows + joined:
+        is_joined = any(p is j for j in joined) or (ref_force and p is brows[-1])
+        m = np.zeros((H, W), bool); m[p[:, 0], p[:, 1]] = True
+        y0, y1, x0, x1 = p[:, 0].min() - 8, p[:, 0].max() + 9, p[:, 1].min() - 8, p[:, 1].max() + 9
+        sub = Image.fromarray((m[y0:y1, x0:x1] * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(3)).filter(ImageFilter.GaussianBlur(1.2))
+        al = np.asarray(sub) / 255.0
+        if ref_force and p is brows[-1]:
+            bc = ref_col
+            patch = np.broadcast_to(bc, (y1 - y0, x1 - x0, 3)).copy()
+        else:
+            bc = np.median(rgb[p[:, 0], p[:, 1]], axis=0)
+            patch = np.where(m[y0:y1, x0:x1, None], rgb[y0:y1, x0:x1], bc)
+        alpha[y0:y1, x0:x1] = np.maximum(alpha[y0:y1, x0:x1], al)
+        col[y0:y1, x0:x1] = np.where((al > 0)[..., None], patch, col[y0:y1, x0:x1])
+        if is_joined:
+            force[y0:y1, x0:x1] = np.maximum(force[y0:y1, x0:x1], al)
+            if not ref_force:
+                continue  # a male joined brow: its pair is drawn free
+        if base == "female" and p[:, 1].mean() > np.mean([e[:, 1].mean() for e in eyes]):
+            # mirror about the midpoint of the eyes, same height above its eye
+            (le, re_) = eyes[0], eyes[-1]
+            dx = p[:, 1].mean() - re_[:, 1].mean()
+            cx = le[:, 1].mean() - dx
+            dy = (le[:, 0].mean() - re_[:, 0].mean())
+            # the far brow: 0.88 size; drawn over the fringe (owner: "missing an eyebrow"), as cartoons do
+            fal = np.asarray(Image.fromarray((al[:, ::-1] * 255).astype(np.uint8)).resize(
+                (round(al.shape[1] * 0.88), round(al.shape[0] * 0.88)), Image.LANCZOS)) / 255.0
+            fpa = np.broadcast_to(bc, fal.shape + (3,))
+            nx0 = int(round(cx - fal.shape[1] / 2)); ny0 = int(round(y0 + dy + (al.shape[0] - fal.shape[0]) / 2))
+            ys, xs = slice(ny0, ny0 + fal.shape[0]), slice(nx0, nx0 + fal.shape[1])
+            alpha[ys, xs] = np.maximum(alpha[ys, xs], fal)
+            col[ys, xs] = np.where((fal > 0)[..., None], fpa, col[ys, xs])
+            force[ys, xs] = np.maximum(force[ys, xs], fal)
+    return alpha, col, force
+
+
+def analyse(rgba, head, base=""):
     w = weights(rgba, head)
     rgb = rgba[..., :3].astype(float)
     core = w[0] > 0.95
     st = {"w": w, "skin_src": np.median(rgb[core], axis=0) if core.any() else np.array([248, 152, 72.0])}
+    if head:
+        st["brows"] = brow_overlay(rgba, base)
     if head and (w[1] > 0.95).any():
         lum = rgb[w[1] > 0.95] @ np.array([0.3, 0.59, 0.11])
         lo, mid, hi = np.percentile(lum, [5, 50, 95])
@@ -216,12 +385,24 @@ def analyse(rgba, head):
         for p in comps:
             if len(p) > 1200 * scale:
                 fade[p[:, 0], p[:, 1]] = True
+        m = np.zeros(proj.shape)
         if fade.any():
             region = grow(fade, int(40 * rgba.shape[0] / 4096)) & (rgba[..., 3] > 0)
             soft = np.asarray(Image.fromarray((region * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(3))) / 255.0
             # the whole fade gradient, from plain hair (keeps its texture) to plain skin (keeps its shading);
             # the greyish skin end must not go through the light-skin map, which lifts its blue to lilac
-            st["fade"] = (soft * smooth(proj, 0.06, 0.22) * (1 - smooth(proj, 0.9, 1.0)), np.clip(proj, 0, 1), H)
+            m = soft * smooth(proj, 0.06, 0.22) * (1 - smooth(proj, 0.9, 1.0))
+        # QC cdb258c + owner: the light end of a fade (stubble over skin, s ~0.6) was taken as skin and pale
+        # skins strip its saturation to grey; and hair/skin edges (brows, hairline) went dark as half hair, half
+        # skin. Both are rebuilt as the hair/skin mix: desaturated skin-side pixels near the hair, and the rim.
+        h_, s_, v_ = hsv(rgb)
+        near_hair = grow(w[1] > 0.95, int(160 * rgba.shape[0] / 4096))
+        stubble = near_hair & (w[0] > 0) & (s_ < 0.66) & (v_ < 0.9) & (proj > 0.15) & (proj < 0.95)
+        stubble = np.asarray(Image.fromarray((stubble * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(2))) / 255.0
+        rim = grow(w[1] > 0.95, 5) & ~(w[1] > 0.95) & (w[0] < 0.98) & (rgba[..., 3] > 0) & (proj > 0) & (proj < 1)
+        m = np.maximum(m, np.maximum(stubble * smooth(proj, 0.1, 0.2), rim.astype(float)))
+        if m.any():
+            st["fade"] = (m, np.clip(proj, 0, 1), H)
     else:
         st["w"] = (w[0], np.zeros_like(w[1]))
     return st
@@ -231,7 +412,10 @@ def analyse(rgba, head):
 # different widths and no overlap, so a square notch showed (worst on dark skin). Each build gets a neck
 # bridge tapering from the head's neck width (at TOP) to its own neck (at BOT), and the head's neck skin
 # fades out over FADE so the bridge shows through. Rows are 4K-master rows. Hair over the neck is kept.
-NECK = {"female": {"top": 930, "fade": (935, 972), "bot": 1000},
+# Female (QC cdb258c): the hair-sheet neck sits ~40 px right of the builds' necks, so a taper to the build's
+# neck stepped on both sides. The female bridge runs straight from the head's neck to the widest row of the
+# build's own shoulder flare ("flare"), meeting the drawn outline there.
+NECK = {"female": {"top": 930, "fade": (935, 972), "bot": 1000, "flare": (990, 1045)},
         "male": {"top": 820, "fade": (828, 868), "bot": 900}}
 
 
@@ -263,23 +447,41 @@ def neck_fix_head(rgba, base):
     return out
 
 
+def flare_row(rgba, lo, hi):
+    """The widest skin row of the build's neck-to-shoulder flare: (row, (left, right))."""
+    best = None
+    for y in range(lo, hi):
+        e = skin_cols(rgba, y)
+        if e and (best is None or e[1] - e[0] > best[1][1] - best[1][0]):
+            best = (y, e)
+    return best
+
+
 def neck_fix_build(rgba, base, head_edges):
     """Neck bridge in flat neck colour: from the head's neck span at TOP to the build's own span at BOT,
-    painted over the build's leftover chin scoop and its old chin-shadow strokes (shirt pixels are kept)."""
+    painted over the build's leftover chin scoop and its old chin-shadow strokes (shirt pixels are kept).
+    Male: smoothstep taper to the build's neck at BOT. Female: straight lines to the widest flare row."""
     n = NECK[base]
     out = rgba.astype(float).copy()
-    bl, br = skin_cols(rgba, n["bot"]) or head_edges
+    if "flare" in n:
+        bot, (bl, br) = flare_row(rgba, *n["flare"])
+        xf, straight = 8, True
+    else:
+        bot = n["bot"]
+        bl, br = skin_cols(rgba, bot) or head_edges
+        xf, straight = 25, False
     h, s, v = hsv(rgba[..., :3].astype(float))
     skin = (rgba[..., 3] > 200) & (s > 0.4) & (v > 0.6) & (h > 13) & (h < 40)
-    lit = skin[n["bot"]:n["bot"] + 40]
-    col = np.median(rgba[n["bot"]:n["bot"] + 40][lit][:, :3].astype(float), axis=0)
+    lit = skin[bot:bot + 40]
+    col = np.median(rgba[bot:bot + 40][lit][:, :3].astype(float), axis=0)
     shirt = (rgba[..., 3] > 128) & ~skin & (v > 0.85) & (s < 0.25)
     X = np.arange(rgba.shape[1])
     orig = rgba.astype(float)
-    for y in range(n["top"], n["bot"] + 25):
-        t = min((y - n["top"]) / (n["bot"] - n["top"]), 1)
-        t = t * t * (3 - 2 * t)
-        e = skin_cols(rgba, y) if y > n["bot"] else None
+    for y in range(n["top"], bot + xf):
+        t = min((y - n["top"]) / (bot - n["top"]), 1)
+        if not straight:
+            t = t * t * (3 - 2 * t)
+        e = skin_cols(rgba, y) if (y > bot and not straight) else None
         L = head_edges[0] + (bl - head_edges[0]) * t if not e else e[0]
         R = head_edges[1] + (br - head_edges[1]) * t if not e else e[1]
         cover = np.clip(np.minimum(X - L + 0.5, R - X + 0.5), 0, 1)
@@ -290,10 +492,17 @@ def neck_fix_build(rgba, base, head_edges):
         band = (X > 600) & (X < 1150) & ~shirt[y]
         out[y, :, 3] = np.where(band, cover * 255, np.maximum(a, cover) * 255)
         # cross-fade into the build's own neck over the last rows, so no line or step shows at the join
-        k = np.clip((y - (n["bot"] - 25)) / 50, 0, 1)
+        k = np.clip((y - (bot - xf)) / (2 * xf), 0, 1)
         k = k * k * (3 - 2 * k)
         out[y] = out[y] * (1 - k) + orig[y] * k
-    # the last rows blend into the build's own neck below
+    # pale specks left at the shoulder joins (QC cdb258c): small pale bits cut off from the tee
+    y0, y1 = n["top"], bot + xf + 30
+    reg = out[y0:y1, 600:1150]
+    pale = (reg[..., :3].min(axis=2) > 170) & (reg[..., 3] > 20)
+    _, parts = cp.components(pale)
+    for p in parts:
+        if len(p) < 400:
+            reg[p[:, 0], p[:, 1], 3] = 0
     return out.round().clip(0, 255).astype(np.uint8)
 
 
@@ -322,7 +531,7 @@ def _job(job):
             write(recolor(rgba, col, None, st), Path("tones") / sk / f.name, base)
     else:
         rgba = neck_fix_head(np.asarray(Image.open(f).convert("RGBA")), base)
-        st = analyse(rgba, head=True)
+        st = analyse(rgba, head=True, base=base)
         for sk, col in SKINS.items():
             for hc, ramp in HAIRS.items():
                 write(recolor(rgba, col, ramp, st), Path("tones") / sk / hc / f.name, base)
@@ -368,7 +577,7 @@ def check_board(out):
         for s in styles:
             f = next(src.glob(s + "_*.png"))
             rgba = np.asarray(Image.open(f).convert("RGBA"))
-            heads.append((rgba, analyse(rgba, head=True)))
+            heads.append((rgba, analyse(rgba, head=True, base=base)))
         for i, (sk, col) in enumerate(SKINS.items()):
             hc = list(HAIRS)[i]
             hrgba, hst = heads[i % len(heads)]
