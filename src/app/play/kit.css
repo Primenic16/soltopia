@@ -432,6 +432,10 @@ a.sx-hero:active { transform: translateY(var(--press)); box-shadow: var(--shadow
 .play[data-theme="minimal"] .choice.is-wrong { background: var(--c-coral-soft); border-color: var(--c-coral); box-shadow: 0 3px 0 var(--c-coral); }
 .play[data-theme="minimal"] .tile.pair-a { background: var(--c-accent-soft); border-color: var(--c-accent); box-shadow: 0 3px 0 var(--c-accent); }
 .play[data-theme="minimal"] .tile.pair-b { background: var(--c-mint-soft); border-color: #0fbf76; box-shadow: 0 3px 0 #0fbf76; }
+/* owner, 2026-12-11: "the last pair needs a color too, maybe blue" */
+.play[data-theme="minimal"] .tile.pair-c { background: #dff3fd; border-color: #19b3f0; box-shadow: 0 3px 0 #19b3f0; }
+.play[data-theme="minimal"] .tile.pair-d { background: #fff4c7; border-color: #f0b400; box-shadow: 0 3px 0 #f0b400; }
+.play[data-theme="minimal"] .tile.pair-e { background: #ffe6f1; border-color: #ff5fa2; box-shadow: 0 3px 0 #ff5fa2; }
 
 /* buttons: tactile edge in their own darker colour, no ink */
 .play[data-theme="minimal"] .ui-btn { border: 0; box-shadow: 0 4px 0 var(--side); font-family: var(--f-body); font-weight: 900; letter-spacing: 0; }
@@ -1045,3 +1049,36 @@ html:has(.play), body:has(.play) { background: #f6f3fc; }
 @keyframes cap-ride { 0% { offset-distance: 2%; } 100% { offset-distance: 98%; } }
 @keyframes cap-confetti { from { transform: translateY(-14px) rotate(0); opacity: 0; } 20% { opacity: 1; } to { transform: translateY(26px) rotate(160deg); opacity: 0; } }
 @keyframes cap-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+/* ===== Start screen (owner, 2026-12-11): the logo animated over the locked waves ===== */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.play--welcome::before { display: none; }
+.welcome2 { position: relative; display: grid; grid-template-rows: auto auto 1fr auto; justify-items: center; gap: 10px; min-height: 100dvh; margin: -16px; padding: max(28px, env(safe-area-inset-top)) 18px max(18px, env(safe-area-inset-bottom)); overflow: hidden; background: var(--c-bg-app); text-align: center; }
+.welcome2 > :not(.welcome2__waves) { position: relative; z-index: 1; }
+.welcome2__waves { position: absolute; left: 0; width: 100%; height: auto; pointer-events: none; z-index: 0; }
+.welcome2__waves--top { top: 0; }
+.welcome2__waves--bottom { bottom: 0; }
+.welcome2__title { margin: 18px 0 0; width: min(92%, 460px); }
+.welcome2__logo, .welcome2__float { display: block; position: relative; }
+.welcome2__float img { display: block; width: 100%; height: auto; filter: drop-shadow(0 14px 18px rgba(90, 40, 160, 0.25)); }
+.welcome2__shine {
+  position: absolute; inset: 0; pointer-events: none;
+  -webkit-mask: url("/brand/logo.webp") center / 100% 100% no-repeat; mask: url("/brand/logo.webp") center / 100% 100% no-repeat;
+  background: linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, 0.75) 48%, rgba(255, 255, 255, 0) 58%) no-repeat;
+  background-size: 260% 100%; background-position: 140% 0; animation: welcome-shine 4.2s ease-in-out 2s infinite; mix-blend-mode: soft-light;
+}
+@keyframes welcome-shine { 0% { background-position: 140% 0; } 45%, 100% { background-position: -40% 0; } }
+.welcome2__drop { position: absolute; width: 22px; height: 26px; margin: -13px 0 0 -11px; }
+.welcome2__drop svg { width: 100%; height: 100%; display: block; }
+.welcome2__tag { margin: 0; max-width: 22em; padding: 10px 16px; border-radius: 18px; background: rgba(255, 255, 255, 0.82); font-weight: 800; color: var(--c-ink-soft, #5d5478); line-height: 1.35; box-shadow: 0 6px 18px rgba(60, 30, 110, 0.08); }
+.welcome2__sollie { align-self: end; display: grid; justify-items: center; }
+.welcome2__sollie img { display: block; height: min(38vh, 340px); width: auto; filter: drop-shadow(0 12px 14px rgba(22, 33, 62, 0.2)); }
+.welcome2__go { width: 100%; max-width: 520px; display: grid; gap: 8px; }
+.welcome2__go .onboard__note { text-align: center; color: var(--c-ink); font-weight: 700; }
+@media (min-aspect-ratio: 1/1) {
+  .welcome2__waves--top { height: 20vh; object-fit: cover; object-position: bottom; }
+  .welcome2__waves--bottom { height: 34vh; object-fit: cover; object-position: 50% 70%; }
+  .welcome2__title { width: min(42vw, 560px); margin-top: 4vh; }
+  .welcome2__sollie img { height: 30vh; }
+}
+@media (prefers-reduced-motion: reduce) { .welcome2__shine { animation: none; display: none; } }

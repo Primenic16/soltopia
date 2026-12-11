@@ -11,6 +11,7 @@ import { asset } from "@/content/assets";
 import { ArtSlot, StatPill, TactileButton, Logo } from "@/components/ui";
 import { MyAvatar } from "@/components/Avatar";
 import { installSounds } from "@/lib/sound";
+import { Welcome } from "./Welcome";
 import { Highlight, Icon, PillNav, RoundBack, SwipeButton, type NavTab } from "@/components/ui/kit";
 
 export type Tab = "home" | "adventure" | "rival" | "sollie";
@@ -168,22 +169,8 @@ function Onboarding() {
 
   if (welcome)
     return (
-      <div className="play play--twilight" data-theme={theme}>
-        <section className="welcome" aria-label="Welcome">
-          <div className="welcome__card">
-            <h1>
-              Welcome to <Highlight>Soltopia</Highlight>
-            </h1>
-            <p>Learn crypto on an island where everyone pays in it. Sollie will guide you, and roast you.</p>
-          </div>
-          <img className="welcome__sollie" src={asset("sollie.idle").file} alt="Sollie the dodo, waving" />
-          <div className="welcome__go">
-            <SwipeButton icon={<img src={asset("sollie.idle").file} alt="" />} onClick={() => setWelcome(false)}>
-              Get started
-            </SwipeButton>
-            <p className="onboard__note">{ONBOARDING_COPY.done}</p>
-          </div>
-        </section>
+      <div className="play play--twilight play--welcome" data-theme={theme}>
+        <Welcome onStart={() => setWelcome(false)} />
       </div>
     );
   return (
