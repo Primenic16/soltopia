@@ -9,7 +9,7 @@
       "id": "c1",
       "phase": "learn",
       "title": "What is volatility?",
-      "body": "Volatility is how much and how fast a price swings. A volatile coin (one with high volatility) moves a lot each day; a calm coin moves a little. Think of the sea: on calm days the swell is gentle, on stormy days the waves are tall. Bernie checks the waves before swimming; you can check volatility before reading a coin.",
+      "body": "Yesterday Sollie weighed busy days against quiet ones; today a storm keeps Ali's boat in the harbour. Volatility is how much and how fast a price swings. A volatile coin (one with high volatility) moves a lot each day; a calm coin moves a little. On calm days the swell is gentle, on stormy days the waves are tall. Ali checks the waves before sailing; you can check volatility before reading a coin.",
       "why": "it tells you how wild the ride on a coin can be.",
       "art": "mf.m5.card1",
       "demo": {
@@ -59,7 +59,7 @@
       "id": "c2",
       "phase": "learn",
       "title": "How to measure a daily swing",
-      "body": "One way to measure a day's swing:\n- Take the day's high minus its low.\n- Divide by the day's open.\n- Multiply by 100.\nOpen 100, high 110, low 90 (example): (110 − 90) ÷ 100 × 100 = 20%. That's the daily swing as a percent, so you can compare coins with very different prices.",
+      "body": "Sollie asks how to put a number on a swing. One way to measure a day's swing:\n- Take the day's high minus its low.\n- Divide by the day's open.\n- Multiply by 100.\nOpen 100, high 110, low 90 (example): (110 − 90) ÷ 100 × 100 = 20%. That's the daily swing as a percent, so you can compare coins with very different prices.",
       "why": "a percent lets you compare a $1 coin with a $1,000 coin.",
       "art": "mf.m5.card2"
     },
@@ -68,7 +68,7 @@
       "id": "c3",
       "phase": "learn",
       "title": "Which coins are most volatile?",
-      "body": "Small coins that trade little usually swing more than big, busy ones like Bitcoin. Stablecoins aim to stay at $1, so they barely swing at all. Think of boats: a small dinghy rocks in a wave that a big ferry hardly notices. From calmest to jumpiest, usually:\n- A stablecoin\n- Bitcoin\n- A small coin",
+      "body": "Ali points at the boats in the harbour. Small coins that trade little usually swing more than big, busy ones like Bitcoin. Stablecoins aim to stay at $1, so they barely swing at all. A small dinghy rocks in a wave that a big ferry hardly notices. From calmest to jumpiest, usually:\n- A stablecoin\n- Bitcoin\n- A small coin",
       "why": "the type of coin hints at how jumpy it tends to be.",
       "art": "mf.m5.card3"
     },
@@ -77,7 +77,7 @@
       "id": "c4",
       "phase": "learn",
       "title": "Is high volatility good or bad?",
-      "body": "High volatility means bigger rises and bigger drops, in both directions. It measures risk, not profit. A coin that swung 10% up yesterday can swing 10% down today. Calm stretches can also be broken by one wild day. Volatility describes past swings; it doesn't predict the next move.",
+      "body": "Sollie wonders if the wildest coins are the best ones. High volatility means bigger rises and bigger drops, in both directions. It measures risk, not profit. A coin that swung 10% up yesterday can swing 10% down today. Calm stretches can also be broken by one wild day. Volatility describes past swings; it doesn't predict the next move.",
       "why": "big swings can hurt as fast as they help.",
       "art": "mf.m5.card4"
     },
@@ -86,7 +86,7 @@
       "id": "c5",
       "phase": "learn",
       "title": "How to find a typical day: the average",
-      "body": "One day can be unusual, so take an average:\n- Add up several daily swings.\n- Divide by how many days there are.\nSwings of 2%, 4% and 3% over three days (examples) add up to 9%, and 9 ÷ 3 = 3%: a typical day. The real-data challenge does the same over 14 days.",
+      "body": "Ali never judges the sea by one day, and neither should you. One day can be unusual, so take an average:\n- Add up several daily swings.\n- Divide by how many days there are.\nSwings of 2%, 4% and 3% over three days (examples) add up to 9%, and 9 ÷ 3 = 3%: a typical day. The real-data challenge does the same over 14 days.",
       "why": "an average shows what a normal day looks like for that coin.",
       "art": "mf.m5.card5"
     },
@@ -95,7 +95,7 @@
       "id": "c6",
       "phase": "learn",
       "title": "How to read a swing chart",
-      "body": "In the live challenge, each bar is one day's swing in %.\n- Typical day: look at where most bars sit, and don't let one giant bar fool you.\n- Wildest day: the tallest bar.\nExample: most bars near 3% and one at 11% (examples): a typical day is about 3%, the wildest 11%.",
+      "body": "Ali hands Sollie a swing chart. In the live challenge, each bar is one day's swing in %.\n- Typical day: look at where most bars sit, and don't let one giant bar fool you.\n- Wildest day: the tallest bar.\nExample: most bars near 3% and one at 11% (examples): a typical day is about 3%, the wildest 11%.",
       "why": "this is exactly how you'll read SOL's real swings.",
       "art": "mf.m5.card6"
     },
@@ -220,7 +220,7 @@
       "kind": "choice",
       "id": "q5",
       "phase": "practise",
-      "prompt": "Ellie compares two coins over 14 days: Coin A's typical day swings 1%, Coin B's 9% (examples). What does that tell her?",
+      "prompt": "Sollie compares two coins over 14 days: Coin A's typical day swings 1%, Coin B's 9% (examples). What does that tell him?",
       "choices": [
         {
           "id": "b",
@@ -243,7 +243,7 @@
       "id": "recap",
       "phase": "conquer",
       "title": "Recap: what you now know",
-      "body": "- Volatility = how much and how fast price swings.\n- Daily swing = (high − low) ÷ open × 100; average several days for a typical day.\n- Small coins usually swing more, stablecoins barely move, and big swings cut both ways."
+      "body": "- Volatility = how much and how fast price swings.\n- Daily swing = (high − low) ÷ open × 100; average several days for a typical day.\n- Small coins usually swing more, stablecoins barely move, and big swings cut both ways.\nNext: Ali shows Sollie the same coin up close and from far away."
     },
     {
       "kind": "live",
