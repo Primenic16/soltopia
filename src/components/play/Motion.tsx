@@ -7,8 +7,14 @@ import { AnimatePresence, motion, useReducedMotion, type TargetAndTransition, ty
 import { ArtSlot } from "@/components/ui";
 import type { Mood } from "@/content/mentors";
 
-/** Anyone who reacts on screen: a world mentor or Nathalie. `quips` are their short bubble lines. */
-export type Reactor = { name: string; moods: Record<Mood, string>; quips?: Partial<Record<Mood, string>> };
+/** Anyone who reacts on screen: a world mentor or the rival. `quips` are their short bubble lines.
+ * `live` (the rival) swaps picture and line as the run goes: warmer on a right-answer streak, cooler after misses. */
+export type Reactor = {
+  name: string;
+  moods: Record<Mood, string>;
+  quips?: Partial<Record<Mood, string>>;
+  live?: (s: { streak: number; misses: number }) => { name: string; moods: Record<Mood, string>; quips?: Partial<Record<Mood, string>> };
+};
 
 /** Placeholder bubble lines until ChatGPT writes each mentor's voice. Encouraging, never advice. */
 const DEFAULT_QUIPS: Record<Mood, string> = {

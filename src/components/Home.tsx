@@ -330,14 +330,7 @@ function MapIcon() {
 }
 
 function Logo({ small }: { small?: boolean }) {
-  return (
-    <div className={`logo ${small ? "logo--small" : ""}`}>
-      <img src={castImg("sollie")} alt="" />
-      <span>
-        Sol<em>topia</em>
-      </span>
-    </div>
-  );
+  return <img src="/brand/logo.webp" alt="Soltopia" width={1200} height={731} className={`logo-img ${small ? "logo-img--sm" : "logo-img--md"}`} />;
 }
 
 function NavItem({ icon, label, active, soon, onClick }: { icon: IconName; label: string; active?: boolean; soon?: boolean; onClick?: () => void }) {

@@ -8,12 +8,19 @@ import { DAILY_GOAL_XP, effectiveRoast, liveStreak, rivalTally } from "@/lib/pro
 import { progression, today } from "@/lib/progressionStore";
 import { isEarned, type WorldMastery } from "@/lib/achievements";
 import { ACHIEVEMENTS } from "@/content/achievements";
-import { DAILY_GOALS, GOAL_LINES, GOALS, LEVELS, ROAST } from "@/content/onboarding";
+import { DAILY_GOALS, GENDERS, GOAL_LINES, GOALS, LEVELS, ROAST } from "@/content/onboarding";
+import { rivalFor } from "@/content/rivalFlirt";
 import { sollieGreeting } from "@/content/sollie";
 import { ArtSlot, SoundToggle } from "@/components/ui";
 import { Hud, OptionList, PlayShell } from "./PlayShell";
 import { WalletPanel } from "./WalletPanel";
 import { SavePanel } from "./SavePanel";
+
+const RIVAL_PICK = [
+  { id: "auto", label: "Match my answer", sub: "Female: Dario. Male or other: Nathalie." },
+  { id: "nathalie", label: "Nathalie" },
+  { id: "dario", label: "Dario" },
+] as const;
 
 export function SollieScreen({ campaign }: { campaign: CampaignIndex }) {
   const mastery: WorldMastery = Object.fromEntries(campaign.worlds.map((w) => [w.id, w.mastery?.id ?? null]));
@@ -105,6 +112,17 @@ export function SollieScreen({ campaign }: { campaign: CampaignIndex }) {
                     onBlur={(e) => progression.setProfile({ name: e.target.value.trim() || null })}
                   />
                 </label>
+                <Pref title="You are">
+                  <OptionList items={GENDERS} value={p.profile.gender} onPick={(gender) => progression.setProfile({ gender })} />
+                </Pref>
+                <Pref title="Your rival">
+                  <OptionList
+                    items={RIVAL_PICK}
+                    value={p.profile.rival ?? "auto"}
+                    onPick={(v) => progression.setProfile({ rival: v === "auto" ? null : v })}
+                  />
+                  {p.profile.rival === null && <p className="onboard__note">Right now: {rivalFor(p.profile.gender) === "dario" ? "Dario" : "Nathalie"}.</p>}
+                </Pref>
                 <Pref title="Your goal">
                   <OptionList items={GOALS} value={p.profile.goal as (typeof GOALS)[number]["id"] | null} onPick={(goal) => progression.setProfile({ goal })} />
                 </Pref>

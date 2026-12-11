@@ -85,6 +85,13 @@ A **progression-based trading education adventure game** for young adults. It is
 - Profession: fisherman. Chapter 3: Market Fundamentals. **This replaces Ellie as that world's mentor (section 3c).** Ellie moved to World 1, Crypto Basics (project owner, 2026-12-09); her lines there are placeholders too.
 - Ali's app lines are placeholders until ChatGPT writes his voice.
 
+## 3j. Flat 2D cast, the in-game look (owner, 2026-12-10)
+
+- The owner moved the whole cast to **simple flat 2D vector, no outlines**, to match the Minimal UI and the flat props: "keep flat bernie for the game. lock in new characters folder", then "make everyone 2d like this".
+- **Flat Bernie is LOCKED** and is the reference for proportions, size, level of simplification and style for everyone. All nine flat characters live in `art/characters_2d/` (transparent PNGs, raw images in `raw/`, `lineup.jpg`, README with each fix).
+- The comic sheets below (3i) stay the **identity reference**: every outfit and accessory detail comes from them. The flat versions are what the game shows.
+- Still to do: flat mood faces (hello, think, cheer, wrong, proud) and face icons; until then `/play` mood art is the comic style.
+
 ## 3i. Art direction: human cast in Nathalie's style (locked by the project owner, 2026-12-09)
 
 - **Style benchmark: Nathalie** (`art/source/nathalie_sheet_master.webp`). Bold cartoon with attitude: thick clean outlines, flat bright colours, light cel shading, big expressive faces, young-adult proportions. First briefed as "anime"; the owner then chose to match Nathalie exactly. Every human character follows her style.

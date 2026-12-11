@@ -1,7 +1,7 @@
 // World stages (owner idea, 2026-12-10): the world's scene fills the screen, the mentor
 // stands in it and talks to you. Each world tunes how the mentor's art sits in its scene:
 // a bolder ink outline where the scene's lines are heavy, and a light tint for its light.
-// Talk lines are a WORKING COPY until ChatGPT writes each mentor's voice; no trading advice.
+// Talk lines are a WORKING COPY until ChatGPT writes each mentor's voice and the owner approves; no trading advice.
 import type { Mood } from "./mentors";
 
 export type Stage = {
@@ -36,29 +36,132 @@ export type Stage = {
 };
 
 export const STAGES: Record<string, Stage> = {
-  "market-fundamentals": {
-    scene: "mf.diorama",
-    focus: "52% 60%",
-    // He stands at the front edge of the boardwalk, nearest the camera: next to the
-    // foreground crates and the fish counter he reads about 86% of the frame tall.
-    height: 0.95,
-    heightPhone: 0.86,
-    floor: 0.015,
-    // Desktop: on the open boards just right of the corner plant and rope coil.
-    x: 0.17,
-    // Phone: the crop hides that corner, so he stands at the left edge.
+  // Flat 2D scenes (2026-12-10, docs/STYLE_BIBLE.md): no ink outline on the mentors (outline 0),
+  // the scene's light is a soft wash only. Spots are measured on each 1536x1024 scene.
+  "crypto-basics": {
+    scene: "flat.world.crypto-basics",
+    focus: "38% 60%",
+    // Open floorboards left of the mint press, between the sales table and the sofa.
+    height: 0.86,
+    heightPhone: 0.8,
+    floor: 0.06,
+    x: 0.24,
+    xPhone: 0.04,
+    // Sunset through the arched windows, behind and to the right of her.
+    light: "right",
+    outline: 0,
+    tint: "rgba(255, 190, 120, 0.12)",
+    wash: "linear-gradient(180deg, #f1e6ff 0%, #f7f0ff 45%, #fff7df 100%)",
+    talk: [
+      { mood: "hello", line: "Hey! Welcome to my loft. I paint, I sell, and every sale here is paid in crypto." },
+      { mood: "think", line: "First question: what even is money? Spoiler, it's an agreement. Paint is just paint until people agree it's worth something." },
+      { mood: "cheer", line: "Crypto is a new way to keep that agreement, with no bank in the middle." },
+      { mood: "proud", line: "Your missions start right here. Grab a brush, let's build your basics." },
+    ],
+  },
+  "wallets-safety": {
+    scene: "flat.world.wallets-safety",
+    focus: "40% 55%",
+    // Open sand left of the tower stairs, clear of the rocks in the corner.
+    height: 0.9,
+    heightPhone: 0.84,
+    floor: 0.06,
+    x: 0.12,
     xPhone: 0.02,
-    // Open harbour and sky on the left: light from the front-left.
+    // Midday sun from the open sea on the left.
     light: "left",
-    outline: 3,
-    tint: "rgba(255, 196, 140, 0.16)",
-    // Ali's colours: sea blue fading to warm straw.
+    outline: 0,
+    tint: "rgba(255, 230, 170, 0.1)",
+    wash: "linear-gradient(180deg, #dff6ff 0%, #effbff 45%, #fff3dc 100%)",
+    talk: [
+      { mood: "hello", line: "Bernie. Lifeguard. On this beach, I watch the water. In crypto, I watch your keys." },
+      { mood: "think", line: "Your wallet holds the keys to your coins. Lose them, and nobody can fish them back out." },
+      { mood: "wrong", line: "Anyone asking for your seed phrase is a shark. No exceptions. Not even me." },
+      { mood: "proud", line: "Stay between the flags and follow the missions. I've got your back." },
+    ],
+  },
+  "market-fundamentals": {
+    scene: "flat.world.market-fundamentals",
+    focus: "45% 60%",
+    // Open boardwalk planks in front of the pay pads, left of the fish stall.
+    height: 0.9,
+    heightPhone: 0.84,
+    floor: 0.05,
+    x: 0.26,
+    xPhone: 0.04,
+    // Morning light from the open harbour on the left.
+    light: "left",
+    outline: 0,
+    tint: "rgba(255, 200, 170, 0.1)",
     wash: "linear-gradient(180deg, #d6ecff 0%, #e9f4ff 40%, #fff4e0 100%)",
     talk: [
       { mood: "hello", line: "Welcome to my harbour! I sell my catch here every morning, and every stall takes crypto." },
       { mood: "think", line: "Watch the crowd. More buyers than fish? The price goes up. More fish than buyers? It drops." },
       { mood: "cheer", line: "Charts are just that story, drawn every day. Same market, more stalls." },
       { mood: "proud", line: "Your missions are down this boardwalk. Let's read the market together." },
+    ],
+  },
+  "reading-charts": {
+    scene: "flat.world.reading-charts",
+    focus: "42% 55%",
+    // Open deck between the coffee bar and the drafting table.
+    height: 0.86,
+    heightPhone: 0.8,
+    floor: 0.07,
+    x: 0.1,
+    xPhone: 0.02,
+    // Clear late-morning sky behind the skyline, sun from the left.
+    light: "left",
+    outline: 0,
+    tint: "rgba(200, 220, 255, 0.1)",
+    wash: "linear-gradient(180deg, #e2ecff 0%, #f1f5ff 45%, #fff8e6 100%)",
+    talk: [
+      { mood: "hello", line: "Oh! Hi! Mind the blueprints. And the coffee. And, um, the crane." },
+      { mood: "think", line: "See the skyline? Up, down, up again. A chart is a blueprint of what buyers and sellers already did." },
+      { mood: "cheer", line: "Every candle is a brick. Read enough of them and you see the whole building." },
+      { mood: "proud", line: "Your missions are on the plans. Let's read them, carefully. More carefully than I walk." },
+    ],
+  },
+  "risk-strategy": {
+    scene: "flat.world.risk-strategy",
+    focus: "45% 60%",
+    // Open chessboard floor, left of the hologram table.
+    height: 0.9,
+    heightPhone: 0.84,
+    floor: 0.05,
+    x: 0.2,
+    xPhone: 0.02,
+    // Low warm sun over the sea on the left.
+    light: "left",
+    outline: 0,
+    tint: "rgba(255, 196, 140, 0.12)",
+    wash: "linear-gradient(180deg, #efe8ff 0%, #f7f3ff 45%, #fff1dc 100%)",
+    talk: [
+      { mood: "hello", line: "Ah. A new player. Sit, if you can keep up." },
+      { mood: "think", line: "Amateurs chase every capture. Masters protect their pieces first." },
+      { mood: "wrong", line: "Never risk what you cannot afford to lose. On the board or off it." },
+      { mood: "proud", line: "Your missions are laid out like a game. Think three moves ahead." },
+    ],
+  },
+  "solana-onchain": {
+    scene: "flat.world.solana-onchain",
+    focus: "48% 60%",
+    // He crouches on the open street, in front of the block chain overhead.
+    height: 0.66,
+    heightPhone: 0.62,
+    floor: 0.06,
+    x: 0.36,
+    xPhone: 0.04,
+    // Neon from the big screens on the right.
+    light: "right",
+    outline: 0,
+    tint: "rgba(120, 90, 255, 0.12)",
+    wash: "linear-gradient(180deg, #e9e2ff 0%, #f1ecff 45%, #e3fff3 100%)",
+    talk: [
+      { mood: "hello", line: "You found my street. Took you long enough." },
+      { mood: "think", line: "Every block up there links to the one before. Break one, and everyone sees it." },
+      { mood: "cheer", line: "On Solana, staking, swaps and tokens all leave a public trail. You just have to know where to look." },
+      { mood: "proud", line: "Your missions are down the street. Stay sharp." },
     ],
   },
 };

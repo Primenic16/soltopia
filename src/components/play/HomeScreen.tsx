@@ -10,6 +10,7 @@ import { asset } from "@/content/assets";
 import { ActivityCard, Bar, BarChart, Card, Chip, FaceStack, GoButton, HeroCard, HighlightLast, Icon, Slider, StatTile } from "@/components/ui/kit";
 import { missionHref } from "./CampaignMap";
 import { PlayShell } from "./PlayShell";
+import { rivalFor, RIVALS } from "@/content/rivalFlirt";
 
 const DAY_LETTERS = ["M", "T", "W", "T", "F", "S", "S"];
 const fmtDay = (day: string) => new Date(`${day}T12:00:00`).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" });
@@ -169,12 +170,15 @@ function WorldTile({ w }: { w: WorldCard }) {
 function RivalCard({ p }: { p: ProgressionState }) {
   const r = p.rival[rivalDay()];
   const t = rivalTally(p);
-  const face = asset("rival.portrait").file;
-  const head = !r ? "Beat Nathalie today" : r.outcome === "win" ? `You beat her ${r.score}–${r.rivalScore}` : r.outcome === "loss" ? `She won ${r.rivalScore}–${r.score}` : `Draw, ${r.score}–${r.rivalScore}`;
+  const id = rivalFor(p.profile.gender, p.profile.rival);
+  const name = RIVALS[id].name;
+  const face = asset(`flat.${id}.face`).file;
+  const [him, He] = id === "dario" ? ["him", "He"] : ["her", "She"];
+  const head = !r ? `Beat ${name} today` : r.outcome === "win" ? `You beat ${him} ${r.score}–${r.rivalScore}` : r.outcome === "loss" ? `${He} won ${r.rivalScore}–${r.score}` : `Draw, ${r.score}–${r.rivalScore}`;
   return (
     <Card tone="dark" href="/play/rival" className="home__rival" label="Daily Rival">
       <div className="home__rival-row">
-        {face && <img className="sx-face sx-face--lg" src={face} alt="Nathalie, your rival" />}
+        {face && <img className="sx-face sx-face--lg" src={face} alt={`${name}, your rival`} />}
         <div className="home__rival-text">
           <p className="sx-eyebrow home__rival-eyebrow">Daily Rival</p>
           <h2 className="sx-title">{head}</h2>

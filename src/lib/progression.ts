@@ -39,6 +39,14 @@ export type Profile = {
   /** The UI look the player picked (owner, 2026-12-10: both kept as a setting). */
   onboarded: boolean;
   createdAt: string | null;
+  /** Asked before the game starts (owner, 2026-12-10): male, female or other. null = not asked yet.
+   * Decides the rival: female → Dario, male or other → Nathalie (see rivalFor in content/rivalFlirt.ts). */
+  gender: "male" | "female" | "other" | null;
+  /** Rival override from settings. null = follow gender. A rival only flirts with the gender the owner set
+   * for them; with the other rival the player still gets teasing and grudging respect, never flirting. */
+  rival: "nathalie" | "dario" | null;
+  /** When the end-of-game door opened and the secret tip card was revealed. null = not yet. */
+  secretTipAt: string | null;
 };
 
 /** One day's Daily Rival result. Only the first finished run of a day counts. */
@@ -108,7 +116,7 @@ export function emptyProgression(): ProgressionState {
     proofs: {},
     placement: {},
     missionDays: {},
-    profile: { name: null, goal: null, level: null, roast: "cheeky", adult: null, dailyGoal: "regular", onboarded: false, createdAt: null },
+    profile: { name: null, goal: null, level: null, roast: "cheeky", adult: null, dailyGoal: "regular", onboarded: false, createdAt: null, gender: null, rival: null, secretTipAt: null },
   };
 }
 

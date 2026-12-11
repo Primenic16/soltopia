@@ -27,7 +27,16 @@ export const ROAST: { id: RoastLevel; label: string; sample: string }[] = [
   { id: "savage", label: "Savage", sample: "One brain cell, and it's on vacation." },
 ];
 
+/** Asked before the game (owner, 2026-12-10). Female → Dario is your rival, male or other → Nathalie. */
+export const GENDERS = [
+  { id: "male", label: "Male" },
+  { id: "female", label: "Female" },
+  { id: "other", label: "Other" },
+] as const;
+
 export const ONBOARDING_COPY = {
+  askGender: "Are you male, female or other?",
+  genderWhy: "This picks your rival on the island. You can change it in settings.",
   intro: "I'm Sollie. Welcome to Soltopia.",
   askName: "What should I call you?",
   askGoal: (name: string | null) => `What do you want out of this${name ? `, ${name}` : ""}?`,

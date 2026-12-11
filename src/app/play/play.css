@@ -75,8 +75,8 @@
 
 /* ---------- territory (twilight) ---------- */
 .hud { display: flex; align-items: center; justify-content: space-between; gap: 12px; max-width: 720px; margin: 0 auto 16px; }
-
-
+.hud__logo.logo-img { width: 96px; }
+.hud__stats { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
 .territory { max-width: 720px; margin: 0 auto; display: grid; gap: 12px; }
 .territory__eyebrow { margin: 0; color: var(--brand-mint); font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.8rem; }
 .territory__title { font-size: clamp(1.8rem, 5vw, 2.6rem); }
@@ -356,10 +356,10 @@ a.ui-btn { text-decoration: none; text-align: center; }
 
 @media (max-width: 599px) {
   .play--nav .hud { flex-wrap: wrap; justify-content: center; row-gap: 10px; }
-  
-  
-  
-  
+  .play--nav .hud__logo { flex: 0 0 auto; margin: 0 auto; width: 110px; }
+  .hud__stats { gap: 6px; }
+  .ui-pill { padding: 4px 9px 4px 4px; gap: 4px; font-size: 0.88rem; }
+  .ui-pill__icon { width: 20px; }
   .ui-daily__ring { width: 22px; height: 22px; }
   .territory__title { font-size: 1.7rem; }
 }
@@ -663,28 +663,6 @@ button.bars__row:active { transform: translateY(2px); box-shadow: 0 1px 0 #e3d9f
 .play .card__title, .play .question__prompt { font-family: var(--font-body), system-ui, sans-serif; font-weight: 900; letter-spacing: 0; }
 .ui-btn { font-family: var(--font-display), system-ui, sans-serif; font-weight: 400; font-size: 1.1rem; letter-spacing: 0.04em; }
 
-/* ---------- the Soltopia wordmark ---------- */
-.logo-word { display: inline-block; line-height: 1; font-family: var(--font-display), system-ui, sans-serif; font-weight: 400; letter-spacing: 0.03em; white-space: nowrap; }
-.logo-word__text { position: relative; display: inline-block; padding: 0.06em 0.08em 0.14em; }
-/* back layer: thick ink outline plus a hard drop shadow, like the character art */
-.logo-word__text::before {
-  content: attr(data-text); position: absolute; inset: 0; padding: inherit; z-index: 0;
-  color: #1c1030; -webkit-text-stroke: 0.2em #1c1030; paint-order: stroke fill;
-  text-shadow: 0 0.12em 0 #1c1030;
-}
-/* front layer: the Solana gradient */
-.logo-word__text { z-index: 0; }
-.logo-word__text { background: none; }
-.logo-word__text > * { display: none; }
-.logo-word__text { color: transparent; }
-.logo-word__text::after {
-  content: attr(data-text); position: absolute; inset: 0; padding: inherit; z-index: 1;
-  background: linear-gradient(90deg, #b06bff 0%, #9945ff 30%, #4fb8ff 68%, #14f195 100%);
-  -webkit-background-clip: text; background-clip: text; color: transparent;
-}
-.logo-word--sm { font-size: 1.55rem; }
-.logo-word--md { font-size: 2.2rem; }
-.logo-word--lg { font-size: clamp(2.6rem, 12vw, 3.6rem); }
 
 .onboard__logo { display: block; text-align: center; margin: 0 auto 6px; }
 .gamenav__brand.logo-word { display: none; padding: 4px 8px 18px; color: inherit; }
@@ -893,4 +871,44 @@ button.bars__row:active { transform: translateY(2px); box-shadow: 0 1px 0 #e3d9f
 /* ---------- world backdrop: flat world colours, the world faint behind the path ----------
    Owner, 2026-12-10: paths stay flat (no painted path backgrounds); the world's scene
    shows through at low opacity so you still feel where you are. */
+.island--world .island__scene { inset: -12px; opacity: 0.16; filter: blur(1.5px) saturate(0.9); background-size: cover; background-position: 50% 40%; }
 
+/* Rivals in flat 2D (Nathalie / Dario, 2026-12-10): half-body art, no circle crop. */
+.play .rival__card .rival__portrait { border-radius: 0; background: none; }
+.rival__door { display: flex; align-items: center; gap: 10px; margin: 10px 0 0; padding: 8px 12px; border-radius: 14px; background: #f3ecff; font-weight: 700; color: var(--accent-text, #6b23c9); }
+.rival__door-art { width: 44px; flex: none; }
+
+/* The end-game door and the secret tip card. */
+.door-scene { display: grid; justify-items: center; gap: 18px; max-width: 560px; margin: 0 auto; padding: 24px 16px 40px; }
+.door-scene__rival { display: flex; align-items: center; gap: 12px; }
+.door-scene__rival > :first-child { width: 120px; flex: none; }
+.door-scene__door { position: relative; width: min(84vw, 420px); aspect-ratio: 852 / 900; }
+.door-scene__layer { position: absolute; inset: 0; }
+.secret-tip {
+  position: relative; z-index: 2; max-width: 340px; padding: 18px 20px; border-radius: 20px;
+  background: #fffdf6; border: 3px solid var(--ink-line, #2b1a3d); box-shadow: 0 6px 0 var(--ink-line, #2b1a3d), 0 0 40px rgba(20, 241, 149, 0.45);
+  text-align: center; color: var(--ink);
+}
+.door-scene .secret-tip { width: min(84vw, 340px); margin-top: -34%; }
+.secret-tip__eyebrow { margin: 0 0 4px; font-size: 0.8rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-text, #6b23c9); }
+.secret-tip h2 { margin: 0 0 6px; font-size: 1.2rem; }
+.secret-tip p { margin: 0; line-height: 1.4; }
+.secret-tip--kept { margin: 16px 0; text-align: left; box-shadow: 0 4px 0 var(--shadow-c, #cfe9dd); border-width: 2px; }
+
+/* ---------- worlds in flat 2D (2026-12-10, docs/STYLE_BIBLE.md) ----------
+   Flat scenes: no blur, no ink outline on the mentor, a soft haze only. Paths sit on the
+   world's flat colour wash with no scene behind them (owner, 2026-12-10). */
+.island--world .island__scene { display: none; }
+.territory--world .stage__scene { filter: none; }
+.territory--world .stage__scene::after { background: linear-gradient(to bottom, rgba(255, 252, 245, 0.18) 0%, rgba(255, 252, 245, 0.1) 40%, transparent 70%); }
+.territory--world .stage__shade { opacity: 0.45; }
+.territory--world .stage__cast { background: rgba(40, 18, 60, 0.22); }
+.territory__side, .territory__path { display: grid; gap: 12px; min-width: 0; }
+.territory__path { justify-items: center; }
+/* Desktop: scene pinned left, path scrolling right. */
+@media (min-width: 1100px) {
+  .play .territory--world { max-width: 1280px; grid-template-columns: minmax(0, 1.45fr) minmax(360px, 1fr); align-items: start; gap: 28px; }
+  .territory--world .territory__side { position: sticky; top: 16px; }
+  .territory--world .territory__path { padding-top: 4px; }
+  .play .hud { max-width: 1280px; }
+}

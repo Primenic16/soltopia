@@ -17,8 +17,12 @@ import { Icon, NextArrow } from "@/components/ui/kit";
 
 export function WorldScreen({ campaign, worldId }: { campaign: CampaignIndex; worldId: string }) {
   const w = campaign.worlds.find((x) => x.id === worldId)!;
+  const stage = STAGES[w.id];
+  const sceneFile = stage ? asset(stage.scene).file : undefined;
   return (
     <PlayShell tone="twilight" tab="adventure" worldId={w.id}>
+      {/* Phone: the world's stage, then the path below. Desktop: the stage stays pinned on the
+          left and the path scrolls on the right (docs/STYLE_BIBLE.md, section 4). */}
       {(p) => {
         const u = computeUnlocks(campaign, p);
         if (u.worlds[w.id] !== "open" && u.worlds[w.id] !== "complete") {
@@ -35,7 +39,8 @@ export function WorldScreen({ campaign, worldId }: { campaign: CampaignIndex; wo
         return (
           <>
             <Hud p={p} campaign={campaign} back={{ href: "/play/map", label: "Map" }} />
-            <section className="territory">
+            <section className={stage && sceneFile ? "territory territory--world" : "territory"}>
+              <div className="territory__side">
               {STAGES[w.id] && mentorFor(w.id) && asset(STAGES[w.id].scene).file ? (
                 <>
                   <WorldStage stage={STAGES[w.id]} mentor={mentorFor(w.id)!} eyebrow={`World ${w.num}`} title={w.title} />
@@ -71,7 +76,10 @@ export function WorldScreen({ campaign, worldId }: { campaign: CampaignIndex; wo
                 </div>
               )}
               {p.placement[w.id]?.passed && <p className="skip skip--done">You skipped this world with the skip test. Its missions are open any time.</p>}
+              </div>
+              <div className="territory__path">
               <MissionPath worldId={w.id} stops={w.mastery ? [...w.missions, w.mastery] : w.missions} locks={u.missions} p={p} mentor={mentorFor(w.id)} />
+              </div>
             </section>
           </>
         );
