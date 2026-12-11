@@ -1,6 +1,7 @@
 "use client";
 import type { Mentor } from "@/content/mentors";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Fragment, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import Link from "next/link";
 import { isQuestion, type DataTable, type Mission, type Phase, type QuestionStep, type Step } from "@/lib/lesson/types";
 import * as engine from "@/lib/lesson/engine";
 import type { RoastLevel } from "@/lib/progression";
@@ -73,6 +74,9 @@ export function MissionPlayer({
     }
   }, [state, onDone]);
 
+  // The "what do you already know?" pick on a card (keyed by queue position, so it resets per card).
+  const [asked, setAsked] = useState<{ pos: number; pick: number } | null>(null);
+  const pick = asked && asked.pos === state.pos ? asked.pick : null;
   const advance = () => setState((s) => engine.next(s));
   const give = (v: string | number) => setState((s) => engine.answer(s, v));
 
@@ -90,7 +94,7 @@ export function MissionPlayer({
       </header>
 
       <main className="mission__body" key={`${step.id}-${state.pos}`}>
-        {step.kind === "card" && <CardView step={step} mentor={state.pos === 0 ? mentor : undefined} />}
+        {step.kind === "card" && <CardView step={step} mentor={state.pos === 0 ? mentor : undefined} world={mission.world} pick={pick} onPick={(i) => setAsked({ pos: state.pos, pick: i })} />}
         {step.kind === "live" && <LiveIntro step={step} live={live} onLoad={loadLive} />}
         {isQuestion(step) && <QuestionView step={step} state={state} onAnswer={give} reactor={reactor} />}
       </main>
@@ -100,8 +104,8 @@ export function MissionPlayer({
       )}
       {step.kind === "card" && (
         <footer className="mission__foot">
-          <TactileButton big onClick={advance} autoFocus>
-            Got it
+          <TactileButton big onClick={advance} autoFocus disabled={!!step.ask && pick === null}>
+            {step.ask && pick === null ? "Pick an answer" : "Got it"}
           </TactileButton>
         </footer>
       )}
@@ -109,7 +113,43 @@ export function MissionPlayer({
   );
 }
 
-function CardView({ step, mentor }: { step: Extract<Step, { kind: "card" }>; mentor?: Mentor }) {
+/** Card text: lines starting "- " become bullets ("- Term: rest" bolds the term); **words** are bold. */
+export function RichText({ text, className }: { text: string; className?: string }) {
+  const inline = (t: string): ReactNode[] => t.split(/(\*\*[^*]+\*\*)/g).map((part, i) => (part.startsWith("**") && part.endsWith("**") && part.length > 4 ? <b key={i}>{part.slice(2, -2)}</b> : <Fragment key={i}>{part}</Fragment>));
+  const blocks: ReactNode[] = [];
+  let bullets: string[] = [];
+  let para: string[] = [];
+  const flushPara = () => {
+    if (para.length) blocks.push(<p key={blocks.length} className={className}>{inline(para.join("\n"))}</p>);
+    para = [];
+  };
+  const flushBullets = () => {
+    if (bullets.length)
+      blocks.push(
+        <ul key={blocks.length} className="card__bullets">
+          {bullets.map((b, i) => {
+            const m = /^([^:*]{1,40}):\s(.*)$/.exec(b);
+            return <li key={i}>{m && !b.startsWith("**") ? <><b>{m[1]}:</b> {inline(m[2])}</> : inline(b)}</li>;
+          })}
+        </ul>,
+      );
+    bullets = [];
+  };
+  for (const line of text.split("\n")) {
+    if (line.startsWith("- ")) {
+      flushPara();
+      bullets.push(line.slice(2));
+    } else {
+      flushBullets();
+      para.push(line);
+    }
+  }
+  flushPara();
+  flushBullets();
+  return <>{blocks}</>;
+}
+
+function CardView({ step, mentor, world, pick, onPick }: { step: Extract<Step, { kind: "card" }>; mentor?: Mentor; world: string; pick: number | null; onPick: (i: number) => void }) {
   return (
     <article className="lesson-card">
       {step.demo ? (
@@ -118,11 +158,35 @@ function CardView({ step, mentor }: { step: Extract<Step, { kind: "card" }>; men
         step.art && <ArtSlot id={step.art} className="card__art" />
       )}
       <h1 className="card__title">{step.title}</h1>
-      <p className="card__text">{step.body}</p>
+      <RichText text={step.body} className="card__text" />
       {step.why && (
         <p className="card__why">
-          <b>Why it matters:</b> {step.why}
+          <b>Why it matters:</b> <RichText text={step.why} />
         </p>
+      )}
+      {step.ask && (
+        <div className="card__ask">
+          <p className="card__ask-prompt">
+            <RichText text={step.ask.prompt} />
+          </p>
+          <div className="card__ask-options" role="group" aria-label={step.ask.prompt}>
+            {step.ask.options.map((o, i) => (
+              <TactileButton key={i} tone={pick === i ? "mint" : "ghost"} onClick={() => onPick(i)} aria-pressed={pick === i}>
+                {o.label}
+              </TactileButton>
+            ))}
+          </div>
+          {pick !== null && (
+            <div className="card__ask-reply" aria-live="polite">
+              {mentor ? <MentorSays mentor={mentor} line={step.ask.options[pick].reply} side="left" face /> : <p className="card__text">{step.ask.options[pick].reply}</p>}
+              {step.ask.options[pick].skipTest && (
+                <Link className="ui-btn ui-btn--ghost" href={`/play/${world}/test`}>
+                  Take the skip test
+                </Link>
+              )}
+            </div>
+          )}
+        </div>
       )}
       {step.links && (
         <ul className="card__links">

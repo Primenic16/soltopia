@@ -24,7 +24,12 @@ export type CardStep = {
   demo?: CandleDemo;
   /** Real, official links (e.g. wallet websites), shown as a list under the text. https only. */
   links?: CardLink[];
+  /** Optional "what do you already know?" check: no wrong answer, the mentor replies to the pick. */
+  ask?: CardAsk;
 };
+
+/** A level check on a card. Not scored. An option with `skipTest` offers the world's skip test. */
+export type CardAsk = { prompt: string; options: { label: string; reply: string; skipTest?: boolean }[] };
 
 export type CardLink = { name: string; url: string; note: string };
 
