@@ -37,6 +37,8 @@ export const GENDERS = [
 export const ONBOARDING_COPY = {
   askGender: "Are you male, female or other?",
   genderWhy: "This picks your rival on the island. You can change it in settings.",
+  askLook: "Now make your character",
+  lookWhy: "This is you on the island. Change it any time from Me.",
   intro: "I'm Sollie. Welcome to Soltopia.",
   askName: "What should I call you?",
   askGoal: (name: string | null) => `What do you want out of this${name ? `, ${name}` : ""}?`,

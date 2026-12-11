@@ -25,7 +25,10 @@ const BASE_SKIN_L = toHsl(240, 144, 64)[2];
 const BASE_HAIR_L = 0.2;
 const clamp = (v: number, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 
-const isSkin = (h: number, s: number, l: number) => h >= 15 && h <= 42 && s >= 0.4 && l >= 0.36 && l <= 0.78;
+const isSkin = (h: number, s: number, l: number) =>
+  (h >= 15 && h <= 42 && s >= 0.4 && l >= 0.36 && l <= 0.78) ||
+  // the deep shadow under the chin (warm and saturated, darker than skin, lighter than hair outlines)
+  (h >= 15.5 && h <= 30 && s >= 0.55 && l >= 0.27 && l < 0.36);
 const isHairish = (h: number, s: number, l: number) => l < 0.5 && (h <= 40 || h >= 340 || s < 0.2);
 
 /** Recolours RGBA pixels in place. `skin`/`hair` null = leave as drawn. */

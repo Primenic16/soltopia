@@ -68,6 +68,13 @@ export const Icon = {
       <path d="M15.6 5.7l4.3-1.6a1 1 0 0 1 1.3.95v12.4c0 .4-.25.8-.65.95l-4.95 1.75z" opacity="0.75" />
     </>
   ),
+  shop: (
+    <>
+      <path d="M3 10.5h18v8a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 18.5z" />
+      <path d="M5.5 3.5h13A2.5 2.5 0 0 1 21 6v3.2H3V6a2.5 2.5 0 0 1 2.5-2.5z" opacity="0.75" />
+      <rect x="10" y="8" width="4" height="5.2" rx="1.2" opacity="0.5" />
+    </>
+  ),
   rival: <path d="M13.6 1.8 4.2 13.7h6.9l-1.2 8.5 9.9-12.4h-7z" />,
   sollie: <path fillRule="evenodd" d="M12 21.2c-4.6 0-8.2-3.2-8.2-7.7C3.8 7.9 7.5 2.8 12 2.8s8.2 5.1 8.2 10.7c0 4.5-3.6 7.7-8.2 7.7zM9.3 8.8a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6zm5.4 0a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6zm-5.2 5.1a.9.9 0 0 0-.3 1.2c1.7 1.4 4 1.4 5.6 0a.9.9 0 1 0-1.2-1.3c-1 .8-2.2.8-3.2 0a.9.9 0 0 0-.9.1z" />,
 };
@@ -274,15 +281,17 @@ export function BarChart({ data, label, compact }: { data: BarDatum[]; label: st
 }
 
 /* ---------- floating pill nav ---------- */
-export type NavTab = { id: string; href: string; label: string; icon: ReactNode; dot?: string };
+export type NavTab = { id: string; href: string; label: string; icon: ReactNode; dot?: string; /** Shown instead of the icon (the player's own face). */ face?: ReactNode };
 export function PillNav({ tabs, active }: { tabs: NavTab[]; active: string }) {
   return (
     <nav className="sx-nav" aria-label="Main">
       {tabs.map((t) => (
         <Link key={t.id} href={t.href} className={`sx-nav__tab ${t.id === active ? "is-active" : ""}`} aria-current={t.id === active ? "page" : undefined} title={t.label}>
-          <svg viewBox="0 0 24 24" aria-hidden>
-            {t.icon}
-          </svg>
+          {t.face ?? (
+            <svg viewBox="0 0 24 24" aria-hidden>
+              {t.icon}
+            </svg>
+          )}
           <span className="sx-nav__label">{t.label}</span>
           {t.dot && <i className="sx-nav__dot" role="status" aria-label={t.dot} />}
         </Link>

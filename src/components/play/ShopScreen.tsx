@@ -22,7 +22,7 @@ function Coin() {
 export function ShopScreen({ campaign }: { campaign: CampaignIndex }) {
   const [opened, setOpened] = useState<{ id: string; size: ChestSize; topia: number } | null>(null);
   return (
-    <PlayShell tone="twilight" tab="home">
+    <PlayShell tone="twilight" tab="shop">
       {(p) => {
         const t = readTopia(p.topia);
         const waiting = unopened(t);

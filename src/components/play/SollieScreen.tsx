@@ -28,7 +28,7 @@ export function SollieScreen({ campaign }: { campaign: CampaignIndex }) {
   const totalMissions = campaign.worlds.reduce((n, w) => n + w.missions.length + (w.mastery ? 1 : 0), 0);
 
   return (
-    <PlayShell tone="twilight" tab="sollie">
+    <PlayShell tone="twilight" tab="me">
       {(p) => {
         const streak = liveStreak(p, today());
         const cleared = Object.keys(p.missions).length;
