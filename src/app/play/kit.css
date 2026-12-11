@@ -1100,3 +1100,9 @@ html:has(.play), body:has(.play) { background: #f6f3fc; }
 
 /* coin name on real charts (owner 2026-12-11) */
 .chart__coin { margin: 0 0 6px; font-size: 0.85rem; font-weight: 800; color: var(--c-accent-deep, #6b2fd0); }
+
+/* "Meet <mentor>" card: Sollie and the mentor side by side, feet on one line */
+.card__meet { display: flex; align-items: flex-end; justify-content: center; gap: 4%; height: clamp(190px, 52vw, 280px); padding: 14px 10px 0; overflow: hidden; }
+.card__meet .ui-art { height: 100%; width: auto; }
+.card__meet-sollie { height: 62% !important; }
+.card__meet img { height: 100%; width: auto; object-fit: contain; object-position: bottom; display: block; }

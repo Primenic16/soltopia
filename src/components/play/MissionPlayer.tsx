@@ -117,8 +117,10 @@ export function MissionPlayer({
 }
 
 /** Card text: lines starting "- " become bullets ("- Term: rest" bolds the term); **words** are bold. */
-export function RichText({ text, className }: { text: string; className?: string }) {
+export function RichText({ text, className, inlineOnly }: { text: string; className?: string; inlineOnly?: boolean }) {
   const inline = (t: string): ReactNode[] => t.split(/(\*\*[^*]+\*\*)/g).map((part, i) => (part.startsWith("**") && part.endsWith("**") && part.length > 4 ? <b key={i}>{part.slice(2, -2)}</b> : <Fragment key={i}>{part}</Fragment>));
+  // Inside a sentence (e.g. after "Why it matters:"), plain text stays inline so no <p> nests in a <p>.
+  if (inlineOnly && !text.split("\n").some((l) => l.startsWith("- "))) return <>{inline(text)}</>;
   const blocks: ReactNode[] = [];
   let bullets: string[] = [];
   let para: string[] = [];
@@ -158,7 +160,15 @@ function CardView({ step, mentor, world, pick, onPick }: { step: Extract<Step, {
       {step.demo ? (
         <CandleChart candles={step.demo.candles} labels={step.demo.labels} illustration />
       ) : (
-        step.art && <CardArt id={step.art} title={step.title} body={step.body} className="card__art" />
+        step.art && (step.art.endsWith(".meet") && mentor ? (
+          // "Meet <mentor>" cards: Sollie brings you to the mentor, so show the two of them.
+          <div className="card__art card__meet" aria-hidden>
+            <ArtSlot id="sollie.idle" className="card__meet-sollie" decorative />
+            <ArtSlot id={mentor.moods.hello} className="card__meet-mentor" decorative />
+          </div>
+        ) : (
+          <CardArt id={step.art} title={step.title} body={step.body} className="card__art" />
+        ))
       )}
       <h1 className="card__title">
         <HighlightLast text={step.title} />
@@ -166,14 +176,14 @@ function CardView({ step, mentor, world, pick, onPick }: { step: Extract<Step, {
       <RichText text={step.body} className="card__text" />
       {step.why && (
         <p className="card__why">
-          <b>Why it matters:</b> <RichText text={step.why} />
+          <b>Why it matters:</b> <RichText text={step.why} inlineOnly />
         </p>
       )}
       {step.ask && mentor && <MentorSays mentor={mentor} line={step.say ?? mentor.lines.lesson} side="right" face />}
       {step.ask && (
         <div className="card__ask">
           <p className="card__ask-prompt">
-            <RichText text={step.ask.prompt} />
+            <RichText text={step.ask.prompt} inlineOnly />
           </p>
           <div className="card__ask-options" role="group" aria-label={step.ask.prompt}>
             {step.ask.options.map((o, i) => (

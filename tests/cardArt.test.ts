@@ -43,14 +43,17 @@ test("every learn card is hand-picked (no card relies on the keyword fallback)",
   assert.deepEqual(missing, []);
 });
 
-test("premium scenes: real names, real cards, World 1 fully covered", async () => {
+test("premium scenes: real names, real cards, every World 1 card has a picked scene", async () => {
   const cards = await artCards();
   const keys = new Set(cards.map((c) => c.art));
   for (const [k, [scene]] of Object.entries(PREMIUM_ART)) {
     assert.ok(PREMIUM_NAMES.has(scene), `${k} -> unknown premium scene ${scene}`);
     assert.ok(keys.has(k), `${k} is not a card in content/campaign`);
   }
-  const w1 = cards.filter((c) => c.art.startsWith("cb.") && !PREMIUM_ART[c.art]).map((c) => c.art);
+  // World 1 started fully premium; the "Sollie guides you" pass (2026-12-11) added 26 cards and
+  // there aren't enough premium scenes under the twice-per-world cap, so new cards may use a
+  // hand-picked code scene instead. Every World 1 card still needs one or the other.
+  const w1 = cards.filter((c) => c.art.startsWith("cb.") && !PREMIUM_ART[c.art] && !CARD_ART[c.art]).map((c) => c.art);
   assert.deepEqual(w1, []);
 });
 
