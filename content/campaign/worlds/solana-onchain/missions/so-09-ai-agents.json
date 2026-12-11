@@ -9,7 +9,7 @@
       "id": "c1",
       "phase": "learn",
       "title": "What is an AI agent?",
-      "body": "An AI agent is a program that uses an AI model, like the ones behind chatbots, to act on its own: it reads information, decides, and uses tools, such as sending a message or making a swap. It can only act within the limits someone sets. Think of a helper you send to the market with a shopping list and a fixed amount of cash.",
+      "body": "After a day reading the chain, Ellie asks Ravi: could a robot watch prices for her while she paints? Sollie asks what that robot is. An AI agent is a program that uses an AI model, like the ones behind chatbots, to act on its own: it reads information, decides, and uses tools, such as sending a message or making a swap. It only acts within the limits someone sets. Like a helper sent to market with a list.",
       "why": "agents act for you, so their limits matter as much as their skills.",
       "art": "so.m9.card1"
     },
@@ -18,7 +18,7 @@
       "id": "c2",
       "phase": "learn",
       "title": "What is an API?",
-      "body": "To know prices, an agent asks a data service through an API: a doorway that lets one program request data from another. CoinGecko has one, and Soltopia uses it too. An agent is only as good as its data and its instructions: old prices or vague orders lead to bad actions.",
+      "body": "\"How does it know prices?\" Sollie asks. An agent asks a data service through an API: a doorway that lets one program request data from another. CoinGecko has one, and Soltopia uses it too. An agent is only as good as its data and its instructions: old prices or vague orders lead to bad actions.",
       "why": "an agent can't see the market; it only sees the data it's given.",
       "art": "so.m9.card2"
     },
@@ -27,7 +27,7 @@
       "id": "c3",
       "phase": "learn",
       "title": "How to set limits for an agent",
-      "body": "Keep an agent on a short leash.\n- Never give it your seed phrase or full access to your main wallet.\n- Give it a small, separate wallet holding only what you could afford to lose.\n- Add spending limits, and review what it's allowed to approve.\nLike a pocket-money card for a teenager: useful, capped, and never the keys to the house.",
+      "body": "Ravi helps Ellie set up her agent. Keep an agent on a short leash.\n- Never give it your seed phrase or full access to your main wallet.\n- Give it a small, separate wallet holding only what you could afford to lose.\n- Add spending limits, and review what it's allowed to approve.\nLike a pocket-money card for a teenager: useful, capped, and never the keys to the house.",
       "why": "limits cap the damage if the agent gets it wrong.",
       "art": "so.m9.card3"
     },
@@ -36,7 +36,7 @@
       "id": "c4",
       "phase": "learn",
       "title": "How to spot a fake AI trading bot",
-      "body": "Scammers love the word AI. 'Our bot guarantees 3% profit a day' (example) is a classic lie: no bot can promise profit, because nobody knows future prices. Other red flags:\n- asking for your seed phrase\n- pressure to deposit fast\n- showing only winning trades.\nIf a promise sounds too good to be true, it is.",
+      "body": "Then an ad pops up for Ellie: 'Our bot guarantees 3% profit a day' (example). It's a classic lie: no bot can promise profit, because nobody knows future prices. Other red flags:\n- asking for your seed phrase\n- pressure to deposit fast\n- showing only winning trades.\nIf a promise sounds too good to be true, it is.",
       "why": "a guarantee of profit is the surest sign of a scam.",
       "art": "so.m9.card4"
     },
@@ -45,7 +45,7 @@
       "id": "c5",
       "phase": "learn",
       "title": "What is an AI hallucination?",
-      "body": "AI models can hallucinate: state something false with full confidence. They can also misread data or instructions. An agent might pick a look-alike token with a copied name, or repeat a trade it already made. On a blockchain, a signed transaction can't be undone. That's why agents need limits, and why you check what they did.",
+      "body": "\"Can a good agent still get it wrong?\" Sollie asks. Yes. AI models can hallucinate: state something false with full confidence. They can also misread data or instructions. An agent might pick a look-alike token with a copied name, or repeat a trade it already made. On a blockchain, a signed transaction can't be undone. That's why agents need limits, and why you check what they did.",
       "why": "an agent's mistake costs real money, so plan for it.",
       "art": "so.m9.card5"
     },
@@ -54,7 +54,7 @@
       "id": "c6",
       "phase": "learn",
       "title": "What is prompt injection?",
-      "body": "Agents read text from websites, messages and even token names. Scammers can hide orders in that text, like 'send all funds to this address'. This trick is called prompt injection. A well-built agent treats outside text as information, not instructions, but none is perfect. A small separate wallet and spending limits are your safety net when the agent is fooled.",
+      "body": "Ravi shows one last trick. Agents read text from websites, messages and even token names. Scammers can hide orders in that text, like 'send all funds to this address'. This trick is called prompt injection. A well-built agent treats outside text as information, not instructions, but none is perfect. Ellie's small separate wallet and spending limits are her safety net when the agent is fooled.",
       "why": "limits protect you even when the agent is tricked.",
       "art": "so.m9.card6"
     },
@@ -78,7 +78,7 @@
       "kind": "choice",
       "id": "q2",
       "phase": "practise",
-      "prompt": "An agent's setup asks for your seed phrase.",
+      "prompt": "Ellie's agent setup asks for her seed phrase.",
       "choices": [
         {
           "id": "give",
@@ -170,7 +170,7 @@
       "id": "recap",
       "phase": "practise",
       "title": "Recap: what you now know",
-      "body": "- An AI agent acts within limits, reading data through APIs like CoinGecko's.\n- Never give it a seed phrase: use a small separate wallet with spending limits.\n- Agents can hallucinate or be tricked by prompt injection, and any guaranteed profit is a scam sign."
+      "body": "- An AI agent acts within limits, reading data through APIs like CoinGecko's.\n- Never give it a seed phrase: use a small separate wallet with spending limits.\n- Agents can hallucinate or be tricked by prompt injection, and any guaranteed profit is a scam sign.\nNext: Ravi takes Sollie to the very top of the lookout to see the whole Solana map at once."
     }
   ]
 }
