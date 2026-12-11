@@ -74,6 +74,7 @@ The file name must be `<id>.json`. Ids use lowercase letters, digits and dashes,
 - `why` (optional): one "Why it matters" sentence, shown on its own highlighted line under the body. Lesson cards should have one.
 - `say` (optional): the mentor's speech bubble on this card (only shown on a mission's first card). Without it, the world mentor's default lesson line from `src/content/mentors.ts` shows.
 - `ask` (optional): a "what do you already know?" check with no wrong answer: `{ "prompt": "…", "options": [{ "label": "…", "reply": "…", "skipTest": true? }] }`, 2 to 4 options. The mentor answers the pick with `reply`; `skipTest: true` also offers the world's skip test. Not scored. Used on the meeting card of each world's first mission.
+- `tv` (optional): a real historical image (photo, NFT, document) shown on a retro TV with scan lines: `{ "src": "/history/<name>.jpg", "alt": "…", "credit": "…", "sourceUrl": "https://…", "caption": "…"? }`. Files live in `public/history/`; use only public-domain or free-licence images (e.g. Wikimedia Commons) and credit them as the licence asks. Until the file exists the TV shows "NO SIGNAL".
 - **Text style:** in `body`, `why` and `ask`, write **bold** with `**word**` for the main words; lines starting `- ` are bullets (`- Term: rest` bolds the term).
 - `art` (optional): an art slot id for the illustration.
 - Line breaks (`\n`) in `body` are kept, so a recap can list one point per line.

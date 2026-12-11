@@ -21,7 +21,14 @@
       "title": "How did Bitcoin begin?",
       "body": "Ellie unrolls a timeline:\n- 31 Oct 2008: Satoshi publishes the Bitcoin **white paper**\n- 3 Jan 2009: the first block (**genesis block**) carries a newspaper headline about **bank bailouts**\n- Jan 2009: **Hal Finney** receives the first Bitcoin payment\n- Around 2010–2011: Satoshi stops posting",
       "why": "Bitcoin's very first block was a comment on trust in banks.",
-      "art": "cb.m5.card8"
+      "art": "cb.m5.card8",
+      "tv": {
+        "src": "/history/genesis-block.jpg",
+        "alt": "The data of Bitcoin's first block, with its newspaper headline",
+        "credit": "Public domain, via Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bitcoin-Genesis-block.jpg",
+        "caption": "Block 0, January 2009."
+      }
     },
     {
       "kind": "card",

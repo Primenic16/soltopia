@@ -38,7 +38,14 @@
       "title": "Where did money come from?",
       "body": "Ellie pulls an old box off a shelf. \"Money is much older than you think!\"\n- Long ago: **shells** (cowries), **salt** and metal\n- About 600 BC: the first **coins**, in **Lydia** (modern Turkey)\n- About 1,000 years ago: **paper money** in China",
       "why": "money keeps changing form; crypto is the newest chapter.",
-      "art": "cb.m1.card11"
+      "art": "cb.m1.card11",
+      "tv": {
+        "src": "/history/lydian-coin.jpg",
+        "alt": "A Lydian electrum coin with a lion head, about 600 BC",
+        "credit": "Classical Numismatic Group, CC BY-SA 3.0, via Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Electrum_trite,_Alyattes,_Lydia,_620-563_BC.jpg",
+        "caption": "One of the world's first coins."
+      }
     },
     {
       "kind": "card",

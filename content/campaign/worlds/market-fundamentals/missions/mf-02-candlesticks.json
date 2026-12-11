@@ -33,7 +33,14 @@
       "title": "Where do candlesticks come from?",
       "body": "Ali grins. 'Candles began at a market like mine.'\n- 1700s: Japanese **rice traders** drew them; **Munehisa Homma** is often credited.\n- 1991: **Steve Nison**'s book brought them to the West.\nSollie: 'Rice to crypto. Not bad for a doodle.'",
       "why": "a market tool from the 1700s still draws almost every crypto chart.",
-      "art": "mf.m2.card17"
+      "art": "mf.m2.card17",
+      "tv": {
+        "src": "/history/dojima-rice-exchange.jpg",
+        "alt": "Traders at the Dojima Rice Exchange in Osaka, a print from about 1880",
+        "credit": "Yoshimitsu Sasaki, public domain, via Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dojima-Rice-Exchange-Osaka-by-Yoshimitsu-Sasaki.png",
+        "caption": "The Dojima Rice Exchange, Osaka."
+      }
     },
     {
       "kind": "card",

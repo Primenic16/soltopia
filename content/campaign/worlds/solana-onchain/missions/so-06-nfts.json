@@ -9,7 +9,7 @@
       "id": "c1",
       "phase": "learn",
       "title": "What is an NFT?",
-      "body": "Yesterday you saw memecoins crash. Today Ellie wants to sell her painting as an NFT. NFT stands for **non-fungible token**. **Fungible** means swappable: every SOL is the same, like two $10 notes.",
+      "body": "Yesterday you saw memecoins crash. Today Ellie wants to sell her painting as an **NFT** on Solana. Remember from her Ethereum lesson: **non-fungible** means one of a kind. Every SOL is the same, like two $10 notes; each NFT isn't.",
       "why": "fungible things are interchangeable; NFTs aren't.",
       "say": "Ellie's painting as an NFT? Let's see what you'd actually own.",
       "art": "so.m6.card1"
@@ -18,17 +18,10 @@
       "kind": "card",
       "id": "h1",
       "phase": "learn",
-      "title": "Where did NFTs begin?",
-      "body": "Ravi shows Ellie some pixel faces.\n- 2017: **Larva Labs** releases **CryptoPunks**, 10,000 pixel characters on Ethereum.\n- 2018: **ERC-721**, a standard for NFTs on Ethereum, is set.\n- March 2021: an NFT by the artist **Beeple** sells for **$69 million** at Christie's.",
+      "title": "How did NFTs come to Solana?",
+      "body": "Ravi shows Ellie the Solana side:\n- 2021: **Metaplex** sets the standard most Solana NFTs use.\n- 2023: **compressed NFTs** make minting millions of NFTs cost very little.\nSollie: \"Same idea as Ethereum's punks, much smaller fees.\"",
       "why": "one famous sale isn't a sign that NFTs keep their value.",
-      "art": "so.m6.card9",
-      "links": [
-        {
-          "name": "Beeple on X",
-          "url": "https://x.com/beeple",
-          "note": "Digital artist. Their own posts, not advice."
-        }
-      ]
+      "art": "so.m6.card9"
     },
     {
       "kind": "card",

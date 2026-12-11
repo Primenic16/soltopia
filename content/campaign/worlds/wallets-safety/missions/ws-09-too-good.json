@@ -21,7 +21,14 @@
       "title": "Where does the name 'Ponzi' come from?",
       "body": "Bernie has seen this wave before. In **1920**, in Boston, **Charles Ponzi** paid early investors with newer investors' money, and the trick took his name. Crypto has its own: **OneCoin** (2014–2017) was a huge crypto Ponzi, and its founder vanished in 2017.",
       "why": "the trick is a century old; only the costume changes.",
-      "art": "ws.m9.card9"
+      "art": "ws.m9.card9",
+      "tv": {
+        "src": "/history/charles-ponzi.jpg",
+        "alt": "Charles Ponzi, photographed around 1920",
+        "credit": "Bain News Service, Library of Congress, public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chas._Ponzi_LCCN2014711137.jpg",
+        "caption": "Charles Ponzi, around 1920."
+      }
     },
     {
       "kind": "card",
