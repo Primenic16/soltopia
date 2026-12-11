@@ -37,3 +37,11 @@ test("ask: the level check isn't scored", () => {
   assert.equal(engine.score(s).correct, 1);
   assert.equal(engine.score(s).total, 1);
 });
+
+test("who: Sollie or Arnold can speak a card's line; 'who' needs a 'say'", () => {
+  const m = (card: Record<string, unknown>) => ({ ...mission(undefined), steps: [{ kind: "card", id: "c1", phase: "learn", title: "T", body: "B", ...card }, mission(undefined).steps[1]] });
+  const ok = parseMission(m({ who: "arnold", say: "Real numbers only." }), "t.json", "w");
+  assert.ok(ok.ok && ok.value.steps[0].kind === "card" && ok.value.steps[0].who === "arnold");
+  assert.equal(parseMission(m({ who: "arnold" }), "t.json", "w").ok, false);
+  assert.equal(parseMission(m({ who: "pennie", say: "Hi" }), "t.json", "w").ok, false);
+});

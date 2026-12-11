@@ -924,19 +924,18 @@ button.bars__row:active { transform: translateY(2px); box-shadow: 0 1px 0 #e3d9f
 .play--twilight .card__bullets, .play--twilight .card__ask-prompt { color: var(--ink); }
 .play--twilight .card__bullets b, .play--twilight .card__text b { color: var(--ink); }
 
-/* Retro TV "from another dimension" for real historical images */
-.tv { margin: 0; display: grid; gap: 6px; }
-.tv__set { display: flex; gap: 10px; padding: 12px; border-radius: 22px; background: linear-gradient(160deg, #3b2a55, #1d1430); box-shadow: inset 0 2px 0 rgba(255,255,255,.12), 0 8px 0 #120c1f, 0 12px 24px rgba(40, 20, 80, .35); }
-.tv__screen { position: relative; flex: 1; aspect-ratio: 4 / 3; border-radius: 18px / 26px; overflow: hidden; background: #0b0816; box-shadow: inset 0 0 0 3px #0a0612, inset 0 0 30px rgba(0,0,0,.9); }
+/* Island TV "from another dimension" for real historical images.
+   Frame art: art/source/tv_island_v1.png (1200x1327); screen hole x138 y489 w722 h596. */
+.tv { margin: 0; display: grid; gap: 4px; justify-items: center; }
+.tv__set { position: relative; width: min(100%, 340px); aspect-ratio: 1200 / 1327; }
+.tv__frame { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
+.tv__screen { position: absolute; left: 11.5%; top: 36.85%; width: 60.17%; height: 44.91%; overflow: hidden; border-radius: 14%; background: #0b0816; z-index: 1; }
 .tv__screen img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; display: block; filter: saturate(1.15) contrast(1.05); animation: tv-in .6s ease-out; }
 .tv__lines { position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(to bottom, rgba(0,0,0,.28) 0 1px, transparent 1px 3px); mix-blend-mode: multiply; animation: tv-roll 7s linear infinite; }
-.tv__glow { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at center, rgba(160, 255, 220, .10), transparent 60%), radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.65) 100%); animation: tv-flicker 4s steps(2) infinite; }
+.tv__glow { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at center, rgba(160, 255, 220, .10), transparent 60%), radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.55) 100%); animation: tv-flicker 4s steps(2) infinite; }
 .tv__static { position: absolute; inset: 0; display: grid; place-content: center; gap: 6px; text-align: center; padding: 12px; color: #c8ffe9; font-weight: 800; letter-spacing: .12em; background: repeating-radial-gradient(circle at 30% 40%, #2a2340 0 1px, #15101f 1px 3px), linear-gradient(#1a1328, #0c0916); text-shadow: 0 0 8px rgba(120,255,210,.7); }
 .tv__static small { font-weight: 600; letter-spacing: 0; color: #a99cc7; text-shadow: none; }
-.tv__panel { width: 22px; display: grid; align-content: start; gap: 10px; padding-top: 6px; }
-.tv__panel i { width: 20px; height: 20px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #8a7aa8, #2a1f3c); box-shadow: 0 2px 0 #0e0918; }
-.tv__panel b { width: 20px; height: 44px; border-radius: 4px; background: repeating-linear-gradient(to bottom, #120c1f 0 2px, #3b2a55 2px 5px); }
-.tv__caption { font-size: .85rem; color: #6a5a86; line-height: 1.35; }
+.tv__caption { text-align: center; font-size: .85rem; color: #6a5a86; line-height: 1.35; }
 .tv__caption a { color: var(--brand-purple); text-decoration: none; font-weight: 700; }
 @keyframes tv-roll { from { background-position: 0 0; } to { background-position: 0 60px; } }
 @keyframes tv-flicker { 50% { opacity: .85; } }
