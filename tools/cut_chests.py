@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageFilter
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import cut_player as cp  # noqa: E402
@@ -23,7 +23,7 @@ STATES = ["closed", "open"]
 
 def main(stem="topia_chests_v1"):
     cp.ROOT = SHOP
-    small, mask, hd = cp.cut_sheet(stem, keep_warm=True)
+    small, mask, hd = cp.cut_sheet(stem, keep_warm=True, pocket_tol=8, wedges=False, tight=False)
     H, W = mask.shape
     lab, comps = cp.components(mask > 127)
     # each shape goes to the grid cell (3 columns x 2 rows) holding its centre: sparkles stay with their chest
@@ -37,7 +37,10 @@ def main(stem="topia_chests_v1"):
             ys, xs = np.nonzero(own)
             t, b, l, rr = ys.min() - 3, ys.max() + 4, xs.min() - 3, xs.max() + 4
             piece = hd[t * cp.S:b * cp.S, l * cp.S:rr * cp.S].copy()
-            m = np.kron(own[t:b, l:rr], np.ones((cp.S, cp.S), bool))
+            # this chest's shapes, grown 3 px so the hard 4x blocks never trim the soft edge (QC 861edc9 steps);
+            # the chests sit far apart on the sheet, so growing never reaches a neighbour
+            grown = np.asarray(Image.fromarray((own * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(7))) > 0
+            m = np.kron(grown[t:b, l:rr], np.ones((cp.S, cp.S), bool))
             piece[..., 3] *= m
             name = f"chest_{size}_{state}.png"
             cp.save(piece, name, height=(b - t) * 2)
