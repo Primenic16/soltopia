@@ -1547,3 +1547,29 @@ svg.icon-solid path { stroke: none !important; }
 .cast__swatches button:hover { transform: scale(1.08); }
 .cast__swatches button[aria-checked="true"] { box-shadow: 0 0 0 3px #7c3aed, 0 4px 12px -4px rgb(124 58 237 / 0.6); transform: scale(1.08); }
 .cast__soon { margin: 4px 0 0; font-size: 0.85rem; line-height: 1.4; color: #7b7596; }
+
+/* Home, desktop: no big empty blocks (owner, 2026-12-11: "loads of unutilized space").
+   Stats become compact rows with the island bar under them, the hero spans that column's height
+   with its copy centred, and the week card sits beside the Rival at its own height. */
+@media (min-width: 900px) {
+  .play .home {
+    gap: var(--sp-4) var(--sp-5);
+    grid-template-areas: "hello hello hello" "hero hero stats" "hero hero island" "week week rival" "worlds worlds worlds";
+    align-items: stretch;
+  }
+  .play .home__hero .sx-hero { margin-top: 40px; height: calc(100% - 40px); min-height: 0; align-content: center; }
+  .play .home__stats { grid-template-columns: 1fr; gap: 10px; align-content: start; }
+  .play .home__stats .sx-stat { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 14px; row-gap: 0; align-items: center; min-height: 0; padding: 12px 40px 12px 14px; }
+  .play[data-theme] .home__stats .sx-stat__corner { position: static; grid-row: 1 / span 3; width: 44px; height: 44px; border-radius: 50%; }
+  .play .home__stats .sx-stat__label { grid-column: 2; }
+  .play .home__stats .sx-stat__num { grid-column: 2; font-size: 1.9rem; }
+  .play .home__stats .sx-stat__sub { grid-column: 2; }
+  .play .home__stats .sx-stat__go { top: 50%; right: 14px; translate: 0 -50%; }
+  .play .home__island { align-self: start; padding-top: 14px; padding-bottom: 14px; }
+  .play .home__island .sx-sub { margin: 0; }
+  .play .home__week { align-content: start; align-self: stretch; }
+  .play .home__week .sx-chart { height: 116px; padding-top: var(--sp-4); }
+  .play .home__rival { align-self: stretch; }
+}
+.sx-hero__sub { margin: 0 0 6px; max-width: 34ch; font-size: 1rem; font-weight: 700; line-height: 1.4; opacity: 0.85; }
+@media (min-width: 900px) { .play .home__hero .sx-hero__sub { font-size: 1.1rem; } }

@@ -110,11 +110,12 @@ export function CtaPill({ children }: { children: ReactNode }) {
 }
 
 /* ---------- hero card ---------- */
-export function HeroCard({ world, href, eyebrow, title, cta, art, artAlt = "", children }: { world?: string; href: string; eyebrow: ReactNode; title: ReactNode; cta: string; art?: string; artAlt?: string; children?: ReactNode }) {
+export function HeroCard({ world, href, eyebrow, title, sub, cta, art, artAlt = "", children }: { world?: string; href: string; eyebrow: ReactNode; title: ReactNode; sub?: ReactNode; cta: string; art?: string; artAlt?: string; children?: ReactNode }) {
   return (
     <Link href={href} className="sx-hero" aria-label={`${cta}: ${typeof title === "string" ? title : eyebrow}`} {...worldVars(world)}>
       <p className="sx-eyebrow sx-hero__eyebrow">{eyebrow}</p>
       <h2 className="sx-hero__title">{title}</h2>
+      {sub && <p className="sx-hero__sub">{sub}</p>}
       <div className="sx-hero__row">
         <CtaPill>{cta}</CtaPill>
         {children}

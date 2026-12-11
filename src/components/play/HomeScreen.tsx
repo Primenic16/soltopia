@@ -141,6 +141,7 @@ function Continue({ h }: { h: ReturnType<typeof homeData> }) {
       href={missionHref(world.id, mission.id)}
       eyebrow={`${h.fresh ? "Start" : "Continue"} · World ${world.num}${mentor ? ` with ${mentor.name}` : ""}`}
       title={<HighlightLast text={mission.title} />}
+      sub={mission.goal}
       cta={h.fresh ? "Start" : "Continue"}
       art={art}
       artAlt={mentor ? `${mentor.name}, ${world.title} mentor` : ""}
