@@ -807,6 +807,15 @@ a.sx-act:active { transform: translateY(var(--press)); box-shadow: var(--shadow-
    No island backdrop, no scene behind the path, no textures. Cards and characters carry the colour. */
 html:has(.play), body:has(.play) { background: #f6f3fc; }
 .play[data-theme="minimal"] { min-height: 100dvh; background: var(--c-bg-app); }
+/* Owner, 2026-12-11: the logo's waves (ChatGPT art, art/source/bg/waves_bg_v1.png) as a backdrop on
+   pale screens, a band at the top and a bigger one at the bottom, fixed to the window. Shown at full
+   colour first; --bg-waves-opacity is the one knob the owner tunes. Cards and the nav sit on top. */
+.play[data-theme="minimal"] { --bg-waves-opacity: 1; isolation: isolate; }
+.play[data-theme="minimal"]::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: var(--bg-waves-opacity);
+  background: url("/art/bg/waves_v1_top.webp") center top / 100% auto no-repeat, url("/art/bg/waves_v1_bottom.webp") center bottom / 100% auto no-repeat;
+}
+@media (min-aspect-ratio: 1/1) { .play[data-theme="minimal"]::before { background-size: 100% 22vh, 100% 42vh; } }
 .play[data-theme="minimal"].play--world { background: linear-gradient(180deg, color-mix(in srgb, var(--w-soft, var(--c-accent-soft)) 75%, var(--c-bg-app)) 0, var(--c-bg-app) 560px) var(--c-bg-app); }
 /* the world stage as one rounded "moment" card */
 .play[data-theme="minimal"] .stage--card { margin: 0; border-radius: 28px; }
