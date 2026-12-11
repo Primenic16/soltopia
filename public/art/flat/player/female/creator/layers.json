@@ -27,7 +27,10 @@
   "golden",
   "tan",
   "brown",
-  "deep"
+  "deep",
+  "porcelain",
+  "warm",
+  "ebony"
  ],
  "hairColours": [
   "black",
@@ -35,7 +38,12 @@
   "brown",
   "auburn",
   "blonde",
-  "pink"
+  "pink",
+  "ginger",
+  "platinum",
+  "silver",
+  "blue",
+  "mint"
  ],
  "defaultSkin": "golden",
  "defaultHairColour": "dark_brown",
