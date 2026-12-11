@@ -17,7 +17,7 @@ import { CandleChart } from "@/components/chart/CandleChart";
 import { Bars, VisualView } from "@/components/chart/Visuals";
 import { FillView, MatchView, OrderView } from "@/components/play/Exercises";
 import { ArtSlot, ProgressBar, SoundToggle, TactileButton, Tape } from "@/components/ui";
-import { play } from "@/lib/sound";
+import { kaching, play } from "@/lib/sound";
 import { ReactBubble, type Reactor } from "./Motion";
 import { HighlightLast, NextArrow } from "@/components/ui/kit";
 import { CardArt } from "@/components/cardart/CardArt";
@@ -71,7 +71,10 @@ export function MissionPlayer({
   // Answer sound, once per answer.
   const fb = state.feedback;
   useEffect(() => {
-    if (fb) play(fb.correct ? "correct" : "wrong");
+    if (fb) {
+      if (fb.correct) kaching();
+      else play("wrong");
+    }
   }, [fb]);
 
   const reported = useRef(false);

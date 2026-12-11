@@ -48,6 +48,53 @@ function unlock() {
   }
 }
 
+/**
+ * "Ka-ching!" for a right answer (owner, 2026-12-11: "like receiving cash"). Made in code, no file:
+ * a short noisy "ka" (the register drawer), then a bright two-note bell "ching" that rings out.
+ */
+export function kaching() {
+  if (isMuted() || !ctx) return;
+  if (ctx.state === "suspended") void ctx.resume();
+  const t = ctx.currentTime + 0.01;
+  const out = ctx.createGain();
+  out.gain.value = 0.55;
+  out.connect(ctx.destination);
+
+  // "ka": 40 ms of filtered noise with a sharp attack
+  const len = Math.floor(ctx.sampleRate * 0.05);
+  const noise = ctx.createBuffer(1, len, ctx.sampleRate);
+  const d = noise.getChannelData(0);
+  for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len) ** 2;
+  const ns = ctx.createBufferSource();
+  ns.buffer = noise;
+  const bp = ctx.createBiquadFilter();
+  bp.type = "bandpass";
+  bp.frequency.value = 1800;
+  bp.Q.value = 0.9;
+  const ng = ctx.createGain();
+  ng.gain.value = 0.9;
+  ns.connect(bp).connect(ng).connect(out);
+  ns.start(t);
+
+  // "ching": two bell strikes (E7 then G#7 shimmer), each a few bright partials ringing out
+  const bell = (at: number, base: number, level: number, ring: number) => {
+    for (const [mult, amp] of [[1, 1], [2.01, 0.5], [2.76, 0.32], [5.4, 0.16]] as const) {
+      const o = ctx!.createOscillator();
+      const g = ctx!.createGain();
+      o.type = "sine";
+      o.frequency.value = base * mult;
+      g.gain.setValueAtTime(0, at);
+      g.gain.linearRampToValueAtTime(level * amp, at + 0.004);
+      g.gain.exponentialRampToValueAtTime(0.0001, at + ring);
+      o.connect(g).connect(out);
+      o.start(at);
+      o.stop(at + ring + 0.05);
+    }
+  };
+  bell(t + 0.06, 2637, 0.32, 0.5);
+  bell(t + 0.13, 3322, 0.36, 0.9);
+}
+
 export function play(name: SfxName) {
   if (isMuted() || !ctx) return;
   const buf = buffers.get(name);
