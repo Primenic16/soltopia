@@ -62,7 +62,14 @@
       "title": "Anything people agree on: money",
       "body": "Ellie points at one of her paintings: \"Why can a bit of paper buy that?\" Long ago, people swapped goods directly, which is called **barter**. Then came shells, salt and metal coins. **Money** is anything people **agree** to accept as payment, and it works because of **trust**. Today it's often just numbers in a banking app.",
       "why": "crypto is new money, and it only works if people agree to use it.",
-      "art": "cb.m1.card1"
+      "art": "cb.m1.card1",
+      "tv": {
+        "src": "/history/lydian-coin.jpg",
+        "alt": "A Lydian electrum coin with a lion head, about 600 BC",
+        "credit": "Classical Numismatic Group, CC BY-SA 3.0, via Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Electrum_trite,_Alyattes,_Lydia,_620-563_BC.jpg",
+        "caption": "One of the first coins: Lydia (modern Turkey), about 600 BC."
+      }
     },
     {
       "kind": "card",
