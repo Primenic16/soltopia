@@ -831,8 +831,10 @@ def layers(base):
 
 def _job(job):
     kind, base, f, edges = job
-    if kind == "build":
-        rgba = neck_fix_build(np.asarray(Image.open(f).convert("RGBA")), base, edges)
+    if kind in ("build", "base"):
+        rgba = np.asarray(Image.open(f).convert("RGBA"))
+        if kind == "build":  # swim bases (base_*.png) get their neck in make_swim_base.py
+            rgba = neck_fix_build(rgba, base, edges)
         st = analyse(rgba, head=False)
         for sk, col in SKINS.items():
             write(recolor(rgba, col, None, st), Path("tones") / sk / f.name, base)
@@ -852,6 +854,7 @@ def run_all(bases=("female", "male"), workers=5):
         src = ART / "hd" / "creator" / base
         edges = head_neck_edges(base)
         jobs += [("build", base, f, edges) for f in sorted(src.glob("build_*.png"))]
+        jobs += [("base", base, f, edges) for f in sorted(src.glob("base_*.png"))]
         jobs += [("hair", base, f, edges) for f in sorted(src.glob("hair_*.png"))]
     with Pool(workers) as pool:
         for done in pool.imap_unordered(_job, jobs):
@@ -868,6 +871,7 @@ def write_layers_json(base):
     d["defaultSkin"], d["defaultHairColour"] = "golden", "dark_brown"
     d["pattern"] = {
         "build": f"/art/flat/player/{base}/creator/<skin>/build_<build>.webp",
+        "swimBase": f"/art/flat/player/{base}/creator/<skin>/base_<build>.webp",
         "hair": f"/art/flat/player/{base}/creator/<skin>/<hairColour>/hair_<NN>_<style>.webp",
     }
     lj.write_text(json.dumps(d, indent=1))

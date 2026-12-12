@@ -49,6 +49,7 @@
  "defaultHairColour": "dark_brown",
  "pattern": {
   "build": "/art/flat/player/female/creator/<skin>/build_<build>.webp",
+  "swimBase": "/art/flat/player/female/creator/<skin>/base_<build>.webp",
   "hair": "/art/flat/player/female/creator/<skin>/<hairColour>/hair_<NN>_<style>.webp"
  }
 }
