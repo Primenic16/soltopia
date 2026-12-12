@@ -8,6 +8,9 @@ const mobile = process.env.SOLTOPIA_TARGET === "mobile";
 // SOLTOPIA_TARGET=cloudflare is the hosted API + website on Cloudflare Workers (npm run cf:build, OpenNext).
 // A Worker has no disk, so lessons load from a bundle generated at build time (load.worker.ts).
 const cloudflare = process.env.SOLTOPIA_TARGET === "cloudflare";
+// Dev-only pages (src/app/play/dev/**/page.dev.tsx) exist only under `next dev`: production builds (web,
+// Cloudflare and store) don't build them at all, so they 404 live and cost no cache writes (owner, 2026-12-12).
+const devPages = process.env.NODE_ENV === "development";
 
 // One id per build (owner, 2026-12-12: open tabs reload themselves after a new deploy). Next uses it for
 // its own version-skew check (deploymentId: ?dpl= on assets, hard reload on a mismatched navigation),
@@ -22,6 +25,7 @@ const nextConfig: NextConfig = {
   ...(mobile ? {} : { deploymentId: BUILD_ID }),
   env: { NEXT_PUBLIC_BUILD_ID: BUILD_ID },
   // Cache Components can't be used with a static export (Next 16), so the store build turns them off.
+  pageExtensions: mobile ? ["tsx"] : devPages ? ["dev.tsx", "tsx", "ts", "jsx", "js"] : ["tsx", "ts", "jsx", "js"],
   cacheComponents: !mobile,
   partialPrefetching: !mobile,
   ...(mobile
@@ -29,7 +33,6 @@ const nextConfig: NextConfig = {
         output: "export",
         // Own folder, so a store build never touches .next (a running `next start` reads it).
         distDir: "out-mobile",
-        pageExtensions: ["tsx"],
         trailingSlash: true,
         images: { unoptimized: true },
       }
