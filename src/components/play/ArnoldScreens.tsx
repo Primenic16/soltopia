@@ -7,6 +7,7 @@
 import { CoinOfShift } from "./CoinOfShift";
 import { CoinGeckoCredit } from "./CoinGecko";
 import { LiveSource } from "./LiveSource";
+import { api } from "@/lib/api";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import type { Mission, QuestionStep } from "@/lib/lesson/types";
@@ -48,7 +49,7 @@ function useLive<T>(url: string, refreshMs?: number) {
 let shared: { at: number; p: Promise<Billboard> } | null = null;
 function getBillboard(force = false): Promise<Billboard> {
   if (!force && shared && Date.now() - shared.at < 60_000) return shared.p;
-  const p = fetch("/api/billboard", { cache: "no-store" }).then(async (res) => {
+  const p = fetch(api("/api/billboard"), { cache: "no-store" }).then(async (res) => {
     const body = await res.json();
     if (!res.ok) throw new Error(body?.error ?? "Live data unavailable");
     return body as Billboard;
