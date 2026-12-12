@@ -42,11 +42,47 @@ function useLive<T>(url: string, refreshMs?: number) {
   return { load, retry: get };
 }
 
+// One shared billboard request for the whole page: the CoinGecko strip at the top of Home and
+// Arnold's board below it read the same response, so Home costs one /api/billboard call, not two.
+let shared: { at: number; p: Promise<Billboard> } | null = null;
+function getBillboard(force = false): Promise<Billboard> {
+  if (!force && shared && Date.now() - shared.at < 60_000) return shared.p;
+  const p = fetch("/api/billboard", { cache: "no-store" }).then(async (res) => {
+    const body = await res.json();
+    if (!res.ok) throw new Error(body?.error ?? "Live data unavailable");
+    return body as Billboard;
+  });
+  shared = { at: Date.now(), p };
+  p.catch(() => {
+    if (shared?.p === p) shared = null;
+  });
+  return p;
+}
+
+/** Live billboard data (prices + the whole market), refreshed every 2 minutes, shared by every caller. */
+export function useBillboard() {
+  const [load, setLoad] = useState<Load<Billboard>>({ status: "loading" });
+  const get = useCallback(async (force = false) => {
+    try {
+      setLoad({ status: "ready", data: await getBillboard(force) });
+    } catch (e) {
+      setLoad((prev) => (prev.status === "ready" ? prev : { status: "error", message: e instanceof Error ? e.message : "Live data unavailable" }));
+    }
+  }, []);
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    void get();
+    const t = setInterval(() => void get(), 120_000);
+    return () => clearInterval(t);
+  }, [get]);
+  return { load, retry: () => get(true) };
+}
+
 const timeOf = (iso: string) => new Date(iso).toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" });
 
 /** The island billboard: live prices, Arnold beside it, one line per coin in turn. */
 export function ArnoldBillboard({ deskHref = "/play/desk" }: { deskHref?: string | null }) {
-  const { load, retry } = useLive<Billboard>("/api/billboard", 120_000);
+  const { load, retry } = useBillboard();
   const [i, setI] = useState(0);
   const n = load.status === "ready" ? load.data.items.length : 0;
   useEffect(() => {

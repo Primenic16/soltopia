@@ -1677,3 +1677,50 @@ svg.icon-solid path { stroke: none !important; }
 /* QC e18788e: pale lilac fabric melted into the card, so the clothes sit on a tinted tile */
 .shop__clothes-tile { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 16px; background: #e4dafb; }
 .shop__clothes-tile img { width: 54px; height: 54px; object-fit: contain; filter: drop-shadow(0 2px 3px rgba(60, 30, 120, 0.25)); }
+
+/* ── Live CoinGecko market strip: first thing on Home (owner 2026-12-12) ─────────────────── */
+.mstrip { margin: 0 0 var(--sp-4); }
+.mstrip__top { display: flex; align-items: center; gap: 6px; margin: 0 2px 8px; font-size: var(--fs-sm); font-weight: 800; color: var(--c-ink); }
+.mstrip__top .cg--credit { margin: 0; justify-content: flex-start; font-size: var(--fs-sm); }
+.mstrip__top .cg--credit .cg__link { padding: 2px 9px; }
+.mstrip__live { width: 9px; height: 9px; border-radius: 50%; background: var(--c-mint-deep); box-shadow: 0 0 0 0 rgb(10 158 97 / 0.5); animation: mstrip-pulse 2s ease-out infinite; flex: none; }
+@keyframes mstrip-pulse { 70% { box-shadow: 0 0 0 7px rgb(10 158 97 / 0); } 100% { box-shadow: 0 0 0 0 rgb(10 158 97 / 0); } }
+@media (prefers-reduced-motion: reduce) { .mstrip__live { animation: none; } }
+.mstrip__title { text-transform: uppercase; letter-spacing: 0.06em; font-size: var(--fs-xs); font-weight: 900; }
+
+.mstrip__body { display: block; width: 100%; padding: 10px; border: var(--line) solid var(--c-ink); border-radius: var(--r-lg); background: var(--c-cream); box-shadow: var(--shadow); text-align: left; font: inherit; color: var(--c-ink); cursor: pointer; transition: transform 0.12s, box-shadow 0.12s; }
+.mstrip__body:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--c-ink); }
+.mstrip__body:focus-visible { outline: 3px solid var(--c-purple); outline-offset: 3px; }
+.mstrip__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.mstrip__grid--wait { min-height: 178px; border: var(--line) solid var(--c-ink); border-radius: var(--r-lg); background: linear-gradient(90deg, var(--c-sky-soft), #fff, var(--c-sky-soft)) 0 0 / 200% 100%; animation: mstrip-wait 1.4s linear infinite; }
+@keyframes mstrip-wait { to { background-position: -200% 0; } }
+
+.mstrip__tile { display: flex; flex-direction: column; gap: 2px; min-width: 0; padding: 9px 10px 8px; border: var(--line-thin) solid var(--c-ink); border-radius: var(--r-md); background: var(--c-sun-soft); }
+.mstrip__tile.is-big { grid-column: 1 / -1; padding: 10px 14px; background: var(--c-sky-soft); }
+.mstrip__tile--solana { background: var(--c-purple-soft); }
+.mstrip__tile--dom { background: var(--c-mint-soft); }
+.mstrip__label { font-size: var(--fs-xs); font-weight: 800; color: var(--c-ink-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mstrip__value { font-family: var(--f-display); font-size: clamp(1.05rem, 4.6vw, 1.4rem); font-weight: 900; line-height: 1.1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mstrip__tile.is-big .mstrip__value { font-size: clamp(2rem, 10vw, var(--fs-num)); }
+.mstrip__change { font-size: var(--fs-xs); font-weight: 900; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.mstrip__tile.is-big .mstrip__change { font-size: var(--fs-md); }
+.mstrip__change small { font-weight: 700; color: var(--c-ink-soft); }
+.mstrip__change--note { font-weight: 700; color: var(--c-ink-soft); }
+.mstrip__tile.is-up .mstrip__change { color: #087a4b; }
+.mstrip__tile.is-down .mstrip__change { color: #c42746; }
+.mstrip__tile.is-flat .mstrip__change { color: var(--c-ink-soft); }
+.mstrip__foot { display: flex; justify-content: space-between; gap: 8px; margin: 8px 2px 0; font-size: var(--fs-xs); font-weight: 700; color: var(--c-ink-soft); }
+.mstrip__what { color: var(--c-purple-deep); font-weight: 900; }
+.mstrip__msg { margin: 0; padding: 14px; border: var(--line) solid var(--c-ink); border-radius: var(--r-lg); background: var(--c-coral-soft); font-size: var(--fs-sm); font-weight: 700; }
+.mstrip__msg button { font: inherit; font-weight: 900; color: var(--c-purple-deep); background: none; border: 0; text-decoration: underline; cursor: pointer; }
+
+.mstrip-sheet { display: grid; gap: 12px; color: var(--c-ink); }
+.mstrip-sheet__head { display: flex; gap: 10px; align-items: flex-end; }
+.mstrip-sheet__gecko { width: 72px; flex: none; }
+.mstrip-sheet__head p { margin: 0; padding: 10px 12px; border: var(--line-thin) solid var(--c-ink); border-radius: var(--r-md) var(--r-md) var(--r-md) 4px; background: var(--c-mint-soft); font-size: var(--fs-sm); font-weight: 600; }
+.mstrip-sheet__head b { display: block; font-weight: 900; }
+.mstrip-sheet__list { margin: 0; display: grid; gap: 4px; font-size: var(--fs-sm); }
+.mstrip-sheet__list dt { font-weight: 900; margin-top: 6px; }
+.mstrip-sheet__list dd { margin: 0; color: var(--c-ink-soft); }
+.mstrip-sheet__note { margin: 0; padding: 8px 10px; border-radius: var(--r-sm); background: var(--c-sun-soft); font-size: var(--fs-xs); font-weight: 700; }
+.mstrip-sheet__actions { display: grid; gap: 8px; }

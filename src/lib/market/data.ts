@@ -8,7 +8,7 @@ import { buildDailyRival, seeded, type RivalSeries } from "./rival";
 import { isCopy, isStable, type PoolCoin, type RivalMarket } from "./rivalPool";
 import { buildDesk, DESK_COINS } from "./desk";
 import { bandOf, buildCoinDesk, pickCoin, shiftOf } from "./coinDesk";
-import { buildBillboard, BILLBOARD_COINS } from "./billboard";
+import { buildBillboard, buildPulse, BILLBOARD_COINS } from "./billboard";
 
 export async function cachedOhlc(id: string, days: OhlcDays) {
   "use cache";
@@ -143,8 +143,9 @@ export const RIVAL_COINS = [
 
 /** Arnold's billboard: live prices, refreshed every couple of minutes for everyone. */
 export async function cachedBillboard() {
-  const { rows, fetchedAt } = await cachedMarkets([...BILLBOARD_COINS]);
-  return buildBillboard(rows, fetchedAt);
+  // /global is a nice-to-have: the coin prices still show if it fails.
+  const [{ rows, fetchedAt }, global] = await Promise.all([cachedMarkets([...BILLBOARD_COINS]), cachedGlobal().then((g) => g.global).catch(() => null)]);
+  return { ...buildBillboard(rows, fetchedAt), market: buildPulse(global) };
 }
 
 /**
