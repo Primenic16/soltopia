@@ -4,8 +4,7 @@
   "title": "Crypto Basics",
   "blurb": "What money is, what crypto is, how a blockchain works, and Solana's place in it.",
   "art": {
-    "diorama": "cb.diorama",
-    "fragment": "atlas.fragment"
+    "diorama": "cb.diorama"
   },
   "missions": [
     "cb-01-money",

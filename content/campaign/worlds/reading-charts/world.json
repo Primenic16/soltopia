@@ -4,8 +4,7 @@
   "title": "Reading Charts",
   "blurb": "Support and resistance, breakouts, moving averages and chart patterns that matter.",
   "art": {
-    "diorama": "rc.diorama",
-    "fragment": "atlas.fragment"
+    "diorama": "rc.diorama"
   },
   "missions": [
     "rc-01-support-resistance",

@@ -1,4 +1,4 @@
-// Pure progression rules: XP, streaks, Atlas fragments. Unlocks: src/lib/campaign/unlocks.ts.
+// Pure progression rules: XP and streaks. Unlocks: src/lib/campaign/unlocks.ts.
 // Rewards go through a ledger keyed by mission, so replaying a mission can
 // never pay its first-completion reward twice. Storage lives in progressionStore.ts.
 
@@ -21,8 +21,6 @@ export type Ledger = {
   firstClear: string[];
   /** Highest star count paid for, per mission */
   starsPaid: Record<string, number>;
-  /** Mission ids whose Atlas fragment was granted */
-  fragments: string[];
   /** Mission ids whose conquer bonus was paid */
   conquerPaid: string[];
 };
@@ -120,7 +118,7 @@ export function emptyProgression(): ProgressionState {
     lastDay: null,
     today: { day: null, xp: 0 },
     missions: {},
-    ledger: { firstClear: [], starsPaid: {}, fragments: [], conquerPaid: [] },
+    ledger: { firstClear: [], starsPaid: {}, conquerPaid: [] },
     rival: {},
     wallet: null,
     proofs: {},
@@ -134,7 +132,6 @@ export type MissionResult = { missionId: string; stars: 1 | 2 | 3; conquered: bo
 
 export type Award = {
   xp: number;
-  fragment: boolean;
   firstClear: boolean;
   newBestStars: boolean;
   conquerBonus: boolean;
@@ -155,7 +152,7 @@ export function dayBefore(day: string): string {
 
 /**
  * Apply a finished mission. Pure: returns the next state and what was awarded.
- * - First clear: base XP + one Atlas fragment, once per mission, ever.
+ * - First clear: base XP, once per mission, ever.
  * - Stars: XP only for stars above the best already paid.
  * - Conquer bonus: once per mission, the first time the real-data challenge is all correct.
  * - Replays: a small fixed XP so practice still counts, capped by the ledger rules above.
@@ -171,7 +168,6 @@ export function applyMissionResult(
   const ledger: Ledger = {
     firstClear: [...prev.ledger.firstClear],
     starsPaid: { ...prev.ledger.starsPaid },
-    fragments: [...prev.ledger.fragments],
     conquerPaid: [...prev.ledger.conquerPaid],
   };
   const lines: Award["lines"] = [];
@@ -197,8 +193,6 @@ export function applyMissionResult(
     lines.push({ label: "Real market challenge", xp: REWARDS.conquerXp });
   }
 
-  const fragment = !ledger.fragments.includes(id);
-  if (fragment) ledger.fragments.push(id);
 
 
   const old = prev.missions[id];
@@ -231,7 +225,7 @@ export function applyMissionResult(
   );
   const topia = grant(streak.state, topiaGain, `mission-${id}`, now);
   const state: ProgressionState = { ...touched, missions: { ...prev.missions, [id]: record }, ledger, missionDays, topia };
-  return { state, award: { xp, fragment, firstClear, newBestStars, conquerBonus, streakAfter: state.streak, lines, topia: topiaGain } };
+  return { state, award: { xp, firstClear, newBestStars, conquerBonus, streakAfter: state.streak, lines, topia: topiaGain } };
 }
 
 /** Counts activity on `today`: adds XP, moves the streak (+1 on a new day, reset after a gap).
@@ -322,7 +316,8 @@ export function migrate(raw: unknown): ProgressionState {
     lastDay: typeof r.lastDay === "string" ? r.lastDay : null,
     today: r.today && typeof r.today.xp === "number" ? r.today : base.today,
     missions: r.missions ?? {},
-    ledger: { ...base.ledger, ...(r.ledger ?? {}) },
+    // The Lost Atlas was dropped (owner, 2026-12-12): old saves may still carry ledger.fragments; it's ignored.
+    ledger: (({ fragments: _dropped, ...l }: Partial<Ledger> & { fragments?: unknown }) => ({ ...base.ledger, ...l }))(r.ledger ?? {}),
     rival: r.rival ?? {},
     ...(r.quests && typeof r.quests === "object" ? { quests: r.quests } : {}),
     ...(r.topia ? { topia: readTopia(r.topia) } : {}),

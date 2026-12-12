@@ -24,7 +24,7 @@ export type WorldSummary = {
   status: WorldStatus;
   title: string;
   blurb: string;
-  art: { diorama?: string; fragment?: string };
+  art: { diorama?: string };
   missions: MissionSummary[];
   mastery: MissionSummary | null;
 };
@@ -43,7 +43,7 @@ export type WorldFile = {
   status: WorldStatus;
   title: string;
   blurb: string;
-  art?: { diorama?: string; fragment?: string };
+  art?: { diorama?: string };
   missions: string[];
   mastery: string | null;
 };

@@ -117,11 +117,11 @@ function HudItem({ icon, value, label, title, className = "" }: { icon: ReactNod
 
 /**
  * The top bar on menu screens (map, world, rival, My Sollie): one white rounded bar with
- * today's XP against the daily goal, total XP, streak and Atlas fragments, and your avatar.
+ * today's XP against the daily goal, total XP, streak, $TOPIA and your avatar.
  * Every number is from the save. Back button sits outside the bar when there is one.
  */
 export function Hud({ p, campaign, back }: { p: ProgressionState; campaign: CampaignIndex; back?: { href: string; label: string } }) {
-  void campaign; // kept in the props: Atlas fragments now live on the Sollie screen
+  void campaign; // kept in the props for callers
   const streak = liveStreak(p, today());
   const topia = readTopia(p.topia).balance;
   return (

@@ -18,7 +18,9 @@ test("a v2 save upgrades to v3 without losing anything", () => {
   assert.equal(s.xp, 140);
   assert.equal(s.streak, 3);
   assert.equal(s.missions["mf-01-supply-demand"].stars, 2);
-  assert.deepEqual(s.ledger.fragments, ["mf-01-supply-demand"]);
+  // The Lost Atlas was dropped: an old save with fragments still loads, and the field is gone.
+  assert.equal("fragments" in s.ledger, false);
+  assert.deepEqual(s.ledger.firstClear, ["mf-01-supply-demand"]);
   assert.equal(s.profile.name, "Ana");
   assert.equal(s.profile.roast, "savage");
   assert.equal(s.profile.onboarded, true);

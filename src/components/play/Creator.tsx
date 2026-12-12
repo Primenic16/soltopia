@@ -56,7 +56,7 @@ export function Creator({ look, onChange, title, hint = "Make your look. Sollie 
             <button key={s.id} type="button" role="radio" aria-checked={swatch(HAIR_COLORS, look.hairColor).id === s.id} aria-label={s.label} title={s.label} style={{ background: s.show }} onClick={() => set({ hairColor: s.id })} />
           ))}
         </div>
-        {soon && <p className="cast__soon">Clothes and eye styles are being drawn. They&apos;ll appear here, and in the shop.</p>}
+        {soon && <p className="cast__soon">Clothes are being drawn. They&apos;ll appear here, and in the shop.</p>}
       </div>
     </>
   );

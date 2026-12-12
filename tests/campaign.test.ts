@@ -48,7 +48,6 @@ test("full campaign: 66 missions unlock strictly in order, world by world", () =
   }
   assert.equal(played, 66);
   assert.ok(Object.values(u.worlds).every((s) => s === "complete"));
-  assert.equal(p.ledger.fragments.length, 66, "one fragment per mission, never twice");
 });
 
 test("mastery gates the next world; planned worlds never open and are skipped over", () => {

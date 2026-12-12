@@ -74,12 +74,10 @@ test("rewards: first clear pays once, replays never double-pay", () => {
   let s = emptyProgression();
   const r1 = applyMissionResult(s, { missionId: "m1", stars: 2, conquered: true }, now, "2026-12-09");
   assert.equal(r1.award.xp, REWARDS.firstClearXp + 2 * REWARDS.perStarXp + REWARDS.conquerXp);
-  assert.equal(r1.award.fragment, true);
   s = r1.state;
 
   const r2 = applyMissionResult(s, { missionId: "m1", stars: 2, conquered: true }, now, "2026-12-09");
   assert.equal(r2.award.xp, REWARDS.replayXp, "same result again: practice XP only");
-  assert.equal(r2.award.fragment, false);
   assert.equal(r2.award.conquerBonus, false);
   s = r2.state;
 
@@ -87,7 +85,6 @@ test("rewards: first clear pays once, replays never double-pay", () => {
   assert.equal(r3.award.xp, REWARDS.replayXp + REWARDS.perStarXp, "only the one new star is paid");
   assert.equal(r3.state.missions.m1.stars, 3);
   assert.equal(r3.state.missions.m1.conquered, true, "conquered stays true");
-  assert.equal(r3.state.ledger.fragments.length, 1);
 });
 
 test("streaks: +1 next day, reset after a gap, same day unchanged", () => {

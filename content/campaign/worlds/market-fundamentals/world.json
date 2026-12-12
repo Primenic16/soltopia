@@ -4,8 +4,7 @@
   "title": "Market Fundamentals",
   "blurb": "Why prices move, how to read a candle, and how to spot a trend.",
   "art": {
-    "diorama": "mf.diorama",
-    "fragment": "atlas.fragment"
+    "diorama": "mf.diorama"
   },
   "missions": [
     "mf-01-supply-demand",
