@@ -34,7 +34,8 @@ WEB_H = 1440
 SKINS = {
     "fair": (252, 212, 176),
     "light": (246, 184, 128),
-    "golden": None,  # original
+    # owner 2026-12-12: the drawn orange read as orange, not skin; golden is now a warm medium tan (#D9A066)
+    "golden": (217, 160, 102),
     "tan": (214, 132, 74),
     "brown": (160, 92, 54),
     "deep": (106, 62, 42),
