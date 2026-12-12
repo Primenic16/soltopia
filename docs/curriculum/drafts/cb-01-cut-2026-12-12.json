@@ -1,0 +1,174 @@
+{
+  "note": "Steps cut from cb-01-money on 2026-12-12 (critique #2: mission 1.1 too long). Kept for reference; restore by id.",
+  "steps": [
+    {
+      "kind": "card",
+      "id": "h1",
+      "phase": "learn",
+      "title": "Where did money come from?",
+      "body": "Ellie pulls an old box off a shelf. \"Money is much older than you think!\"\n- Long ago: **shells** (cowries), **salt** and metal\n- About 600 BC: the first **coins**, in **Lydia** (modern Turkey)\n- About 1,000 years ago: **paper money** in China",
+      "why": "money keeps changing form; crypto is the newest chapter.",
+      "art": "cb.m1.card11",
+      "tv": {
+        "src": "/history/lydian-coin.jpg",
+        "alt": "A Lydian electrum coin with a lion head, about 600 BC",
+        "credit": "Classical Numismatic Group, CC BY-SA 3.0, via Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Electrum_trite,_Alyattes,_Lydia,_620-563_BC.jpg",
+        "caption": "One of the world's first coins."
+      }
+    },
+    {
+      "kind": "choice",
+      "id": "k1",
+      "phase": "practise",
+      "prompt": "Long ago, what did people use as money?",
+      "choices": [
+        {
+          "id": "shells",
+          "label": "Shells, salt and metal"
+        },
+        {
+          "id": "cards",
+          "label": "Bank cards"
+        },
+        {
+          "id": "apps",
+          "label": "Phone apps"
+        }
+      ],
+      "answer": "shells",
+      "explain": "Shells (cowries), salt and metal came long before coins and paper money."
+    },
+    {
+      "kind": "card",
+      "id": "c8",
+      "phase": "learn",
+      "title": "Why money works: trust",
+      "body": "None of those is magic. A note works because of **trust**: Ellie takes it because she trusts the next person will take it too. Sollie winks: \"Same reason everyone trusts my lessons.\"",
+      "why": "money is a shared agreement, not something with magic value.",
+      "art": "cb.m1.card8"
+    },
+    {
+      "kind": "card",
+      "id": "c2",
+      "phase": "learn",
+      "title": "What is barter?",
+      "body": "Before money, people swapped goods directly. That's called **barter**. A fisher who wants shoes has to find a shoemaker who wants fish, right now. That rarely lines up. **Money** fixes it: sell your fish to anyone, then buy shoes from anyone.",
+      "why": "money makes swapping easy, and any new money has to do that job well.",
+      "art": "cb.m1.card5"
+    },
+    {
+      "kind": "choice",
+      "id": "k2",
+      "phase": "practise",
+      "prompt": "Why does a note work as money?",
+      "choices": [
+        {
+          "id": "trust",
+          "label": "People trust the next person will take it too"
+        },
+        {
+          "id": "paper",
+          "label": "The paper is valuable"
+        },
+        {
+          "id": "magic",
+          "label": "Notes can't be refused"
+        }
+      ],
+      "answer": "trust",
+      "explain": "Money works on trust: you take a note because others will take it too."
+    },
+    {
+      "kind": "card",
+      "id": "c4",
+      "phase": "learn",
+      "title": "What makes good money?",
+      "body": "Could a painting be money? Not really: you can't cut one in half for change. **Good money** is:\n- Hard to copy\n- Easy to split into small amounts\n- Easy to carry",
+      "why": "any money, crypto included, is judged on these three things.",
+      "art": "cb.m1.card6"
+    },
+    {
+      "kind": "card",
+      "id": "c9",
+      "phase": "learn",
+      "title": "Example: gold, notes and digital money",
+      "body": "How each kind measures up:\n- Gold: hard to fake but heavy.\n- Paper notes: light, but need special printing to stop forgers.\n- Digital money: easy to carry but easy to **copy**, unless someone **checks** every payment.",
+      "why": "stopping copies is the big problem crypto had to solve.",
+      "art": "cb.m1.card9"
+    },
+    {
+      "kind": "choice",
+      "id": "k4",
+      "phase": "practise",
+      "prompt": "Why can't a painting work well as money?",
+      "choices": [
+        {
+          "id": "split",
+          "label": "You can't split it into small amounts for change"
+        },
+        {
+          "id": "carry",
+          "label": "It's too easy to carry"
+        },
+        {
+          "id": "copy",
+          "label": "It's too hard to copy"
+        }
+      ],
+      "answer": "split",
+      "explain": "Good money splits into small amounts. You can't cut a painting in half for change."
+    },
+    {
+      "kind": "fill",
+      "id": "k5",
+      "phase": "practise",
+      "prompt": "Fill the gap.",
+      "explain": "Digital money is easy to copy, so someone has to check every payment. Without a check, the same money could be spent twice.",
+      "text": "Digital money is easy to copy, unless someone ___ every payment.",
+      "options": [
+        "checks",
+        "deletes",
+        "prints"
+      ],
+      "answer": [
+        "checks"
+      ]
+    },
+    {
+      "kind": "card",
+      "id": "c5",
+      "phase": "learn",
+      "title": "Meet the central bank",
+      "body": "So who makes the notes in Ellie's till? A **central bank** is the official bank that creates a country's money and decides how much of it exists. Examples: the US Federal Reserve for dollars, the European Central Bank for euros.",
+      "why": "today, a few big institutions decide how much money exists.",
+      "art": "cb.m1.card3"
+    },
+    {
+      "kind": "card",
+      "id": "c10",
+      "phase": "learn",
+      "title": "What do commercial banks do?",
+      "body": "**Commercial banks** are the ones you open accounts with. They hold that money for you and keep the **records** of who owns what. Sollie: \"Think of them as the island's official scorekeepers.\"",
+      "why": "today, banks keep all the records, and you have to trust them.",
+      "art": "cb.m1.card10"
+    },
+    {
+      "kind": "match",
+      "id": "k6",
+      "phase": "practise",
+      "prompt": "Match each bank to its job.",
+      "explain": "Central banks create a country's money; commercial banks hold your account and keep the records.",
+      "pairs": [
+        {
+          "left": "Central bank",
+          "right": "Creates a country's money"
+        },
+        {
+          "left": "Commercial bank",
+          "right": "Holds your account and keeps records"
+        }
+      ]
+    }
+  ]
+}

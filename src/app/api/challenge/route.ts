@@ -2,7 +2,7 @@ import { CoinGeckoError } from "@/lib/coingecko/client";
 import { coinGeckoPlan } from "@/lib/coingecko/config";
 import { buildCandleReader, buildMarketPulse, buildTrendSpotter, combineByUtcDay, type TrendSeries } from "@/lib/market/challenges";
 import { cachedMarkets, cachedOhlc } from "@/lib/market/data";
-import { BASICS_COINS, buildCoinRanking, buildStablecoinPeg, buildSupplyCheck } from "@/lib/market/basics";
+import { BASICS_COINS, buildCoinRanking, buildPriceOrCap, buildStablecoinPeg, buildSupplyCheck } from "@/lib/market/basics";
 import { buildGlobalMarket, buildMovingAverage, buildPercentChange, buildRangeFinder, buildVolatilityCheck, type DailySeries } from "@/lib/market/daily";
 import { dailyCandlesBefore } from "@/lib/market/rival";
 import { cachedCategories, cachedCategoryMarkets, cachedExchanges, cachedGlobal, cachedPlatforms, cachedSearch, cachedSolPools, cachedTrendingPools } from "@/lib/market/data";
@@ -78,6 +78,10 @@ async function build(id: LiveChallengeId, focus: string): Promise<QuestionStep[]
         }
       }
       return buildTrendSpotter(series);
+    }
+    case "price-or-cap": {
+      const { rows, fetchedAt } = await cachedMarkets(BASICS_COINS);
+      return buildPriceOrCap(rows, fetchedAt);
     }
     case "coin-ranking":
     case "supply-check":

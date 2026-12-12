@@ -151,7 +151,7 @@ export type LiveStep = {
 };
 
 /** Real-data challenges the server can build. Add one here + in /api/challenge to use it in any mission. */
-export const LIVE_CHALLENGE_IDS = ["market-pulse", "candle-reader", "trend-spotter", "coin-ranking", "supply-check", "stablecoin-peg", "range-finder", "moving-average", "volatility-check", "global-market", "percent-change", "network-check", "token-address", "exchange-check", "ticker-check", "hype-check", "category-size", "pool-check", "onchain-activity"] as const;
+export const LIVE_CHALLENGE_IDS = ["price-or-cap", "market-pulse", "candle-reader", "trend-spotter", "coin-ranking", "supply-check", "stablecoin-peg", "range-finder", "moving-average", "volatility-check", "global-market", "percent-change", "network-check", "token-address", "exchange-check", "ticker-check", "hype-check", "category-size", "pool-check", "onchain-activity"] as const;
 export type LiveChallengeId = (typeof LIVE_CHALLENGE_IDS)[number];
 
 /** Allowed focus values per challenge; the first is the default. Only these reach CoinGecko. */
