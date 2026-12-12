@@ -749,17 +749,59 @@ def neck_fix_build(rgba, base, head_edges):
     band = reg[j0:j1]
     neckish = (band[..., 3] > 120) & (band[..., 0] > band[..., 2] + 60)  # warm skin, not tee or key
     band[..., 3] = np.where(neckish, 255, band[..., 3])
+    # 1a. the neck's left edge is a straight line down to the collar; where the old collar steps it inward
+    # (a pale notch, QC 7dca8c5 slim), the line is carried on and the gap painted neck
+    nk_all = (reg[..., 3] > 120) & (reg[..., 0] > reg[..., 2] + 60)
+    rows = range(max(0, j0 - 18), min(reg.shape[0], j1 + 10))
+    first = {r: np.nonzero(nk_all[r])[0].min() for r in rows if nk_all[r].any()}
+    fit = [r for r in range(j0 - 18, j0 - 4) if r in first]
+    if len(fit) >= 5:
+        k_, b_ = np.polyfit(fit, [first[r] for r in fit], 1)
+        nc_ = np.median(reg[fit[-1], first[fit[-1]] + 4:first[fit[-1]] + 20, :3], axis=0)
+        for r in rows:
+            if r not in first or r <= fit[-1]:
+                continue
+            e = int(round(k_ * r + b_))
+            if first[r] <= e + 1:
+                if r > j0 + 4:
+                    break  # back on the line (or the shoulder flare): done
+                continue
+            gap = slice(max(0, e), first[r])
+            palep = reg[r, gap, :3].min(-1) > 150
+            reg[r, gap, :3] = np.where(palep[:, None], nc_, reg[r, gap, :3])
+            reg[r, gap, 3] = np.where(palep, 255, reg[r, gap, 3])
+    # 1c. opaque bluish white round the collar corners is the source's background, not tee (tee is warm):
+    # clear it
+    zb = reg[max(0, j0 - 20):min(reg.shape[0], j1 + 30)]
+    bg_ = (zb[..., :3].min(-1) > 238) & (zb[..., 2] >= zb[..., 1]) & (zb[..., 2] >= zb[..., 0] - 3) & (zb[..., 3] > 0)
+    zb[..., 3] = np.where(bg_, 0, zb[..., 3])
+    # 1b. a pale bit of the old collar inside the neck's span on a row (a notch at the collar corner,
+    # QC 7dca8c5 left side): neck colour
+    for r in range(band.shape[0]):
+        cols = np.nonzero(neckish[r])[0]
+        if len(cols) < 2:
+            continue
+        seg = band[r, cols.min():cols.max() + 1]
+        gap = ~neckish[r, cols.min():cols.max() + 1]
+        if gap.any() and gap.sum() < 0.3 * len(gap):
+            seg[gap, :3] = np.median(seg[~gap, :3], axis=0)
+            seg[gap, 3] = 255
     # 2. half-tee, half-skin pixels at the join (pinkish): the tee colour
     tee_rows = reg[min(reg.shape[0] - 1, j1 + 20):min(reg.shape[0], j1 + 40)]
     teem = (tee_rows[..., :3].min(axis=2) > 200) & (tee_rows[..., 3] > 250)
     if teem.any():
         tee = np.median(tee_rows[..., :3][teem], axis=0)
+        # right side only (QC 7dca8c5: on the left the rule cut a tee-coloured notch into the neck edge)
+        nc = np.nonzero(neckish.any(0))[0]
+        right = np.zeros(reg.shape[1], bool)
+        if len(nc):
+            right[(nc.min() + nc.max()) // 2:] = True
         z = reg[max(0, j0 - 6):j1 + 12]
-        mid = (z[..., 0] > 230) & (z[..., 2] > 120) & (z[..., 2] < 200) & (z[..., 3] > 0) & \
+        mid = right[None, :] & (z[..., 0] > 230) & (z[..., 2] > 120) & (z[..., 2] < 200) & (z[..., 3] > 0) & \
             (z[..., 1] > 175)  # between skin (b ~80) and tee (b ~220)
         # and the pinker tee shading that ends in a point at the neck edge (the tick itself)
         zz = reg[max(0, j0 - 6):min(reg.shape[0], j1 + 30), :]
-        pinkt = (zz[..., 0] > 238) & (zz[..., 1] > 180) & (zz[..., 1] < tee[1] - 8) & (zz[..., 2] > 140) & (zz[..., 3] > 0)
+        pinkt = right[None, :] & (zz[..., 0] > 238) & (zz[..., 1] > 180) & (zz[..., 1] < tee[1] - 8) & (zz[..., 2] > 140) & (zz[..., 3] > 0)
         zz[..., :3] = np.where(pinkt[..., None], tee, zz[..., :3])
         z[..., :3] = np.where(mid[..., None], tee, z[..., :3])
         z[..., 3] = np.where(mid, np.maximum(z[..., 3], 200), z[..., 3])
