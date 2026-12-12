@@ -150,7 +150,7 @@ export function TvScreen({ tv }: { tv: CardTv }) {
           <div className="tv__glow" aria-hidden />
         </div>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className="tv__frame" src="/art/ui/tv_island.png" alt="" aria-hidden />
+        <img className="tv__frame" src="/art/ui/tv_island_v2.webp" alt="" aria-hidden />
       </div>
       <figcaption className="tv__caption">
         {tv.caption && <span>{tv.caption} </span>}
