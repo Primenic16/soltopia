@@ -849,6 +849,7 @@ button.bars__row:active { transform: translateY(2px); box-shadow: 0 1px 0 #e3d9f
    Same floor line, a little smaller and higher: they stand further back. */
 .stage__player { position: absolute; right: var(--p-right-phone); bottom: var(--p-floor-phone); height: var(--p-h-phone); aspect-ratio: 596 / 1440; z-index: 1; }
 .stage__player-fig { position: absolute; inset: 0; height: 100%; filter: drop-shadow(0 8px 10px rgba(22, 33, 62, 0.18)); }
+.stage__player-fig.is-flipped { transform: scaleX(-1); }
 .stage__shadow--player { left: 8%; right: 8%; bottom: 2.5%; height: 4%; }
 
 /* Phones: a dialogue box along the bottom, over his knees, like a visual novel. */

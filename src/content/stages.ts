@@ -51,8 +51,10 @@ export type PlayerSpot = {
   lift: number;
   /** Phones only: moves the mentor this far (share of the width) to make room for the player. */
   mentorShiftPhone: number;
+  /** Mirror the player, so they look the other way (owner 2026-12-12: "sometimes ... flip horizontally"). */
+  flip: boolean;
 };
-export const PLAYER_SPOT: PlayerSpot = { right: 0.04, rightPhone: 0.02, scale: 0.76, lift: 0.01, mentorShiftPhone: 0 };
+export const PLAYER_SPOT: PlayerSpot = { right: 0.04, rightPhone: 0.02, scale: 0.76, lift: 0.01, mentorShiftPhone: 0, flip: false };
 export const playerSpot = (s: Stage): PlayerSpot => ({ ...PLAYER_SPOT, ...s.player });
 
 export const STAGES: Record<string, Stage> = {
@@ -80,7 +82,7 @@ export const STAGES: Record<string, Stage> = {
     ],
   },
   "wallets-safety": {
-    player: { mentorShiftPhone: -0.16, rightPhone: -0.02 },
+    player: { mentorShiftPhone: -0.16, rightPhone: -0.02, flip: true },
     scene: "flat.world.wallets-safety",
     focus: "40% 55%",
     // Open sand left of the tower stairs, clear of the rocks in the corner.
@@ -123,7 +125,7 @@ export const STAGES: Record<string, Stage> = {
     ],
   },
   "reading-charts": {
-    player: { mentorShiftPhone: -0.2, rightPhone: -0.03 },
+    player: { mentorShiftPhone: -0.2, rightPhone: -0.03, flip: true },
     scene: "flat.world.reading-charts",
     focus: "42% 55%",
     // Open deck between the coffee bar and the drafting table.
@@ -168,7 +170,7 @@ export const STAGES: Record<string, Stage> = {
   },
   "solana-onchain": {
     // Ravi sits, so the player is sized against a standing person, not his seated height.
-    player: { scale: 1 },
+    player: { scale: 1, flip: true },
     scene: "flat.world.solana-onchain",
     focus: "48% 60%",
     // He crouches on the open street, in front of the block chain overhead.

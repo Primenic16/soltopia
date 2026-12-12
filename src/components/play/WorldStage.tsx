@@ -75,7 +75,7 @@ export function WorldStage({ stage, mentor, eyebrow, title, worldId, fixed = 0, 
       {look && (
         <div className="stage__player" style={me}>
           <span className="stage__shadow stage__shadow--player" aria-hidden />
-          <PlayerFigure look={look} className="stage__player-fig" />
+          <PlayerFigure look={look} className={`stage__player-fig${spot.flip ? " is-flipped" : ""}`} />
         </div>
       )}
 
