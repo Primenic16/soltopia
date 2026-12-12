@@ -1758,3 +1758,30 @@ svg.icon-solid path { stroke: none !important; }
 @keyframes live-src-in { from { transform: translate(-50%, 6px); } }
 .live-src:has(.live-src__tip) .live-src__btn { background: color-mix(in srgb, var(--c-sun) 45%, transparent); border-radius: 4px; }
 .live-src.mstrip__value { overflow: visible; }
+
+/* ── Island market stalls: top coins by market cap (owner 2026-12-12) ───────────────────── */
+.stalls { margin: var(--sp-4) 0; }
+.stalls__head { margin: 0 2px 8px; }
+.stalls__head h2 { margin: 0; font: 900 var(--fs-xl)/1.1 var(--f-display); color: var(--c-ink); }
+.stalls__head p { margin: 2px 0 0; font-size: var(--fs-xs); font-weight: 700; color: var(--c-ink-soft); }
+.stalls__row { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 8px; }
+.stall { all: unset; box-sizing: border-box; position: relative; display: flex; flex-direction: column; width: 100%; cursor: pointer; padding-top: 4px; }
+.stall:focus-visible { outline: 3px solid var(--c-purple); outline-offset: 3px; border-radius: 12px; }
+.stall__awning { height: 22px; border: var(--line-thin) solid var(--c-ink); border-radius: 10px 10px 4px 4px; background: repeating-linear-gradient(90deg, var(--awning) 0 12px, #fff 12px 24px); position: relative; z-index: 1; }
+.stall__awning::after { content: ""; position: absolute; left: -2px; right: -2px; bottom: -9px; height: 9px; background: radial-gradient(circle at 6px 0, var(--awning) 5px, var(--c-ink) 5.5px 6.5px, transparent 7px) 0 0 / 12px 9px repeat-x; }
+.stall__counter { display: flex; flex-direction: column; align-items: center; gap: 2px; margin: 0 5px; padding: 12px 4px 8px; border: var(--line-thin) solid var(--c-ink); border-top: 0; border-radius: 0 0 10px 10px; background: var(--c-cream); min-width: 0; }
+.stall__coin { width: 30px; height: 30px; border-radius: 50%; background: #fff; object-fit: contain; }
+.stall__coin--txt { display: grid; place-items: center; font-size: 0.65rem; font-weight: 900; border: var(--line-thin) solid var(--c-ink); }
+.stall__sym { font: 900 var(--fs-sm)/1.1 var(--f-display); color: var(--c-ink); }
+.stall__price { font-size: var(--fs-xs); font-weight: 800; color: var(--c-ink); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.stall__flag { align-self: center; margin-top: -2px; padding: 2px 8px 2px 7px; border: var(--line-thin) solid var(--c-ink); border-radius: 4px 12px 12px 4px; font-size: 0.7rem; font-weight: 900; font-variant-numeric: tabular-nums; white-space: nowrap; background: #eceaf2; color: var(--c-ink); }
+.stall.is-up .stall__flag { background: #c9f7df; color: #066c42; }
+.stall.is-down .stall__flag { background: #ffd6de; color: #b01f3e; }
+.stall.is-open .stall__counter { background: var(--c-sun-soft); }
+.stall:active .stall__counter { transform: translateY(1px); }
+.stalls__info { margin-top: 12px; padding: 12px 14px; border: var(--line) solid var(--c-ink); border-radius: var(--r-lg); background: var(--c-cream); box-shadow: var(--shadow-sm); font-size: var(--fs-sm); font-weight: 600; color: var(--c-ink); }
+.stalls__info p { margin: 0 0 10px; line-height: 1.4; }
+.stalls__actions { display: flex; align-items: center; gap: 12px; }
+.stalls__actions .ui-btn { flex: 1; }
+.stalls__close { all: unset; cursor: pointer; font-weight: 900; color: var(--c-purple-deep); padding: 6px; }
+.stalls__close:focus-visible { outline: 3px solid var(--c-purple); border-radius: 4px; }
