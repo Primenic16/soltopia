@@ -924,9 +924,9 @@ button.bars__row:active { transform: translateY(2px); box-shadow: 0 1px 0 #e3d9f
 .play--twilight .card__bullets b, .play--twilight .card__text b { color: var(--ink); }
 
 /* Island TV "from another dimension" for real historical images.
-   Frame art: art/source/tv_island_v1.png (1200x1327); screen hole x138 y489 w722 h596. */
+   Frame art: public/art/ui/tv_island_v2.webp (1200x1331); screen hole x141 y499 w707 h566. */
 .tv { margin: 0; display: grid; gap: 4px; justify-items: center; }
-.tv__set { position: relative; width: min(100%, 340px); aspect-ratio: 1200 / 1331; } /* Island TV v2 (designer 9e6acd4); v1 kept at tv_island.png */
+.tv__set { position: relative; width: min(100%, 340px); aspect-ratio: 1200 / 1331; } /* Island TV v2 (designer 9e6acd4). PNG masters (v1 and v2) are archived in docs/characters/, outside public/. */
 .tv__frame { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
 .tv__screen { position: absolute; left: 11.75%; top: 37.49%; width: 58.92%; height: 42.52%; overflow: hidden; border-radius: 14%; background: #0b0816; z-index: 1; }
 .tv__screen img { width: 100%; height: 100%; box-sizing: border-box; padding: 5% 7%; object-fit: contain; object-position: 50% 50%; display: block; filter: saturate(1.15) contrast(1.05); animation: tv-in .6s ease-out; }

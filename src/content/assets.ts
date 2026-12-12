@@ -50,7 +50,7 @@ export const ASSETS: Record<string, AssetSlot> = Object.fromEntries(
     slot("ali.idea", "Ali with an idea", 384 / 233, "/art/v2/ali/idea.webp"),
     slot("ali.worried", "Ali worried", 384 / 230, "/art/v2/ali/worried.webp"),
     slot("ali.welcome", "Ali welcoming you", 384 / 283, "/art/v2/ali/welcome.webp"),
-    // 2026-12-09: art direction: human cast in Nathalie's style; the animal mentors are archived in public/art/archive/v2/animal_cast_2026-12-09.
+    // 2026-12-09: art direction: human cast in Nathalie's style; the animal mentors are archived in art/archive/v2/animal_cast_2026-12-09 (moved out of public/ 2026-12-12, so it no longer ships).
     slot("ravi.idle", "Ravi, on-chain explorer, Solana and On-chain mentor (Nathalie style, 2026-12-09; replaces Flint)", 234 / 720, "/art/v2/ravi/full.webp"),
     slot("ravi.face", "Ravi, face", 1, "/art/v2/ravi/face.webp"),
     slot("ravi.happy", "Ravi cheering", 384 / 291, "/art/v2/ravi/happy.webp"),

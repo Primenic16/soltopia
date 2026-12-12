@@ -73,11 +73,11 @@ A **progression-based trading education adventure game** for young adults. It is
 ## 3g. All-animal cast (2026-12-09)
 
 - The project owner moved the whole cast to animals, every character drawn at about the same size.
-- **Ellie** is now a deer (master `art/source/ellie_deer_master.webp`). Her old human art is archived in `public/art/archive/v2/`.
+- **Ellie** is now a deer (master `art/source/ellie_deer_master.webp`). Her old human art is archived in `art/archive/v2/`.
 - **Kim** is now a red panda architect (master `art/source/kim_redpanda_master.webp`): purple goggles, pencil behind the ear, gold earring, purple bandana, cream shirt, tan utility vest, olive cargo trousers, brown boots, tool pouch with ruler and set square, blueprint roll and a blueprint tablet. Human Kim is archived.
 - **Paul** is now an owl chess master (master `art/source/paul_owl_master.webp`): straw hat with a chequered band and red hibiscus, round gold glasses, red neckerchief, chequered vest with gold trim and a gold knight pin, cream shirt, tan rolled-up shorts, brown sandals. Human Paul is archived. The cast is now all animals.
 - **Flint** is a grey tabby cat, World 6 mentor, Solana and On-chain (2026-12-09): purple sunglasses on his head, headphones round his neck, black and purple hoodie jacket with neon cyan trim, white tee, dark cargo shorts, smartwatch, purple and cyan sneakers, glowing chart tablet. Lines are placeholders. Art file still to be added.
-- **Bernie V2** (style benchmark): master `art/source/bernie_v2_master.webp`, now in the app. V1 is archived in `public/art/archive/v2/`.
+- **Bernie V2** (style benchmark): master `art/source/bernie_v2_master.webp`, now in the app. V1 is archived in `art/archive/v2/`.
 
 ## 3h. Ali the otter, Market Fundamentals mentor (official master locked 2026-12-09)
 
@@ -103,7 +103,7 @@ A **progression-based trading education adventure game** for young adults. It is
 - **Style benchmark: Nathalie** (`art/source/nathalie_sheet_master.webp`). Bold cartoon with attitude: thick clean outlines, flat bright colours, light cel shading, big expressive faces, young-adult proportions. First briefed as "anime"; the owner then chose to match Nathalie exactly. Every human character follows her style.
 - **The whole cast is human.** All the animal mentors are removed. The owner found the animal cast looked like a kids' story; Soltopia is for young adults.
 - The six mentors keep their names, worlds and professions (3h above and the table in section 4), and are redesigned as human characters in Nathalie's style.
-- The animal art is archived, not deleted: in-app files in `public/art/archive/v2/animal_cast_2026-12-09/`, masters in `art/source/`. The app shows placeholders until the new art is approved.
+- The animal art is archived, not deleted: former in-app files in `art/archive/v2/animal_cast_2026-12-09/`, masters in `art/source/`. The app shows placeholders until the new art is approved.
 - Superseded: "3g. All-animal cast", the animal looks in 3h, and the reaction brief `docs/CHATGPT_REACTIONS_BRIEF.md`.
 - **Nathalie is LOCKED** (project owner, 2026-12-09): master sheet `art/source/nathalie_sheet_master.webp`. Long wavy blonde hair with a red hibiscus, green eyes, tanned skin, gold hoops and bangles, red bead bracelet, shell necklace and anklet, white ribbed crop top, red floral open shirt worn off the shoulders, white shorts with a brown belt and a thigh pouch, red platform sandals. Five expressions: laughing, sulking, mocking, puzzled, smug. Her style sets the bar for the cast. HD 4x versions (full body 2328×6128) are in `art/source/nathalie_hd/`, for promo and video use. Final lock confirmed by the owner after the upscale (2026-12-09).
 - **Ellie is LOCKED** (owner, 2026-12-09). World 1 mentor, now an **artist entrepreneur**, in Nathalie's style: master sheet `art/source/ellie_sheet_master.webp`, HD in `art/source/ellie_hd/`. Long curly brown hair in a high ponytail, mint and purple bandana, yellow sunglasses on her head, triangle earrings, purple watch, white off-shoulder top, purple apron dungarees with a mint sash and a tablet pocket, cream cargo trousers, purple sneakers.
