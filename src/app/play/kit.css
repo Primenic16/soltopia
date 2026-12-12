@@ -1229,7 +1229,7 @@ html:has(.play), body:has(.play) { background: #f6f3fc; }
 .pro__tabs button { flex: 1; font: inherit; font-size: 0.78rem; font-weight: 800; padding: 6px 4px; border: 0; border-radius: 9px; background: transparent; color: var(--muted); cursor: pointer; }
 .pro__tabs button.is-on { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgb(0 0 0 / 0.12); }
 .pro__tabs button:disabled { opacity: 0.4; cursor: not-allowed; }
-.pro__inds { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
+.pro__inds { display: flex; flex-wrap: wrap; gap: 6px; padding-bottom: 2px; }
 .pro__ind { font: inherit; font-size: 0.74rem; font-weight: 800; white-space: nowrap; padding: 4px 10px; border-radius: 999px; border: 1.5px solid #e6e2f0; background: #fff; color: var(--muted); cursor: pointer; }
 .pro__ind.is-on { color: #fff; border-color: transparent; }
 .pro__ind--ma.is-on { background: #f59e0b; }
@@ -1647,3 +1647,6 @@ svg.icon-solid path { stroke: none !important; }
 @keyframes play-loading-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
 @keyframes play-loading-dot { 0%, 80%, 100% { opacity: 0.2; } 40% { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .play-loading__sollie, .play-loading__dots i { animation: none; } }
+/* Polish (critique 2026-12-12, #10). */
+.sx-hero__eyebrow { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.desk > .territory__title { margin-bottom: 16px; }

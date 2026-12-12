@@ -97,7 +97,7 @@ export function DailyMeter({ p }: { p: ProgressionState }) {
           {got >= goal && <path d="M11 18.5l4.5 4.5 9.5-10" className="is-check" />}
         </svg>
       }
-      value={got >= goal ? "Done" : <>{got}<small>/{goal}</small></>}
+      value={got >= goal ? "Goal ✓" : <>{got}<small>/{goal}</small></>}
       label="Daily goal"
     />
   );

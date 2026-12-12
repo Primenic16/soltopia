@@ -176,7 +176,7 @@ function Continue({ h }: { h: ReturnType<typeof homeData> }) {
     <HeroCard
       world={world.id}
       href={missionHref(world.id, mission.id)}
-      eyebrow={`${h.fresh ? "Start" : "Continue"} · World ${world.num}${mentor ? ` with ${mentor.name}` : ""}`}
+      eyebrow={`World ${world.num}${mentor ? ` · ${mentor.name}` : ""}`}
       title={<HighlightLast text={mission.title} />}
       sub={mission.goal}
       cta={h.fresh ? "Start" : "Continue"}

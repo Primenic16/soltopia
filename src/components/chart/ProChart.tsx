@@ -150,7 +150,8 @@ export function ProChart({ candles: qCandles, candleSize, coin, coinName, hidden
     setHover(i >= 0 && i < n ? i : null);
   }
 
-  const grid = [0, 0.25, 0.5, 0.75, 1].map((f) => hi - f * span);
+  // Price lines on round, even steps (critique 2026-12-12, #10: labels read 852.5 / 812 / 771.51).
+  const { grid, label: axisLabel } = niceTicks(hi - span, hi);
   const tIdx = n > 1 ? [0, Math.floor(n / 3), Math.floor((2 * n) / 3), n - 1] : [0];
   const tfLabel = tf === "q" ? `${baseLabel}${candleSize ? ` · ${candleSize}` : ""}` : TF_LABEL[tf];
 
@@ -242,7 +243,7 @@ export function ProChart({ candles: qCandles, candleSize, coin, coinName, hidden
           {grid.map((v, k) => (
             <g key={k}>
               <line x1={PAD.l} x2={W - PAD.r} y1={y(v)} y2={y(v)} className="pro__grid" />
-              <text x={W - PAD.r + 4} y={y(v) + 3} className="pro__axis">{fmtPrice(v)}</text>
+              <text x={W - PAD.r + 4} y={y(v) + 3} className="pro__axis">{axisLabel(v)}</text>
             </g>
           ))}
           {tIdx.map((i) => cs[i] && (
@@ -344,4 +345,18 @@ export function ProChart({ candles: qCandles, candleSize, coin, coinName, hidden
       </figcaption>
     </figure>
   );
+}
+
+/** About four price lines on a 1/2/2.5/5 × 10ⁿ step inside [lo, hi], all shown with the same decimals. */
+export function niceTicks(lo: number, hi: number): { grid: number[]; label: (v: number) => string } {
+  const span = hi - lo;
+  if (!(span > 0)) return { grid: [hi], label: (v) => fmtPrice(v) };
+  const raw = span / 4;
+  const mag = 10 ** Math.floor(Math.log10(raw));
+  const step = [1, 2, 2.5, 5, 10].map((k) => k * mag).find((st) => st >= raw) ?? 10 * mag;
+  const grid: number[] = [];
+  for (let v = Math.ceil(lo / step) * step; v <= hi + step * 1e-9; v += step) grid.push(Number(v.toPrecision(12)));
+  const dec = Math.max(0, -Math.floor(Math.log10(step) + 1e-9) + (step / mag === 2.5 ? 1 : 0));
+  const fmt = new Intl.NumberFormat("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec });
+  return { grid: grid.reverse(), label: (v) => fmt.format(v) };
 }
