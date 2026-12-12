@@ -7,7 +7,7 @@ import manifest from "../../public/art/flat/shop/outfits.json" with { type: "jso
 import type { PlayerBase, PlayerLook } from "./playerLook.ts";
 import type { TopiaState } from "../lib/topia.ts";
 
-export const OUTFITS_READY = false;
+export const OUTFITS_READY = true;
 
 export type Slot = "swim" | "shoes" | "bottom" | "dress" | "top";
 /** Shop order for the slot tabs. */

@@ -13,7 +13,7 @@ test("every look points at drawn layers that exist", () => {
         for (const b of o.builds)
           for (const h of o.hair) {
             const l = lookLayers({ base, build: b.id, hair: h.id, skin: skin.id, hairColor: hairColor.id });
-            for (const f of [l.body, l.hairFront]) assert.ok(existsSync(`public${f}`), f);
+            for (const f of layerList(l)) assert.ok(existsSync(`public${f}`), f);
             n++;
           }
   }
@@ -27,7 +27,9 @@ test("old saved colour ids fall back to the drawn defaults", () => {
   assert.equal(swatch(HAIR_COLORS, "as-drawn").id, "dark_brown");
   assert.equal(swatch(HAIR_COLORS, "grey").id, "silver");
   const l = lookLayers({ base: "female", build: "athletic", hair: "box_braids", skin: "as-drawn" });
-  assert.equal(l.hairFront, "/art/flat/player/female/creator/golden/dark_brown/hair_05_box_braids.webp");
+  assert.equal(l.hairFront, "/art/flat/player/female/creator/hair/dark_brown/hair_05_box_braids_front.webp");
+  assert.equal(l.head, "/art/flat/player/female/creator/golden/head.webp");
+  assert.equal(l.brows, "/art/flat/player/female/creator/brows/dark_brown.webp");
 });
 
 test("old shop: an owned outfit adds its layer between build and hair, for the look's own build", { skip: OUTFITS_READY && "the clothes shop replaced the two old items" }, async () => {
@@ -49,9 +51,8 @@ test("old shop: an owned outfit adds its layer between build and hair, for the l
 test("layer order is ready for the new heads: back hair, body, clothes, head, brows, front hair", () => {
   const l = lookLayers({ base: "female", build: "curvy", hair: "pixie" });
   const all = layerList(l);
-  assert.equal(all[0], l.body); // no back hair or separate head yet
-  assert.equal(all.at(-1), l.hairFront);
-  assert.deepEqual(all.slice(1, 1 + l.clothes.length), l.clothes);
+  assert.deepEqual(all, [l.hairBack, l.body, ...l.clothes, l.head, l.brows, l.hairFront]);
+  assert.ok(l.clothes.length > 0, "the starter outfit is worn");
   assert.deepEqual(layerList({ hairBack: "B", body: "D", clothes: ["c1", "c2"], head: "H", brows: "W", hairFront: "F" }), ["B", "D", "c1", "c2", "H", "W", "F"]);
 });
 

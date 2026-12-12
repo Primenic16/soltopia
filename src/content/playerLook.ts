@@ -134,11 +134,12 @@ export const DEFAULT_LOOK: Record<PlayerBase, PlayerLook> = {
 const num = (list: Option[], id: string) => String(list.findIndex((o) => o.id === id) + 1).padStart(2, "0");
 
 /**
- * The drawn layers for a look, in the planned head-restructure order (owner 2026-12-12):
+ * The drawn layers for a look, bottom first (owner 2026-12-12):
  * back hair → body → clothes → head + neck → brows → front hair.
- * Today the hair layer still carries the face, so hairBack, head and brows are null and the whole
- * hair is the front hair. When the new heads land, only this function changes.
- * Unknown ids fall back to the defaults.
+ * Layered heads (designer creator-heads 8ecd30b): one head per skin tone, brows per hair colour,
+ * and each hairstyle as a back and a front layer per hair colour (hair no longer depends on skin).
+ * Hair, build, skin and colour ids are the same as before the heads, so old saves need no mapping;
+ * unknown ids fall back to the defaults.
  */
 export type LookLayers = { hairBack: string | null; body: string; clothes: string[]; head: string | null; brows: string | null; hairFront: string };
 export function lookLayers(look: PlayerLook): LookLayers {
@@ -148,7 +149,8 @@ export function lookLayers(look: PlayerLook): LookLayers {
   const hair = opts.hair.some((o) => o.id === look.hair) ? look.hair : def.hair;
   const skin = swatch(SKIN_TONES, look.skin).id;
   const colour = swatch(HAIR_COLORS, look.hairColor).id;
-  const dir = `/art/flat/player/${look.base}/creator/${skin}`;
+  const root = `/art/flat/player/${look.base}/creator`;
+  const dir = `${root}/${skin}`;
   let body: string;
   let clothes: string[];
   if (OUTFITS_READY) {
@@ -159,9 +161,10 @@ export function lookLayers(look: PlayerLook): LookLayers {
     // Old shop: the build already wears a tee and shorts; one optional clothes layer on top.
     const outfit = CLOTHES.some((c) => c.id === look.outfit) ? look.outfit : null;
     body = `${dir}/build_${build}.webp`;
-    clothes = outfit ? [`/art/flat/player/${look.base}/creator/clothes/${outfit}_${build}.webp`] : [];
+    clothes = outfit ? [`${root}/clothes/${outfit}_${build}.webp`] : [];
   }
-  return { hairBack: null, body, clothes, head: null, brows: null, hairFront: `${dir}/${colour}/hair_${num(opts.hair, hair)}_${hair}.webp` };
+  const style = `${root}/hair/${colour}/hair_${num(opts.hair, hair)}_${hair}`;
+  return { hairBack: `${style}_back.webp`, body, clothes, head: `${dir}/head.webp`, brows: `${root}/brows/${colour}.webp`, hairFront: `${style}_front.webp` };
 }
 
 /** Every layer path to draw, bottom first. */
