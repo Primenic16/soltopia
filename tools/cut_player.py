@@ -323,6 +323,52 @@ def clear_light_wedges(rgba, hints=()):
         a[y0:y1, x0:x1] *= 1 - soft
 
 
+def taper_braid_ends(canvas):
+    """QC fd191af: the box-braid source cell crops every braid on one straight line. Each strand at the
+    bottom gets its own rounded tip: its width narrows along an ellipse over ~1.3x its width."""
+    al = canvas[..., 3]
+    ys = np.nonzero(al.max(1) > 128)[0]
+    if not len(ys):
+        return
+    yb = int(ys.max())
+    row = al[yb - 2] > 128
+    d = np.diff(np.r_[0, row.astype(int), 0])
+    runs = list(zip(np.nonzero(d == 1)[0], np.nonzero(d == -1)[0]))
+    if not runs:
+        return
+    med = np.median([e - s for s, e in runs])
+    strands = []
+    for s, e in runs:
+        n = max(1, int(round((e - s) / (med * 1.0))) if (e - s) > 1.6 * med else 1)
+        step = (e - s) / n
+        strands += [(s + k * step, s + (k + 1) * step) for k in range(n)]
+    xx = np.arange(al.shape[1])
+    H = al.shape[0]
+    for i, (s, e) in enumerate(strands):
+        w = e - s
+        L = 0.8 * w
+        end = yb - (0.0, 0.55, 0.25, 0.8)[i % 4] * w  # staggered, so the tips don't line up
+        cx, hw = (s + e) / 2, w / 2
+        # the strand's columns plus the pale anti-aliased fringe of the old straight cut on its outer sides
+        first, last = i == 0 or strands[i - 1][1] < s - 0.5, i == len(strands) - 1 or strands[i + 1][0] > e + 0.5
+        c0, c1 = int(np.floor(s)) - (4 if first else 0), int(np.ceil(e)) + (4 if last else 0)
+        for y in range(int(end - L), min(H, yb + 6)):
+            if y > end:
+                al[y, c0:c1] = 0
+                continue
+            t = (y - (end - L)) / L
+            half = hw * np.sqrt(max(0.0, 1 - t * t))
+            keep = np.clip(half - np.abs(xx[c0:c1] + 0.5 - cx) + 0.5, 0, 1)  # 1 px anti-aliased edge
+            al[y, c0:c1] *= keep
+    # slivers of the old cut left beside the tips (slanted outer braids): any run under 10 px wide goes
+    for y in range(int(yb - 2 * med), min(H, yb + 6)):
+        row = al[y] > 40
+        d = np.diff(np.r_[0, row.astype(int), 0])
+        for s0, e0 in zip(np.nonzero(d == 1)[0], np.nonzero(d == -1)[0]):
+            if e0 - s0 < 10:
+                al[y, max(0, s0 - 1):e0 + 1] = 0
+
+
 def save(rgba, path, height=GAME_H, crop=True):
     clear_light_wedges(rgba, WEDGE_HINTS.get(str(path), ()))
     # clear_crevice_halo(rgba) is off: the HD pass either holed eyes/buckles or missed the wedges.
@@ -554,6 +600,8 @@ def main():
             canvas.alpha_composite(img, (max(0, ox), max(0, oy)), (max(0, -ox), max(0, -oy)))
             canvas = np.asarray(canvas).astype(float)
             drop_specks(canvas)
+            if style == "box_braids":
+                taper_braid_ends(canvas)
             report[f"creator/{base}/hair_{i + 1:02d}_{style}.png"] = save(canvas, f"creator/{base}/hair_{i + 1:02d}_{style}.png", crop=False)
             layout["hair"][style] = f"hair_{i + 1:02d}_{style}.png"
         layout["registration"] = layout["hair"].pop("_reg")

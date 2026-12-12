@@ -191,7 +191,7 @@ def recolor(rgba, skin, hair, stats):
     act = ((w_skin > 0) if skin is not None else False) | ((w_hair > 0) if hair is not None else False) | (m > 0)
     out = rgba.copy()
     if not np.any(act):
-        return paint_brows(out, stats, skin)
+        return paint_buttons(paint_brows(out, stats, skin), stats)
     rgb = rgba[..., :3][act].astype(float)
     ws, wh, mm = w_skin[act][:, None], w_hair[act][:, None], m[act][:, None]
     o = rgb.copy()
@@ -206,7 +206,19 @@ def recolor(rgba, skin, hair, stats):
         fade = h_part + a[act][:, None] * (s_part - h_part)
         o = o * (1 - mm) + fade * mm
     out[..., :3][act] = o.round().clip(0, 255).astype(np.uint8)
-    return paint_brows(out, stats, skin)
+    return paint_buttons(paint_brows(out, stats, skin), stats)
+
+
+def paint_buttons(out, stats):
+    """Buttons cream on every tone, with the drawn shading (and the dark thread dot) kept by lightness."""
+    for m in stats.get("buttons", []):
+        px = out[m][:, :3].astype(float)
+        lum = px @ np.array([0.3, 0.59, 0.11])
+        ref = np.percentile(lum, 75)
+        out[..., :3][m] = np.clip(BUTTON[None] * (lum / max(ref, 1))[:, None], 0, 255).astype(out.dtype)
+    for m in stats.get("button_holes", []):
+        out[..., :3][grow(m, 1)] = np.array([92, 66, 52], out.dtype)  # thread, as drawn
+    return out
 
 
 def paint_brows(out, stats, skin=None):
@@ -362,11 +374,57 @@ def brow_overlay(rgba, base):
     return alpha, col, force
 
 
+BUTTON = np.array([246, 232, 205.0])  # cream, as on golden and porcelain
+
+
+def keep_buttons(rgba, w, st=None):
+    """QC fd191af: the cream shorts button read as skin and went dark brown on ebony and deep. Small
+    non-denim pieces closed inside the denim (button, rivets) keep their drawn colour on every tone."""
+    rgb = rgba[..., :3].astype(float)
+    denim = (rgb[..., 2] > rgb[..., 0] + 25) & (rgba[..., 3] > 200)
+    ring = grow(denim, int(12 * rgba.shape[0] / 4096))
+    cand = ring & ~denim & (rgba[..., 3] > 200)
+    _, comps = cp.components(cand)
+    sc = (rgba.shape[0] / 4096) ** 2
+    for p in comps:
+        hgt, wid = np.ptp(p[:, 0]) + 1, np.ptp(p[:, 1]) + 1
+        # a button: a round piece, not a stitch line
+        if not (300 * sc < len(p) < 6000 * sc and max(hgt, wid) < 1.6 * min(hgt, wid)):
+            continue
+        y0, y1, x0, x1 = p[:, 0].min() - 3, p[:, 0].max() + 4, p[:, 1].min() - 3, p[:, 1].max() + 4
+        if y0 < 0 or x0 < 0:
+            continue
+        box = denim[y0:y1, x0:x1]
+        edge = np.r_[box[0], box[-1], box[:, 0], box[:, -1]]
+        if edge.mean() > 0.9:  # closed in by denim on all sides
+            m = np.zeros(rgba.shape[:2], bool); m[p[:, 0], p[:, 1]] = True
+            m = grow(m, 2)
+            for k in range(len(w)):
+                w[k][m] = 0
+            if st is not None:
+                # the thread hole in the middle is part of the button (it went skin colour)
+                inner = np.zeros(rgba.shape[:2], bool); inner[p[:, 0], p[:, 1]] = True
+                sub = inner[y0:y1, x0:x1]
+                _, holes = cp.components(~sub)
+                for hp in holes:
+                    if hp[:, 0].min() > 0 and hp[:, 1].min() > 0 and hp[:, 0].max() < sub.shape[0] - 1 and hp[:, 1].max() < sub.shape[1] - 1:
+                        sub[hp[:, 0], hp[:, 1]] = True
+                        hole = np.zeros(rgba.shape[:2], bool); hole[hp[:, 0] + y0, hp[:, 1] + x0] = True
+                        st.setdefault("button_holes", []).append(hole)
+                        for k in range(len(w)):
+                            w[k][grow(hole, 1)] = 0
+                st.setdefault("buttons", []).append(m & ~denim & ~np.any(st.get("button_holes", [np.zeros_like(m)]), axis=0))
+    return w
+
+
 def analyse(rgba, head, base=""):
     w = weights(rgba, head)
+    pre = {}
+    if not head:
+        w = keep_buttons(rgba, w, pre)
     rgb = rgba[..., :3].astype(float)
     core = w[0] > 0.95
-    st = {"w": w, "skin_src": np.median(rgb[core], axis=0) if core.any() else np.array([248, 152, 72.0])}
+    st = {**pre, "w": w, "skin_src": np.median(rgb[core], axis=0) if core.any() else np.array([248, 152, 72.0])}
     if head:
         st["brows"] = brow_overlay(rgba, base)
     if head and (w[1] > 0.95).any():
