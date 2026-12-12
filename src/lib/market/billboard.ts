@@ -9,7 +9,7 @@ export type BillboardRow = { id: string; symbol: string; name: string; current_p
 export type BillboardItem = { id: string; symbol: string; name: string; price: string; change: string | null; dir: "up" | "down" | "flat"; line: string };
 /** The whole market (CoinGecko /global), for the strip at the top of Home. null when /global didn't answer. */
 export type MarketPulse = { cap: string; capChange: string | null; capDir: "up" | "down" | "flat"; capChangePct: number | null; btcDominance: string | null };
-/** A market stall on Home: one of the top coins by market cap (CoinGecko /coins/markets). */
+/** A market stall on Home: one of the owner's featured coins (CoinGecko /coins/markets). */
 export type Stall = { id: string; symbol: string; name: string; image: string | null; price: string; cap: string; change: string | null; dir: "up" | "down" | "flat"; rank: number | null };
 export type StallRow = { id: string; symbol: string; name: string; image?: string | null; current_price: number; market_cap: number; price_change_percentage_24h: number | null; market_cap_rank: number | null };
 export type Billboard = {
@@ -34,12 +34,12 @@ export function safeCoinImage(url: string | null | undefined): string | null {
   }
 }
 
-/** Top coins as stalls, in market-cap order. Rows with a broken price are left out, not patched. */
-export function buildStalls(rows: StallRow[], n = 6): Stall[] {
+/** The featured coins as stalls, in the given order. Rows with a broken price are left out, not patched. */
+export function buildStalls(rows: StallRow[], order: readonly string[]): Stall[] {
+  const at = new Map(order.map((id, i) => [id, i]));
   return rows
-    .filter((r) => Number.isFinite(r.current_price) && r.current_price > 0)
-    .sort((a, b) => (a.market_cap_rank ?? 1e9) - (b.market_cap_rank ?? 1e9))
-    .slice(0, n)
+    .filter((r) => at.has(r.id) && Number.isFinite(r.current_price) && r.current_price > 0)
+    .sort((a, b) => at.get(a.id)! - at.get(b.id)!)
     .map((r) => {
       const c = r.price_change_percentage_24h;
       const ok = c !== null && Number.isFinite(c);

@@ -5,7 +5,8 @@ import type { BarPickStep, ChoiceStep, DataSource, QuestionStep } from "../lesso
 import { fmtPct } from "./candles.ts";
 import { seeded } from "./rival.ts";
 
-export const DESK_COINS = ["bitcoin", "ethereum", "solana", "ripple", "dogecoin", "cardano", "usd-coin", "tether"] as const;
+// The owner's featured coins (2026-12-12) plus two stablecoins for the peg story.
+export const DESK_COINS = ["bitcoin", "solana", "ethereum", "binancecoin", "hyperliquid", "usd-coin", "tether"] as const;
 const STABLES = ["usd-coin", "tether"];
 
 export type DeskRow = { id: string; symbol: string; name: string; current_price: number; total_volume: number; price_change_percentage_24h: number | null };
