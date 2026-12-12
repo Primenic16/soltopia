@@ -96,12 +96,91 @@ def render(shade, cw):
     return mo.print_layer(shade, colour=cw[1])
 
 
+_PROTECT = {}
+
+
+def protect(base, build):
+    """The red wristband and the hand below it: no garment ever paints over them (image QC e2b6202 FIX 1)."""
+    if (base, build) in _PROTECT:
+        return _PROTECT[(base, build)]
+    import cv2
+    from make_outfits import hsv
+    b = np.asarray(Image.open(HD / base / f"base_{build}.png")).astype(float)
+    h, s, v = hsv(b[..., :3])
+    op = b[..., 3] > 128
+    red = ((h < 15) | (h > 345)) & (s > 0.5) & (v > 0.4) & op
+    k, lab, st, _ = cv2.connectedComponentsWithStats(red.astype(np.uint8))
+    out = np.zeros(op.shape, bool)
+    skin = (h > 8) & (h < 45) & (s > 0.25) & (v > 0.3) & op
+    for i in range(1, k):
+        x, y, w, hh, area = st[i]
+        if area < 2000:
+            continue
+        band = lab == i
+        out |= cv2.dilate(band.astype(np.uint8), np.ones((7, 7), np.uint8)) > 0
+        box = np.zeros(op.shape, bool)
+        box[y + hh // 2:y + hh + 520, max(0, x - 80):x + w + 80] = True
+        n, hl = cv2.connectedComponents((skin & box).astype(np.uint8))
+        touch = cv2.dilate(band.astype(np.uint8), np.ones((15, 15), np.uint8)) > 0
+        ids = [j for j in np.unique(hl[touch]) if j > 0]
+        hand = np.isin(hl, ids)
+        hand = cv2.morphologyEx(hand.astype(np.uint8), cv2.MORPH_CLOSE, np.ones((15, 15), np.uint8)) > 0
+        out |= cv2.dilate(hand.astype(np.uint8), np.ones((5, 5), np.uint8)) > 0
+    _PROTECT[(base, build)] = (out, op)
+    return out, op
+
+
+def clean(shade, base, build, garment):
+    """Shade map clean-up before printing (image QC e2b6202): off the wristband and hand, no detached flecks,
+    no thin slivers hanging off the body."""
+    import cv2
+    a = np.array(shade.convert("RGBA"))
+    prot, body = protect(base, build)
+    al = a[..., 3].astype(float)
+    al[prot] = 0
+    solid = (al > 128).astype(np.uint8)
+    # thin slivers outside the body silhouette (a dark sliver off the shoulder)
+    opened = cv2.morphologyEx(solid, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (13, 13)))
+    sliver = (solid > 0) & ~(cv2.dilate(opened, np.ones((5, 5), np.uint8)) > 0) & ~body
+    al[sliver] = 0
+    if GARMENTS[garment][0] == "top":
+        # thin wedges sticking out of the straps along the shoulder tops (tank_top broad/plus white wedges,
+        # gym_top plus dark sliver): in the top band of the garment, parts thinner than ~30 px go
+        solid = (al > 128).astype(np.uint8)
+        ys = np.nonzero(solid.any(1))[0]
+        if len(ys):
+            zone = np.zeros(solid.shape, bool)
+            zone[ys[0]:ys[0] + 260] = True
+            op2 = cv2.morphologyEx(solid, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (31, 31)))
+            thin = (solid > 0) & ~(cv2.dilate(op2, np.ones((5, 5), np.uint8)) > 0) & zone
+            al[thin] = 0
+    if GARMENTS[garment][0] == "bottom":
+        # a narrow strip of print hanging below the hem down the thigh (boardshorts broad): near the hem,
+        # parts thinner than ~41 px go; the legs themselves are far wider
+        solid = (al > 128).astype(np.uint8)
+        ys = np.nonzero(solid.any(1))[0]
+        if len(ys):
+            zone = np.zeros(solid.shape, bool)
+            zone[max(ys[-1] - 320, 0):] = True
+            op4 = cv2.morphologyEx(solid, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (41, 41)))
+            al[(solid > 0) & ~(cv2.dilate(op4, np.ones((5, 5), np.uint8)) > 0) & zone] = 0
+    solid = (al > 128).astype(np.uint8)
+    k, lab, st, _ = cv2.connectedComponentsWithStats(solid)
+    if k > 2:
+        big = st[1:, cv2.CC_STAT_AREA].max()
+        keep_ids = [i for i in range(1, k) if st[i, cv2.CC_STAT_AREA] >= 0.03 * big]
+        keep = cv2.dilate(np.isin(lab, keep_ids).astype(np.uint8), np.ones((5, 5), np.uint8)) > 0
+        al[~keep] = 0
+    a[..., 3] = al.round().clip(0, 255).astype(np.uint8)
+    return Image.fromarray(a, "RGBA")
+
+
 def job(args):
     base, build, garment, key = args
     src = HD / base / "clothes/shade" / f"{garment}_{build}.png"
     if not src.exists():
         return None
-    im = render(Image.open(src), GARMENTS[garment][2][key])
+    im = render(clean(Image.open(src), base, build, garment), GARMENTS[garment][2][key])
     out = PUB / f"player/{base}/creator/clothes/{garment}__{key}_{build}.webp"
     im.resize((596, 1440), Image.LANCZOS).save(out, "WEBP", quality=88, method=6)
     return (base, build, garment, key)
