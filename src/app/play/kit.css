@@ -1688,9 +1688,7 @@ svg.icon-solid path { stroke: none !important; }
 @media (prefers-reduced-motion: reduce) { .mstrip__live { animation: none; } }
 .mstrip__title { text-transform: uppercase; letter-spacing: 0.06em; font-size: var(--fs-xs); font-weight: 900; }
 
-.mstrip__body { display: block; width: 100%; padding: 10px; border: var(--line) solid var(--c-ink); border-radius: var(--r-lg); background: var(--c-cream); box-shadow: var(--shadow); text-align: left; font: inherit; color: var(--c-ink); cursor: pointer; transition: transform 0.12s, box-shadow 0.12s; }
-.mstrip__body:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--c-ink); }
-.mstrip__body:focus-visible { outline: 3px solid var(--c-purple); outline-offset: 3px; }
+.mstrip__body { display: block; width: 100%; padding: 10px; border: var(--line) solid var(--c-ink); border-radius: var(--r-lg); background: var(--c-cream); box-shadow: var(--shadow); text-align: left; color: var(--c-ink); }
 .mstrip__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .mstrip__grid--wait { min-height: 178px; border: var(--line) solid var(--c-ink); border-radius: var(--r-lg); background: linear-gradient(90deg, var(--c-sky-soft), #fff, var(--c-sky-soft)) 0 0 / 200% 100%; animation: mstrip-wait 1.4s linear infinite; }
 @keyframes mstrip-wait { to { background-position: -200% 0; } }
@@ -1710,7 +1708,32 @@ svg.icon-solid path { stroke: none !important; }
 .mstrip__tile.is-down .mstrip__change { color: #c42746; }
 .mstrip__tile.is-flat .mstrip__change { color: var(--c-ink-soft); }
 .mstrip__foot { display: flex; justify-content: space-between; gap: 8px; margin: 8px 2px 0; font-size: var(--fs-xs); font-weight: 700; color: var(--c-ink-soft); }
-.mstrip__what { color: var(--c-purple-deep); font-weight: 900; }
+.mstrip__what { all: unset; flex: none; color: var(--c-purple-deep); font-weight: 900; cursor: pointer; }
+.mstrip__what:focus-visible { outline: 3px solid var(--c-purple); outline-offset: 2px; border-radius: 4px; }
+.mstrip__foot { align-items: center; }
+.mstrip__value .live-src__btn { display: block; overflow: hidden; text-overflow: ellipsis; }
+
+/* Market weather: the big tile is a tiny island whose sky follows the market's last 24h (/global). */
+.mstrip__tile.is-big { position: relative; overflow: visible; isolation: isolate; }
+.mstrip__sky { position: absolute; z-index: -1; right: 0; bottom: 0; height: 100%; width: auto; max-width: 52%; }
+.mstrip__tile.is-big:has(.mstrip__sky) { --sky: #d9f1ff; --sea: #8fd8f5; background: linear-gradient(to top, var(--sea) 0 20%, var(--sky) 20%); }
+.mstrip__tile.is-big:has(.is-cloudy) { --sky: #e6ebf3; }
+.mstrip__tile.is-big:has(.is-rainy) { --sky: #d3d8e6; --sea: #8bb4cf; }
+.mstrip__sun { fill: var(--c-sun); stroke: none; }
+.mstrip__sun rect { fill: #ffbf1f; }
+.mstrip__sky.is-sunny .mstrip__sun { transform-origin: 150px 30px; animation: mstrip-spin 30s linear infinite; }
+@keyframes mstrip-spin { to { transform: rotate(360deg); } }
+.mstrip__cloud path { fill: #fff; stroke: var(--c-ink); stroke-width: 2; }
+.mstrip__sky.is-rainy .mstrip__cloud path { fill: #a9b2c8; }
+.mstrip__rain line { stroke: #4f7bd6; stroke-width: 2.5; stroke-linecap: round; animation: mstrip-rain 0.8s linear infinite; }
+@keyframes mstrip-rain { from { transform: translateY(-4px); opacity: 0; } 30% { opacity: 1; } to { transform: translateY(10px); opacity: 0; } }
+.mstrip__sand { fill: #ffe3a3; stroke: var(--c-ink); stroke-width: 2; }
+.mstrip__trunk { fill: none; stroke: #9a6a3c; stroke-width: 3.5; stroke-linecap: round; }
+.mstrip__leaf { fill: #2fcf86; stroke: var(--c-ink); stroke-width: 1.5; stroke-linejoin: round; }
+@media (prefers-reduced-motion: reduce) { .mstrip__sun, .mstrip__rain line { animation: none !important; } }
+.mstrip__weather { display: flex; align-items: center; gap: 8px; margin: 10px 2px 0; font-size: var(--fs-sm); font-weight: 600; line-height: 1.35; }
+.mstrip__weather b { font-weight: 900; }
+.mstrip__gecko { width: 36px; height: 36px; flex: none; object-fit: contain; }
 .mstrip__msg { margin: 0; padding: 14px; border: var(--line) solid var(--c-ink); border-radius: var(--r-lg); background: var(--c-coral-soft); font-size: var(--fs-sm); font-weight: 700; }
 .mstrip__msg button { font: inherit; font-weight: 900; color: var(--c-purple-deep); background: none; border: 0; text-decoration: underline; cursor: pointer; }
 
@@ -1724,3 +1747,14 @@ svg.icon-solid path { stroke: none !important; }
 .mstrip-sheet__list dd { margin: 0; color: var(--c-ink-soft); }
 .mstrip-sheet__note { margin: 0; padding: 8px 10px; border-radius: var(--r-sm); background: var(--c-sun-soft); font-size: var(--fs-xs); font-weight: 700; }
 .mstrip-sheet__actions { display: grid; gap: 8px; }
+
+/* ── Tap-to-source: one look for every live number ─────────────────────────────────────── */
+.live-src { position: relative; display: inline-block; max-width: 100%; }
+.live-src__btn { all: unset; cursor: help; max-width: 100%; border-bottom: 2px dotted color-mix(in srgb, currentColor 45%, transparent); -webkit-touch-callout: none; user-select: none; }
+.live-src__btn:focus-visible { outline: 3px solid var(--c-purple); outline-offset: 2px; border-radius: 4px; }
+.live-src--chip .live-src__btn { border: var(--line-thin) solid var(--c-ink); border-radius: var(--r-pill); padding: 2px 9px; font-size: var(--fs-xs); font-weight: 900; background: #fff; color: var(--c-ink); }
+.live-src__tip { position: fixed; z-index: 70; left: 50%; bottom: calc(104px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); display: flex; align-items: center; gap: 6px; width: max-content; max-width: min(340px, calc(100vw - 24px)); padding: 9px 13px; border-radius: 12px; background: #1c1030; color: #fff; font: 700 0.78rem/1.3 var(--font-body), system-ui, sans-serif; letter-spacing: 0; text-transform: none; white-space: normal; box-shadow: 0 6px 16px -6px rgb(28 16 48 / 0.5); animation: live-src-in 0.15s ease-out; }
+.live-src__dot { width: 7px; height: 7px; border-radius: 50%; background: #14f195; flex: none; }
+@keyframes live-src-in { from { transform: translate(-50%, 6px); } }
+.live-src:has(.live-src__tip) .live-src__btn { background: color-mix(in srgb, var(--c-sun) 45%, transparent); border-radius: 4px; }
+.live-src.mstrip__value { overflow: visible; }
