@@ -207,7 +207,7 @@ def recolor(rgba, skin, hair, stats):
     act = ((w_skin > 0) if skin is not None else False) | ((w_hair > 0) if hair is not None else False) | (m > 0)
     out = rgba.copy()
     if not np.any(act):
-        return paint_buttons(paint_brows(paint_lashes(out, stats, skin), stats, skin), stats)
+        return paint_buttons(paint_brows(paint_lashes(paint_skin_fill(out, stats, skin), stats, skin), stats, skin), stats)
     rgb = rgba[..., :3][act].astype(float)
     ws, wh, mm = w_skin[act][:, None], w_hair[act][:, None], m[act][:, None]
     o = rgb.copy()
@@ -223,7 +223,20 @@ def recolor(rgba, skin, hair, stats):
         fade = h_part + a[act][:, None] * (s_part - h_part)
         o = o * (1 - mm) + fade * mm
     out[..., :3][act] = o.round().clip(0, 255).astype(np.uint8)
-    return paint_buttons(paint_brows(paint_lashes(out, stats, skin), stats, skin), stats)
+    return paint_buttons(paint_brows(paint_lashes(paint_skin_fill(out, stats, skin), stats, skin), stats, skin), stats)
+
+
+def paint_skin_fill(out, stats, skin):
+    """Forehead pixels that held the art's brow tips: plain skin at the shade of the skin around them."""
+    m = stats.get("skin_fill")
+    if m is None or not m.any():
+        return out
+    ring = grow(m, 6) & ~m & (stats["w"][0] > 0.95)
+    if ring.any():
+        out[..., :3][m] = np.median(out[..., :3][ring], axis=0).astype(out.dtype)
+    elif skin is not None:
+        out[..., :3][m] = np.array(skin, out.dtype)
+    return out
 
 
 def paint_lashes(out, stats, skin):
@@ -512,8 +525,20 @@ def protect_face_darks(rgba, st, hair_mid):
                 ((w_hair > 0) | keep | ((w_hair == 0) & (w_skin < 0.5)))
             stray &= ~grow(ew, int(16 * k))  # never the lash line
             keep &= ~stray
-            w_hair[stray] = 1.0
-            w_skin[stray] = 0.0
+            # QC b6f7aa5: tips lying on the forehead became crescents of hair colour round the brows. Only
+            # the part touching the fringe (the lighter hair mass) is hair; the rest is forehead skin
+            mass = (w_hair > 0.95) & ~stray & (lum >= 0.88 * hair_mid)
+            on_fringe = stray & grow(mass, 1)
+            on_skin = stray & ~on_fringe
+            w_hair[on_fringe] = 1.0
+            w_skin[on_fringe] = 0.0
+            w_hair[on_skin] = 0.0
+            w_skin[on_skin] = 0.0
+            # with the tips' soft edges (half hair, half skin) that would stay as specks round the brow ends
+            solid = ~grow(~mass, 1)
+            st["skin_fill"] = grow(on_skin, max(2, int(4 * k))) & ~grow(solid, 1) & ~grow(ew, int(16 * k)) & \
+                (rgba[..., 3] > 0)
+            stray = on_fringe
         else:
             stray = np.zeros(lum.shape, bool)
     else:
