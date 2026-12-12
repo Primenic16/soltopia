@@ -48,7 +48,7 @@ export type Profile = {
   /** When the end-of-game door opened and the secret tip card was revealed. null = not yet. */
   secretTipAt: string | null;
   /** The player's look from the character creator (src/content/playerLook.ts). Missing = default for their gender. */
-  look?: { base: "female" | "male"; build: string; hair: string; skin?: string; hairColor?: string };
+  look?: { base: "female" | "male"; build: string; hair: string; skin?: string; hairColor?: string; outfit?: string };
 };
 
 /** One day's Daily Rival result. Only the first finished run of a day counts. */

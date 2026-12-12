@@ -5,6 +5,7 @@ import type { CampaignIndex } from "@/lib/campaign/types";
 import { progression } from "@/lib/progressionStore";
 import { ArtSlot } from "@/components/ui";
 import { Hud, PlayShell } from "./PlayShell";
+import { readTopia } from "@/lib/topia";
 import { Creator, currentLook } from "./Creator";
 
 export function MeScreen({ campaign }: { campaign: CampaignIndex }) {
@@ -17,7 +18,7 @@ export function MeScreen({ campaign }: { campaign: CampaignIndex }) {
             <p className="territory__eyebrow">Me</p>
             <h1 className="territory__title">Your character</h1>
             <section className="cast__you" aria-labelledby="you-h">
-              <Creator look={currentLook(p)} onChange={(l) => progression.setProfile({ look: l })} title={p.profile.name ?? "You"} />
+              <Creator look={currentLook(p)} owned={readTopia(p.topia).owned} onChange={(l) => progression.setProfile({ look: l })} title={p.profile.name ?? "You"} />
             </section>
             <nav className="me__links" aria-label="More">
               <Link href="/play/sollie" className="me__link">

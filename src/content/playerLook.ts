@@ -4,7 +4,19 @@
 
 export type PlayerBase = "female" | "male";
 
-export type PlayerLook = { base: PlayerBase; build: string; hair: string; skin?: string; hairColor?: string };
+export type PlayerLook = { base: PlayerBase; build: string; hair: string; skin?: string; hairColor?: string; /** A CLOTHES id; none = the drawn tee and shorts. */ outfit?: string };
+
+/**
+ * Clothes (character designer, ee99086): one layer per base and build, the same for every skin,
+ * drawn over the build and under the hair. Bought in the shop with $TOPIA (owned id: `clothes:<id>`).
+ * Prices are game money only and easy to tune here.
+ */
+export type ClothesItem = { id: string; label: string; price: number; blurb: string; thumb: string };
+export const CLOTHES: ClothesItem[] = [
+  { id: "island_shirt", label: "Island shirt", price: 60, blurb: "A loose island print over your shorts.", thumb: "/art/flat/shop/clothes/island_shirt.webp" },
+  { id: "surf_set", label: "Surf set", price: 100, blurb: "Top and board shorts, ready for the beach.", thumb: "/art/flat/shop/clothes/surf_set.webp" },
+];
+export const clothesKey = (id: string) => `clothes:${id}`;
 
 /**
  * Skin tones and hair colours are drawn layers (character designer, QC pass 5d5d04e on lessons-depth):
@@ -102,8 +114,8 @@ export const DEFAULT_LOOK: Record<PlayerBase, PlayerLook> = {
 
 const num = (list: Option[], id: string) => String(list.findIndex((o) => o.id === id) + 1).padStart(2, "0");
 
-/** The two drawn layers for a look, bottom first. Unknown ids fall back to the defaults. */
-export function lookLayers(look: PlayerLook): { build: string; hair: string } {
+/** The drawn layers for a look, bottom first: build, clothes (if any), hair. Unknown ids fall back to the defaults. */
+export function lookLayers(look: PlayerLook): { build: string; clothes: string | null; hair: string } {
   const opts = PLAYER_OPTIONS[look.base];
   const def = DEFAULT_LOOK[look.base];
   const build = opts.builds.some((o) => o.id === look.build) ? look.build : def.build;
@@ -111,5 +123,7 @@ export function lookLayers(look: PlayerLook): { build: string; hair: string } {
   const skin = swatch(SKIN_TONES, look.skin).id;
   const colour = swatch(HAIR_COLORS, look.hairColor).id;
   const dir = `/art/flat/player/${look.base}/creator/${skin}`;
-  return { build: `${dir}/build_${build}.webp`, hair: `${dir}/${colour}/hair_${num(opts.hair, hair)}_${hair}.webp` };
+  const outfit = CLOTHES.some((c) => c.id === look.outfit) ? look.outfit : null;
+  const clothes = outfit ? `/art/flat/player/${look.base}/creator/clothes/${outfit}_${build}.webp` : null;
+  return { build: `${dir}/build_${build}.webp`, clothes, hair: `${dir}/${colour}/hair_${num(opts.hair, hair)}_${hair}.webp` };
 }

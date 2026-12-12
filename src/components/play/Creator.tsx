@@ -1,9 +1,10 @@
 "use client";
-// The character creator: body, build, skin tone, hairstyle and hair colour, with a live preview.
+// The character creator: body, build, skin tone, hairstyle, hair colour and outfit, with a live preview.
 // Controlled (look + onChange) so onboarding can hold the look until the player finishes,
 // while Me and Meet the cast save every change straight away.
 import type { ProgressionState } from "@/lib/progression";
-import { DEFAULT_LOOK, HAIR_COLORS, PLAYER_OPTIONS, SKIN_TONES, swatch, type PlayerBase, type PlayerLook } from "@/content/playerLook";
+import Link from "next/link";
+import { CLOTHES, clothesKey, DEFAULT_LOOK, HAIR_COLORS, PLAYER_OPTIONS, SKIN_TONES, swatch, type PlayerBase, type PlayerLook } from "@/content/playerLook";
 import { PlayerFigure } from "@/components/PlayerFigure";
 
 /** The saved look, or the default for the player's gender. */
@@ -12,7 +13,7 @@ export function currentLook(p: ProgressionState): PlayerLook {
   return p.profile.look?.base === base ? p.profile.look : DEFAULT_LOOK[base];
 }
 
-export function Creator({ look, onChange, title, hint = "Make your look. Sollie will recognise you.", soon = true }: { look: PlayerLook; onChange: (l: PlayerLook) => void; title?: string; hint?: string; soon?: boolean }) {
+export function Creator({ look, onChange, title, hint = "Make your look. Sollie will recognise you.", soon = true, owned }: { look: PlayerLook; onChange: (l: PlayerLook) => void; title?: string; hint?: string; soon?: boolean; /** Owned store items; without it (onboarding) the outfit picker is hidden. */ owned?: string[] }) {
   const set = (l: Partial<PlayerLook>) => onChange({ ...look, ...l });
   const opts = PLAYER_OPTIONS[look.base];
   return (
@@ -23,7 +24,7 @@ export function Creator({ look, onChange, title, hint = "Make your look. Sollie 
         {hint && <p className="cast__hint">{hint}</p>}
         <div className="cast__seg" role="radiogroup" aria-label="Body">
           {(["female", "male"] as const).map((b) => (
-            <button key={b} type="button" role="radio" aria-checked={look.base === b} className={look.base === b ? "is-on" : ""} onClick={() => onChange({ ...DEFAULT_LOOK[b], skin: look.skin, hairColor: look.hairColor })}>
+            <button key={b} type="button" role="radio" aria-checked={look.base === b} className={look.base === b ? "is-on" : ""} onClick={() => onChange({ ...DEFAULT_LOOK[b], skin: look.skin, hairColor: look.hairColor, outfit: look.outfit })}>
               {b === "female" ? "Female" : "Male"}
             </button>
           ))}
@@ -56,7 +57,28 @@ export function Creator({ look, onChange, title, hint = "Make your look. Sollie 
             <button key={s.id} type="button" role="radio" aria-checked={swatch(HAIR_COLORS, look.hairColor).id === s.id} aria-label={s.label} title={s.label} style={{ background: s.show }} onClick={() => set({ hairColor: s.id })} />
           ))}
         </div>
-        {soon && <p className="cast__soon">Clothes are being drawn. They&apos;ll appear here, and in the shop.</p>}
+        {owned && (
+          <>
+            <p className="cast__label">Outfit</p>
+            <div className="cast__chips">
+              <button type="button" aria-pressed={!look.outfit} className={!look.outfit ? "is-on" : ""} onClick={() => set({ outfit: undefined })}>
+                Tee and shorts
+              </button>
+              {CLOTHES.map((c) =>
+                owned.includes(clothesKey(c.id)) ? (
+                  <button key={c.id} type="button" aria-pressed={look.outfit === c.id} className={look.outfit === c.id ? "is-on" : ""} onClick={() => set({ outfit: c.id })}>
+                    {c.label}
+                  </button>
+                ) : (
+                  <Link key={c.id} href="/play/shop#clothes" className="cast__chip-buy">
+                    {c.label} · {c.price} $TOPIA
+                  </Link>
+                ),
+              )}
+            </div>
+          </>
+        )}
+        {soon && <p className="cast__soon">More clothes are being drawn. They&apos;ll appear here, and in the shop.</p>}
       </div>
     </>
   );
