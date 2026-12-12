@@ -29,3 +29,13 @@ test("achievements are derived from progress", () => {
 test("on-chain memo text is stable", () => {
   assert.equal(achievementMemo("market-fundamentals-master"), "soltopia:achievement:v1:market-fundamentals-master");
 });
+
+test("First steps can be recorded on devnet, so a judge can earn an on-chain record after one mission", async () => {
+  const { ACHIEVEMENTS } = await import("../src/content/achievements.ts");
+  const { isEarned, achievementMemo } = await import("../src/lib/achievements.ts");
+  const first = ACHIEVEMENTS.find((a) => a.id === "first-mission")!;
+  assert.equal(first.onchain, true);
+  assert.equal(achievementMemo(first.id), "soltopia:achievement:v1:first-mission");
+  const p = applyMissionResult(emptyProgression(), { missionId: "cb-01-money", stars: 3, conquered: false }, new Date("2026-12-12T10:00:00Z"), "2026-12-12").state;
+  assert.equal(isEarned(first, p, {}), true);
+});

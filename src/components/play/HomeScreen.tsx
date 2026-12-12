@@ -133,7 +133,7 @@ const TOUR = [
   { href: "/play/desk", title: "Arnold's Desk", sub: "One real coin from CoinGecko, its chart and a question built from today's numbers." },
   { href: "/play/rival", title: "Daily Rival", sub: "Same live-data questions for everyone. Beat your rival's score." },
   { href: "/play/reading-charts/rc-04-moving-averages", title: "World 4: moving averages", sub: "Read a real chart and the averages on it." },
-  { href: "/play/sollie#devnet", title: "Solana devnet achievement", sub: "Connect a wallet and see how an achievement is recorded on devnet." },
+  { href: "/play/sollie#devnet", title: "Solana devnet achievement", sub: "Finish any mission, then record \"First steps\" on Solana devnet with your wallet. Test network, no real money." },
 ];
 
 function JudgeTour() {

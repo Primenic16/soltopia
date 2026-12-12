@@ -1,5 +1,7 @@
-// CoinGecko in the front line (owner, 2026-12-11: "this project is about them. They are sponsoring
-// the rewards."). One place for every CoinGecko credit, so the look and links stay the same.
+// CoinGecko in the front line (owner, 2026-12-11: "this project is about them."). One place for every
+// CoinGecko credit, so the look and links stay the same.
+// CoinGecko has NOT agreed to sponsor anything (owner, 2026-12-12). Credit the data only: "Live market
+// data by CoinGecko". Never claim a sponsorship, a prize or sponsored rewards.
 //
 // Logo: we don't draw or copy CoinGecko's logo. Until the owner adds the official file from
 // CoinGecko's brand kit, the mark is their name as plain text in brand green. To switch to the
@@ -39,7 +41,7 @@ export function SeeOnCoinGecko({ coin, coinName }: { coin: string; coinName: str
   );
 }
 
-/** Sponsor ribbon: rewards, mastery challenges, Daily Rival. */
+/** Data-credit ribbon on results, mastery challenges and the Daily Rival. Credits the data, never a sponsorship. */
 export function CoinGeckoSponsor({ what = "Live market data by" }: { what?: string }) {
   return (
     <a className="cg cg--sponsor" href={HOME} target="_blank" rel="noreferrer">
