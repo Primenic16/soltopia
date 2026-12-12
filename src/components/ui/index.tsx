@@ -28,7 +28,8 @@ export function SoundToggle({ className = "", withLabel }: { className?: string;
       data-sfx={muted ? "none" : "tap"}
       onClick={() => setMuted(!muted)}
     >
-      <span aria-hidden="true">{muted ? "🔇" : "🔊"}</span>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img className="sound-toggle__icon" src={muted ? "/art/flat/ui/sound_off.webp" : "/art/flat/ui/sound_on.webp"} alt="" aria-hidden="true" width={128} height={128} />
       {withLabel && <span>{muted ? "Sound off" : "Sound on"}</span>}
     </button>
   );

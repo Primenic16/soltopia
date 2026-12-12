@@ -96,7 +96,7 @@ export function CampaignMap({ campaign }: { campaign: CampaignIndex }) {
                               : `${done} of ${all.length} missions${r.total ? ` · ${r.fixed === r.total ? "restored" : `${r.fixed} of ${r.total} fixed`}` : ""}`}
                         </span>
                       </span>
-                      <span className="mission-node__go">{state === "complete" ? "✓" : state === "open" ? "Enter" : "🔒"}</span>
+                      <span className="mission-node__go">{state === "complete" ? "✓" : state === "open" ? "Enter" : <img className="mission-node__lock" src="/art/flat/ui/lock.webp" alt="Locked" width={128} height={128} />}</span>
                     </>
                   );
                   const cls = `mission-node ${state === "complete" ? "is-done" : state === "open" ? "is-open" : "is-locked"}`;
