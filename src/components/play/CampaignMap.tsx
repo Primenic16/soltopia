@@ -1,13 +1,45 @@
 "use client";
-// The campaign map: every world in campaign.json, in order. Placeholder layout
-// (a list) until the approved island-map art and UI design land.
+// The island: every world in campaign.json, in order, each shown as its own flat scene.
+// Broken spots stay laid over a world's scene until its missions fix them (WORLD_FIXES),
+// so the map shows the island being repaired (critique 2026-12-12, #1 and #7).
+// A single island illustration can replace the mosaic once that art exists.
 import Link from "next/link";
 import type { CampaignIndex } from "@/lib/campaign/types";
 import { computeUnlocks } from "@/lib/campaign/unlocks";
 import { canTakePlacement } from "@/lib/progression";
 import { localDay } from "@/lib/progressionStore";
-import { ArtSlot } from "@/components/ui";
 import { Hud, PlayShell } from "./PlayShell";
+import { WORLD_FIXES } from "@/content/worldFixes";
+import { STAGES } from "@/content/stages";
+import { asset } from "@/content/assets";
+import { mentorFor } from "@/content/mentors";
+import { fixedSpots } from "./WorldStage";
+import type { ProgressionState } from "@/lib/progression";
+import type { WorldSummary } from "@/lib/campaign/types";
+
+/** How far one world is repaired: fixed spots out of all its spots. */
+export function worldRepair(w: WorldSummary, p: ProgressionState) {
+  const total = WORLD_FIXES[w.id]?.spots.length ?? 0;
+  const fixed = fixedSpots(w.id, w.missions.filter((m) => p.missions[m.id]).length, w.missions.length, !!(w.mastery && p.missions[w.mastery.id]));
+  return { fixed, total };
+}
+
+/** A world's scene with its unfixed spots still broken; grey while the world is locked. */
+export function WorldThumb({ worldId, fixed, locked }: { worldId: string; fixed: number; locked?: boolean }) {
+  const fixes = WORLD_FIXES[worldId];
+  const stage = STAGES[worldId];
+  const scene = fixes?.restored ?? (stage ? asset(stage.scene).file : undefined);
+  if (!scene) return <span className="world-thumb is-empty" aria-hidden />;
+  const broken = fixes ? fixes.spots.slice(fixed).flat() : [];
+  return (
+    <span className={`world-thumb${locked ? " is-locked" : ""}`} aria-hidden>
+      <img src={scene} alt="" loading="lazy" />
+      {broken.map((b) => (
+        <img key={b.file} src={b.file} alt="" loading="lazy" className="world-thumb__broken" style={{ left: `${b.x}%`, top: `${b.y}%`, width: `${b.w}%`, height: `${b.h}%` }} />
+      ))}
+    </span>
+  );
+}
 
 export const missionHref = (world: string, id: string) => `/play/${world}/${id}`;
 
@@ -24,8 +56,10 @@ export function CampaignMap({ campaign }: { campaign: CampaignIndex }) {
             <Hud p={p} campaign={campaign} />
             <section className="territory">
               <p className="territory__eyebrow">{campaign.title}</p>
-              <h1 className="territory__title">{Object.keys(p.missions).length ? (p.profile.name ? `Welcome back, ${p.profile.name}` : "Welcome back") : p.profile.name ? `Welcome, ${p.profile.name}` : "The island"}</h1>
-              <ArtSlot id="island.map" className="territory__diorama" />
+              <h1 className="territory__title">The island</h1>
+              <p className="territory__blurb">
+                Soltopia&apos;s six worlds are broken. Every mission you clear fixes a piece of its world, and each mentor&apos;s CoinGecko Challenge restores the last one.
+              </p>
               {u.next && (
                 <Link className="ui-btn ui-btn--mint ui-btn--big" href={missionHref(u.next.world, u.next.id)}>
                   {Object.keys(p.missions).length ? "Continue" : "Start"}: {u.next.title}
@@ -46,14 +80,20 @@ export function CampaignMap({ campaign }: { campaign: CampaignIndex }) {
                   const state = u.worlds[w.id];
                   const all = [...w.missions, ...(w.mastery ? [w.mastery] : [])];
                   const done = all.filter((m) => p.missions[m.id]).length;
+                  const r = worldRepair(w, p);
+                  const mentor = mentorFor(w.id);
                   const body = (
                     <>
-                      <ArtSlot id={w.art.diorama ?? `world.${w.num}.icon`} className="mission-node__art" decorative />
+                      <WorldThumb worldId={w.id} fixed={r.fixed} locked={state === "locked" || state === "coming-soon"} />
                       <span className="mission-node__text">
-                        <span className="mission-node__num">World {w.num}</span>
+                        <span className="mission-node__num">World {w.num}{mentor ? ` · ${mentor.name}` : ""}</span>
                         <b>{w.title}</b>
                         <span>
-                          {state === "coming-soon" ? "Coming soon" : state === "locked" ? "Clear the world before to unlock" : `${done} of ${all.length} cleared`}
+                          {state === "coming-soon"
+                            ? "Coming soon"
+                            : state === "locked"
+                              ? "Clear the world before to unlock"
+                              : `${done} of ${all.length} missions${r.total ? ` · ${r.fixed === r.total ? "restored" : `${r.fixed} of ${r.total} fixed`}` : ""}`}
                         </span>
                       </span>
                       <span className="mission-node__go">{state === "complete" ? "✓" : state === "open" ? "Enter" : "🔒"}</span>

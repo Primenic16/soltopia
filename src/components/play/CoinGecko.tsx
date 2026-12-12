@@ -40,7 +40,7 @@ export function SeeOnCoinGecko({ coin, coinName }: { coin: string; coinName: str
 }
 
 /** Sponsor ribbon: rewards, mastery challenges, Daily Rival. */
-export function CoinGeckoSponsor({ what = "Rewards sponsored by" }: { what?: string }) {
+export function CoinGeckoSponsor({ what = "Live market data by" }: { what?: string }) {
   return (
     <a className="cg cg--sponsor" href={HOME} target="_blank" rel="noreferrer">
       <span>{what}</span> <Wordmark />

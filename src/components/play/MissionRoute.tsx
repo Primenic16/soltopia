@@ -25,6 +25,8 @@ import { Highlight, Icon, NextArrow, StatTile } from "@/components/ui/kit";
 import { missionHref } from "./CampaignMap";
 import { DoorScene } from "./DoorScene";
 import { rivalFor } from "@/content/rivalFlirt";
+import { ACHIEVEMENTS } from "@/content/achievements";
+import { isEarned } from "@/lib/achievements";
 
 type Done = { score: Score; award: Award };
 
@@ -103,15 +105,21 @@ export function MissionRoute({ campaign, mission }: { campaign: CampaignIndex; m
               ))}
             </ul>
             <TopiaLine gain={done.award.topia} />
-            <CoinGeckoSponsor what={mission.kind === "mastery" ? "CoinGecko Challenge · rewards sponsored by" : "Rewards sponsored by"} />
-            {done.award.fragment && (
-              <div className="results__fragment">
-                <ArtSlot id={world.art.fragment ?? "atlas.fragment"} className="results__fragment-art" decorative />
+            <CoinGeckoSponsor what={mission.kind === "mastery" ? "CoinGecko Challenge · live market data by" : "Live market data by"} />
+            {/* The Solana devnet achievement, right where it's earned (critique 2026-12-12, #2). */}
+            {ACHIEVEMENTS.filter((a) => a.onchain && !p.proofs[a.id] && isEarned(a, p, Object.fromEntries(campaign.worlds.map((w) => [w.id, w.mastery?.id ?? null])))).map((a) => (
+              <div key={a.id} className="results__chain">
+                <span className="results__chain-badge" aria-hidden>◎</span>
                 <p>
-                  <b>Atlas fragment found.</b> One more piece of The Lost Atlas.
+                  <b>Achievement: {a.title}.</b> You can record it on Solana devnet, a free test network. No real money, and the game never sees your keys.
                 </p>
+                <Link className="ui-btn ui-btn--mint" href="/play/sollie#devnet">
+                  Record on Solana devnet
+                  <NextArrow />
+                </Link>
               </div>
-            )}
+            ))}
+            {/* Atlas fragments are hidden until they have art (critique 2026-12-12, #1); the save still counts them. */}
             {mission.kind === "mastery" && u.worlds[world.id] === "complete" && (
               <p className="results__note">
                 <b>{world.title} complete.</b> {next ? "The next world is open." : "That's the whole map so far."}

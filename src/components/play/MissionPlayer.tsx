@@ -430,7 +430,7 @@ function DataTableView({ table }: { table: DataTable }) {
   const cols = table.columns.length;
   return (
     <figure className="datatable">
-      <table>
+      <table className="datatable__table">
         <thead>
           <tr>
             {table.columns.map((c, i) => (
@@ -456,10 +456,32 @@ function DataTableView({ table }: { table: DataTable }) {
           ))}
         </tbody>
       </table>
+      {/* Phones: each row becomes a small card, so no column (like market cap) is cut off (critique #4). */}
+      <ul className="datatable__cards">
+        {table.rows.map((r, i) => (
+          <li key={i}>
+            <b className="datatable__name">
+              {r.cells[0]}
+              {r.bar !== undefined && <span className="datatable__bar" aria-hidden style={{ width: `${Math.max(2, Math.min(1, r.bar) * 100)}%` }} />}
+            </b>
+            <dl style={{ "--n": Math.max(1, r.cells.length - 1) } as CSSProperties}>
+              {r.cells.slice(1).map((c, j) => (
+                <div key={j}>
+                  <dt>{table.columns[j + 1]}</dt>
+                  <dd>{shortNumber(String(c))}</dd>
+                </div>
+              ))}
+            </dl>
+          </li>
+        ))}
+      </ul>
       {table.note && <figcaption className="datatable__note">{table.note}</figcaption>}
     </figure>
   );
 }
+
+/** "$7.5 billion" → "$7.5B", "447.0 million" → "447.0M" (only the words; the numbers stay as given). */
+export const shortNumber = (s: string) => s.replace(/\s?(thousand|million|billion|trillion)\b/gi, (_, w: string) => ({ thousand: "K", million: "M", billion: "B", trillion: "T" })[w.toLowerCase() as "thousand"]);
 
 function Feedback({ step, correct, explain, roast, onNext }: { step: QuestionStep; correct: boolean; explain: string; roast: RoastLevel; onNext: () => void }) {
   const line = useMemo(() => sollieLine(roast, correct, step.id), [roast, correct, step.id]);

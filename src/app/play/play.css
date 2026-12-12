@@ -978,3 +978,27 @@ button.bars__row:active { transform: translateY(2px); box-shadow: 0 1px 0 #e3d9f
 .desk__today { display: grid; gap: 12px; margin-top: 8px; }
 .desk__result { margin: 0; }
 @media (prefers-reduced-motion: reduce) { .billboard__live { animation: none; } .billboard__row { transition: none; } }
+
+/* ---------- the island map (critique 2026-12-12, #1/#7): each world as its scene ---------- */
+.world-thumb { position: relative; display: block; width: 100%; aspect-ratio: 3 / 2; border-radius: 16px; overflow: hidden; background: #ece6f7; }
+.world-thumb > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.world-thumb > .world-thumb__broken { inset: auto; height: auto; object-fit: fill; }
+.world-thumb.is-locked { filter: grayscale(1) brightness(1.05) contrast(0.85); }
+.world-thumb.is-empty { aspect-ratio: 3 / 2; }
+.missions--worlds .mission-node { grid-template-columns: 1fr; gap: 10px; }
+.missions--worlds .mission-node .mission-node__go { justify-self: start; }
+@media (min-width: 560px) { .missions--worlds { grid-template-columns: repeat(2, 1fr); } }
+
+/* Data tables on phones (critique 2026-12-12, #4): rows become cards under 440px. */
+.datatable__cards { display: none; list-style: none; margin: 0; padding: 0; }
+@media (max-width: 440px) {
+  .datatable__table { display: none; }
+  .datatable__cards { display: grid; gap: 8px; }
+  .datatable__cards li { display: grid; gap: 6px; padding: 8px 0; border-top: 1px solid #efe8f8; }
+  .datatable__cards li:first-child { border-top: 0; padding-top: 2px; }
+  .datatable__name { position: relative; padding-bottom: 6px; font-size: 1rem; }
+  .datatable__name .datatable__bar { bottom: 0; }
+  .datatable__cards dl { display: grid; grid-template-columns: repeat(min(var(--n), 3), minmax(0, 1fr)); gap: 6px 10px; margin: 0; }
+  .datatable__cards dt { font-size: 0.66rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: #8a7aa3; }
+  .datatable__cards dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+}
