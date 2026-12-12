@@ -3,11 +3,75 @@
 import { fmtPct, fmtPrice } from "./candles.ts";
 
 export const BILLBOARD_COINS = ["bitcoin", "ethereum", "solana", "usd-coin"] as const;
-const STABLE = new Set(["usd-coin", "tether"]);
+const STABLE = new Set(["usd-coin", "tether", "dai", "usds", "ethena-usde", "first-digital-usd"]);
 
 export type BillboardRow = { id: string; symbol: string; name: string; current_price: number; price_change_percentage_24h: number | null };
 export type BillboardItem = { id: string; symbol: string; name: string; price: string; change: string | null; dir: "up" | "down" | "flat"; line: string };
-export type Billboard = { items: BillboardItem[]; fetchedAt: string; source: "CoinGecko" };
+/** The whole market (CoinGecko /global), for the strip at the top of Home. null when /global didn't answer. */
+export type MarketPulse = { cap: string; capChange: string | null; capDir: "up" | "down" | "flat"; capChangePct: number | null; btcDominance: string | null };
+/** A market stall on Home: one of the top coins by market cap (CoinGecko /coins/markets). */
+export type Stall = { id: string; symbol: string; name: string; image: string | null; price: string; cap: string; change: string | null; dir: "up" | "down" | "flat"; rank: number | null };
+export type StallRow = { id: string; symbol: string; name: string; image?: string | null; current_price: number; market_cap: number; price_change_percentage_24h: number | null; market_cap_rank: number | null };
+export type Billboard = {
+  items: BillboardItem[];
+  fetchedAt: string;
+  source: "CoinGecko";
+  market?: MarketPulse | null;
+  /** When /global was fetched (it has its own cache). */
+  marketAt?: string | null;
+  stalls?: Stall[] | null;
+  stallsAt?: string | null;
+};
+
+/** Only https images from CoinGecko's own image hosts; anything else shows the coin's letters instead. */
+export function safeCoinImage(url: string | null | undefined): string | null {
+  if (!url) return null;
+  try {
+    const u = new URL(url);
+    return u.protocol === "https:" && /(^|\.)coingecko\.com$/.test(u.hostname) ? u.href : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Top coins as stalls, in market-cap order. Rows with a broken price are left out, not patched. */
+export function buildStalls(rows: StallRow[], n = 6): Stall[] {
+  return rows
+    .filter((r) => Number.isFinite(r.current_price) && r.current_price > 0)
+    .sort((a, b) => (a.market_cap_rank ?? 1e9) - (b.market_cap_rank ?? 1e9))
+    .slice(0, n)
+    .map((r) => {
+      const c = r.price_change_percentage_24h;
+      const ok = c !== null && Number.isFinite(c);
+      return {
+        id: r.id,
+        symbol: r.symbol.toUpperCase(),
+        name: r.name,
+        image: safeCoinImage(r.image)?.replace("/large/", "/small/") ?? null, // 64 px is plenty for a stall
+        price: "$" + (STABLE.has(r.id) ? r.current_price.toFixed(4) : fmtPrice(r.current_price)),
+        cap: Number.isFinite(r.market_cap) && r.market_cap > 0 ? fmtCap(r.market_cap) : "–",
+        change: ok ? fmtPct(c!) : null,
+        dir: dirOf(ok ? c : null),
+        rank: r.market_cap_rank,
+      };
+    });
+}
+
+/** $3.21T / $845.2B: total market cap in a few characters. */
+export function fmtCap(usd: number): string {
+  if (usd >= 1e12) return `$${(usd / 1e12).toFixed(2)}T`;
+  if (usd >= 1e9) return `$${(usd / 1e9).toFixed(1)}B`;
+  return `$${Math.round(usd / 1e6)}M`;
+}
+
+const dirOf = (c: number | null): "up" | "down" | "flat" => (c === null || !Number.isFinite(c) || Math.abs(c) < 0.05 ? "flat" : c > 0 ? "up" : "down");
+
+/** Trims CoinGecko /global to the strip. Missing or broken numbers give null, never a stand-in. */
+export function buildPulse(g: { totalMarketCapUsd: number; btcDominance: number; change24h: number | null } | null): MarketPulse | null {
+  if (!g || !Number.isFinite(g.totalMarketCapUsd) || g.totalMarketCapUsd <= 0) return null;
+  const c = g.change24h !== null && Number.isFinite(g.change24h) ? g.change24h : null;
+  return { cap: fmtCap(g.totalMarketCapUsd), capChange: c === null ? null : fmtPct(c), capDir: dirOf(c), capChangePct: c, btcDominance: Number.isFinite(g.btcDominance) ? `${g.btcDominance.toFixed(1)}%` : null };
+}
 
 /** Arnold's one-line reading of a coin's last 24 hours. Descriptive only. */
 export function arnoldLine(r: BillboardRow): string {
@@ -36,3 +100,5 @@ export function buildBillboard(rows: BillboardRow[], fetchedAt: string): Billboa
     });
   return { items, fetchedAt, source: "CoinGecko" };
 }
+
+export { ago } from "./source.ts";

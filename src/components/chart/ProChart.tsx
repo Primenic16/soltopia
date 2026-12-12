@@ -13,6 +13,7 @@ import { bollinger, closes, ema, macd, rsi, sma, type Series } from "@/lib/marke
 import { TF_LABEL, TIMEFRAMES, type Timeframe } from "@/lib/market/timeframes";
 import { coinPage } from "@/components/play/CoinGecko";
 import { api } from "@/lib/api";
+import { LiveSource } from "@/components/play/LiveSource";
 
 type Ind = "ma" | "ema" | "bb" | "rsi" | "macd";
 const INDS: { id: Ind; label: string; need: number }[] = [
@@ -80,6 +81,7 @@ export function ProChart({ candles: qCandles, candleSize, coin, coinName, hidden
 
   // Header ticker: fetched once (cheap: the server caches it) unless the name is hidden.
   const [ticker, setTicker] = useState<Ticker>(null);
+  const [tickerAt, setTickerAt] = useState<string | null>(null);
   useEffect(() => {
     if (locked) return;
     let live = true;
@@ -88,6 +90,7 @@ export function ProChart({ candles: qCandles, candleSize, coin, coinName, hidden
       .then((b) => {
         if (!live || !b) return;
         setTicker(b.ticker ?? null);
+        setTickerAt(b.tickerAt ?? null);
         setData((d) => (d["4h"] ? d : { ...d, "4h": { status: "ready", candles: b.candles, note: b.note, fetchedAt: b.fetchedAt, liveLast: !!b.liveLast, ticker: b.ticker ?? null } }));
       })
       .catch(() => {});
@@ -106,7 +109,10 @@ export function ProChart({ candles: qCandles, candleSize, coin, coinName, hidden
         const b = await r.json().catch(() => ({}));
         if (!r.ok || !Array.isArray(b.candles) || b.candles.length < 2) throw new Error(b?.error ?? "No data");
         setData((d) => ({ ...d, [next]: { status: "ready", candles: b.candles, note: b.note, fetchedAt: b.fetchedAt, liveLast: !!b.liveLast, ticker: b.ticker ?? null } }));
-        if (b.ticker) setTicker(b.ticker);
+        if (b.ticker) {
+          setTicker(b.ticker);
+          setTickerAt(b.tickerAt ?? null);
+        }
       })
       .catch((e: Error) => setData((d) => ({ ...d, [next]: { status: "error", message: e.message } })));
   }
@@ -172,7 +178,13 @@ export function ProChart({ candles: qCandles, candleSize, coin, coinName, hidden
             </b>
             {ticker ? (
               <span>
-                <strong>${fmtPrice(ticker.current_price)}</strong>{" "}
+                {tickerAt ? (
+                  <LiveSource endpoint="/coins/markets" fetchedAt={tickerAt}>
+                    <strong>${fmtPrice(ticker.current_price)}</strong>
+                  </LiveSource>
+                ) : (
+                  <strong>${fmtPrice(ticker.current_price)}</strong>
+                )}{" "}
                 {ticker.price_change_percentage_24h !== null && <i className={ticker.price_change_percentage_24h >= 0 ? "is-up" : "is-down"}>{fmtPct(ticker.price_change_percentage_24h)} 24h</i>}
               </span>
             ) : (

@@ -6,6 +6,8 @@
 // Real data only: if it doesn't load, we say so and never fill in numbers.
 import { CoinOfShift } from "./CoinOfShift";
 import { CoinGeckoCredit } from "./CoinGecko";
+import { LiveSource } from "./LiveSource";
+import { api } from "@/lib/api";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import type { Mission, QuestionStep } from "@/lib/lesson/types";
@@ -43,11 +45,47 @@ function useLive<T>(url: string, refreshMs?: number) {
   return { load, retry: get };
 }
 
+// One shared billboard request for the whole page: the CoinGecko strip at the top of Home and
+// Arnold's board below it read the same response, so Home costs one /api/billboard call, not two.
+let shared: { at: number; p: Promise<Billboard> } | null = null;
+function getBillboard(force = false): Promise<Billboard> {
+  if (!force && shared && Date.now() - shared.at < 60_000) return shared.p;
+  const p = fetch(api("/api/billboard"), { cache: "no-store" }).then(async (res) => {
+    const body = await res.json();
+    if (!res.ok) throw new Error(body?.error ?? "Live data unavailable");
+    return body as Billboard;
+  });
+  shared = { at: Date.now(), p };
+  p.catch(() => {
+    if (shared?.p === p) shared = null;
+  });
+  return p;
+}
+
+/** Live billboard data (prices + the whole market), refreshed every 2 minutes, shared by every caller. */
+export function useBillboard() {
+  const [load, setLoad] = useState<Load<Billboard>>({ status: "loading" });
+  const get = useCallback(async (force = false) => {
+    try {
+      setLoad({ status: "ready", data: await getBillboard(force) });
+    } catch (e) {
+      setLoad((prev) => (prev.status === "ready" ? prev : { status: "error", message: e instanceof Error ? e.message : "Live data unavailable" }));
+    }
+  }, []);
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    void get();
+    const t = setInterval(() => void get(), 120_000);
+    return () => clearInterval(t);
+  }, [get]);
+  return { load, retry: () => get(true) };
+}
+
 const timeOf = (iso: string) => new Date(iso).toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" });
 
 /** The island billboard: live prices, Arnold beside it, one line per coin in turn. */
 export function ArnoldBillboard({ deskHref = "/play/desk" }: { deskHref?: string | null }) {
-  const { load, retry } = useLive<Billboard>("/api/billboard", 120_000);
+  const { load, retry } = useBillboard();
   const [i, setI] = useState(0);
   const n = load.status === "ready" ? load.data.items.length : 0;
   useEffect(() => {
@@ -74,7 +112,9 @@ export function ArnoldBillboard({ deskHref = "/play/desk" }: { deskHref?: string
               {load.data.items.map((it, k) => (
                 <li key={it.id} className={`billboard__row is-${it.dir}${k === i % n ? " is-on" : ""}`}>
                   <b>{it.symbol}</b>
-                  <span>{it.price}</span>
+                  <LiveSource endpoint="/coins/markets" fetchedAt={load.data.fetchedAt}>
+                    <span>{it.price}</span>
+                  </LiveSource>
                   <i>{it.change ?? "–"}</i>
                 </li>
               ))}
@@ -162,6 +202,9 @@ export function DeskScreen({ campaign }: { campaign: CampaignIndex }) {
                 {load.status === "ready" && (
                   <>
                     <ArnoldSays line={load.data.note} />
+                    <LiveSource variant="chip" endpoint="/coins/markets" fetchedAt={load.data.fetchedAt} className="desk__live">
+                      <span className="live-src__dot" aria-hidden /> Live CoinGecko data
+                    </LiveSource>
                     {view.kind === "done" ? (
                       <p className="desk__result">
                         <b>{view.score.correct === view.score.total ? "Nailed it." : "Not this time."}</b> Come back tomorrow for a new story.

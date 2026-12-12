@@ -47,3 +47,20 @@ test("desk: same day gives the same story; answers are computed from the rows", 
 test("desk: no fair question means no desk, never a guess", () => {
   assert.equal(buildDesk("2026-12-11", [row("usd-coin", "USDC", 0.995, 0, 0)], T), null);
 });
+
+test("market strip: whole-market numbers from /global, null instead of a stand-in", async () => {
+  const { buildPulse, fmtCap, ago } = await import("../src/lib/market/billboard.ts");
+  assert.equal(fmtCap(3.214e12), "$3.21T");
+  assert.equal(fmtCap(845.2e9), "$845.2B");
+  const p = buildPulse({ totalMarketCapUsd: 1.77e12, btcDominance: 54.51, change24h: -0.9 })!;
+  assert.deepEqual(p, { cap: "$1.77T", capChange: "-0.90%", capDir: "down", capChangePct: -0.9, btcDominance: "54.5%" });
+  assert.equal(buildPulse(null), null);
+  assert.equal(buildPulse({ totalMarketCapUsd: Number.NaN, btcDominance: 50, change24h: 1 }), null);
+  const q = buildPulse({ totalMarketCapUsd: 2e12, btcDominance: Number.NaN, change24h: null })!;
+  assert.equal(q.capChange, null);
+  assert.equal(q.btcDominance, null);
+  const now = Date.parse(T);
+  assert.equal(ago(T, now + 20_000), "just now");
+  assert.equal(ago(T, now + 4 * 60_000), "4 min ago");
+  assert.equal(ago(T, now + 125 * 60_000), "2 h ago");
+});

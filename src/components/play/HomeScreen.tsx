@@ -14,6 +14,8 @@ import { ActivityCard, Bar, BarChart, Card, Chip, FaceStack, GoButton, HeroCard,
 import { missionHref } from "./CampaignMap";
 import { PlayShell } from "./PlayShell";
 import { ArnoldBillboard } from "./ArnoldScreens";
+import { MarketStrip } from "./MarketStrip";
+import { MarketStalls } from "./MarketStalls";
 import { rivalFor, RIVALS } from "@/content/rivalFlirt";
 import { demoOn } from "@/lib/campaign/unlocks";
 
@@ -41,6 +43,9 @@ function Home({ p, campaign }: { p: ProgressionState; campaign: CampaignIndex })
 
   return (
     <div className="home">
+      {/* Live CoinGecko market first, above everything (owner 2026-12-12). A data credit, not a sponsorship. */}
+      <MarketStrip />
+
       <header className="home__hello">
         <span className="home__sollie">
           <img src={asset("sollie.face").file} alt="Sollie" />
@@ -68,6 +73,9 @@ function Home({ p, campaign }: { p: ProgressionState; campaign: CampaignIndex })
 
       {/* Arnold's live board (owner picked "Billboard + Arnold's Desk", 2026-12-11). Real CoinGecko data or "No signal". */}
       <ArnoldBillboard />
+
+      {/* Market stalls: the top coins by market cap, live from CoinGecko (owner 2026-12-12). */}
+      <MarketStalls />
 
       <Card className="home__island" label="Island progress">
         <div className="sx-card__head">
