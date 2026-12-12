@@ -183,7 +183,7 @@
         },
         {
           "id": "eleven",
-          "label": "All but the last one"
+          "label": "All but the last word"
         }
       ],
       "answer": "none",

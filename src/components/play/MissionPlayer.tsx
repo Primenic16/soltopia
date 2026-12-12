@@ -10,8 +10,11 @@ import { Fragment, useCallback, useEffect, useMemo, useRef, useState, type React
 import Link from "next/link";
 import { isQuestion, type CardTv, type DataTable, type Mission, type Phase, type QuestionStep, type Step } from "@/lib/lesson/types";
 import * as engine from "@/lib/lesson/engine";
+import { arrangeSteps, attemptSeed } from "@/lib/lesson/arrange";
 import type { RoastLevel } from "@/lib/progression";
 import { sollieLine } from "@/content/sollie";
+import { useProgression } from "@/lib/progressionStore";
+import { RIVALS, rivalFor } from "@/content/rivalFlirt";
 import { ARNOLD } from "@/content/arnold";
 import { CandleChart } from "@/components/chart/CandleChart";
 import { Bars, VisualView } from "@/components/chart/Visuals";
@@ -49,7 +52,9 @@ export function MissionPlayer({
   /** Who reacts to each answer (the mentor by default; Nathalie in the Daily Rival). */
   reactor?: Reactor;
 }) {
-  const [state, setState] = useState(() => engine.start(mission.steps, { retry }));
+  // Answer order is shuffled once per attempt (critique #3), so "always tap A" stops working.
+  const [seed] = useState(() => attemptSeed(mission.id));
+  const [state, setState] = useState(() => engine.start(arrangeSteps(mission.steps, seed), { retry }));
   const [live, setLive] = useState<LiveState>({ status: "idle" });
   const step = engine.current(state);
 
@@ -61,13 +66,13 @@ export function MissionPlayer({
       const res = await fetch(api(`/api/challenge?id=${s.challenge}${s.focus ? `&focus=${encodeURIComponent(s.focus)}` : ""}`), { cache: "no-store" });
       const body = await res.json();
       if (!res.ok) throw new Error(body?.error ?? "Live data unavailable");
-      setState((prev) => engine.expandLive(prev, body.steps as QuestionStep[]));
+      setState((prev) => engine.expandLive(prev, arrangeSteps(body.steps as QuestionStep[], `${seed}:live`) as QuestionStep[]));
       setLive({ status: "idle" });
       play("data");
     } catch (e) {
       setLive({ status: "error", message: e instanceof Error ? e.message : "Live data unavailable" });
     }
-  }, [state]);
+  }, [state, seed]);
 
   // Answer sound, once per answer.
   const fb = state.feedback;
@@ -112,7 +117,7 @@ export function MissionPlayer({
       </main>
 
       {state.feedback && step.kind !== "card" && step.kind !== "live" && (
-        <Feedback step={step} correct={state.feedback.correct} explain={state.feedback.explain} roast={roast} onNext={advance} />
+        <Feedback step={step} correct={state.feedback.correct} explain={state.feedback.explain} roast={roast} world={mission.world} onNext={advance} />
       )}
       {step.kind === "card" && (
         <footer className="mission__foot">
@@ -428,7 +433,7 @@ function DataTableView({ table }: { table: DataTable }) {
   const cols = table.columns.length;
   return (
     <figure className="datatable">
-      <table>
+      <table className="datatable__table">
         <thead>
           <tr>
             {table.columns.map((c, i) => (
@@ -454,13 +459,37 @@ function DataTableView({ table }: { table: DataTable }) {
           ))}
         </tbody>
       </table>
+      {/* Phones: each row becomes a small card, so no column (like market cap) is cut off (critique #4). */}
+      <ul className="datatable__cards">
+        {table.rows.map((r, i) => (
+          <li key={i}>
+            <b className="datatable__name">
+              {r.cells[0]}
+              {r.bar !== undefined && <span className="datatable__bar" aria-hidden style={{ width: `${Math.max(2, Math.min(1, r.bar) * 100)}%` }} />}
+            </b>
+            <dl style={{ "--n": Math.max(1, r.cells.length - 1) } as CSSProperties}>
+              {r.cells.slice(1).map((c, j) => (
+                <div key={j}>
+                  <dt>{table.columns[j + 1]}</dt>
+                  <dd>{shortNumber(String(c))}</dd>
+                </div>
+              ))}
+            </dl>
+          </li>
+        ))}
+      </ul>
       {table.note && <figcaption className="datatable__note">{table.note}</figcaption>}
     </figure>
   );
 }
 
-function Feedback({ step, correct, explain, roast, onNext }: { step: QuestionStep; correct: boolean; explain: string; roast: RoastLevel; onNext: () => void }) {
-  const line = useMemo(() => sollieLine(roast, correct, step.id), [roast, correct, step.id]);
+/** "$7.5 billion" → "$7.5B", "447.0 million" → "447.0M" (only the words; the numbers stay as given). */
+export const shortNumber = (s: string) => s.replace(/\s?(thousand|million|billion|trillion)\b/gi, (_, w: string) => ({ thousand: "K", million: "M", billion: "B", trillion: "T" })[w.toLowerCase() as "thousand"]);
+
+function Feedback({ step, correct, explain, roast, world, onNext }: { step: QuestionStep; correct: boolean; explain: string; roast: RoastLevel; world: string; onNext: () => void }) {
+  const prof = useProgression().profile;
+  const rival = rivalFor(prof.gender, prof.rival);
+  const line = useMemo(() => sollieLine(roast, correct, step.id, { world, rival: RIVALS[rival].name }), [roast, correct, step.id, world, rival]);
   const when = step.data ? new Date(step.data.fetchedAt).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" }) : null;
   return (
     <section className={`feedback ${correct ? "is-right" : "is-wrong"}`} role="status" aria-live="polite">

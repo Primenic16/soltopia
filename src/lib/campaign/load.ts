@@ -9,10 +9,20 @@ import { readContent } from "./readContent";
 
 const ROOT = join(process.cwd(), "content", "campaign");
 
-async function bundle() {
+// One read of the content per server process, shared by every loader below
+// (each cached loader used to re-read all of it on its first call).
+let once: ReturnType<typeof read> | null = null;
+async function read() {
   const r = await readContent(ROOT);
   if (!r.ok) throw new Error(`Campaign content has ${r.errors.length} problem(s):\n- ${r.errors.join("\n- ")}`);
   return r.value;
+}
+function bundle() {
+  once ??= read().catch((e) => {
+    once = null;
+    throw e;
+  });
+  return once;
 }
 
 export async function loadCampaign(): Promise<CampaignIndex> {

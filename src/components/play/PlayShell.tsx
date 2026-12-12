@@ -5,7 +5,7 @@ import { readTopia, unopened } from "@/lib/topia";
 import Link from "next/link";
 import { useEffect, useState, type ReactNode } from "react";
 import { DAILY_GOAL_XP, liveStreak, xpToday, type DailyGoal, type ProgressionState, type RoastLevel } from "@/lib/progression";
-import { AGES, DAILY_GOALS, GENDERS, GOALS, IMPOSSIBLE, LEVELS, ONBOARDING_COPY, ROAST } from "@/content/onboarding";
+import { AGES, DAILY_GOALS, GOALS, IMPOSSIBLE, LEVELS, ONBOARDING_COPY, ROAST } from "@/content/onboarding";
 import { progression, rivalDay, today, useProgression } from "@/lib/progressionStore";
 import type { CampaignIndex } from "@/lib/campaign/types";
 import { asset } from "@/content/assets";
@@ -13,9 +13,10 @@ import { ArtSlot, StatPill, TactileButton, Logo } from "@/components/ui";
 import { MyAvatar } from "@/components/Avatar";
 import { installSounds } from "@/lib/sound";
 import { Welcome } from "./Welcome";
+import { PlayLoading } from "./PlayLoading";
 import { Creator } from "./Creator";
 import { DEFAULT_LOOK, type PlayerLook } from "@/content/playerLook";
-import { TESTER_KEY } from "@/lib/campaign/unlocks";
+import { DEMO_KEY, TESTER_KEY } from "@/lib/campaign/unlocks";
 import { Highlight, Icon, PillNav, RoundBack, SwipeButton, type NavTab } from "@/components/ui/kit";
 
 export type Tab = "home" | "adventure" | "rival" | "shop" | "me" | "sollie";
@@ -31,6 +32,14 @@ const THEME = "minimal";
 export function PlayShell({ tone, tab, worldId, calm, children }: { tone: "twilight" | "day"; tab?: Tab; worldId?: string; calm?: boolean; children: (p: ProgressionState) => ReactNode }) {
   // Tester mode switch from the address bar (dev only; see TESTER_KEY in lib/campaign/unlocks).
   useEffect(() => {
+    // Judge tour switch, any build: ?demo=1 on, ?demo=0 off (see DEMO_KEY).
+    const d = new URLSearchParams(window.location.search).get("demo");
+    if (d === "1" || d === "0") {
+      if (d === "1") localStorage.setItem(DEMO_KEY, "1");
+      else localStorage.removeItem(DEMO_KEY);
+      window.location.replace(window.location.pathname);
+      return;
+    }
     if (process.env.NODE_ENV === "production") return;
     const q = new URLSearchParams(window.location.search).get("unlock");
     if (q !== "all" && q !== "off") return;
@@ -46,10 +55,7 @@ export function PlayShell({ tone, tab, worldId, calm, children }: { tone: "twili
     installSounds();
     setHydrated(true);
   }, []);
-  if (!hydrated)
-    return (
-      <div className={`play play--${tone}`} data-theme={theme} aria-busy="true" />
-    );
+  if (!hydrated) return <PlayLoading />;
   if (!p.profile.onboarded) return <Onboarding />;
   if (!tab)
     return (
@@ -91,7 +97,7 @@ export function DailyMeter({ p }: { p: ProgressionState }) {
           {got >= goal && <path d="M11 18.5l4.5 4.5 9.5-10" className="is-check" />}
         </svg>
       }
-      value={got >= goal ? "Done" : <>{got}<small>/{goal}</small></>}
+      value={got >= goal ? "Goal ✓" : <>{got}<small>/{goal}</small></>}
       label="Daily goal"
     />
   );
@@ -148,7 +154,6 @@ function Onboarding() {
   const theme = THEME;
   const [trap, setTrap] = useState<string | null>(null);
   const [name, setName] = useState("");
-  const [gender, setGender] = useState<(typeof GENDERS)[number]["id"] | null>(null);
   const [goal, setGoal] = useState<string | null>(null);
   const [level, setLevel] = useState<string | null>(null);
   const [dailyGoal, setDailyGoal] = useState<DailyGoal | null>(null);
@@ -156,9 +161,12 @@ function Onboarding() {
   const [roast, setRoast] = useState<RoastLevel>("cheeky");
   const [step, setStep] = useState(0);
   const [welcome, setWelcome] = useState(true);
-  const STEPS = 9;
+  const STEPS = 8;
   const [look, setLook] = useState<PlayerLook | null>(null);
-  const myLook: PlayerLook = look ?? DEFAULT_LOOK[gender === "male" ? "male" : "female"];
+  const myLook: PlayerLook = look ?? DEFAULT_LOOK.female;
+  // No separate gender step (critique 2026-12-12, #5): the creator's Female/Male sets the rival.
+  // "Other" stays available in Me → settings.
+  const gender = myLook.base;
   const adult = age === "adult";
   const finish = () => {
     // Ask the browser to keep our save through storage clean-ups (granted silently or ignored).
@@ -216,6 +224,40 @@ function Onboarding() {
         )}
         {step === 2 && (
           <>
+            <ArtSlot id="sollie.hint" className="onboard__sollie onboard__sollie--react" alt="Sollie, getting ready to roast" />
+            <h1>{ONBOARDING_COPY.askAge}</h1>
+            <OptionList items={AGES} value={age} onPick={pickAge} />
+            {age && (
+              <div className="roast-meter">
+                <h2>{ONBOARDING_COPY.askRoast}</h2>
+                <input
+                  type="range"
+                  min={0}
+                  max={2}
+                  step={1}
+                  value={roastIdx}
+                  aria-label="Roast tolerance"
+                  aria-valuetext={ROAST[roastIdx].label}
+                  onChange={(e) => setRoast(ROAST[Math.min(Number(e.target.value), maxIdx)].id)}
+                  className={`roast-meter__bar is-${roast}`}
+                />
+                <div className="roast-meter__labels">
+                  {ROAST.map((r, i) => (
+                    <button key={r.id} type="button" disabled={i > maxIdx} className={r.id === roast ? "is-on" : ""} onClick={() => setRoast(r.id)}>
+                      {r.label}
+                      {i === 2 && " 18+"}
+                    </button>
+                  ))}
+                </div>
+                <p className="roast-meter__sample">“{ROAST[roastIdx].sample}”</p>
+                {!adult && <p className="onboard__note">{ONBOARDING_COPY.savageLocked}</p>}
+              </div>
+            )}
+            {nav(Boolean(age))}
+          </>
+        )}
+        {step === 3 && (
+          <>
             <ArtSlot id="sollie.idle" className="onboard__sollie" alt="Sollie the dodo" />
             <h1>{ONBOARDING_COPY.intro}</h1>
             <label className="field">
@@ -223,14 +265,6 @@ function Onboarding() {
               <input value={name} onChange={(e) => setName(e.target.value)} maxLength={24} placeholder="Your name (optional)" autoComplete="nickname" />
             </label>
             {nav(true)}
-          </>
-        )}
-        {step === 3 && (
-          <>
-            <h1>{ONBOARDING_COPY.askGender}</h1>
-            <OptionList items={GENDERS} value={gender} onPick={(g) => { setGender(g); if (g !== gender) setLook(null); }} />
-            <p className="onboard__note">{ONBOARDING_COPY.genderWhy}</p>
-            {nav(Boolean(gender))}
           </>
         )}
         {step === 4 && (
@@ -261,41 +295,7 @@ function Onboarding() {
           <>
             <h1>{ONBOARDING_COPY.askDaily}</h1>
             <OptionList items={DAILY_GOALS} value={dailyGoal} onPick={setDailyGoal} />
-            {nav(Boolean(dailyGoal))}
-          </>
-        )}
-        {step === 8 && (
-          <>
-            <ArtSlot id="sollie.hint" className="onboard__sollie onboard__sollie--react" alt="Sollie, getting ready to roast" />
-            <h1>{ONBOARDING_COPY.askAge}</h1>
-            <OptionList items={AGES} value={age} onPick={pickAge} />
-            {age && (
-              <div className="roast-meter">
-                <h2>{ONBOARDING_COPY.askRoast}</h2>
-                <input
-                  type="range"
-                  min={0}
-                  max={2}
-                  step={1}
-                  value={roastIdx}
-                  aria-label="Roast tolerance"
-                  aria-valuetext={ROAST[roastIdx].label}
-                  onChange={(e) => setRoast(ROAST[Math.min(Number(e.target.value), maxIdx)].id)}
-                  className={`roast-meter__bar is-${roast}`}
-                />
-                <div className="roast-meter__labels">
-                  {ROAST.map((r, i) => (
-                    <button key={r.id} type="button" disabled={i > maxIdx} className={r.id === roast ? "is-on" : ""} onClick={() => setRoast(r.id)}>
-                      {r.label}
-                      {i === 2 && " 18+"}
-                    </button>
-                  ))}
-                </div>
-                <p className="roast-meter__sample">“{ROAST[roastIdx].sample}”</p>
-                {!adult && <p className="onboard__note">{ONBOARDING_COPY.savageLocked}</p>}
-              </div>
-            )}
-            {nav(Boolean(age), true)}
+            {nav(Boolean(dailyGoal), true)}
           </>
         )}
         <p className="onboard__note">{ONBOARDING_COPY.done}</p>

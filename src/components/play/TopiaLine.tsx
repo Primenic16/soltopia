@@ -36,7 +36,18 @@ export function TopiaLine({ gain }: { gain?: TopiaGain }) {
         <>
           {gain.cut && (
             <p className={`topia-line__cut${gain.cut.pct === 100 ? " is-full" : ""}`}>
-              <b>{gain.cut.correct}/{gain.cut.total} right:</b> you keep {gain.cut.pct}% of your cut
+              {gain.cut.pct === 100 ? (
+                <>
+                  <b>All {gain.cut.total} right:</b> full $TOPIA bonus
+                </>
+              ) : (
+                <>
+                  <b>
+                    {gain.cut.total - gain.cut.correct} wrong {gain.cut.total - gain.cut.correct === 1 ? "answer" : "answers"}:
+                  </b>{" "}
+                  {gain.cut.pct}% of the $TOPIA bonus
+                </>
+              )}
             </p>
           )}
           <p>

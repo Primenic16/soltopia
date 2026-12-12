@@ -21,7 +21,7 @@ const DEFAULT_QUIPS: Record<Mood, string> = {
   hello: "Let's go!",
   think: "Take your time.",
   cheer: "Nice one!",
-  wrong: "Close. Read why below.",
+  wrong: "Not this one. Read why below.",
   proud: "Proud of you!",
 };
 

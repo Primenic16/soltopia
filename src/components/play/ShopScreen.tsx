@@ -6,7 +6,7 @@ import { useState } from "react";
 import Link from "next/link";
 import type { CampaignIndex } from "@/lib/campaign/types";
 import { progression } from "@/lib/progressionStore";
-import { CHESTS, CUT_RULE, EARN_RULES, readTopia, unopened, type ChestSize } from "@/lib/topia";
+import { CHESTS, CUT_RULE, EARN_RULES, STREAK_FREEZE, readTopia, unopened, type ChestSize } from "@/lib/topia";
 import { DEFAULT_LOOK, type PlayerLook } from "@/content/playerLook";
 import { PlayerFigure } from "@/components/PlayerFigure";
 import { TactileButton } from "@/components/ui";
@@ -21,6 +21,7 @@ function Coin() {
 
 export function ShopScreen({ campaign }: { campaign: CampaignIndex }) {
   const [opened, setOpened] = useState<{ id: string; size: ChestSize; topia: number } | null>(null);
+  const [bought, setBought] = useState(false);
   return (
     <PlayShell tone="twilight" tab="shop">
       {(p) => {
@@ -52,7 +53,8 @@ export function ShopScreen({ campaign }: { campaign: CampaignIndex }) {
                 </section>
               )}
 
-              <h2 className="shop__h">{waiting.length ? `Chests to open (${waiting.length})` : "Chests"}</h2>
+              <h2 className="shop__h">{waiting.length ? `Chests to open (${waiting.length})` : "Chests you can win"}</h2>
+              {!waiting.length && <p className="shop__note">Chests are won, not bought. Each one holds the $TOPIA shown.</p>}
               {waiting.length ? (
                 <ul className="shop__chests">
                   {waiting.map((c) => (
@@ -79,7 +81,7 @@ export function ShopScreen({ campaign }: { campaign: CampaignIndex }) {
                       <span>
                         <Coin /> {CHESTS[s].topia}
                       </span>
-                      <small>{s === "small" ? "Daily Quest" : s === "medium" ? "Win the Daily Rival" : "CoinGecko Challenge"}</small>
+                      <small>{s === "small" ? "Win: Daily Quest" : s === "medium" ? "Win: beat the Rival" : "Win: CoinGecko Challenge"}</small>
                     </li>
                   ))}
                 </ul>
@@ -106,11 +108,27 @@ export function ShopScreen({ campaign }: { campaign: CampaignIndex }) {
                 <h2 id="store-h" className="shop__h">
                   Island <Highlight>store</Highlight>
                 </h2>
+                <div className="shop__item">
+                  <span className="shop__item-icon" aria-hidden>❄</span>
+                  <div>
+                    <b>Streak freeze</b>
+                    <p>Miss a day and your streak stays alive. Used up automatically. You hold {t.freezes} of {STREAK_FREEZE.max}.</p>
+                    {bought && <p className="shop__ok" role="status">Bought! Your streak is covered for one missed day.</p>}
+                  </div>
+                  <TactileButton
+                    tone="mint"
+                    disabled={t.balance < STREAK_FREEZE.price || t.freezes >= STREAK_FREEZE.max}
+                    onClick={() => setBought(progression.buyFreeze())}
+                  >
+                    <Coin /> {STREAK_FREEZE.price}
+                  </TactileButton>
+                </div>
+                {t.balance < STREAK_FREEZE.price && t.freezes < STREAK_FREEZE.max && <p className="shop__note">You need {STREAK_FREEZE.price - t.balance} more $TOPIA. Clear a mission to earn it.</p>}
                 <div className="shop__store-row">
                   <PlayerFigure look={look} className="shop__fig" />
                   <div className="shop__soon">
                     <b>New clothes are on the way</b>
-                    <p>Island shirts, surf sets and hoodies are being drawn for your character. Save your $TOPIA: they&apos;ll be sold here.</p>
+                    <p>Island shirts, surf sets and hoodies are being drawn for your character. They&apos;ll be sold here for $TOPIA.</p>
                     <Link className="cast-link" href="/play/cast">Change your look →</Link>
                   </div>
                 </div>

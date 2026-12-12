@@ -74,3 +74,31 @@ Made with `python3 tools/cut_player.py` (player) and `python3 tools/cut_player.p
 - `player/creator/<base>/build_<build>.png` + `hair_NN_<style>.png`: all on one 848x2048 canvas (widened from 768 on 2026-12-11 so the plus build's thumb is not clipped; web files 596x1440). Draw the build, then the hair layer on top at (0, 0). The build has its head removed above the neck line; the hair layer carries face, hair and neck, registered by eye centre and eye gap (per-style numbers in `layout.json`). Every hair layer fits every build of its base.
 - `islanders/<name>.png` and `islanders/moods/<name>_{worried,relieved,thankful}.png` for lea, kemi, ben, mia, tomas, cousin, buyer.
 - Known: the hair-sheet face is a little wider than the build sheets' face, so heads read slightly bigger than the original build heads. Busts keep the default hair (hackathon scope).
+
+## Skin tones and hair colours (owner request, 2026-12-11)
+
+Made with `python3 tools/recolor_player.py` (`--force` rebuilds all; `--board <png>` writes a check board). Colours are remapped in code from the 4K masters, so shapes, edges and alpha are exactly the cut-outs. This replaces the UI's in-browser recolour (QC 2026-12-11).
+
+- Skin works in HSV: hue and saturation shift (so pale tones keep warm shadows), value scales. Dark tones step shadows down in luminance of their own hue, so deep neck shadows don't go rust-red.
+- Hair maps by lightness onto a 3-colour ramp. Fades (stubble over skin), their light end and every hair/skin edge are rebuilt as a mix of the chosen hair and skin, so no fade reads grey or lilac and no edge goes dark (QC cdb258c). Below the source saturation, skin scales its saturation instead of shifting it, so pale tones never go grey.
+- Brows stay their drawn dark colour whatever the hair colour (owner, 2026-12-12). The female left brow is drawn tucked under the fringe in every style ("one eyebrow got cut off"): the right brow is mirrored above the left eye, under the fringe. The male right brow touches the temple hair: it is split from the hair and kept dark.
+- Nape hair under the ear (short male styles) follows the hair colour (owner: it stayed dark on light colours).
+- Eyes, lashes, mouth, whites, the coral wristband, clothes and shoes don't change.
+- Neck seam fix: each build gets a flat-colour bridge from the head's neck to its own neck, and the head's neck skin fades out over it (no notch on any build or tone). Female builds run the bridge in straight lines to the widest row of their own shoulder flare (QC cdb258c: the head's neck sits ~40 px right of the builds' necks).
+- Skin tones (9): `porcelain`, `fair`, `light`, `golden` (original), `warm`, `tan`, `brown`, `deep`, `ebony`.
+- Hair colours (11): `black`, `dark_brown` (original), `brown`, `auburn`, `ginger`, `blonde`, `platinum`, `silver`, `pink`, `blue`, `mint`.
+- Game files: `public/art/flat/player/<base>/creator/<skin>/build_<build>.webp` and `.../<skin>/<hairColour>/hair_NN_<style>.webp`. The head layer carries the face, so it changes with the skin as well as the hair colour. The same 596x1440 canvas and stacking order as before. `layers.json` lists `skins`, `hairColours`, the defaults and the path pattern.
+- Only the web files are stored (2 bases × 9 skins × (4 builds + 11 colours × 10 styles) = 2052 files); the tool rebuilds them from the masters.
+
+## Hands (owner request, 2026-12-11: "the hands are not good. use references")
+
+The builds had stiff, spread "starfish" hands. Redrawn in ChatGPT (references: the approved Bernie and Ali flat style), only the hands changed: relaxed at the sides, palms in, fingers together and gently curved, thumb in front, five countable fingers. Prompt: `art/characters_2d/player/drafts/hands/builds_hands_PROMPT.md`.
+
+- Raw edits: `drafts/hands/builds_female_hands_v2.png`, `builds_male_hands_v1.png`. `tools/align_sheet.py` scales each figure back onto the original frame (head top to shoe bottom, centred on the head) so every hairstyle still registers: `drafts/builds_female_v2.png`, `builds_male_v3.png` (the cutter now reads these).
+- The cutter keys small closed gaps on the builds (`pocket_min=5`); `clear_hand_gaps` paints the pale thumb-gap slivers in the surrounding skin and closes tiny see-through holes in the hands (QC cdb258c).
+- Old build cuts archived in `art/characters_2d/player/archive/builds_old_hands_2026-12-11/`.
+- Clothes: the hands live on the body layer, so every outfit gets the fixed hands. The body-only redraw for clothes must start from these sheets; sleeves only cover the wrist. The wristband becomes its own accessory layer then.
+
+## Clothes (next, needs ChatGPT)
+
+The build layer has skin and the default tee/shorts/trainers baked together. For clothes the plan is a body-only build per base and build (plain swimwear, so the shop outfits sit on top), cut on the same canvas and recoloured for skin the same way, plus one outfit layer per item between the body and the head. Needs a ChatGPT redraw of the builds sheets; waiting for its usage limit.

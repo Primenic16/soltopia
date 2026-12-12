@@ -177,13 +177,17 @@ export function CoinOfShift({ p, onPlaying }: { p: ProgressionState; onPlaying: 
         </div>
         <div className="shift__bubble">
           <b className="shift__who">Arnold</b>
-          {d.story.intro && (
-            <blockquote className="shift__intro">
-              <p>{d.story.intro}</p>
-              {d.story.introSource && <cite>{d.story.introSource}</cite>}
-            </blockquote>
-          )}
           <RichText text={d.story.facts.map((f) => `- ${f}`).join("\n")} className="shift__facts" />
+          {/* The project's own blurb is often jargon; plain facts first, the blurb on a tap (critique #10). */}
+          {d.story.intro && (
+            <details className="shift__more">
+              <summary>How {d.coin.name} describes itself</summary>
+              <blockquote className="shift__intro">
+                <p>{d.story.intro}</p>
+                {d.story.introSource && <cite>{d.story.introSource}</cite>}
+              </blockquote>
+            </details>
+          )}
         </div>
       </div>
       <p className={`shift__warn${d.band === "low" ? " is-strong" : ""}`}>{d.story.warning}</p>

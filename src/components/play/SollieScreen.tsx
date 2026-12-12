@@ -100,7 +100,9 @@ export function SollieScreen({ campaign }: { campaign: CampaignIndex }) {
                     );
                   })}
                 </ul>
-                <WalletPanel p={p} mastery={mastery} />
+                <div id="devnet">
+                  <WalletPanel p={p} mastery={mastery} />
+                </div>
               </section>
 
               <section className="panel" aria-labelledby="prefs-h">

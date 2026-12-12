@@ -21,10 +21,19 @@ const memoryIO: ContentIO = {
   },
 };
 
-async function bundle() {
+// One parse of the bundled content per Worker instance (like load.ts).
+let once: ReturnType<typeof read> | null = null;
+async function read() {
   const r = await readContent("", memoryIO);
   if (!r.ok) throw new Error(`Campaign content has ${r.errors.length} problem(s):\n- ${r.errors.join("\n- ")}`);
   return r.value;
+}
+function bundle() {
+  once ??= read().catch((e) => {
+    once = null;
+    throw e;
+  });
+  return once;
 }
 
 export async function loadCampaign(): Promise<CampaignIndex> {

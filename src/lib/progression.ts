@@ -214,7 +214,7 @@ export function applyMissionResult(
   const xp = lines.reduce((a, l) => a + l.xp, 0);
   const missionDays = { ...prev.missionDays, [today]: (prev.missionDays[today] ?? 0) + 1 };
   const touched = touchDay(prev, today, xp);
-  const streak = streakExtra(readTopia(prev.topia), today, touched.streak);
+  const streak = streakExtra(readTopia(touched.topia), today, touched.streak);
   const right = result.correct ?? 0;
   const asked = result.total ?? right;
   const cut = cutOf(right, asked);
@@ -234,11 +234,14 @@ export function applyMissionResult(
   return { state, award: { xp, fragment, firstClear, newBestStars, conquerBonus, streakAfter: state.streak, lines, topia: topiaGain } };
 }
 
-/** Counts activity on `today`: adds XP, moves the streak (+1 on a new day, reset after a gap). */
+/** Counts activity on `today`: adds XP, moves the streak (+1 on a new day, reset after a gap).
+ *  A one-day gap is covered by a streak freeze bought in the shop, if the player has one (it's used up). */
 export function touchDay(prev: ProgressionState, today: string, xp: number): ProgressionState {
-  const streak = prev.lastDay === today ? prev.streak : prev.lastDay === dayBefore(today) ? prev.streak + 1 : 1;
+  const t = readTopia(prev.topia);
+  const bridged = prev.lastDay === dayBefore(dayBefore(today)) && t.freezes > 0;
+  const streak = prev.lastDay === today ? prev.streak : prev.lastDay === dayBefore(today) || bridged ? prev.streak + 1 : 1;
   const todayXp = prev.today.day === today ? prev.today.xp + xp : xp;
-  return { ...prev, xp: prev.xp + xp, streak, lastDay: today, today: { day: today, xp: todayXp } };
+  return { ...prev, xp: prev.xp + xp, streak, lastDay: today, today: { day: today, xp: todayXp }, ...(bridged ? { topia: { ...t, freezes: t.freezes - 1 } } : {}) };
 }
 
 /** XP earned today (0 if the stored day is not today). */
@@ -257,7 +260,7 @@ export function applyRivalResult(prev: ProgressionState, rivalDay: string, today
   if (outcome === "win") lines.push({ label: "Beat the rival", xp: REWARDS.rivalWinXp });
   const xp = lines.reduce((a, l) => a + l.xp, 0);
   const state = touchDay(prev, today, xp);
-  const streak = streakExtra(readTopia(prev.topia), today, state.streak);
+  const streak = streakExtra(readTopia(state.topia), today, state.streak);
   const gain = gainOf(
     [
       { label: "Daily Rival played", topia: scaled(EARN.rivalPlayed, cutOf(score, total)) },
@@ -284,7 +287,7 @@ export function applyQuestResult(prev: ProgressionState, today: string, correct:
   ];
   const xp = lines.reduce((a, l) => a + l.xp, 0);
   const state = touchDay(prev, today, xp);
-  const streak = streakExtra(readTopia(prev.topia), today, state.streak);
+  const streak = streakExtra(readTopia(state.topia), today, state.streak);
   const gain = gainOf([{ label: "Quest answers", topia: correct * EARN.questPerRight }, ...(streak.line ? [streak.line] : [])], "small", { correct, total });
   return { state: { ...state, quests: { ...(prev.quests ?? {}), [today]: { correct, total, at: now.toISOString() } }, topia: grant(streak.state, gain, `quest-${today}`, now) }, award: { counted: true, xp, lines, topia: gain } };
 }
@@ -297,7 +300,9 @@ export function rivalTally(s: ProgressionState) {
 /** Streak shown today: 0 if the last mission was before yesterday. */
 export function liveStreak(state: ProgressionState, today: string): number {
   if (!state.lastDay) return 0;
-  return state.lastDay === today || state.lastDay === dayBefore(today) ? state.streak : 0;
+  if (state.lastDay === today || state.lastDay === dayBefore(today)) return state.streak;
+  // A streak freeze holds the streak over one missed day.
+  return state.lastDay === dayBefore(dayBefore(today)) && readTopia(state.topia).freezes > 0 ? state.streak : 0;
 }
 
 /**

@@ -69,9 +69,21 @@ export const EARN_RULES: { what: string; get: string }[] = [
 export const CUT_RULE = "Bonuses scale with your answers: all right keeps 100% of your cut, each wrong answer shrinks it. You never lose $TOPIA you already have.";
 
 export type Chest = { id: string; size: ChestSize; from: string; at: string; openedAt?: string };
-export type TopiaState = { balance: number; earned: number; chests: Chest[]; owned: string[]; /** Last day the streak extra was paid. */ streakDay?: string };
+export type TopiaState = { balance: number; earned: number; chests: Chest[]; owned: string[]; /** Streak freezes bought and not used yet. */ freezes: number; /** Last day the streak extra was paid. */ streakDay?: string };
 
-export const emptyTopia = (): TopiaState => ({ balance: 0, earned: 0, chests: [], owned: [] });
+export const emptyTopia = (): TopiaState => ({ balance: 0, earned: 0, chests: [], owned: [], freezes: 0 });
+
+/**
+ * Something to spend $TOPIA on from the first mission (critique 2026-12-12, #7: "$TOPIA buys nothing").
+ * A streak freeze keeps your streak alive over one missed day. Clothes join the store once drawn.
+ */
+export const STREAK_FREEZE = { price: 20, max: 2 } as const;
+
+/** Buys one streak freeze. Fails (no change) without enough $TOPIA or when already holding the max. */
+export function buyFreeze(t: TopiaState): { state: TopiaState; ok: boolean } {
+  if (t.balance < STREAK_FREEZE.price || t.freezes >= STREAK_FREEZE.max) return { state: t, ok: false };
+  return { state: { ...t, balance: t.balance - STREAK_FREEZE.price, freezes: t.freezes + 1 }, ok: true };
+}
 
 export function readTopia(raw: unknown): TopiaState {
   const r = (raw ?? {}) as Partial<TopiaState>;
@@ -80,6 +92,7 @@ export function readTopia(raw: unknown): TopiaState {
     earned: typeof r.earned === "number" ? r.earned : 0,
     chests: Array.isArray(r.chests) ? r.chests.filter((c) => c && typeof c.id === "string" && c.size in CHESTS) : [],
     owned: Array.isArray(r.owned) ? r.owned.filter((x) => typeof x === "string") : [],
+    freezes: typeof r.freezes === "number" && r.freezes > 0 ? Math.min(STREAK_FREEZE.max, Math.floor(r.freezes)) : 0,
     ...(typeof r.streakDay === "string" ? { streakDay: r.streakDay } : {}),
   };
 }

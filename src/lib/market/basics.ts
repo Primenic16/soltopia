@@ -252,3 +252,34 @@ export function buildStablecoinPeg(all: BasicsRow[], fetchedAt: string): Questio
   }
   return out;
 }
+
+/**
+ * Mission 1.1: the first real number. Bitcoin's live price, then its live market
+ * cap: is each one the price of one coin or the size of all coins together?
+ * Two questions with opposite answers, so position or habit can't give it away.
+ */
+export function buildPriceOrCap(all: BasicsRow[], fetchedAt: string): QuestionStep[] {
+  const btc = find(valid(all), "bitcoin");
+  if (!btc) return [];
+  const choices = [
+    { id: "price", label: "The price of one bitcoin" },
+    { id: "cap", label: "The market cap: all bitcoins together" },
+  ];
+  const data = one(btc, fetchedAt);
+  return [
+    {
+      kind: "choice", id: "poc-price", phase: "conquer",
+      prompt: `Right now, CoinGecko shows Bitcoin at ${usd(btc.current_price)}. Is that a price or a market cap?`,
+      choices, answer: "price",
+      explain: `${usd(btc.current_price)} is what one bitcoin costs right now, so it's a price. Just like Ellie's $20 price tag, it measures value in dollars, which is money's third job.`,
+      data,
+    } satisfies ChoiceStep,
+    {
+      kind: "choice", id: "poc-cap", phase: "conquer",
+      prompt: `CoinGecko also shows ${big(btc.market_cap)} for Bitcoin. Is that a price or a market cap?`,
+      choices, answer: "cap",
+      explain: `${big(btc.market_cap)} is far more than one coin costs. It's the market cap: the price of one bitcoin multiplied by all the bitcoins out there. You'll meet market cap properly later in this world.`,
+      data,
+    } satisfies ChoiceStep,
+  ];
+}

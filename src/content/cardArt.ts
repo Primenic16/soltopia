@@ -17,7 +17,7 @@ export const PREMIUM_ART: Record<string, [PremiumName, PProps?]> = {
   /* ---------- World 1: Crypto Basics ---------- */
   "cb.m1.card1": ["eras"],
   "cb.m1.card2": ["jobs"],
-  "cb.m1.card3": ["bankLedger"],
+  // cut from 1.1 (2026-12-12, cards in docs/curriculum/drafts/cb-01-cut-2026-12-12.json): "cb.m1.card3": ["bankLedger"],
   "cb.m1.card4": ["p2p", { v: "ask" }],
   "cb.m2.card1": ["ledgerNet", { v: "net" }],
   "cb.m2.card2": ["lockKey"],
@@ -57,8 +57,8 @@ export const PREMIUM_ART: Record<string, [PremiumName, PProps?]> = {
   "cb.m10.card4": ["steps"],
   "cb.mastery.card1": ["trophy"],
   /* ---------- World 1 cards added by the deeper lessons (2026-12-11) ---------- */
-  "cb.m1.card5": ["eras"],
-  "cb.m1.card6": ["jobs"],
+  // cut from 1.1 (2026-12-12, cards in docs/curriculum/drafts/cb-01-cut-2026-12-12.json): "cb.m1.card5": ["eras"],
+  // cut from 1.1 (2026-12-12, cards in docs/curriculum/drafts/cb-01-cut-2026-12-12.json): "cb.m1.card6": ["jobs"],
   "cb.m1.card7": ["bankLedger"],
   "cb.m2.card5": ["lookup"],
   "cb.m2.card6": ["nativeCoins"],
@@ -86,7 +86,7 @@ export const CARD_ART: Record<string, CardArtSpec> = {
   /* ---------- World 1: Crypto Basics ---------- */
   "cb.m1.card1": ["agreement"],
   "cb.m1.card2": ["icons", { a: "swap|jar|ruler", b: "swap|save|measure" }],
-  "cb.m1.card3": ["bank", { v: "card" }],
+  // cut from 1.1 (2026-12-12, cards in docs/curriculum/drafts/cb-01-cut-2026-12-12.json): "cb.m1.card3": ["bank", { v: "card" }],
   "cb.m1.card4": ["bulb", { v: "question", a: "money online, no bank?" }],
   "cb.m2.card1": ["network", { v: "nobank", a: "computers keep the record" }],
   "cb.m2.card2": ["keys", { v: "private", a: "maths that locks", b: "proves it's yours" }],
@@ -347,8 +347,8 @@ export const CARD_ART: Record<string, CardArtSpec> = {
   "so.m10.card4": ["icons", { a: "image|card|warn", b: "NFTs|payments|check each app" }],
   "so.mastery.card1": ["trophy", { a: "the big check" }],
   /* ---------- Cards added by the deeper lessons (2026-12-11), all worlds ---------- */
-  "cb.m1.card5": ["icons", { a: "swap|people|warn", b: "barter|must match|rarely works" }],
-  "cb.m1.card6": ["checklist", { a: "Hard to copy|Easy to split|Easy to carry" }],
+  // cut from 1.1 (2026-12-12, cards in docs/curriculum/drafts/cb-01-cut-2026-12-12.json): "cb.m1.card5": ["icons", { a: "swap|people|warn", b: "barter|must match|rarely works" }],
+  // cut from 1.1 (2026-12-12, cards in docs/curriculum/drafts/cb-01-cut-2026-12-12.json): "cb.m1.card6": ["checklist", { a: "Hard to copy|Easy to split|Easy to carry" }],
   "cb.m1.card7": ["bank", { v: "card", a: "numbers change, no coins move" }],
   "cb.m2.card5": ["coins", { v: "many", a: "spend the same coin twice?" }],
   "cb.m2.card6": ["pieces", { v: "sats", a: "0.01 BTC is fine" }],
@@ -526,9 +526,9 @@ export const CARD_ART: Record<string, CardArtSpec> = {
   // Shown by BeachStage in MeetStage.tsx; these code scenes are the fallback.
   "cb.intro": ["icons", { a: "people|heart|chart", b: "Sollie|mentors|let's go" }],
   "cb.arnold": ["icons", { a: "people|chart|coin", b: "Arnold|real data|prices" }],
-  "cb.m1.card8": ["agreement"],
-  "cb.m1.card9": ["checklist", { a: "Gold: heavy|Notes: need printing|Digital: just numbers" }],
-  "cb.m1.card10": ["bank", { v: "card" }],
+  // cut from 1.1 (2026-12-12, cards in docs/curriculum/drafts/cb-01-cut-2026-12-12.json): "cb.m1.card8": ["agreement"],
+  // cut from 1.1 (2026-12-12, cards in docs/curriculum/drafts/cb-01-cut-2026-12-12.json): "cb.m1.card9": ["checklist", { a: "Gold: heavy|Notes: need printing|Digital: just numbers" }],
+  // cut from 1.1 (2026-12-12, cards in docs/curriculum/drafts/cb-01-cut-2026-12-12.json): "cb.m1.card10": ["bank", { v: "card" }],
   "cb.m2.card9": ["keys", { v: "pair", a: "signed with your secret key" }],
   "cb.m2.card10": ["network", { v: "agree", a: "every payment checked" }],
   "cb.m2.card11": ["pieces", { v: "sats", a: "0.01 BTC" }],
@@ -721,7 +721,7 @@ export const CARD_ART: Record<string, CardArtSpec> = {
   "so.m10.card7": ["wallet", { v: "keys", a: "approve each request" }],
   "so.m10.card8": ["coins", { v: "stack", a: "lend for interest" }],
   /* ---------- "What is Solana?" + history cards (2026-12-11) ---------- */
-  "cb.m1.card11": ["icons", { a: "coin|card|solmark", b: "shells and gold|notes and cards|crypto" }],
+  // cut from 1.1 (2026-12-12, cards in docs/curriculum/drafts/cb-01-cut-2026-12-12.json): "cb.m1.card11": ["icons", { a: "coin|card|solmark", b: "shells and gold|notes and cards|crypto" }],
   "cb.m2.card14": ["calendar", { v: "week", a: "eCash in the 1980s–90s" }],
   "cb.m3.card11": ["chain", { v: "link", a: "1991: time-stamped records" }],
   "cb.m5.card8": ["calendar", { v: "week", a: "31 Oct 2008: the white paper" }],

@@ -7,34 +7,46 @@ export type PlayerBase = "female" | "male";
 export type PlayerLook = { base: PlayerBase; build: string; hair: string; skin?: string; hairColor?: string };
 
 /**
- * Skin tones and hair colours: the drawn layers are recoloured in the browser (src/lib/recolor.ts),
- * so these need no new art. "as-drawn" keeps the art's own colours.
+ * Skin tones and hair colours are drawn layers (character designer, QC pass 5d5d04e on lessons-depth):
+ * <base>/creator/<skin>/build_<build>.webp and <base>/creator/<skin>/<hairColour>/hair_NN_<style>.webp.
+ * Ids match the folder names in layers.json. `show` is the swatch dot, sampled from the art.
  */
-export type Swatch = { id: string; label: string; rgb: [number, number, number] | null; show: string };
+export type Swatch = { id: string; label: string; show: string };
 export const SKIN_TONES: Swatch[] = [
-  { id: "as-drawn", label: "Golden", rgb: null, show: "#f09040" },
-  { id: "porcelain", label: "Porcelain", rgb: [244, 214, 192], show: "#f4d6c0" },
-  { id: "fair", label: "Fair", rgb: [236, 196, 166], show: "#ecc4a6" },
-  { id: "warm", label: "Warm", rgb: [222, 166, 120], show: "#dea678" },
-  { id: "tan", label: "Tan", rgb: [198, 134, 90], show: "#c6865a" },
-  { id: "brown", label: "Brown", rgb: [150, 96, 62], show: "#96603e" },
-  { id: "deep", label: "Deep", rgb: [110, 68, 44], show: "#6e442c" },
-  { id: "ebony", label: "Ebony", rgb: [80, 50, 34], show: "#503222" },
+  { id: "porcelain", label: "Porcelain", show: "#f4d5bf" },
+  { id: "fair", label: "Fair", show: "#fcd4af" },
+  { id: "light", label: "Light", show: "#f6b87f" },
+  { id: "golden", label: "Golden", show: "#fe9b4d" },
+  { id: "warm", label: "Warm", show: "#dea678" },
+  { id: "tan", label: "Tan", show: "#d6844a" },
+  { id: "brown", label: "Brown", show: "#a05c36" },
+  { id: "deep", label: "Deep", show: "#693e2b" },
+  { id: "ebony", label: "Ebony", show: "#513221" },
 ];
 export const HAIR_COLORS: Swatch[] = [
-  { id: "as-drawn", label: "Dark brown", rgb: null, show: "#5a2a1e" },
-  { id: "black", label: "Black", rgb: [28, 20, 18], show: "#1c1412" },
-  { id: "brown", label: "Brown", rgb: [120, 80, 50], show: "#785032" },
-  { id: "auburn", label: "Auburn", rgb: [150, 62, 34], show: "#963e22" },
-  { id: "ginger", label: "Ginger", rgb: [205, 100, 40], show: "#cd6428" },
-  { id: "blonde", label: "Blonde", rgb: [226, 184, 96], show: "#e2b860" },
-  { id: "platinum", label: "Platinum", rgb: [232, 222, 200], show: "#e8dec8" },
-  { id: "grey", label: "Silver", rgb: [170, 170, 176], show: "#aaaab0" },
-  { id: "pink", label: "Pink", rgb: [230, 120, 170], show: "#e678aa" },
-  { id: "blue", label: "Blue", rgb: [90, 140, 230], show: "#5a8ce6" },
-  { id: "mint", label: "Mint", rgb: [60, 200, 150], show: "#3cc896" },
+  { id: "black", label: "Black", show: "#292425" },
+  { id: "dark_brown", label: "Dark brown", show: "#502a20" },
+  { id: "brown", label: "Brown", show: "#89522b" },
+  { id: "auburn", label: "Auburn", show: "#a23c1d" },
+  { id: "ginger", label: "Ginger", show: "#c76228" },
+  { id: "blonde", label: "Blonde", show: "#e2b35e" },
+  { id: "platinum", label: "Platinum", show: "#e1d7c1" },
+  { id: "silver", label: "Silver", show: "#a5a5ab" },
+  { id: "pink", label: "Pink", show: "#e46dad" },
+  { id: "blue", label: "Blue", show: "#5988dd" },
+  { id: "mint", label: "Mint", show: "#3cc192" },
 ];
-export const swatch = (list: Swatch[], id?: string) => list.find((s) => s.id === id) ?? list[0];
+/** "Warm", a natural tan (critique 2026-12-12, #6: "Golden" read as orange for a first look). */
+export const DEFAULT_SKIN = "warm";
+export const DEFAULT_HAIR_COLOR = "dark_brown";
+/** Ids saved by the old in-browser recolour, mapped onto the drawn sets. */
+const LEGACY: Record<string, string> = { grey: "silver", "as-drawn": "golden" };
+/** The swatch for a saved id; unknown or old ids ("as-drawn") fall back to the default. */
+export function swatch(list: Swatch[], id?: string): Swatch {
+  const want = id ? (LEGACY[id] ?? id) : undefined;
+  const def = list === SKIN_TONES ? DEFAULT_SKIN : DEFAULT_HAIR_COLOR;
+  return list.find((s) => s.id === want) ?? list.find((s) => s.id === def) ?? list[0];
+}
 
 type Option = { id: string; label: string };
 
@@ -90,12 +102,14 @@ export const DEFAULT_LOOK: Record<PlayerBase, PlayerLook> = {
 
 const num = (list: Option[], id: string) => String(list.findIndex((o) => o.id === id) + 1).padStart(2, "0");
 
-/** The two image layers for a look, bottom first. Unknown ids fall back to the default look. */
+/** The two drawn layers for a look, bottom first. Unknown ids fall back to the defaults. */
 export function lookLayers(look: PlayerLook): { build: string; hair: string } {
   const opts = PLAYER_OPTIONS[look.base];
   const def = DEFAULT_LOOK[look.base];
   const build = opts.builds.some((o) => o.id === look.build) ? look.build : def.build;
   const hair = opts.hair.some((o) => o.id === look.hair) ? look.hair : def.hair;
-  const dir = `/art/flat/player/${look.base}/creator`;
-  return { build: `${dir}/build_${build}.webp`, hair: `${dir}/hair_${num(opts.hair, hair)}_${hair}.webp` };
+  const skin = swatch(SKIN_TONES, look.skin).id;
+  const colour = swatch(HAIR_COLORS, look.hairColor).id;
+  const dir = `/art/flat/player/${look.base}/creator/${skin}`;
+  return { build: `${dir}/build_${build}.webp`, hair: `${dir}/${colour}/hair_${num(opts.hair, hair)}_${hair}.webp` };
 }

@@ -20,5 +20,35 @@
  "ratio": [
   596,
   1440
- ]
+ ],
+ "skins": [
+  "fair",
+  "light",
+  "golden",
+  "tan",
+  "brown",
+  "deep",
+  "porcelain",
+  "warm",
+  "ebony"
+ ],
+ "hairColours": [
+  "black",
+  "dark_brown",
+  "brown",
+  "auburn",
+  "blonde",
+  "pink",
+  "ginger",
+  "platinum",
+  "silver",
+  "blue",
+  "mint"
+ ],
+ "defaultSkin": "golden",
+ "defaultHairColour": "dark_brown",
+ "pattern": {
+  "build": "/art/flat/player/male/creator/<skin>/build_<build>.webp",
+  "hair": "/art/flat/player/male/creator/<skin>/<hairColour>/hair_<NN>_<style>.webp"
+ }
 }

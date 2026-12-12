@@ -7,7 +7,8 @@ import { computeUnlocks, type WorldLock } from "./campaign/unlocks.ts";
 export type WorldCard = {
   world: WorldSummary;
   state: WorldLock;
-  /** Story missions cleared / in the world (the mastery challenge is counted apart). */
+  /** Missions cleared / in the world, the CoinGecko Challenge included, so every screen shows the
+   *  same count (critique 2026-12-12, quick win 15: Home said 0/10, Map and contents said 1/11). */
   done: number;
   total: number;
   masteryDone: boolean;
@@ -35,7 +36,7 @@ export function homeData(c: CampaignIndex, p: ProgressionState): HomeData {
       playable += w.missions.length + (w.mastery ? 1 : 0);
       cleared += done + (masteryDone ? 1 : 0);
     }
-    return { world: w, state: u.worlds[w.id], done, total: w.missions.length, masteryDone };
+    return { world: w, state: u.worlds[w.id], done: done + (masteryDone ? 1 : 0), total: w.missions.length + (w.mastery ? 1 : 0), masteryDone };
   });
   const nextWorld = u.next ? c.worlds.find((w) => w.id === u.next!.world) : undefined;
   return {
