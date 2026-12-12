@@ -1667,7 +1667,6 @@ svg.icon-solid path { stroke: none !important; }
 /* Clothes in the shop (designer ee99086) and the creator's buy chips */
 .shop__h--sub { font-size: 1.05rem; margin-top: 18px; }
 .shop__clothes { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; flex: 1; min-width: 0; }
-.shop__item--clothes .shop__item-icon { width: 64px; height: 64px; }
 .cast__chips .cast__chip-buy { font-size: 0.82rem; font-weight: 700; padding: 6px 12px; border-radius: 999px; border: 1.5px dashed #c9b8f2; color: #6b23c9; background: #fff; text-decoration: none; }
 .shop__store-row:has(.shop__clothes) { grid-template-columns: 1fr; justify-items: center; }
 .shop__store-row:has(.shop__clothes) .shop__fig { width: 96px; }
@@ -1675,3 +1674,6 @@ svg.icon-solid path { stroke: none !important; }
 .shop__item--clothes { grid-template-columns: 64px 1fr auto; margin-top: 0; padding: 10px 12px; background: #f7f3ff; border-radius: 20px; }
 .shop__item--clothes p { margin: 2px 0 0; font-size: 0.86rem; }
 @media (min-width: 640px) { .shop__store-row:has(.shop__clothes) { grid-template-columns: 130px 1fr; } .shop__store-row:has(.shop__clothes) .shop__fig { width: 130px; } }
+/* QC e18788e: pale lilac fabric melted into the card, so the clothes sit on a tinted tile */
+.shop__clothes-tile { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 16px; background: #e4dafb; }
+.shop__clothes-tile img { width: 54px; height: 54px; object-fit: contain; filter: drop-shadow(0 2px 3px rgba(60, 30, 120, 0.25)); }
