@@ -13,6 +13,7 @@ import { ArtSlot, StatPill, TactileButton, Logo } from "@/components/ui";
 import { MyAvatar } from "@/components/Avatar";
 import { installSounds } from "@/lib/sound";
 import { Welcome } from "./Welcome";
+import { PlayLoading } from "./PlayLoading";
 import { Creator } from "./Creator";
 import { DEFAULT_LOOK, type PlayerLook } from "@/content/playerLook";
 import { DEMO_KEY, TESTER_KEY } from "@/lib/campaign/unlocks";
@@ -54,10 +55,7 @@ export function PlayShell({ tone, tab, worldId, calm, children }: { tone: "twili
     installSounds();
     setHydrated(true);
   }, []);
-  if (!hydrated)
-    return (
-      <div className={`play play--${tone}`} data-theme={theme} aria-busy="true" />
-    );
+  if (!hydrated) return <PlayLoading />;
   if (!p.profile.onboarded) return <Onboarding />;
   if (!tab)
     return (
