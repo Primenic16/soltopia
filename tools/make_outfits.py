@@ -57,7 +57,8 @@ def garment_masks(rgb):
     out = {}
     for k, hue in KEYS.items():
         dh = np.abs((h - hue + 180) % 360 - 180)
-        m = np.clip((28 - dh) / 10, 0, 1) * np.clip((s - 0.18) / 0.3, 0, 1) * (v > 0.2)
+        tol = 44 if k == "green" else 28  # drawn shoe greens drift toward yellow-green
+        m = np.clip((tol - dh) / 10, 0, 1) * np.clip((s - 0.18) / 0.3, 0, 1) * (v > 0.2)
         out[k] = m
     return out, v
 
@@ -160,6 +161,15 @@ def extend(layers, base_a, drawn_skin, base_grey=None, radius=90):
     shoulder = next(y for y in range(top + 20, top + 600) if w[y] > 2 * w[top + 20])
     poke = (base_a > 128) & ~cover & (drawn_skin < 0.5) & ~near_skin
     poke[:shoulder] = False
+    # never grow a garment upward past its own top edge (tank straps would climb the shoulders)
+    import cv2 as _cv
+    g = np.zeros(base_a.shape, np.uint8)
+    for n in names:
+        g |= (layers[n][..., 3] > 128).astype(np.uint8)
+    g = _cv.dilate(g, np.ones((1, 2 * radius + 1), np.uint8))
+    has = g.any(0)
+    coltop = np.where(has, g.argmax(0), base_a.shape[0])
+    poke &= np.arange(base_a.shape[0])[:, None] >= coltop[None, :] - 90
     if base_grey is not None:  # the grey swimsuit never shows through a garment's gaps (a V neck, an armhole)
         poke |= base_grey & ~cover
     lab = np.zeros(base_a.shape, np.int32)
@@ -188,7 +198,15 @@ def shade(base, build, outfit, meta):
     reg, iou = register_skin(raw, ref)
     if (SRC / "reg").is_dir():
         reg.save(SRC / "reg" / f"{base}_{build}_{outfit}.png")
-    big = np.asarray(msb.esrgan(reg)).astype(float)
+    import hashlib
+    (HD / "_x4cache").mkdir(parents=True, exist_ok=True)  # hd/ is gitignored
+    cache = HD / "_x4cache" / f"{base}_{build}_{outfit}_{hashlib.md5(reg.tobytes()).hexdigest()[:10]}.png"
+    if cache.exists():
+        big = np.asarray(Image.open(cache).convert("RGB")).astype(float)
+    else:
+        x4 = msb.esrgan(reg)
+        x4.save(cache)
+        big = np.asarray(x4).astype(float)
     masks, v = garment_masks(big)
     m = meta[f"{base}_{build}"]
     sc = 1 / (m["s"] * 4)
@@ -207,6 +225,19 @@ def shade(base, build, outfit, meta):
         sh = np.clip(v / med, 0.55, 1.12)
         g = np.dstack([sh * 200, sh * 200, sh * 200, mk * 255])
         layers[garment] = to_canvas(g, sc, ox, oy)
+    import cv2
+    for n, l in layers.items():
+        l[..., 3] = np.clip(l[..., 3] * 1.8, 0, 255)  # light panels came out see-through; garments are opaque
+        solid = (l[..., 3] > 128).astype(np.uint8)
+        k, lab, st, _ = cv2.connectedComponentsWithStats(solid)
+        if k > 2:  # drop stray bits (strap wedges above the shoulders), keep anything sizeable (two shoes)
+            big = st[1:, cv2.CC_STAT_AREA].max()
+            drop = [i for i in range(1, k) if st[i, cv2.CC_STAT_AREA] < 0.03 * big]
+            if drop:
+                near = cv2.dilate(np.isin(lab, drop).astype(np.uint8), np.ones((9, 9), np.uint8)) > 0
+                keep = cv2.dilate(np.isin(lab, [i for i in range(1, k) if i not in drop]).astype(np.uint8),
+                                  np.ones((5, 5), np.uint8)) > 0
+                l[near & ~keep, 3] = 0
     for n in list(layers):
         if n in SHOES:
             layers[n] = fit_shoes(layers[n], base_a)
