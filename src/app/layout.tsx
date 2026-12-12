@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Luckiest_Guy, Nunito_Sans } from "next/font/google";
 import "./globals.css";
 import { Splash, splashSeenScript } from "@/components/Splash";
+import { DeployWatch } from "@/components/DeployWatch";
 import { NativeShell } from "@/components/NativeShell";
 
 // Owner's pick (2026-12-09, concept board "Q"): Luckiest Guy for titles and buttons, Nunito Sans for reading. Both free (Google Fonts).
@@ -31,6 +32,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body>
         <Splash />
         <NativeShell />
+        <DeployWatch />
         {children}
       </body>
     </html>
