@@ -37,6 +37,19 @@ function testerOpen(): boolean {
   }
 }
 
+/** Judge tour (critique 2026-12-12, #2): /play?demo=1 opens every live world and mission so a
+ *  judge can reach the Desk, the Rival and the chart worlds in minutes; /play?demo=0 turns it off.
+ *  Works in production too. Progress, scores and achievements are never faked. */
+export const DEMO_KEY = "soltopia.demo";
+export function demoOn(): boolean {
+  if (typeof window === "undefined") return false;
+  try {
+    return window.localStorage.getItem(DEMO_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
 export function worldComplete(w: WorldSummary, p: ProgressionState): boolean {
   if (w.status !== "live") return false;
   return w.mastery ? cleared(p, w.mastery.id) : w.missions.length > 0 && w.missions.every((m) => cleared(p, m.id));
@@ -71,7 +84,7 @@ export function computeUnlocks(c: CampaignIndex, p: ProgressionState): Unlocks {
     // Planned worlds are skipped over: they neither open nor block.
     if (w.status === "live") prevComplete = open && complete;
   }
-  if (testerOpen())
+  if (testerOpen() || demoOn())
     for (const w of c.worlds) {
       if (w.status !== "live") continue;
       if (worlds[w.id] === "locked") worlds[w.id] = "open";

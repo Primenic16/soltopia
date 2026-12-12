@@ -1621,3 +1621,10 @@ svg.icon-solid path { stroke: none !important; }
 .results__chain p { margin: 0; font-size: 0.92rem; }
 .results__chain-badge { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, #9945ff, #14f195); font-size: 1.4rem; color: #fff; }
 .results__chain .ui-btn { grid-column: 1 / -1; }
+/* Judge tour on Home (critique 2026-12-12, #2). */
+.home__tour-list { list-style: none; counter-reset: tour; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; }
+.home__tour-list li { counter-increment: tour; }
+.home__tour-list a { display: grid; grid-template-columns: 32px 1fr; column-gap: 12px; align-items: center; padding: 10px 12px; border-radius: 16px; background: #f6f3fc; color: inherit; text-decoration: none; }
+.home__tour-list a::before { content: counter(tour); grid-row: span 2; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: #7c3aed; color: #fff; font-weight: 900; }
+.home__tour-list span { font-size: 0.86rem; color: #5b5375; }
+.home__tour-list a:hover { background: #ede6fb; }

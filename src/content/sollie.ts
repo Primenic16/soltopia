@@ -2,6 +2,7 @@
 // WORKING COPY: ChatGPT writes the final voice. Roasts tease the answer,
 // never the player's money, looks or intelligence, and never give trading advice.
 import type { RoastLevel } from "@/lib/progression";
+import { RIVALS, type RivalId } from "./rivalFlirt";
 
 import { CHEEKY_RIGHT, CHEEKY_WRONG, GENTLE_RIGHT, GENTLE_WRONG, SAVAGE_RIGHT, SAVAGE_WRONG } from "./roasts";
 
@@ -14,11 +15,21 @@ export const SOLLIE_LINES: Record<RoastLevel, Lines> = {
 };
 
 /** Deterministic pick so the same question shows the same line (no hydration flicker). */
-export function sollieLine(level: RoastLevel, right: boolean, seed: string): string {
+export function sollieLine(level: RoastLevel, right: boolean, seed: string, rival: RivalId = "nathalie"): string {
   const pool = SOLLIE_LINES[level][right ? "right" : "wrong"];
   let h = 0;
   for (const ch of seed) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
-  return pool[h % pool.length];
+  return withRival(pool[h % pool.length], rival);
+}
+
+/** Fills in the player's own rival from the save (critique 2026-12-12, #5: "Nathalie" showed for Dario players). */
+export function withRival(line: string, rival: RivalId): string {
+  const he = rival === "dario";
+  return line
+    .replaceAll("{rival}", RIVALS[rival].name)
+    .replaceAll("{He}", he ? "He" : "She")
+    .replaceAll("{him}", he ? "him" : "her")
+    .replaceAll("{his}", he ? "his" : "her");
 }
 
 /** Sollie's greeting on My Sollie. WORKING COPY for ChatGPT. */

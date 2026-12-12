@@ -38,13 +38,13 @@ export const ONBOARDING_COPY = {
   askGender: "Are you male, female or other?",
   genderWhy: "This picks your rival on the island. You can change it in settings.",
   askLook: "Now make your character",
-  lookWhy: "This is you on the island. Change it any time from Me.",
+  lookWhy: "This is you on the island. Female or Male also picks your rival. Change either any time from Me.",
   intro: "I'm Sollie. Welcome to Soltopia.",
   askName: "What should I call you?",
   askGoal: (name: string | null) => `What do you want out of this${name ? `, ${name}` : ""}?`,
   askLevel: "How much do you know already?",
   askDaily: "How much time can you give me each day?",
-  askAge: "Before I start roasting you: how old are you?",
+  askAge: "Before I roast you properly: how old are you?",
   askRoast: "How much roasting can you take?",
   savageLocked: "Savage is 18+ only. You get Cheeky at most.",
   done: "Practice only: no real money, no trading advice.",
@@ -71,7 +71,7 @@ export const IMPOSSIBLE = {
     d: "Your friend doesn't know either. Nobody knows. That's the point.",
   } as Record<string, string>,
   verdict: "Yeah. You suck at crypto. Don't worry, it's not your fault.",
-  trip: "Pack a bag. I'm taking you to Soltopia: an island where everyone is crypto native. The locals will teach you, one concept each.",
+  trip: "Pack a bag. I'm taking you to Soltopia: an island where everyone is crypto native. Its six worlds are broken, and every mentor you help fixes one. The locals will teach you, one concept each.",
 };
 
 export const AGES = [

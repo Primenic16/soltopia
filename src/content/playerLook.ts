@@ -36,10 +36,11 @@ export const HAIR_COLORS: Swatch[] = [
   { id: "blue", label: "Blue", show: "#5988dd" },
   { id: "mint", label: "Mint", show: "#3cc192" },
 ];
-export const DEFAULT_SKIN = "golden";
+/** "Warm", a natural tan (critique 2026-12-12, #6: "Golden" read as orange for a first look). */
+export const DEFAULT_SKIN = "warm";
 export const DEFAULT_HAIR_COLOR = "dark_brown";
 /** Ids saved by the old in-browser recolour, mapped onto the drawn sets. */
-const LEGACY: Record<string, string> = { grey: "silver" };
+const LEGACY: Record<string, string> = { grey: "silver", "as-drawn": "golden" };
 /** The swatch for a saved id; unknown or old ids ("as-drawn") fall back to the default. */
 export function swatch(list: Swatch[], id?: string): Swatch {
   const want = id ? (LEGACY[id] ?? id) : undefined;

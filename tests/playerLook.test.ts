@@ -21,7 +21,8 @@ test("every look points at drawn layers that exist", () => {
 
 test("old saved colour ids fall back to the drawn defaults", () => {
   assert.equal(swatch(SKIN_TONES, "as-drawn").id, "golden");
-  assert.equal(swatch(SKIN_TONES, undefined).id, "golden");
+  assert.equal(swatch(SKIN_TONES, undefined).id, "warm");
+  assert.equal(swatch(SKIN_TONES, "nope").id, "warm");
   assert.equal(swatch(HAIR_COLORS, "as-drawn").id, "dark_brown");
   assert.equal(swatch(HAIR_COLORS, "grey").id, "silver");
   const l = lookLayers({ base: "female", build: "athletic", hair: "box_braids", skin: "as-drawn" });

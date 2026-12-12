@@ -13,6 +13,8 @@ import * as engine from "@/lib/lesson/engine";
 import { arrangeSteps, attemptSeed } from "@/lib/lesson/arrange";
 import type { RoastLevel } from "@/lib/progression";
 import { sollieLine } from "@/content/sollie";
+import { useProgression } from "@/lib/progressionStore";
+import { rivalFor } from "@/content/rivalFlirt";
 import { ARNOLD } from "@/content/arnold";
 import { CandleChart } from "@/components/chart/CandleChart";
 import { Bars, VisualView } from "@/components/chart/Visuals";
@@ -484,7 +486,9 @@ function DataTableView({ table }: { table: DataTable }) {
 export const shortNumber = (s: string) => s.replace(/\s?(thousand|million|billion|trillion)\b/gi, (_, w: string) => ({ thousand: "K", million: "M", billion: "B", trillion: "T" })[w.toLowerCase() as "thousand"]);
 
 function Feedback({ step, correct, explain, roast, onNext }: { step: QuestionStep; correct: boolean; explain: string; roast: RoastLevel; onNext: () => void }) {
-  const line = useMemo(() => sollieLine(roast, correct, step.id), [roast, correct, step.id]);
+  const prof = useProgression().profile;
+  const rival = rivalFor(prof.gender, prof.rival);
+  const line = useMemo(() => sollieLine(roast, correct, step.id, rival), [roast, correct, step.id, rival]);
   const when = step.data ? new Date(step.data.fetchedAt).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" }) : null;
   return (
     <section className={`feedback ${correct ? "is-right" : "is-wrong"}`} role="status" aria-live="polite">

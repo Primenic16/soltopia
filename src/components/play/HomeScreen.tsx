@@ -15,6 +15,7 @@ import { missionHref } from "./CampaignMap";
 import { PlayShell } from "./PlayShell";
 import { ArnoldBillboard } from "./ArnoldScreens";
 import { rivalFor, RIVALS } from "@/content/rivalFlirt";
+import { demoOn } from "@/lib/campaign/unlocks";
 
 const DAY_LETTERS = ["M", "T", "W", "T", "F", "S", "S"];
 const fmtDay = (day: string) => new Date(`${day}T12:00:00`).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" });
@@ -52,6 +53,8 @@ function Home({ p, campaign }: { p: ProgressionState; campaign: CampaignIndex })
           <span aria-label={`${streak} day streak`}>{streak}</span>
         </Chip>
       </header>
+
+      {demoOn() && <JudgeTour />}
 
       <div className="home__hero">
         <Continue h={h} />
@@ -122,6 +125,38 @@ function Home({ p, campaign }: { p: ProgressionState; campaign: CampaignIndex })
       <LearnCard campaign={campaign} />
       <RivalCard p={p} />
     </div>
+  );
+}
+
+/** Judge tour (/play?demo=1): the four things worth seeing in three minutes. */
+const TOUR = [
+  { href: "/play/desk", title: "Arnold's Desk", sub: "One real coin from CoinGecko, its chart and a question built from today's numbers." },
+  { href: "/play/rival", title: "Daily Rival", sub: "Same live-data questions for everyone. Beat your rival's score." },
+  { href: "/play/reading-charts/rc-04-moving-averages", title: "World 4: moving averages", sub: "Read a real chart and the averages on it." },
+  { href: "/play/sollie#devnet", title: "Solana devnet achievement", sub: "Connect a wallet and see how an achievement is recorded on devnet." },
+];
+
+function JudgeTour() {
+  return (
+    <Card className="home__tour" label="Judge tour">
+      <div className="sx-card__head">
+        <div>
+          <p className="sx-eyebrow">Judge tour · every world unlocked</p>
+          <h2 className="sx-title">Try these</h2>
+        </div>
+        <a className="cast-link" href="/play?demo=0">Turn off</a>
+      </div>
+      <ol className="home__tour-list">
+        {TOUR.map((t) => (
+          <li key={t.href}>
+            <Link href={t.href}>
+              <b>{t.title}</b>
+              <span>{t.sub}</span>
+            </Link>
+          </li>
+        ))}
+      </ol>
+    </Card>
   );
 }
 
