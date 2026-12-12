@@ -1,13 +1,16 @@
 // The island clothes shop (character designer, redesign e2b6202): 71 items in 5 slots, bought with
 // $TOPIA and worn one per slot. Catalogue: public/art/flat/shop/outfits.json.
 //
-// OUTFITS_READY stays false until image QC passes the art. Then the art is merged and this flips to
-// true in the same commit. Until then the shop and creator keep the two old items (CLOTHES in playerLook.ts).
+// On since image QC passed the clothes on creator-heads 9f714cb (2026-12-13). Garments in HIDDEN_GARMENTS
+// didn't pass yet: their art isn't merged, and they're left out of the shop, the creator and what can be worn.
 import manifest from "../../public/art/flat/shop/outfits.json" with { type: "json" };
 import type { PlayerBase, PlayerLook } from "./playerLook.ts";
 import type { TopiaState } from "../lib/topia.ts";
 
 export const OUTFITS_READY = true;
+
+/** Waiting on a redraw of the strap flaps (QC 2026-12-13). Remove one here when its art passes and is merged. */
+export const HIDDEN_GARMENTS = new Set(["tank_top", "gym_top"]);
 
 export type Slot = "swim" | "shoes" | "bottom" | "dress" | "top";
 /** Shop order for the slot tabs. */
@@ -27,7 +30,10 @@ export type Wear = Partial<Record<Slot, string>>;
 
 type Manifest = { items: OutfitItem[]; default: Record<PlayerBase, string[]> };
 const M = manifest as unknown as Manifest;
-export const OUTFITS: OutfitItem[] = M.items;
+/** Every item in the catalogue file, including ones not on sale yet. */
+export const ALL_OUTFITS: OutfitItem[] = M.items;
+/** What the game uses: the catalogue minus hidden garments. */
+export const OUTFITS: OutfitItem[] = ALL_OUTFITS.filter((i) => !HIDDEN_GARMENTS.has(i.garment));
 const BY_ID = new Map(OUTFITS.map((i) => [i.id, i]));
 export const outfitItem = (id: string | undefined) => (id ? BY_ID.get(id) : undefined);
 

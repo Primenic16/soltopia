@@ -2,14 +2,18 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
-import { CLOTHES_ORDER, LEGACY_CLOTHES, OUTFITS, OUTFITS_READY, defaultWear, itemsFor, migrateLegacyClothes, outfitItem, outfitKey, outfitLayers, ownsItem, putOn, takeOff, wearOf } from "../src/content/outfits.ts";
+import { ALL_OUTFITS, CLOTHES_ORDER, HIDDEN_GARMENTS, LEGACY_CLOTHES, OUTFITS, OUTFITS_READY, defaultWear, itemsFor, migrateLegacyClothes, outfitItem, outfitKey, outfitLayers, ownsItem, putOn, takeOff, wearOf } from "../src/content/outfits.ts";
 import { PLAYER_OPTIONS, type PlayerLook } from "../src/content/playerLook.ts";
 import { emptyTopia } from "../src/lib/topia.ts";
 
 const look = (extra: Partial<PlayerLook> = {}): PlayerLook => ({ base: "female", build: "athletic", hair: "pixie", ...extra });
 
 test("catalogue: 71 items, known slots, unique ids, prices in $TOPIA, defaults exist for both bases", () => {
-  assert.equal(OUTFITS.length, 71);
+  assert.equal(ALL_OUTFITS.length, 71);
+  // Hidden garments (not passed by image QC) are left out of everything the game uses.
+  assert.equal(OUTFITS.length, ALL_OUTFITS.filter((i) => !HIDDEN_GARMENTS.has(i.garment)).length);
+  assert.ok(OUTFITS.every((i) => !HIDDEN_GARMENTS.has(i.garment)));
+  assert.ok(!outfitItem("tank_top__white") || !HIDDEN_GARMENTS.has("tank_top"));
   assert.equal(new Set(OUTFITS.map((i) => i.id)).size, OUTFITS.length);
   for (const i of OUTFITS) {
     assert.ok(CLOTHES_ORDER.includes(i.slot), i.id);
