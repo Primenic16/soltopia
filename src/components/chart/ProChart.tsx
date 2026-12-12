@@ -11,7 +11,7 @@ import type { Candle } from "@/lib/market/candles";
 import { fmtPct, fmtPrice } from "@/lib/market/candles";
 import { bollinger, closes, ema, macd, rsi, sma, type Series } from "@/lib/market/indicators";
 import { TF_LABEL, TIMEFRAMES, type Timeframe } from "@/lib/market/timeframes";
-import { coinPage } from "@/components/play/CoinGecko";
+import { CoinGeckoMark, coinPage } from "@/components/play/CoinGecko";
 import { LiveSource } from "@/components/play/LiveSource";
 
 type Ind = "ma" | "ema" | "bb" | "rsi" | "macd";
@@ -352,7 +352,7 @@ export function ProChart({ candles: qCandles, candleSize, coin, coinName, hidden
         {tf === "q" ? baseNote ?? `the candles this question is about${candleSize ? ` (${candleSize})` : ""}` : view?.status === "ready" ? view.note : "CoinGecko"}
         {" · "}
         <a href={coinPage(locked ? undefined : coin)} target="_blank" rel="noreferrer" className="pro__cg">
-          <b className="cg__word">CoinGecko</b>
+          <CoinGeckoMark /> <b className="cg__word">CoinGecko</b>
         </a>
       </figcaption>
     </figure>

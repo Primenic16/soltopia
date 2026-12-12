@@ -372,7 +372,7 @@ function QuestionView({ step, state, onAnswer, reactor }: { step: QuestionStep; 
       {/* Live questions (Desk, Rival, challenges): tap for "Live from CoinGecko · <dataset> · updated N min ago". */}
       {step.data && (
         <LiveSource variant="chip" endpoint={step.data.endpoint} fetchedAt={step.data.fetchedAt} className="question__live">
-          <span className="live-src__dot" aria-hidden /> Live CoinGecko data
+          Live CoinGecko data
         </LiveSource>
       )}
       {(step.kind === "choice" || step.kind === "chart-pick") && step.chart && !step.chart.illustration && step.data ? (
