@@ -83,3 +83,23 @@ test("better answers, bigger cut; wrong answers shrink it but never take $TOPIA 
   assert.equal(five.cut?.pct, 83);
   assert.ok(none.topia === 0 && all.topia > five.topia);
 });
+
+test("a streak freeze costs 20 $TOPIA and covers one missed day", async () => {
+  const { buyFreeze, STREAK_FREEZE } = await import("../src/lib/topia.ts");
+  const { liveStreak } = await import("../src/lib/progression.ts");
+  assert.equal(buyFreeze({ ...emptyTopia(), balance: 19 }).ok, false);
+  const b = buyFreeze({ ...emptyTopia(), balance: 45 });
+  assert.ok(b.ok);
+  assert.equal(b.state.balance, 45 - STREAK_FREEZE.price);
+  assert.equal(b.state.freezes, 1);
+  // Played on the 9th with a 4-day streak, missed the 10th, plays on the 11th.
+  const p = { ...emptyProgression(), streak: 4, lastDay: "2026-12-09", topia: b.state };
+  assert.equal(liveStreak(p, day), 4);
+  const a = applyMissionResult(p, { missionId: "cb-01", stars: 3, conquered: false }, now, day);
+  assert.equal(a.state.streak, 5);
+  assert.equal(readTopia(a.state.topia).freezes, 0);
+  // Without a freeze the streak resets.
+  const c = applyMissionResult({ ...p, topia: emptyTopia() }, { missionId: "cb-01", stars: 3, conquered: false }, now, day);
+  assert.equal(c.state.streak, 1);
+  assert.equal(buyFreeze({ ...emptyTopia(), balance: 999, freezes: STREAK_FREEZE.max }).ok, false);
+});

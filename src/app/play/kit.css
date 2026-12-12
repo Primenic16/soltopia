@@ -1628,3 +1628,12 @@ svg.icon-solid path { stroke: none !important; }
 .home__tour-list a::before { content: counter(tour); grid-row: span 2; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: #7c3aed; color: #fff; font-weight: 900; }
 .home__tour-list span { font-size: 0.86rem; color: #5b5375; }
 .home__tour-list a:hover { background: #ede6fb; }
+/* Shop: something to buy from the first mission, and chests in one row (critique 2026-12-12, #7, #10). */
+.shop__chests { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.shop__note { margin: 4px 0 8px; font-size: 0.85rem; color: #5b5577; }
+.shop__item { display: grid; grid-template-columns: 48px 1fr auto; gap: 12px; align-items: center; padding: 14px; border-radius: 26px; background: #fff; margin-top: 8px; }
+.shop__item b { font-weight: 900; }
+.shop__item p { margin: 2px 0 0; font-size: 0.86rem; color: #5b5577; }
+.shop__item .shop__ok { color: #0a8f58; font-weight: 800; }
+.shop__item-icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: #dff4ff; color: #2d7fd3; font-size: 1.5rem; }
+.shop__item .ui-btn { white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; }
