@@ -109,7 +109,8 @@ export function ShopScreen({ campaign }: { campaign: CampaignIndex }) {
                   Island <Highlight>store</Highlight>
                 </h2>
                 <div className="shop__item">
-                  <span className="shop__item-icon" aria-hidden>❄</span>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img className="shop__item-icon" src="/art/flat/shop/streak_freeze.webp" alt="" aria-hidden width={256} height={256} />
                   <div>
                     <b>Streak freeze</b>
                     <p>Miss a day and your streak stays alive. Used up automatically. You hold {t.freezes} of {STREAK_FREEZE.max}.</p>

@@ -1619,7 +1619,7 @@ svg.icon-solid path { stroke: none !important; }
 /* Devnet achievement on the results screen (critique 2026-12-12, #2). */
 .results__chain { display: grid; grid-template-columns: 44px 1fr; gap: 10px 12px; align-items: center; width: 100%; padding: 14px; border-radius: 22px; background: #1f1636; color: #fff; text-align: left; }
 .results__chain p { margin: 0; font-size: 0.92rem; }
-.results__chain-badge { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, #9945ff, #14f195); font-size: 1.4rem; color: #fff; }
+.results__chain-badge { width: 48px; height: 48px; flex: none; object-fit: contain; }
 .results__chain .ui-btn { grid-column: 1 / -1; }
 /* Judge tour on Home (critique 2026-12-12, #2). */
 .home__tour-list { list-style: none; counter-reset: tour; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; }
@@ -1635,7 +1635,7 @@ svg.icon-solid path { stroke: none !important; }
 .shop__item b { font-weight: 900; }
 .shop__item p { margin: 2px 0 0; font-size: 0.86rem; color: #5b5577; }
 .shop__item .shop__ok { color: #0a8f58; font-weight: 800; }
-.shop__item-icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: #dff4ff; color: #2d7fd3; font-size: 1.5rem; }
+.shop__item-icon { width: 52px; height: 52px; flex: none; object-fit: contain; }
 .shop__item .ui-btn { white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; }
 /* Loading state for /play screens (critique 2026-12-12, #9). */
 .play-loading { min-height: 100dvh; display: grid; place-content: center; justify-items: center; gap: 12px; }
@@ -1659,3 +1659,8 @@ svg.icon-solid path { stroke: none !important; }
 .shift__more { margin-top: 8px; }
 .shift__more summary { cursor: pointer; font-weight: 800; font-size: 0.86rem; color: #6a3fd6; }
 .shift__more[open] summary { margin-bottom: 6px; }
+
+/* Art batch 1 icons */
+.sound-toggle__icon { width: 22px; height: 22px; object-fit: contain; display: block; }
+.mission-node__lock { width: 20px; height: 20px; object-fit: contain; display: block; margin: 0 auto; }
+.play .mission-node__go:has(.mission-node__lock) { background: #ede6fb; }

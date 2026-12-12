@@ -216,6 +216,12 @@ export const ASSETS: Record<string, AssetSlot> = Object.fromEntries(
     slot("icon.xp", "XP icon", 1),
     slot("icon.streak", "Streak icon", 1),
     slot("icon.star", "Star", 1),
+    // Art batch 1 (character designer, 2e2e55f): achievement badges and flat UI icons
+    slot("achv.first-mission", "First steps badge", 1, "/art/flat/achv/first-mission.webp"),
+    slot("achv.first-real-read", "Reads the real market badge", 1, "/art/flat/achv/first-real-read.webp"),
+    slot("achv.market-fundamentals-master", "Market Fundamentals Master badge", 1, "/art/flat/achv/market-fundamentals-master.webp"),
+    slot("achv.rival-first-win", "Rival beaten badge", 1, "/art/flat/achv/rival-first-win.webp"),
+    slot("achv.rival-regular", "Daily regular badge", 1, "/art/flat/achv/rival-regular.webp"),
   ].map((s) => [s.id, s]),
 );
 

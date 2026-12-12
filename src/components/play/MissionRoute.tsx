@@ -109,7 +109,8 @@ export function MissionRoute({ campaign, mission }: { campaign: CampaignIndex; m
             {/* The Solana devnet achievement, right where it's earned (critique 2026-12-12, #2). */}
             {ACHIEVEMENTS.filter((a) => a.onchain && !p.proofs[a.id] && isEarned(a, p, Object.fromEntries(campaign.worlds.map((w) => [w.id, w.mastery?.id ?? null])))).map((a) => (
               <div key={a.id} className="results__chain">
-                <span className="results__chain-badge" aria-hidden>◎</span>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img className="results__chain-badge" src="/art/flat/ui/devnet_badge.webp" alt="" aria-hidden width={256} height={256} />
                 <p>
                   <b>Achievement: {a.title}.</b> You can record it on Solana devnet, a free test network. No real money, and the game never sees your keys.
                 </p>
