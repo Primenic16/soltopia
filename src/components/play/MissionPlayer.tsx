@@ -10,6 +10,7 @@ import { Fragment, useCallback, useEffect, useMemo, useRef, useState, type React
 import Link from "next/link";
 import { isQuestion, type CardTv, type DataTable, type Mission, type Phase, type QuestionStep, type Step } from "@/lib/lesson/types";
 import * as engine from "@/lib/lesson/engine";
+import { arrangeSteps, attemptSeed } from "@/lib/lesson/arrange";
 import type { RoastLevel } from "@/lib/progression";
 import { sollieLine } from "@/content/sollie";
 import { ARNOLD } from "@/content/arnold";
@@ -48,7 +49,9 @@ export function MissionPlayer({
   /** Who reacts to each answer (the mentor by default; Nathalie in the Daily Rival). */
   reactor?: Reactor;
 }) {
-  const [state, setState] = useState(() => engine.start(mission.steps, { retry }));
+  // Answer order is shuffled once per attempt (critique #3), so "always tap A" stops working.
+  const [seed] = useState(() => attemptSeed(mission.id));
+  const [state, setState] = useState(() => engine.start(arrangeSteps(mission.steps, seed), { retry }));
   const [live, setLive] = useState<LiveState>({ status: "idle" });
   const step = engine.current(state);
 
@@ -60,13 +63,13 @@ export function MissionPlayer({
       const res = await fetch(`/api/challenge?id=${s.challenge}${s.focus ? `&focus=${encodeURIComponent(s.focus)}` : ""}`, { cache: "no-store" });
       const body = await res.json();
       if (!res.ok) throw new Error(body?.error ?? "Live data unavailable");
-      setState((prev) => engine.expandLive(prev, body.steps as QuestionStep[]));
+      setState((prev) => engine.expandLive(prev, arrangeSteps(body.steps as QuestionStep[], `${seed}:live`) as QuestionStep[]));
       setLive({ status: "idle" });
       play("data");
     } catch (e) {
       setLive({ status: "error", message: e instanceof Error ? e.message : "Live data unavailable" });
     }
-  }, [state]);
+  }, [state, seed]);
 
   // Answer sound, once per answer.
   const fb = state.feedback;
