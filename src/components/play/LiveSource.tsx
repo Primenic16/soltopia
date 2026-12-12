@@ -4,6 +4,7 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { sourceText } from "@/lib/market/source";
+import { CoinGeckoMark } from "./CoinGecko";
 
 type Props = {
   /** The CoinGecko endpoint the number came from, e.g. "/coins/markets" or "/global". */
@@ -49,13 +50,14 @@ export function LiveSource({ endpoint, fetchedAt, children, className = "", vari
           if (!text) show();
         }}
       >
+        {variant === "chip" && <CoinGeckoMark />}
         {children}
       </button>
       {/* A toast above the nav bar, portalled to <body> so no card or animation layer can cover or clip it. */}
       {text &&
         createPortal(
           <span id={id} role="status" className="live-src__tip">
-            <span className="live-src__dot" aria-hidden />
+            <CoinGeckoMark />
             {text}
           </span>,
           document.body,

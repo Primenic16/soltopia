@@ -4,6 +4,7 @@
 // that teaches its idea, so a player only meets questions they've reached.
 // Every question shows the real data it's about (table, bars, line or donut).
 // If today's numbers don't give a clear, fair answer, the template is skipped.
+import { preferFeatured } from "./featured.ts";
 import type { BarPickStep, ChoiceStep, DataSource, FillStep, MatchStep, OrderStep, QuestionStep, Visual } from "../lesson/types.ts";
 import { fmtPct, fmtPrice } from "./candles.ts";
 import { seeded } from "./rival.ts";
@@ -43,6 +44,8 @@ function sample<T>(rnd: () => number, xs: T[], n: number): T[] {
   return a.slice(0, n);
 }
 const pickOne = <T,>(rnd: () => number, xs: T[]) => xs[Math.floor(rnd() * xs.length)];
+/** One coin for a single-coin question: the owner's featured coins first (2026-12-12), else any. */
+const pickCoin = <T extends { id: string }>(rnd: () => number, xs: T[]) => pickOne(rnd, preferFeatured(xs));
 const money = (v: number) => (v >= 1e12 ? `$${(v / 1e12).toFixed(2)} trillion` : v >= 1e9 ? `$${(v / 1e9).toFixed(1)} billion` : v >= 1e6 ? `$${(v / 1e6).toFixed(0)} million` : `$${fmtPrice(v)}`);
 const usd = (v: number) => `$${fmtPrice(v)}`;
 const count = (v: number) => (v >= 1e12 ? `${(v / 1e12).toFixed(1)} trillion` : v >= 1e9 ? `${(v / 1e9).toFixed(1)} billion` : v >= 1e6 ? `${(v / 1e6).toFixed(1)} million` : Math.round(v).toLocaleString("en-US"));
@@ -186,7 +189,7 @@ export const TEMPLATES: Tpl[] = [
     build: (c) => {
       const top = c.m.coins.filter((x) => nn(x.rank)).slice(0, 10);
       if (top.length < 8) return null;
-      const x = pickOne(c.rnd, top.slice(2));
+      const x = pickCoin(c.rnd, top.slice(2));
       const r = x.rank!;
       const opts = [r, r - 2, r + 2, r + 4].filter((v) => v >= 1);
       return {
@@ -295,7 +298,7 @@ export const TEMPLATES: Tpl[] = [
   {
     id: "w1-mcap-math", world: 1,
     build: (c) => {
-      const x = pickOne(c.rnd, c.coins.filter((y) => nn(y.circ)));
+      const x = pickCoin(c.rnd, c.coins.filter((y) => nn(y.circ)));
       if (!x) return null;
       const v = x.price * x.circ!;
       const r = numChoices(c.rnd, v, [v * 10, v / 10, v * 3, v / 3], money); if (!r) return null;
@@ -311,7 +314,7 @@ export const TEMPLATES: Tpl[] = [
   {
     id: "w1-circ-share", world: 1,
     build: (c) => {
-      const x = pickOne(c.rnd, c.coins.filter((y) => nn(circPct(y))));
+      const x = pickCoin(c.rnd, c.coins.filter((y) => nn(circPct(y))));
       if (!x) return null;
       const p = circPct(x)!, b = bucket(p, [25, 50, 75, 95], 3); if (b < 0) return null;
       const labels = ["Under 25%", "25% to 50%", "50% to 75%", "75% to 95%", "Over 95%"];
@@ -327,7 +330,7 @@ export const TEMPLATES: Tpl[] = [
   {
     id: "w1-times-bigger", world: 1,
     build: (c) => {
-      const btc = c.m.coins[0]; const x = pickOne(c.rnd, c.coins.slice(3, 30));
+      const btc = c.m.coins[0]; const x = pickCoin(c.rnd, c.coins.slice(3, 30));
       if (!btc || !x) return null;
       const k = btc.mcap / x.mcap;
       const r = numChoices(c.rnd, k, [k * 4, k / 4, k * 10], (v) => `About ${v >= 10 ? Math.round(v) : v.toFixed(1)}×`); if (!r) return null;
@@ -395,7 +398,7 @@ export const TEMPLATES: Tpl[] = [
   {
     id: "w2-ath-year", world: 2,
     build: (c) => {
-      const x = pickOne(c.rnd, c.coins.filter((y) => Number.isFinite(year(y.athDate)) && nn(y.ath)));
+      const x = pickCoin(c.rnd, c.coins.filter((y) => Number.isFinite(year(y.athDate)) && nn(y.ath)));
       if (!x) return null;
       const y = year(x.athDate);
       const opts = [y, y - 1, y - 3, y + 1].filter((v) => v >= 2013 && v <= new Date(c.m.fetchedAt).getUTCFullYear());
@@ -412,7 +415,7 @@ export const TEMPLATES: Tpl[] = [
   {
     id: "w2-ath-climb", world: 2,
     build: (c) => {
-      const x = pickOne(c.rnd, c.coins.filter((y) => nn(y.athPct) && y.athPct! < -20 && y.athPct! > -97));
+      const x = pickCoin(c.rnd, c.coins.filter((y) => nn(y.athPct) && y.athPct! < -20 && y.athPct! > -97));
       if (!x) return null;
       const need = (1 / (1 + x.athPct! / 100) - 1) * 100;
       const r = numChoices(c.rnd, need, [-x.athPct!, need * 2, need / 2.5], (v) => `+${Math.round(v)}%`); if (!r) return null;
@@ -444,7 +447,7 @@ export const TEMPLATES: Tpl[] = [
   {
     id: "w2-ath-price", world: 2,
     build: (c) => {
-      const x = pickOne(c.rnd, c.coins.filter((y) => nn(y.ath) && nn(y.athPct)));
+      const x = pickCoin(c.rnd, c.coins.filter((y) => nn(y.ath) && nn(y.athPct)));
       if (!x) return null;
       const r = numChoices(c.rnd, x.ath!, [x.ath! * 2.5, x.ath! / 2.5, x.ath! * 6], usd); if (!r) return null;
       return {

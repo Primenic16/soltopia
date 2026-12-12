@@ -202,7 +202,7 @@ export function DeskScreen({ campaign }: { campaign: CampaignIndex }) {
                   <>
                     <ArnoldSays line={load.data.note} />
                     <LiveSource variant="chip" endpoint="/coins/markets" fetchedAt={load.data.fetchedAt} className="desk__live">
-                      <span className="live-src__dot" aria-hidden /> Live CoinGecko data
+                      Live CoinGecko data
                     </LiveSource>
                     {view.kind === "done" ? (
                       <p className="desk__result">

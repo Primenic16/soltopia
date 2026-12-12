@@ -5,6 +5,7 @@ import assert from "node:assert/strict";
 import { marketWeather, weatherLine } from "../src/lib/market/weather.ts";
 import { sourceLabel, sourceText } from "../src/lib/market/source.ts";
 import { buildStalls, safeCoinImage } from "../src/lib/market/billboard.ts";
+import { FEATURED_COINS, preferFeatured } from "../src/lib/market/featured.ts";
 
 test("weather: ≥ +1% sun, ≤ −1% rain, clouds in between, nothing without data", () => {
   assert.equal(marketWeather(1), "sunny");
@@ -41,16 +42,23 @@ test("source labels name the CoinGecko dataset", () => {
   assert.equal(sourceText("/global", "not a date", t), "Live from CoinGecko · Global market data");
 });
 
-test("stalls: top coins by rank, broken rows dropped, only CoinGecko images", () => {
+test("stalls: the featured coins in the owner's order, broken rows dropped, only CoinGecko images", () => {
   const r = (id: string, rank: number, price: number, chg: number | null, image = `https://coin-images.coingecko.com/coins/images/1/large/${id}.png`) => ({ id, symbol: id.slice(0, 3), name: id, image, current_price: price, market_cap: price * 1e9, price_change_percentage_24h: chg, market_cap_rank: rank });
-  const s = buildStalls([r("c", 3, 2, -3), r("a", 1, 50000, 1.5), r("bad", 2, Number.NaN, 1), r("t", 4, 0.9998, 0.01), r("x", 5, 1, 1, "https://evil.example/x.png")]);
-  assert.deepEqual(s.map((x) => x.id), ["a", "c", "t", "x"]);
+  const rows = [r("ethereum", 2, 3000, -3), r("bitcoin", 1, 50000, 1.5), r("solana", 7, Number.NaN, 1), r("tether", 3, 0.9998, 0.01), r("hyperliquid", 10, 60, 0.01, "https://evil.example/x.png"), r("binancecoin", 5, 450, 2)];
+  const s = buildStalls(rows, FEATURED_COINS);
+  assert.deepEqual(s.map((x) => x.id), ["bitcoin", "ethereum", "binancecoin", "hyperliquid"]); // no tether; broken SOL row left out
   assert.equal(s[0].dir, "up");
   assert.equal(s[1].dir, "down");
-  assert.equal(s[2].dir, "flat");
+  assert.equal(s[3].dir, "flat");
   assert.match(s[0].image!, /\/small\//);
   assert.equal(s[3].image, null);
   assert.equal(safeCoinImage("http://coin-images.coingecko.com/a.png"), null);
   assert.equal(safeCoinImage("https://coingecko.com.evil.io/a.png"), null);
-  assert.equal(buildStalls([r("a", 1, 1, 1), r("b", 2, 1, 1), r("c", 3, 1, 1)], 2).length, 2);
+});
+
+test("featured coins: BTC, SOL, ETH, BNB, HYPE, preferred wherever a coin is picked", () => {
+  assert.deepEqual([...FEATURED_COINS], ["bitcoin", "solana", "ethereum", "binancecoin", "hyperliquid"]);
+  const xs = [{ id: "ripple" }, { id: "solana" }, { id: "dogecoin" }, { id: "hyperliquid" }];
+  assert.deepEqual(preferFeatured(xs).map((x) => x.id), ["solana", "hyperliquid"]);
+  assert.deepEqual(preferFeatured([{ id: "pepe" }]).map((x) => x.id), ["pepe"]); // none featured: keep them all
 });

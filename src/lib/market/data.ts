@@ -2,13 +2,14 @@ import "server-only";
 // Cached CoinGecko reads. All players share one upstream call per cache window,
 // which keeps us far under the rate limit (keyless: about 5 calls a minute).
 import { cacheLife } from "next/cache";
-import { getCategories, getCategoryMarkets, getCoinPlatforms, getSolanaTokenPools, getSolanaTrendingPools, getExchanges, getGlobal, getMarketChart, getMarkets, getOhlcRows, getCoinProfile, getTopMarkets, getTrendingCoins, searchCoins, cgGet, type OhlcDays, type TopRow } from "@/lib/coingecko/client";
+import { getCategories, getCategoryMarkets, getCoinPlatforms, getSolanaTokenPools, getSolanaTrendingPools, getExchanges, getGlobal, getMarketChart, getMarkets, getOhlcRows, getCoinProfile, getTopMarkets, getTrendingCoins, searchCoins, type OhlcDays, type TopRow } from "@/lib/coingecko/client";
 import { toCandles } from "./candles";
 import { buildDailyRival, seeded, type RivalSeries } from "./rival";
 import { isCopy, isStable, type PoolCoin, type RivalMarket } from "./rivalPool";
 import { buildDesk, DESK_COINS } from "./desk";
 import { bandOf, buildCoinDesk, pickCoin, shiftOf } from "./coinDesk";
-import { buildBillboard, buildPulse, buildStalls, BILLBOARD_COINS, type StallRow } from "./billboard";
+import { buildBillboard, buildPulse, buildStalls, BILLBOARD_COINS } from "./billboard";
+import { FEATURED_COINS, preferFeatured } from "./featured";
 
 export async function cachedOhlc(id: string, days: OhlcDays) {
   "use cache";
@@ -124,7 +125,8 @@ export async function cachedRival(day: string, level = 6) {
   "use cache";
   cacheLife({ stale: 3600, revalidate: 6 * 3600, expire: 2 * 86400 });
   const market = await cachedRivalMarket(day);
-  const pool = market.coins.filter((c) => !isStable(c) && !isCopy(c)).slice(0, 30);
+  // Chart coins come from the owner's featured set when they're in today's top 30 (2026-12-12).
+  const pool = preferFeatured(market.coins.filter((c) => !isStable(c) && !isCopy(c)).slice(0, 30));
   const rnd = seeded(`rival-featured-${day}`);
   const featured = [...pool].sort((a, b) => a.id.localeCompare(b.id)).map((c) => ({ c, k: rnd() })).sort((a, b) => a.k - b.k).slice(0, 3).map((x) => x.c);
   const series: RivalSeries[] = [];
@@ -143,27 +145,17 @@ export const RIVAL_COINS = [
 
 /** Arnold's billboard: live prices, refreshed every couple of minutes for everyone. */
 export async function cachedBillboard() {
-  // /global and the stalls are nice-to-haves: the coin prices still show if either fails.
-  const [{ rows, fetchedAt }, global, top] = await Promise.all([
-    cachedMarkets([...BILLBOARD_COINS]),
-    cachedGlobal().catch(() => null),
-    cachedStallRows().catch(() => null),
-  ]);
+  // One cached /coins/markets call for Arnold's board and the featured coins (strip + stalls);
+  // /global is a nice-to-have: the prices still show if it fails.
+  const ids = [...new Set<string>([...BILLBOARD_COINS, ...FEATURED_COINS])];
+  const [{ rows, fetchedAt }, global] = await Promise.all([cachedMarkets(ids), cachedGlobal().catch(() => null)]);
   return {
     ...buildBillboard(rows, fetchedAt),
     market: buildPulse(global?.global ?? null),
     marketAt: global?.fetchedAt ?? null,
-    stalls: top ? buildStalls(top.rows) : null,
-    stallsAt: top?.fetchedAt ?? null,
+    stalls: buildStalls(rows, FEATURED_COINS),
+    stallsAt: fetchedAt,
   };
-}
-
-/** The top coins for Home's market stalls: one small /coins/markets call, trimmed and cached for everyone. */
-async function cachedStallRows() {
-  "use cache";
-  cacheLife({ stale: 60, revalidate: 120, expire: 600 });
-  const rows = await getMarkets6();
-  return { rows, fetchedAt: new Date().toISOString() };
 }
 
 /**
@@ -199,10 +191,4 @@ async function cachedCoinProfile(id: string) {
   "use cache";
   cacheLife({ stale: 3600, revalidate: 86400, expire: 7 * 86400 });
   return getCoinProfile(id);
-}
-
-/** Top 6 by market cap, no sparkline, only the fields a stall needs. */
-async function getMarkets6(): Promise<StallRow[]> {
-  const rows = await cgGet<StallRow[]>("/coins/markets", { vs_currency: "usd", order: "market_cap_desc", per_page: 6, page: 1, sparkline: false });
-  return rows.map((r) => ({ id: r.id, symbol: r.symbol, name: r.name, image: r.image ?? null, current_price: r.current_price, market_cap: r.market_cap, price_change_percentage_24h: r.price_change_percentage_24h, market_cap_rank: r.market_cap_rank }));
 }

@@ -1,6 +1,6 @@
 "use client";
 // Market stalls on Home (owner 2026-12-12, "CoinGecko powers the island", small version): one little
-// stall per top coin by market cap, live from CoinGecko /coins/markets through our cached
+// stall per featured coin (BTC, SOL, ETH, BNB, HYPE; owner's list, lib/market/featured.ts), live from CoinGecko /coins/markets through our cached
 // /api/billboard (the same single call as the strip). Code-drawn stalls, CoinGecko's own coin images.
 // Past-24h facts only: no buy/sell wording, no predictions.
 import Link from "next/link";
@@ -30,10 +30,10 @@ export function MarketStalls() {
   const cur = stalls.find((s) => s.id === open) ?? null;
 
   return (
-    <section className="stalls" aria-label="Island market: the biggest coins, live from CoinGecko">
+    <section className="stalls" aria-label="Island market: featured coins, live from CoinGecko">
       <div className="stalls__head">
         <h2>Island market</h2>
-        <p>The {stalls.length} biggest coins by market cap · last 24h</p>
+        <p>Bitcoin, Solana, ETH, BNB and HYPE · last 24h</p>
       </div>
       <ul className="stalls__row">
         {stalls.map((s, i) => (

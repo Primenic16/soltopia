@@ -1144,20 +1144,22 @@ html:has(.play), body:has(.play) { background: #f6f3fc; }
 /* On the Desk page Arnold already speaks below the board, so the board shows only prices */
 .desk .billboard__arnold { display: none; }
 
-/* CoinGecko credits (CoinGecko.tsx). Brand green #8dc63f is CoinGecko's; text wordmark until the official logo file is added. */
+/* CoinGecko credits (CoinGecko.tsx): official wordmark and mark, never recoloured or stretched, on plain backgrounds with clear space. */
 .cg { --cg: #8dc63f; --cg-ink: #4f7a12; font-weight: 700; }
 .cg__word { color: var(--cg-ink); font-weight: 900; letter-spacing: -0.01em; }
-.cg__logo { height: 1.25em; width: auto; vertical-align: -0.3em; }
+.cg__logo { display: block; height: 1.35em; width: auto; max-width: none; }
+.cg__mark { display: inline-block; width: 1.15em; height: auto; flex: none; vertical-align: -0.2em; }
 .cg--credit { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 4px; margin: 10px 0 0; font-size: 0.82rem; color: var(--ink-soft, #6b6585); }
-.cg--credit .cg__link { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 999px; background: color-mix(in srgb, var(--cg) 16%, #fff); text-decoration: none; }
+.cg--credit .cg__link { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1px rgb(28 16 48 / 0.08); text-decoration: none; }
 .cg--dark { color: #b9b0d6; justify-content: flex-start; }
-.cg--dark .cg__link { background: rgb(141 198 63 / 0.18); }
+.cg--dark .cg__link { background: transparent; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.18); }
 .cg--dark .cg__word { color: #b6e86e; }
 .cg__pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--cg); box-shadow: 0 0 0 0 rgb(141 198 63 / 0.6); animation: cg-pulse 1.6s infinite; margin-right: 2px; }
 @keyframes cg-pulse { 70% { box-shadow: 0 0 0 8px rgb(141 198 63 / 0); } 100% { box-shadow: 0 0 0 0 rgb(141 198 63 / 0); } }
+.cg--button .cg__logo { display: inline-block; }
 .cg--button { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 12px 0 0; padding: 12px 16px; border-radius: 999px; background: #fff; border: 2px solid var(--cg); color: var(--ink, #2a2340); text-decoration: none; font-size: 0.95rem; }
 .cg--button:hover { background: color-mix(in srgb, var(--cg) 10%, #fff); }
-.cg--sponsor { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 12px auto 0; padding: 10px 16px; border-radius: 18px; background: color-mix(in srgb, var(--cg) 14%, #fff); color: var(--ink, #2a2340); text-decoration: none; font-size: 0.9rem; width: fit-content; }
+.cg--sponsor { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 12px auto 0; padding: 10px 16px; border-radius: 18px; background: #fff; box-shadow: inset 0 0 0 1px rgb(28 16 48 / 0.08); color: var(--ink, #2a2340); text-decoration: none; font-size: 0.9rem; width: fit-content; }
 .cg--sponsor .cg__word { font-size: 1.05rem; }
 @media (prefers-reduced-motion: reduce) { .cg__pulse { animation: none; } }
 .cg--inline { padding: 1px 8px; border-radius: 999px; background: color-mix(in srgb, #8dc63f 16%, #fff); text-decoration: none; color: inherit; font-weight: 700; }
@@ -1689,14 +1691,22 @@ svg.icon-solid path { stroke: none !important; }
 .mstrip__title { text-transform: uppercase; letter-spacing: 0.06em; font-size: var(--fs-xs); font-weight: 900; }
 
 .mstrip__body { display: block; width: 100%; padding: 10px; border: var(--line) solid var(--c-ink); border-radius: var(--r-lg); background: var(--c-cream); box-shadow: var(--shadow); text-align: left; color: var(--c-ink); }
-.mstrip__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.mstrip__grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+.mstrip__tile.is-hero { grid-column: span 3; }
+.mstrip__tile.is-small { grid-column: span 2; padding: 7px 8px 6px; }
 .mstrip__grid--wait { min-height: 178px; border: var(--line) solid var(--c-ink); border-radius: var(--r-lg); background: linear-gradient(90deg, var(--c-sky-soft), #fff, var(--c-sky-soft)) 0 0 / 200% 100%; animation: mstrip-wait 1.4s linear infinite; }
 @keyframes mstrip-wait { to { background-position: -200% 0; } }
 
 .mstrip__tile { display: flex; flex-direction: column; gap: 2px; min-width: 0; padding: 9px 10px 8px; border: var(--line-thin) solid var(--c-ink); border-radius: var(--r-md); background: var(--c-sun-soft); }
 .mstrip__tile.is-big { grid-column: 1 / -1; padding: 10px 14px; background: var(--c-sky-soft); }
+.mstrip__tile.is-hero .mstrip__value { font-size: clamp(1.4rem, 6.6vw, 1.9rem); }
+.mstrip__tile.is-small .mstrip__value { font-size: clamp(0.95rem, 4.2vw, 1.15rem); }
+.mstrip__tile--ethereum { background: var(--c-sky-soft); }
+.mstrip__tile--binancecoin { background: #fff1c7; }
+.mstrip__tile--hyperliquid { background: var(--c-mint-soft); }
+.mstrip__share { margin-top: 2px; font-size: var(--fs-xs); font-weight: 700; color: var(--c-ink-soft); }
+.mstrip__share b { color: var(--c-ink); font-weight: 900; }
 .mstrip__tile--solana { background: var(--c-purple-soft); }
-.mstrip__tile--dom { background: var(--c-mint-soft); }
 .mstrip__label { font-size: var(--fs-xs); font-weight: 800; color: var(--c-ink-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .mstrip__value { font-family: var(--f-display); font-size: clamp(1.05rem, 4.6vw, 1.4rem); font-weight: 900; line-height: 1.1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .mstrip__tile.is-big .mstrip__value { font-size: clamp(2rem, 10vw, var(--fs-num)); }
@@ -1787,3 +1797,10 @@ svg.icon-solid path { stroke: none !important; }
 .stalls__close:focus-visible { outline: 3px solid var(--c-purple); border-radius: 4px; }
 .question__live, .desk__live { display: block; width: fit-content; margin: 6px 0 10px; }
 .live-src--chip .live-src__btn { display: inline-flex; align-items: center; gap: 5px; }
+/* Five featured stalls: 3 on top, 2 centred below. */
+.stalls__row { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.stalls__row > li { grid-column: span 2; }
+.stalls__row > li:nth-child(4):nth-last-child(2) { grid-column: 2 / span 2; }
+.live-src__tip .cg__mark { width: 16px; }
+.live-src--chip .cg__mark { width: 14px; }
+.mstrip__top .cg--credit .cg__logo { height: 18px; }

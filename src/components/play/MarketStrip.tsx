@@ -20,20 +20,23 @@ import { Sheet } from "@/components/Sheet";
 import { CoinGeckoCredit } from "./CoinGecko";
 import { useBillboard } from "./ArnoldScreens";
 
-type Tile = { key: string; label: string; value: string; change: string | null; dir: "up" | "down" | "flat"; big?: boolean; note?: string; endpoint: string; at: string };
+type Tile = { key: string; label: string; value: string; change: string | null; dir: "up" | "down" | "flat"; size: "big" | "hero" | "small"; note?: string; endpoint: string; at: string };
+
+// Owner 2026-12-12: "emphasis is on bitcoin and solana, emphasize on eth, bnb, hype too".
+const HERO = [["bitcoin", "Bitcoin"], ["solana", "Solana"]] as const;
+const SMALL = [["ethereum", "ETH"], ["binancecoin", "BNB"], ["hyperliquid", "HYPE"]] as const;
 
 function tiles(b: Billboard): Tile[] {
-  const coin = (id: string, label: string): Tile | null => {
-    const it = b.items.find((i) => i.id === id);
-    return it ? { key: id, label, value: it.price, change: it.change, dir: it.dir, endpoint: "/coins/markets", at: b.fetchedAt } : null;
+  const at = b.stallsAt ?? b.fetchedAt;
+  const coin = (id: string, label: string, size: Tile["size"]): Tile | null => {
+    const it = b.stalls?.find((i) => i.id === id);
+    return it ? { key: id, label, value: it.price, change: it.change, dir: it.dir, size, endpoint: "/coins/markets", at } : null;
   };
   const m = b.market;
-  const gAt = b.marketAt ?? b.fetchedAt;
   return [
-    m ? { key: "cap", label: "Whole crypto market", value: m.cap, change: m.capChange, dir: m.capDir, big: true, note: "24h", endpoint: "/global", at: gAt } : null,
-    coin("bitcoin", "Bitcoin"),
-    coin("solana", "Solana"),
-    m?.btcDominance ? { key: "dom", label: "BTC share", value: m.btcDominance, change: null, dir: "flat" as const, note: "of the market", endpoint: "/global", at: gAt } : null,
+    m ? { key: "cap", label: "Whole crypto market", value: m.cap, change: m.capChange, dir: m.capDir, size: "big" as const, note: "24h", endpoint: "/global", at: b.marketAt ?? b.fetchedAt } : null,
+    ...HERO.map(([id, l]) => coin(id, l, "hero")),
+    ...SMALL.map(([id, l]) => coin(id, l, "small")),
   ].filter((t): t is Tile => t !== null);
 }
 
@@ -72,8 +75,8 @@ export function MarketStrip() {
           <div className="mstrip__body" data-weather={weather ?? undefined}>
             <span className="mstrip__grid">
               {tiles(load.data).map((t) => (
-                <span key={t.key} className={`mstrip__tile mstrip__tile--${t.key} is-${t.dir}${t.big ? " is-big" : ""}`}>
-                  {t.big && weather && <Sky weather={weather} />}
+                <span key={t.key} className={`mstrip__tile mstrip__tile--${t.key} is-${t.dir} is-${t.size}`}>
+                  {t.size === "big" && weather && <Sky weather={weather} />}
                   <span className="mstrip__label">{t.label}</span>
                   <LiveSource endpoint={t.endpoint} fetchedAt={t.at} className="mstrip__value">
                     <b>{t.value}</b>
@@ -85,6 +88,15 @@ export function MarketStrip() {
                     </span>
                   ) : (
                     t.note && <span className="mstrip__change mstrip__change--note">{t.note}</span>
+                  )}
+                  {t.size === "big" && load.data.market?.btcDominance && (
+                    <span className="mstrip__share">
+                      BTC share{" "}
+                      <LiveSource endpoint="/global" fetchedAt={t.at}>
+                        <b>{load.data.market.btcDominance}</b>
+                      </LiveSource>{" "}
+                      of the market
+                    </span>
                   )}
                 </span>
               ))}
@@ -123,8 +135,8 @@ export function MarketStrip() {
             <dl className="mstrip-sheet__list">
               <dt>Whole crypto market</dt>
               <dd>Every coin CoinGecko tracks, valued together (its market cap). The % is how much that total changed in the last 24 hours.</dd>
-              <dt>Bitcoin and Solana</dt>
-              <dd>The price of one coin in US dollars, and how much it moved in the last 24 hours.</dd>
+              <dt>Bitcoin, Solana, ETH, BNB and HYPE</dt>
+              <dd>The price of one coin in US dollars, and how much it moved in the last 24 hours. HYPE is Hyperliquid&apos;s coin.</dd>
               <dt>The weather</dt>
               <dd>The island&apos;s sky shows what the whole market did in the last 24 hours: sun when it&apos;s up 1% or more, rain when it&apos;s down 1% or more, clouds in between. It&apos;s a picture of yesterday, not a forecast.</dd>
               <dt>BTC share</dt>
