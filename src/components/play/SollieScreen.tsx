@@ -76,7 +76,6 @@ export function SollieScreen({ campaign }: { campaign: CampaignIndex }) {
                   <Stat k="XP" v={p.xp} />
                   <Stat k="Day streak" v={streak} />
                   <Stat k="Missions cleared" v={`${cleared}/${totalMissions}`} />
-                  <Stat k="Atlas fragments" v={p.ledger.fragments.length} />
                   <Stat k="Rival record" v={`${tally.wins}W ${tally.losses}L ${tally.draws}D`} />
                   <Stat k="Daily goal" v={`${DAILY_GOAL_XP[p.profile.dailyGoal]} XP`} />
                 </dl>

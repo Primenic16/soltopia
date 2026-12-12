@@ -15,7 +15,7 @@ Target campaign: 6 worlds × 10 story missions + 1 mastery challenge each (66 mi
 ## campaign.json
 
 ```json
-{ "version": 1, "title": "The Lost Atlas", "worlds": ["crypto-basics", "wallets-safety", "market-fundamentals", "reading-charts", "risk-strategy", "solana-onchain"] }
+{ "version": 1, "title": "Soltopia", "worlds": ["crypto-basics", "wallets-safety", "market-fundamentals", "reading-charts", "risk-strategy", "solana-onchain"] }
 ```
 
 To rename a world slot, rename its folder, its `id` in `world.json` and its entry here.
@@ -28,7 +28,7 @@ To rename a world slot, rename its folder, its `id` in `world.json` and its entr
   "status": "live",
   "title": "Market Fundamentals",
   "blurb": "Why prices move, how to read a candle, and how to spot a trend.",
-  "art": { "diorama": "mf.diorama", "fragment": "atlas.fragment" },
+  "art": { "diorama": "mf.diorama" },
   "missions": ["mf-01-supply-demand", "mf-02-candlesticks", "mf-03-trends"],
   "mastery": "mf-mastery"
 }

@@ -204,9 +204,6 @@
 .results__lines { list-style: none; margin: 0; padding: 0; width: 100%; display: grid; gap: 6px; }
 .results__lines li { display: flex; justify-content: space-between; padding: 10px 14px; border-radius: 12px; background: var(--surface); }
 .results__lines b { color: var(--brand-mint); }
-.results__fragment { display: flex; gap: 12px; align-items: center; padding: 12px; border-radius: 14px; background: rgba(255, 201, 77, 0.14); text-align: left; }
-.results__fragment p { margin: 0; }
-.results__fragment-art { width: 48px; }
 .results__note { margin: 0; font-size: 0.85rem; color: var(--text-soft); }
 .results__actions { width: 100%; display: grid; gap: 10px; }
 .onboard .choices, .onboard .ui-btn--big { width: 100%; }
@@ -421,7 +418,6 @@ a.ui-btn { text-decoration: none; text-align: center; }
 .rival__target b { color: #b7791f; }
 .rival__done { background: #eafff5; border: 1px solid #b9f3d8; }
 .rival__vs i { color: var(--accent-text); }
-.results__fragment { background: #fff6dc; }
 .wallet { border-color: rgba(153, 69, 255, 0.35); }
 .wallet a, .linkish, .wallet__row code { color: var(--accent-text); }
 .wallet__error { background: #ffe9ee; color: #7a1730; }
@@ -700,7 +696,7 @@ button.bars__row:active { transform: translateY(2px); box-shadow: 0 1px 0 #e3d9f
 
 /* ---------- 2. sticker cards ---------- */
 .play .lesson-card, .play .question, .play .skip, .play .rival__card, .play .panel, .play .settings,
-.play .missions--worlds .mission-node, .play .results__lines li, .play .results__fragment, .play .rival__vs > div {
+.play .missions--worlds .mission-node, .play .results__lines li, .play .rival__vs > div {
   background: var(--cream); border: 3px solid var(--ink-line); border-radius: 22px; box-shadow: 0 5px 0 var(--ink-line);
 }
 .play .lesson-card, .play .question { padding: 18px 16px; }
@@ -710,7 +706,6 @@ button.bars__row:active { transform: translateY(2px); box-shadow: 0 1px 0 #e3d9f
 .play .missions--worlds .mission-node.is-open { background: #fff; box-shadow: 0 5px 0 var(--brand-purple), 0 0 0 3px var(--brand-purple); }
 .play .missions--worlds .mission-node.is-done { background: #eafff5; }
 .play .missions--worlds .mission-node.is-locked { opacity: 0.7; }
-.play .results__fragment { background: #fff4d1; }
 
 /* answer tiles: white, ink outline, chunky bottom edge */
 .play .choice, .play .tile, .play .chip {

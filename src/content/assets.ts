@@ -207,8 +207,6 @@ export const ASSETS: Record<string, AssetSlot> = Object.fromEntries(
     ...Array.from({ length: 10 }, (_, i) => slot(`market-fundamentals.node.${i + 1}`, `Market Fundamentals mission ${i + 1} marker`, 1)),
     slot("market-fundamentals.mastery.node", "Market Fundamentals mastery marker", 1),
     ...Array.from({ length: 6 }, (_, i) => slot(`world.${i + 1}.icon`, `World ${i + 1} icon on the map`, 1)),
-    slot("atlas.fragment", "Lost Atlas fragment icon", 1),
-    slot("atlas.fragment.locked", "Lost Atlas fragment, not found yet", 1),
 
     // Lesson card illustrations
     ...[1, 2, 3].flatMap((m) => [1, 2, 3, 4].map((c) => slot(`mf.m${m}.card${c}`, `Mission ${m}, learn card ${c} illustration`, 16 / 9))),

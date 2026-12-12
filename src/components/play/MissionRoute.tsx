@@ -119,7 +119,6 @@ export function MissionRoute({ campaign, mission }: { campaign: CampaignIndex; m
                 </Link>
               </div>
             ))}
-            {/* Atlas fragments are hidden until they have art (critique 2026-12-12, #1); the save still counts them. */}
             {mission.kind === "mastery" && u.worlds[world.id] === "complete" && (
               <p className="results__note">
                 <b>{world.title} complete.</b> {next ? "The next world is open." : "That's the whole map so far."}

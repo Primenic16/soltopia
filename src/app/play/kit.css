@@ -418,7 +418,7 @@ a.sx-hero:active { transform: translateY(var(--press)); box-shadow: var(--shadow
 
 
 
-.play[data-theme="minimal"] :is(.lesson-card, .question, .skip, .rival__card, .panel, .settings, .missions--worlds .mission-node, .results__lines li, .results__fragment, .rival__vs > div, .rival__facts, .rival__done, .datatable, .chart, .onboard__trap, .roast-meter) {
+.play[data-theme="minimal"] :is(.lesson-card, .question, .skip, .rival__card, .panel, .settings, .missions--worlds .mission-node, .results__lines li, .rival__vs > div, .rival__facts, .rival__done, .datatable, .chart, .onboard__trap, .roast-meter) {
   background: #fff; border: 0; border-radius: var(--r-lg); box-shadow: var(--shadow);
 }
 .play[data-theme="minimal"] .skip--done, .play[data-theme="minimal"] .rival__done { background: var(--c-mint-soft); }
