@@ -2,6 +2,8 @@
 // Rewards go through a ledger keyed by mission, so replaying a mission can
 // never pay its first-completion reward twice. Storage lives in progressionStore.ts.
 
+import { migrateLegacyClothes, OUTFITS_READY } from "../content/outfits.ts";
+import type { PlayerLook } from "../content/playerLook.ts";
 import { cutOf, gainOf, grant, scaled, readTopia, streakExtra, EARN, type TopiaGain, type TopiaState } from "./topia.ts";
 
 export const PROGRESSION_VERSION = 3;
@@ -48,7 +50,7 @@ export type Profile = {
   /** When the end-of-game door opened and the secret tip card was revealed. null = not yet. */
   secretTipAt: string | null;
   /** The player's look from the character creator (src/content/playerLook.ts). Missing = default for their gender. */
-  look?: { base: "female" | "male"; build: string; hair: string; skin?: string; hairColor?: string; outfit?: string };
+  look?: PlayerLook;
 };
 
 /** One day's Daily Rival result. Only the first finished run of a day counts. */
@@ -304,6 +306,16 @@ export function liveStreak(state: ProgressionState, today: string): number {
  * (never wiped); unknown junk becomes a fresh state.
  */
 export function migrate(raw: unknown): ProgressionState {
+  const state = migrateFields(raw);
+  // Clothes shop (2026-12-12): old island_shirt / surf_set become their closest new items, or a refund.
+  if (!OUTFITS_READY) return state;
+  const t = readTopia(state.topia);
+  const r = migrateLegacyClothes(t, state.profile.look);
+  if (r.topia === t && r.look === state.profile.look) return state;
+  return { ...state, topia: r.topia, profile: { ...state.profile, look: r.look } };
+}
+
+function migrateFields(raw: unknown): ProgressionState {
   const base = emptyProgression();
   if (!raw || typeof raw !== "object") return base;
   const r = raw as Partial<ProgressionState>;

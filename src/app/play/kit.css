@@ -1804,3 +1804,22 @@ svg.icon-solid path { stroke: none !important; }
 .live-src__tip .cg__mark { width: 16px; }
 .live-src--chip .cg__mark { width: 14px; }
 .mstrip__top .cg--credit .cg__logo { height: 18px; }
+
+/* ── Island clothes shop (ClothesShop.tsx; on when OUTFITS_READY) ───────────────────────── */
+.cshop { display: grid; gap: 12px; }
+.cshop__stage { display: grid; grid-template-columns: 120px 1fr; gap: 12px; align-items: center; }
+.cshop__fig { width: 120px; }
+.cshop__panel { display: grid; gap: 8px; align-content: center; }
+.cshop__name { font: 900 var(--fs-lg)/1.2 var(--f-display); }
+.cshop__hint { margin: 0; font-size: var(--fs-sm); font-weight: 600; color: var(--c-ink-soft); }
+.cshop__tabs { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+.cshop__tabs button { all: unset; cursor: pointer; flex: none; padding: 6px 12px; border-radius: var(--r-pill); border: var(--line-thin) solid var(--c-ink); background: #fff; font-size: var(--fs-sm); font-weight: 800; }
+.cshop__tabs button.is-on { background: var(--c-ink); color: #fff; }
+.cshop__tabs button:focus-visible, .cshop__tile:focus-visible { outline: 3px solid var(--c-purple); outline-offset: 2px; }
+.cshop__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.cshop__tile { all: unset; box-sizing: border-box; cursor: pointer; width: 100%; display: grid; justify-items: center; gap: 2px; padding: 8px 6px; border-radius: var(--r-md); background: var(--c-sky-soft); border: var(--line-thin) solid transparent; text-align: center; }
+.cshop__tile img { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; filter: drop-shadow(0 2px 2px rgb(28 16 48 / 0.18)); }
+.cshop__tile.is-picked { border-color: var(--c-ink); background: var(--c-sun-soft); }
+.cshop__tile.is-on { background: var(--c-mint-soft); }
+.cshop__label { font-size: var(--fs-xs); font-weight: 800; line-height: 1.2; }
+.cshop__price { font-size: var(--fs-xs); font-weight: 900; display: inline-flex; align-items: center; gap: 3px; }
