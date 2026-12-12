@@ -95,6 +95,14 @@ def box_sum(a, px):
     return c[k:k + H, k:k + W] - c[:H, k:k + W] - c[k:k + H, :W] + c[:H, :W]
 
 
+def round_grow(mask, px):
+    """Roughly circular dilation (a square one cut straight steps into shading)."""
+    if px <= 0:
+        return mask.astype(bool)
+    b = np.asarray(Image.fromarray((mask * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(px / 1.64)))
+    return (b > 255 * 0.05) | mask.astype(bool)
+
+
 def grow(mask, px):
     """Square dilation by px: a box sum from cumulative sums (a PIL MaxFilter of 2*px+1 took minutes at 4K)."""
     if px <= 0:
@@ -487,7 +495,7 @@ def protect_face_darks(rgba, st, hair_mid):
         for p in comps:
             if ring[p[:, 0], p[:, 1]].any():
                 ew[p[:, 0], p[:, 1]] = True
-        lash = grow(ew, int(16 * k)) & (lum < 0.8 * hair_mid)
+        lash = round_grow(ew, int(16 * k)) & (lum < 0.8 * hair_mid)
         keep |= lash
     if st.get("brows") is not None and id(st["brows"][0]) in _FAR:
         farf, force = _FAR.pop(id(st["brows"][0]))
@@ -506,7 +514,7 @@ def protect_face_darks(rgba, st, hair_mid):
     # The dark eye line round each eye white: darkness relative to the skin, painted after the recolour
     skl = st["skin_src"] @ np.array([0.3, 0.59, 0.11])
     lashd = np.clip((0.7 * skl - lum) / (0.7 * skl - 45), 0, 1) * (rgba[..., 3] > 0)
-    st["lashes"] = (lashd * grow(ew, int(22 * k))) if found else None
+    st["lashes"] = (lashd * round_grow(ew, int(22 * k))) if found else None
     keep &= w_hair > 0
     if keep.any():
         keep = grow(keep, 1) & (w_hair > 0) & (lum < hair_mid)
@@ -521,7 +529,7 @@ def protect_face_darks(rgba, st, hair_mid):
     if st.get("brows") is not None:
         forced = st["brows"][2] > 0.05
         if forced.any():
-            stray = grow(forced, int(30 * k)) & (lum < 0.88 * hair_mid) & (rgba[..., 3] > 0) & \
+            stray = round_grow(forced, int(30 * k)) & (lum < 0.88 * hair_mid) & (rgba[..., 3] > 0) & \
                 ((w_hair > 0) | keep | ((w_hair == 0) & (w_skin < 0.5)))
             stray &= ~grow(ew, int(16 * k))  # never the lash line
             keep &= ~stray
@@ -536,14 +544,49 @@ def protect_face_darks(rgba, st, hair_mid):
             w_skin[on_skin] = 0.0
             # with the tips' soft edges (half hair, half skin) that would stay as specks round the brow ends
             solid = ~grow(~mass, 1)
-            st["skin_fill"] = grow(on_skin, max(2, int(4 * k))) & ~grow(solid, 1) & ~grow(ew, int(16 * k)) & \
+            st["skin_fill"] = round_grow(on_skin, max(2, int(4 * k))) & ~grow(solid, 1) & ~round_grow(ew, int(16 * k)) & \
                 (rgba[..., 3] > 0)
+            # QC d9ab9b4 polish (curtain): the artist's own brow, a little longer than the drawn one, left a thin
+            # dark strip past its end, between the drawn brow and the forehead. A strip of hair too thin to be
+            # fringe (gone after an opening), beside the drawn brow and against the skin, is forehead skin
+            r = max(2, int(8 * k))
+            hm = (w_hair > 0.5) & (st["brows"][2] < 0.5) & (rgba[..., 3] > 0)
+            opened = round_grow(~round_grow(~hm, r), r) & hm
+            sk_n = grow((w_skin > 0.95) | st["skin_fill"], max(1, int(3 * k)))
+            thin = hm & ~opened & round_grow(forced, int(14 * k)) & ~grow(ew, int(16 * k))
+            _, pcs = cp.components(thin)
+            under = (st["brows"][2] > 0.9) & (w_hair > 0)
+            bsrc = np.median(rgb[under], axis=0) if under.sum() > 50 else None
+            fb = st["brows"][2] > 0.5
+            above = np.zeros_like(fb)  # brow somewhere in the 30 px straight above: a strand under the brow
+            for d in range(2, int(30 * k), 2):
+                above[d:] |= fb[:-d]
+            mass_n = grow(opened, 2)  # a thinned strand tip still joins its strand: that is hair
+            for p in pcs:
+                pr = p[:, 0], p[:, 1]
+                if mass_n[pr].mean() > 0.05:
+                    continue
+                if bsrc is None or np.abs(np.median(rgb[pr], axis=0) - bsrc).max() > 12 or above[pr].mean() > 0.4:
+                    continue
+                if sk_n[pr].mean() > 0.55:
+                    w_hair[p[:, 0], p[:, 1]] = 0.0
+                    w_skin[p[:, 0], p[:, 1]] = 0.0
+                    keep[p[:, 0], p[:, 1]] = False
+                    on_fringe[p[:, 0], p[:, 1]] = False
+                    st["skin_fill"][p[:, 0], p[:, 1]] = True
             stray = on_fringe
         else:
             stray = np.zeros(lum.shape, bool)
     else:
         stray = np.zeros(lum.shape, bool)
     edge = (((w_hair > 0) | unw) & grow(w_skin > 0.95, int(5 * k)) & dark_edge & ~keep) | stray
+    # QC d9ab9b4 polish: the fringe just above a lash took the dark end of the ramp (a grey crescent on
+    # platinum). There it takes the base hair colour
+    near_lash_hair = (w_hair > 0.5) & round_grow(ew, int(42 * k)) & ~keep & (lum < hair_mid) if found else None
+    if near_lash_hair is not None:
+        edge |= near_lash_hair
+    if st.get("skin_fill") is not None:
+        edge &= ~st["skin_fill"]  # forehead pixels painted as skin stay skin
     w_hair[edge] = 1.0
     w_skin[edge] = 0.0
     # each edge pixel takes the lightness of the hair just inside it (a flat lift to the base colour left a
@@ -553,6 +596,8 @@ def protect_face_darks(rgba, st, hair_mid):
     num = box_sum(np.where(inner, lum, 0.0), rr)
     den = box_sum(inner.astype(float), rr)
     local = np.where(den > 0.5, num / np.maximum(den, 1e-6), hair_mid)
+    if near_lash_hair is not None:
+        local = np.where(near_lash_hair, hair_mid, local)  # the base colour: the local mean there takes in light bits
     st["hair_floor"] = (edge, local)
 
 
@@ -698,6 +743,26 @@ def neck_fix_build(rgba, base, head_edges):
     # pale specks left at the shoulder joins (QC cdb258c): small pale bits cut off from the tee
     y0, y1 = n["top"], bot + xf + 30
     reg = out[y0:y1, 600:1150]
+    # QC fd191af polish (female ebony/deep: a pale line and a pink tick at the right neck/tee join):
+    # 1. the cross-fade rows were part see-through (the old neck outline's alpha): solid where it is neck
+    j0, j1 = bot - xf - y0, min(reg.shape[0], bot + xf + 4 - y0)
+    band = reg[j0:j1]
+    neckish = (band[..., 3] > 120) & (band[..., 0] > band[..., 2] + 60)  # warm skin, not tee or key
+    band[..., 3] = np.where(neckish, 255, band[..., 3])
+    # 2. half-tee, half-skin pixels at the join (pinkish): the tee colour
+    tee_rows = reg[min(reg.shape[0] - 1, j1 + 20):min(reg.shape[0], j1 + 40)]
+    teem = (tee_rows[..., :3].min(axis=2) > 200) & (tee_rows[..., 3] > 250)
+    if teem.any():
+        tee = np.median(tee_rows[..., :3][teem], axis=0)
+        z = reg[max(0, j0 - 6):j1 + 12]
+        mid = (z[..., 0] > 230) & (z[..., 2] > 120) & (z[..., 2] < 200) & (z[..., 3] > 0) & \
+            (z[..., 1] > 175)  # between skin (b ~80) and tee (b ~220)
+        # and the pinker tee shading that ends in a point at the neck edge (the tick itself)
+        zz = reg[max(0, j0 - 6):min(reg.shape[0], j1 + 30), :]
+        pinkt = (zz[..., 0] > 238) & (zz[..., 1] > 180) & (zz[..., 1] < tee[1] - 8) & (zz[..., 2] > 140) & (zz[..., 3] > 0)
+        zz[..., :3] = np.where(pinkt[..., None], tee, zz[..., :3])
+        z[..., :3] = np.where(mid[..., None], tee, z[..., :3])
+        z[..., 3] = np.where(mid, np.maximum(z[..., 3], 200), z[..., 3])
     pale = (reg[..., :3].min(axis=2) > 170) & (reg[..., 3] > 20)
     _, parts = cp.components(pale)
     for p in parts:
