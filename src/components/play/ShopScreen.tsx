@@ -135,8 +135,10 @@ export function ShopScreen({ campaign }: { campaign: CampaignIndex }) {
                       const wearing = look.outfit === c.id;
                       return (
                         <li key={c.id} className="shop__item shop__item--clothes">
-                          {/* eslint-disable-next-line @next/next/no-img-element */}
-                          <img className="shop__item-icon" src={c.thumb} alt="" aria-hidden width={512} height={512} />
+                          <span className="shop__clothes-tile" aria-hidden>
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img src={c.thumb} alt="" width={512} height={512} />
+                          </span>
                           <div>
                             <b>{c.label}</b>
                             <p>{c.blurb}</p>
