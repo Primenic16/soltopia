@@ -6,6 +6,7 @@
 // Real data only: if it doesn't load, we say so and never fill in numbers.
 import { CoinOfShift } from "./CoinOfShift";
 import { CoinGeckoCredit } from "./CoinGecko";
+import { LiveSource } from "./LiveSource";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import type { Mission, QuestionStep } from "@/lib/lesson/types";
@@ -109,7 +110,9 @@ export function ArnoldBillboard({ deskHref = "/play/desk" }: { deskHref?: string
               {load.data.items.map((it, k) => (
                 <li key={it.id} className={`billboard__row is-${it.dir}${k === i % n ? " is-on" : ""}`}>
                   <b>{it.symbol}</b>
-                  <span>{it.price}</span>
+                  <LiveSource endpoint="/coins/markets" fetchedAt={load.data.fetchedAt}>
+                    <span>{it.price}</span>
+                  </LiveSource>
                   <i>{it.change ?? "–"}</i>
                 </li>
               ))}
@@ -197,6 +200,9 @@ export function DeskScreen({ campaign }: { campaign: CampaignIndex }) {
                 {load.status === "ready" && (
                   <>
                     <ArnoldSays line={load.data.note} />
+                    <LiveSource variant="chip" endpoint="/coins/markets" fetchedAt={load.data.fetchedAt} className="desk__live">
+                      <span className="live-src__dot" aria-hidden /> Live CoinGecko data
+                    </LiveSource>
                     {view.kind === "done" ? (
                       <p className="desk__result">
                         <b>{view.score.correct === view.score.total ? "Nailed it." : "Not this time."}</b> Come back tomorrow for a new story.

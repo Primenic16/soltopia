@@ -36,10 +36,10 @@ export async function GET(request: Request) {
       fetchedAt = r.fetchedAt;
     }
     // The ticker is a nice-to-have: the chart still works if it fails.
-    const ticker = await cachedMarkets([id])
-      .then((m) => m.rows[0] ?? null)
+    const tick = await cachedMarkets([id])
+      .then((m) => ({ row: m.rows[0] ?? null, at: m.fetchedAt }))
       .catch(() => null);
-    return Response.json({ id, tf, source: "CoinGecko", note: TF_NOTE[tf], fetchedAt, liveLast, candles, ticker });
+    return Response.json({ id, tf, source: "CoinGecko", note: TF_NOTE[tf], fetchedAt, liveLast, candles, ticker: tick?.row ?? null, tickerAt: tick?.at ?? null });
   } catch (err) {
     const status = err instanceof CoinGeckoError ? err.status : 500;
     return Response.json({ error: err instanceof CoinGeckoError ? err.message : "Candles unavailable" }, { status: status === 429 ? 429 : 502 });

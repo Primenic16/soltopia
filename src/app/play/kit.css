@@ -1785,3 +1785,5 @@ svg.icon-solid path { stroke: none !important; }
 .stalls__actions .ui-btn { flex: 1; }
 .stalls__close { all: unset; cursor: pointer; font-weight: 900; color: var(--c-purple-deep); padding: 6px; }
 .stalls__close:focus-visible { outline: 3px solid var(--c-purple); border-radius: 4px; }
+.question__live, .desk__live { display: block; width: fit-content; margin: 6px 0 10px; }
+.live-src--chip .live-src__btn { display: inline-flex; align-items: center; gap: 5px; }

@@ -11,6 +11,7 @@ import { ProChart } from "@/components/chart/ProChart";
 import { ArtSlot, TactileButton } from "@/components/ui";
 import { MissionPlayer, RichText } from "./MissionPlayer";
 import { SeeOnCoinGecko } from "./CoinGecko";
+import { LiveSource } from "./LiveSource";
 
 type Num = number | null;
 type CoinData = {
@@ -122,7 +123,9 @@ export function CoinOfShift({ p, onPlaying }: { p: ProgressionState; onPlaying: 
             {d.coin.name} <small>{d.coin.symbol.toUpperCase()}</small>
           </h2>
           <p className="shift__price">
-            <b>${fmtPrice(d.data.price)}</b>
+            <LiveSource endpoint="/coins/markets" fetchedAt={d.fetchedAt}>
+              <b>${fmtPrice(d.data.price)}</b>
+            </LiveSource>
             {d.data.rank !== null && <em>Rank #{d.data.rank}</em>}
           </p>
         </div>

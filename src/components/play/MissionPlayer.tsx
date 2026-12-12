@@ -2,6 +2,7 @@
 import { ProChart } from "@/components/chart/ProChart";
 import { charactersIn } from "@/content/cast";
 import { CoinGeckoCredit, SeeOnCoinGecko, coinPage } from "./CoinGecko";
+import { LiveSource } from "./LiveSource";
 import { BEACH_KEYS, BeachStage, MeetStage } from "./MeetStage";
 import { sollieScale } from "@/content/scale";
 import type { CSSProperties } from "react";
@@ -368,6 +369,12 @@ function QuestionView({ step, state, onAnswer, reactor }: { step: QuestionStep; 
     <article className={`question question--${step.kind}`}>
       {who && <ReactBubble who={who} mood={answered ? (answered.correct ? "cheer" : "wrong") : "think"} />}
       <h1 className="question__prompt">{step.prompt}</h1>
+      {/* Live questions (Desk, Rival, challenges): tap for "Live from CoinGecko · <dataset> · updated N min ago". */}
+      {step.data && (
+        <LiveSource variant="chip" endpoint={step.data.endpoint} fetchedAt={step.data.fetchedAt} className="question__live">
+          <span className="live-src__dot" aria-hidden /> Live CoinGecko data
+        </LiveSource>
+      )}
       {(step.kind === "choice" || step.kind === "chart-pick") && step.chart && !step.chart.illustration && step.data ? (
         // CoinGecko questions get the pro chart: timeframes, indicators, crosshair (owner, 2026-12-11).
         <ProChart
