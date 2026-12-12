@@ -54,3 +54,19 @@ test("layer order is ready for the new heads: back hair, body, clothes, head, br
   assert.deepEqual(all.slice(1, 1 + l.clothes.length), l.clothes);
   assert.deepEqual(layerList({ hairBack: "B", body: "D", clothes: ["c1", "c2"], head: "H", brows: "W", hairFront: "F" }), ["B", "D", "c1", "c2", "H", "W", "F"]);
 });
+
+test("every world scene has a player spot inside the frame, and the player look falls back by gender", async () => {
+  const { STAGES, playerSpot } = await import("../src/content/stages.ts");
+  const { lookOf, DEFAULT_LOOK } = await import("../src/content/playerLook.ts");
+  for (const [id, s] of Object.entries(STAGES)) {
+    const p = playerSpot(s);
+    assert.ok(p.right >= -0.1 && p.right < 0.5 && p.rightPhone >= -0.1 && p.rightPhone < 0.5, id);
+    assert.ok(p.scale > 0.5 && p.scale <= 1.1, id);
+    // Head stays inside the scene on both layouts.
+    for (const h of [s.height, s.heightPhone]) assert.ok(s.floor + p.lift + h * p.scale < 1, id);
+  }
+  assert.deepEqual(lookOf({ gender: "male" }), DEFAULT_LOOK.male);
+  assert.deepEqual(lookOf({ gender: null }), DEFAULT_LOOK.female);
+  const mine = { base: "male" as const, build: "broad", hair: "buzz" };
+  assert.equal(lookOf({ look: mine, gender: "female" }), mine);
+});

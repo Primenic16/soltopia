@@ -119,6 +119,13 @@ export const PLAYER_OPTIONS: Record<PlayerBase, { builds: Option[]; hair: Option
 /** Width / height of every creator layer (shared canvas). */
 export const LAYER_RATIO = 596 / 1440; // widened from 540 (QC 2026-12-11: plus-build thumb clipped)
 
+/** The player's own look, or the default for their gender. */
+export const lookOf = (profile: { look?: PlayerLook; gender: string | null }): PlayerLook =>
+  profile.look ?? DEFAULT_LOOK[profile.gender === "male" ? "male" : "female"];
+
+/** Where the drawn figure sits in its 596×1440 canvas: feet this far above the bottom edge (share of the height). */
+export const FIGURE_FEET = 0.045;
+
 export const DEFAULT_LOOK: Record<PlayerBase, PlayerLook> = {
   female: { base: "female", build: "athletic", hair: "low_ponytail" },
   male: { base: "male", build: "athletic", hair: "textured_short" },
