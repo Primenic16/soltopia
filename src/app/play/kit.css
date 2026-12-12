@@ -1650,3 +1650,12 @@ svg.icon-solid path { stroke: none !important; }
 /* Polish (critique 2026-12-12, #10). */
 .sx-hero__eyebrow { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .desk > .territory__title { margin-bottom: 16px; }
+/* Creator on phones: the figure stays in view while you scroll the options (critique 2026-12-12, #10).
+   overflow: clip (not hidden) so the card isn't a scroll box and sticky works against the page. */
+@media (max-width: 699px) {
+  .cast__you { overflow: clip; }
+  .cast__you-fig { position: sticky; top: 8px; z-index: 2; height: 240px; background: linear-gradient(#f4efff, #e9f8f3); box-shadow: 0 10px 18px -14px rgb(31 22 54 / 0.45); }
+}
+.shift__more { margin-top: 8px; }
+.shift__more summary { cursor: pointer; font-weight: 800; font-size: 0.86rem; color: #6a3fd6; }
+.shift__more[open] summary { margin-bottom: 6px; }
