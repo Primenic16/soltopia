@@ -33,7 +33,29 @@ export type Stage = {
   tint: string;
   /** What the mentor says, one bubble per tap, with the face shown for each line. */
   talk: { line: string; mood: Mood }[];
+  /** Where the player stands in this scene (their own look, drawn from layers by the code).
+   *  Missing = PLAYER_SPOT. Pick open floor, like the mentor's spot. */
+  player?: Partial<PlayerSpot>;
 };
+
+/** The player's spot in a scene (owner 2026-12-12: "include the characters' image in every scene").
+ *  The player stands a step behind the mentor, so they are drawn a little smaller and higher up. */
+export type PlayerSpot = {
+  /** Right edge of the player, as a share of the width (desktop, full 3:2 scene). */
+  right: number;
+  /** Same on phones, where the scene is cropped around `focus`. */
+  rightPhone: number;
+  /** The player's height as a share of the mentor's (under 1 = a step further back). */
+  scale: number;
+  /** How much higher the feet stand than the mentor's, as a share of the scene's height. */
+  lift: number;
+  /** Phones only: moves the mentor this far (share of the width) to make room for the player. */
+  mentorShiftPhone: number;
+  /** Mirror the player, so they look the other way (owner 2026-12-12: "sometimes ... flip horizontally"). */
+  flip: boolean;
+};
+export const PLAYER_SPOT: PlayerSpot = { right: 0.04, rightPhone: 0.02, scale: 0.76, lift: 0.01, mentorShiftPhone: 0, flip: false };
+export const playerSpot = (s: Stage): PlayerSpot => ({ ...PLAYER_SPOT, ...s.player });
 
 export const STAGES: Record<string, Stage> = {
   // Flat 2D scenes (2026-12-10, docs/STYLE_BIBLE.md): no ink outline on the mentors (outline 0),
@@ -53,13 +75,14 @@ export const STAGES: Record<string, Stage> = {
     tint: "rgba(255, 190, 120, 0.12)",
     wash: "linear-gradient(180deg, #f1e6ff 0%, #f7f0ff 45%, #fff7df 100%)",
     talk: [
-      { mood: "hello", line: "Hey! Welcome to my loft. I paint, I sell, and every sale here is paid in crypto." },
+      { mood: "hello", line: "Hey! Welcome to my loft. I paint, I sell, and lately my buyers keep asking about crypto." },
       { mood: "think", line: "First question: what even is money? Spoiler, it's an agreement. Paint is just paint until people agree it's worth something." },
       { mood: "cheer", line: "Crypto is a new way to keep that agreement, with no bank in the middle." },
       { mood: "proud", line: "Your missions start right here. Grab a brush, let's build your basics." },
     ],
   },
   "wallets-safety": {
+    player: { mentorShiftPhone: -0.16, rightPhone: -0.02, flip: true },
     scene: "flat.world.wallets-safety",
     focus: "40% 55%",
     // Open sand left of the tower stairs, clear of the rocks in the corner.
@@ -102,6 +125,7 @@ export const STAGES: Record<string, Stage> = {
     ],
   },
   "reading-charts": {
+    player: { mentorShiftPhone: -0.2, rightPhone: -0.03, flip: true },
     scene: "flat.world.reading-charts",
     focus: "42% 55%",
     // Open deck between the coffee bar and the drafting table.
@@ -123,6 +147,7 @@ export const STAGES: Record<string, Stage> = {
     ],
   },
   "risk-strategy": {
+    player: { mentorShiftPhone: -0.14, rightPhone: -0.01 },
     scene: "flat.world.risk-strategy",
     focus: "45% 60%",
     // Open chessboard floor, left of the hologram table.
@@ -144,6 +169,8 @@ export const STAGES: Record<string, Stage> = {
     ],
   },
   "solana-onchain": {
+    // Ravi sits, so the player is sized against a standing person, not his seated height.
+    player: { scale: 1, flip: true },
     scene: "flat.world.solana-onchain",
     focus: "48% 60%",
     // He crouches on the open street, in front of the block chain overhead.

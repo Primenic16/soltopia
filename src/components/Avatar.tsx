@@ -2,6 +2,9 @@
 // Flat, minimal avatars drawn in code (no image files), plus the player's own photo.
 import { useRef, type ReactNode } from "react";
 import { avatar, useAvatar, type AvatarChoice } from "@/lib/avatar";
+import { useProgression } from "@/lib/progressionStore";
+import { DEFAULT_LOOK, type PlayerLook } from "@/content/playerLook";
+import { PlayerFigure } from "./PlayerFigure";
 
 const SKIN = { light: "#F6D2B8", tan: "#DDA57C", brown: "#B07650", dark: "#7A4A2E" };
 
@@ -160,7 +163,21 @@ export function AvatarFace({ choice, size = 40, className }: { choice: AvatarCho
 
 /** The player's current avatar. */
 export function MyAvatar(props: { size?: number; className?: string }) {
-  return <AvatarFace choice={useAvatar()} {...props} />;
+  const choice = useAvatar();
+  const p = useProgression();
+  // Your own photo wins; otherwise the character you built in the creator (owner, 2026-12-11).
+  if (choice.kind === "photo") return <AvatarFace choice={choice} {...props} />;
+  const look = p.profile.look ?? DEFAULT_LOOK[p.profile.gender === "male" ? "male" : "female"];
+  return <PlayerFace look={look} {...props} />;
+}
+
+/** Head-and-shoulders of the player's built character, in a circle. */
+export function PlayerFace({ look, size = 40, className }: { look: PlayerLook; size?: number; className?: string }) {
+  return (
+    <span className={`avatar player-face ${className ?? ""}`} style={{ width: size, height: size }} role="img" aria-label="Your character">
+      <PlayerFigure look={look} className="player-face__fig" />
+    </span>
+  );
 }
 
 /** Pick one of ours, or upload your own picture. */

@@ -118,7 +118,7 @@ export function PlacementRoute({ campaign, worldId, mastery }: { campaign: Campa
               <StatTile icon={Icon.flame} tone="sun" label="Tries" value="1" unit="a day" sub="no retries inside" />
             </div>
             <ul className="rival__facts">
-              <li>The questions come from this world&apos;s mastery challenge, including one on real market data.</li>
+              <li>The questions come from this world&apos;s CoinGecko Challenge, including one on real market data.</li>
               <li>Get {pct}% right on the first try and the real-data step to skip the whole world.</li>
               <li>No second tries inside the test. If you don&apos;t pass, nothing is lost; you can retake it tomorrow.</li>
             </ul>

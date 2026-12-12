@@ -57,3 +57,14 @@ test("the question's answer checks out against the coin's own numbers", () => {
     assert.ok(q.kind !== "chart-pick" && q.table, "shows its data");
   }
 });
+
+test("coin of the shift: high-cap shifts walk the featured coins, mid and low keep their band", () => {
+  const withFeatured = rows.map((r) =>
+    r.market_cap_rank === 1 ? { ...r, id: "bitcoin" } : r.market_cap_rank === 7 ? { ...r, id: "solana" } : r.market_cap_rank === 12 ? { ...r, id: "hyperliquid" } : r.market_cap_rank === 60 ? { ...r, id: "binancecoin" } : r,
+  );
+  const seen = new Set<string>();
+  for (let d = 1; d <= 20; d++) seen.add(pickCoin(shiftOf(new Date(Date.UTC(2026, 11, d, 3))), withFeatured)!.id);
+  assert.deepEqual([...seen].sort(), ["bitcoin", "hyperliquid", "solana"]);
+  const mid = pickCoin(shiftOf(new Date(Date.UTC(2026, 11, 3, 10))), withFeatured)!;
+  assert.ok(mid.market_cap_rank! >= 21 && mid.market_cap_rank! <= 150);
+});

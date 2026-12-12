@@ -1,10 +1,11 @@
 "use client";
 // Shared frame for every /play screen: waits for saved progress to load,
 // runs onboarding once, and draws the HUD. Works for any campaign size.
+import { readTopia, unopened } from "@/lib/topia";
 import Link from "next/link";
 import { useEffect, useState, type ReactNode } from "react";
 import { DAILY_GOAL_XP, liveStreak, xpToday, type DailyGoal, type ProgressionState, type RoastLevel } from "@/lib/progression";
-import { AGES, DAILY_GOALS, GENDERS, GOALS, IMPOSSIBLE, LEVELS, ONBOARDING_COPY, ROAST } from "@/content/onboarding";
+import { AGES, DAILY_GOALS, GOALS, IMPOSSIBLE, LEVELS, ONBOARDING_COPY, ROAST } from "@/content/onboarding";
 import { progression, rivalDay, today, useProgression } from "@/lib/progressionStore";
 import type { CampaignIndex } from "@/lib/campaign/types";
 import { asset } from "@/content/assets";
@@ -12,10 +13,13 @@ import { ArtSlot, StatPill, TactileButton, Logo } from "@/components/ui";
 import { MyAvatar } from "@/components/Avatar";
 import { installSounds } from "@/lib/sound";
 import { Welcome } from "./Welcome";
-import { TESTER_KEY } from "@/lib/campaign/unlocks";
+import { PlayLoading } from "./PlayLoading";
+import { Creator } from "./Creator";
+import { DEFAULT_LOOK, type PlayerLook } from "@/content/playerLook";
+import { DEMO_KEY, TESTER_KEY } from "@/lib/campaign/unlocks";
 import { Highlight, Icon, PillNav, RoundBack, SwipeButton, type NavTab } from "@/components/ui/kit";
 
-export type Tab = "home" | "adventure" | "rival" | "sollie";
+export type Tab = "home" | "adventure" | "rival" | "shop" | "me" | "sollie";
 
 /** The one look (owner, 2026-12-10: "go full non-comic"). Comic is archived in docs/legacy/comic_theme. */
 const THEME = "minimal";
@@ -28,6 +32,14 @@ const THEME = "minimal";
 export function PlayShell({ tone, tab, worldId, calm, children }: { tone: "twilight" | "day"; tab?: Tab; worldId?: string; calm?: boolean; children: (p: ProgressionState) => ReactNode }) {
   // Tester mode switch from the address bar (dev only; see TESTER_KEY in lib/campaign/unlocks).
   useEffect(() => {
+    // Judge tour switch, any build: ?demo=1 on, ?demo=0 off (see DEMO_KEY).
+    const d = new URLSearchParams(window.location.search).get("demo");
+    if (d === "1" || d === "0") {
+      if (d === "1") localStorage.setItem(DEMO_KEY, "1");
+      else localStorage.removeItem(DEMO_KEY);
+      window.location.replace(window.location.pathname);
+      return;
+    }
     if (process.env.NODE_ENV === "production") return;
     const q = new URLSearchParams(window.location.search).get("unlock");
     if (q !== "all" && q !== "off") return;
@@ -43,10 +55,7 @@ export function PlayShell({ tone, tab, worldId, calm, children }: { tone: "twili
     installSounds();
     setHydrated(true);
   }, []);
-  if (!hydrated)
-    return (
-      <div className={`play play--${tone}`} data-theme={theme} aria-busy="true" />
-    );
+  if (!hydrated) return <PlayLoading />;
   if (!p.profile.onboarded) return <Onboarding />;
   if (!tab)
     return (
@@ -67,7 +76,9 @@ export const pillTabs = (p: ProgressionState): NavTab[] => [
   { id: "home", href: "/play", label: "Home", icon: Icon.home },
   { id: "adventure", href: "/play/map", label: "Map", icon: Icon.map },
   { id: "rival", href: "/play/rival", label: "Rival", icon: Icon.rival, dot: p.rival[rivalDay()] ? undefined : "Today's challenge is waiting" },
-  { id: "sollie", href: "/play/sollie", label: "Sollie", icon: Icon.sollie },
+  { id: "shop", href: "/play/shop", label: "Shop", icon: Icon.shop, dot: unopened(readTopia(p.topia)).length ? "A chest is waiting to be opened" : undefined },
+  // Me: your own character's face is the icon (owner, 2026-12-11: "a dedicated icon").
+  { id: "me", href: "/play/me", label: "Me", icon: Icon.sollie, face: <MyAvatar size={30} className="sx-nav__face" /> },
 ];
 
 /** Today's XP against the daily goal picked at onboarding. */
@@ -83,15 +94,11 @@ export function DailyMeter({ p }: { p: ProgressionState }) {
         <svg viewBox="0 0 36 36" className="ui-daily__ring" aria-hidden>
           <circle cx="18" cy="18" r="15" />
           <circle cx="18" cy="18" r="15" strokeDasharray={`${pct * 94.2} 94.2`} className="is-fill" />
+          {got >= goal && <path d="M11 18.5l4.5 4.5 9.5-10" className="is-check" />}
         </svg>
       }
-      value={
-        <>
-          {got}
-          <small>/{goal}</small>
-        </>
-      }
-      label="XP today"
+      value={got >= goal ? "Goal ✓" : <>{got}<small>/{goal}</small></>}
+      label="Daily goal"
     />
   );
 }
@@ -103,7 +110,6 @@ function HudItem({ icon, value, label, title, className = "" }: { icon: ReactNod
       <span className="hud__icon">{icon}</span>
       <span className="hud__text">
         <b>{value}</b>
-        <small>{label}</small>
       </span>
     </span>
   );
@@ -111,13 +117,13 @@ function HudItem({ icon, value, label, title, className = "" }: { icon: ReactNod
 
 /**
  * The top bar on menu screens (map, world, rival, My Sollie): one white rounded bar with
- * today's XP against the daily goal, total XP, streak and Atlas fragments, and your avatar.
+ * today's XP against the daily goal, total XP, streak, $TOPIA and your avatar.
  * Every number is from the save. Back button sits outside the bar when there is one.
  */
 export function Hud({ p, campaign, back }: { p: ProgressionState; campaign: CampaignIndex; back?: { href: string; label: string } }) {
-  const total = campaign.worlds.reduce((n, w) => n + w.missions.length + (w.mastery ? 1 : 0), 0);
+  void campaign; // kept in the props for callers
   const streak = liveStreak(p, today());
-  const found = p.ledger.fragments.length;
+  const topia = readTopia(p.topia).balance;
   return (
     <header className={`hud hud--bar${back ? " has-back" : ""}`}>
       {back && (
@@ -130,10 +136,13 @@ export function Hud({ p, campaign, back }: { p: ProgressionState; campaign: Camp
       )}
       <div className="hud__bar">
         <DailyMeter p={p} />
-        <HudItem icon={Icon.bolt} value={p.xp} label="XP" title={`${p.xp} XP in total`} />
-        <HudItem icon={Icon.flame} value={streak} label={streak === 1 ? "day" : "days"} title={`${streak} day streak`} />
-        <HudItem icon={Icon.target} value={<>{found}<small>/{total}</small></>} label="Atlas" title={`Atlas fragments: ${found} of ${total} found`} />
-        <Link href="/play/sollie" className="hud__me" aria-label="My Sollie">
+        <HudItem className="hud__streak" icon={Icon.flame} value={streak} label="Streak" title={`${streak} day streak`} />
+        <HudItem className="hud__xp" icon={Icon.bolt} value={p.xp.toLocaleString("en-US")} label="XP" title={`${p.xp} XP in total`} />
+        <Link href="/play/shop" className="hud__item hud__topia" aria-label={`${topia} $TOPIA: open the Topia shop`} title={`${topia} $TOPIA`}>
+          <span className="hud__icon"><span className="topia-coin" aria-hidden /></span>
+          <span className="hud__text"><b>{topia.toLocaleString("en-US")}</b></span>
+        </Link>
+        <Link href="/play/me" className="hud__me" aria-label="Me: your character">
           <MyAvatar size={38} />
         </Link>
       </div>
@@ -145,7 +154,6 @@ function Onboarding() {
   const theme = THEME;
   const [trap, setTrap] = useState<string | null>(null);
   const [name, setName] = useState("");
-  const [gender, setGender] = useState<(typeof GENDERS)[number]["id"] | null>(null);
   const [goal, setGoal] = useState<string | null>(null);
   const [level, setLevel] = useState<string | null>(null);
   const [dailyGoal, setDailyGoal] = useState<DailyGoal | null>(null);
@@ -154,11 +162,16 @@ function Onboarding() {
   const [step, setStep] = useState(0);
   const [welcome, setWelcome] = useState(true);
   const STEPS = 8;
+  const [look, setLook] = useState<PlayerLook | null>(null);
+  const myLook: PlayerLook = look ?? DEFAULT_LOOK.female;
+  // No separate gender step (critique 2026-12-12, #5): the creator's Female/Male sets the rival.
+  // "Other" stays available in Me → settings.
+  const gender = myLook.base;
   const adult = age === "adult";
   const finish = () => {
     // Ask the browser to keep our save through storage clean-ups (granted silently or ignored).
     void navigator.storage?.persist?.().catch(() => {});
-    return progression.setProfile({ name: name.trim() || null, gender, goal, level, adult, roast: !adult && roast === "savage" ? "cheeky" : roast, dailyGoal: dailyGoal ?? "regular", onboarded: true, createdAt: new Date().toISOString() });
+    return progression.setProfile({ name: name.trim() || null, gender, goal, level, adult, roast: !adult && roast === "savage" ? "cheeky" : roast, dailyGoal: dailyGoal ?? "regular", look: myLook, onboarded: true, createdAt: new Date().toISOString() });
   };
 
   const nav = (canGo: boolean, last = false, label?: string) => (
@@ -211,46 +224,6 @@ function Onboarding() {
         )}
         {step === 2 && (
           <>
-            <ArtSlot id="sollie.idle" className="onboard__sollie" alt="Sollie the dodo" />
-            <h1>{ONBOARDING_COPY.intro}</h1>
-            <label className="field">
-              <span>{ONBOARDING_COPY.askName}</span>
-              <input value={name} onChange={(e) => setName(e.target.value)} maxLength={24} placeholder="Your name (optional)" autoComplete="nickname" />
-            </label>
-            {nav(true)}
-          </>
-        )}
-        {step === 3 && (
-          <>
-            <h1>{ONBOARDING_COPY.askGender}</h1>
-            <OptionList items={GENDERS} value={gender} onPick={setGender} />
-            <p className="onboard__note">{ONBOARDING_COPY.genderWhy}</p>
-            {nav(Boolean(gender))}
-          </>
-        )}
-        {step === 4 && (
-          <>
-            <h1>{ONBOARDING_COPY.askGoal(name.trim() || null)}</h1>
-            <OptionList items={GOALS} value={goal} onPick={setGoal} />
-            {nav(Boolean(goal))}
-          </>
-        )}
-        {step === 5 && (
-          <>
-            <h1>{ONBOARDING_COPY.askLevel}</h1>
-            <OptionList items={LEVELS} value={level} onPick={setLevel} />
-            {nav(Boolean(level))}
-          </>
-        )}
-        {step === 6 && (
-          <>
-            <h1>{ONBOARDING_COPY.askDaily}</h1>
-            <OptionList items={DAILY_GOALS} value={dailyGoal} onPick={setDailyGoal} />
-            {nav(Boolean(dailyGoal))}
-          </>
-        )}
-        {step === 7 && (
-          <>
             <ArtSlot id="sollie.hint" className="onboard__sollie onboard__sollie--react" alt="Sollie, getting ready to roast" />
             <h1>{ONBOARDING_COPY.askAge}</h1>
             <OptionList items={AGES} value={age} onPick={pickAge} />
@@ -280,7 +253,49 @@ function Onboarding() {
                 {!adult && <p className="onboard__note">{ONBOARDING_COPY.savageLocked}</p>}
               </div>
             )}
-            {nav(Boolean(age), true)}
+            {nav(Boolean(age))}
+          </>
+        )}
+        {step === 3 && (
+          <>
+            <ArtSlot id="sollie.idle" className="onboard__sollie" alt="Sollie the dodo" />
+            <h1>{ONBOARDING_COPY.intro}</h1>
+            <label className="field">
+              <span>{ONBOARDING_COPY.askName}</span>
+              <input value={name} onChange={(e) => setName(e.target.value)} maxLength={24} placeholder="Your name (optional)" autoComplete="nickname" />
+            </label>
+            {nav(true)}
+          </>
+        )}
+        {step === 4 && (
+          <>
+            <h1>{ONBOARDING_COPY.askLook}</h1>
+            <div className="cast__you onboard__creator">
+              <Creator look={myLook} onChange={setLook} hint="" soon={false} />
+            </div>
+            <p className="onboard__note">{ONBOARDING_COPY.lookWhy}</p>
+            {nav(true)}
+          </>
+        )}
+        {step === 5 && (
+          <>
+            <h1>{ONBOARDING_COPY.askGoal(name.trim() || null)}</h1>
+            <OptionList items={GOALS} value={goal} onPick={setGoal} />
+            {nav(Boolean(goal))}
+          </>
+        )}
+        {step === 6 && (
+          <>
+            <h1>{ONBOARDING_COPY.askLevel}</h1>
+            <OptionList items={LEVELS} value={level} onPick={setLevel} />
+            {nav(Boolean(level))}
+          </>
+        )}
+        {step === 7 && (
+          <>
+            <h1>{ONBOARDING_COPY.askDaily}</h1>
+            <OptionList items={DAILY_GOALS} value={dailyGoal} onPick={setDailyGoal} />
+            {nav(Boolean(dailyGoal), true)}
           </>
         )}
         <p className="onboard__note">{ONBOARDING_COPY.done}</p>

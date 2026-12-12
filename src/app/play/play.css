@@ -204,9 +204,6 @@
 .results__lines { list-style: none; margin: 0; padding: 0; width: 100%; display: grid; gap: 6px; }
 .results__lines li { display: flex; justify-content: space-between; padding: 10px 14px; border-radius: 12px; background: var(--surface); }
 .results__lines b { color: var(--brand-mint); }
-.results__fragment { display: flex; gap: 12px; align-items: center; padding: 12px; border-radius: 14px; background: rgba(255, 201, 77, 0.14); text-align: left; }
-.results__fragment p { margin: 0; }
-.results__fragment-art { width: 48px; }
 .results__note { margin: 0; font-size: 0.85rem; color: var(--text-soft); }
 .results__actions { width: 100%; display: grid; gap: 10px; }
 .onboard .choices, .onboard .ui-btn--big { width: 100%; }
@@ -421,7 +418,6 @@ a.ui-btn { text-decoration: none; text-align: center; }
 .rival__target b { color: #b7791f; }
 .rival__done { background: #eafff5; border: 1px solid #b9f3d8; }
 .rival__vs i { color: var(--accent-text); }
-.results__fragment { background: #fff6dc; }
 .wallet { border-color: rgba(153, 69, 255, 0.35); }
 .wallet a, .linkish, .wallet__row code { color: var(--accent-text); }
 .wallet__error { background: #ffe9ee; color: #7a1730; }
@@ -700,7 +696,7 @@ button.bars__row:active { transform: translateY(2px); box-shadow: 0 1px 0 #e3d9f
 
 /* ---------- 2. sticker cards ---------- */
 .play .lesson-card, .play .question, .play .skip, .play .rival__card, .play .panel, .play .settings,
-.play .missions--worlds .mission-node, .play .results__lines li, .play .results__fragment, .play .rival__vs > div {
+.play .missions--worlds .mission-node, .play .results__lines li, .play .rival__vs > div {
   background: var(--cream); border: 3px solid var(--ink-line); border-radius: 22px; box-shadow: 0 5px 0 var(--ink-line);
 }
 .play .lesson-card, .play .question { padding: 18px 16px; }
@@ -710,7 +706,6 @@ button.bars__row:active { transform: translateY(2px); box-shadow: 0 1px 0 #e3d9f
 .play .missions--worlds .mission-node.is-open { background: #fff; box-shadow: 0 5px 0 var(--brand-purple), 0 0 0 3px var(--brand-purple); }
 .play .missions--worlds .mission-node.is-done { background: #eafff5; }
 .play .missions--worlds .mission-node.is-locked { opacity: 0.7; }
-.play .results__fragment { background: #fff4d1; }
 
 /* answer tiles: white, ink outline, chunky bottom edge */
 .play .choice, .play .tile, .play .chip {
@@ -850,6 +845,13 @@ button.bars__row:active { transform: translateY(2px); box-shadow: 0 1px 0 #e3d9f
 /* Contact shadow right under the feet. */
 .stage__shadow { position: absolute; left: -14%; right: -18%; bottom: -2.2%; height: 5.5%; border-radius: 50%; background: radial-gradient(closest-side, rgba(28, 16, 48, 0.6), rgba(28, 16, 48, 0.22) 65%, transparent); z-index: -1; }
 
+/* The player (their own look, from layers), a step behind the mentor on the other side.
+   Same floor line, a little smaller and higher: they stand further back. */
+.stage__player { position: absolute; right: var(--p-right-phone); bottom: var(--p-floor-phone); height: var(--p-h-phone); aspect-ratio: 596 / 1440; z-index: 1; }
+.stage__player-fig { position: absolute; inset: 0; height: 100%; filter: drop-shadow(0 8px 10px rgba(22, 33, 62, 0.18)); }
+.stage__player-fig.is-flipped { transform: scaleX(-1); }
+.stage__shadow--player { left: 8%; right: 8%; bottom: 2.5%; height: 4%; }
+
 /* Phones: a dialogue box along the bottom, over his knees, like a visual novel. */
 .stage__bubble {
   position: absolute; z-index: 3; left: 10px; right: 10px; bottom: 12px;
@@ -868,6 +870,11 @@ button.bars__row:active { transform: translateY(2px); box-shadow: 0 1px 0 #e3d9f
 @media (min-width: 900px) {
   .stage { margin: 0; height: auto; min-height: 0; aspect-ratio: 3 / 2; border: 3px solid var(--ink-line); border-radius: 24px; box-shadow: 0 6px 0 var(--ink-line); }
   .stage__mentor { left: var(--x); height: var(--h); }
+  .stage__player { right: var(--p-right); bottom: var(--p-floor); height: var(--p-h); }
+  /* With the player on the right there's no room beside the mentor's head: the bubble runs
+     along the bottom like on phones, its tail pointing up at the mentor. */
+  .stage--with-player .stage__bubble { left: 14px; right: 14px; top: auto; bottom: 14px; width: auto; }
+  .stage--with-player .stage__bubble::before { left: calc(var(--x) + 10%); top: -16px; border: 9px solid transparent; border-bottom: 14px solid var(--ink-line); border-top: 0; }
   .stage__scene { filter: blur(1.6px) saturate(0.92); }
   .stage__title { left: auto; right: 14px; top: 14px; transform: rotate(1.5deg); }
   .stage__bubble { left: calc(var(--x) + 29%); right: auto; bottom: auto; top: 20%; width: min(420px, 44%); }
@@ -929,12 +936,12 @@ button.bars__row:active { transform: translateY(2px); box-shadow: 0 1px 0 #e3d9f
 .play--twilight .card__bullets b, .play--twilight .card__text b { color: var(--ink); }
 
 /* Island TV "from another dimension" for real historical images.
-   Frame art: art/source/tv_island_v1.png (1200x1327); screen hole x138 y489 w722 h596. */
+   Frame art: public/art/ui/tv_island_v2.webp (1200x1331); screen hole x141 y499 w707 h566. */
 .tv { margin: 0; display: grid; gap: 4px; justify-items: center; }
-.tv__set { position: relative; width: min(100%, 340px); aspect-ratio: 1200 / 1327; }
+.tv__set { position: relative; width: min(100%, 340px); aspect-ratio: 1200 / 1331; } /* Island TV v2 (designer 9e6acd4). PNG masters (v1 and v2) are archived in docs/characters/, outside public/. */
 .tv__frame { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
-.tv__screen { position: absolute; left: 11.5%; top: 36.85%; width: 60.17%; height: 44.91%; overflow: hidden; border-radius: 14%; background: #0b0816; z-index: 1; }
-.tv__screen img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; display: block; filter: saturate(1.15) contrast(1.05); animation: tv-in .6s ease-out; }
+.tv__screen { position: absolute; left: 11.75%; top: 37.49%; width: 58.92%; height: 42.52%; overflow: hidden; border-radius: 14%; background: #0b0816; z-index: 1; }
+.tv__screen img { width: 100%; height: 100%; box-sizing: border-box; padding: 5% 7%; object-fit: contain; object-position: 50% 50%; display: block; filter: saturate(1.15) contrast(1.05); animation: tv-in .6s ease-out; }
 .tv__lines { position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(to bottom, rgba(0,0,0,.28) 0 1px, transparent 1px 3px); mix-blend-mode: multiply; animation: tv-roll 7s linear infinite; }
 .tv__glow { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at center, rgba(160, 255, 220, .10), transparent 60%), radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.55) 100%); animation: tv-flicker 4s steps(2) infinite; }
 .tv__static { position: absolute; inset: 0; display: grid; place-content: center; gap: 6px; text-align: center; padding: 12px; color: #c8ffe9; font-weight: 800; letter-spacing: .12em; background: repeating-radial-gradient(circle at 30% 40%, #2a2340 0 1px, #15101f 1px 3px), linear-gradient(#1a1328, #0c0916); text-shadow: 0 0 8px rgba(120,255,210,.7); }
@@ -978,3 +985,27 @@ button.bars__row:active { transform: translateY(2px); box-shadow: 0 1px 0 #e3d9f
 .desk__today { display: grid; gap: 12px; margin-top: 8px; }
 .desk__result { margin: 0; }
 @media (prefers-reduced-motion: reduce) { .billboard__live { animation: none; } .billboard__row { transition: none; } }
+
+/* ---------- the island map (critique 2026-12-12, #1/#7): each world as its scene ---------- */
+.world-thumb { position: relative; display: block; width: 100%; aspect-ratio: 3 / 2; border-radius: 16px; overflow: hidden; background: #ece6f7; }
+.world-thumb > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.world-thumb > .world-thumb__broken { inset: auto; height: auto; object-fit: fill; }
+.world-thumb.is-locked { filter: grayscale(1) brightness(1.05) contrast(0.85); }
+.world-thumb.is-empty { aspect-ratio: 3 / 2; }
+.missions--worlds .mission-node { grid-template-columns: 1fr; gap: 10px; }
+.missions--worlds .mission-node .mission-node__go { justify-self: start; }
+@media (min-width: 560px) { .missions--worlds { grid-template-columns: repeat(2, 1fr); } }
+
+/* Data tables on phones (critique 2026-12-12, #4): rows become cards under 440px. */
+.datatable__cards { display: none; list-style: none; margin: 0; padding: 0; }
+@media (max-width: 440px) {
+  .datatable__table { display: none; }
+  .datatable__cards { display: grid; gap: 8px; }
+  .datatable__cards li { display: grid; gap: 6px; padding: 8px 0; border-top: 1px solid #efe8f8; }
+  .datatable__cards li:first-child { border-top: 0; padding-top: 2px; }
+  .datatable__name { position: relative; padding-bottom: 6px; font-size: 1rem; }
+  .datatable__name .datatable__bar { bottom: 0; }
+  .datatable__cards dl { display: grid; grid-template-columns: repeat(min(var(--n), 3), minmax(0, 1fr)); gap: 6px 10px; margin: 0; }
+  .datatable__cards dt { font-size: 0.66rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: #8a7aa3; }
+  .datatable__cards dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+}

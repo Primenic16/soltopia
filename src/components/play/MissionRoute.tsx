@@ -1,5 +1,7 @@
 "use client";
 // Plays any mission from content, then shows the rewards and the way on.
+import { TopiaLine } from "./TopiaLine";
+import { CoinGeckoSponsor } from "./CoinGecko";
 import { sollieScale } from "@/content/scale";
 import type { CSSProperties } from "react";
 import { missionCode } from "@/lib/campaign/code";
@@ -23,6 +25,8 @@ import { Highlight, Icon, NextArrow, StatTile } from "@/components/ui/kit";
 import { missionHref } from "./CampaignMap";
 import { DoorScene } from "./DoorScene";
 import { rivalFor } from "@/content/rivalFlirt";
+import { ACHIEVEMENTS } from "@/content/achievements";
+import { isEarned } from "@/lib/achievements";
 
 type Done = { score: Score; award: Award };
 
@@ -33,7 +37,7 @@ export function MissionRoute({ campaign, mission }: { campaign: CampaignIndex; m
   const world = campaign.worlds.find((w) => w.id === mission.world)!;
   const onDone = useCallback(
     (score: Score) => {
-      setDone({ score, award: progression.complete({ missionId: mission.id, stars: score.stars, conquered: score.conquered }) });
+      setDone({ score, award: progression.complete({ missionId: mission.id, stars: score.stars, conquered: score.conquered, mastery: mission.kind === "mastery", correct: score.correct, total: score.total }) });
       play(mission.kind === "mastery" ? "levelup" : "clear");
     },
     [mission.id, mission.kind],
@@ -85,7 +89,7 @@ export function MissionRoute({ campaign, mission }: { campaign: CampaignIndex; m
                 {mentorFor(world.id) && <MoodFace who={mentorFor(world.id)!} mood="proud" className={`results__mentor${mentorFor(world.id)!.facesRight?.includes("proud") ? " is-flipped" : ""}`} />}
               </div>
             </div>
-            <p className="territory__eyebrow">{missionCode(world.num, [...world.missions, world.mastery].find((x) => x?.id === mission.id) ?? { num: 0, kind: mission.kind })} · {mission.kind === "mastery" ? "Mastery challenge" : world.title}</p>
+            <p className="territory__eyebrow">{missionCode(world.num, [...world.missions, world.mastery].find((x) => x?.id === mission.id) ?? { num: 0, kind: mission.kind })} · {mission.kind === "mastery" ? "CoinGecko Challenge" : world.title}</p>
             <h1>{mission.title}</h1>
             <div className="results__stats">
               <StatTile icon={Icon.crown} tone="sun" label="Stars" value={<Stars n={done.score.stars} />} sub={`${done.score.correct} of ${done.score.total} first try`} />
@@ -100,14 +104,22 @@ export function MissionRoute({ campaign, mission }: { campaign: CampaignIndex; m
                 </li>
               ))}
             </ul>
-            {done.award.fragment && (
-              <div className="results__fragment">
-                <ArtSlot id={world.art.fragment ?? "atlas.fragment"} className="results__fragment-art" decorative />
+            <TopiaLine gain={done.award.topia} />
+            <CoinGeckoSponsor what={mission.kind === "mastery" ? "CoinGecko Challenge · live market data by" : "Live market data by"} />
+            {/* The Solana devnet achievement, right where it's earned (critique 2026-12-12, #2). */}
+            {ACHIEVEMENTS.filter((a) => a.onchain && !p.proofs[a.id] && isEarned(a, p, Object.fromEntries(campaign.worlds.map((w) => [w.id, w.mastery?.id ?? null])))).map((a) => (
+              <div key={a.id} className="results__chain">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img className="results__chain-badge" src="/art/flat/ui/devnet_badge.webp" alt="" aria-hidden width={256} height={256} />
                 <p>
-                  <b>Atlas fragment found.</b> One more piece of The Lost Atlas.
+                  <b>Achievement: {a.title}.</b> You can record it on Solana devnet, a free test network. No real money, and the game never sees your keys.
                 </p>
+                <Link className="ui-btn ui-btn--mint" href="/play/sollie#devnet">
+                  Record on Solana devnet
+                  <NextArrow />
+                </Link>
               </div>
-            )}
+            ))}
             {mission.kind === "mastery" && u.worlds[world.id] === "complete" && (
               <p className="results__note">
                 <b>{world.title} complete.</b> {next ? "The next world is open." : "That's the whole map so far."}

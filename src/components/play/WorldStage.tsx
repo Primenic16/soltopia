@@ -5,7 +5,9 @@ import { useState, type CSSProperties } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { asset } from "@/content/assets";
 import type { Mentor } from "@/content/mentors";
-import type { Stage } from "@/content/stages";
+import { playerSpot, type Stage } from "@/content/stages";
+import { FIGURE_FEET, type PlayerLook } from "@/content/playerLook";
+import { PlayerFigure } from "@/components/PlayerFigure";
 import { WORLD_FIXES } from "@/content/worldFixes";
 
 /** Owner to pick (2026-12-10): the world stage as a rounded card (true) or full-bleed on phones (false). */
@@ -19,7 +21,7 @@ export function fixedSpots(worldId: string, cleared: number, total: number, mast
   return total > 0 ? Math.min(n - 1, Math.floor((cleared / total) * (n - 1))) : 0;
 }
 
-export function WorldStage({ stage, mentor, eyebrow, title, worldId, fixed = 0 }: { stage: Stage; mentor: Mentor; eyebrow: string; title: string; worldId?: string; fixed?: number }) {
+export function WorldStage({ stage, mentor, eyebrow, title, worldId, fixed = 0, look }: { stage: Stage; mentor: Mentor; eyebrow: string; title: string; worldId?: string; fixed?: number; look?: PlayerLook }) {
   const [i, setI] = useState(0);
   const reduce = useReducedMotion();
   // The restored scene, with each spot the player hasn't fixed yet laid over it in its broken look.
@@ -36,14 +38,24 @@ export function WorldStage({ stage, mentor, eyebrow, title, worldId, fixed = 0 }
     "--h-phone": `${stage.heightPhone * 100}%`,
     "--floor": `${stage.floor * 100}%`,
     "--x": `${stage.x * 100}%`,
-    "--x-phone": `${stage.xPhone * 100}%`,
+    "--x-phone": `${(stage.xPhone + (look ? playerSpot(stage).mentorShiftPhone : 0)) * 100}%`,
+  } as CSSProperties;
+  // The player a step behind, facing the mentor. Their canvas has a little room under the feet.
+  const spot = playerSpot(stage);
+  const me = {
+    "--p-right": `${spot.right * 100}%`,
+    "--p-right-phone": `${spot.rightPhone * 100}%`,
+    "--p-h": `${stage.height * spot.scale * (1 + FIGURE_FEET) * 100}%`,
+    "--p-h-phone": `${stage.heightPhone * spot.scale * (1 + FIGURE_FEET) * 100}%`,
+    "--p-floor": `${(stage.floor + spot.lift - stage.height * spot.scale * FIGURE_FEET) * 100}%`,
+    "--p-floor-phone": `${(stage.floor + spot.lift - stage.heightPhone * spot.scale * FIGURE_FEET) * 100}%`,
   } as CSSProperties;
   const [fx, fy] = stage.focus.split(" ");
   const plate = { left: fx, top: fy, transform: `translate(-${fx}, -${fy})` } as CSSProperties;
   const mask = art.file ? { WebkitMaskImage: `url(${art.file})`, maskImage: `url(${art.file})` } : {};
 
   return (
-    <section className={`stage stage--light-${stage.light}${STAGE_AS_CARD ? " stage--card" : ""}`} style={vars} aria-label={`${title}, ${mentor.name}'s world`}>
+    <section className={`stage stage--light-${stage.light}${STAGE_AS_CARD ? " stage--card" : ""}${look ? " stage--with-player" : ""}`} style={vars} aria-label={`${title}, ${mentor.name}'s world`}>
       {/* The scene sits slightly out of focus behind the mentor, so they read first. */}
       <div className="stage__scene" aria-hidden>
         {scene && (
@@ -59,6 +71,13 @@ export function WorldStage({ stage, mentor, eyebrow, title, worldId, fixed = 0 }
         <p className="stage__eyebrow">{eyebrow}</p>
         <h1>{title}</h1>
       </div>
+
+      {look && (
+        <div className="stage__player" style={me}>
+          <span className="stage__shadow stage__shadow--player" aria-hidden />
+          <PlayerFigure look={look} className={`stage__player-fig${spot.flip ? " is-flipped" : ""}`} />
+        </div>
+      )}
 
       {art.file && (
         <motion.div

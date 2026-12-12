@@ -1,6 +1,8 @@
 "use client";
 // Daily Rival: today's real-data questions (same for everyone, built on the
 // server), played against a fictional rival's fixed score for the day.
+import { TopiaLine } from "./TopiaLine";
+import { CoinGeckoSponsor } from "./CoinGecko";
 import { useCallback, useEffect, useState } from "react";
 import type { QuestionStep } from "@/lib/lesson/types";
 import type { Score } from "@/lib/lesson/engine";
@@ -15,7 +17,6 @@ import { ArtSlot, TactileButton, Tape } from "@/components/ui";
 import { Hud, OptionList, PlayShell } from "./PlayShell";
 import { ArnoldSays, MissionPlayer } from "./MissionPlayer";
 import { PopIn } from "./Motion";
-import { ARNOLD } from "@/content/arnold";
 import { MyAvatar } from "@/components/Avatar";
 import { Highlight, Icon, NextArrow, StatTile } from "@/components/ui/kit";
 
@@ -171,6 +172,7 @@ export function RivalScreen({ campaign }: { campaign: CampaignIndex }) {
                     );
                   })}
                 </ol>
+                <TopiaLine gain={award.topia} />
                 {award.counted ? (
                   <ul className="results__lines">
                     {award.lines.map((l) => (
@@ -217,7 +219,23 @@ export function RivalScreen({ campaign }: { campaign: CampaignIndex }) {
               <div className="rival__hero">
                 <p className="territory__eyebrow">Daily Rival · {fmtDay(d.day)}</p>
                 <h1 className="territory__title">
-                  Beat today&apos;s <Highlight>score</Highlight>
+                  {!official ? (
+                    <>
+                      Beat today&apos;s <Highlight>score</Highlight>
+                    </>
+                  ) : official.outcome === "win" ? (
+                    <>
+                      You won <Highlight>{official.score}–{official.rivalScore}</Highlight>
+                    </>
+                  ) : official.outcome === "draw" ? (
+                    <>
+                      A draw, <Highlight>{official.score}–{official.rivalScore}</Highlight>
+                    </>
+                  ) : (
+                    <>
+                      {RIVAL.name} won <Highlight>{official.rivalScore}–{official.score}</Highlight>
+                    </>
+                  )}
                 </h1>
                 <div className="rival__duel">
                   <figure className="rival__side">
@@ -232,17 +250,19 @@ export function RivalScreen({ campaign }: { campaign: CampaignIndex }) {
                     </figcaption>
                   </figure>
                 </div>
-                <p className="rival__line">“{RIVAL.intro}”</p>
+                {official ? <p className="rival__line">Rematch tomorrow: new questions at 00:00 UTC.</p> : <p className="rival__line">“{RIVAL.intro}”</p>}
                 {hint && !p.profile.secretTipAt && (
                   <p className="rival__door">
                     <ArtSlot id="flat.door.closed" className="rival__door-art" decorative />
                     <span>“{hint.line}”</span>
                   </p>
                 )}
-                <p className="rival__target">
-                  Score to beat <b>{d.rivalScore}</b>
-                  <span>of {d.steps.length}</span>
-                </p>
+                {!official && (
+                  <p className="rival__target">
+                    Score to beat <b>{d.rivalScore}</b>
+                    <span>of {d.steps.length}</span>
+                  </p>
+                )}
               </div>
               {official ? (
                 <div className="rival__done">
@@ -263,7 +283,7 @@ export function RivalScreen({ campaign }: { campaign: CampaignIndex }) {
               <div className="rival__record">
                 <StatTile icon={Icon.crown} tone="mint" label="Won" value={tally.wins} />
                 <StatTile icon={Icon.target} tone="lilac" label="Lost" value={tally.losses} />
-                <StatTile icon={Icon.check} tone="sun" label="Drawn" value={tally.draws} />
+                <StatTile icon={<span style={{ color: "#e59a0b", display: "contents" }}>{Icon.check}</span>} tone="sun" label="Drawn" value={tally.draws} />
               </div>
               {p.profile.secretTipAt && (
                 <div className="secret-tip secret-tip--kept">
@@ -272,21 +292,25 @@ export function RivalScreen({ campaign }: { campaign: CampaignIndex }) {
                   <p>{rivalReward.body}</p>
                 </div>
               )}
-              <ArnoldSays line={ARNOLD.lines.rival} />
+              {/* Says what today's questions are really built from (critique 2026-12-12, #10). */}
+              <ArnoldSays line={rivalDataLine(d.steps)} />
               <ul className="rival__facts">
-                <li>{d.steps.length} questions from real CoinGecko data: daily candles from {fmtDay(d.window.from)} to {fmtDay(d.window.to)} (UTC).</li>
+                <li>{d.steps.length} questions from real CoinGecko data, {fmtDay(d.window.from)} to {fmtDay(d.window.to)} (UTC).</li>
                 <li>Everyone gets the same questions today. Your first finished run is your official score.</li>
               </ul>
-              <p className="card__source">
-                Data powered by{" "}
-                <a href="https://www.coingecko.com" target="_blank" rel="noreferrer">
-                  CoinGecko
-                </a>
-              </p>
+              <CoinGeckoSponsor what="Daily Rival, powered by" />
             </section>
           </>
         );
       }}
     </PlayShell>
   );
+}
+
+/** Arnold's note on today's set, from what the questions actually use. */
+function rivalDataLine(steps: { chart?: unknown; table?: unknown; visual?: unknown; kind: string }[]): string {
+  const charts = steps.some((s) => s.chart || s.kind === "chart-pick");
+  const numbers = steps.some((s) => s.table || s.visual || s.kind === "bar-pick");
+  const what = charts && numbers ? "real daily candles and market numbers" : charts ? "real daily candles" : "real market numbers: caps, supply and prices";
+  return `Today's questions use ${what}. Same data for everyone.`;
 }

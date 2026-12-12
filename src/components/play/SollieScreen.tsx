@@ -2,6 +2,7 @@
 // My Sollie: the companion profile. Sollie's greeting, roast intensity, the
 // player's preferences, stats and achievements. Layout is a functional
 // placeholder until the approved UI design lands.
+import Link from "next/link";
 import type { ReactNode } from "react";
 import type { CampaignIndex } from "@/lib/campaign/types";
 import { DAILY_GOAL_XP, effectiveRoast, liveStreak, rivalTally } from "@/lib/progression";
@@ -27,7 +28,7 @@ export function SollieScreen({ campaign }: { campaign: CampaignIndex }) {
   const totalMissions = campaign.worlds.reduce((n, w) => n + w.missions.length + (w.mastery ? 1 : 0), 0);
 
   return (
-    <PlayShell tone="twilight" tab="sollie">
+    <PlayShell tone="twilight" tab="me">
       {(p) => {
         const streak = liveStreak(p, today());
         const cleared = Object.keys(p.missions).length;
@@ -45,6 +46,8 @@ export function SollieScreen({ campaign }: { campaign: CampaignIndex }) {
                   {p.profile.goal && GOAL_LINES[p.profile.goal] && <p className="companion__goal">{GOAL_LINES[p.profile.goal]}</p>}
                 </div>
               </section>
+
+              <Link className="ui-btn ui-btn--mint cast__open" href="/play/cast">Meet the cast and make your look</Link>
 
               <section className="panel" aria-labelledby="roast-h">
                 <h2 id="roast-h">Roast intensity</h2>
@@ -73,7 +76,6 @@ export function SollieScreen({ campaign }: { campaign: CampaignIndex }) {
                   <Stat k="XP" v={p.xp} />
                   <Stat k="Day streak" v={streak} />
                   <Stat k="Missions cleared" v={`${cleared}/${totalMissions}`} />
-                  <Stat k="Atlas fragments" v={p.ledger.fragments.length} />
                   <Stat k="Rival record" v={`${tally.wins}W ${tally.losses}L ${tally.draws}D`} />
                   <Stat k="Daily goal" v={`${DAILY_GOAL_XP[p.profile.dailyGoal]} XP`} />
                 </dl>
@@ -97,7 +99,9 @@ export function SollieScreen({ campaign }: { campaign: CampaignIndex }) {
                     );
                   })}
                 </ul>
-                <WalletPanel p={p} mastery={mastery} />
+                <div id="devnet">
+                  <WalletPanel p={p} mastery={mastery} />
+                </div>
               </section>
 
               <section className="panel" aria-labelledby="prefs-h">

@@ -1,5 +1,6 @@
 "use client";
 // One world's mission path: any number of story missions, then the mastery challenge.
+import { lookOf } from "@/content/playerLook";
 import Link from "next/link";
 import type { CampaignIndex } from "@/lib/campaign/types";
 import { computeUnlocks } from "@/lib/campaign/unlocks";
@@ -50,6 +51,7 @@ export function WorldScreen({ campaign, worldId }: { campaign: CampaignIndex; wo
                     eyebrow={`World ${w.num}`}
                     title={w.title}
                     worldId={w.id}
+                    look={lookOf(p.profile)}
                     fixed={fixedSpots(w.id, w.missions.filter((m) => p.missions[m.id]).length, w.missions.length, !!(w.mastery && p.missions[w.mastery.id]))}
                   />
                   <p className="territory__blurb">{w.blurb}</p>
@@ -87,6 +89,7 @@ export function WorldScreen({ campaign, worldId }: { campaign: CampaignIndex; wo
               </div>
               <div className="territory__path">
               <MissionPath worldId={w.id} worldNum={w.num} stops={w.mastery ? [...w.missions, w.mastery] : w.missions} locks={u.missions} p={p} mentor={mentorFor(w.id)} />
+              <Link className="cast-link toc-link" href={`/play/learn#${w.id}`}>Every lesson in this world →</Link>
               </div>
             </section>
           </>

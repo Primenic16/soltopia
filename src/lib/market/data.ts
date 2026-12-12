@@ -2,19 +2,27 @@ import "server-only";
 // Cached CoinGecko reads. All players share one upstream call per cache window,
 // which keeps us far under the rate limit (keyless: about 5 calls a minute).
 import { cacheLife } from "next/cache";
-import { getCategories, getCategoryMarkets, getCoinPlatforms, getSolanaTokenPools, getSolanaTrendingPools, getExchanges, getGlobal, getMarkets, getOhlcRows, getCoinProfile, getTopMarkets, getTrendingCoins, searchCoins, type OhlcDays, type TopRow } from "@/lib/coingecko/client";
+import { getCategories, getCategoryMarkets, getCoinPlatforms, getSolanaTokenPools, getSolanaTrendingPools, getExchanges, getGlobal, getMarketChart, getMarkets, getOhlcRows, getCoinProfile, getTopMarkets, getTrendingCoins, searchCoins, type OhlcDays, type TopRow } from "@/lib/coingecko/client";
 import { toCandles } from "./candles";
 import { buildDailyRival, seeded, type RivalSeries } from "./rival";
 import { isCopy, isStable, type PoolCoin, type RivalMarket } from "./rivalPool";
 import { buildDesk, DESK_COINS } from "./desk";
 import { bandOf, buildCoinDesk, pickCoin, shiftOf } from "./coinDesk";
-import { buildBillboard, BILLBOARD_COINS } from "./billboard";
+import { buildBillboard, buildPulse, buildStalls, BILLBOARD_COINS } from "./billboard";
+import { FEATURED_COINS, preferFeatured } from "./featured";
 
 export async function cachedOhlc(id: string, days: OhlcDays) {
   "use cache";
   cacheLife({ stale: 300, revalidate: 900, expire: 3600 });
   const candles = toCandles(await getOhlcRows(id, days));
   return { candles, fetchedAt: new Date().toISOString() };
+}
+
+export async function cachedPrices5m(id: string) {
+  "use cache";
+  cacheLife({ stale: 120, revalidate: 300, expire: 1800 });
+  const { prices } = await getMarketChart(id, 1);
+  return { prices, fetchedAt: new Date().toISOString() };
 }
 
 export async function cachedMarkets(ids: string[]) {
@@ -117,7 +125,8 @@ export async function cachedRival(day: string, level = 6) {
   "use cache";
   cacheLife({ stale: 3600, revalidate: 6 * 3600, expire: 2 * 86400 });
   const market = await cachedRivalMarket(day);
-  const pool = market.coins.filter((c) => !isStable(c) && !isCopy(c)).slice(0, 30);
+  // Chart coins come from the owner's featured set when they're in today's top 30 (2026-12-12).
+  const pool = preferFeatured(market.coins.filter((c) => !isStable(c) && !isCopy(c)).slice(0, 30));
   const rnd = seeded(`rival-featured-${day}`);
   const featured = [...pool].sort((a, b) => a.id.localeCompare(b.id)).map((c) => ({ c, k: rnd() })).sort((a, b) => a.k - b.k).slice(0, 3).map((x) => x.c);
   const series: RivalSeries[] = [];
@@ -136,8 +145,17 @@ export const RIVAL_COINS = [
 
 /** Arnold's billboard: live prices, refreshed every couple of minutes for everyone. */
 export async function cachedBillboard() {
-  const { rows, fetchedAt } = await cachedMarkets([...BILLBOARD_COINS]);
-  return buildBillboard(rows, fetchedAt);
+  // One cached /coins/markets call for Arnold's board and the featured coins (strip + stalls);
+  // /global is a nice-to-have: the prices still show if it fails.
+  const ids = [...new Set<string>([...BILLBOARD_COINS, ...FEATURED_COINS])];
+  const [{ rows, fetchedAt }, global] = await Promise.all([cachedMarkets(ids), cachedGlobal().catch(() => null)]);
+  return {
+    ...buildBillboard(rows, fetchedAt),
+    market: buildPulse(global?.global ?? null),
+    marketAt: global?.fetchedAt ?? null,
+    stalls: buildStalls(rows, FEATURED_COINS),
+    stallsAt: fetchedAt,
+  };
 }
 
 /**

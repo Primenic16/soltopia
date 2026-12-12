@@ -50,7 +50,7 @@ export const ASSETS: Record<string, AssetSlot> = Object.fromEntries(
     slot("ali.idea", "Ali with an idea", 384 / 233, "/art/v2/ali/idea.webp"),
     slot("ali.worried", "Ali worried", 384 / 230, "/art/v2/ali/worried.webp"),
     slot("ali.welcome", "Ali welcoming you", 384 / 283, "/art/v2/ali/welcome.webp"),
-    // 2026-12-09: art direction: human cast in Nathalie's style; the animal mentors are archived in public/art/archive/v2/animal_cast_2026-12-09.
+    // 2026-12-09: art direction: human cast in Nathalie's style; the animal mentors are archived in art/archive/v2/animal_cast_2026-12-09 (moved out of public/ 2026-12-12, so it no longer ships).
     slot("ravi.idle", "Ravi, on-chain explorer, Solana and On-chain mentor (Nathalie style, 2026-12-09; replaces Flint)", 234 / 720, "/art/v2/ravi/full.webp"),
     slot("ravi.face", "Ravi, face", 1, "/art/v2/ravi/face.webp"),
     slot("ravi.happy", "Ravi cheering", 384 / 291, "/art/v2/ravi/happy.webp"),
@@ -128,6 +128,9 @@ export const ASSETS: Record<string, AssetSlot> = Object.fromEntries(
     slot("flat.world.solana-onchain", "World scene: Ravi's neon street (flat 2D)", 3 / 2, "/art/flat/worlds/solana-onchain.webp"),
     slot("flat.nathalie.face", "Nathalie, face (flat 2D)", 1, "/art/flat/rivals/nathalie/avatar.webp"),
     slot("flat.dario.face", "Dario, face (flat 2D)", 1, "/art/flat/rivals/dario/avatar.webp"),
+    // Full-body base poses (art/characters_2d: nathalie.png; Dario cut from raw/dario.png, 2026-12-11) for the cast page.
+    slot("flat.nathalie.full", "Nathalie (flat 2D): full body, taunting", 877 / 1440, "/art/flat/rivals/nathalie/full.webp"),
+    slot("flat.dario.full", "Dario (flat 2D): full body, swagger walk", 858 / 1440, "/art/flat/rivals/dario/full.webp"),
     // Rivals Nathalie and Dario + the end-game door, flat 2D (art/characters_2d, art/props_2d)
     slot("flat.dario.cheer", "Dario (flat 2D, locked 2026-12-10): cheer", 502 / 720, "/art/flat/rivals/dario/cheer.webp"),
     slot("flat.dario.flirt_bow", "Dario (flat 2D, locked 2026-12-10): flirt bow", 728 / 720, "/art/flat/rivals/dario/flirt_bow.webp"),
@@ -204,8 +207,6 @@ export const ASSETS: Record<string, AssetSlot> = Object.fromEntries(
     ...Array.from({ length: 10 }, (_, i) => slot(`market-fundamentals.node.${i + 1}`, `Market Fundamentals mission ${i + 1} marker`, 1)),
     slot("market-fundamentals.mastery.node", "Market Fundamentals mastery marker", 1),
     ...Array.from({ length: 6 }, (_, i) => slot(`world.${i + 1}.icon`, `World ${i + 1} icon on the map`, 1)),
-    slot("atlas.fragment", "Lost Atlas fragment icon", 1),
-    slot("atlas.fragment.locked", "Lost Atlas fragment, not found yet", 1),
 
     // Lesson card illustrations
     ...[1, 2, 3].flatMap((m) => [1, 2, 3, 4].map((c) => slot(`mf.m${m}.card${c}`, `Mission ${m}, learn card ${c} illustration`, 16 / 9))),
@@ -215,6 +216,12 @@ export const ASSETS: Record<string, AssetSlot> = Object.fromEntries(
     slot("icon.xp", "XP icon", 1),
     slot("icon.streak", "Streak icon", 1),
     slot("icon.star", "Star", 1),
+    // Art batch 1 (character designer, 2e2e55f): achievement badges and flat UI icons
+    slot("achv.first-mission", "First steps badge", 1, "/art/flat/achv/first-mission.webp"),
+    slot("achv.first-real-read", "Reads the real market badge", 1, "/art/flat/achv/first-real-read.webp"),
+    slot("achv.market-fundamentals-master", "Market Fundamentals Master badge", 1, "/art/flat/achv/market-fundamentals-master.webp"),
+    slot("achv.rival-first-win", "Rival beaten badge", 1, "/art/flat/achv/rival-first-win.webp"),
+    slot("achv.rival-regular", "Daily regular badge", 1, "/art/flat/achv/rival-regular.webp"),
   ].map((s) => [s.id, s]),
 );
 

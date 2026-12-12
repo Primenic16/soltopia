@@ -4,6 +4,7 @@
 // asset-backed tokens are skipped. The story only uses CoinGecko's own
 // description and data: nothing is invented, and with no description we use
 // data only. Pure functions; the fetching lives in data.ts.
+import { preferFeatured } from "./featured.ts";
 import type { ChoiceStep, DataSource, FillStep, QuestionStep } from "../lesson/types.ts";
 import { fmtPct, fmtPrice } from "./candles.ts";
 import { seeded } from "./rival.ts";
@@ -75,7 +76,10 @@ export function eligible(rows: DeskCoinRow[], band: CapBand): DeskCoinRow[] {
  * same coin twice in a row for the band; the day decides where it starts.
  */
 export function pickCoin(shift: Shift, rows: DeskCoinRow[]): DeskCoinRow | null {
-  const pool = eligible(rows, bandOf(shift));
+  // High-cap shifts walk the owner's featured coins (BTC, SOL, ETH, BNB, HYPE; 2026-12-12). Mid and
+  // low-cap shifts exist to show smaller coins, so they keep the whole band.
+  const band = eligible(rows, bandOf(shift));
+  const pool = bandOf(shift) === "high" ? preferFeatured(band) : band;
   if (!pool.length) return null;
   const dayNum = Math.floor(Date.parse(`${shift.day}T00:00:00Z`) / 86_400_000);
   const step = 7; // co-prime with most band sizes, so consecutive days jump around the band

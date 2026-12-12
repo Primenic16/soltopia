@@ -4,8 +4,7 @@
   "title": "Wallets and Safety",
   "blurb": "Wallets, keys, seed phrases, fees, exchanges, and how to spot a scam.",
   "art": {
-    "diorama": "ws.diorama",
-    "fragment": "atlas.fragment"
+    "diorama": "ws.diorama"
   },
   "missions": [
     "ws-01-wallet",

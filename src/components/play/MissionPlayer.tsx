@@ -1,4 +1,8 @@
 "use client";
+import { ProChart } from "@/components/chart/ProChart";
+import { charactersIn } from "@/content/cast";
+import { CoinGeckoCredit, SeeOnCoinGecko, coinPage } from "./CoinGecko";
+import { LiveSource } from "./LiveSource";
 import { BEACH_KEYS, BeachStage, MeetStage } from "./MeetStage";
 import { sollieScale } from "@/content/scale";
 import type { CSSProperties } from "react";
@@ -7,14 +11,17 @@ import { Fragment, useCallback, useEffect, useMemo, useRef, useState, type React
 import Link from "next/link";
 import { isQuestion, type CardTv, type DataTable, type Mission, type Phase, type QuestionStep, type Step } from "@/lib/lesson/types";
 import * as engine from "@/lib/lesson/engine";
+import { arrangeSteps, attemptSeed } from "@/lib/lesson/arrange";
 import type { RoastLevel } from "@/lib/progression";
 import { sollieLine } from "@/content/sollie";
+import { useProgression } from "@/lib/progressionStore";
+import { RIVALS, rivalFor } from "@/content/rivalFlirt";
 import { ARNOLD } from "@/content/arnold";
 import { CandleChart } from "@/components/chart/CandleChart";
 import { Bars, VisualView } from "@/components/chart/Visuals";
 import { FillView, MatchView, OrderView } from "@/components/play/Exercises";
 import { ArtSlot, ProgressBar, SoundToggle, TactileButton, Tape } from "@/components/ui";
-import { play } from "@/lib/sound";
+import { kaching, play } from "@/lib/sound";
 import { ReactBubble, type Reactor } from "./Motion";
 import { HighlightLast, NextArrow } from "@/components/ui/kit";
 import { CardArt } from "@/components/cardart/CardArt";
@@ -45,7 +52,9 @@ export function MissionPlayer({
   /** Who reacts to each answer (the mentor by default; Nathalie in the Daily Rival). */
   reactor?: Reactor;
 }) {
-  const [state, setState] = useState(() => engine.start(mission.steps, { retry }));
+  // Answer order is shuffled once per attempt (critique #3), so "always tap A" stops working.
+  const [seed] = useState(() => attemptSeed(mission.id));
+  const [state, setState] = useState(() => engine.start(arrangeSteps(mission.steps, seed), { retry }));
   const [live, setLive] = useState<LiveState>({ status: "idle" });
   const step = engine.current(state);
 
@@ -57,18 +66,21 @@ export function MissionPlayer({
       const res = await fetch(`/api/challenge?id=${s.challenge}${s.focus ? `&focus=${encodeURIComponent(s.focus)}` : ""}`, { cache: "no-store" });
       const body = await res.json();
       if (!res.ok) throw new Error(body?.error ?? "Live data unavailable");
-      setState((prev) => engine.expandLive(prev, body.steps as QuestionStep[]));
+      setState((prev) => engine.expandLive(prev, arrangeSteps(body.steps as QuestionStep[], `${seed}:live`) as QuestionStep[]));
       setLive({ status: "idle" });
       play("data");
     } catch (e) {
       setLive({ status: "error", message: e instanceof Error ? e.message : "Live data unavailable" });
     }
-  }, [state]);
+  }, [state, seed]);
 
   // Answer sound, once per answer.
   const fb = state.feedback;
   useEffect(() => {
-    if (fb) play(fb.correct ? "correct" : "wrong");
+    if (fb) {
+      if (fb.correct) kaching();
+      else play("wrong");
+    }
   }, [fb]);
 
   const reported = useRef(false);
@@ -105,7 +117,7 @@ export function MissionPlayer({
       </main>
 
       {state.feedback && step.kind !== "card" && step.kind !== "live" && (
-        <Feedback step={step} correct={state.feedback.correct} explain={state.feedback.explain} roast={roast} onNext={advance} />
+        <Feedback step={step} correct={state.feedback.correct} explain={state.feedback.explain} roast={roast} world={mission.world} onNext={advance} />
       )}
       {step.kind === "card" && (
         <footer className="mission__foot">
@@ -139,7 +151,7 @@ export function TvScreen({ tv }: { tv: CardTv }) {
           <div className="tv__glow" aria-hidden />
         </div>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className="tv__frame" src="/art/ui/tv_island.png" alt="" aria-hidden />
+        <img className="tv__frame" src="/art/ui/tv_island_v2.webp" alt="" aria-hidden />
       </div>
       <figcaption className="tv__caption">
         {tv.caption && <span>{tv.caption} </span>}
@@ -151,16 +163,56 @@ export function TvScreen({ tv }: { tv: CardTv }) {
   );
 }
 
+/** **words** in bold. */
+const boldInline = (t: string): ReactNode[] =>
+  t.split(/(\*\*[^*]+\*\*)/g).map((part, i) => (part.startsWith("**") && part.endsWith("**") && part.length > 4 ? <b key={i}>{part.slice(2, -2)}</b> : <Fragment key={i}>{part}</Fragment>));
+
+/** Bold terms, and anything in quotes in italics: whenever anyone speaks, it reads as speech. */
+const speechInline = (t: string): ReactNode[] =>
+  t.split(/("[^"\n]+"|“[^”\n]+”|(?<=^|[\s(])'[^\n]+?[.!?,…]'(?=\s|$)|‘[^’\n]+’)/g).map((part, i) => (/^["“'‘]/.test(part) && part.length > 2 ? <em key={i} className="say-inline">{boldInline(part)}</em> : <Fragment key={i}>{boldInline(part)}</Fragment>));
+
+// "Sollie: \"...\"", "Sollie leans in: \"...\"", "Your friend says: \"...\"", "Lea's friend says: ..."
+const SPEECH = /(?<=^|\n|[.!?…]["”]?\s)((?:Your friend|[A-Z][a-z]+(?:['’]s)?)(?: [a-z][^:."“\n]{0,40})?):\s*("[^"\n]+"|“[^”\n]+”|'[^\n]+?[.!?,…]'(?=\s|$)|‘[^’\n]+’)/g;
+const NOT_SPEAKERS = new Set(["Not", "Why", "Tip", "Note", "Answer", "Example", "Rule", "Remember"]);
+
+/** Splits a paragraph into plain parts and speech parts (who + the quoted line). */
+export function splitSpeech(text: string): { who?: string; text: string }[] {
+  const out: { who?: string; text: string }[] = [];
+  let at = 0;
+  for (const m of text.matchAll(SPEECH)) {
+    if (NOT_SPEAKERS.has(m[1].split(" ")[0])) continue;
+    const before = text.slice(at, m.index).trim();
+    if (before) out.push({ text: before });
+    out.push({ who: m[1], text: m[2] });
+    at = m.index! + m[0].length;
+  }
+  const rest = text.slice(at).trim();
+  if (rest || !out.length) out.push({ text: rest || text });
+  return out;
+}
+
 /** Card text: lines starting "- " become bullets ("- Term: rest" bolds the term); **words** are bold. */
 export function RichText({ text, className, inlineOnly }: { text: string; className?: string; inlineOnly?: boolean }) {
-  const inline = (t: string): ReactNode[] => t.split(/(\*\*[^*]+\*\*)/g).map((part, i) => (part.startsWith("**") && part.endsWith("**") && part.length > 4 ? <b key={i}>{part.slice(2, -2)}</b> : <Fragment key={i}>{part}</Fragment>));
+  const inline = speechInline;
   // Inside a sentence (e.g. after "Why it matters:"), plain text stays inline so no <p> nests in a <p>.
   if (inlineOnly && !text.split("\n").some((l) => l.startsWith("- "))) return <>{inline(text)}</>;
   const blocks: ReactNode[] = [];
   let bullets: string[] = [];
   let para: string[] = [];
   const flushPara = () => {
-    if (para.length) blocks.push(<p key={blocks.length} className={className}>{inline(para.join("\n"))}</p>);
+    // Speech ("Sollie: \"...\"") gets its own spaced line in italics (owner, 2026-12-11).
+    if (para.length)
+      for (const part of splitSpeech(para.join("\n")))
+        blocks.push(
+          part.who !== undefined ? (
+            <p key={blocks.length} className="card__say">
+              <span className="card__say-who">{part.who}</span>
+              <em>{boldInline(part.text)}</em>
+            </p>
+          ) : (
+            <p key={blocks.length} className={className}>{inline(part.text)}</p>
+          ),
+        );
     para = [];
   };
   const flushBullets = () => {
@@ -210,6 +262,22 @@ function CardView({ step, mentor, world, pick, onPick }: { step: Extract<Step, {
         <HighlightLast text={step.title} />
       </h1>
       <RichText text={step.body} className="card__text" />
+      {!step.art?.endsWith(".meet") && charactersIn(`${step.title} ${step.body}`, step.ask || mentor ? mentor?.name : undefined).length > 0 && (
+        // Mentors and islanders named on the card pop in, so the story has faces (owner, 2026-12-11).
+        <div className="card__islanders" aria-hidden>
+          {charactersIn(`${step.title} ${step.body}`, step.ask || mentor ? mentor?.name : undefined).map((ch) => (
+            <figure key={ch.key} className={`card__islander card__islander--${ch.kind}`}>
+              <span className="card__islander-face">
+                <ArtSlot id={ch.art} decorative />
+              </span>
+              <figcaption>
+                <b>{ch.name}</b>
+                <span>{ch.about}</span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      )}
       {step.why && (
         <p className="card__why">
           <b>Why it matters:</b> <RichText text={step.why} inlineOnly />
@@ -277,7 +345,7 @@ function LiveIntro({ step, live, onLoad }: { step: Extract<Step, { kind: "live" 
           {live.status === "loading" ? "Fetching live data…" : "Load the real market"}
         </TactileButton>
       )}
-      <p className="card__source">Data powered by <a href="https://www.coingecko.com" target="_blank" rel="noreferrer">CoinGecko</a></p>
+      <CoinGeckoCredit live lead="Live market data from" />
     </article>
   );
 }
@@ -301,13 +369,26 @@ function QuestionView({ step, state, onAnswer, reactor }: { step: QuestionStep; 
     <article className={`question question--${step.kind}`}>
       {who && <ReactBubble who={who} mood={answered ? (answered.correct ? "cheer" : "wrong") : "think"} />}
       <h1 className="question__prompt">{step.prompt}</h1>
-      {(step.kind === "choice" || step.kind === "chart-pick") && step.chart && !step.chart.illustration && step.data && (
-        <p className="chart__coin">
-          {step.chart.nameHidden && !answered ? "Real coin, name hidden" : step.data.coinName}
-          {step.data.candleSize ? ` · ${step.data.candleSize} candles` : ""} · data from CoinGecko
-        </p>
+      {/* Live questions (Desk, Rival, challenges): tap for "Live from CoinGecko · <dataset> · updated N min ago". */}
+      {step.data && (
+        <LiveSource variant="chip" endpoint={step.data.endpoint} fetchedAt={step.data.fetchedAt} className="question__live">
+          Live CoinGecko data
+        </LiveSource>
       )}
-      {(step.kind === "choice" || step.kind === "chart-pick") && step.chart && (
+      {(step.kind === "choice" || step.kind === "chart-pick") && step.chart && !step.chart.illustration && step.data ? (
+        // CoinGecko questions get the pro chart: timeframes, indicators, crosshair (owner, 2026-12-11).
+        <ProChart
+          candles={step.chart.candles}
+          candleSize={step.data.candleSize}
+          coin={step.data.coin}
+          coinName={step.data.coinName}
+          hidden={!!step.chart.nameHidden && !answered}
+          highlight={step.chart.highlight}
+          onPick={step.kind === "chart-pick" && !answered ? onAnswer : undefined}
+          picked={step.kind === "chart-pick" && answered ? Number(answered.given) : undefined}
+          correct={step.kind === "chart-pick" && answered ? step.answer : undefined}
+        />
+      ) : (step.kind === "choice" || step.kind === "chart-pick") && step.chart ? (
         <CandleChart
           candles={step.chart.candles}
           highlight={step.chart.highlight}
@@ -316,7 +397,7 @@ function QuestionView({ step, state, onAnswer, reactor }: { step: QuestionStep; 
           picked={step.kind === "chart-pick" && answered ? Number(answered.given) : undefined}
           correct={step.kind === "chart-pick" && answered ? step.answer : undefined}
         />
-      )}
+      ) : null}
       {step.kind !== "chart-pick" && step.visual && <VisualView visual={step.visual} />}
       {step.kind !== "chart-pick" && step.table && <DataTableView table={step.table} />}
       {step.kind === "chart-pick" && !answered && <p className="question__hint">Tap a candle on the chart.</p>}
@@ -358,7 +439,7 @@ function DataTableView({ table }: { table: DataTable }) {
   const cols = table.columns.length;
   return (
     <figure className="datatable">
-      <table>
+      <table className="datatable__table">
         <thead>
           <tr>
             {table.columns.map((c, i) => (
@@ -384,13 +465,37 @@ function DataTableView({ table }: { table: DataTable }) {
           ))}
         </tbody>
       </table>
+      {/* Phones: each row becomes a small card, so no column (like market cap) is cut off (critique #4). */}
+      <ul className="datatable__cards">
+        {table.rows.map((r, i) => (
+          <li key={i}>
+            <b className="datatable__name">
+              {r.cells[0]}
+              {r.bar !== undefined && <span className="datatable__bar" aria-hidden style={{ width: `${Math.max(2, Math.min(1, r.bar) * 100)}%` }} />}
+            </b>
+            <dl style={{ "--n": Math.max(1, r.cells.length - 1) } as CSSProperties}>
+              {r.cells.slice(1).map((c, j) => (
+                <div key={j}>
+                  <dt>{table.columns[j + 1]}</dt>
+                  <dd>{shortNumber(String(c))}</dd>
+                </div>
+              ))}
+            </dl>
+          </li>
+        ))}
+      </ul>
       {table.note && <figcaption className="datatable__note">{table.note}</figcaption>}
     </figure>
   );
 }
 
-function Feedback({ step, correct, explain, roast, onNext }: { step: QuestionStep; correct: boolean; explain: string; roast: RoastLevel; onNext: () => void }) {
-  const line = useMemo(() => sollieLine(roast, correct, step.id), [roast, correct, step.id]);
+/** "$7.5 billion" → "$7.5B", "447.0 million" → "447.0M" (only the words; the numbers stay as given). */
+export const shortNumber = (s: string) => s.replace(/\s?(thousand|million|billion|trillion)\b/gi, (_, w: string) => ({ thousand: "K", million: "M", billion: "B", trillion: "T" })[w.toLowerCase() as "thousand"]);
+
+function Feedback({ step, correct, explain, roast, world, onNext }: { step: QuestionStep; correct: boolean; explain: string; roast: RoastLevel; world: string; onNext: () => void }) {
+  const prof = useProgression().profile;
+  const rival = rivalFor(prof.gender, prof.rival);
+  const line = useMemo(() => sollieLine(roast, correct, step.id, { world, rival: RIVALS[rival].name }), [roast, correct, step.id, world, rival]);
   const when = step.data ? new Date(step.data.fetchedAt).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" }) : null;
   return (
     <section className={`feedback ${correct ? "is-right" : "is-wrong"}`} role="status" aria-live="polite">
@@ -411,6 +516,7 @@ function Feedback({ step, correct, explain, roast, onNext }: { step: QuestionSte
           </p>
         </div>
       )}
+      {step.data && <SeeOnCoinGecko coin={step.data.coin} coinName={step.data.coinName} />}
       <TactileButton big tone={correct ? "mint" : "danger"} onClick={onNext} autoFocus>
         Continue
         <NextArrow />

@@ -58,7 +58,7 @@ test("home data: progress, next mission and world states from the save only", ()
   assert.equal(h.cleared, 5);
   assert.equal(h.next?.mission.id, "b-2");
   assert.equal(h.next?.world.id, "b");
-  assert.deepEqual(h.worlds.map((w) => [w.state, w.done, w.total, w.masteryDone]), [["complete", 3, 3, true], ["open", 1, 2, false], ["coming-soon", 0, 4, false]]);
+  assert.deepEqual(h.worlds.map((w) => [w.state, w.done, w.total, w.masteryDone]), [["complete", 4, 4, true], ["open", 1, 3, false], ["coming-soon", 0, 5, false]]); // counts include the CoinGecko Challenge
 
   const all = homeData(campaign, done(undefined, ["a-1", "a-2", "a-3", "a-m", "b-1", "b-2", "b-m"]));
   assert.equal(all.next, null);

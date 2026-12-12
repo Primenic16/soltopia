@@ -6,6 +6,7 @@
 // "make the roads do S", "multiple variations of S"): each bend has its own length and width, and
 // the pattern is seeded by the world, so no two worlds and no two stretches look the same. Stops sit
 // on the road. The mentor and the world's painted props stand beside it, away from badges and labels.
+
 import Link from "next/link";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { motion, useReducedMotion } from "motion/react";
@@ -214,7 +215,7 @@ export function MissionPath({
             const mastery = m.kind === "mastery";
             const isCurrent = i === openIndex;
             const state = rec ? "is-done" : lock === "locked" ? "is-locked" : "is-open";
-            const name = `${mastery ? `${missionCode(worldNum, m)}, mastery challenge` : `Mission ${missionCode(worldNum, m)}`}: ${m.title}${isCurrent ? ", start here" : lock === "locked" ? ", locked" : rec ? `, ${rec.stars} of 3 stars` : ""}`;
+            const name = `${mastery ? `${missionCode(worldNum, m)}, CoinGecko Challenge` : `Mission ${missionCode(worldNum, m)}`}: ${m.title}${isCurrent ? ", start here" : lock === "locked" ? ", locked" : rec ? `, ${rec.stars} of 3 stars` : ""}`;
             const badge = <Hex>{mastery ? Icon.crown : rec ? Icon.check : lock === "locked" ? Icon.lock : <b className="trail__code">{missionCode(worldNum, m)}</b>}</Hex>;
             return (
               <li key={m.id} className={`trail__stop ${state}${mastery ? " is-mastery" : ""}${isCurrent ? " is-current" : ""}`} style={{ left: x(i), top: y(i) }}>
@@ -256,7 +257,7 @@ export function MissionPath({
         <aside className="trail__card" aria-label="Next mission">
           <Hex>{next.kind === "mastery" ? Icon.crown : <b className="trail__code">{missionCode(worldNum, next)}</b>}</Hex>
           <div className="trail__cardtext">
-            <p className="trail__cardeyebrow">{next.kind === "mastery" ? `${missionCode(worldNum, next)} · Mastery challenge` : `Mission ${missionCode(worldNum, next)}`}</p>
+            <p className="trail__cardeyebrow">{next.kind === "mastery" ? `${missionCode(worldNum, next)} · CoinGecko Challenge` : `Mission ${missionCode(worldNum, next)}`}</p>
             <h2 className="trail__cardtitle">
               <HighlightLast text={next.title} />
             </h2>

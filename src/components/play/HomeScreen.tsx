@@ -1,6 +1,8 @@
 "use client";
 // Home: where you stand at a glance, built only from the UI kit and the real save.
 // Layout follows the owner's learning-dashboard reference, drawn in our sticker style.
+import { readTopia, unopened } from "@/lib/topia";
+import Link from "next/link";
 import { missionCode } from "@/lib/campaign/code";
 import type { CampaignIndex } from "@/lib/campaign/types";
 import { DAILY_GOAL_XP, liveStreak, missionWeek, rivalTally, xpToday, type ProgressionState } from "@/lib/progression";
@@ -12,7 +14,10 @@ import { ActivityCard, Bar, BarChart, Card, Chip, FaceStack, GoButton, HeroCard,
 import { missionHref } from "./CampaignMap";
 import { PlayShell } from "./PlayShell";
 import { ArnoldBillboard } from "./ArnoldScreens";
+import { MarketStrip } from "./MarketStrip";
+import { MarketStalls } from "./MarketStalls";
 import { rivalFor, RIVALS } from "@/content/rivalFlirt";
+import { demoOn } from "@/lib/campaign/unlocks";
 
 const DAY_LETTERS = ["M", "T", "W", "T", "F", "S", "S"];
 const fmtDay = (day: string) => new Date(`${day}T12:00:00`).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" });
@@ -38,6 +43,9 @@ function Home({ p, campaign }: { p: ProgressionState; campaign: CampaignIndex })
 
   return (
     <div className="home">
+      {/* Live CoinGecko market first, above everything (owner 2026-12-12). A data credit, not a sponsorship. */}
+      <MarketStrip />
+
       <header className="home__hello">
         <span className="home__sollie">
           <img src={asset("sollie.face").file} alt="Sollie" />
@@ -51,6 +59,8 @@ function Home({ p, campaign }: { p: ProgressionState; campaign: CampaignIndex })
         </Chip>
       </header>
 
+      {demoOn() && <JudgeTour />}
+
       <div className="home__hero">
         <Continue h={h} />
       </div>
@@ -63,6 +73,9 @@ function Home({ p, campaign }: { p: ProgressionState; campaign: CampaignIndex })
 
       {/* Arnold's live board (owner picked "Billboard + Arnold's Desk", 2026-12-11). Real CoinGecko data or "No signal". */}
       <ArnoldBillboard />
+
+      {/* Market stalls: the top coins by market cap, live from CoinGecko (owner 2026-12-12). */}
+      <MarketStalls />
 
       <Card className="home__island" label="Island progress">
         <div className="sx-card__head">
@@ -90,6 +103,7 @@ function Home({ p, campaign }: { p: ProgressionState; campaign: CampaignIndex })
 
       <section className="sx-section home__worlds" aria-label="My worlds">
         <div className="sx-section__head">
+          <span className="home__worlds-title">
           <h2>My worlds</h2>
           {met.length > 0 && (
             <FaceStack
@@ -101,6 +115,11 @@ function Home({ p, campaign }: { p: ProgressionState; campaign: CampaignIndex })
               })}
             />
           )}
+          </span>
+          <span className="home__links">
+            <Link className="cast-link" href="/play/learn">What you&apos;ll learn →</Link>
+            <Link className="cast-link" href="/play/cast">Meet the cast →</Link>
+          </span>
         </div>
         <div className="home__acts">
           {h.worlds.map((w) => (
@@ -109,8 +128,43 @@ function Home({ p, campaign }: { p: ProgressionState; campaign: CampaignIndex })
         </div>
       </section>
 
+      <QuestCard p={p} day={day} />
+      <TopiaCard p={p} />
+      <LearnCard campaign={campaign} />
       <RivalCard p={p} />
     </div>
+  );
+}
+
+/** Judge tour (/play?demo=1): the four things worth seeing in three minutes. */
+const TOUR = [
+  { href: "/play/desk", title: "Arnold's Desk", sub: "One real coin from CoinGecko, its chart and a question built from today's numbers." },
+  { href: "/play/rival", title: "Daily Rival", sub: "Same live-data questions for everyone. Beat your rival's score." },
+  { href: "/play/reading-charts/rc-04-moving-averages", title: "World 4: moving averages", sub: "Read a real chart and the averages on it." },
+  { href: "/play/sollie#devnet", title: "Solana devnet achievement", sub: "Finish any mission, then record \"First steps\" on Solana devnet with your wallet. Test network, no real money." },
+];
+
+function JudgeTour() {
+  return (
+    <Card className="home__tour" label="Judge tour">
+      <div className="sx-card__head">
+        <div>
+          <p className="sx-eyebrow">Judge tour · every world unlocked</p>
+          <h2 className="sx-title">Try these</h2>
+        </div>
+        <a className="cast-link" href="/play?demo=0">Turn off</a>
+      </div>
+      <ol className="home__tour-list">
+        {TOUR.map((t) => (
+          <li key={t.href}>
+            <Link href={t.href}>
+              <b>{t.title}</b>
+              <span>{t.sub}</span>
+            </Link>
+          </li>
+        ))}
+      </ol>
+    </Card>
   );
 }
 
@@ -130,13 +184,14 @@ function Continue({ h }: { h: ReturnType<typeof homeData> }) {
     <HeroCard
       world={world.id}
       href={missionHref(world.id, mission.id)}
-      eyebrow={`${h.fresh ? "Start" : "Continue"} · World ${world.num}${mentor ? ` with ${mentor.name}` : ""}`}
+      eyebrow={`World ${world.num}${mentor ? ` · ${mentor.name}` : ""}`}
       title={<HighlightLast text={mission.title} />}
+      sub={mission.goal}
       cta={h.fresh ? "Start" : "Continue"}
       art={art}
       artAlt={mentor ? `${mentor.name}, ${world.title} mentor` : ""}
     >
-      <Chip tone="dark">{mastery ? `${missionCode(world.num, mission)} · Mastery challenge` : `Mission ${missionCode(world.num, mission)}`}</Chip>
+      <Chip tone="dark">{mastery ? `${missionCode(world.num, mission)} · CoinGecko Challenge` : `Mission ${missionCode(world.num, mission)}`}</Chip>
     </HeroCard>
   );
 }
@@ -169,6 +224,64 @@ function WorldTile({ w }: { w: WorldCard }) {
         <Bar value={w.total ? w.done / w.total : 0} label={`${w.world.title}: ${w.done} of ${w.total}`} />
       )}
     </ActivityCard>
+  );
+}
+
+/** The table of contents: everything the app teaches. */
+function LearnCard({ campaign }: { campaign: CampaignIndex }) {
+  const missions = campaign.worlds.reduce((n, w) => n + w.missions.length + (w.mastery ? 1 : 0), 0);
+  return (
+    <Card href="/play/learn" className="home__learn" label="What you'll learn">
+      <div className="home__rival-row">
+        <span className="home__learn-icon" aria-hidden>
+          <svg viewBox="0 0 24 24"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z" fill="#8b5cf6" /><path d="M13 4h5.5c.8 0 1.5.7 1.5 1.5v13c0 .8-.7 1.5-1.5 1.5H13z" fill="#c4b5fd" /><path d="M6.5 8h2.5M6.5 11h2.5M15.5 8h2M15.5 11h2" stroke="#fff" strokeWidth="1.6" strokeLinecap="round" /></svg>
+        </span>
+        <div className="home__rival-text">
+          <p className="sx-eyebrow">Table of contents</p>
+          <h2 className="sx-title">What you&apos;ll learn</h2>
+          <p className="sx-sub">{campaign.worlds.length} worlds, {missions} missions. See every lesson, from your first coin to on-chain data.</p>
+        </div>
+        <GoButton size="sm" tone="mint" />
+      </div>
+    </Card>
+  );
+}
+
+/** $TOPIA balance and chests waiting to be opened. */
+function TopiaCard({ p }: { p: ProgressionState }) {
+  const t = readTopia(p.topia);
+  const waiting = unopened(t).length;
+  return (
+    <Card href="/play/shop" className="home__topia" label="Topia shop">
+      <div className="home__rival-row">
+        <span className="home__topia-coin topia-coin" aria-hidden />
+        <div className="home__rival-text">
+          <p className="sx-eyebrow">Topia shop</p>
+          <h2 className="sx-title">{t.balance.toLocaleString("en-US")} $TOPIA</h2>
+          <p className="sx-sub">{waiting ? `${waiting} chest${waiting === 1 ? "" : "s"} waiting to open!` : "Earn chests in the Daily Quest, the Rival and CoinGecko Challenges."}</p>
+        </div>
+        <GoButton size="sm" tone="mint" />
+      </div>
+    </Card>
+  );
+}
+
+/** Daily Quest: 8–10 mixed questions from everything learned so far. */
+function QuestCard({ p, day }: { p: ProgressionState; day: string }) {
+  const done = p.quests?.[day];
+  const learned = Object.keys(p.missions).length;
+  return (
+    <Card href="/play/quest" className="home__quest" label="Daily Quest">
+      <div className="home__rival-row">
+        <span className="home__quest-icon" aria-hidden>{Icon.target}</span>
+        <div className="home__rival-text">
+          <p className="sx-eyebrow">Daily Quest</p>
+          <h2 className="sx-title">{done ? `Done: ${done.correct} of ${done.total} right` : learned ? "Today's mixed questions" : "Unlocks after Mission 1.1"}</h2>
+          <p className="sx-sub">{done ? "A new mix comes tomorrow." : learned ? `8–10 random questions from the ${learned} mission${learned === 1 ? "" : "s"} you've cleared.` : "Random questions from everything you've learned."}</p>
+        </div>
+        <GoButton size="sm" tone="mint" />
+      </div>
+    </Card>
   );
 }
 
