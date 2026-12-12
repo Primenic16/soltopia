@@ -53,7 +53,7 @@ export const STAGES: Record<string, Stage> = {
     tint: "rgba(255, 190, 120, 0.12)",
     wash: "linear-gradient(180deg, #f1e6ff 0%, #f7f0ff 45%, #fff7df 100%)",
     talk: [
-      { mood: "hello", line: "Hey! Welcome to my loft. I paint, I sell, and every sale here is paid in crypto." },
+      { mood: "hello", line: "Hey! Welcome to my loft. I paint, I sell, and lately my buyers keep asking about crypto." },
       { mood: "think", line: "First question: what even is money? Spoiler, it's an agreement. Paint is just paint until people agree it's worth something." },
       { mood: "cheer", line: "Crypto is a new way to keep that agreement, with no bank in the middle." },
       { mood: "proud", line: "Your missions start right here. Grab a brush, let's build your basics." },

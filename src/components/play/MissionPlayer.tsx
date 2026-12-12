@@ -14,7 +14,7 @@ import { arrangeSteps, attemptSeed } from "@/lib/lesson/arrange";
 import type { RoastLevel } from "@/lib/progression";
 import { sollieLine } from "@/content/sollie";
 import { useProgression } from "@/lib/progressionStore";
-import { rivalFor } from "@/content/rivalFlirt";
+import { RIVALS, rivalFor } from "@/content/rivalFlirt";
 import { ARNOLD } from "@/content/arnold";
 import { CandleChart } from "@/components/chart/CandleChart";
 import { Bars, VisualView } from "@/components/chart/Visuals";
@@ -116,7 +116,7 @@ export function MissionPlayer({
       </main>
 
       {state.feedback && step.kind !== "card" && step.kind !== "live" && (
-        <Feedback step={step} correct={state.feedback.correct} explain={state.feedback.explain} roast={roast} onNext={advance} />
+        <Feedback step={step} correct={state.feedback.correct} explain={state.feedback.explain} roast={roast} world={mission.world} onNext={advance} />
       )}
       {step.kind === "card" && (
         <footer className="mission__foot">
@@ -485,10 +485,10 @@ function DataTableView({ table }: { table: DataTable }) {
 /** "$7.5 billion" → "$7.5B", "447.0 million" → "447.0M" (only the words; the numbers stay as given). */
 export const shortNumber = (s: string) => s.replace(/\s?(thousand|million|billion|trillion)\b/gi, (_, w: string) => ({ thousand: "K", million: "M", billion: "B", trillion: "T" })[w.toLowerCase() as "thousand"]);
 
-function Feedback({ step, correct, explain, roast, onNext }: { step: QuestionStep; correct: boolean; explain: string; roast: RoastLevel; onNext: () => void }) {
+function Feedback({ step, correct, explain, roast, world, onNext }: { step: QuestionStep; correct: boolean; explain: string; roast: RoastLevel; world: string; onNext: () => void }) {
   const prof = useProgression().profile;
   const rival = rivalFor(prof.gender, prof.rival);
-  const line = useMemo(() => sollieLine(roast, correct, step.id, rival), [roast, correct, step.id, rival]);
+  const line = useMemo(() => sollieLine(roast, correct, step.id, { world, rival: RIVALS[rival].name }), [roast, correct, step.id, world, rival]);
   const when = step.data ? new Date(step.data.fetchedAt).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" }) : null;
   return (
     <section className={`feedback ${correct ? "is-right" : "is-wrong"}`} role="status" aria-live="polite">

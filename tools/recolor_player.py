@@ -87,6 +87,14 @@ def smooth(x, a, b):
     return t * t * (3 - 2 * t)
 
 
+def box_sum(a, px):
+    """Sum over a (2*px+1) square around each pixel (cumulative sums)."""
+    c = np.pad(a.astype(float), ((px + 1, px), (px + 1, px))).cumsum(0).cumsum(1)
+    H, W = a.shape
+    k = 2 * px + 1
+    return c[k:k + H, k:k + W] - c[:H, k:k + W] - c[k:k + H, :W] + c[:H, :W]
+
+
 def grow(mask, px):
     """Square dilation by px: a box sum from cumulative sums (a PIL MaxFilter of 2*px+1 took minutes at 4K)."""
     if px <= 0:
@@ -175,10 +183,18 @@ def skin_map(rgb, src, dst):
     return np.clip(out, 0, 255)
 
 
-def hair_map(rgb, lo, mid, hi, ramp):
+def hair_map(rgb, lo, mid, hi, ramp, floor=None):
     lum = rgb @ np.array([0.3, 0.59, 0.11])
     ramp = np.array(ramp, float)
     t = np.clip((lum - lo) / (hi - lo), -0.3, 1.4)
+    if floor is not None:
+        fm, flum = floor
+        t = np.where(fm, np.clip((flum - lo) / (hi - lo), -0.3, 1.4), t)
+    if ramp[1] @ np.array([0.3, 0.59, 0.11]) > 170:
+        # QC 5d5d04e: light colours (platinum, silver, blonde) took heavy grey streaks from the dark source.
+        # Their darkest shade stays within ~35% of the base and keeps its tint; no extrapolation below it.
+        ramp[0] = ramp[1] * 0.68
+        t = np.maximum(t, 0)
     lo_part = ramp[0] + (ramp[1] - ramp[0]) * np.clip(t / 0.5, None, 1)[..., None]
     hi_part = ramp[1] + (ramp[2] - ramp[1]) * np.clip((t - 0.5) / 0.5, 0, None)[..., None]
     return np.clip(np.where((t < 0.5)[..., None], lo_part, hi_part), 0, 255)
@@ -191,14 +207,15 @@ def recolor(rgba, skin, hair, stats):
     act = ((w_skin > 0) if skin is not None else False) | ((w_hair > 0) if hair is not None else False) | (m > 0)
     out = rgba.copy()
     if not np.any(act):
-        return paint_buttons(paint_brows(out, stats, skin), stats)
+        return paint_buttons(paint_brows(paint_lashes(paint_skin_fill(out, stats, skin), stats, skin), stats, skin), stats)
     rgb = rgba[..., :3][act].astype(float)
     ws, wh, mm = w_skin[act][:, None], w_hair[act][:, None], m[act][:, None]
     o = rgb.copy()
     if skin is not None:
         o = o * (1 - ws) + skin_map(rgb, stats["skin_src"], skin) * ws
     if hair is not None and w_hair.any():
-        o = o * (1 - wh) + hair_map(rgb, *stats["hair_lum"], hair) * wh
+        fl = (stats["hair_floor"][0][act], stats["hair_floor"][1][act]) if "hair_floor" in stats else None
+        o = o * (1 - wh) + hair_map(rgb, *stats["hair_lum"], hair, floor=fl) * wh
     if "fade" in stats and (skin is not None or hair is not None):
         _, a, H = stats["fade"]
         h_part = hair_map(H[None, :], *stats["hair_lum"], hair)[0] if hair is not None else H
@@ -206,7 +223,33 @@ def recolor(rgba, skin, hair, stats):
         fade = h_part + a[act][:, None] * (s_part - h_part)
         o = o * (1 - mm) + fade * mm
     out[..., :3][act] = o.round().clip(0, 255).astype(np.uint8)
-    return paint_buttons(paint_brows(out, stats, skin), stats)
+    return paint_buttons(paint_brows(paint_lashes(paint_skin_fill(out, stats, skin), stats, skin), stats, skin), stats)
+
+
+def paint_skin_fill(out, stats, skin):
+    """Forehead pixels that held the art's brow tips: plain skin at the shade of the skin around them."""
+    m = stats.get("skin_fill")
+    if m is None or not m.any():
+        return out
+    ring = grow(m, 6) & ~m & (stats["w"][0] > 0.95)
+    if ring.any():
+        out[..., :3][m] = np.median(out[..., :3][ring], axis=0).astype(out.dtype)
+    elif skin is not None:
+        out[..., :3][m] = np.array(skin, out.dtype)
+    return out
+
+
+def paint_lashes(out, stats, skin):
+    """Lashes as dark as the brows on every tone: min(colour, 0.45 x skin), weighted by the drawn darkness."""
+    d = stats.get("lashes")
+    if d is None or skin is None:
+        return out
+    m = d > 0.02
+    sk = np.array(skin, float)
+    dark = np.minimum(out[..., :3][m].astype(float), np.minimum(sk * 0.45, [74, 42, 32]))
+    o = out[..., :3][m].astype(float)
+    out[..., :3][m] = (o * (1 - d[m][:, None]) + dark * d[m][:, None]).round().clip(0, 255).astype(out.dtype)
+    return out
 
 
 def paint_buttons(out, stats):
@@ -282,6 +325,7 @@ def find_brows(rgba):
 
 
 _REF = {}
+_FAR = {}
 
 
 def _ref_brow(base, side="right"):
@@ -362,7 +406,8 @@ def brow_overlay(rgba, base):
             dx = p[:, 1].mean() - re_[:, 1].mean()
             cx = le[:, 1].mean() - dx
             dy = (le[:, 0].mean() - re_[:, 0].mean())
-            # the far brow: 0.88 size; drawn over the fringe (owner: "missing an eyebrow"), as cartoons do
+            # the far brow: 0.88 size; the fringe stays on top of it (QC 5d5d04e: forced over the fringe it read as
+            # a sticker). The brow tip the artist drew out of the fringe is kept dark in analyse() instead.
             fal = np.asarray(Image.fromarray((al[:, ::-1] * 255).astype(np.uint8)).resize(
                 (round(al.shape[1] * 0.88), round(al.shape[0] * 0.88)), Image.LANCZOS)) / 255.0
             fpa = np.broadcast_to(bc, fal.shape + (3,))
@@ -370,7 +415,8 @@ def brow_overlay(rgba, base):
             ys, xs = slice(ny0, ny0 + fal.shape[0]), slice(nx0, nx0 + fal.shape[1])
             alpha[ys, xs] = np.maximum(alpha[ys, xs], fal)
             col[ys, xs] = np.where((fal > 0)[..., None], fpa, col[ys, xs])
-            force[ys, xs] = np.maximum(force[ys, xs], fal)
+            far = np.zeros((H, W)); far[ys, xs] = fal
+            _FAR[id(alpha)] = (far, force)
     return alpha, col, force
 
 
@@ -417,6 +463,99 @@ def keep_buttons(rgba, w, st=None):
     return w
 
 
+def protect_face_darks(rgba, st, hair_mid):
+    """QC 5d5d04e (light hair on the bob): dark drawn lines that touch the fringe were taken as hair and went
+    grey: the upper lash line, and the brow tip drawn peeking out of the fringe. They keep their drawn dark
+    brown. The fringe's dark contour against the skin is marked so the hair map lifts it to the hair colour."""
+    w_skin, w_hair = st["w"]
+    rgb = rgba[..., :3].astype(float)
+    lum = rgb @ np.array([0.3, 0.59, 0.11])
+    k = rgba.shape[0] / 4096
+    found = find_brows(rgba)
+    keep = np.zeros(lum.shape, bool)
+    ew = np.zeros(lum.shape, bool)
+    if found:
+        eyes = found[0]
+        white = (rgb.min(-1) > 205) & (rgba[..., 3] > 200)
+        iris = np.zeros(lum.shape, bool)
+        for e in eyes:
+            iris[e[:, 0], e[:, 1]] = True
+        # the eye white is the white touching the iris (not light gaps in the hair near the eye)
+        lab, comps = cp.components(white & grow(iris, int(70 * k)))
+        ew = np.zeros(lum.shape, bool)
+        ring = grow(iris, int(3 * k))
+        for p in comps:
+            if ring[p[:, 0], p[:, 1]].any():
+                ew[p[:, 0], p[:, 1]] = True
+        lash = grow(ew, int(16 * k)) & (lum < 0.8 * hair_mid)
+        keep |= lash
+    if st.get("brows") is not None and id(st["brows"][0]) in _FAR:
+        farf, force = _FAR.pop(id(st["brows"][0]))
+        far = farf > 0.05
+        tip = grow(far, int(10 * k)) & (lum < 0.88 * hair_mid)
+        # the drawn tip is a solid blob; the fringe's thin dark contour inside the box is not (opening by 3 px)
+        r = max(1, int(3 * k))
+        core = ~grow(~tip, r)
+        keep |= grow(core, r + 1) & tip
+        # how much of the far brow the art shows (over skin, or as a drawn tip). Mostly hidden by the fringe:
+        # it is drawn on top after all (owner 2026-12-12, "missing an eyebrow"); mostly shown: hair stays on top
+        shown = (far & ((w_hair < 0.5) | keep)).sum() / max(1, far.sum())
+        if shown < 0.45:
+            np.maximum(force, farf, out=force)
+    # owner 2026-12-12: lashes stay the darkest, whatever the skin and hair (they vanished on ebony and deep).
+    # The dark eye line round each eye white: darkness relative to the skin, painted after the recolour
+    skl = st["skin_src"] @ np.array([0.3, 0.59, 0.11])
+    lashd = np.clip((0.7 * skl - lum) / (0.7 * skl - 45), 0, 1) * (rgba[..., 3] > 0)
+    st["lashes"] = (lashd * grow(ew, int(22 * k))) if found else None
+    keep &= w_hair > 0
+    if keep.any():
+        keep = grow(keep, 1) & (w_hair > 0) & (lum < hair_mid)
+        w_hair[keep] = 0
+        w_skin[keep] = 0
+    # the dark contour of the hair against the skin (hair-weighted, or left unweighted so it kept its dark
+    # brown): pure hair, at the lightness of the hair just inside it
+    dark_edge = lum < st["hair_lum"][0] + 0.5 * (hair_mid - st["hair_lum"][0])
+    unw = (w_hair == 0) & (w_skin < 0.5) & (rgba[..., 3] > 0) & grow(w_hair > 0.95, max(1, int(3 * k)))
+    # QC 3132e76: where a whole brow is drawn on top of the fringe, the artist's own brow tips beside it (dark,
+    # on the fringe) left a torn edge and a grey rim. They become hair, at the local shade, under the drawn brow
+    if st.get("brows") is not None:
+        forced = st["brows"][2] > 0.05
+        if forced.any():
+            stray = grow(forced, int(30 * k)) & (lum < 0.88 * hair_mid) & (rgba[..., 3] > 0) & \
+                ((w_hair > 0) | keep | ((w_hair == 0) & (w_skin < 0.5)))
+            stray &= ~grow(ew, int(16 * k))  # never the lash line
+            keep &= ~stray
+            # QC b6f7aa5: tips lying on the forehead became crescents of hair colour round the brows. Only
+            # the part touching the fringe (the lighter hair mass) is hair; the rest is forehead skin
+            mass = (w_hair > 0.95) & ~stray & (lum >= 0.88 * hair_mid)
+            on_fringe = stray & grow(mass, 1)
+            on_skin = stray & ~on_fringe
+            w_hair[on_fringe] = 1.0
+            w_skin[on_fringe] = 0.0
+            w_hair[on_skin] = 0.0
+            w_skin[on_skin] = 0.0
+            # with the tips' soft edges (half hair, half skin) that would stay as specks round the brow ends
+            solid = ~grow(~mass, 1)
+            st["skin_fill"] = grow(on_skin, max(2, int(4 * k))) & ~grow(solid, 1) & ~grow(ew, int(16 * k)) & \
+                (rgba[..., 3] > 0)
+            stray = on_fringe
+        else:
+            stray = np.zeros(lum.shape, bool)
+    else:
+        stray = np.zeros(lum.shape, bool)
+    edge = (((w_hair > 0) | unw) & grow(w_skin > 0.95, int(5 * k)) & dark_edge & ~keep) | stray
+    w_hair[edge] = 1.0
+    w_skin[edge] = 0.0
+    # each edge pixel takes the lightness of the hair just inside it (a flat lift to the base colour left a
+    # light halo next to shaded hair)
+    inner = (w_hair > 0.95) & ~edge & (lum >= st["hair_lum"][0])
+    rr = max(2, int(8 * k))
+    num = box_sum(np.where(inner, lum, 0.0), rr)
+    den = box_sum(inner.astype(float), rr)
+    local = np.where(den > 0.5, num / np.maximum(den, 1e-6), hair_mid)
+    st["hair_floor"] = (edge, local)
+
+
 def analyse(rgba, head, base=""):
     w = weights(rgba, head)
     pre = {}
@@ -431,6 +570,7 @@ def analyse(rgba, head, base=""):
         lum = rgb[w[1] > 0.95] @ np.array([0.3, 0.59, 0.11])
         lo, mid, hi = np.percentile(lum, [5, 50, 95])
         st["hair_lum"] = (lo, mid, hi)
+        protect_face_darks(rgba, st, mid)
         # fades (skin under stubble): one big patch lying between the hair and the skin colour; hair
         # highlights point the same way but are small. Kept as the source mix so it can be rebuilt from the
         # chosen skin and hair (QC 02176f6: a fade from the light end of the hair ramp read lilac).
@@ -458,6 +598,8 @@ def analyse(rgba, head, base=""):
         stubble = near_hair & (w[0] > 0) & (s_ < 0.66) & (v_ < 0.9) & (proj > 0.15) & (proj < 0.95)
         stubble = np.asarray(Image.fromarray((stubble * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(2))) / 255.0
         rim = grow(w[1] > 0.95, 5) & ~(w[1] > 0.95) & (w[0] < 0.98) & (rgba[..., 3] > 0) & (proj > 0) & (proj < 1)
+        # QC 5d5d04e: skin-weighted anti-aliasing pixels against the fringe (half hair) went to a dark grey rim
+        rim |= grow(w[1] > 0.95, 3) & (w[0] >= 0.98) & (proj > 0.04) & (proj < 0.9) & (rgba[..., 3] > 0)
         m = np.maximum(m, np.maximum(stubble * smooth(proj, 0.1, 0.2), rim.astype(float)))
         if m.any():
             st["fade"] = (m, np.clip(proj, 0, 1), H)
