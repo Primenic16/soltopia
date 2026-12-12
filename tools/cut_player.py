@@ -38,10 +38,10 @@ HAIR = {
 }
 BUILDS = {"female": ["slim", "athletic", "curvy", "plus"], "male": ["slim", "athletic", "broad", "plus"]}
 SHEETS = {
-    "female": dict(pose="player_female_v2", builds="builds_female_v1", hair="hair_female_v1",
+    "female": dict(pose="player_female_v2", builds="builds_female_v2", hair="hair_female_v1",
                    face_hair=(140, 160, 290, 290), face_build=(530, 120, 650, 240), neck=240,
                    eyes_hair=((172.4, 218.2), (227.9, 216.0)), eyes_build=((568.1, 162.8), (612.5, 162.4))),
-    "male": dict(pose="player_male_v2", builds="builds_male_v2", hair="hair_male_v1a",
+    "male": dict(pose="player_male_v2", builds="builds_male_v3", hair="hair_male_v1a",
                  face_hair=(135, 140, 265, 280), face_build=(530, 100, 640, 215), neck=215,
                  eyes_hair=((163.7, 189.4), (223.1, 190.7)), eyes_build=((566.7, 131.2), (608.0, 129.9))),
 }
@@ -97,7 +97,7 @@ def bg_distance(a, key):
     return d + 2 * warm
 
 
-def cut_sheet(stem, keep_warm=False, pocket_tol=None, wedges=True, tight=True):
+def cut_sheet(stem, keep_warm=False, pocket_tol=None, wedges=True, tight=True, pocket_min=40):
     """Return (small RGB, small mask 0..255, HD RGBA float) for a sheet.
     keep_warm: never take warm pale shapes (r - b > 15, e.g. a shell lobe) as halo slivers (props sheets).
     pocket_tol: if set, an enclosed pocket is background only when its mean colour is within this of the key,
@@ -105,7 +105,9 @@ def cut_sheet(stem, keep_warm=False, pocket_tol=None, wedges=True, tight=True):
     wedges: the character halo-wedge rule (cool pale patches by the outline); off for props, where pale
     cool art (crystal facets) sits by the outline.
     tight: the extra tight edge blur that keeps finger gaps open; off for props (it brings back 4 px steps on
-    long diagonal edges)."""
+    long diagonal edges).
+    pocket_min: smallest enclosed near-key pocket keyed out (default 40 px). The builds sheets use 5: the relaxed
+    hands (2026-12-11) close small thumb gaps, and the head (eye whites) is cut away from builds anyway."""
     tight_on = tight
     small = np.asarray(Image.open(ROOT / "drafts" / f"{stem}.png").convert("RGB")).astype(int)
     key = np.median(np.array([small[3, 3], small[3, -4], small[-4, 3], small[-4, -4]]), axis=0)
@@ -131,7 +133,7 @@ def cut_sheet(stem, keep_warm=False, pocket_tol=None, wedges=True, tight=True):
                 one = np.zeros(bg.shape, bool); one[p[:, 0], p[:, 1]] = True
                 rim = (np.asarray(Image.fromarray((one * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(3))) > 0) & ~one
                 bg |= rim & (small.min(axis=2) > 180)
-        elif len(p) > 40:
+        elif len(p) > pocket_min:
             bg[p[:, 0], p[:, 1]] = True
     # white halo slivers touching the background (not the tee, sneakers, eyes or pearl earrings:
     # those are big, or round, or not on the outline) become background
@@ -321,6 +323,52 @@ def clear_light_wedges(rgba, hints=()):
         a[y0:y1, x0:x1] *= 1 - soft
 
 
+def taper_braid_ends(canvas):
+    """QC fd191af: the box-braid source cell crops every braid on one straight line. Each strand at the
+    bottom gets its own rounded tip: its width narrows along an ellipse over ~1.3x its width."""
+    al = canvas[..., 3]
+    ys = np.nonzero(al.max(1) > 128)[0]
+    if not len(ys):
+        return
+    yb = int(ys.max())
+    row = al[yb - 2] > 128
+    d = np.diff(np.r_[0, row.astype(int), 0])
+    runs = list(zip(np.nonzero(d == 1)[0], np.nonzero(d == -1)[0]))
+    if not runs:
+        return
+    med = np.median([e - s for s, e in runs])
+    strands = []
+    for s, e in runs:
+        n = max(1, int(round((e - s) / (med * 1.0))) if (e - s) > 1.6 * med else 1)
+        step = (e - s) / n
+        strands += [(s + k * step, s + (k + 1) * step) for k in range(n)]
+    xx = np.arange(al.shape[1])
+    H = al.shape[0]
+    for i, (s, e) in enumerate(strands):
+        w = e - s
+        L = 0.8 * w
+        end = yb - (0.0, 0.55, 0.25, 0.8)[i % 4] * w  # staggered, so the tips don't line up
+        cx, hw = (s + e) / 2, w / 2
+        # the strand's columns plus the pale anti-aliased fringe of the old straight cut on its outer sides
+        first, last = i == 0 or strands[i - 1][1] < s - 0.5, i == len(strands) - 1 or strands[i + 1][0] > e + 0.5
+        c0, c1 = int(np.floor(s)) - (4 if first else 0), int(np.ceil(e)) + (4 if last else 0)
+        for y in range(int(end - L), min(H, yb + 6)):
+            if y > end:
+                al[y, c0:c1] = 0
+                continue
+            t = (y - (end - L)) / L
+            half = hw * np.sqrt(max(0.0, 1 - t * t))
+            keep = np.clip(half - np.abs(xx[c0:c1] + 0.5 - cx) + 0.5, 0, 1)  # 1 px anti-aliased edge
+            al[y, c0:c1] *= keep
+    # slivers of the old cut left beside the tips (slanted outer braids): any run under 10 px wide goes
+    for y in range(int(yb - 2 * med), min(H, yb + 6)):
+        row = al[y] > 40
+        d = np.diff(np.r_[0, row.astype(int), 0])
+        for s0, e0 in zip(np.nonzero(d == 1)[0], np.nonzero(d == -1)[0]):
+            if e0 - s0 < 10:
+                al[y, max(0, s0 - 1):e0 + 1] = 0
+
+
 def save(rgba, path, height=GAME_H, crop=True):
     clear_light_wedges(rgba, WEDGE_HINTS.get(str(path), ()))
     # clear_crevice_halo(rgba) is off: the HD pass either holed eyes/buckles or missed the wedges.
@@ -402,6 +450,41 @@ def hairish(rgb):
     return (r < 185) & (r > b) & (g < 120) & (r - g > 15)
 
 
+def clear_hand_gaps(canvas):
+    """Thumb gaps of the relaxed hands (2026-12-11). The generated gap is near-white, not lilac, so the key
+    misses it and Real-ESRGAN paints it pale. QC cdb258c: clearing it left a speckled pale rim that shows on dark
+    skins, so the sliver and its rim are painted in the surrounding skin colour instead, and tiny see-through
+    holes inside the hand band are closed."""
+    H, W = canvas.shape[:2]
+    y0, y1 = int(H * 0.44), int(H * 0.66)
+    for x0, x1 in ((0, int(W * 0.3)), (int(W * 0.7), W)):
+        reg = canvas[y0:y1, x0:x1]
+        pale = (reg[..., :3].min(axis=2) > 165) & (reg[..., 3] > 0)
+        _, parts = components(pale)
+        for pt in parts:
+            hh, ww = np.ptp(pt[:, 0]) + 1, np.ptp(pt[:, 1]) + 1
+            if len(pt) < 4000 and min(hh, ww) <= 28:
+                m = np.zeros(pale.shape, bool); m[pt[:, 0], pt[:, 1]] = True
+                grown = np.asarray(Image.fromarray((m * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(7))) > 0
+                ring = grown & ~m & (reg[..., 3] > 200) & (reg[..., :3].min(axis=2) < 150)
+                if not ring.any():
+                    continue
+                col = np.median(reg[..., :3][ring], axis=0)
+                fill = grown & (reg[..., :3].min(axis=2) > 140)
+                reg[..., :3][fill] = col
+                reg[..., 3][fill] = 255
+        # see-through specks enclosed by the hand
+        holes = reg[..., 3] < 128
+        _, hp = components(holes)
+        for pt in hp:
+            if len(pt) < 200 and pt[:, 0].min() > 0 and pt[:, 1].min() > 0 and pt[:, 0].max() < reg.shape[0] - 1 and pt[:, 1].max() < reg.shape[1] - 1:
+                m = np.zeros(holes.shape, bool); m[pt[:, 0], pt[:, 1]] = True
+                ring = (np.asarray(Image.fromarray((m * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(3))) > 0) & ~m
+                if (reg[..., 3][ring] > 200).all():
+                    reg[..., :3][m] = np.median(reg[..., :3][ring], axis=0)
+                    reg[..., 3][m] = 255
+
+
 def main():
     report = {}
     for base, cfg in SHEETS.items():
@@ -432,7 +515,7 @@ def main():
             report[name] = save(piece, name)
 
         # 2. builds on a shared canvas, head at a fixed spot, head removed above the neck line
-        small, mask, hd = cut_sheet(cfg["builds"])
+        small, mask, hd = cut_sheet(cfg["builds"], pocket_min=5)
         fb = cfg["face_build"]
         heads = []
         for c in range(4):
@@ -462,6 +545,7 @@ def main():
             hm = np.asarray(Image.fromarray(hm.astype(np.uint8) * 255).filter(ImageFilter.MaxFilter(9))) > 0
             below[..., 3] = np.where(hm, 0, below[..., 3])  # the base ponytail tip and its edge
             drop_specks(canvas)
+            clear_hand_gaps(canvas)
             report[f"creator/{base}/build_{bname}.png"] = save(canvas, f"creator/{base}/build_{bname}.png", crop=False)
             layout["builds"][bname] = f"build_{bname}.png"
 
@@ -516,6 +600,8 @@ def main():
             canvas.alpha_composite(img, (max(0, ox), max(0, oy)), (max(0, -ox), max(0, -oy)))
             canvas = np.asarray(canvas).astype(float)
             drop_specks(canvas)
+            if style == "box_braids":
+                taper_braid_ends(canvas)
             report[f"creator/{base}/hair_{i + 1:02d}_{style}.png"] = save(canvas, f"creator/{base}/hair_{i + 1:02d}_{style}.png", crop=False)
             layout["hair"][style] = f"hair_{i + 1:02d}_{style}.png"
         layout["registration"] = layout["hair"].pop("_reg")
