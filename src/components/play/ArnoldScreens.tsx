@@ -19,7 +19,6 @@ import { ARNOLD } from "@/content/arnold";
 import { ArtSlot, TactileButton } from "@/components/ui";
 import { Hud, PlayShell } from "./PlayShell";
 import { ArnoldSays, MissionPlayer } from "./MissionPlayer";
-import { api } from "@/lib/api";
 
 type Load<T> = { status: "loading" } | { status: "error"; message: string } | { status: "ready"; data: T };
 
