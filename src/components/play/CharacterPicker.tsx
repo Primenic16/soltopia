@@ -4,6 +4,7 @@
 import { useState } from "react";
 import { boosted, strengthOf, strengthPct } from "@/content/charCoins";
 import { CoinBadge, StrengthLine, useCoinWeek } from "./CoinStrength";
+import { moveOf } from "@/lib/battleMoves";
 import { progression } from "@/lib/progressionStore";
 import type { ProgressionState } from "@/lib/progression";
 import type { CampaignIndex } from "@/lib/campaign/types";
@@ -120,6 +121,7 @@ export function CharacterPicker({
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={charArt(c)} alt="" loading="lazy" />
                 <span className="pchar__card-name">{c.name}</span>
+                {moveOf(c.id)?.healer && <span className="healer-tag">Healer</span>}
                 <span className="pchar__card-coin">
                   <CoinBadge s={strength(c)} /> {strength(c).state === "live" ? strengthPct(strength(c)) : null}
                 </span>

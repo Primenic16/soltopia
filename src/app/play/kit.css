@@ -2462,3 +2462,71 @@ button.battle__btn:focus-visible, .battle__move:focus-visible { outline: 3px sol
 .strength.is-down i { color: #e5486e; }
 .strength--off span { color: #8a6a12; font-weight: 700; }
 .csheet__hp .coinbadge { margin-right: 4px; }
+
+/* ---------- Battle moves (lib/battleMoves.ts, owner 2026-12-13: "just like in pokemon") ----------
+   The move name big, a short effect animation on the user, a badge by the HP bar while it lasts. */
+.battle__moveban { position: absolute; left: 50%; top: 14%; z-index: 4; margin: 0; translate: -50% 0; display: grid; justify-items: center; gap: 2px; padding: 8px 16px; border-radius: 14px; background: rgba(20, 14, 48, 0.88); color: #fff; text-align: center; white-space: nowrap; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35); animation: move-ban 2.2s ease both; pointer-events: none; }
+.battle__moveban b { font-size: clamp(0.95rem, 4.4vw, 1.35rem); font-weight: 900; letter-spacing: 0.01em; }
+.battle__moveban span { font-size: 0.82rem; font-weight: 900; }
+.battle__moveban--heal span { color: #7dffb8; }
+.battle__moveban--shield span { color: #8fd3ff; }
+.battle__moveban--boost span { color: #ff8a9a; }
+.battle__moveban--time span { color: #ffd66b; }
+.battle__moveban--trick span { color: #d6a8ff; }
+@keyframes move-ban { 0% { opacity: 0; transform: translateY(12px); } 10% { opacity: 1; transform: translateY(0); } 85% { opacity: 1; } 100% { opacity: 0; } }
+
+.battle__movefx { position: absolute; inset: 10% 5% 0; z-index: 3; pointer-events: none; border-radius: 50%; }
+.battle__movefx--heal { background: radial-gradient(circle, rgba(125, 255, 184, 0.55), transparent 65%); animation: move-glow 1.6s ease both; }
+.battle__movefx--heal::before, .battle__movefx--heal::after { content: "✚ ✦ ✚"; position: absolute; left: 50%; bottom: 20%; translate: -50% 0; color: #7dffb8; font-size: 1.4rem; letter-spacing: 0.6em; text-shadow: 0 0 8px #2bd47f; animation: move-rise 1.6s ease-out both; }
+.battle__movefx--heal::after { content: "✦ ✚ ✦"; bottom: 5%; animation-delay: 0.25s; }
+.battle__movefx--shield { border: 4px solid rgba(143, 211, 255, 0.9); background: radial-gradient(circle, rgba(143, 211, 255, 0.05) 40%, rgba(143, 211, 255, 0.4)); box-shadow: 0 0 24px rgba(143, 211, 255, 0.8), inset 0 0 24px rgba(143, 211, 255, 0.6); animation: move-bubble 1.8s ease both; }
+.battle__movefx--boost { border-radius: 30%; background: radial-gradient(circle, rgba(255, 70, 100, 0.6), transparent 70%); animation: move-flash 1.2s steps(1) both, move-glow 1.4s ease both; }
+.battle__movefx--time { border: 4px dashed rgba(255, 214, 107, 0.95); animation: move-spin 1.6s ease both; }
+.battle__movefx--trick { background: radial-gradient(circle, rgba(214, 168, 255, 0.55), transparent 65%); animation: move-glow 1.6s ease both; }
+@keyframes move-glow { 0% { opacity: 0; transform: scale(0.6); } 25% { opacity: 1; transform: scale(1.05); } 100% { opacity: 0; transform: scale(1.15); } }
+@keyframes move-rise { 0% { opacity: 0; transform: translateY(0); } 25% { opacity: 1; } 100% { opacity: 0; transform: translateY(-120%); } }
+@keyframes move-bubble { 0% { opacity: 0; transform: scale(0.3); } 30% { opacity: 1; transform: scale(1.06); } 45% { transform: scale(0.98); } 80% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes move-flash { 0%, 30%, 60% { opacity: 1; } 15%, 45%, 75% { opacity: 0.2; } 100% { opacity: 0; } }
+@keyframes move-spin { 0% { opacity: 0; transform: rotate(-90deg) scale(0.6); } 30% { opacity: 1; } 100% { opacity: 0; transform: rotate(180deg) scale(1.1); } }
+
+.battle__hp.is-heal { box-shadow: 0 0 0 2px #7dffb8, 0 0 14px #2bd47f; }
+.battle__hp.is-heal span { transition-delay: 0.5s; }
+.battle__fxbadge { display: inline-block; margin: 0 4px; padding: 0 7px; border-radius: 99px; font-size: 0.62rem; font-weight: 900; line-height: 1.6; vertical-align: middle; white-space: nowrap; color: #140e30; }
+.battle__fxbadge--heal { background: #7dffb8; }
+.battle__fxbadge--shield { background: #8fd3ff; }
+.battle__fxbadge--boost { background: #ff8a9a; }
+.battle__fxbadge--time { background: #ffd66b; }
+.battle__fxbadge--trick { background: #d6a8ff; }
+
+.battle__btn--power { padding: 4px 6px; text-align: center; line-height: 1.15; }
+.battle__btn--power b { font-size: 0.82rem; }
+.battle__btn--power small { font-size: 0.66rem; font-weight: 800; color: #ffd66b; }
+.battle__btn--power.is-wait small { color: #c9c2ea; }
+.battle__clue { margin: 4px 0 0; padding: 4px 10px; border-radius: 10px; background: #f1e6ff; color: #4b2a7a; font-size: 0.82rem; font-weight: 800; }
+@media (prefers-reduced-motion: reduce) { .battle__movefx, .battle__movefx::before, .battle__movefx::after { animation-duration: 0.01s !important; } .battle__moveban { animation: move-ban 2.2s steps(1) both; } }
+.healer-tag { display: inline-block; margin-left: 4px; padding: 0 7px; border-radius: 99px; background: #2bd47f; color: #06301b; font-size: 0.62rem; font-weight: 900; line-height: 1.6; letter-spacing: 0.04em; text-transform: uppercase; vertical-align: middle; }
+.csheet__inbattle { margin: 4px 0; font-size: 0.9rem; color: var(--c-ink, #1d1640); }
+.csheet__inbattle b { color: #7a3fe0; }
+.csheet__inbattle small { color: var(--c-ink-soft, #5b5675); }
+/* The effect badge sits on its own line under the HP number, so it never runs over the bar or the face. */
+.battle__meta .battle__fxbadge { justify-self: start; max-width: 100%; margin: 0; white-space: normal; }
+.battle__fighter--foe .battle__meta .battle__fxbadge { justify-self: end; text-align: right; }
+.battle__meta small { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; }
+.battle__fighter--foe .battle__meta small { justify-content: flex-end; }
+.battle__hpnum { white-space: nowrap; }
+/* Pokémon-style text box at the bottom of the stage (never over the fighters' faces); the log steps aside meanwhile. */
+.battle__moveban { top: auto; bottom: 8px; left: 8px; right: 8px; translate: none; justify-items: start; text-align: left; white-space: normal; padding: 8px 14px; border: 3px solid #fff; border-radius: 12px; }
+.battle__moveban.is-foe { border-color: #ff8a9a; }
+.battle__stage:has(.battle__moveban) .battle__log { visibility: hidden; }
+/* Effects light the fighter up instead of covering it. */
+.battle__movefx { mix-blend-mode: screen; }
+.battle__movefx--heal { background: radial-gradient(circle at 50% 65%, rgba(125, 255, 184, 0.45), transparent 60%); }
+.battle__movefx--heal::before, .battle__movefx--heal::after { font-size: 1.7rem; mix-blend-mode: normal; }
+.battle__movefx--boost { background: radial-gradient(circle at 50% 60%, rgba(255, 70, 100, 0.5), transparent 65%); }
+.battle__movefx--trick { background: radial-gradient(circle at 50% 60%, rgba(214, 168, 255, 0.5), transparent 65%); }
+.battle__spot:has(.battle__movefx--heal) :is(img, svg) { filter: drop-shadow(0 0 10px #2bd47f) brightness(1.12); transition: filter 0.3s; }
+.battle__spot:has(.battle__movefx--shield) :is(img, svg) { filter: drop-shadow(0 0 10px #8fd3ff); }
+.battle__spot:has(.battle__movefx--boost) :is(img, svg) { filter: drop-shadow(0 0 10px #ff4664) saturate(1.2); }
+.battle__spot:has(.battle__movefx--time) :is(img, svg) { filter: drop-shadow(0 0 10px #ffd66b); }
+.battle__spot:has(.battle__movefx--trick) :is(img, svg) { filter: drop-shadow(0 0 10px #b46bff); }
+.healer-tag { justify-self: start; width: fit-content; }

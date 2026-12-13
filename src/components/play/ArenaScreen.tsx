@@ -29,9 +29,10 @@ import { MENTOR_SENDOFF, LAIR_VILLAINS, villain, villainOfWorld, lairArt, LAIRS_
 import { MountainList, TrueStoryCard, VillainFigure } from "./RugMountain";
 import { VisualView } from "@/components/chart/Visuals";
 import { boosted, strengthOf, strengthPct, type Strength } from "@/content/charCoins";
+import { activate, blockedReason, clockMs, clueFor, instantHeal, moveOf, resolve, wrongToRemove, type Active, type MoveKind } from "@/lib/battleMoves";
 import { CoinBadge, useCoinWeek } from "./CoinStrength";
 
-type Turn = { you: { choice: string | null; ms: number; pts: number }; them: { correct: boolean; ms: number; pts: number } };
+type Turn = { you: { choice: string | null; ms: number; pts: number; heal?: number }; them: { correct: boolean; ms: number; pts: number; heal?: number } };
 type View =
   | { kind: "hub" }
   | { kind: "mentors" }
@@ -49,6 +50,8 @@ const foeMaxOf = (v?: Villain) => (v ? VILLAIN_HP[v.kind] : ARENA.hp);
 const backTo = (v: { foe?: string; villain?: VillainId }): View => ({ kind: v.villain ? "mountain" : v.foe ? "islanders" : "mentors" });
 
 const total = (turns: Turn[], who: "you" | "them") => turns.reduce((a, t) => a + t[who].pts, 0);
+/** HP a side has lost so far: damage taken, less what it healed (battle moves). */
+const lost = (turns: Turn[], side: "you" | "them") => total(turns, side === "you" ? "them" : "you") - turns.reduce((a, t) => a + (t[side].heal ?? 0), 0);
 
 export function ArenaScreen({ campaign }: { campaign: CampaignIndex }) {
   const [view, setView] = useState<View>({ kind: "hub" });
@@ -108,7 +111,7 @@ export function ArenaScreen({ campaign }: { campaign: CampaignIndex }) {
               onQuit={() => setView(backTo(view))}
               onDone={(turns, { myMax, foeMax }) => {
                 // Most HP left wins (a knockout leaves the loser on 0). Both maxes include coin strength.
-                const outcome = outcomeOf(hpLeft(total(turns, "them"), myMax), hpLeft(total(turns, "you"), foeMax));
+                const outcome = outcomeOf(hpLeft(lost(turns, "you"), myMax), hpLeft(lost(turns, "them"), foeMax));
                 const award = view.villain ? progression.arenaVillain(view.villain, outcome) : view.foe ? progression.arenaIslander(outcome) : progression.arenaFight(view.world, outcome);
                 setView({ kind: "result", world: view.world, foe: view.foe, villain: view.villain, questions: view.questions, turns, outcome, award, myMax, foeMax });
               }}
@@ -231,7 +234,11 @@ export function ArenaScreen({ campaign }: { campaign: CampaignIndex }) {
                                   <img className="islander__lock" src="/art/flat/ui/lock.webp" alt="Locked" /> Tier {c.tier}
                                 </>}</span>
                             <b>{c.name}</b>
-                            <span className="islander__power">{pw ? pw.name : "No power"}</span>
+                            <span className="islander__power">
+                              {pw ? pw.name : "No power"}
+                              {moveOf(c.id) && <small> · {moveOf(c.id)!.short}</small>}
+                              {moveOf(c.id)?.healer && <span className="healer-tag">Healer</span>}
+                            </span>
                             <span className="islander__coin">
                               <CoinBadge s={strengthOf(c.id, week ?? null, new Date())} /> {strengthOf(c.id, week ?? null, new Date()).state === "live" ? strengthPct(strengthOf(c.id, week ?? null, new Date())) : null}
                             </span>
@@ -359,21 +366,39 @@ function Match({ mentor, islander, villain: vil, questions, seed, name, look, my
   const foe = vil?.name ?? islander?.name ?? who?.name ?? "Mentor";
   // Villains have more HP than mentors (lib/arena.ts VILLAIN_HP).
   const foeMax = boosted(foeMaxOf(vil), st.foe);
-  // The islander's superpower, fired once a match (missions-only powers stay out of the Arena).
+  // The islander's superpower: its battle move (lib/battleMoves.ts), used once a match from its power turn on.
   const foePower = islander ? powerOf(islander.id) : undefined;
-  const foeFires = !!foePower && !foePower.missionOnly;
+  const foeMove = islander ? moveOf(islander.id) : undefined;
   const bot = useMemo(() => {
-    if (islander) return islanderAnswers(ISLANDER_BOT[islander.tier], `${islander.id}|${seed}`, ARENA.maxTurns, foeFires);
+    if (islander) return islanderAnswers(ISLANDER_BOT[islander.tier], `${islander.id}|${seed}`, ARENA.maxTurns, !!foeMove);
     const rand = seeded(`${vil?.id ?? mentor?.world}|${seed}|bot`);
     const profile = vil ? villainBot(vil) : mentor!.bot;
     return Array.from({ length: ARENA.maxTurns }, () => ({ ...botAnswer(profile, rand), power: false }));
-  }, [mentor, islander, vil, foeFires, seed]);
-  // Your own power: one use a match, as a hint. Starters have none.
+  }, [mentor, islander, vil, foeMove, seed]);
+  const botPowerAt = bot.findIndex((b) => b.power);
+  // Your own power: its battle move, once a match. Starters have none.
   const me = charOf(look);
   const myPower = CAST_READY ? powerOf(me.id) : undefined;
+  const myMove = CAST_READY ? moveOf(me.id) : undefined;
   const [powerUsed, setPowerUsed] = useState(false);
+  const [foeUsedAt, setFoeUsedAt] = useState<number | null>(null);
+  // Moves still working on each side, and instant heals on the current question.
+  const [myAct, setMyAct] = useState<Active | null>(null);
+  const [foeAct, setFoeAct] = useState<Active | null>(null);
+  const [heal, setHeal] = useState({ me: 0, foe: 0 });
+  // The big "X used Y!" moment, the clue (Deep Dive) and the hidden wrong answer (Second Look).
+  const [show, setShow] = useState<{ who: "me" | "foe"; i: number; title: string; line: string; kind: MoveKind; n: number } | null>(null);
+  const [clue, setClue] = useState<{ i: number; text: string } | null>(null);
+  // The move plays on the stage for 2.2 s before any live card takes its place on a phone.
+  const [moveOver, setMoveOver] = useState(0);
+  useEffect(() => {
+    if (!show) return;
+    const id = setTimeout(() => setMoveOver(show.n), 2200);
+    return () => clearTimeout(id);
+  }, [show]);
+  const [gone, setGone] = useState<{ i: number; id: string } | null>(null);
   const [hint, setHint] = useState<{ i: number; card?: PowerCard; note?: string; loading?: boolean } | null>(null);
-  // The bot's power card: shown only if CoinGecko answers and the card is safe for this question.
+  // The bot's live CoinGecko card, shown next to its move when it loads and is safe for this question.
   const [botCard, setBotCard] = useState<{ i: number; card: PowerCard } | null>(null);
   const [i, setI] = useState(0);
   const [turns, setTurns] = useState<Turn[]>([]);
@@ -387,37 +412,71 @@ function Match({ mentor, islander, villain: vil, questions, seed, name, look, my
   }, [onDone]);
   const q = questions[i % questions.length];
   const reveal = picked !== null;
-  // On the power question the bot answers right only if its power actually fired (the card loaded and was safe).
-  const fired = botCard?.i === i;
+  // Clocks this question: moves add time to yours or take it off the other side's.
+  const myLimit = clockMs(myAct, foeAct);
+  const foeLimit = clockMs(foeAct, myAct);
+  // The bot's answer: Second Look or Deep Dive used this question means it gets it right; a shorter clock can run out.
   const b0 = bot[i];
-  const bi = b0.power && !fired ? { ...b0, correct: false } : b0;
+  const helped = foeUsedAt === i && !!(foeMove?.removeWrong || foeMove?.clue);
+  const bi = helped ? { ...b0, correct: true } : b0.ms >= foeLimit ? { ...b0, correct: false, ms: foeLimit } : b0;
+  // HP at the start of this question (after any heal used on it).
+  const myStart = hpLeft(lost(turns, "you") - heal.me, myMax);
+  const foeStart = hpLeft(lost(turns, "them") - heal.foe, foeMax);
 
-  // The islander fires its power when the power question opens. Fails quietly: no banner, no card.
-  useEffect(() => {
-    if (!foePower || !bot[i]?.power) return;
-    let live = true;
-    const qi = questions[i % questions.length];
-    fetchPower(foePower.kind, powerCoinFor(qi)).then((card) => {
-      const safe = card && hintCard(card, qi);
-      if (live && safe) setBotCard({ i, card: safe });
+  /** Uses a side's move: heals at once, starts what lasts, plays the move and adds the live card. */
+  function fire(who: "me" | "foe") {
+    const move = who === "me" ? myMove : foeMove;
+    const power = who === "me" ? myPower : foePower;
+    if (!move || !power) return;
+    const self = who === "me" ? { hp: myStart, max: myMax } : { hp: foeStart, max: foeMax };
+    const nm = who === "me" ? me.name : foe;
+    const h = instantHeal(move, self);
+    if (h) setHeal((x) => ({ ...x, [who]: x[who] + h }));
+    if (who === "me") {
+      setMyAct(activate(move));
+      setPowerUsed(true);
+      if (move.removeWrong) {
+        const id = wrongToRemove(q);
+        if (id) setGone({ i, id });
+      }
+      if (move.clue) {
+        const text = clueFor(q);
+        if (text) setClue({ i, text });
+      }
+    } else {
+      setFoeAct(activate(move));
+      setFoeUsedAt(i);
+    }
+    const line = h ? `${nm} healed ${Math.round((h / self.max) * 100)}%!` : `${move.short}!`;
+    setShow({ who, i, title: `${nm} used ${power.name}!`, line, kind: move.kind, n: Date.now() });
+    setLog((l) => [...l, `${nm} used ${power.name}!`, line].slice(-4));
+    // The live CoinGecko card rides along when it loads and can't give the answer away.
+    if (power.missionOnly) return;
+    if (who === "me") setHint({ i, loading: true });
+    fetchPower(power.kind, powerCoinFor(q)).then((card) => {
+      const safe = card && hintCard(card, q);
+      if (who === "me") setHint(safe ? { i, card: safe } : null);
+      else if (safe) setBotCard({ i, card: safe });
     });
-    return () => {
-      live = false;
-    };
-  }, [i, foePower, bot, questions]);
-
-  async function firePower() {
-    if (reveal || powerUsed) return;
-    if (!myPower) return setHint({ i, note: "Unlock a character to get a power." });
-    if (myPower.missionOnly) return setHint({ i, note: `${myPower.name} works inside missions only.` });
-    setHint({ i, loading: true });
-    const card = await fetchPower(myPower.kind, powerCoinFor(q));
-    if (!card) return setHint({ i, note: "No signal from CoinGecko right now. Your power is saved." });
-    const safe = hintCard(card, q);
-    if (!safe) return setHint({ i, note: "Your power has nothing fair to show on this question. It's saved for another one." });
-    setPowerUsed(true);
-    setHint({ i, card: safe });
   }
+
+  function firePower() {
+    if (reveal || powerUsed) return;
+    if (!myMove) return setHint({ i, note: "Unlock a character to get a power." });
+    if (blockedReason(myMove, { hp: myStart, max: myMax }, { hp: foeStart, max: foeMax }, q)) return;
+    fire("me");
+  }
+
+  // The islander uses its move from its power turn on, as soon as it can (a heal waits until it's under 60% HP).
+  useEffect(() => {
+    if (!foeMove || foeUsedAt !== null || botPowerAt < 0 || i < botPowerAt) return;
+    const self = { hp: foeStart, max: foeMax };
+    if (blockedReason(foeMove, self, { hp: myStart, max: myMax }, q)) return;
+    if (foeMove.needs === "hurt" && self.hp > self.max * 0.6) return;
+    fire("foe");
+    // Once per question, at its start.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [i]);
 
   // The clock: restarts on each question, stops once you've answered.
   useEffect(() => {
@@ -430,53 +489,70 @@ function Match({ mentor, islander, villain: vil, questions, seed, name, look, my
     const id = setInterval(() => setNow(performance.now() - startedAt.current), 100);
     return () => clearInterval(id);
   }, [i, reveal]);
-  const elapsed = reveal ? picked.ms : Math.min(now, LIMIT);
+  const elapsed = reveal ? picked.ms : Math.min(now, myLimit);
   useEffect(() => {
-    if (!reveal && now >= LIMIT) setPicked({ choice: null, ms: LIMIT });
-  }, [now, reveal]);
+    if (!reveal && now >= myLimit) setPicked({ choice: null, ms: myLimit });
+  }, [now, reveal, myLimit]);
 
-  // Attack follows coin strength too: your hits scale with yours, an islander's with theirs (mentors and villains: 100%).
-  const raw = reveal ? exchange(picked.choice === q.answer, picked.ms, bi.correct, bi.ms) : null;
-  const fx: Fx = raw ? { toThem: boosted(raw.toThem, st.me), toYou: boosted(raw.toYou, st.foe) } : null;
+  // Both answers in: damage each way, with coin strength and any move working (lib/battleMoves.ts resolve).
+  const res = reveal
+    ? resolve(
+        { answer: { right: picked.choice === q.answer, ms: picked.ms }, limitMs: myLimit, coin: st.me.mult, active: myAct, hp: myStart, max: myMax },
+        { answer: { right: bi.correct, ms: bi.ms }, limitMs: foeLimit, coin: st.foe.mult, active: foeAct, hp: foeStart, max: foeMax },
+      )
+    : null;
+  const fx: Fx = res ? { toThem: res.toThem, toYou: res.toYou } : null;
 
   // After the answer: the hits play out, the log updates, then the next question (or the knockout).
   useEffect(() => {
-    if (!picked || !fx) return;
+    if (!picked || !res) return;
     const b = bi;
     const right = picked.choice === q.answer;
-    const turn: Turn = { you: { choice: picked.choice, ms: picked.ms, pts: fx.toThem }, them: { correct: b.correct, ms: b.ms, pts: fx.toYou } };
+    const turn: Turn = {
+      you: { choice: picked.choice, ms: picked.ms, pts: res.toThem, heal: heal.me + res.healMe },
+      them: { correct: b.correct, ms: b.ms, pts: res.toYou, heal: heal.foe + res.healFoe },
+    };
+    const notes = (who: "me" | "foe") => res.notes.filter((n) => n.who === who).map((n) => n.text);
     const lines = [
       right ? `You answer in ${(picked.ms / 1000).toFixed(1)} s!` : picked.choice ? "You pick the wrong answer." : "Time's up!",
-      ...(fx.toThem ? [`${fx.toThem} damage to ${foe}.`] : []),
+      ...(res.toThem ? [`${res.toThem} damage to ${foe}.`] : []),
+      ...notes("foe"),
       b.correct ? `${foe} answers in ${(b.ms / 1000).toFixed(1)} s!` : `${foe} gets it wrong.`,
-      ...(fx.toYou ? [`${fx.toYou} damage to ${name}.`] : []),
+      ...(res.toYou ? [`${res.toYou} damage to ${name}.`] : []),
+      ...notes("me"),
     ];
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    setLog((l) => [...l, ...lines].slice(-3));
+    setLog((l) => [...l, ...lines].slice(-4));
     const id = setTimeout(() => {
       const next = [...turns, turn];
-      const ko = hpLeft(total(next, "you"), foeMax) === 0 || hpLeft(total(next, "them"), myMax) === 0;
+      const ko = hpLeft(lost(next, "them"), foeMax) === 0 || hpLeft(lost(next, "you"), myMax) === 0;
       if (ko || i + 1 >= ARENA.maxTurns) done.current(next, { myMax, foeMax });
       else {
         setTurns(next);
+        setMyAct(res.meAfter);
+        setFoeAct(res.foeAfter);
+        setHeal({ me: 0, foe: 0 });
         setPicked(null);
         setI(i + 1);
       }
     }, 2400);
     return () => clearTimeout(id);
-    // fx is derived from picked; listing it would restart the timer on every render.
+    // res is derived from picked; listing it would restart the timer on every render.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [picked]);
 
-  const dealt = total(turns, "you") + (fx?.toThem ?? 0);
-  const taken = total(turns, "them") + (fx?.toYou ?? 0);
-  const myHp = hpLeft(taken, myMax);
-  const foeHp = hpLeft(dealt, foeMax);
-  const left = Math.max(0, (LIMIT - elapsed) / 1000);
+  const myHp = hpLeft(myMax - myStart + (fx?.toYou ?? 0) - (res?.healMe ?? 0), myMax);
+  const foeHp = hpLeft(foeMax - foeStart + (fx?.toThem ?? 0) - (res?.healFoe ?? 0), foeMax);
+  const left = Math.max(0, (myLimit - elapsed) / 1000);
   const botDone = reveal || elapsed >= bi.ms;
   const pct = (hp: number, max: number = ARENA.hp) => `${(hp / max) * 100}%`;
-  // A power card is on screen (yours or the islander's). On short screens it takes the stage's place.
-  const powerOpen = (hint?.i === i && !!(hint.card || hint.loading)) || (fired && !!botCard && !reveal);
+  const moveNow = show?.i === i && !reveal && show.n !== moveOver ? show : null;
+  const fired = botCard?.i === i && !moveNow;
+  // A power card is on screen (yours or the islander's), once the move has played. On short screens it takes the stage's place.
+  const mineOpen = hint?.i === i && !!(hint.card || hint.loading) && !moveNow;
+  const powerOpen = mineOpen || (fired && !reveal);
+  const reason = myMove && !powerUsed && !reveal ? blockedReason(myMove, { hp: myStart, max: myMax }, { hp: foeStart, max: foeMax }, q) : "";
+  const choices = q.choices.filter((c) => !(gone?.i === i && c.id === gone.id));
   const pose = battlePose({ reveal, botDone, toThem: fx?.toThem ?? 0, toYou: fx?.toYou ?? 0, foeHp, myHp });
 
   return (
@@ -486,14 +562,15 @@ function Match({ mentor, islander, villain: vil, questions, seed, name, look, my
           <MyAvatar size={56} className="battle__face" />
           <div className="battle__meta">
             <p className="battle__name">
-              {name} <span className="battle__tag battle__tag--you">Player</span> <CoinBadge s={st.me} className="battle__coin" />
+              {name} <span className="battle__tag battle__tag--you">Player</span>
             </p>
-            <div className="battle__hp" aria-label={`Your HP ${myHp} of ${myMax}`}>
+            <div className={`battle__hp${moveNow?.who === "me" && moveNow.kind === "heal" ? " is-heal" : ""}`} aria-label={`Your HP ${myHp} of ${myMax}`}>
               <span style={{ width: pct(myHp, myMax) }} />
             </div>
             <small>
-              {myHp}<span className="battle__hpnum-max"> / {myMax}</span> HP
+              <span className="battle__hpnum">{myHp}<span className="battle__hpnum-max"> / {myMax}</span> HP</span> <CoinBadge s={st.me} className="battle__coin" />
             </small>
+            {myAct && <span className={`battle__fxbadge battle__fxbadge--${myAct.move.kind}`}>{myAct.move.short}</span>}
           </div>
         </div>
         <div className="battle__vs">
@@ -504,14 +581,15 @@ function Match({ mentor, islander, villain: vil, questions, seed, name, look, my
           <div className="battle__meta">
             <p className="battle__name">
               <span className={`battle__tag${vil ? " battle__tag--villain" : ""}`}>{vil ? (vil.kind === "boss" ? "Big boss" : "Villain") : islander ? "Islander" : "Mentor"}</span>
-              <span className="battle__tag">Bot</span> {foe} {islander && <CoinBadge s={st.foe} className="battle__coin" />}
+              <span className="battle__tag">Bot</span> {foe}
             </p>
-            <div className="battle__hp battle__hp--foe" aria-label={`${foe}'s HP ${foeHp} of ${foeMax}`}>
+            <div className={`battle__hp battle__hp--foe${moveNow?.who === "foe" && moveNow.kind === "heal" ? " is-heal" : ""}`} aria-label={`${foe}'s HP ${foeHp} of ${foeMax}`}>
               <span style={{ width: pct(foeHp, foeMax) }} />
             </div>
             <small>
-              {foeHp}<span className="battle__hpnum-max"> / {foeMax}</span> HP
+              <span className="battle__hpnum">{foeHp}<span className="battle__hpnum-max"> / {foeMax}</span> HP</span> {islander && <CoinBadge s={st.foe} className="battle__coin" />}
             </small>
+            {foeAct && <span className={`battle__fxbadge battle__fxbadge--${foeAct.move.kind}`}>{foeAct.move.short}</span>}
           </div>
           {who && <ArtSlot id={who.face} className="battle__face" alt={foe} />}
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -546,18 +624,26 @@ function Match({ mentor, islander, villain: vil, questions, seed, name, look, my
               {islander && <IslanderSprite c={islander} pose={pose} />}
               {vil && <VillainFigure v={vil} pose={pose} className="ui-art battle__mentor battle__islander battle__villain" />}
               {fx?.toThem ? <span className="battle__dmg">-{fx.toThem}</span> : null}
+              {moveNow?.who === "foe" && <span key={moveNow.n} className={`battle__movefx battle__movefx--${moveNow.kind}`} aria-hidden />}
             </div>
           </div>
           <div className="battle__anchor battle__anchor--me">
             <div className={`battle__spot battle__spot--me ${fx?.toYou ? "is-hit-late" : ""} ${fx?.toThem ? "is-lunge" : ""}`} key={`me-${i}-${reveal}`}>
               <PlayerBack look={look} />
+              {moveNow?.who === "me" && <span key={moveNow.n} className={`battle__movefx battle__movefx--${moveNow.kind}`} aria-hidden />}
               {fx?.toYou ? <span className="battle__dmg battle__dmg--late">-{fx.toYou}</span> : null}
             </div>
           </div>
         </div>
-        {fired && foePower && !reveal && <p className="battle__banner">{foePower.name}!</p>}
+        {/* The special move, Pokémon-style: the move name big, then its plain effect. */}
+        {moveNow && (
+          <p key={moveNow.n} className={`battle__moveban battle__moveban--${moveNow.kind}${moveNow.who === "foe" ? " is-foe" : ""}`} role="status">
+            <b>{moveNow.title}</b>
+            <span>{moveNow.line}</span>
+          </p>
+        )}
         {hint?.i === i && hint.note && <p className="battle__powernote" role="status">{hint.note}</p>}
-        <p className="battle__status" hidden={fired && !reveal}>{reveal ? "" : botDone ? `${foe} has answered…` : `${foe} is thinking…`}</p>
+        <p className="battle__status" hidden={!!moveNow}>{reveal ? "" : botDone ? `${foe} has answered…` : `${foe} is thinking…`}</p>
         <ol className="battle__log" aria-live="polite">
           {log.map((l, k) => (
             <li key={`${i}-${k}-${l}`}>{l}</li>
@@ -566,18 +652,18 @@ function Match({ mentor, islander, villain: vil, questions, seed, name, look, my
       </div>
 
       {/* A power's live card sits under the stage as one tidy strip, so it never covers the fighters (owner 2026-12-13: "think like a designer"). */}
-      {hint?.i === i && (hint.card || hint.loading) ? (
+      {mineOpen && hint ? (
         <div className="battle__power battle__power--mine" role="region" aria-label={`Your power: ${myPower?.name}`}>
           <p className="battle__power-who">
-            <b>You used {myPower?.name}</b>
+            <b>{myMove?.card ?? myPower?.name} · live</b>
             <button type="button" className="battle__power-close" onClick={() => setHint(null)} aria-label="Hide the power card">×</button>
           </p>
           {hint.card ? <PowerCardView card={hint.card} power={myPower} strip /> : <p className="battle__power-wait">Reading CoinGecko…</p>}
         </div>
-      ) : fired && botCard && !reveal ? (
+      ) : fired && botCard && foeUsedAt === i && !reveal ? (
         <div className="battle__power battle__power--foe" role="region" aria-label={`${foe}'s power: ${foePower?.name}`}>
           <p className="battle__power-who">
-            <b>{foe} used {foePower?.name}</b>
+            <b>{foeMove?.card ?? foePower?.name} · live</b>
             <button type="button" className="battle__power-close" onClick={() => setBotCard(null)} aria-label="Hide the power card">×</button>
           </p>
           <PowerCardView card={botCard.card} power={foePower} strip />
@@ -587,8 +673,21 @@ function Match({ mentor, islander, villain: vil, questions, seed, name, look, my
       <div className="battle__panel">
         <div className="battle__side">
           <span className="battle__btn is-on">Moves</span>
-          <button type="button" className={`battle__btn battle__btn--power${powerUsed ? " is-used" : ""}${!myPower ? " is-none" : ""}`} onClick={firePower} disabled={reveal || powerUsed} title={myPower ? `${myPower.name}: ${myPower.what}` : "Unlock a character to get a power"}>
-            {powerUsed ? "Used" : "Power"}
+          <button
+            type="button"
+            className={`battle__btn battle__btn--power${powerUsed ? " is-used" : ""}${!myMove ? " is-none" : ""}${reason ? " is-wait" : ""}`}
+            onClick={firePower}
+            disabled={reveal || powerUsed || !!reason}
+            title={myMove && myPower ? `${myPower.name}: ${myMove.short}` : "Unlock a character to get a power"}
+          >
+            {powerUsed ? "Used" : myMove && myPower ? (
+              <>
+                <b>{myPower.name}</b>
+                <small>{reason || myMove.short}</small>
+              </>
+            ) : (
+              "Power"
+            )}
           </button>
           <button type="button" className="battle__btn" onClick={onQuit}>
             Forfeit
@@ -606,12 +705,13 @@ function Match({ mentor, islander, villain: vil, questions, seed, name, look, my
                 </p>
               )}
               <h2>{q.prompt}</h2>
+              {clue?.i === i && <p className="battle__clue">Clue: {clue.text}</p>}
             </div>
           </div>
           {/* Owner rule: every live question shows its data (a chart, a dial or a list) above the answers. */}
           {q.visual && <VisualView visual={q.visual} className="battle__data" tag={`Live · CoinGecko · ${q.data ? new Date(q.data.fetchedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : ""}`} />}
-          <div className={`battle__moves battle__moves--${q.choices.length}`}>
-            {q.choices.map((c, k) => {
+          <div className={`battle__moves battle__moves--${choices.length}`}>
+            {choices.map((c, k) => {
               const state = !reveal ? "" : c.id === q.answer ? "is-right" : c.id === picked.choice ? "is-wrong" : "is-dim";
               return (
                 <button key={c.id} type="button" className={`battle__move ${state} ${reveal && c.id === picked.choice ? "is-picked" : ""}`} disabled={reveal} onClick={() => setPicked({ choice: c.id, ms: Math.round(performance.now() - startedAt.current) })}>
@@ -633,8 +733,8 @@ function Result({ view, onAgain, onBack, onVillain }: { view: Extract<View, { ki
   const vil = villain(view.villain);
   const who = islander || vil ? undefined : MENTORS[view.world];
   // HP left on each side at the end.
-  const you = hpLeft(total(view.turns, "them"), view.myMax);
-  const them = hpLeft(total(view.turns, "you"), view.foeMax);
+  const you = hpLeft(lost(view.turns, "you"), view.myMax);
+  const them = hpLeft(lost(view.turns, "them"), view.foeMax);
   const qAt = (k: number) => view.questions[k % view.questions.length];
   const right = view.turns.filter((t, k) => t.you.choice === qAt(k).answer).length;
   const p = useProgression();

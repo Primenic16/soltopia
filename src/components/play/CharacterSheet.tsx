@@ -4,6 +4,7 @@
 // Arena" lets you try them as an opponent first. $TOPIA is game money only.
 import Link from "next/link";
 import { boosted } from "@/content/charCoins";
+import { moveOf } from "@/lib/battleMoves";
 import { CoinBadge, StrengthLine, useStrength } from "./CoinStrength";
 import { useEffect, useRef } from "react";
 import { PERKS, powerOf } from "@/content/powers";
@@ -31,6 +32,7 @@ export function CharacterSheet({
 }) {
   const power = powerOf(c.id);
   const strength = useStrength(c.id);
+  const move = moveOf(c.id);
   // A live sample of the card on Solana (per-coin powers) or the whole market. Missions-only powers aren't sampled.
   const sample = usePowerCard(power, "solana", !!power && !power.missionOnly);
   const price = charPrice(c);
@@ -52,6 +54,7 @@ export function CharacterSheet({
           <img className="csheet__art" src={charArt(c)} alt={`${c.name}, ${c.style.toLowerCase()}`} />
           <div className="csheet__who">
             <span className="csheet__tier">{c.tier === 0 ? "Free starter" : `Tier ${c.tier}`}</span>
+            {move?.healer && <span className="healer-tag">Healer</span>}
             <b className="csheet__name">{c.name}</b>
             <p className="csheet__style">{c.style}</p>
             <p className="csheet__hp">
@@ -71,6 +74,11 @@ export function CharacterSheet({
           {power ? (
             <>
               <b className="csheet__power">{power.name}</b>
+              {move && (
+                <p className="csheet__inbattle">
+                  In battle: <b>{move.short}</b> <small>(once a fight)</small>
+                </p>
+              )}
               <p className="csheet__what">{power.what}</p>
               {power.missionOnly ? (
                 <p className="csheet__note">Works inside missions only, as a spot-the-risk exercise.</p>
