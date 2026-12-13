@@ -346,7 +346,7 @@ function Match({ mentor, questions, seed, name, look, worldTitle, onQuit, onDone
             </div>
             <h2>{q.prompt}</h2>
           </div>
-          <div className="battle__moves">
+          <div className={`battle__moves battle__moves--${q.choices.length}`}>
             {q.choices.map((c, k) => {
               const state = !reveal ? "" : c.id === q.answer ? "is-right" : c.id === picked.choice ? "is-wrong" : "is-dim";
               return (

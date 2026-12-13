@@ -2030,3 +2030,17 @@ button.battle__btn:focus-visible, .battle__move:focus-visible { outline: 3px sol
 .battle .battle__spot { display: block; }
 .battle .battle__mentor, .battle .battle__me { display: block; margin: 0 auto; }
 @media (min-width: 701px) { .battle__stage { height: clamp(240px, min(34vw, 44vh), 400px); } }
+/* Depth like the reference (lead 2026-12-13): you big in the foreground, cut by the bottom edge;
+   the mentor smaller, higher and further away. */
+.battle .battle__spot--me { left: 5%; bottom: -14%; height: 104%; }
+.battle .battle__spot--foe { right: 14%; bottom: 40%; height: 44%; }
+.battle .battle__spot--me .battle__ring { bottom: 10%; }
+/* 3 answers: one row of 3 on desktop; on phones 2 + 1 full width. Never an empty cell. */
+.battle__moves--3 { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 700px) {
+  .battle .battle__spot--me { left: 2%; bottom: -12%; height: 100%; }
+  .battle .battle__spot--foe { right: 8%; bottom: 42%; height: 42%; }
+  .battle__moves--3 { grid-template-columns: 1fr 1fr; }
+  .battle__moves--3 .battle__move:last-child { grid-column: 1 / -1; }
+}
+.battle__moves--5 .battle__move:last-child { grid-column: 1 / -1; }
