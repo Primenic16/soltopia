@@ -2739,7 +2739,11 @@ button.battle__btn:focus-visible, .battle__move:focus-visible { outline: 3px sol
 
 /* Story lines (content/story.ts): what the villain or mentor says, in the fight log and on the result screen. */
 .battle__log li.is-say { background: #fff8e1; border-left: 4px solid #f2c14e; font-style: italic; }
-@media (max-width: 700px) { .battle__log li.is-say:last-child { white-space: normal; overflow: visible; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; font-size: 0.74rem; } }
+/* A quote always shows in full (lead QC 2026-12-13): it wraps, never truncates. The longest (99 characters) takes 3 lines at 375. */
+@media (max-width: 700px) {
+  .battle__log:has(li.is-say:last-child) { max-width: 70%; }
+  .battle__log li.is-say:last-child { white-space: normal; overflow: visible; text-overflow: clip; font-size: 0.72rem; line-height: 1.3; }
+}
 .arena-result__say { margin: 0; max-width: 34rem; text-align: center; font-weight: 700; font-style: italic; }
 .arena-result__say b { font-style: normal; }
 .casebook__cover-line { margin: 0; font-weight: 700; color: var(--c-ink-soft, #5b5675); }
