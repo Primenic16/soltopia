@@ -201,8 +201,8 @@ function GearRack({ owned, equipped }: { owned: string[]; equipped: string[] }) 
 }
 
 const LIMIT = ARENA.secondsPerQuestion * 1000;
-/** The arena scene (creator-heads art/arena/drafts/arena_scene_v1.png, 1536x1024), with a blue ring and a red ring in the floor. */
-const ARENA_SCENE = "/art/flat/arena/arena.webp";
+/** The arena scene, ring-free floor (creator-heads 4df966a3, 4K master, image QC pass). arena.webp has the rings painted in. */
+const ARENA_SCENE = "/art/flat/arena/arena_norings.webp";
 
 /** The mentor on the stage: the reaction pose when it has passed QC, else the full-body art. */
 function MentorSprite({ art, pose, alt }: { art: string; pose: BattlePose; alt: string }) {
@@ -354,6 +354,9 @@ function Match({ mentor, questions, seed, name, look, myMax, worldTitle, onQuit,
         <div className="battle__arena">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img className="battle__arena-bg" src={ARENA_SCENE} alt="" aria-hidden draggable={false} />
+          {/* The rings are drawn in code on the ring-free floor, where the painted ones were (QC 2026-12-13). */}
+          <span className="battle__floor-ring battle__floor-ring--blue" aria-hidden />
+          <span className="battle__floor-ring battle__floor-ring--red" aria-hidden />
           <div className="battle__anchor battle__anchor--foe">
             <div
               className={`battle__spot battle__spot--foe ${fx?.toThem ? "is-hit" : ""} ${fx?.toYou ? "is-lunge-foe" : ""}`}
