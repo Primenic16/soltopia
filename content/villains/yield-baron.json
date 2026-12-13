@@ -1,0 +1,295 @@
+{
+  "id": "yield-baron",
+  "name": "The Yield Baron",
+  "world": "risk-strategy",
+  "case": "Celsius (2022)",
+  "status": "draft",
+  "questions": [
+    {
+      "kind": "choice",
+      "id": "yield-baron-where",
+      "phase": "conquer",
+      "prompt": "A platform offers 18% a year and calls it \"safe\", while banks pay about 4%. What's the first question to ask?",
+      "choices": [
+        {
+          "id": "source",
+          "label": "Where does the extra return come from?"
+        },
+        {
+          "id": "double",
+          "label": "How fast can my money double?"
+        },
+        {
+          "id": "friends",
+          "label": "Which friends should I bring in?"
+        }
+      ],
+      "answer": "source",
+      "explain": "Return is paid for with risk. If you can't see where a high yield comes from, the risk is hidden from you."
+    },
+    {
+      "kind": "choice",
+      "id": "yield-baron-riskreward",
+      "phase": "conquer",
+      "prompt": "A higher promised return usually means what?",
+      "choices": [
+        {
+          "id": "risk",
+          "label": "Higher risk"
+        },
+        {
+          "id": "safe",
+          "label": "A safer deal"
+        },
+        {
+          "id": "sure",
+          "label": "A guaranteed payout"
+        }
+      ],
+      "answer": "risk",
+      "explain": "Risk and reward go together. A platform that pays much more than others is usually taking bigger risks with your money."
+    },
+    {
+      "kind": "choice",
+      "id": "yield-baron-counterparty",
+      "phase": "conquer",
+      "prompt": "What is counterparty risk?",
+      "choices": [
+        {
+          "id": "pay",
+          "label": "The risk that the other side can't pay you back"
+        },
+        {
+          "id": "price",
+          "label": "The risk that the price goes up"
+        },
+        {
+          "id": "fees",
+          "label": "The risk that fees change"
+        }
+      ],
+      "answer": "pay",
+      "explain": "When you hand coins to a platform, you depend on it to give them back. If it fails, you can lose them even if the coin itself is fine."
+    },
+    {
+      "kind": "choice",
+      "id": "yield-baron-freeze",
+      "phase": "conquer",
+      "prompt": "Celsius froze withdrawals in June 2022. What did that mean for customers?",
+      "choices": [
+        {
+          "id": "stuck",
+          "label": "They couldn't take their coins out"
+        },
+        {
+          "id": "free",
+          "label": "Their fees were waived"
+        },
+        {
+          "id": "faster",
+          "label": "Their withdrawals got faster"
+        }
+      ],
+      "answer": "stuck",
+      "explain": "Customers saw balances on their screens but couldn't move them. Celsius filed for bankruptcy a month later."
+    },
+    {
+      "kind": "choice",
+      "id": "yield-baron-lend",
+      "phase": "conquer",
+      "prompt": "When you deposit coins on a lending platform to earn yield, who controls them?",
+      "choices": [
+        {
+          "id": "platform",
+          "label": "The platform, which can lend them out or lose them"
+        },
+        {
+          "id": "you",
+          "label": "You, at all times"
+        },
+        {
+          "id": "chain",
+          "label": "The blockchain, which keeps them locked"
+        }
+      ],
+      "answer": "platform",
+      "explain": "To pay you yield, the platform lends or invests your coins. You're trusting it to manage that risk well."
+    },
+    {
+      "kind": "choice",
+      "id": "yield-baron-mashinsky",
+      "phase": "conquer",
+      "prompt": "What does the court record say about Celsius founder Alex Mashinsky?",
+      "choices": [
+        {
+          "id": "plea",
+          "label": "He pleaded guilty to fraud and was sentenced to 12 years"
+        },
+        {
+          "id": "cleared",
+          "label": "He was cleared of all charges"
+        },
+        {
+          "id": "never",
+          "label": "He was never charged"
+        }
+      ],
+      "answer": "plea",
+      "explain": "Alex Mashinsky pleaded guilty to fraud in a US court in December 2024. He was sentenced to 12 years in May 2025."
+    },
+    {
+      "kind": "choice",
+      "id": "yield-baron-diversify",
+      "phase": "conquer",
+      "prompt": "What does diversification mean?",
+      "choices": [
+        {
+          "id": "spread",
+          "label": "Spreading your money so one failure doesn't sink everything"
+        },
+        {
+          "id": "allin",
+          "label": "Putting everything into the best coin"
+        },
+        {
+          "id": "daily",
+          "label": "Trading every day"
+        }
+      ],
+      "answer": "spread",
+      "explain": "If everything sits on one platform and that platform freezes, everything is stuck. Spreading out limits the damage from one failure."
+    },
+    {
+      "kind": "choice",
+      "id": "yield-baron-paused",
+      "phase": "conquer",
+      "prompt": "A platform shows \"Withdrawals paused\" for weeks, with no end date. Why is that a warning sign?",
+      "choices": [
+        {
+          "id": "funds",
+          "label": "It may not have enough to pay everyone back"
+        },
+        {
+          "id": "speed",
+          "label": "It's just upgrading for speed"
+        },
+        {
+          "id": "bonus",
+          "label": "It means a bonus is on the way"
+        }
+      ],
+      "answer": "funds",
+      "explain": "A healthy platform can pay out on request. A long pause with no date often means the money isn't there."
+    },
+    {
+      "kind": "choice",
+      "id": "yield-baron-greed",
+      "phase": "conquer",
+      "prompt": "When the market is greedy, what tends to happen to risk?",
+      "choices": [
+        {
+          "id": "bigger",
+          "label": "People take bigger risks without noticing"
+        },
+        {
+          "id": "smaller",
+          "label": "Everyone becomes more careful"
+        },
+        {
+          "id": "none",
+          "label": "Risk disappears for a while"
+        }
+      ],
+      "answer": "bigger",
+      "explain": "Good times make high yields feel normal. That's when people stop asking where the returns come from."
+    },
+    {
+      "kind": "choice",
+      "id": "yield-baron-afford",
+      "phase": "conquer",
+      "prompt": "Why do people say you should only risk what you can afford to lose?",
+      "choices": [
+        {
+          "id": "fall",
+          "label": "Because crypto prices and platforms can fail fast"
+        },
+        {
+          "id": "up",
+          "label": "Because prices only go up"
+        },
+        {
+          "id": "tax",
+          "label": "Because the tax is lower"
+        }
+      ],
+      "answer": "fall",
+      "explain": "Prices can drop sharply, and platforms can freeze or collapse. Money you need for rent or bills shouldn't be in that position."
+    },
+    {
+      "kind": "choice",
+      "id": "yield-baron-ponzi",
+      "phase": "conquer",
+      "prompt": "How can a platform pay old users a high yield with no real income?",
+      "choices": [
+        {
+          "id": "new",
+          "label": "By paying them with new users' deposits"
+        },
+        {
+          "id": "magic",
+          "label": "By printing extra coins at no cost"
+        },
+        {
+          "id": "free",
+          "label": "By using the blockchain's free money"
+        }
+      ],
+      "answer": "new",
+      "explain": "Paying old users with new deposits only works while new money keeps arriving. When it slows down, withdrawals stop."
+    },
+    {
+      "kind": "choice",
+      "id": "yield-baron-guaranteed",
+      "phase": "conquer",
+      "prompt": "What do \"guaranteed\" and \"risk-free\" mean in a crypto yield advert?",
+      "choices": [
+        {
+          "id": "claim",
+          "label": "They're marketing words, because no crypto return is guaranteed"
+        },
+        {
+          "id": "law",
+          "label": "The law backs up the promise"
+        },
+        {
+          "id": "insured",
+          "label": "A bank insures the deposit"
+        }
+      ],
+      "answer": "claim",
+      "explain": "Crypto deposits on a platform are usually not insured the way bank savings are. A promise is only as good as the company making it."
+    },
+    {
+      "kind": "choice",
+      "id": "yield-baron-size",
+      "phase": "conquer",
+      "prompt": "What is position size?",
+      "choices": [
+        {
+          "id": "much",
+          "label": "How much of your money goes into one bet"
+        },
+        {
+          "id": "price",
+          "label": "The price of one coin"
+        },
+        {
+          "id": "count",
+          "label": "The number of coins in existence"
+        }
+      ],
+      "answer": "much",
+      "explain": "Keeping each position small means one bad outcome, like a frozen platform, can't wipe you out."
+    }
+  ]
+}

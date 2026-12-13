@@ -2,9 +2,23 @@
 // Flat 2D layers, QC pass 2bafe63. Every layer of one base shares the same canvas, so the creator just
 // stacks the build, then the hair, at the same size and position. Files: tools/export_player_web.py.
 
+import { OUTFITS_READY, outfitLayers, type Wear } from "./outfits.ts";
+
 export type PlayerBase = "female" | "male";
 
-export type PlayerLook = { base: PlayerBase; build: string; hair: string; skin?: string; hairColor?: string; /** A CLOTHES id; none = the drawn tee and shorts. */ outfit?: string };
+export type PlayerLook = {
+  base: PlayerBase;
+  build: string;
+  hair: string;
+  skin?: string;
+  hairColor?: string;
+  /** Old shop: a CLOTHES id; none = the drawn tee and shorts. Replaced by `wear` once OUTFITS_READY. */
+  outfit?: string;
+  /** Clothes shop: one item per slot (content/outfits.ts). Missing = the default outfit. */
+  wear?: Wear;
+  /** Ready-made character (content/players.ts), drawn whole instead of the layers once CAST_READY. */
+  character?: string;
+};
 
 /**
  * Clothes (character designer, ee99086): one layer per base and build, the same for every skin,
@@ -107,6 +121,13 @@ export const PLAYER_OPTIONS: Record<PlayerBase, { builds: Option[]; hair: Option
 /** Width / height of every creator layer (shared canvas). */
 export const LAYER_RATIO = 596 / 1440; // widened from 540 (QC 2026-12-11: plus-build thumb clipped)
 
+/** The player's own look, or the default for their gender. */
+export const lookOf = (profile: { look?: PlayerLook; gender: string | null }): PlayerLook =>
+  profile.look ?? DEFAULT_LOOK[profile.gender === "male" ? "male" : "female"];
+
+/** Where the drawn figure sits in its 596×1440 canvas: feet this far above the bottom edge (share of the height). */
+export const FIGURE_FEET = 0.045;
+
 export const DEFAULT_LOOK: Record<PlayerBase, PlayerLook> = {
   female: { base: "female", build: "athletic", hair: "low_ponytail" },
   male: { base: "male", build: "athletic", hair: "textured_short" },
@@ -114,8 +135,15 @@ export const DEFAULT_LOOK: Record<PlayerBase, PlayerLook> = {
 
 const num = (list: Option[], id: string) => String(list.findIndex((o) => o.id === id) + 1).padStart(2, "0");
 
-/** The drawn layers for a look, bottom first: build, clothes (if any), hair. Unknown ids fall back to the defaults. */
-export function lookLayers(look: PlayerLook): { build: string; clothes: string | null; hair: string } {
+/**
+ * The drawn layers for a look, in the planned head-restructure order (owner 2026-12-12):
+ * back hair → body → clothes → head + neck → brows → front hair.
+ * Today the hair layer still carries the face, so hairBack, head and brows are null and the whole
+ * hair is the front hair. When the new heads land, only this function changes.
+ * Unknown ids fall back to the defaults.
+ */
+export type LookLayers = { hairBack: string | null; body: string; clothes: string[]; head: string | null; brows: string | null; hairFront: string };
+export function lookLayers(look: PlayerLook): LookLayers {
   const opts = PLAYER_OPTIONS[look.base];
   const def = DEFAULT_LOOK[look.base];
   const build = opts.builds.some((o) => o.id === look.build) ? look.build : def.build;
@@ -123,7 +151,22 @@ export function lookLayers(look: PlayerLook): { build: string; clothes: string |
   const skin = swatch(SKIN_TONES, look.skin).id;
   const colour = swatch(HAIR_COLORS, look.hairColor).id;
   const dir = `/art/flat/player/${look.base}/creator/${skin}`;
-  const outfit = CLOTHES.some((c) => c.id === look.outfit) ? look.outfit : null;
-  const clothes = outfit ? `/art/flat/player/${look.base}/creator/clothes/${outfit}_${build}.webp` : null;
-  return { build: `${dir}/build_${build}.webp`, clothes, hair: `${dir}/${colour}/hair_${num(opts.hair, hair)}_${hair}.webp` };
+  let body: string;
+  let clothes: string[];
+  if (OUTFITS_READY) {
+    // Clothes shop: the swim base, then one layer per worn slot.
+    body = `${dir}/base_${build}.webp`;
+    clothes = outfitLayers(look, build);
+  } else {
+    // Old shop: the build already wears a tee and shorts; one optional clothes layer on top.
+    const outfit = CLOTHES.some((c) => c.id === look.outfit) ? look.outfit : null;
+    body = `${dir}/build_${build}.webp`;
+    clothes = outfit ? [`/art/flat/player/${look.base}/creator/clothes/${outfit}_${build}.webp`] : [];
+  }
+  return { hairBack: null, body, clothes, head: null, brows: null, hairFront: `${dir}/${colour}/hair_${num(opts.hair, hair)}_${hair}.webp` };
+}
+
+/** Every layer path to draw, bottom first. */
+export function layerList(l: LookLayers): string[] {
+  return [l.hairBack, l.body, ...l.clothes, l.head, l.brows, l.hairFront].filter((x): x is string => !!x);
 }

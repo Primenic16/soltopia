@@ -1,0 +1,295 @@
+{
+  "id": "nocoin",
+  "name": "Queen Nocoin",
+  "world": "crypto-basics",
+  "case": "OneCoin (2014–2017)",
+  "status": "draft",
+  "questions": [
+    {
+      "kind": "choice",
+      "id": "nocoin-private",
+      "phase": "conquer",
+      "prompt": "Queen Nocoin says her coin runs on a private blockchain that only her team can see. Why is that a red flag?",
+      "choices": [
+        {
+          "id": "check",
+          "label": "Nobody outside can check that the coins exist"
+        },
+        {
+          "id": "slow",
+          "label": "Private chains are always slower"
+        },
+        {
+          "id": "logo",
+          "label": "Private coins can't have a logo"
+        }
+      ],
+      "answer": "check",
+      "explain": "A real coin's record is public, so anyone can check every coin and every payment. If only the seller can see the record, you have to take their word for it."
+    },
+    {
+      "kind": "choice",
+      "id": "nocoin-public",
+      "phase": "conquer",
+      "prompt": "What makes a blockchain public?",
+      "choices": [
+        {
+          "id": "anyone",
+          "label": "Anyone can read it and check its records"
+        },
+        {
+          "id": "owner",
+          "label": "One company decides who can read it"
+        },
+        {
+          "id": "paid",
+          "label": "Only paying members can see it"
+        }
+      ],
+      "answer": "anyone",
+      "explain": "On a public blockchain like Bitcoin or Solana, the whole record is open. Anyone can download it or look it up in a block explorer and check it for themselves."
+    },
+    {
+      "kind": "choice",
+      "id": "nocoin-explorer",
+      "phase": "conquer",
+      "prompt": "Where can you check that a Bitcoin payment really happened?",
+      "choices": [
+        {
+          "id": "explorer",
+          "label": "On a block explorer, which reads the public chain"
+        },
+        {
+          "id": "site",
+          "label": "On the seller's own website"
+        },
+        {
+          "id": "email",
+          "label": "In an email from the coin's team"
+        }
+      ],
+      "answer": "explorer",
+      "explain": "A block explorer shows what is actually written on the chain. A seller's website or email only shows what the seller wants you to see."
+    },
+    {
+      "kind": "choice",
+      "id": "nocoin-onecoin",
+      "phase": "conquer",
+      "prompt": "OneCoin sold its coins from 2014 to 2017. What did prosecutors say was missing?",
+      "choices": [
+        {
+          "id": "chain",
+          "label": "A real blockchain that anyone could check"
+        },
+        {
+          "id": "logo",
+          "label": "A logo and a website"
+        },
+        {
+          "id": "price",
+          "label": "A price shown to buyers"
+        }
+      ],
+      "answer": "chain",
+      "explain": "OneCoin had a website, a logo and a price on its screens. US prosecutors said it lacked a true blockchain, meaning a public one that anyone could verify."
+    },
+    {
+      "kind": "choice",
+      "id": "nocoin-setprice",
+      "phase": "conquer",
+      "prompt": "Who set OneCoin's price?",
+      "choices": [
+        {
+          "id": "company",
+          "label": "The company itself"
+        },
+        {
+          "id": "market",
+          "label": "Buyers and sellers on open exchanges"
+        },
+        {
+          "id": "miners",
+          "label": "Miners around the world"
+        }
+      ],
+      "answer": "company",
+      "explain": "Prosecutors said OneCoin's price was set by the company, not by people trading it. A price that only the seller controls tells you nothing about what the coin is worth."
+    },
+    {
+      "kind": "choice",
+      "id": "nocoin-raised",
+      "phase": "conquer",
+      "prompt": "About how much money did investors put into OneCoin?",
+      "choices": [
+        {
+          "id": "4b",
+          "label": "More than $4 billion"
+        },
+        {
+          "id": "4m",
+          "label": "Around $4 million"
+        },
+        {
+          "id": "400k",
+          "label": "Around $400,000"
+        }
+      ],
+      "answer": "4b",
+      "explain": "According to US prosecutors, investors around the world put in more than $4 billion, which makes OneCoin one of the biggest frauds in crypto history."
+    },
+    {
+      "kind": "choice",
+      "id": "nocoin-ruja",
+      "phase": "conquer",
+      "prompt": "What happened to OneCoin's founder, Ruja Ignatova?",
+      "choices": [
+        {
+          "id": "missing",
+          "label": "She disappeared in 2017 and is still wanted by the FBI"
+        },
+        {
+          "id": "jail",
+          "label": "She is serving a sentence in a US prison"
+        },
+        {
+          "id": "ceo",
+          "label": "She still runs the company today"
+        }
+      ],
+      "answer": "missing",
+      "explain": "Ruja Ignatova vanished in October 2017. The FBI added her to its Ten Most Wanted list in June 2022, and she is still missing."
+    },
+    {
+      "kind": "choice",
+      "id": "nocoin-exit",
+      "phase": "conquer",
+      "prompt": "A coin can only be sold back on its own company's website. What's the problem?",
+      "choices": [
+        {
+          "id": "exit",
+          "label": "You may never be able to swap it for real money"
+        },
+        {
+          "id": "fees",
+          "label": "The fees are a little higher"
+        },
+        {
+          "id": "slow",
+          "label": "Payments take a bit longer"
+        }
+      ],
+      "answer": "exit",
+      "explain": "Real coins trade on many independent exchanges. If the only buyer is the company that sold it to you, the company decides whether you ever get your money back."
+    },
+    {
+      "kind": "choice",
+      "id": "nocoin-listings",
+      "phase": "conquer",
+      "prompt": "What can CoinGecko show you that helps spot a fake coin?",
+      "choices": [
+        {
+          "id": "markets",
+          "label": "Which real exchanges trade it, and how much"
+        },
+        {
+          "id": "future",
+          "label": "Which coins will rise next"
+        },
+        {
+          "id": "home",
+          "label": "The founder's home address"
+        }
+      ],
+      "answer": "markets",
+      "explain": "CoinGecko lists the exchanges where a coin trades and how much changes hands. A coin that is sold everywhere but traded nowhere is a warning sign."
+    },
+    {
+      "kind": "choice",
+      "id": "nocoin-mcap",
+      "phase": "conquer",
+      "prompt": "What is a coin's market cap?",
+      "choices": [
+        {
+          "id": "times",
+          "label": "Its price times the number of coins out there"
+        },
+        {
+          "id": "price",
+          "label": "The price of one coin"
+        },
+        {
+          "id": "profit",
+          "label": "The profit its team made"
+        }
+      ],
+      "answer": "times",
+      "explain": "Market cap multiplies the price by the supply. It only means something when the price comes from real trading and the supply can be checked on a public chain."
+    },
+    {
+      "kind": "choice",
+      "id": "nocoin-nodes",
+      "phase": "conquer",
+      "prompt": "Who keeps Bitcoin's record?",
+      "choices": [
+        {
+          "id": "nodes",
+          "label": "Thousands of computers that anyone can run"
+        },
+        {
+          "id": "bank",
+          "label": "One central bank"
+        },
+        {
+          "id": "company",
+          "label": "The founder's company"
+        }
+      ],
+      "answer": "nodes",
+      "explain": "Bitcoin's record is copied on thousands of computers called nodes, and anyone can run one. No single company can quietly change it."
+    },
+    {
+      "kind": "choice",
+      "id": "nocoin-recruit",
+      "phase": "conquer",
+      "prompt": "A seller says: \"Bring in friends and earn a bonus on everything they buy.\" What does that sound like?",
+      "choices": [
+        {
+          "id": "pyramid",
+          "label": "A pyramid-style scheme paid by new recruits"
+        },
+        {
+          "id": "normal",
+          "label": "How every real coin works"
+        },
+        {
+          "id": "airdrop",
+          "label": "A normal free airdrop"
+        }
+      ],
+      "answer": "pyramid",
+      "explain": "OneCoin was sold through a network that paid people for recruiting others. When the money mostly comes from new buyers, the scheme falls apart once new buyers stop coming."
+    },
+    {
+      "kind": "choice",
+      "id": "nocoin-address",
+      "phase": "conquer",
+      "prompt": "How can you check that a token on Solana is the real one?",
+      "choices": [
+        {
+          "id": "explorer",
+          "label": "Look up its address on a block explorer"
+        },
+        {
+          "id": "logo",
+          "label": "Check that its logo looks official"
+        },
+        {
+          "id": "ads",
+          "label": "Trust the biggest advert"
+        }
+      ],
+      "answer": "explorer",
+      "explain": "Anyone can copy a name and a logo. The token's address on the chain is unique, and an explorer shows its real supply and history."
+    }
+  ]
+}

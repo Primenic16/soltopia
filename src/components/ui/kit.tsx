@@ -281,12 +281,12 @@ export function BarChart({ data, label, compact }: { data: BarDatum[]; label: st
 }
 
 /* ---------- floating pill nav ---------- */
-export type NavTab = { id: string; href: string; label: string; icon: ReactNode; dot?: string; /** Shown instead of the icon (the player's own face). */ face?: ReactNode };
+export type NavTab = { id: string; href: string; label: string; icon: ReactNode; dot?: string; /** Shown instead of the icon (the player's own face). */ face?: ReactNode; /** Raised, accent tab in the centre (the Arena). */ feature?: boolean };
 export function PillNav({ tabs, active }: { tabs: NavTab[]; active: string }) {
   return (
     <nav className="sx-nav" aria-label="Main">
       {tabs.map((t) => (
-        <Link key={t.id} href={t.href} className={`sx-nav__tab ${t.id === active ? "is-active" : ""}`} aria-current={t.id === active ? "page" : undefined} title={t.label}>
+        <Link key={t.id} href={t.href} className={`sx-nav__tab ${t.id === active ? "is-active" : ""} ${t.feature ? "sx-nav__tab--feature" : ""}`} aria-current={t.id === active ? "page" : undefined} title={t.label}>
           {t.face ?? (
             <svg viewBox="0 0 24 24" aria-hidden>
               {t.icon}

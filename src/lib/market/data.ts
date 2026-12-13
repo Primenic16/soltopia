@@ -10,6 +10,7 @@ import { buildDesk, DESK_COINS } from "./desk";
 import { bandOf, buildCoinDesk, pickCoin, shiftOf } from "./coinDesk";
 import { buildBillboard, buildPulse, buildStalls, BILLBOARD_COINS } from "./billboard";
 import { FEATURED_COINS, preferFeatured } from "./featured";
+import type { ArenaLiveData } from "./arenaLive";
 
 export async function cachedOhlc(id: string, days: OhlcDays) {
   "use cache";
@@ -191,4 +192,32 @@ async function cachedCoinProfile(id: string) {
   "use cache";
   cacheLife({ stale: 3600, revalidate: 86400, expire: 7 * 86400 });
   return getCoinProfile(id);
+}
+
+/** CoinGecko's trending searches, shared by everyone for 5 minutes (Arena live questions). */
+export async function cachedTrending() {
+  "use cache";
+  cacheLife({ stale: 60, revalidate: 300, expire: 900 });
+  const coins = await getTrendingCoins();
+  return { coins: coins.map((c) => ({ id: c.id, name: c.name, symbol: c.symbol })), fetchedAt: new Date().toISOString() };
+}
+
+/** Coins the Arena's live questions ask about: the featured coins and a few other large, well-known ones. */
+export const ARENA_LIVE_COINS = [...FEATURED_COINS, "ripple", "dogecoin", "cardano", "tron"];
+
+/**
+ * The data behind a mentor fight's live questions, from the shared caches (each part keeps its own fetch time,
+ * and buildArenaLive drops any part older than 15 minutes). A part that fails is simply missing.
+ */
+export async function arenaLiveData(): Promise<ArenaLiveData> {
+  const [m, g, t] = await Promise.all([
+    cachedMarkets([...ARENA_LIVE_COINS]).catch(() => null),
+    cachedGlobal().catch(() => null),
+    cachedTrending().catch(() => null),
+  ]);
+  return {
+    markets: m ? { coins: m.rows.map((r) => ({ id: r.id, name: r.name, symbol: r.symbol, mcap: r.market_cap, h24: r.price_change_percentage_24h })), fetchedAt: m.fetchedAt } : null,
+    global: g ? { btcDominance: g.global.btcDominance, fearGreed: g.global.fearGreed ? { value: g.global.fearGreed.value } : null, fetchedAt: g.fetchedAt } : null,
+    trending: t,
+  };
 }

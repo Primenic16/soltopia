@@ -1,7 +1,9 @@
 "use client";
 // Browser storage for progression (localStorage). One key, versioned.
 // Kept separate from the pure rules so a server database can replace it later.
-import { buy, buyFreeze, openChest, readTopia } from "./topia";
+import { applyMentorFight, applyIslanderFight, applyVillainFight, toggleGear, type ArenaOutcome } from "./arena";
+import type { VillainId } from "@/content/villains";
+import { buy, buyFreeze, openChest, readTopia, referralReward, shareReward } from "./topia";
 import { useSyncExternalStore } from "react";
 import {
   applyMissionResult,
@@ -71,6 +73,10 @@ export function useProgression(): ProgressionState {
 export const localDay = () => new Date().toLocaleDateString("en-CA"); // YYYY-MM-DD
 
 export const progression = {
+  /** The current save, read once (for one-off decisions outside React, like a deep link). */
+  get(): ProgressionState {
+    return load();
+  },
   /** Re-reads storage first so a stale tab cannot double-pay. */
   complete(result: MissionResult) {
     loaded = false;
@@ -100,6 +106,51 @@ export const progression = {
     const r = buyFreeze(readTopia(s.topia));
     if (r.ok) save({ ...s, topia: r.state });
     return r.ok;
+  },
+  /** Pays the once-a-day X share reward; returns the $TOPIA paid (0 if already paid today). */
+  shared() {
+    loaded = false;
+    const s = load();
+    const r = shareReward(readTopia(s.topia), localDay(), new Date());
+    if (r.topia) save({ ...s, topia: r.state });
+    return r.topia;
+  },
+  /** Pays referral rewards the server confirmed (lib/share.ts syncReferrals). */
+  referralPaid(friends: number) {
+    loaded = false;
+    const s = load();
+    const now = new Date();
+    save({ ...s, topia: referralReward(readTopia(s.topia), friends, `referral-${now.getTime()}`, now) });
+  },
+  /** Records a mentor fight in the Arena; returns what it paid (lib/arena.ts). */
+  arenaFight(world: string, outcome: ArenaOutcome) {
+    loaded = false;
+    const s = load();
+    const r = applyMentorFight(readTopia(s.topia), world, outcome, localDay(), new Date());
+    save({ ...s, topia: r.state });
+    return r.award;
+  },
+  /** Records an islander fight (Arena): small win pay, same daily cap as mentor rematches. */
+  arenaIslander(outcome: ArenaOutcome) {
+    loaded = false;
+    const s = load();
+    const r = applyIslanderFight(readTopia(s.topia), outcome, localDay(), new Date());
+    save({ ...s, topia: r.state });
+    return r.award;
+  },
+  /** Records a Rug Mountain fight: first win returns the stolen $TOPIA and catches the villain for good. */
+  arenaVillain(id: VillainId, outcome: ArenaOutcome) {
+    loaded = false;
+    const s = load();
+    const r = applyVillainFight(readTopia(s.topia), id, outcome, localDay(), new Date());
+    save({ ...s, topia: r.state });
+    return r.award;
+  },
+  /** Puts Arena gear on or takes it off (2 slots). */
+  toggleGear(gearId: string) {
+    loaded = false;
+    const s = load();
+    save({ ...s, topia: toggleGear(readTopia(s.topia), gearId) });
   },
   /** Buys a store item with $TOPIA. */
   buy(itemId: string, price: number) {

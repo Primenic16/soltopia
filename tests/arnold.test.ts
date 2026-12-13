@@ -53,7 +53,10 @@ test("market strip: whole-market numbers from /global, null instead of a stand-i
   assert.equal(fmtCap(3.214e12), "$3.21T");
   assert.equal(fmtCap(845.2e9), "$845.2B");
   const p = buildPulse({ totalMarketCapUsd: 1.77e12, btcDominance: 54.51, change24h: -0.9 })!;
-  assert.deepEqual(p, { cap: "$1.77T", capChange: "-0.90%", capDir: "down", capChangePct: -0.9, btcDominance: "54.5%" });
+  assert.deepEqual(p, { cap: "$1.77T", capChange: "-0.90%", capDir: "down", capChangePct: -0.9, btcDominance: "54.5%", fearGreed: null });
+  // CoinGecko's own Fear & Greed index, passed through as given, with its sentiment in words.
+  const fg = buildPulse({ totalMarketCapUsd: 1.77e12, btcDominance: 54.51, change24h: -0.9, fearGreed: { value: 12, sentiment: "extreme_fear" } })!;
+  assert.deepEqual(fg.fearGreed, { value: 12, label: "Extreme fear" });
   assert.equal(buildPulse(null), null);
   assert.equal(buildPulse({ totalMarketCapUsd: Number.NaN, btcDominance: 50, change24h: 1 }), null);
   const q = buildPulse({ totalMarketCapUsd: 2e12, btcDominance: Number.NaN, change24h: null })!;

@@ -1,5 +1,6 @@
 "use client";
 // One world's mission path: any number of story missions, then the mastery challenge.
+import { lookOf } from "@/content/playerLook";
 import Link from "next/link";
 import type { CampaignIndex } from "@/lib/campaign/types";
 import { computeUnlocks } from "@/lib/campaign/unlocks";
@@ -10,11 +11,14 @@ import { Hud, PlayShell } from "./PlayShell";
 import { MissionPath } from "./MissionPath";
 import { MentorSays } from "./MissionPlayer";
 import { mentorFor } from "@/content/mentors";
-import { STAGES } from "@/content/stages";
+import { PLAYER_IN_SCENES, STAGES } from "@/content/stages";
 import { asset } from "@/content/assets";
 import { WorldStage, fixedSpots } from "./WorldStage";
 import { WORLD_FIXES } from "@/content/worldFixes";
 import { Icon, NextArrow } from "@/components/ui/kit";
+import { STORY_READY } from "@/lib/arena";
+import { readTopia } from "@/lib/topia";
+import { MentorHome } from "./RugMountain";
 
 export function WorldScreen({ campaign, worldId }: { campaign: CampaignIndex; worldId: string }) {
   const w = campaign.worlds.find((x) => x.id === worldId)!;
@@ -50,9 +54,12 @@ export function WorldScreen({ campaign, worldId }: { campaign: CampaignIndex; wo
                     eyebrow={`World ${w.num}`}
                     title={w.title}
                     worldId={w.id}
-                    fixed={fixedSpots(w.id, w.missions.filter((m) => p.missions[m.id]).length, w.missions.length, !!(w.mastery && p.missions[w.mastery.id]))}
+                    look={PLAYER_IN_SCENES ? lookOf(p.profile) : undefined}
+                    // The story (docs/STORY.md): worlds are whole; only the mentor's home is wrecked (card below).
+                    fixed={STORY_READY ? (WORLD_FIXES[w.id]?.spots.length ?? 0) : fixedSpots(w.id, w.missions.filter((m) => p.missions[m.id]).length, w.missions.length, !!(w.mastery && p.missions[w.mastery.id]))}
                   />
                   <p className="territory__blurb">{w.blurb}</p>
+                  {STORY_READY && <MentorHome world={w.id} topia={readTopia(p.topia)} fixes={WORLD_FIXES[w.id]} />}
                 </>
               ) : (
                 <>

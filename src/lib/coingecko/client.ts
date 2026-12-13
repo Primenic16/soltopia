@@ -54,6 +54,11 @@ export async function getOhlcRows(id: string, days: OhlcDays, vsCurrency = "usd"
   return cgGet<unknown>(`/coins/${encodeURIComponent(id)}/ohlc`, { vs_currency: vsCurrency, days });
 }
 
+/** /coins/{id}/market_chart?days=365: one price a day for a year (Kofi's Long View). */
+export async function getYearChart(id: string, vsCurrency = "usd"): Promise<{ prices: [number, number][] }> {
+  return cgGet<{ prices: [number, number][] }>(`/coins/${encodeURIComponent(id)}/market_chart`, { vs_currency: vsCurrency, days: 365 });
+}
+
 /** /coins/{id}/market_chart: with days=1, a price about every 5 minutes. */
 export async function getMarketChart(id: string, days: 1, vsCurrency = "usd"): Promise<{ prices: [number, number][] }> {
   return cgGet<{ prices: [number, number][] }>(`/coins/${encodeURIComponent(id)}/market_chart`, { vs_currency: vsCurrency, days });
@@ -101,10 +106,10 @@ export async function getMarkets(ids: string[], vsCurrency = "usd"): Promise<Mar
 }
 
 /** The whole crypto market (/global), trimmed to what the lessons use. */
-export type GlobalRow = { totalMarketCapUsd: number; btcDominance: number; ethDominance: number | null; change24h: number | null; activeCryptos: number | null };
+export type GlobalRow = { totalMarketCapUsd: number; btcDominance: number; ethDominance: number | null; change24h: number | null; activeCryptos: number | null; fearGreed: { value: number; sentiment: string } | null };
 
 export async function getGlobal(): Promise<GlobalRow> {
-  const r = await cgGet<{ data: { total_market_cap?: Record<string, number>; market_cap_percentage?: Record<string, number>; market_cap_change_percentage_24h_usd?: number; active_cryptocurrencies?: number } }>("/global");
+  const r = await cgGet<{ data: { total_market_cap?: Record<string, number>; market_cap_percentage?: Record<string, number>; market_cap_change_percentage_24h_usd?: number; active_cryptocurrencies?: number; fear_and_greed_index?: { value?: number; sentiment?: string } } }>("/global");
   const d = r.data ?? {};
   return {
     totalMarketCapUsd: d.total_market_cap?.usd ?? NaN,
@@ -112,6 +117,8 @@ export async function getGlobal(): Promise<GlobalRow> {
     ethDominance: d.market_cap_percentage?.eth ?? null,
     change24h: d.market_cap_change_percentage_24h_usd ?? null,
     activeCryptos: d.active_cryptocurrencies ?? null,
+    // CoinGecko's own Fear & Greed index (0-100, in /global on all plans).
+    fearGreed: typeof d.fear_and_greed_index?.value === "number" ? { value: d.fear_and_greed_index.value, sentiment: d.fear_and_greed_index.sentiment ?? "" } : null,
   };
 }
 
@@ -141,8 +148,8 @@ export async function searchCoins(query: string) {
 
 /** All categories with market cap and volume (/coins/categories). */
 export async function getCategories() {
-  const rows = await cgGet<{ id: string; name: string; market_cap?: number | null; volume_24h?: number | null }[]>("/coins/categories");
-  return rows.map((c) => ({ id: c.id, name: c.name, market_cap: c.market_cap ?? null, volume_24h: c.volume_24h ?? null }));
+  const rows = await cgGet<{ id: string; name: string; market_cap?: number | null; volume_24h?: number | null; market_cap_change_24h?: number | null }[]>("/coins/categories");
+  return rows.map((c) => ({ id: c.id, name: c.name, market_cap: c.market_cap ?? null, volume_24h: c.volume_24h ?? null, market_cap_change_24h: c.market_cap_change_24h ?? null }));
 }
 
 /** Biggest coins in one category, with all-time-high distance and 7-day change (/coins/markets?category=). */

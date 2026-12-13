@@ -2,6 +2,10 @@
 // Rewards go through a ledger keyed by mission, so replaying a mission can
 // never pay its first-completion reward twice. Storage lives in progressionStore.ts.
 
+import { migrateLegacyClothes, OUTFITS_READY, refundRetiredClothes } from "../content/outfits.ts";
+import { CAST_READY } from "../content/players.ts";
+import type { PlayerLook } from "../content/playerLook.ts";
+import { gearBoostPct } from "./arena.ts";
 import { cutOf, gainOf, grant, scaled, readTopia, streakExtra, EARN, type TopiaGain, type TopiaState } from "./topia.ts";
 
 export const PROGRESSION_VERSION = 3;
@@ -48,7 +52,7 @@ export type Profile = {
   /** When the end-of-game door opened and the secret tip card was revealed. null = not yet. */
   secretTipAt: string | null;
   /** The player's look from the character creator (src/content/playerLook.ts). Missing = default for their gender. */
-  look?: { base: "female" | "male"; build: string; hair: string; skin?: string; hairColor?: string; outfit?: string };
+  look?: PlayerLook;
 };
 
 /** One day's Daily Rival result. Only the first finished run of a day counts. */
@@ -128,7 +132,7 @@ export function emptyProgression(): ProgressionState {
   };
 }
 
-export type MissionResult = { missionId: string; stars: 1 | 2 | 3; conquered: boolean; /** A CoinGecko Challenge (world mastery): pays a Coral chest on first clear. */ mastery?: boolean; /** Questions right on the first try (pays $TOPIA on first clear). */ correct?: number; /** Questions asked (sets the accuracy cut). */ total?: number };
+export type MissionResult = { missionId: string; /** The mission's world (Arena gear boosts its own world). */ world?: string; stars: 1 | 2 | 3; conquered: boolean; /** A CoinGecko Challenge (world mastery): pays a Coral chest on first clear. */ mastery?: boolean; /** Questions right on the first try (pays $TOPIA on first clear). */ correct?: number; /** Questions asked (sets the accuracy cut). */ total?: number };
 
 export type Award = {
   xp: number;
@@ -218,6 +222,7 @@ export function applyMissionResult(
       { label: "Mission bonus", topia: firstClear && !result.mastery ? scaled(EARN.missionFirstClear, cut) : 0 },
       { label: "World restored", topia: firstClear && result.mastery ? scaled(EARN.worldRestored, cut) : 0 },
       { label: "Real market questions", topia: conquerBonus ? EARN.conquer : 0 },
+      ...(firstClear ? gearLine(streak.state, result.world, right * EARN.perRightAnswer + (result.mastery ? scaled(EARN.worldRestored, cut) : scaled(EARN.missionFirstClear, cut))) : []),
       ...(streak.line ? [streak.line] : []),
     ],
     firstClear && result.mastery ? "large" : null,
@@ -226,6 +231,13 @@ export function applyMissionResult(
   const topia = grant(streak.state, topiaGain, `mission-${id}`, now);
   const state: ProgressionState = { ...touched, missions: { ...prev.missions, [id]: record }, ledger, missionDays, topia };
   return { state, award: { xp, firstClear, newBestStars, conquerBonus, streakAfter: state.streak, lines, topia: topiaGain } };
+}
+
+/** Arena gear boost on a first clear: the equipped gear's % of the mission's $TOPIA (lib/arena.ts). */
+function gearLine(t: TopiaState, world: string | undefined, base: number): { label: string; topia: number }[] {
+  const pct = gearBoostPct(t, world);
+  const topia = Math.round((base * pct) / 100);
+  return pct && topia > 0 ? [{ label: `Gear boost (+${pct}%)`, topia }] : [];
 }
 
 /** Counts activity on `today`: adds XP, moves the streak (+1 on a new day, reset after a gap).
@@ -304,6 +316,23 @@ export function liveStreak(state: ProgressionState, today: string): number {
  * (never wiped); unknown junk becomes a fresh state.
  */
 export function migrate(raw: unknown): ProgressionState {
+  const state = migrateFields(raw);
+  // Character select replaced the creator (2026-12-13): clothes bought with $TOPIA are refunded.
+  // The look stays: charOf() maps it to the starter of the same base (Alex or Sam).
+  if (CAST_READY) {
+    const t = readTopia(state.topia);
+    const r = refundRetiredClothes(t);
+    return r.refunded || r.topia !== t ? { ...state, topia: r.topia } : state;
+  }
+  // Clothes shop (2026-12-12): old island_shirt / surf_set become their closest new items, or a refund.
+  if (!OUTFITS_READY) return state;
+  const t = readTopia(state.topia);
+  const r = migrateLegacyClothes(t, state.profile.look);
+  if (r.topia === t && r.look === state.profile.look) return state;
+  return { ...state, topia: r.topia, profile: { ...state.profile, look: r.look } };
+}
+
+function migrateFields(raw: unknown): ProgressionState {
   const base = emptyProgression();
   if (!raw || typeof raw !== "object") return base;
   const r = raw as Partial<ProgressionState>;

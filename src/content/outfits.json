@@ -1,0 +1,903 @@
+{
+ "currency": "TOPIA",
+ "pattern": "/art/flat/player/<base>/creator/clothes/<id>_<build>.webp",
+ "layerOrder": [
+  "base",
+  "swim",
+  "shoes",
+  "bottom",
+  "dress",
+  "top",
+  "hair"
+ ],
+ "slots": {
+  "dress": "replaces top and bottom",
+  "top": "",
+  "bottom": "",
+  "shoes": ""
+ },
+ "default": {
+  "female": [
+   "tee__white",
+   "denim_shorts__light_wash",
+   "sneakers__white"
+  ],
+  "male": [
+   "tee__white",
+   "denim_shorts__light_wash",
+   "sneakers__white"
+  ]
+ },
+ "items": [
+  {
+   "id": "tropical_shirt__hibiscus_sunset",
+   "garment": "tropical_shirt",
+   "slot": "top",
+   "name": "Tropical shirt · Hibiscus sunset",
+   "printed": true,
+   "price": 160,
+   "thumb": "/art/flat/shop/clothes/tropical_shirt__hibiscus_sunset.webp",
+   "bases": [
+    "female",
+    "male"
+   ]
+  },
+  {
+   "id": "tropical_shirt__palms_sky",
+   "garment": "tropical_shirt",
+   "slot": "top",
+   "name": "Tropical shirt · Palms sky",
+   "printed": true,
+   "price": 160,
+   "thumb": "/art/flat/shop/clothes/tropical_shirt__palms_sky.webp",
+   "bases": [
+    "female",
+    "male"
+   ]
+  },
+  {
+   "id": "tropical_shirt__pineapple_lemon",
+   "garment": "tropical_shirt",
+   "slot": "top",
+   "name": "Tropical shirt · Pineapple lemon",
+   "printed": true,
+   "price": 160,
+   "thumb": "/art/flat/shop/clothes/tropical_shirt__pineapple_lemon.webp",
+   "bases": [
+    "female",
+    "male"
+   ]
+  },
+  {
+   "id": "tropical_shirt__hibiscus_solana",
+   "garment": "tropical_shirt",
+   "slot": "top",
+   "name": "Tropical shirt · Hibiscus solana",
+   "printed": true,
+   "price": 160,
+   "thumb": "/art/flat/shop/clothes/tropical_shirt__hibiscus_solana.webp",
+   "bases": [
+    "female",
+    "male"
+   ]
+  },
+  {
+   "id": "tropical_shirt__coral",
+   "garment": "tropical_shirt",
+   "slot": "top",
+   "name": "Tropical shirt · Coral",
+   "printed": false,
+   "price": 120,
+   "thumb": "/art/flat/shop/clothes/tropical_shirt__coral.webp",
+   "bases": [
+    "female",
+    "male"
+   ]
+  },
+  {
+   "id": "open_shirt__palms_lagoon",
+   "garment": "open_shirt",
+   "slot": "top",
+   "name": "Open resort shirt · Palms lagoon",
+   "printed": true,
+   "price": 160,
+   "thumb": "/art/flat/shop/clothes/open_shirt__palms_lagoon.webp",
+   "bases": [
+    "male"
+   ]
+  },
+  {
+   "id": "open_shirt__hibiscus_night",
+   "garment": "open_shirt",
+   "slot": "top",
+   "name": "Open resort shirt · Hibiscus night",
+   "printed": true,
+   "price": 160,
+   "thumb": "/art/flat/shop/clothes/open_shirt__hibiscus_night.webp",
+   "bases": [
+    "male"
+   ]
+  },
+  {
+   "id": "open_shirt__shells_sand",
+   "garment": "open_shirt",
+   "slot": "top",
+   "name": "Open resort shirt · Shells sand",
+   "printed": true,
+   "price": 160,
+   "thumb": "/art/flat/shop/clothes/open_shirt__shells_sand.webp",
+   "bases": [
+    "male"
+   ]
+  },
+  {
+   "id": "open_shirt__white",
+   "garment": "open_shirt",
+   "slot": "top",
+   "name": "Open resort shirt · White",
+   "printed": false,
+   "price": 120,
+   "thumb": "/art/flat/shop/clothes/open_shirt__white.webp",
+   "bases": [
+    "male"
+   ]
+  },
+  {
+   "id": "knot_shirt__white",
+   "garment": "knot_shirt",
+   "slot": "top",
+   "name": "Knotted linen shirt · White",
+   "printed": false,
+   "price": 120,
+   "thumb": "/art/flat/shop/clothes/knot_shirt__white.webp",
+   "bases": [
+    "female"
+   ]
+  },
+  {
+   "id": "knot_shirt__sage",
+   "garment": "knot_shirt",
+   "slot": "top",
+   "name": "Knotted linen shirt · Sage",
+   "printed": false,
+   "price": 120,
+   "thumb": "/art/flat/shop/clothes/knot_shirt__sage.webp",
+   "bases": [
+    "female"
+   ]
+  },
+  {
+   "id": "knot_shirt__suns_sky",
+   "garment": "knot_shirt",
+   "slot": "top",
+   "name": "Knotted linen shirt · Suns sky",
+   "printed": true,
+   "price": 160,
+   "thumb": "/art/flat/shop/clothes/knot_shirt__suns_sky.webp",
+   "bases": [
+    "female"
+   ]
+  },
+  {
+   "id": "tee__white",
+   "garment": "tee",
+   "slot": "top",
+   "name": "Oversized tee · White",
+   "printed": false,
+   "price": 120,
+   "thumb": "/art/flat/shop/clothes/tee__white.webp",
+   "bases": [
+    "female",
+    "male"
+   ]
+  },
+  {
+   "id": "tee__mint",
+   "garment": "tee",
+   "slot": "top",
+   "name": "Oversized tee · Mint",
+   "printed": false,
+   "price": 120,
+   "thumb": "/art/flat/shop/clothes/tee__mint.webp",
+   "bases": [
+    "female",
+    "male"
+   ]
+  },
+  {
+   "id": "tee__pineapple_lemon",
+   "garment": "tee",
+   "slot": "top",
+   "name": "Oversized tee · Pineapple lemon",
+   "printed": true,
+   "price": 160,
+   "thumb": "/art/flat/shop/clothes/tee__pineapple_lemon.webp",
+   "bases": [
+    "female",
+    "male"
+   ]
+  },
+  {
+   "id": "tee__waves_lagoon",
+   "garment": "tee",
+   "slot": "top",
+   "name": "Oversized tee · Waves lagoon",
+   "printed": true,
+   "price": 160,
+   "thumb": "/art/flat/shop/clothes/tee__waves_lagoon.webp",
+   "bases": [
+    "female",
+    "male"
+   ]
+  },
+  {
+   "id": "tank_top__white",
+   "garment": "tank_top",
+   "slot": "top",
+   "name": "Muscle tank · White",
+   "printed": false,
+   "price": 120,
+   "thumb": "/art/flat/shop/clothes/tank_top__white.webp",
+   "bases": [
+    "male"
+   ]
+  },
+  {
+   "id": "tank_top__black",
+   "garment": "tank_top",
+   "slot": "top",
+   "name": "Muscle tank · Black",
+   "printed": false,
+   "price": 120,
+   "thumb": "/art/flat/shop/clothes/tank_top__black.webp",
+   "bases": [
+    "male"
+   ]
+  },
+  {
+   "id": "tank_top__waves_night",
+   "garment": "tank_top",
+   "slot": "top",
+   "name": "Muscle tank · Waves night",
+   "printed": true,
+   "price": 160,
+   "thumb": "/art/flat/shop/clothes/tank_top__waves_night.webp",
+   "bases": [
+    "male"
+   ]
+  },
+  {
+   "id": "gym_top__black",
+   "garment": "gym_top",
+   "slot": "top",
+   "name": "Cut-out gym top · Black",
+   "printed": false,
+   "price": 120,
+   "thumb": "/art/flat/shop/clothes/gym_top__black.webp",
+   "bases": [
+    "female"
+   ]
+  },
+  {
+   "id": "gym_top__suns_night",
+   "garment": "gym_top",
+   "slot": "top",
+   "name": "Cut-out gym top · Suns night",
+   "printed": true,
+   "price": 160,
+   "thumb": "/art/flat/shop/clothes/gym_top__suns_night.webp",
+   "bases": [
+    "female"
+   ]
+  },
+  {
+   "id": "gym_top__coral",
+   "garment": "gym_top",
+   "slot": "top",
+   "name": "Cut-out gym top · Coral",
+   "printed": false,
+   "price": 120,
+   "thumb": "/art/flat/shop/clothes/gym_top__coral.webp",
+   "bases": [
+    "female"
+   ]
+  },
+  {
+   "id": "maxi_dress__waves_lagoon",
+   "garment": "maxi_dress",
+   "slot": "dress",
+   "name": "Tiered maxi dress · Waves lagoon",
+   "printed": true,
+   "price": 220,
+   "thumb": "/art/flat/shop/clothes/maxi_dress__waves_lagoon.webp",
+   "bases": [
+    "female"
+   ]
+  },
+  {
+   "id": "maxi_dress__hibiscus_sunset",
+   "garment": "maxi_dress",
+   "slot": "dress",
+   "name": "Tiered maxi dress · Hibiscus sunset",
+   "printed": true,
+   "price": 220,
+   "thumb": "/art/flat/shop/clothes/maxi_dress__hibiscus_sunset.webp",
+   "bases": [
+    "female"
+   ]
+  },
+  {
+   "id": "maxi_dress__terracotta",
+   "garment": "maxi_dress",
+   "slot": "dress",
+   "name": "Tiered maxi dress · Terracotta",
+   "printed": false,
+   "price": 180,
+   "thumb": "/art/flat/shop/clothes/maxi_dress__terracotta.webp",
+   "bases": [
+    "female"
+   ]
+  },
+  {
+   "id": "maxi_dress__palms_jungle",
+   "garment": "maxi_dress",
+   "slot": "dress",
+   "name": "Tiered maxi dress · Palms jungle",
+   "printed": true,
+   "price": 220,
+   "thumb": "/art/flat/shop/clothes/maxi_dress__palms_jungle.webp",
+   "bases": [
+    "female"
+   ]
+  },
+  {
+   "id": "jeans__indigo",
+   "garment": "jeans",
+   "slot": "bottom",
+   "name": "Straight jeans · Indigo",
+   "printed": false,
+   "price": 100,
+   "thumb": "/art/flat/shop/clothes/jeans__indigo.webp",
+   "bases": [
+    "female",
+    "male"
+   ]
+  },
+  {
+   "id": "jeans__light_wash",
+   "garment": "jeans",
+   "slot": "bottom",
+   "name": "Straight jeans · Light Wash",
+   "printed": false,
+   "price": 100,
+   "thumb": "/art/flat/shop/clothes/jeans__light_wash.webp",
+   "bases": [
+    "female",
+    "male"
+   ]
+  },
+  {
+   "id": "jeans__black",
+   "garment": "jeans",
+   "slot": "bottom",
+   "name": "Straight jeans · Black",
+   "printed": false,
+   "price": 100,
+   "thumb": "/art/flat/shop/clothes/jeans__black.webp",
+   "bases": [
+    "female",
+    "male"
+   ]
+  },
+  {
+   "id": "denim_shorts__light_wash",
+   "garment": "denim_shorts",
+   "slot": "bottom",
+   "name": "Denim shorts · Light Wash",
+   "printed": false,
+   "price": 100,
+   "thumb": "/art/flat/shop/clothes/denim_shorts__light_wash.webp",
+   "bases": [
+    "female",
+    "male"
+   ]
+  },
+  {
+   "id": "denim_shorts__indigo",
+   "garment": "denim_shorts",
+   "slot": "bottom",
+   "name": "Denim shorts · Indigo",
+   "printed": false,
+   "price": 100,
+   "thumb": "/art/flat/shop/clothes/denim_shorts__indigo.webp",
+   "bases": [
+    "female",
+    "male"
+   ]
+  },
+  {
+   "id": "denim_shorts__white",
+   "garment": "denim_shorts",
+   "slot": "bottom",
+   "name": "Denim shorts · White",
+   "printed": false,
+   "price": 100,
+   "thumb": "/art/flat/shop/clothes/denim_shorts__white.webp",
+   "bases": [
+    "female",
+    "male"
+   ]
+  },
+  {
+   "id": "wide_trousers__palms_jungle",
+   "garment": "wide_trousers",
+   "slot": "bottom",
+   "name": "Wide linen trousers · Palms jungle",
+   "printed": true,
+   "price": 140,
+   "thumb": "/art/flat/shop/clothes/wide_trousers__palms_jungle.webp",
+   "bases": [
+    "female"
+   ]
+  },
+  {
+   "id": "wide_trousers__cream",
+   "garment": "wide_trousers",
+   "slot": "bottom",
+   "name": "Wide linen trousers · Cream",
+   "printed": false,
+   "price": 100,
+   "thumb": "/art/flat/shop/clothes/wide_trousers__cream.webp",
+   "bases": [
+    "female"
+   ]
+  },
+  {
+   "id": "wide_trousers__shells_sand",
+   "garment": "wide_trousers",
+   "slot": "bottom",
+   "name": "Wide linen trousers · Shells sand",
+   "printed": true,
+   "price": 140,
+   "thumb": "/art/flat/shop/clothes/wide_trousers__shells_sand.webp",
+   "bases": [
+    "female"
+   ]
+  },
+  {
+   "id": "leggings__navy",
+   "garment": "leggings",
+   "slot": "bottom",
+   "name": "High-waist leggings · Navy",
+   "printed": false,
+   "price": 100,
+   "thumb": "/art/flat/shop/clothes/leggings__navy.webp",
+   "bases": [
+    "female"
+   ]
+  },
+  {
+   "id": "leggings__black",
+   "garment": "leggings",
+   "slot": "bottom",
+   "name": "High-waist leggings · Black",
+   "printed": false,
+   "price": 100,
+   "thumb": "/art/flat/shop/clothes/leggings__black.webp",
+   "bases": [
+    "female"
+   ]
+  },
+  {
+   "id": "leggings__waves_lagoon",
+   "garment": "leggings",
+   "slot": "bottom",
+   "name": "High-waist leggings · Waves lagoon",
+   "printed": true,
+   "price": 140,
+   "thumb": "/art/flat/shop/clothes/leggings__waves_lagoon.webp",
+   "bases": [
+    "female"
+   ]
+  },
+  {
+   "id": "boardshorts__waves_sunset",
+   "garment": "boardshorts",
+   "slot": "bottom",
+   "name": "Boardshorts · Waves sunset",
+   "printed": true,
+   "price": 140,
+   "thumb": "/art/flat/shop/clothes/boardshorts__waves_sunset.webp",
+   "bases": [
+    "male"
+   ]
+  },
+  {
+   "id": "boardshorts__hibiscus_solana",
+   "garment": "boardshorts",
+   "slot": "bottom",
+   "name": "Boardshorts · Hibiscus solana",
+   "printed": true,
+   "price": 140,
+   "thumb": "/art/flat/shop/clothes/boardshorts__hibiscus_solana.webp",
+   "bases": [
+    "male"
+   ]
+  },
+  {
+   "id": "boardshorts__navy",
+   "garment": "boardshorts",
+   "slot": "bottom",
+   "name": "Boardshorts · Navy",
+   "printed": false,
+   "price": 100,
+   "thumb": "/art/flat/shop/clothes/boardshorts__navy.webp",
+   "bases": [
+    "male"
+   ]
+  },
+  {
+   "id": "boardshorts__palms_sky",
+   "garment": "boardshorts",
+   "slot": "bottom",
+   "name": "Boardshorts · Palms sky",
+   "printed": true,
+   "price": 140,
+   "thumb": "/art/flat/shop/clothes/boardshorts__palms_sky.webp",
+   "bases": [
+    "male"
+   ]
+  },
+  {
+   "id": "linen_shorts__sand",
+   "garment": "linen_shorts",
+   "slot": "bottom",
+   "name": "Linen shorts · Sand",
+   "printed": false,
+   "price": 100,
+   "thumb": "/art/flat/shop/clothes/linen_shorts__sand.webp",
+   "bases": [
+    "male"
+   ]
+  },
+  {
+   "id": "linen_shorts__white",
+   "garment": "linen_shorts",
+   "slot": "bottom",
+   "name": "Linen shorts · White",
+   "printed": false,
+   "price": 100,
+   "thumb": "/art/flat/shop/clothes/linen_shorts__white.webp",
+   "bases": [
+    "male"
+   ]
+  },
+  {
+   "id": "linen_shorts__sage",
+   "garment": "linen_shorts",
+   "slot": "bottom",
+   "name": "Linen shorts · Sage",
+   "printed": false,
+   "price": 100,
+   "thumb": "/art/flat/shop/clothes/linen_shorts__sage.webp",
+   "bases": [
+    "male"
+   ]
+  },
+  {
+   "id": "bikini__hibiscus_sunset",
+   "garment": "bikini",
+   "slot": "swim",
+   "name": "Bikini · Hibiscus sunset",
+   "printed": true,
+   "price": 130,
+   "thumb": "/art/flat/shop/clothes/bikini__hibiscus_sunset.webp",
+   "bases": [
+    "female"
+   ]
+  },
+  {
+   "id": "bikini__waves_lagoon",
+   "garment": "bikini",
+   "slot": "swim",
+   "name": "Bikini · Waves lagoon",
+   "printed": true,
+   "price": 130,
+   "thumb": "/art/flat/shop/clothes/bikini__waves_lagoon.webp",
+   "bases": [
+    "female"
+   ]
+  },
+  {
+   "id": "bikini__suns_night",
+   "garment": "bikini",
+   "slot": "swim",
+   "name": "Bikini · Suns night",
+   "printed": true,
+   "price": 130,
+   "thumb": "/art/flat/shop/clothes/bikini__suns_night.webp",
+   "bases": [
+    "female"
+   ]
+  },
+  {
+   "id": "bikini__coral",
+   "garment": "bikini",
+   "slot": "swim",
+   "name": "Bikini · Coral",
+   "printed": false,
+   "price": 90,
+   "thumb": "/art/flat/shop/clothes/bikini__coral.webp",
+   "bases": [
+    "female"
+   ]
+  },
+  {
+   "id": "bikini__mint",
+   "garment": "bikini",
+   "slot": "swim",
+   "name": "Bikini · Mint",
+   "printed": false,
+   "price": 90,
+   "thumb": "/art/flat/shop/clothes/bikini__mint.webp",
+   "bases": [
+    "female"
+   ]
+  },
+  {
+   "id": "bikini__black",
+   "garment": "bikini",
+   "slot": "swim",
+   "name": "Bikini · Black",
+   "printed": false,
+   "price": 90,
+   "thumb": "/art/flat/shop/clothes/bikini__black.webp",
+   "bases": [
+    "female"
+   ]
+  },
+  {
+   "id": "swim_trunks__waves_sunset",
+   "garment": "swim_trunks",
+   "slot": "swim",
+   "name": "Swim trunks · Waves sunset",
+   "printed": true,
+   "price": 130,
+   "thumb": "/art/flat/shop/clothes/swim_trunks__waves_sunset.webp",
+   "bases": [
+    "male"
+   ]
+  },
+  {
+   "id": "swim_trunks__palms_sky",
+   "garment": "swim_trunks",
+   "slot": "swim",
+   "name": "Swim trunks · Palms sky",
+   "printed": true,
+   "price": 130,
+   "thumb": "/art/flat/shop/clothes/swim_trunks__palms_sky.webp",
+   "bases": [
+    "male"
+   ]
+  },
+  {
+   "id": "swim_trunks__navy",
+   "garment": "swim_trunks",
+   "slot": "swim",
+   "name": "Swim trunks · Navy",
+   "printed": false,
+   "price": 90,
+   "thumb": "/art/flat/shop/clothes/swim_trunks__navy.webp",
+   "bases": [
+    "male"
+   ]
+  },
+  {
+   "id": "swim_trunks__coral",
+   "garment": "swim_trunks",
+   "slot": "swim",
+   "name": "Swim trunks · Coral",
+   "printed": false,
+   "price": 90,
+   "thumb": "/art/flat/shop/clothes/swim_trunks__coral.webp",
+   "bases": [
+    "male"
+   ]
+  },
+  {
+   "id": "sneakers__white",
+   "garment": "sneakers",
+   "slot": "shoes",
+   "name": "Canvas sneakers · White",
+   "printed": false,
+   "price": 80,
+   "thumb": "/art/flat/shop/clothes/sneakers__white.webp",
+   "bases": [
+    "female",
+    "male"
+   ]
+  },
+  {
+   "id": "sneakers__black",
+   "garment": "sneakers",
+   "slot": "shoes",
+   "name": "Canvas sneakers · Black",
+   "printed": false,
+   "price": 80,
+   "thumb": "/art/flat/shop/clothes/sneakers__black.webp",
+   "bases": [
+    "female",
+    "male"
+   ]
+  },
+  {
+   "id": "sneakers__coral",
+   "garment": "sneakers",
+   "slot": "shoes",
+   "name": "Canvas sneakers · Coral",
+   "printed": false,
+   "price": 80,
+   "thumb": "/art/flat/shop/clothes/sneakers__coral.webp",
+   "bases": [
+    "female",
+    "male"
+   ]
+  },
+  {
+   "id": "sandals__tan",
+   "garment": "sandals",
+   "slot": "shoes",
+   "name": "Strappy sandals · Tan",
+   "printed": false,
+   "price": 80,
+   "thumb": "/art/flat/shop/clothes/sandals__tan.webp",
+   "bases": [
+    "female"
+   ]
+  },
+  {
+   "id": "sandals__gold",
+   "garment": "sandals",
+   "slot": "shoes",
+   "name": "Strappy sandals · Gold",
+   "printed": false,
+   "price": 80,
+   "thumb": "/art/flat/shop/clothes/sandals__gold.webp",
+   "bases": [
+    "female"
+   ]
+  },
+  {
+   "id": "sandals__black",
+   "garment": "sandals",
+   "slot": "shoes",
+   "name": "Strappy sandals · Black",
+   "printed": false,
+   "price": 80,
+   "thumb": "/art/flat/shop/clothes/sandals__black.webp",
+   "bases": [
+    "female"
+   ]
+  },
+  {
+   "id": "trainers__pink",
+   "garment": "trainers",
+   "slot": "shoes",
+   "name": "Chunky trainers · Pink",
+   "printed": false,
+   "price": 80,
+   "thumb": "/art/flat/shop/clothes/trainers__pink.webp",
+   "bases": [
+    "female"
+   ]
+  },
+  {
+   "id": "trainers__white",
+   "garment": "trainers",
+   "slot": "shoes",
+   "name": "Chunky trainers · White",
+   "printed": false,
+   "price": 80,
+   "thumb": "/art/flat/shop/clothes/trainers__white.webp",
+   "bases": [
+    "female"
+   ]
+  },
+  {
+   "id": "trainers__mint",
+   "garment": "trainers",
+   "slot": "shoes",
+   "name": "Chunky trainers · Mint",
+   "printed": false,
+   "price": 80,
+   "thumb": "/art/flat/shop/clothes/trainers__mint.webp",
+   "bases": [
+    "female"
+   ]
+  },
+  {
+   "id": "espadrilles__natural",
+   "garment": "espadrilles",
+   "slot": "shoes",
+   "name": "Espadrilles · Natural",
+   "printed": false,
+   "price": 80,
+   "thumb": "/art/flat/shop/clothes/espadrilles__natural.webp",
+   "bases": [
+    "female"
+   ]
+  },
+  {
+   "id": "espadrilles__navy",
+   "garment": "espadrilles",
+   "slot": "shoes",
+   "name": "Espadrilles · Navy",
+   "printed": false,
+   "price": 80,
+   "thumb": "/art/flat/shop/clothes/espadrilles__navy.webp",
+   "bases": [
+    "female"
+   ]
+  },
+  {
+   "id": "flip_flops__black",
+   "garment": "flip_flops",
+   "slot": "shoes",
+   "name": "Flip flops · Black",
+   "printed": false,
+   "price": 80,
+   "thumb": "/art/flat/shop/clothes/flip_flops__black.webp",
+   "bases": [
+    "male"
+   ]
+  },
+  {
+   "id": "flip_flops__coral",
+   "garment": "flip_flops",
+   "slot": "shoes",
+   "name": "Flip flops · Coral",
+   "printed": false,
+   "price": 80,
+   "thumb": "/art/flat/shop/clothes/flip_flops__coral.webp",
+   "bases": [
+    "male"
+   ]
+  },
+  {
+   "id": "flip_flops__mint",
+   "garment": "flip_flops",
+   "slot": "shoes",
+   "name": "Flip flops · Mint",
+   "printed": false,
+   "price": 80,
+   "thumb": "/art/flat/shop/clothes/flip_flops__mint.webp",
+   "bases": [
+    "male"
+   ]
+  },
+  {
+   "id": "loafers__brown",
+   "garment": "loafers",
+   "slot": "shoes",
+   "name": "Suede loafers · Brown",
+   "printed": false,
+   "price": 80,
+   "thumb": "/art/flat/shop/clothes/loafers__brown.webp",
+   "bases": [
+    "male"
+   ]
+  },
+  {
+   "id": "loafers__navy",
+   "garment": "loafers",
+   "slot": "shoes",
+   "name": "Suede loafers · Navy",
+   "printed": false,
+   "price": 80,
+   "thumb": "/art/flat/shop/clothes/loafers__navy.webp",
+   "bases": [
+    "male"
+   ]
+  }
+ ]
+}

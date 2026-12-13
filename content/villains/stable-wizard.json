@@ -1,0 +1,317 @@
+{
+  "id": "stable-wizard",
+  "name": "The Stable Wizard",
+  "world": "reading-charts",
+  "case": "Terra/LUNA (May 2022)",
+  "status": "draft",
+  "questions": [
+    {
+      "kind": "choice",
+      "id": "stable-wizard-stable",
+      "phase": "conquer",
+      "prompt": "What is a stablecoin meant to do?",
+      "choices": [
+        {
+          "id": "one",
+          "label": "Stay close to a fixed price, like $1"
+        },
+        {
+          "id": "grow",
+          "label": "Rise steadily every year"
+        },
+        {
+          "id": "vote",
+          "label": "Let holders vote on prices"
+        }
+      ],
+      "answer": "one",
+      "explain": "A stablecoin aims to track something steady, usually the US dollar. It's only as stable as whatever holds it there."
+    },
+    {
+      "kind": "choice",
+      "id": "stable-wizard-depeg",
+      "phase": "conquer",
+      "prompt": "What does it mean when a stablecoin depegs?",
+      "choices": [
+        {
+          "id": "off",
+          "label": "It has moved away from its $1 target"
+        },
+        {
+          "id": "split",
+          "label": "It has split into two coins"
+        },
+        {
+          "id": "paused",
+          "label": "It has stopped trading for a day"
+        }
+      ],
+      "answer": "off",
+      "explain": "The peg is the price the stablecoin is supposed to hold. A depeg means the market no longer trusts that it's worth $1."
+    },
+    {
+      "kind": "choice",
+      "id": "stable-wizard-ust",
+      "phase": "conquer",
+      "prompt": "TerraUSD (UST) promised to stay at $1. What was meant to hold it there?",
+      "choices": [
+        {
+          "id": "algo",
+          "label": "An algorithm swapping it with LUNA, not dollars in a bank"
+        },
+        {
+          "id": "cash",
+          "label": "A dollar in a bank for every coin"
+        },
+        {
+          "id": "gold",
+          "label": "Gold bars in a vault"
+        }
+      ],
+      "answer": "algo",
+      "explain": "UST was an algorithmic stablecoin. It relied on swaps with its sister coin LUNA, so it worked only as long as LUNA kept its value."
+    },
+    {
+      "kind": "choice",
+      "id": "stable-wizard-spiral",
+      "phase": "conquer",
+      "prompt": "What is a death spiral?",
+      "choices": [
+        {
+          "id": "loop",
+          "label": "A falling price triggers more selling, which pushes the price down further"
+        },
+        {
+          "id": "dip",
+          "label": "A short dip that soon recovers"
+        },
+        {
+          "id": "buy",
+          "label": "A candle shape that signals a buy"
+        }
+      ],
+      "answer": "loop",
+      "explain": "In Terra's case, saving UST meant creating more LUNA, which pushed LUNA down and shook trust in UST even more. Each step made the next one worse."
+    },
+    {
+      "kind": "choice",
+      "id": "stable-wizard-healthy",
+      "phase": "conquer",
+      "prompt": "What does a healthy stablecoin's chart look like?",
+      "choices": [
+        {
+          "id": "flat",
+          "label": "A nearly flat line close to $1"
+        },
+        {
+          "id": "up",
+          "label": "A line that keeps climbing"
+        },
+        {
+          "id": "swing",
+          "label": "Big swings up and down"
+        }
+      ],
+      "answer": "flat",
+      "explain": "A stablecoin's job is to not move. Big swings on its chart mean the peg is in trouble."
+    },
+    {
+      "kind": "choice",
+      "id": "stable-wizard-may22",
+      "phase": "conquer",
+      "prompt": "What did UST's chart show in May 2022?",
+      "choices": [
+        {
+          "id": "fell",
+          "label": "It fell far below $1 and never came back"
+        },
+        {
+          "id": "spike",
+          "label": "It shot up to $10"
+        },
+        {
+          "id": "flat",
+          "label": "It stayed flat at $1"
+        }
+      ],
+      "answer": "fell",
+      "explain": "UST slipped below $1, briefly recovered, then collapsed. Within days it was worth a small fraction of a dollar."
+    },
+    {
+      "kind": "choice",
+      "id": "stable-wizard-wiped",
+      "phase": "conquer",
+      "prompt": "About how much value was wiped out when Terra and LUNA collapsed?",
+      "choices": [
+        {
+          "id": "40b",
+          "label": "About $40 billion"
+        },
+        {
+          "id": "40m",
+          "label": "About $40 million"
+        },
+        {
+          "id": "4b",
+          "label": "About $4 billion"
+        }
+      ],
+      "answer": "40b",
+      "explain": "UST and LUNA together lost about $40 billion in value in a matter of days."
+    },
+    {
+      "kind": "choice",
+      "id": "stable-wizard-wick",
+      "phase": "conquer",
+      "prompt": "What does a long wick below a candle show?",
+      "choices": [
+        {
+          "id": "low",
+          "label": "The price went that low during the period, then bounced back up"
+        },
+        {
+          "id": "close",
+          "label": "Where the candle closed"
+        },
+        {
+          "id": "volume",
+          "label": "How much was traded"
+        }
+      ],
+      "answer": "low",
+      "explain": "The wick marks the lowest price reached. A long lower wick means sellers pushed hard, but buyers brought the price back up before the close."
+    },
+    {
+      "kind": "choice",
+      "id": "stable-wizard-red",
+      "phase": "conquer",
+      "prompt": "What does a red candle mean?",
+      "choices": [
+        {
+          "id": "lower",
+          "label": "The price closed lower than it opened"
+        },
+        {
+          "id": "higher",
+          "label": "The price closed higher than it opened"
+        },
+        {
+          "id": "busy",
+          "label": "There was a lot of trading"
+        }
+      ],
+      "answer": "lower",
+      "explain": "Red means the price fell over that period: it closed below where it opened."
+    },
+    {
+      "kind": "choice",
+      "id": "stable-wizard-support",
+      "phase": "conquer",
+      "prompt": "What is support on a chart?",
+      "choices": [
+        {
+          "id": "floor",
+          "label": "A price level where buyers have stepped in before"
+        },
+        {
+          "id": "wall",
+          "label": "A price that can never be broken"
+        },
+        {
+          "id": "fee",
+          "label": "A fee paid to the exchange"
+        }
+      ],
+      "answer": "floor",
+      "explain": "Support is a level where the price has bounced before. It can break, as UST's $1 level did."
+    },
+    {
+      "kind": "choice",
+      "id": "stable-wizard-volume",
+      "phase": "conquer",
+      "prompt": "A stablecoin breaks below $1 on record volume. What does the volume tell you?",
+      "choices": [
+        {
+          "id": "rush",
+          "label": "Lots of people were selling at once"
+        },
+        {
+          "id": "calm",
+          "label": "The market was calm"
+        },
+        {
+          "id": "few",
+          "label": "Only a few people were trading"
+        }
+      ],
+      "answer": "rush",
+      "explain": "High volume during a drop means many holders are rushing to get out. That's how a depeg turns into a run."
+    },
+    {
+      "kind": "choice",
+      "id": "stable-wizard-kwon",
+      "phase": "conquer",
+      "prompt": "What does the court record say about Terra's co-founder, Do Kwon?",
+      "choices": [
+        {
+          "id": "plea",
+          "label": "He pleaded guilty to fraud and was sentenced to 15 years"
+        },
+        {
+          "id": "cleared",
+          "label": "He was cleared of all charges"
+        },
+        {
+          "id": "never",
+          "label": "He was never charged"
+        }
+      ],
+      "answer": "plea",
+      "explain": "Do Kwon pleaded guilty to fraud in a US court in August 2025. He was sentenced to 15 years in December 2025."
+    },
+    {
+      "kind": "choice",
+      "id": "stable-wizard-anchor",
+      "phase": "conquer",
+      "prompt": "Terra's Anchor app paid about 20% a year on UST deposits. What's the lesson?",
+      "choices": [
+        {
+          "id": "source",
+          "label": "Ask where the yield comes from, because a high yield hides risk"
+        },
+        {
+          "id": "always",
+          "label": "Stablecoins always pay 20%"
+        },
+        {
+          "id": "riskfree",
+          "label": "A stablecoin yield is risk-free"
+        }
+      ],
+      "answer": "source",
+      "explain": "Anchor's high yield pulled billions into UST. When the money behind that yield ran thin and UST lost its peg, depositors were exposed."
+    },
+    {
+      "kind": "choice",
+      "id": "stable-wizard-bear",
+      "phase": "conquer",
+      "prompt": "What is a bear market?",
+      "choices": [
+        {
+          "id": "down",
+          "label": "A long stretch of falling prices"
+        },
+        {
+          "id": "up",
+          "label": "A long stretch of rising prices"
+        },
+        {
+          "id": "flat",
+          "label": "A day with no trading"
+        }
+      ],
+      "answer": "down",
+      "explain": "In a bear market, prices fall for weeks or months. The opposite, a long rise, is a bull market."
+    }
+  ]
+}

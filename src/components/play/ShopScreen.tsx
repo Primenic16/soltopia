@@ -9,6 +9,11 @@ import { progression } from "@/lib/progressionStore";
 import { CHESTS, CUT_RULE, EARN_RULES, STREAK_FREEZE, readTopia, unopened, type ChestSize } from "@/lib/topia";
 import { CLOTHES, clothesKey, DEFAULT_LOOK, type PlayerLook } from "@/content/playerLook";
 import { PlayerFigure } from "@/components/PlayerFigure";
+import { OUTFITS_READY } from "@/content/outfits";
+import { ClothesShop } from "./ClothesShop";
+import { ShareOnX } from "./ShareOnX";
+import { CAST_READY } from "@/content/players";
+import { CharacterPicker, milestoneFacts } from "./CharacterPicker";
 import { TactileButton } from "@/components/ui";
 import { Highlight } from "@/components/ui/kit";
 import { Hud, PlayShell } from "./PlayShell";
@@ -99,6 +104,7 @@ export function ShopScreen({ campaign }: { campaign: CampaignIndex }) {
                   ))}
                 </ul>
                 <p className="shop__cut">{CUT_RULE}</p>
+                <ShareOnX />
                 <div className="shop__go">
                   <Link className="ui-btn ui-btn--mint" href="/play/quest">Daily Quest</Link>
                   <Link className="ui-btn" href="/play/rival">Daily Rival</Link>
@@ -126,7 +132,17 @@ export function ShopScreen({ campaign }: { campaign: CampaignIndex }) {
                   </TactileButton>
                 </div>
                 {t.balance < STREAK_FREEZE.price && t.freezes < STREAK_FREEZE.max && <p className="shop__note">You need {STREAK_FREEZE.price - t.balance} more $TOPIA. Clear a mission to earn it.</p>}
+                {CAST_READY ? (
+                  <>
+                    <h3 id="characters" className="shop__h shop__h--sub">Characters</h3>
+                    <CharacterPicker look={look} owned={t.owned} balance={t.balance} facts={milestoneFacts(campaign, p)} onChange={(l) => progression.setProfile({ look: l })} title="Unlock a character" />
+                  </>
+                ) : (<>
                 <h3 id="clothes" className="shop__h shop__h--sub">Clothes</h3>
+                {OUTFITS_READY ? (
+                  <ClothesShop look={look} topia={t} />
+                ) : (
+                  <>
                 <div className="shop__store-row">
                   <PlayerFigure look={look} className="shop__fig" />
                   <ul className="shop__clothes">
@@ -171,6 +187,9 @@ export function ShopScreen({ campaign }: { campaign: CampaignIndex }) {
                 <p className="shop__note">
                   Change outfits any time in <Link href="/play/cast">your look</Link>. More clothes are being drawn.
                 </p>
+                  </>
+                )}
+                </>)}
               </section>
             </div>
           </>

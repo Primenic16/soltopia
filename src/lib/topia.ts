@@ -3,6 +3,8 @@
 // and chests by playing, open the chests, and spend $TOPIA in the island store.
 // Amounts are a first proposal; the owner can change them here.
 
+import type { ArenaState } from "./arena.ts";
+
 export type ChestSize = "small" | "medium" | "large";
 
 export const CHESTS: Record<ChestSize, { name: string; topia: number; closed: string; open: string }> = {
@@ -36,6 +38,10 @@ export const EARN = {
   /** Streak extra, paid on your first finished run of a day: per streak day, up to the cap. */
   streakPerDay: 2,
   streakMax: 20,
+  /** Sharing the game on X, once a day (owner 2026-12-13). Honour-based: we can't confirm the post. */
+  shareX: 50,
+  /** A friend joined through your share link and cleared a first mission (server-checked, Supabase; max 5 a day). */
+  referral: 200,
   /**
    * Better answers, bigger cut (owner, 2026-12-11: "bad answer = decreases their cut").
    * The mission, world and Rival payouts are multiplied by your accuracy (right ÷ asked), so
@@ -63,13 +69,15 @@ export const EARN_RULES: { what: string; get: string }[] = [
   { what: "Play the Daily Rival", get: `+${EARN.rivalPlayed} $TOPIA` },
   { what: "Beat the Daily Rival", get: `+${EARN.rivalWin} $TOPIA and a Driftwood chest` },
   { what: "Keep your streak", get: `+${EARN.streakPerDay} a day, up to ${EARN.streakMax}` },
+  { what: "Share Soltopia on X (once a day)", get: `+${EARN.shareX} $TOPIA` },
+  { what: "A friend joins through your link and clears a mission", get: `+${EARN.referral} $TOPIA` },
 ];
 
 /** Shown under the rules: how accuracy sets your cut. */
 export const CUT_RULE = "Bonuses scale with your answers: all right keeps 100% of your cut, each wrong answer shrinks it. You never lose $TOPIA you already have.";
 
 export type Chest = { id: string; size: ChestSize; from: string; at: string; openedAt?: string };
-export type TopiaState = { balance: number; earned: number; chests: Chest[]; owned: string[]; /** Streak freezes bought and not used yet. */ freezes: number; /** Last day the streak extra was paid. */ streakDay?: string };
+export type TopiaState = { balance: number; earned: number; chests: Chest[]; owned: string[]; /** Streak freezes bought and not used yet. */ freezes: number; /** Last day the streak extra was paid. */ streakDay?: string; /** Last day the X share reward was paid. */ shareDay?: string; /** Arena record and equipped gear (lib/arena.ts). */ arena?: ArenaState };
 
 export const emptyTopia = (): TopiaState => ({ balance: 0, earned: 0, chests: [], owned: [], freezes: 0 });
 
@@ -78,6 +86,20 @@ export const emptyTopia = (): TopiaState => ({ balance: 0, earned: 0, chests: []
  * A streak freeze keeps your streak alive over one missed day. Clothes join the store once drawn.
  */
 export const STREAK_FREEZE = { price: 20, max: 2 } as const;
+
+/** The X share reward: paid once per local day; later shares that day pay nothing. */
+export function shareReward(t: TopiaState, today: string, now: Date): { state: TopiaState; topia: number } {
+  if (t.shareDay === today) return { state: t, topia: 0 };
+  const paid = grant(t, { topia: EARN.shareX, chest: null, lines: [{ label: "Shared on X", topia: EARN.shareX }] }, `share-x-${today}`, now);
+  return { state: { ...paid, shareDay: today }, topia: EARN.shareX };
+}
+
+/** Referral rewards the server confirmed: EARN.referral per friend. `source` must be unique per claim. */
+export function referralReward(t: TopiaState, friends: number, source: string, now: Date): TopiaState {
+  if (friends <= 0) return t;
+  const topia = friends * EARN.referral;
+  return grant(t, { topia, chest: null, lines: [{ label: friends === 1 ? "A friend joined" : `${friends} friends joined`, topia }] }, source, now);
+}
 
 /** Buys one streak freeze. Fails (no change) without enough $TOPIA or when already holding the max. */
 export function buyFreeze(t: TopiaState): { state: TopiaState; ok: boolean } {
@@ -94,6 +116,8 @@ export function readTopia(raw: unknown): TopiaState {
     owned: Array.isArray(r.owned) ? r.owned.filter((x) => typeof x === "string") : [],
     freezes: typeof r.freezes === "number" && r.freezes > 0 ? Math.min(STREAK_FREEZE.max, Math.floor(r.freezes)) : 0,
     ...(typeof r.streakDay === "string" ? { streakDay: r.streakDay } : {}),
+    ...(typeof r.shareDay === "string" ? { shareDay: r.shareDay } : {}),
+    ...(r.arena && typeof r.arena === "object" && typeof r.arena.wins === "number" ? { arena: r.arena } : {}),
   };
 }
 

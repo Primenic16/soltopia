@@ -1,0 +1,317 @@
+{
+  "id": "rug-rascal",
+  "name": "The Rug Rascal",
+  "world": "market-fundamentals",
+  "case": "Squid Game token (2021)",
+  "status": "draft",
+  "questions": [
+    {
+      "kind": "choice",
+      "id": "rug-rascal-honeypot",
+      "phase": "conquer",
+      "prompt": "What is a honeypot token?",
+      "choices": [
+        {
+          "id": "nosell",
+          "label": "One you can buy, but its code won't let you sell"
+        },
+        {
+          "id": "free",
+          "label": "A token that is given away for free"
+        },
+        {
+          "id": "stable",
+          "label": "A coin that is pegged to $1"
+        }
+      ],
+      "answer": "nosell",
+      "explain": "A honeypot lets money in but blocks it from coming out. Buyers see the price rise, but they can't sell."
+    },
+    {
+      "kind": "choice",
+      "id": "rug-rascal-squidsell",
+      "phase": "conquer",
+      "prompt": "Many Squid Game token buyers hit a problem. What was it?",
+      "choices": [
+        {
+          "id": "sell",
+          "label": "They couldn't sell their tokens"
+        },
+        {
+          "id": "buy",
+          "label": "Buying took a whole week"
+        },
+        {
+          "id": "flat",
+          "label": "The price never moved"
+        }
+      ],
+      "answer": "sell",
+      "explain": "Buyers found they couldn't sell, so the price kept rising on buying alone. Then the creators cashed out and the price crashed."
+    },
+    {
+      "kind": "choice",
+      "id": "rug-rascal-liquidity",
+      "phase": "conquer",
+      "prompt": "What is liquidity in a token's trading pool?",
+      "choices": [
+        {
+          "id": "money",
+          "label": "The money in the pool that's ready for trades"
+        },
+        {
+          "id": "fans",
+          "label": "The number of fans online"
+        },
+        {
+          "id": "supply",
+          "label": "The total number of tokens ever made"
+        }
+      ],
+      "answer": "money",
+      "explain": "Liquidity is what lets you sell. If the pool is small, or someone can pull it out, there may be nothing left to sell into."
+    },
+    {
+      "kind": "choice",
+      "id": "rug-rascal-rug",
+      "phase": "conquer",
+      "prompt": "What is a rug pull?",
+      "choices": [
+        {
+          "id": "pull",
+          "label": "The team takes the pool's money and vanishes"
+        },
+        {
+          "id": "dip",
+          "label": "The price dips a little on a quiet day"
+        },
+        {
+          "id": "burn",
+          "label": "Tokens are burned to cut the supply"
+        }
+      ],
+      "answer": "pull",
+      "explain": "In a rug pull, the people behind a token remove the money that holders need to sell. The price drops to almost zero within moments."
+    },
+    {
+      "kind": "choice",
+      "id": "rug-rascal-netflix",
+      "phase": "conquer",
+      "prompt": "The Squid Game token used the name of a Netflix show. What link did it have to Netflix?",
+      "choices": [
+        {
+          "id": "none",
+          "label": "None at all"
+        },
+        {
+          "id": "official",
+          "label": "It was Netflix's official coin"
+        },
+        {
+          "id": "partner",
+          "label": "Netflix was a launch partner"
+        }
+      ],
+      "answer": "none",
+      "explain": "The token borrowed the show's fame to create hype. It had no link to Netflix."
+    },
+    {
+      "kind": "choice",
+      "id": "rug-rascal-spike",
+      "phase": "conquer",
+      "prompt": "A token jumps 1,000% in one day on huge hype. What should you check before anything else?",
+      "choices": [
+        {
+          "id": "check",
+          "label": "Whether holders can sell, how deep the liquidity is, and who holds the most"
+        },
+        {
+          "id": "fomo",
+          "label": "Whether there's still time to get in"
+        },
+        {
+          "id": "friends",
+          "label": "How many friends are talking about it"
+        }
+      ],
+      "answer": "check",
+      "explain": "A huge spike tells you about hype, not value. Being able to sell, real liquidity and a fair spread of holders are the basics to check."
+    },
+    {
+      "kind": "choice",
+      "id": "rug-rascal-demand",
+      "phase": "conquer",
+      "prompt": "When does a price go up?",
+      "choices": [
+        {
+          "id": "demand",
+          "label": "When more people want to buy than to sell"
+        },
+        {
+          "id": "supply",
+          "label": "When more coins are created"
+        },
+        {
+          "id": "team",
+          "label": "When the team says it will"
+        }
+      ],
+      "answer": "demand",
+      "explain": "Price comes from supply and demand. When buyers outnumber sellers, they bid the price up."
+    },
+    {
+      "kind": "choice",
+      "id": "rug-rascal-value",
+      "phase": "conquer",
+      "prompt": "Which of these is a sign of real value rather than hype?",
+      "choices": [
+        {
+          "id": "use",
+          "label": "People use it for something besides trading it"
+        },
+        {
+          "id": "memes",
+          "label": "There are lots of memes about it"
+        },
+        {
+          "id": "double",
+          "label": "Its price doubled this week"
+        }
+      ],
+      "answer": "use",
+      "explain": "Memes and fast price moves show attention. Real use, like paying for something or running an app, is what can keep demand alive."
+    },
+    {
+      "kind": "choice",
+      "id": "rug-rascal-volume",
+      "phase": "conquer",
+      "prompt": "What does volume on a chart show?",
+      "choices": [
+        {
+          "id": "traded",
+          "label": "How much was traded in that time"
+        },
+        {
+          "id": "holders",
+          "label": "How many people hold the token"
+        },
+        {
+          "id": "supply",
+          "label": "How many tokens exist"
+        }
+      ],
+      "answer": "traded",
+      "explain": "Volume measures trading activity. A price move on very little volume can be easy to push around."
+    },
+    {
+      "kind": "choice",
+      "id": "rug-rascal-whale",
+      "phase": "conquer",
+      "prompt": "One wallet holds 90% of a token. Why is that risky?",
+      "choices": [
+        {
+          "id": "dump",
+          "label": "That wallet could sell and crash the price"
+        },
+        {
+          "id": "fair",
+          "label": "It proves the token is fair"
+        },
+        {
+          "id": "stable",
+          "label": "It keeps the price stable"
+        }
+      ],
+      "answer": "dump",
+      "explain": "When one holder owns most of the supply, one sale can wipe out everyone else. Block explorers show who the biggest holders are."
+    },
+    {
+      "kind": "choice",
+      "id": "rug-rascal-code",
+      "phase": "conquer",
+      "prompt": "Can a token's smart contract stop you from selling?",
+      "choices": [
+        {
+          "id": "yes",
+          "label": "Yes, if its code is written to block sales"
+        },
+        {
+          "id": "no",
+          "label": "No, every token can always be sold"
+        },
+        {
+          "id": "court",
+          "label": "Only a court can stop a sale"
+        }
+      ],
+      "answer": "yes",
+      "explain": "A token's rules are written in its code. Bad code can block sales, charge huge hidden fees or let the creator freeze wallets."
+    },
+    {
+      "kind": "choice",
+      "id": "rug-rascal-cashout",
+      "phase": "conquer",
+      "prompt": "The Squid Game token crashed in minutes in November 2021. What did its anonymous creators do?",
+      "choices": [
+        {
+          "id": "cashout",
+          "label": "They vanished with an estimated $3.38 million"
+        },
+        {
+          "id": "refund",
+          "label": "They refunded every buyer"
+        },
+        {
+          "id": "charity",
+          "label": "They gave the money to charity"
+        }
+      ],
+      "answer": "cashout",
+      "explain": "The anonymous creators disappeared with an estimated $3.38 million, and the price fell from over $2,800 to almost nothing within minutes. They were never identified."
+    },
+    {
+      "kind": "choice",
+      "id": "rug-rascal-fdv",
+      "phase": "conquer",
+      "prompt": "A token's market cap is small, but its fully diluted value is huge. What does that tell you?",
+      "choices": [
+        {
+          "id": "unlock",
+          "label": "Many more tokens can still be released later"
+        },
+        {
+          "id": "cheap",
+          "label": "The token will stay cheap forever"
+        },
+        {
+          "id": "nothing",
+          "label": "Nothing, the two numbers mean the same thing"
+        }
+      ],
+      "answer": "unlock",
+      "explain": "Fully diluted value counts every token that will ever exist. A big gap means many new tokens could arrive and add selling pressure."
+    },
+    {
+      "kind": "choice",
+      "id": "rug-rascal-100x",
+      "phase": "conquer",
+      "prompt": "An advert says: \"Guaranteed 100x!\" What is that?",
+      "choices": [
+        {
+          "id": "claim",
+          "label": "A sales claim, because no one can guarantee a price"
+        },
+        {
+          "id": "law",
+          "label": "A promise that the law backs up"
+        },
+        {
+          "id": "data",
+          "label": "A number from CoinGecko"
+        }
+      ],
+      "answer": "claim",
+      "explain": "Prices come from the market, so no one can promise where they'll go. \"Guaranteed\" returns are a classic sign of a scam."
+    }
+  ]
+}

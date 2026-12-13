@@ -27,6 +27,9 @@ import { DoorScene } from "./DoorScene";
 import { rivalFor } from "@/content/rivalFlirt";
 import { ACHIEVEMENTS } from "@/content/achievements";
 import { isEarned } from "@/lib/achievements";
+import { ShareOnX } from "./ShareOnX";
+import { ARENA_MENTORS, ARENA_READY } from "@/lib/arena";
+import { readTopia } from "@/lib/topia";
 
 type Done = { score: Score; award: Award };
 
@@ -37,7 +40,7 @@ export function MissionRoute({ campaign, mission }: { campaign: CampaignIndex; m
   const world = campaign.worlds.find((w) => w.id === mission.world)!;
   const onDone = useCallback(
     (score: Score) => {
-      setDone({ score, award: progression.complete({ missionId: mission.id, stars: score.stars, conquered: score.conquered, mastery: mission.kind === "mastery", correct: score.correct, total: score.total }) });
+      setDone({ score, award: progression.complete({ missionId: mission.id, world: mission.world, stars: score.stars, conquered: score.conquered, mastery: mission.kind === "mastery", correct: score.correct, total: score.total }) });
       play(mission.kind === "mastery" ? "levelup" : "clear");
     },
     [mission.id, mission.kind],
@@ -68,6 +71,13 @@ export function MissionRoute({ campaign, mission }: { campaign: CampaignIndex; m
         }
         const next = missionAfter(campaign, mission.id);
         const nextOpen = next && u.missions[next.id] !== "locked";
+        // A mentor fight this lesson just opened (owner 2026-12-13): the next world's mentor when this lesson cleared
+        // the world, or this world's mentor after your first mission here. Only while that mentor is unbeaten.
+        const owned = readTopia(p.topia).owned;
+        const nextWorld = campaign.worlds[campaign.worlds.findIndex((w) => w.id === world.id) + 1];
+        const firstHere = done.award.firstClear && world.missions.filter((m) => p.missions[m.id]).length === 1;
+        const fightWorld = mission.kind === "mastery" && u.worlds[world.id] === "complete" && nextWorld && u.worlds[nextWorld.id] === "open" ? nextWorld.id : firstHere ? world.id : null;
+        const fightMentor = ARENA_READY && fightWorld ? ARENA_MENTORS.find((m) => m.world === fightWorld && !owned.includes(m.gear.id)) : undefined;
         return (
           <section className="results results--cleared" data-world={world.id}>
             <div className="results__stage">
@@ -126,7 +136,14 @@ export function MissionRoute({ campaign, mission }: { campaign: CampaignIndex; m
               </p>
             )}
             {!done.award.firstClear && <p className="results__note">Replays pay practice XP only. First-clear rewards are paid once.</p>}
+            <ShareOnX className="results__share" />
             <div className="results__actions">
+              {fightMentor && (
+                <Link className="ui-btn ui-btn--sun ui-btn--big results__arena" href="/play/arena?mode=mentors">
+                  Fight {mentorFor(fightMentor.world)?.name ?? "the mentor"} in the Arena
+                  <NextArrow />
+                </Link>
+              )}
               {next && nextOpen && (
                 <Link className="ui-btn ui-btn--mint ui-btn--big" href={missionHref(next.world, next.id)}>
                   Next: {next.title}

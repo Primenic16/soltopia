@@ -5,14 +5,15 @@
 // It's a data credit, not a sponsorship: CoinGecko hasn't agreed to sponsor anything.
 // Past-24h facts only: no predictions, no "good time to buy".
 //
-// "CoinGecko powers the island", small version (owner 2026-12-12): the big tile is a little island
-// whose weather follows the whole market's last 24 hours (see lib/market/weather.ts), and every
-// number can be tapped for its source (LiveSource). Each tile is one entry in tiles(), so a new
+// "CoinGecko powers the island", small version (owner 2026-12-12). Every number can be tapped for its
+// source (LiveSource). The big tile is a plain number tile: its weather picture was removed (owner
+// 2026-12-13: not in the overall theme; archived in docs/legacy/market_weather_sky.md). Arnold's one-line
+// weather text under the tiles stays (lib/market/weather.ts). Each tile is one entry in tiles(), so a new
 // tile is a new entry, not a new layout.
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ago, type Billboard } from "@/lib/market/billboard";
-import { marketWeather, weatherLine, type Weather } from "@/lib/market/weather";
+import { marketWeather, weatherLine } from "@/lib/market/weather";
 import { LiveSource } from "./LiveSource";
 import { ARNOLD } from "@/content/arnold";
 import { ArtSlot } from "@/components/ui";
@@ -71,33 +72,41 @@ export function MarketStrip() {
       {load.status === "ready" && (() => {
         const weather = marketWeather(load.data.market?.capChangePct);
         const line = weatherLine(load.data.market?.capChangePct);
+        const m = load.data.market;
+        const fg = m?.fearGreed;
+        const marketAt = load.data.marketAt ?? load.data.fetchedAt;
+        const coins = tiles(load.data).filter((t) => t.key !== "cap");
+        const arrow = (d: Tile["dir"]) => (d === "up" ? "▲" : d === "down" ? "▼" : "●");
         return (
           <div className="mstrip__body" data-weather={weather ?? undefined}>
-            <span className="mstrip__grid">
-              {tiles(load.data).map((t) => (
-                <span key={t.key} className={`mstrip__tile mstrip__tile--${t.key} is-${t.dir} is-${t.size}`}>
-                  {t.size === "big" && weather && <Sky weather={weather} />}
+            <span className="mstrip__head">
+              {m && (
+                <span className={`mstrip__stat is-${m.capDir}`}>
+                  <span className="mstrip__label">Whole crypto market</span>
+                  <LiveSource endpoint="/global" fetchedAt={marketAt} className="mstrip__value"><b>{m.cap}</b></LiveSource>
+                  <span className="mstrip__change">
+                    {m.capChange && <><span aria-hidden>{arrow(m.capDir)}</span> {m.capChange} <small>24h</small></>}
+                    {m.btcDominance && <small> · BTC share <LiveSource endpoint="/global" fetchedAt={marketAt}><b>{m.btcDominance}</b></LiveSource></small>}
+                  </span>
+                </span>
+              )}
+              {fg && (
+                <span className="mstrip__stat mstrip__fg" style={{ "--fg": fg.value } as React.CSSProperties}>
+                  <span className="mstrip__label">Fear &amp; Greed</span>
+                  <span className="mstrip__fg-row">
+                    <LiveSource endpoint="/global" fetchedAt={marketAt} className="mstrip__value"><b>{fg.value}</b></LiveSource>
+                    <span className="mstrip__fg-word">{fg.label}</span>
+                  </span>
+                  <span className="mstrip__fg-bar" role="img" aria-label={`Fear and Greed index ${fg.value} out of 100: ${fg.label}`}><i /></span>
+                </span>
+              )}
+            </span>
+            <span className="mstrip__coins">
+              {coins.map((t) => (
+                <span key={t.key} className={`mstrip__coin is-${t.dir}`}>
                   <span className="mstrip__label">{t.label}</span>
-                  <LiveSource endpoint={t.endpoint} fetchedAt={t.at} className="mstrip__value">
-                    <b>{t.value}</b>
-                  </LiveSource>
-                  {t.change ? (
-                    <span className="mstrip__change">
-                      <span aria-hidden>{t.dir === "up" ? "▲" : t.dir === "down" ? "▼" : "●"}</span> {t.change}
-                      {t.note && <small> {t.note}</small>}
-                    </span>
-                  ) : (
-                    t.note && <span className="mstrip__change mstrip__change--note">{t.note}</span>
-                  )}
-                  {t.size === "big" && load.data.market?.btcDominance && (
-                    <span className="mstrip__share">
-                      BTC share{" "}
-                      <LiveSource endpoint="/global" fetchedAt={t.at}>
-                        <b>{load.data.market.btcDominance}</b>
-                      </LiveSource>{" "}
-                      of the market
-                    </span>
-                  )}
+                  <LiveSource endpoint={t.endpoint} fetchedAt={t.at} className="mstrip__value"><b>{t.value}</b></LiveSource>
+                  {t.change && <span className="mstrip__change"><span aria-hidden>{arrow(t.dir)}</span> {t.change}</span>}
                 </span>
               ))}
             </span>
@@ -106,7 +115,7 @@ export function MarketStrip() {
                 <ArtSlot id={ARNOLD.art} className="mstrip__gecko" decorative />
                 <span>
                   <b>Arnold:</b>{" "}
-                  <LiveSource endpoint="/global" fetchedAt={load.data.marketAt ?? load.data.fetchedAt}>
+                  <LiveSource endpoint="/global" fetchedAt={marketAt}>
                     {line}
                   </LiveSource>
                 </span>
@@ -138,7 +147,9 @@ export function MarketStrip() {
               <dt>Bitcoin, Solana, ETH, BNB and HYPE</dt>
               <dd>The price of one coin in US dollars, and how much it moved in the last 24 hours. HYPE is Hyperliquid&apos;s coin.</dd>
               <dt>The weather</dt>
-              <dd>The island&apos;s sky shows what the whole market did in the last 24 hours: sun when it&apos;s up 1% or more, rain when it&apos;s down 1% or more, clouds in between. It&apos;s a picture of yesterday, not a forecast.</dd>
+              <dd>Arnold&apos;s line under the numbers says what the whole market did in the last 24 hours: sunny when it&apos;s up 1% or more, rainy when it&apos;s down 1% or more, cloudy in between. It describes yesterday; it isn&apos;t a forecast.</dd>
+              <dt>Fear &amp; Greed</dt>
+              <dd>CoinGecko&apos;s own mood score for the whole market, from 0 (extreme fear) to 100 (extreme greed). It describes how people feel right now; it doesn&apos;t say what prices will do.</dd>
               <dt>BTC share</dt>
               <dd>How much of the whole market is Bitcoin. Crypto people call it &ldquo;Bitcoin dominance&rdquo;.</dd>
             </dl>
@@ -155,35 +166,5 @@ export function MarketStrip() {
         </Sheet>
       )}
     </section>
-  );
-}
-
-/** The big tile's little island: sky, sea, a palm, and the weather drawn on top. Code only, no art file. */
-export function Sky({ weather }: { weather: Weather }) {
-  return (
-    <svg className={`mstrip__sky is-${weather}`} viewBox="104 0 96 100" preserveAspectRatio="xMaxYMax meet" aria-hidden>
-      {weather !== "rainy" && (
-        <g className="mstrip__sun">
-          <circle cx={weather === "sunny" ? 150 : 162} cy={weather === "sunny" ? 30 : 24} r={weather === "sunny" ? 14 : 11} />
-          {weather === "sunny" && [0, 45, 90, 135, 180, 225, 270, 315].map((a) => <rect key={a} x="148.5" y="6" width="3" height="7" rx="1.5" transform={`rotate(${a} 150 30)`} />)}
-        </g>
-      )}
-      {weather !== "sunny" && (
-        <g className="mstrip__cloud">
-          <path d="M118 46h44a10 10 0 0 0-3-19.6 14 14 0 0 0-26.6-2.6A11 11 0 0 0 118 46z" />
-          {weather === "rainy" && <path d="M160 30h26a7 7 0 0 0-2-13.7 9.5 9.5 0 0 0-18-1.8A7.5 7.5 0 0 0 160 30z" />}
-        </g>
-      )}
-      {weather === "rainy" && (
-        <g className="mstrip__rain">
-          {[124, 134, 144, 154, 166, 176].map((x, i) => (
-            <line key={x} x1={x} y1="52" x2={x - 3} y2="60" style={{ animationDelay: `${i * 0.13}s` }} />
-          ))}
-        </g>
-      )}
-      <ellipse className="mstrip__sand" cx="168" cy="79" rx="26" ry="7" />
-      <path className="mstrip__trunk" d="M170 78q-1-12 4-22" />
-      <path className="mstrip__leaf" d="M174 56q-10-4-17 2q8-1 17-2zm0 0q9-6 17-1q-8 0-17 1zm0 0q-3-8 3-13q0 7-3 13z" />
-    </svg>
   );
 }

@@ -1,0 +1,317 @@
+{
+  "id": "satoshi",
+  "name": "Satoshi",
+  "world": null,
+  "case": null,
+  "status": "draft",
+  "questions": [
+    {
+      "kind": "choice",
+      "id": "satoshi-when",
+      "phase": "conquer",
+      "prompt": "When was the Bitcoin whitepaper published?",
+      "choices": [
+        {
+          "id": "2008",
+          "label": "October 2008"
+        },
+        {
+          "id": "2013",
+          "label": "October 2013"
+        },
+        {
+          "id": "1999",
+          "label": "October 1999"
+        }
+      ],
+      "answer": "2008",
+      "explain": "The whitepaper was posted to a cryptography mailing list on 31 October 2008."
+    },
+    {
+      "kind": "choice",
+      "id": "satoshi-title",
+      "phase": "conquer",
+      "prompt": "What is the Bitcoin whitepaper's title?",
+      "choices": [
+        {
+          "id": "p2p",
+          "label": "Bitcoin: A Peer-to-Peer Electronic Cash System"
+        },
+        {
+          "id": "gold",
+          "label": "Bitcoin: Digital Gold for Banks"
+        },
+        {
+          "id": "stock",
+          "label": "Bitcoin: A New Stock Market"
+        }
+      ],
+      "answer": "p2p",
+      "explain": "The title says what Bitcoin was for: electronic cash that people send to each other directly."
+    },
+    {
+      "kind": "choice",
+      "id": "satoshi-who",
+      "phase": "conquer",
+      "prompt": "Who wrote the Bitcoin whitepaper?",
+      "choices": [
+        {
+          "id": "unknown",
+          "label": "Someone using the name Satoshi Nakamoto, whose identity is still unknown"
+        },
+        {
+          "id": "bank",
+          "label": "A team at a big bank"
+        },
+        {
+          "id": "gov",
+          "label": "A government agency"
+        }
+      ],
+      "answer": "unknown",
+      "explain": "Satoshi Nakamoto is a pseudonym. Nobody has proven who is behind it."
+    },
+    {
+      "kind": "choice",
+      "id": "satoshi-double",
+      "phase": "conquer",
+      "prompt": "What problem did the whitepaper solve without needing a bank?",
+      "choices": [
+        {
+          "id": "double",
+          "label": "Spending the same coin twice"
+        },
+        {
+          "id": "internet",
+          "label": "Slow internet connections"
+        },
+        {
+          "id": "passwords",
+          "label": "Forgotten passwords"
+        }
+      ],
+      "answer": "double",
+      "explain": "Digital files are easy to copy. Bitcoin's shared public record lets everyone agree which payment came first, so a coin can't be spent twice."
+    },
+    {
+      "kind": "choice",
+      "id": "satoshi-p2p",
+      "phase": "conquer",
+      "prompt": "What does peer-to-peer mean in the whitepaper's title?",
+      "choices": [
+        {
+          "id": "direct",
+          "label": "People pay each other directly, with no middleman"
+        },
+        {
+          "id": "bank",
+          "label": "Payments go through a bank"
+        },
+        {
+          "id": "friends",
+          "label": "You can only pay your friends"
+        }
+      ],
+      "answer": "direct",
+      "explain": "Peer-to-peer means the network is made of equals. No company sits in the middle approving payments."
+    },
+    {
+      "kind": "choice",
+      "id": "satoshi-genesis",
+      "phase": "conquer",
+      "prompt": "When was Bitcoin's first block, the genesis block, created?",
+      "choices": [
+        {
+          "id": "2009",
+          "label": "3 January 2009"
+        },
+        {
+          "id": "2008",
+          "label": "31 October 2008"
+        },
+        {
+          "id": "2010",
+          "label": "22 May 2010"
+        }
+      ],
+      "answer": "2009",
+      "explain": "The genesis block was mined on 3 January 2009, about two months after the whitepaper."
+    },
+    {
+      "kind": "choice",
+      "id": "satoshi-headline",
+      "phase": "conquer",
+      "prompt": "Which newspaper headline is hidden inside the genesis block?",
+      "choices": [
+        {
+          "id": "bailout",
+          "label": "\"Chancellor on brink of second bailout for banks\""
+        },
+        {
+          "id": "moon",
+          "label": "\"Bitcoin to the moon\""
+        },
+        {
+          "id": "crash",
+          "label": "\"Stock market hits record high\""
+        }
+      ],
+      "answer": "bailout",
+      "explain": "Satoshi included a headline from The Times of 3 January 2009. It dates the block and hints at why a money system without banks was wanted."
+    },
+    {
+      "kind": "choice",
+      "id": "satoshi-first",
+      "phase": "conquer",
+      "prompt": "Who received the first Bitcoin transaction from Satoshi, in January 2009?",
+      "choices": [
+        {
+          "id": "hal",
+          "label": "Hal Finney, a cryptography developer"
+        },
+        {
+          "id": "bank",
+          "label": "A bank in London"
+        },
+        {
+          "id": "pizza",
+          "label": "A pizza shop"
+        }
+      ],
+      "answer": "hal",
+      "explain": "Hal Finney ran the software early and received 10 bitcoin from Satoshi in block 170, on 12 January 2009."
+    },
+    {
+      "kind": "choice",
+      "id": "satoshi-pizza",
+      "phase": "conquer",
+      "prompt": "On 22 May 2010, Laszlo Hanyecz paid for two pizzas with bitcoin. How many?",
+      "choices": [
+        {
+          "id": "10000",
+          "label": "10,000 bitcoin"
+        },
+        {
+          "id": "10",
+          "label": "10 bitcoin"
+        },
+        {
+          "id": "1",
+          "label": "1 bitcoin"
+        }
+      ],
+      "answer": "10000",
+      "explain": "It's one of the first known purchases of real goods with bitcoin, and 22 May is now remembered as Bitcoin Pizza Day."
+    },
+    {
+      "kind": "choice",
+      "id": "satoshi-cap",
+      "phase": "conquer",
+      "prompt": "How many bitcoin will ever exist?",
+      "choices": [
+        {
+          "id": "21m",
+          "label": "21 million"
+        },
+        {
+          "id": "100m",
+          "label": "100 million"
+        },
+        {
+          "id": "unlimited",
+          "label": "No limit"
+        }
+      ],
+      "answer": "21m",
+      "explain": "Bitcoin's rules cap the supply at 21 million. New coins arrive more and more slowly until the cap is reached."
+    },
+    {
+      "kind": "choice",
+      "id": "satoshi-halving",
+      "phase": "conquer",
+      "prompt": "What is a Bitcoin halving?",
+      "choices": [
+        {
+          "id": "reward",
+          "label": "The reward for each new block is cut in half"
+        },
+        {
+          "id": "price",
+          "label": "The price falls by half"
+        },
+        {
+          "id": "supply",
+          "label": "Half the coins are destroyed"
+        }
+      ],
+      "answer": "reward",
+      "explain": "About every four years, or every 210,000 blocks, the number of new bitcoin per block is cut in half. That's what slows down new supply."
+    },
+    {
+      "kind": "choice",
+      "id": "satoshi-2024",
+      "phase": "conquer",
+      "prompt": "After the April 2024 halving, how many new bitcoin does each block create?",
+      "choices": [
+        {
+          "id": "3.125",
+          "label": "3.125 BTC"
+        },
+        {
+          "id": "6.25",
+          "label": "6.25 BTC"
+        },
+        {
+          "id": "50",
+          "label": "50 BTC"
+        }
+      ],
+      "answer": "3.125",
+      "explain": "The reward started at 50 BTC in 2009 and has halved four times: 25, 12.5, 6.25 and, since April 2024, 3.125."
+    },
+    {
+      "kind": "choice",
+      "id": "satoshi-sat",
+      "phase": "conquer",
+      "prompt": "What is the smallest unit of bitcoin called?",
+      "choices": [
+        {
+          "id": "sat",
+          "label": "A satoshi, which is 0.00000001 BTC"
+        },
+        {
+          "id": "nak",
+          "label": "A nakamoto, which is 0.01 BTC"
+        },
+        {
+          "id": "bit",
+          "label": "A bit, which is 1 BTC"
+        }
+      ],
+      "answer": "sat",
+      "explain": "One bitcoin is 100 million satoshis, named after Bitcoin's creator."
+    },
+    {
+      "kind": "choice",
+      "id": "satoshi-pow",
+      "phase": "conquer",
+      "prompt": "How does the Bitcoin network agree on the record, according to the whitepaper?",
+      "choices": [
+        {
+          "id": "pow",
+          "label": "Proof of work: miners spend computing power to add blocks"
+        },
+        {
+          "id": "bank",
+          "label": "A central bank votes"
+        },
+        {
+          "id": "company",
+          "label": "One company decides"
+        }
+      ],
+      "answer": "pow",
+      "explain": "Miners compete to add the next block by doing work that's costly to fake. The chain with the most work is the one everyone accepts."
+    }
+  ]
+}

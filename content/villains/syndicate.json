@@ -1,0 +1,339 @@
+{
+  "id": "syndicate",
+  "name": "The Shadow Syndicate",
+  "world": null,
+  "case": "Bybit hack (February 2025)",
+  "status": "draft",
+  "questions": [
+    {
+      "kind": "choice",
+      "id": "syndicate-blind",
+      "phase": "conquer",
+      "prompt": "What is blind signing?",
+      "choices": [
+        {
+          "id": "blind",
+          "label": "Approving a transaction you can't read or check"
+        },
+        {
+          "id": "fast",
+          "label": "Signing very quickly"
+        },
+        {
+          "id": "offline",
+          "label": "Signing while offline"
+        }
+      ],
+      "answer": "blind",
+      "explain": "Blind signing means approving something without seeing what it really does. Attackers rely on it."
+    },
+    {
+      "kind": "choice",
+      "id": "syndicate-check",
+      "phase": "conquer",
+      "prompt": "Before you sign in your wallet, what should you check?",
+      "choices": [
+        {
+          "id": "what",
+          "label": "What the transaction actually does: who gets what"
+        },
+        {
+          "id": "logo",
+          "label": "That the site's logo looks right"
+        },
+        {
+          "id": "time",
+          "label": "That it's daytime"
+        }
+      ],
+      "answer": "what",
+      "explain": "Logos and pages can be faked. What you sign is what happens, so read the action, the amount and where it goes."
+    },
+    {
+      "kind": "choice",
+      "id": "syndicate-bybit",
+      "phase": "conquer",
+      "prompt": "According to Safe{Wallet} and its investigators, how did attackers get into Bybit in February 2025?",
+      "choices": [
+        {
+          "id": "safe",
+          "label": "They broke into a Safe{Wallet} developer's computer and swapped in malicious code"
+        },
+        {
+          "id": "guess",
+          "label": "They guessed a weak password"
+        },
+        {
+          "id": "insider",
+          "label": "A Bybit employee gave them the keys"
+        }
+      ],
+      "answer": "safe",
+      "explain": "Safe and the investigators it hired found that a developer's computer had been compromised. Malicious code on Safe's website showed Bybit's signers a normal-looking transaction that actually handed over control."
+    },
+    {
+      "kind": "choice",
+      "id": "syndicate-amount",
+      "phase": "conquer",
+      "prompt": "About how much was stolen from Bybit?",
+      "choices": [
+        {
+          "id": "1.5b",
+          "label": "About $1.5 billion in ETH"
+        },
+        {
+          "id": "15m",
+          "label": "About $15 million in ETH"
+        },
+        {
+          "id": "150b",
+          "label": "About $150 billion in ETH"
+        }
+      ],
+      "answer": "1.5b",
+      "explain": "About $1.5 billion was stolen, the largest crypto theft on record."
+    },
+    {
+      "kind": "choice",
+      "id": "syndicate-fbi",
+      "phase": "conquer",
+      "prompt": "Who did the FBI attribute the Bybit hack to?",
+      "choices": [
+        {
+          "id": "dprk",
+          "label": "North Korea, a group it calls TraderTraitor"
+        },
+        {
+          "id": "staff",
+          "label": "Bybit's own staff"
+        },
+        {
+          "id": "unknown",
+          "label": "No one, the case is closed"
+        }
+      ],
+      "answer": "dprk",
+      "explain": "The FBI attributed the hack to North Korea and called the activity TraderTraitor, part of the wider Lazarus network. The FBI also blamed North Korean hackers for the 2022 Ronin bridge hack."
+    },
+    {
+      "kind": "choice",
+      "id": "syndicate-cold",
+      "phase": "conquer",
+      "prompt": "Bybit's ETH was in a cold wallet, offline. How could it still be emptied?",
+      "choices": [
+        {
+          "id": "signers",
+          "label": "The signers approved a transaction that looked normal but wasn't"
+        },
+        {
+          "id": "online",
+          "label": "Cold wallets are always online"
+        },
+        {
+          "id": "fake",
+          "label": "The coins weren't real"
+        }
+      ],
+      "answer": "signers",
+      "explain": "Offline keys protect against remote theft, but people still have to sign. If the screen lies about what they're signing, the cold wallet is only as safe as that screen."
+    },
+    {
+      "kind": "choice",
+      "id": "syndicate-multisig",
+      "phase": "conquer",
+      "prompt": "What is a multisig wallet?",
+      "choices": [
+        {
+          "id": "several",
+          "label": "A wallet that needs several keys to sign before funds move"
+        },
+        {
+          "id": "one",
+          "label": "A wallet with one shared password"
+        },
+        {
+          "id": "many",
+          "label": "A wallet that holds many coins"
+        }
+      ],
+      "answer": "several",
+      "explain": "Multisig spreads control across several signers. It's strong, but in the Bybit hack every signer was shown the same fake screen."
+    },
+    {
+      "kind": "choice",
+      "id": "syndicate-airdrop",
+      "phase": "conquer",
+      "prompt": "A site says: \"Connect your wallet and sign to claim your airdrop.\" What's the safe move?",
+      "choices": [
+        {
+          "id": "verify",
+          "label": "Check the site's address and read what you'd sign, and if unsure, don't sign"
+        },
+        {
+          "id": "sign",
+          "label": "Sign quickly before it runs out"
+        },
+        {
+          "id": "seed",
+          "label": "Type your seed phrase to prove it's yours"
+        }
+      ],
+      "answer": "verify",
+      "explain": "Fake airdrops are a common way to drain wallets. A real claim never needs your seed phrase, and you should be able to read what you're approving."
+    },
+    {
+      "kind": "choice",
+      "id": "syndicate-unlimited",
+      "phase": "conquer",
+      "prompt": "A wallet asks you to approve unlimited spending of a token. What does that allow?",
+      "choices": [
+        {
+          "id": "all",
+          "label": "That app can move all of that token, at any time"
+        },
+        {
+          "id": "once",
+          "label": "The app can move it once, for this trade only"
+        },
+        {
+          "id": "view",
+          "label": "The app can only view your balance"
+        }
+      ],
+      "answer": "all",
+      "explain": "An unlimited approval stays active until you revoke it. If the app is malicious or gets hacked, it can empty that token from your wallet."
+    },
+    {
+      "kind": "choice",
+      "id": "syndicate-w1",
+      "phase": "conquer",
+      "prompt": "A coin has no public blockchain that anyone can check. What does that tell you?",
+      "choices": [
+        {
+          "id": "trust",
+          "label": "You can't verify it, so you're only trusting the seller"
+        },
+        {
+          "id": "safe",
+          "label": "It's extra secure"
+        },
+        {
+          "id": "fast",
+          "label": "It's faster than Bitcoin"
+        }
+      ],
+      "answer": "trust",
+      "explain": "Real coins can be checked on a public chain. If you can't check it, you can't know it exists."
+    },
+    {
+      "kind": "choice",
+      "id": "syndicate-w2",
+      "phase": "conquer",
+      "prompt": "A pop-up asks for your seed phrase to \"verify your wallet\". What is it?",
+      "choices": [
+        {
+          "id": "theft",
+          "label": "An attempt to steal your wallet"
+        },
+        {
+          "id": "normal",
+          "label": "A normal security step"
+        },
+        {
+          "id": "update",
+          "label": "A required update"
+        }
+      ],
+      "answer": "theft",
+      "explain": "Your seed phrase controls everything in your wallet. No real check ever asks for it."
+    },
+    {
+      "kind": "choice",
+      "id": "syndicate-w3",
+      "phase": "conquer",
+      "prompt": "You can buy a new token, but every attempt to sell it fails. What have you found?",
+      "choices": [
+        {
+          "id": "honeypot",
+          "label": "A honeypot token"
+        },
+        {
+          "id": "stable",
+          "label": "A stablecoin"
+        },
+        {
+          "id": "bluechip",
+          "label": "A blue-chip coin"
+        }
+      ],
+      "answer": "honeypot",
+      "explain": "A honeypot's code lets money in but blocks it from coming out. That's what Squid Game token buyers ran into."
+    },
+    {
+      "kind": "choice",
+      "id": "syndicate-w4",
+      "phase": "conquer",
+      "prompt": "A stablecoin's chart drops from $1 to $0.60 on heavy volume. What is happening?",
+      "choices": [
+        {
+          "id": "depeg",
+          "label": "It has lost its peg and holders are rushing out"
+        },
+        {
+          "id": "sale",
+          "label": "It's a normal daily sale"
+        },
+        {
+          "id": "split",
+          "label": "It's a token split"
+        }
+      ],
+      "answer": "depeg",
+      "explain": "A stablecoin should sit near $1. A deep drop on heavy volume is a run, like UST in May 2022."
+    },
+    {
+      "kind": "choice",
+      "id": "syndicate-w5",
+      "phase": "conquer",
+      "prompt": "A platform promises a \"risk-free\" 20% a year. What's the right reaction?",
+      "choices": [
+        {
+          "id": "ask",
+          "label": "Ask where the yield comes from, because high yield means hidden risk"
+        },
+        {
+          "id": "rush",
+          "label": "Deposit fast before it ends"
+        },
+        {
+          "id": "trust",
+          "label": "Trust it if it's popular"
+        }
+      ],
+      "answer": "ask",
+      "explain": "No yield is risk-free. Celsius and Anchor both paid high yields until the money ran out."
+    },
+    {
+      "kind": "choice",
+      "id": "syndicate-w6",
+      "phase": "conquer",
+      "prompt": "How can you check that an exchange really holds the coins it owes customers?",
+      "choices": [
+        {
+          "id": "por",
+          "label": "Look for proof of reserves you can check on-chain, and ask about its debts"
+        },
+        {
+          "id": "ads",
+          "label": "Count its adverts"
+        },
+        {
+          "id": "ceo",
+          "label": "Trust its founder's word"
+        }
+      ],
+      "answer": "por",
+      "explain": "On-chain proof of reserves lets anyone check the coins. It still doesn't show debts, which is part of what sank FTX."
+    }
+  ]
+}

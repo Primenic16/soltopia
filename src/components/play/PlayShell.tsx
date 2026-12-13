@@ -7,6 +7,8 @@ import { useEffect, useState, type ReactNode } from "react";
 import { DAILY_GOAL_XP, liveStreak, xpToday, type DailyGoal, type ProgressionState, type RoastLevel } from "@/lib/progression";
 import { AGES, DAILY_GOALS, GOALS, IMPOSSIBLE, LEVELS, ONBOARDING_COPY, ROAST } from "@/content/onboarding";
 import { progression, rivalDay, today, useProgression } from "@/lib/progressionStore";
+import { ARENA_READY, STORY_READY } from "@/lib/arena";
+import { StoryIntro } from "./StoryIntro";
 import type { CampaignIndex } from "@/lib/campaign/types";
 import { asset } from "@/content/assets";
 import { ArtSlot, StatPill, TactileButton, Logo } from "@/components/ui";
@@ -15,11 +17,14 @@ import { installSounds } from "@/lib/sound";
 import { Welcome } from "./Welcome";
 import { PlayLoading } from "./PlayLoading";
 import { Creator } from "./Creator";
+import { CAST_READY } from "@/content/players";
+import { CharacterPicker } from "./CharacterPicker";
+import { rememberReferrer, syncReferrals } from "@/lib/share";
 import { DEFAULT_LOOK, type PlayerLook } from "@/content/playerLook";
 import { DEMO_KEY, TESTER_KEY } from "@/lib/campaign/unlocks";
 import { Highlight, Icon, PillNav, RoundBack, SwipeButton, type NavTab } from "@/components/ui/kit";
 
-export type Tab = "home" | "adventure" | "rival" | "shop" | "me" | "sollie";
+export type Tab = "home" | "adventure" | "rival" | "arena" | "shop" | "me" | "sollie";
 
 /** The one look (owner, 2026-12-10: "go full non-comic"). Comic is archived in docs/legacy/comic_theme. */
 const THEME = "minimal";
@@ -32,6 +37,8 @@ const THEME = "minimal";
 export function PlayShell({ tone, tab, worldId, calm, children }: { tone: "twilight" | "day"; tab?: Tab; worldId?: string; calm?: boolean; children: (p: ProgressionState) => ReactNode }) {
   // Tester mode switch from the address bar (dev only; see TESTER_KEY in lib/campaign/unlocks).
   useEffect(() => {
+    // Arrived through a friend's share link (?ref=code): remember who sent you (lib/share.ts).
+    rememberReferrer(window.location.search);
     // Judge tour switch, any build: ?demo=1 on, ?demo=0 off (see DEMO_KEY).
     const d = new URLSearchParams(window.location.search).get("demo");
     if (d === "1" || d === "0") {
@@ -48,6 +55,12 @@ export function PlayShell({ tone, tab, worldId, calm, children }: { tone: "twili
     window.location.replace(window.location.pathname); // reload so every screen sees the switch
   }, []);
   const p = useProgression();
+  // Referrals (lib/share.ts): report a first cleared mission if a friend sent you; collect friends you sent.
+  const cleared = Object.keys(p.missions).length;
+  useEffect(() => {
+    // No cancel: the server already marked these friends as collected, so the reward must always land.
+    void syncReferrals(cleared).then((n) => n > 0 && progression.referralPaid(n));
+  }, [cleared]);
   const theme = THEME;
   const tint = worldId ? { "data-world": worldId } : {};
   const [hydrated, setHydrated] = useState(false);
@@ -75,7 +88,10 @@ export function PlayShell({ tone, tab, worldId, calm, children }: { tone: "twili
 export const pillTabs = (p: ProgressionState): NavTab[] => [
   { id: "home", href: "/play", label: "Home", icon: Icon.home },
   { id: "adventure", href: "/play/map", label: "Map", icon: Icon.map },
-  { id: "rival", href: "/play/rival", label: "Rival", icon: Icon.rival, dot: p.rival[rivalDay()] ? undefined : "Today's challenge is waiting" },
+  // Owner 2026-12-13 ("Map tile + nav"): the Arena tab takes the Rival tab's place; the Daily Rival is one of its modes.
+  ARENA_READY
+    ? { id: "arena", href: "/play/arena", label: "Arena", icon: Icon.rival, feature: true, dot: p.rival[rivalDay()] ? undefined : "Today's Rival challenge is waiting" }
+    : { id: "rival", href: "/play/rival", label: "Rival", icon: Icon.rival, dot: p.rival[rivalDay()] ? undefined : "Today's challenge is waiting" },
   { id: "shop", href: "/play/shop", label: "Shop", icon: Icon.shop, dot: unopened(readTopia(p.topia)).length ? "A chest is waiting to be opened" : undefined },
   // Me: your own character's face is the icon (owner, 2026-12-11: "a dedicated icon").
   { id: "me", href: "/play/me", label: "Me", icon: Icon.sollie, face: <MyAvatar size={30} className="sx-nav__face" /> },
@@ -161,6 +177,8 @@ function Onboarding() {
   const [roast, setRoast] = useState<RoastLevel>("cheeky");
   const [step, setStep] = useState(0);
   const [welcome, setWelcome] = useState(true);
+  // The story's opening plays once, right before you pick who you play (docs/STORY.md).
+  const [introDone, setIntroDone] = useState(!STORY_READY);
   const STEPS = 8;
   const [look, setLook] = useState<PlayerLook | null>(null);
   const myLook: PlayerLook = look ?? DEFAULT_LOOK.female;
@@ -267,11 +285,12 @@ function Onboarding() {
             {nav(true)}
           </>
         )}
-        {step === 4 && (
+        {step === 4 && !introDone && <StoryIntro onDone={() => setIntroDone(true)} />}
+        {step === 4 && introDone && (
           <>
             <h1>{ONBOARDING_COPY.askLook}</h1>
             <div className="cast__you onboard__creator">
-              <Creator look={myLook} onChange={setLook} hint="" soon={false} />
+              {CAST_READY ? <CharacterPicker look={myLook} onChange={setLook} startersOnly title="Pick who you play" /> : <Creator look={myLook} onChange={setLook} hint="" soon={false} />}
             </div>
             <p className="onboard__note">{ONBOARDING_COPY.lookWhy}</p>
             {nav(true)}
