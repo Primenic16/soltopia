@@ -41,9 +41,15 @@ function tiles(b: Billboard): Tile[] {
   ].filter((t): t is Tile => t !== null);
 }
 
-export function MarketStrip() {
+/**
+ * `compact`: one line until tapped (owner 2026-12-13: newcomers "not feel overwhelmed", returning players see
+ * Continue first). "phone" = one line on phones only; desktop has room for the full board. The body only
+ * renders after the client fetch, so server and client never disagree about it.
+ */
+export function MarketStrip({ compact = false }: { compact?: boolean | "phone" } = {}) {
   const { load, retry } = useBillboard();
   const [open, setOpen] = useState(false);
+  const [more, setMore] = useState(() => !(compact === true || (compact === "phone" && typeof window !== "undefined" && window.matchMedia("(max-width: 899px)").matches)));
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => {
     const t = setInterval(() => setNow(Date.now()), 30_000);
@@ -77,6 +83,19 @@ export function MarketStrip() {
         const marketAt = load.data.marketAt ?? load.data.fetchedAt;
         const coins = tiles(load.data).filter((t) => t.key !== "cap");
         const arrow = (d: Tile["dir"]) => (d === "up" ? "▲" : d === "down" ? "▼" : "●");
+        if (!more)
+          return (
+            <button type="button" className="mstrip__peek" onClick={() => setMore(true)} aria-expanded={false}>
+              {m && (
+                <span className={`mstrip__peek-stat is-${m.capDir}`}>
+                  Whole market <b>{m.cap}</b>
+                  {m.capChange && <span className="mstrip__peek-chg"> {arrow(m.capDir)} {m.capChange}</span>}
+                </span>
+              )}
+              {fg && <span className="mstrip__peek-stat">Mood <b>{fg.value}</b> {fg.label}</span>}
+              <span className="mstrip__peek-more">Live prices ›</span>
+            </button>
+          );
         return (
           <div className="mstrip__body" data-weather={weather ?? undefined}>
             <span className="mstrip__head">
