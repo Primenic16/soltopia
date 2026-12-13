@@ -79,10 +79,10 @@ export const STAGES: Record<string, Stage> = {
     tint: "rgba(255, 190, 120, 0.12)",
     wash: "linear-gradient(180deg, #f1e6ff 0%, #f7f0ff 45%, #fff7df 100%)",
     talk: [
-      { mood: "hello", line: "Hey! Welcome to my loft. I paint, I sell, and lately my buyers keep asking about crypto." },
-      { mood: "think", line: "First question: what even is money? Spoiler, it's an agreement. Paint is just paint until people agree it's worth something." },
-      { mood: "cheer", line: "Crypto is a new way to keep that agreement, with no bank in the middle." },
-      { mood: "proud", line: "Your missions start right here. Grab a brush, let's build your basics." },
+      { mood: "hello", line: "Hello. Sorry about the mess. They came at night." },
+      { mood: "think", line: "They took my paintings and left a coin on my table. It wasn't real." },
+      { mood: "cheer", line: "Learn what real money is, and you'll spot their fakes anywhere." },
+      { mood: "proud", line: "Your missions start here. Help me find out who sent them." },
     ],
   },
   "wallets-safety": {
@@ -101,10 +101,10 @@ export const STAGES: Record<string, Stage> = {
     tint: "rgba(255, 230, 170, 0.1)",
     wash: "linear-gradient(180deg, #dff6ff 0%, #effbff 45%, #fff3dc 100%)",
     talk: [
-      { mood: "hello", line: "Bernie. Lifeguard. On this beach, I watch the water. In crypto, I watch your keys." },
-      { mood: "think", line: "Your wallet holds the keys to your coins. Lose them, and nobody can fish them back out." },
+      { mood: "hello", line: "Bernie. Lifeguard. I watch the water. That night, I wasn't watching my tower." },
+      { mood: "think", line: "They didn't break the lock. Someone gave them the key." },
       { mood: "wrong", line: "Anyone asking for your seed phrase is a shark. No exceptions. Not even me." },
-      { mood: "proud", line: "Stay between the flags and follow the missions. I've got your back." },
+      { mood: "proud", line: "Stay between the flags and follow the missions. Let's find the Ghost." },
     ],
   },
   "market-fundamentals": {
@@ -122,9 +122,9 @@ export const STAGES: Record<string, Stage> = {
     tint: "rgba(255, 200, 170, 0.1)",
     wash: "linear-gradient(180deg, #d6ecff 0%, #e9f4ff 40%, #fff4e0 100%)",
     talk: [
-      { mood: "hello", line: "Welcome to my harbour! I sell my catch here every morning, and every stall takes crypto." },
-      { mood: "think", line: "Watch the crowd. More buyers than fish? The price goes up. More fish than buyers? It drops." },
-      { mood: "cheer", line: "Charts are just that story, drawn every day. Same market, more stalls." },
+      { mood: "hello", line: "Welcome to my harbour. The stalls are open again, but nobody trusts the prices." },
+      { mood: "think", line: "The raiders sold a coin that only went up. Then nobody could sell it." },
+      { mood: "cheer", line: "Buyers, sellers, price. Learn that, and their tricks stop working." },
       { mood: "proud", line: "Your missions are down this boardwalk. Let's read the market together." },
     ],
   },
@@ -144,10 +144,10 @@ export const STAGES: Record<string, Stage> = {
     tint: "rgba(200, 220, 255, 0.1)",
     wash: "linear-gradient(180deg, #e2ecff 0%, #f1f5ff 45%, #fff8e6 100%)",
     talk: [
-      { mood: "hello", line: "Oh! Hi! Mind the blueprints. And the coffee. And, um, the crane." },
-      { mood: "think", line: "See the skyline? Up, down, up again. A chart is a blueprint of what buyers and sellers already did." },
-      { mood: "cheer", line: "Every candle is a brick. Read enough of them and you see the whole building." },
-      { mood: "proud", line: "Your missions are on the plans. Let's read them, carefully. More carefully than I walk." },
+      { mood: "hello", line: "Oh! Hi! Mind the blueprints. And the crane. They knocked it over." },
+      { mood: "think", line: "A chart is a blueprint of what people already did. The raiders hope you never read one." },
+      { mood: "cheer", line: "Every candle is a brick. Read enough of them and you'll see the cracks." },
+      { mood: "proud", line: "Your missions are on the plans. Carefully, now. More carefully than I walk." },
     ],
   },
   "risk-strategy": {
@@ -166,10 +166,10 @@ export const STAGES: Record<string, Stage> = {
     tint: "rgba(255, 196, 140, 0.12)",
     wash: "linear-gradient(180deg, #efe8ff 0%, #f7f3ff 45%, #fff1dc 100%)",
     talk: [
-      { mood: "hello", line: "Ah. A new player. Sit, if you can keep up." },
-      { mood: "think", line: "Amateurs chase every capture. Masters protect their pieces first." },
+      { mood: "hello", line: "Ah. A new player. They took my king. Sit, if you can keep up." },
+      { mood: "think", line: "Raiders chase every capture. Masters protect their pieces first." },
       { mood: "wrong", line: "Never risk what you cannot afford to lose. On the board or off it." },
-      { mood: "proud", line: "Your missions are laid out like a game. Think three moves ahead." },
+      { mood: "proud", line: "Your missions are laid out like a game. Think three moves ahead. They did." },
     ],
   },
   "solana-onchain": {
@@ -189,10 +189,10 @@ export const STAGES: Record<string, Stage> = {
     tint: "rgba(120, 90, 255, 0.12)",
     wash: "linear-gradient(180deg, #e9e2ff 0%, #f1ecff 45%, #e3fff3 100%)",
     talk: [
-      { mood: "hello", line: "You found my street. Took you long enough." },
+      { mood: "hello", line: "You found my street. Took you long enough. Mind the broken screens." },
       { mood: "think", line: "Every block up there links to the one before. Break one, and everyone sees it." },
-      { mood: "cheer", line: "On Solana, staking, swaps and tokens all leave a public trail. You just have to know where to look." },
-      { mood: "proud", line: "Your missions are down the street. Stay sharp." },
+      { mood: "cheer", line: "The raiders moved money that night. Money on a chain leaves a trail." },
+      { mood: "proud", line: "Your missions are down the street. Stay sharp. Someone up the mountain is watching." },
     ],
   },
 };

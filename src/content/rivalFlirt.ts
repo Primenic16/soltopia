@@ -55,7 +55,7 @@ type Beat = { art: string; lines: string[] };
 type RivalScript = {
   name: string;
   levels: Record<FlirtLevel, Record<Mood, Beat>>;
-  /** Chapters 5 and 6 only: hints about the door at the end of the game. */
+  /** Chapters 5 and 6 only: hints about the summit and the masked ones (the old 'door', story 2026-12-13). */
   door: { art: string; cold: string[]; warm: string[] };
   /** After the final mission, before the card is revealed. */
   doorOpen: { art: string; line: string };
@@ -66,79 +66,79 @@ export const RIVALS: Record<RivalId, RivalScript> = {
     name: "Nathalie",
     levels: {
       0: {
-        hello: { art: "nathalie_hello", lines: ["Bye-bye, beginner. Oh, you're staying? Cute.", "Back again? I'll try not to yawn."] },
-        think: { art: "nathalie_think", lines: ["Take your time. I already know the answer.", "Tick tock. I finished ages ago."] },
-        cheer: { art: "nathalie_cheer", lines: ["Ohoho! One right answer and you think you're me?", "Lucky guess. Enjoy it, it won't last."] },
-        wrong: { art: "nathalie_wrong", lines: ["Bleh! Called it.", "Ha! I knew you'd miss that one."] },
-        proud: { art: "nathalie_proud", lines: ["Cute. I did that on my first day.", "Not bad. For you."] },
+        hello: { art: "nathalie_hello", lines: ["Oh, you're still on the case? Cute. I've found three clues already.", "Back again? The raiders are laughing at you. I can hear them from here."] },
+        think: { art: "nathalie_think", lines: ["Take your time. I'll catch the next raider while you think.", "Tick tock. Real hunters answer fast."] },
+        cheer: { art: "nathalie_cheer", lines: ["Ohoho! One right answer and you think you're a detective?", "Lucky guess. The raiders won't be that kind."] },
+        wrong: { art: "nathalie_wrong", lines: ["Bleh! That's exactly what the raiders want you to pick.", "Ha! I knew you'd fall for that one."] },
+        proud: { art: "nathalie_proud", lines: ["Cute. I solved that on my first night here.", "Not bad. For a beach rescue."] },
       },
       1: {
-        hello: { art: "nathalie_proud", lines: ["You again. Fine. Try to impress me."] },
-        think: { art: "nathalie_think", lines: ["Hm. You're actually thinking this through. Interesting."] },
+        hello: { art: "nathalie_proud", lines: ["You again. Fine. Show me what you've found."] },
+        think: { art: "nathalie_think", lines: ["Hm. You're actually thinking like a detective. Interesting."] },
         cheer: { art: "nathalie_flirt_impressed", lines: ["Well, well. Look who did their homework.", "Okay... that one was good. Don't let it go to your head."] },
-        wrong: { art: "nathalie_wrong", lines: ["Ha! There's the old you."] },
-        proud: { art: "nathalie_flirt_impressed", lines: ["Okay. That was... not terrible. I'm watching you."] },
+        wrong: { art: "nathalie_wrong", lines: ["Ha! There's the old you. The raiders would love that."] },
+        proud: { art: "nathalie_flirt_impressed", lines: ["Okay. That was... not terrible. Maybe the raiders should worry."] },
       },
       2: {
-        hello: { art: "nathalie_flirt_wink", lines: ["Hey, rival. Ready to lose? Kidding. Mostly."] },
-        think: { art: "nathalie_flirt_impressed", lines: ["Go on, I'm watching. No pressure. Okay, a little pressure."] },
-        cheer: { art: "nathalie_flirt_blush", lines: ["Wait, that was right? I mean... obviously. I knew you'd get it.", "Stop being good at this. It's distracting."] },
-        wrong: { art: "nathalie_think", lines: ["Hmph. And I was starting to like you."] },
+        hello: { art: "nathalie_flirt_wink", lines: ["Hey, rival. Race you to the next lair? Kidding. Mostly."] },
+        think: { art: "nathalie_flirt_impressed", lines: ["Go on, I'm watching. The raiders probably are too."] },
+        cheer: { art: "nathalie_flirt_blush", lines: ["Wait, that was right? I mean... obviously. I knew you'd get it.", "Stop being good at this. I want the credit."] },
+        wrong: { art: "nathalie_think", lines: ["Hmph. And I was starting to think we'd catch them together."] },
         proud: { art: "nathalie_flirt_wink", lines: ["Not bad, rival. Not bad at all."] },
       },
       3: {
-        hello: { art: "nathalie_flirt_wink", lines: ["There you are. Took you long enough. I wasn't waiting. Much."] },
-        think: { art: "nathalie_flirt_impressed", lines: ["Take your time. I like watching you work it out. Don't tell anyone I said that."] },
+        hello: { art: "nathalie_flirt_wink", lines: ["There you are. I wasn't waiting. Much. Any news from the mountain?"] },
+        think: { art: "nathalie_flirt_impressed", lines: ["Take your time. I like watching you work it out. Don't tell Sollie I said that."] },
         cheer: { art: "nathalie_flirt_kiss", lines: ["Mwah! What? I'm allowed to celebrate my favourite rival.", "Perfect. Of course. You learned from the best. Me."] },
         wrong: { art: "nathalie_think", lines: ["Even you miss one. Fine, I'll pretend I didn't see it."] },
-        proud: { art: "nathalie_flirt_kiss", lines: ["You're good. Really good. Ugh, I hate that I like it."] },
+        proud: { art: "nathalie_flirt_kiss", lines: ["You're good. Really good. Ugh, you might reach the summit before me."] },
       },
     },
     door: {
       art: "nathalie_flirt_promise",
-      cold: ["There's a door at the end of all this. Think you'll ever reach it? Ha.", "I know what's behind the last door. You don't. Yet."],
-      warm: ["Finish this and I'll open the door for you. Just for you, don't get excited.", "Something's waiting for you behind that door. Keep going, rival."],
+      cold: ["Someone sits at the top of that mountain. Think you'll ever reach them? Ha.", "I've heard whispers about the summit. Masks. Gold ones. You haven't. Yet."],
+      warm: ["When you reach the summit, I want to be there. Just to watch, don't get excited.", "They say nobody has ever seen their faces. Go and be the first, rival."],
     },
-    doorOpen: { art: "nathalie_flirt_kiss", line: "Fine, you earned it. Go on, open it. I'll pretend I'm not proud of you." },
+    doorOpen: { art: "nathalie_flirt_kiss", line: "Fine. You caught them, not me. I'm on your crew now. Don't make it weird." },
   },
   dario: {
     name: "Dario",
     levels: {
       0: {
-        hello: { art: "dario_hello", lines: ["Oh, it's you. Wave bye-bye to your score.", "Back again? Bold."] },
-        think: { art: "dario_think", lines: ["Take your time. I'll be over here. Winning.", "Tick tock. I finished ages ago."] },
-        cheer: { art: "dario_cheer", lines: ["Slow clap. One right answer. Wow.", "Lucky guess. Enjoy it, it won't last."] },
-        wrong: { art: "dario_wrong", lines: ["Too easy. For me, anyway.", "Ha! Called it."] },
-        proud: { art: "dario_proud", lines: ["Cute. I did that on my first day.", "Not bad. For you."] },
+        hello: { art: "dario_hello", lines: ["Oh, it's Sollie's little partner. I've found more clues than you.", "Back again? Bold. The raiders aren't scared of you."] },
+        think: { art: "dario_think", lines: ["Take your time. I'll be halfway up the mountain.", "Tick tock. Real hunters answer fast."] },
+        cheer: { art: "dario_cheer", lines: ["Slow clap. One right answer. Detective of the year.", "Lucky guess. The raiders won't be that kind."] },
+        wrong: { art: "dario_wrong", lines: ["Too easy. That's the raiders' favourite answer.", "Ha! Called it."] },
+        proud: { art: "dario_proud", lines: ["Cute. I solved that on my first night here.", "Not bad. For a beach rescue."] },
       },
       1: {
-        hello: { art: "dario_proud", lines: ["You again. Fine. Try to impress me."] },
-        think: { art: "dario_think", lines: ["Hm. You're actually thinking this through. Interesting."] },
+        hello: { art: "dario_proud", lines: ["You again. Fine. Show me what you've found."] },
+        think: { art: "dario_think", lines: ["Hm. You're actually thinking like a detective. Interesting."] },
         cheer: { art: "dario_flirt_impressed", lines: ["Well, well. Look who did their homework.", "Okay... that one was good. Don't let it go to your head."] },
-        wrong: { art: "dario_wrong", lines: ["And there's the old you."] },
-        proud: { art: "dario_flirt_impressed", lines: ["Okay. That was... not terrible. I'm watching you."] },
+        wrong: { art: "dario_wrong", lines: ["And there's the old you. The raiders would love that."] },
+        proud: { art: "dario_flirt_impressed", lines: ["Okay. That was... not terrible. Maybe the raiders should worry."] },
       },
       2: {
-        hello: { art: "dario_flirt_wink", lines: ["Hey, rival. Ready to lose? Kidding. Mostly."] },
-        think: { art: "dario_flirt_smile", lines: ["Go on, I'm watching. No pressure. Okay, a little pressure."] },
-        cheer: { art: "dario_flirt_impressed", lines: ["Wait, that was right? I mean... obviously. I knew you'd get it.", "Stop being good at this. It's distracting."] },
-        wrong: { art: "dario_think", lines: ["Hmph. And I was starting to like you."] },
+        hello: { art: "dario_flirt_wink", lines: ["Hey, rival. Race you to the next lair? Kidding. Mostly."] },
+        think: { art: "dario_flirt_smile", lines: ["Go on, I'm watching. The raiders probably are too."] },
+        cheer: { art: "dario_flirt_impressed", lines: ["Wait, that was right? I mean... obviously. I knew you'd get it.", "Stop being good at this. I want the credit."] },
+        wrong: { art: "dario_think", lines: ["Hmph. And I was starting to think we'd catch them together."] },
         proud: { art: "dario_flirt_wink", lines: ["Not bad, rival. Not bad at all."] },
       },
       3: {
-        hello: { art: "dario_flirt_hand", lines: ["There you are. Took you long enough. I wasn't waiting. Much."] },
-        think: { art: "dario_flirt_smile", lines: ["Take your time. I like watching you work it out. Don't tell anyone I said that."] },
+        hello: { art: "dario_flirt_hand", lines: ["There you are. I wasn't waiting. Much. Any news from the mountain?"] },
+        think: { art: "dario_flirt_smile", lines: ["Take your time. I like watching you work it out. Don't tell Sollie I said that."] },
         cheer: { art: "dario_flirt_impressed", lines: ["Perfect. Of course. You learned from the best. Me.", "You're making me look bad. Keep doing it."] },
         wrong: { art: "dario_think", lines: ["Even you miss one. Fine, I'll pretend I didn't see it."] },
-        proud: { art: "dario_flirt_wink", lines: ["You're good. Really good. Ugh, I hate that I like it."] },
+        proud: { art: "dario_flirt_wink", lines: ["You're good. Really good. Ugh, you might reach the summit before me."] },
       },
     },
     door: {
       art: "dario_flirt_bow",
-      cold: ["There's a door at the end of all this. Think you'll ever reach it? Ha.", "I know what's behind the last door. You don't. Yet."],
-      warm: ["Finish this and I'll open the door for you. Just for you, don't get excited.", "Something's waiting for you behind that door. Keep going, rival."],
+      cold: ["Someone sits at the top of that mountain. Think you'll ever reach them? Ha.", "I've heard whispers about the summit. Masks. Gold ones. You haven't. Yet."],
+      warm: ["When you reach the summit, I want to be there. Just to watch, don't get excited.", "They say nobody has ever seen their faces. Go and be the first, rival."],
     },
-    doorOpen: { art: "dario_flirt_bow", line: "After you. You earned it. I'll pretend I'm not proud of you." },
+    doorOpen: { art: "dario_flirt_bow", line: "After you, hero. You caught them. Count me in your crew." },
   },
 };
 

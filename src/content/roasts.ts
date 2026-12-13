@@ -45,6 +45,11 @@ export const GENTLE_WRONG = [
   "Not quite. Little steps, little dodo.",
   "That's a tricky one. Don't sweat it.",
   "Miss! Happens to everyone on the island.",
+  // Detective Sollie, on the case (owner, 2026-12-13).
+  "My notes say that one fools a lot of people. Read why.",
+  "That's the answer the raiders hoped you'd pick. Here's why it's wrong.",
+  "Wrong lead. Every detective follows one sometimes.",
+  "Hmm. Let's check that clue again.",
 ] as const;
 
 export const GENTLE_RIGHT = [
@@ -73,6 +78,11 @@ export const GENTLE_RIGHT = [
   "Great thinking.",
   "You're on a roll.",
   "Textbook. Nicely done.",
+  // Detective Sollie, on the case (owner, 2026-12-13).
+  "Good work, partner. That goes in my notebook.",
+  "That's it. One more clue for the case.",
+  "Right. The raiders won't like that you know this.",
+  "Spot on. You'd make a fine detective.",
 ] as const;
 
 export const CHEEKY_WRONG = [
@@ -340,6 +350,11 @@ export const CHEEKY_WRONG = [
   "Even the tide went out to avoid that answer.",
   "I'm putting that answer on a T-shirt. Under 'never again'.",
   "That answer was so loud and so wrong.",
+  // Detective Sollie, on the case (owner, 2026-12-13).
+  "Wrong lead, partner. The raiders send their thanks.",
+  "Somewhere up the mountain, a raider just smiled.",
+  "I'm writing that in my notebook. Under \"mistakes\".",
+  "That's exactly what the gold-mask crowd wants you to think.",
 ] as const;
 
 export const CHEEKY_RIGHT = [
@@ -446,6 +461,11 @@ export const CHEEKY_RIGHT = [
   "Correct. You read that like a local.",
   "Right. Paul is considering a rematch.",
   "Correct. Bernie gave you a thumbs up from the tower.",
+  // Detective Sollie, on the case (owner, 2026-12-13).
+  "Look at you, solving things. I might need a bigger notebook.",
+  "Right! Somewhere a raider just dropped a mask.",
+  "Correct. Don't tell {rival}, they'll want the credit.",
+  "Case notes updated: my partner is actually good.",
 ] as const;
 
 export const SAVAGE_WRONG = [
@@ -678,6 +698,11 @@ export const SAVAGE_WRONG = [
   "Bloody hell, you read that like it was in hieroglyphics.",
   "Damn, I've seen smarter picks from a claw machine.",
   "Hell's teeth, read the damn explanation already.",
+  // Detective Sollie, on the case (owner, 2026-12-13).
+  "Wrong. The raiders could rob you while you think about it.",
+  "I patched you up on that beach for THIS?",
+  "Wrong lead. Again. My notebook is running out of pages.",
+  "Even the Rug Rascal would be embarrassed by that answer.",
 ] as const;
 
 export const SAVAGE_RIGHT = [
@@ -747,4 +772,9 @@ export const SAVAGE_RIGHT = [
   "Damn, {rival} just choked on a smoothie.",
   "Holy hell, you got it. Who are you?",
   "Damn, fine, you're not totally hopeless.",
+  // Detective Sollie, on the case (owner, 2026-12-13).
+  "Right. Fine. Maybe fishing you out of the sea wasn't a waste.",
+  "Correct. The raiders should be nervous. Slightly.",
+  "Good. Now do that again so I know it wasn't luck.",
+  "Right answer. Write it down before your brain loses it.",
 ] as const;

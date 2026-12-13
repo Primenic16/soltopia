@@ -11,7 +11,7 @@
       "title": "What is a network fee?",
       "body": "Yesterday you watched a safe send. Today you spot a tiny extra charge on your own. A **network fee**, or transaction fee, is a small charge on every blockchain transaction; on Ethereum it's called **gas**. It pays the validators who add it to a block.",
       "why": "fees pay the people running the network.",
-      "say": "Every send pays a tiny toll. Let's see who gets it.",
+      "say": "Every send pays a tiny fee. Let's see who really gets it, before someone charges you a fake one.",
       "art": "ws.m6.card1"
     },
     {

@@ -47,7 +47,7 @@ export function sollieLine(level: RoastLevel, right: boolean, seed: string, ctx:
 /** Sollie's greeting on My Sollie. WORKING COPY for ChatGPT. */
 export function sollieGreeting(level: RoastLevel, ctx: { name: string | null; streak: number; cleared: number }): string {
   const who = ctx.name ?? "you";
-  if (ctx.cleared === 0) return { gentle: `Hi ${who}! Ready for our first mission?`, cheeky: `So, ${who}. Zero missions. Bold start.`, savage: `${who}, the island won't fix itself. Neither will your first star.` }[level];
-  if (ctx.streak >= 3) return { gentle: `${ctx.streak} days in a row. I'm proud of you.`, cheeky: `${ctx.streak}-day streak. Who are you and what did you do with ${who}?`, savage: `${ctx.streak} days straight. Fine. I'm mildly impressed.` }[level];
-  return { gentle: `Nice to see you, ${who}. Shall we keep going?`, cheeky: `Back again, ${who}? The charts missed you. Kind of.`, savage: `Oh, it's ${who}. The market didn't wait for you, by the way.` }[level];
+  if (ctx.cleared === 0) return { gentle: `Morning, ${who}. Feeling better? The case starts today.`, cheeky: `So, ${who}. Zero clues so far. Bold start, partner.`, savage: `${who}, the raiders won't catch themselves. Neither will your first star.` }[level];
+  if (ctx.streak >= 3) return { gentle: `${ctx.streak} days on the case. My notes say you're getting good.`, cheeky: `${ctx.streak}-day streak. The raiders should be nervous. A little.`, savage: `${ctx.streak} days straight. Fine. I'm mildly impressed.` }[level];
+  return { gentle: `Good to see you, ${who}. Let's check the chain.`, cheeky: `Back again, ${who}? Another gold mask turned up last night.`, savage: `Oh, it's ${who}. The raiders didn't take a day off, by the way.` }[level];
 }
