@@ -624,13 +624,13 @@ function Match({ mentor, islander, villain: vil, questions, seed, name, look, my
               {islander && <IslanderSprite c={islander} pose={pose} />}
               {vil && <VillainFigure v={vil} pose={pose} className="ui-art battle__mentor battle__islander battle__villain" />}
               {fx?.toThem ? <span className="battle__dmg">-{fx.toThem}</span> : null}
-              {moveNow?.who === "foe" && <span key={moveNow.n} className={`battle__movefx battle__movefx--${moveNow.kind}`} aria-hidden />}
+              {moveNow?.who === "foe" && <MoveFx key={moveNow.n} kind={moveNow.kind} />}
             </div>
           </div>
           <div className="battle__anchor battle__anchor--me">
             <div className={`battle__spot battle__spot--me ${fx?.toYou ? "is-hit-late" : ""} ${fx?.toThem ? "is-lunge" : ""}`} key={`me-${i}-${reveal}`}>
               <PlayerBack look={look} />
-              {moveNow?.who === "me" && <span key={moveNow.n} className={`battle__movefx battle__movefx--${moveNow.kind}`} aria-hidden />}
+              {moveNow?.who === "me" && <MoveFx key={moveNow.n} kind={moveNow.kind} />}
               {fx?.toYou ? <span className="battle__dmg battle__dmg--late">-{fx.toYou}</span> : null}
             </div>
           </div>
@@ -725,6 +725,18 @@ function Match({ mentor, islander, villain: vil, questions, seed, name, look, my
         </div>
       </div>
     </section>
+  );
+}
+
+/** A move's effect on the fighter (CSS only, crisp): a glow on the floor ring, sparkles rising up the sides from the
+ *  feet, never over the face. The fighter's own outline glows in the move's colour (kit.css). */
+function MoveFx({ kind }: { kind: MoveKind }) {
+  return (
+    <span className={`battle__movefx battle__movefx--${kind}`} aria-hidden>
+      {Array.from({ length: 8 }, (_, k) => (
+        <i key={k} />
+      ))}
+    </span>
   );
 }
 
