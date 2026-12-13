@@ -33,7 +33,7 @@ import { boosted, strengthOf, strengthPct, type Strength } from "@/content/charC
 import { sfx } from "@/lib/synth";
 import { RIVALS, rivalFor } from "@/content/rivalFlirt";
 import { GoldMask } from "./GoldMask";
-import { setTrack } from "@/lib/music";
+import { FIGHT_TRACKS, setTrack } from "@/lib/music";
 import { activate, blockedReason, clockMs, clueFor, instantHeal, moveOf, resolve, wrongToRemove, type Active, type MoveKind } from "@/lib/battleMoves";
 import { CoinBadge, useCoinWeek } from "./CoinStrength";
 
@@ -371,11 +371,12 @@ type Fx = { toThem: number; toYou: number } | null;
  *  harder), theirs is a hit on you. No question cap: questions keep coming (repeating if the set runs out) until
  *  one side is at 0 HP. */
 function Match({ mentor, islander, villain: vil, questions, seed, name, look, myMax: myBase, myStrength, foeStrength, worldTitle, onQuit, onDone }: { mentor?: ArenaMentor; islander?: PlayerChar; villain?: Villain; questions: ChoiceStep[]; seed: string; name: string; look: PlayerLook; myMax: number; myStrength: Strength; foeStrength: Strength; worldTitle: string; onQuit: () => void; onDone: (turns: Turn[], maxes: { myMax: number; foeMax: number }) => void }) {
-  // Fight music while the fight runs: the boss track against villains, back to the island after.
+  // Fight music while the fight runs, a different song per mentor, villain and boss; back to the island after.
+  const song = vil ? FIGHT_TRACKS.villain[vil.id] : mentor ? FIGHT_TRACKS.mentor[mentor.world as keyof typeof FIGHT_TRACKS.mentor] ?? FIGHT_TRACKS.islander : FIGHT_TRACKS.islander;
   useEffect(() => {
-    setTrack(vil ? "boss" : "battle");
+    setTrack(song);
     return () => setTrack("island");
-  }, [vil]);
+  }, [song]);
   // Coin strength is read once, when the fight starts, and holds for the whole fight.
   const [st] = useState(() => ({ me: myStrength, foe: foeStrength }));
   const myMax = boosted(myBase, st.me);

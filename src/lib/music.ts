@@ -1,12 +1,39 @@
 "use client";
-// Background music made in code (owner 2026-12-13: "VFX AND MUSIC + SOUND FOR EVERYTHING"). Three short original
-// loops, played by a tiny step sequencer on Web Audio: no files, no licences.
-//   island: calm, for the menus, map and lessons.   battle: Arena fights.   boss: villain and fortress fights.
+// Background music made in code (owner 2026-12-13: "VFX AND MUSIC + SOUND FOR EVERYTHING"). No files, no licences.
+//   island: a calm loop for the menus, map and lessons, played by the tiny step sequencer below.
+//   Arena fights: duel rock (lib/duelMusic.ts), a different song for every mentor, villain and boss (FIGHT_TRACKS).
 // It never starts before the player's first tap, stops when sound is off or music is switched off, and pauses
 // while the app is in the background. Its volume is separate from the sound effects'.
 import { audio, isMuted, notifySound, onMuteChange, onUnlock } from "./sound.ts";
+import { playDuel, stopDuel, type DuelTrackId } from "./duelMusic.ts";
 
-export type TrackId = "island" | "battle" | "boss";
+type LoopId = "island";
+/** "island", or a fight song from FIGHT_TRACKS. */
+export type TrackId = LoopId | DuelTrackId;
+
+/** Which song plays in which fight (owner 2026-12-13: every fight distinct; villains darker; the Council heaviest). */
+export const FIGHT_TRACKS = {
+  mentor: {
+    "crypto-basics": "plaza", // Ellie: bright, bouncy, the one major-key song
+    "wallets-safety": "square", // Bernie: confident march, piano lead, water
+    "market-fundamentals": "harbor", // Ali: night harbour, synth pulse, rain
+    "reading-charts": "moon-base", // Kim: climbing riff, like a building going up
+    "risk-strategy": "dojo", // Paul: measured, koto riff, flute, taiko
+    "solana-onchain": "orbital", // Ravi: sequencer pulse, bleeps
+  },
+  villain: {
+    nocoin: "backstage", // creeping noir, cello lead
+    "vault-ghost": "sunken-vault", // slow tide, choir, drips
+    "rug-rascal": "bear-market", // exotic phrygian stabs, wind
+    "stable-wizard": "cold-vault", // cold, climbing, wind
+    "yield-baron": "forge", // slow villain chug, fire
+    "exchange-king": "war-boulevard", // fast clash riff, brass, taiko
+    syndicate: "hideout", // fortress gates: fast, creeping, supersaw
+    mastermind: "red-market", // the Council: heaviest and fastest, double kick, war drums, alarm
+  },
+  islander: "duel",
+  rival: "candles",
+} as const satisfies { mentor: Record<string, DuelTrackId>; villain: Record<string, DuelTrackId>; islander: DuelTrackId; rival: DuelTrackId };
 
 const MUSIC_KEY = "soltopia.music";
 const MVOL_KEY = "soltopia.music.volume";
@@ -29,9 +56,16 @@ export function setMusicVolume(v: number) {
   notifySound();
   const c = audio();
   if (bus && c) bus.gain.setTargetAtTime(level(), c.currentTime, 0.05);
+  if (duelBus && c) duelBus.gain.setTargetAtTime(duelLevel(), c.currentTime, 0.05);
 }
 /** Music sits well under the sound effects. */
 const level = () => 0.22 * musicVolume();
+/** The duel engine runs through its own compressor and limiter, so it needs a much lower send to sit at the same
+ *  place under the sound effects (measured in the browser, 2026-12-13). */
+const DUEL_TRIM = 0.35;
+const duelLevel = () => level() * DUEL_TRIM;
+let duelBus: GainNode | null = null;
+const isLoop = (id: TrackId): id is LoopId => id === "island";
 
 // ---------- The tracks. An 8th-note grid; 8 steps a bar; "." holds or rests. ----------
 type Track = {
@@ -48,7 +82,7 @@ type Track = {
   leadLevel: number;
 };
 
-export const TRACKS: Record<TrackId, Track> = {
+export const TRACKS: Record<LoopId, Track> = {
   // C - Am - F - G, easy and sunny.
   island: {
     bpm: 100,
@@ -61,30 +95,6 @@ export const TRACKS: Record<TrackId, Track> = {
     leadWave: "triangle",
     bassWave: "triangle",
     leadLevel: 0.16,
-  },
-  // Am - F - G - E, driving.
-  battle: {
-    bpm: 138,
-    lead: "A4 C5 E5 A5 G5 E5 C5 E5 | F4 A4 C5 F5 E5 C5 A4 C5 | G4 B4 D5 G5 F5 D5 B4 D5 | E5 . G#4 . B4 . E5 D5",
-    bass: "A1 A1 A2 A1 A1 A1 A2 A1 | F1 F1 F2 F1 F1 F1 F2 F1 | G1 G1 G2 G1 G1 G1 G2 G1 | E1 E1 E2 E1 E1 E1 E2 E1",
-    kick: "x..xx... | x..xx... | x..xx... | x..xx.x.",
-    snare: "..x...x. | ..x...x. | ..x...x. | ..x...xx",
-    hat: "xxxxxxxx | xxxxxxxx | xxxxxxxx | xxxxxxxx",
-    leadWave: "square",
-    bassWave: "sawtooth",
-    leadLevel: 0.07,
-  },
-  // Dm - Bb - Gm - A, darker and heavier.
-  boss: {
-    bpm: 150,
-    lead: "D5 . F5 D5 A5 . G5 F5 | F5 . D5 A#4 F5 . E5 D5 | G4 . A#4 D5 G5 F5 E5 D5 | C#5 . E5 . A5 . G5 E5",
-    bass: "D1 D2 D1 D2 D1 D2 D1 D2 | A#0 A#1 A#0 A#1 A#0 A#1 A#0 A#1 | G1 G2 G1 G2 G1 G2 G1 G2 | A1 A2 A1 A2 A1 A2 C#2 E2",
-    kick: "x.x.x.xx | x.x.x.xx | x.x.x.xx | x.x.xxxx",
-    snare: "..x...x. | ..x...x. | ..x...x. | ..x.x.xx",
-    hat: "x.xxx.xx | x.xxx.xx | x.xxx.xx | x.xxx.xx",
-    leadWave: "square",
-    bassWave: "sawtooth",
-    leadLevel: 0.07,
   },
 };
 
@@ -160,7 +170,7 @@ function drum(c: AudioContext, kind: "kick" | "snare" | "hat", at: number) {
 /** Schedules the notes of the next ~120 ms (the usual Web Audio look-ahead pattern). */
 function tick() {
   const c = audio();
-  if (!c || !playing || !bus) return;
+  if (!c || !playing || !bus || !isLoop(playing)) return;
   const t = TRACKS[playing];
   const lead = steps(t.lead), bass = steps(t.bass), kick = steps(t.kick).join(""), snare = steps(t.snare).join(""), hat = steps(t.hat).join("");
   const len = lead.length;
@@ -185,6 +195,7 @@ function tick() {
 
 function stop() {
   const c = audio();
+  if (playing && !isLoop(playing)) stopDuel();
   if (timer) clearInterval(timer);
   timer = null;
   if (bus && c) {
@@ -205,11 +216,20 @@ function sync() {
   stop();
   if (!target || !c) return;
   if (c.state === "suspended") void c.resume();
+  playing = target;
+  if (!isLoop(target)) {
+    if (!duelBus) {
+      duelBus = c.createGain();
+      duelBus.connect(c.destination);
+    }
+    duelBus.gain.setValueAtTime(duelLevel(), c.currentTime);
+    playDuel(target, c, duelBus);
+    return;
+  }
   bus = c.createGain();
   bus.gain.setValueAtTime(0, c.currentTime);
   bus.gain.setTargetAtTime(level(), c.currentTime, 0.4);
   bus.connect(c.destination);
-  playing = target;
   step = 0;
   nextAt = c.currentTime + 0.1;
   timer = setInterval(tick, 25);

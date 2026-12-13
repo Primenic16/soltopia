@@ -5,6 +5,7 @@ import { ShareOnX } from "./ShareOnX";
 import { TopiaLine } from "./TopiaLine";
 import { CoinGeckoSponsor } from "./CoinGecko";
 import { useCallback, useEffect, useState } from "react";
+import { FIGHT_TRACKS, setTrack } from "@/lib/music";
 import type { QuestionStep } from "@/lib/lesson/types";
 import type { Score } from "@/lib/lesson/engine";
 import type { CampaignIndex } from "@/lib/campaign/types";
@@ -54,6 +55,10 @@ export function RivalScreen({ campaign }: { campaign: CampaignIndex }) {
   }, [fetchRival]);
 
   const playing = view.kind === "playing";
+  // Fight music while the Daily Rival runs; the calm island loop in the lobby and results.
+  useEffect(() => {
+    setTrack(playing ? FIGHT_TRACKS.rival : "island");
+  }, [playing]);
   return (
     <PlayShell tone="twilight" tab={playing ? undefined : ARENA_READY ? "arena" : "rival"}>
       {(p) => {
