@@ -2046,7 +2046,8 @@ button.battle__btn:focus-visible, .battle__move:focus-visible { outline: 3px sol
 .battle__moves--5 .battle__move:last-child { grid-column: 1 / -1; }
 /* Fighters stand out from busy worlds (lead 2026-12-13): the scene sits on its own layer, flat-dimmed
    and softly blurred; rings are solid and sit under the feet. */
-.battle__bg { position: absolute; inset: -12px; background: center / cover no-repeat; filter: blur(3px) brightness(0.72) saturate(0.8); z-index: 0; }
+/* Owner 2026-12-13: no blur, the world stays sharp; a light dim keeps the fighters readable. */
+.battle__bg { position: absolute; inset: 0; background: center / cover no-repeat; filter: brightness(0.9); z-index: 0; }
 .battle .battle__ring { bottom: -3%; width: 150%; }
 .battle .battle__ring--red { border-width: 5px; background: rgba(255, 107, 139, 0.32); box-shadow: none; }
 .battle .battle__ring--blue { background: rgba(79, 184, 255, 0.32); box-shadow: none; }
