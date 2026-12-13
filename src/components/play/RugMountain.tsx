@@ -41,7 +41,7 @@ export function VillainFigure({ v, pose = "idle", className }: { v: Villain; pos
 /** Who opens a villain's fight, in a few words. */
 export function opener(v: Villain): string {
   if (v.kind === "lair") return `Beat ${MENTORS[v.world ?? ""]?.name ?? "the mentor"}`;
-  if (v.kind === "summit") return "Catch all six";
+  if (v.kind === "gate") return "Catch all six";
   return "Beat the Syndicate";
 }
 
@@ -51,7 +51,8 @@ export const villainStatus = (t: TopiaState, v: Villain): Status => (villainsBea
 /** Rug Mountain on the Map, right under the Arena banner: the summit on top, the six lairs below. */
 export function MountainCard({ topia }: { topia: TopiaState }) {
   const caught = LAIR_VILLAINS.filter((v) => villainsBeaten(topia).includes(v.id)).length;
-  const summit = villain("syndicate")!;
+  // The summit tile shows the fortress fight you're on: the Syndicate (the gate), then The Masked Council.
+  const summit = villain(villainsBeaten(topia).includes("syndicate") ? "mastermind" : "syndicate")!;
   return (
     <section className="mountain" aria-labelledby="mountain-h">
       <header className="mountain__head">
@@ -61,7 +62,7 @@ export function MountainCard({ topia }: { topia: TopiaState }) {
       </header>
       <ol className="mountain__lairs">
         {[summit, ...LAIR_VILLAINS].map((v) => (
-          <li key={v.id} className={v.kind === "summit" ? "mountain__summit" : undefined}>
+          <li key={v.id} className={v.kind !== "lair" ? "mountain__summit" : undefined}>
             <LairTile v={v} status={villainStatus(topia, v)} />
           </li>
         ))}
@@ -92,7 +93,7 @@ function LairTile({ v, status }: { v: Villain; status: Status }) {
       </span>
     </>
   );
-  const cls = `lair-tile is-${status}${v.kind === "summit" ? " lair-tile--summit" : ""}`;
+  const cls = `lair-tile is-${status}${v.kind !== "lair" ? " lair-tile--summit" : ""}`;
   return status === "locked" ? (
     <div className={cls} aria-label={`${v.name}: locked. ${opener(v)} to open.`}>
       {body}
@@ -106,8 +107,7 @@ function LairTile({ v, status }: { v: Villain; status: Status }) {
 
 /** The Arena's Rug Mountain mode: every lair with its trick, its prize and, once caught, its True Story. */
 export function MountainList({ topia, onFight }: { topia: TopiaState; onFight: (id: VillainId) => void }) {
-  const beaten = villainsBeaten(topia);
-  const list = [...LAIR_VILLAINS, villain("syndicate")!, ...(beaten.includes("syndicate") ? [villain("satoshi")!] : [])];
+  const list = [...LAIR_VILLAINS, villain("syndicate")!, villain("mastermind")!];
   return (
     <ul className="lairs">
       {list.map((v, k) => {
@@ -118,11 +118,11 @@ export function MountainList({ topia, onFight }: { topia: TopiaState; onFight: (
             <div className="lair__row">
               <VillainFigure v={v} className="lair__fig" />
               <div className="lair__text">
-                <span className="lair__where">{v.kind === "lair" ? `World ${k + 1} · ${MENTORS[v.world ?? ""]?.name}'s world` : v.kind === "summit" ? "The summit" : "The Arena, at dusk"}</span>
+                <span className="lair__where">{v.kind === "lair" ? `World ${k + 1} · ${MENTORS[v.world ?? ""]?.name}'s world` : v.kind === "gate" ? "The summit · fortress gate" : "The summit · top chamber"}</span>
                 <b>{v.name}</b>
                 <span>{v.trick}</span>
                 <span className="lair__prize">
-                  {status === "locked" ? `${opener(v)} to open this fight` : status === "caught" ? `Caught · rematch win +${ARENA.rematchWin} $TOPIA` : `First win: +${prize.toLocaleString("en-US")} $TOPIA${v.kind === "epilogue" ? " and a badge" : ", stolen $TOPIA returned"}`}
+                  {status === "locked" ? `${opener(v)} to open this fight` : status === "caught" ? `Caught · rematch win +${ARENA.rematchWin} $TOPIA` : `First win: +${prize.toLocaleString("en-US")} $TOPIA${v.kind === "boss" ? ", and the ending" : ", stolen $TOPIA returned"}`}
                 </span>
               </div>
               {status !== "locked" && (

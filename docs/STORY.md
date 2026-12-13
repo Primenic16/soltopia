@@ -9,7 +9,8 @@ Raiders came to Soltopia for its crypto. They wrecked the mentors' homes, then h
 - **After each villain win, a "True Story" card names the real case and the real people,** with dates and facts only, from court records and official sources. Every fact needs a source link.
 - **The last fight is the hackers,** inspired by the 2025 Bybit hack (attributed by the FBI to North Korea). The owner calls it "the summum".
 - **Each villain has their own arena** (a lair on Rug Mountain), unlocked when you beat that world's mentor.
-- **Satoshi:** a mysterious hooded figure with no face, who appears in the Arena after the hackers fall. Satoshi is not a villain, just the final mystery.
+- **Satoshi is removed** (owner, 2026-12-13: "Satoshi is a good character", "REMOVE SATOSHI"). He is never drawn or fought.
+- **A bigger big boss:** the Masked Council (id `mastermind`), the greedy masked elite who lead the Shadow Syndicate, is the final fight at the summit. The owner wants "greedy corporate guys with hidden faces, in suits, behind masks".
 
 ## The opening (3 pictures, about 20 seconds, skippable)
 1. **Soltopia, sunny.** Islanders trade and laugh in the market. Arnold the gecko reads the live market on his big screen.
@@ -67,24 +68,26 @@ Each world's villain matches what that world teaches.
 - **Lesson he tests:** proof of reserves, and why on-chain transparency matters.
 - **True Story: FTX (2022).** The exchange collapsed in November 2022. Founder Sam Bankman-Fried was convicted on all seven counts in November 2023 and sentenced to 25 years in March 2024. The judge found customers were defrauded of $8 billion. An appeals court upheld the conviction in June 2026.
 
-## The summit: the final boss
-### **The Shadow Syndicate**, the hackers
+## The summit: two fights
+### 1. **The Shadow Syndicate**, the hacker crew (the gate)
 - **Unlocks:** after all 6 villains are beaten.
 - **Their trick:** they don't rug, they break in. A fake screen tricks the signers, and the cold wallet is emptied.
-- **Lair:** a dark fortress at the mountain top, full of screens.
-- **The fight:** the hardest one. Questions mix all 6 worlds, plus phishing and signing-safety questions.
-- **True Story: the Bybit hack (21 February 2025).** About $1.5 billion in ETH was stolen, the largest crypto theft on record. The FBI attributed it to North Korea, to a group it calls TraderTraitor (part of the wider Lazarus network). According to Safe and its investigators, the attackers compromised a Safe{Wallet} developer's computer and swapped in malicious code that tricked the signers. The same network was linked by the FBI to the 2022 Ronin bridge hack (about $620 million).
-- **After the win:** the raiders are gone, every home is rebuilt, and the island throws a party.
+- **Lair:** the gates of a dark fortress at the mountain top, full of screens.
+- **The fight:** hard. Questions on phishing, blind signing, checking what you sign and cold-wallet safety.
+- **Win:** the fortress doors open. No True Story card yet; it comes after the boss.
 
-## Epilogue: Satoshi
-- After the Syndicate falls, a hooded figure with no face stands alone in the Arena. Nobody knows who Satoshi is, and the game never says.
-- **Satoshi's battle:** questions on Bitcoin's history and the whitepaper.
-- **Win:** the "Satoshi's Respect" badge, the end credits, and Sollie's last line: *"Even the one who started it all thinks you're ready."*
+### 2. **The Masked Council**, the big boss (id `mastermind`)
+- **Who:** the greedy corporate elite who paid for every raid and command the Syndicate. One huge, broad leader in a dark tailored suit, his face hidden behind an ornate gold masquerade mask, with two or three thinner masked suits behind him. Cartoon, not scary.
+- **Design limits:** all original. No film look, no real secret-society symbols (eye-in-pyramid and so on), no real logos, no national symbols, and no ethnic or religious caricature features of any kind. Their greed shows through money props, not stereotypes.
+- **Lair:** the fortress's top chamber, a wall of screens showing every theft from the 6 lairs.
+- **The fight:** the hardest in the game. More HP, faster bot, and questions mixed from all 6 worlds plus the hacker topics.
+- **True Story: the Bybit hack (21 February 2025).** About $1.5 billion in ETH was stolen, the largest crypto theft on record. The FBI attributed it to North Korea, to a group it calls TraderTraitor (part of the wider Lazarus network). According to Safe and its investigators, the attackers compromised a Safe{Wallet} developer's computer and swapped in malicious code that tricked the signers. The same network was linked by the FBI to the 2022 Ronin bridge hack (about $620 million).
+- **After the win:** the raiders are gone, every home is rebuilt, the stolen $TOPIA is returned, the island throws a party, and the end credits roll.
 
 ## Art needed (flat 2D, no outline, matching the cast; no blur on backgrounds)
 - **6 villains plus the Syndicate** (2 or 3 hooded hackers drawn as one group), front-facing battle art plus think, hit, ko and win poses. Made-up looks only: no real person's face, hair or clothes copied.
-- **Satoshi:** a hooded figure, face in shadow, a soft glow.
-- **7 lair arena backgrounds** (4K, 3840×2560, same layout as the colosseum so the rings line up), plus a Rug Mountain map view.
+- **The Masked Council:** the big boss group (a huge masked leader plus 2–3 masked suits), with the same poses. The old Satoshi draft stays archived and is not used.
+- **8 lair arena backgrounds** (6 lairs, the fortress gate and the top chamber) (4K, 3840×2560, same layout as the colosseum so the rings line up), plus a Rug Mountain map view.
 - **6 wrecked mentor homes,** reusing the existing broken art where it fits, and the restored version.
 - **3 intro pictures.**
 

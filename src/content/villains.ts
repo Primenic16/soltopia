@@ -1,6 +1,7 @@
 // Rug Mountain (owner-approved story, docs/STORY.md, 2026-12-13). Raiders wrecked the mentors' homes and rugged
 // the islanders. Beat a world's mentor in the Arena and their villain's lair opens on Rug Mountain. Beat all six,
-// and the Shadow Syndicate waits at the summit. After them, Satoshi.
+// and the Shadow Syndicate guards the fortress at the summit. Behind them waits the big boss, The Masked Council.
+// (Satoshi was removed by the owner on 2026-12-13; his question set is archived in content/villains/archive/.)
 //
 // Villains are made up. Each is inspired by a real crypto disaster, told on a "True Story" card after the win:
 // facts only, word for word from docs/STORY.md (fact-checked: docs/curriculum/STORY_FACTCHECK_2026-12-13.md), each with source links. No jokes about real
@@ -9,7 +10,7 @@
 // Art isn't made yet. The game shows a silhouette until a file is listed in VILLAIN_ART_READY or LAIRS_READY
 // (after image QC), at the paths below.
 
-export type VillainId = "nocoin" | "vault-ghost" | "rug-rascal" | "stable-wizard" | "yield-baron" | "exchange-king" | "syndicate" | "satoshi";
+export type VillainId = "nocoin" | "vault-ghost" | "rug-rascal" | "stable-wizard" | "yield-baron" | "exchange-king" | "syndicate" | "mastermind";
 
 export type Source = { label: string; url: string };
 export type TrueStory = { title: string; text: string[]; sources: Source[] };
@@ -19,15 +20,16 @@ export type Villain = {
   name: string;
   /** A few words under the name. */
   title: string;
-  /** "lair": one per world, opens when that world's mentor is beaten. "summit": all six lairs beaten. "epilogue": the summit beaten. */
-  kind: "lair" | "summit" | "epilogue";
+  /** "lair": one per world, opens when that world's mentor is beaten. "gate": the Syndicate, all six lairs beaten.
+   *  "boss": the Masked Council, the Syndicate beaten. */
+  kind: "lair" | "gate" | "boss";
   /** The world whose mentor opens the lair (lairs only). */
   world?: string;
   trick: string;
   lair: string;
   /** What the fight tests. */
   lesson: string;
-  /** Not for Satoshi, who is not a villain. */
+  /** The True Story card after the first win. The Syndicate (the gate) has none: the Bybit card comes after the boss. */
   story?: TrueStory;
 };
 
@@ -144,10 +146,19 @@ export const VILLAINS: Villain[] = [
     id: "syndicate",
     name: "The Shadow Syndicate",
     title: "They don't rug. They break in.",
-    kind: "summit",
+    kind: "gate",
     trick: "A fake screen tricks the signers, and the cold wallet is emptied.",
-    lair: "A dark fortress at the mountain top, full of screens.",
-    lesson: "All six worlds, plus phishing and signing safety.",
+    lair: "The gates of a dark fortress at the mountain top, full of screens.",
+    lesson: "Phishing, blind signing, checking what you sign and cold-wallet safety.",
+  },
+  {
+    id: "mastermind",
+    name: "The Masked Council",
+    title: "They paid for every raid",
+    kind: "boss",
+    trick: "The greedy corporate elite who paid for every raid and command the Syndicate, faces hidden behind masks.",
+    lair: "The fortress's top chamber, a wall of screens showing every theft from the 6 lairs.",
+    lesson: "All six worlds, plus the hacker topics.",
     story: {
       title: "The Bybit hack (21 February 2025)",
       text: [
@@ -162,15 +173,6 @@ export const VILLAINS: Villain[] = [
       ],
     },
   },
-  {
-    id: "satoshi",
-    name: "Satoshi",
-    title: "Nobody knows who",
-    kind: "epilogue",
-    trick: "Not a villain. A hooded figure with no face, alone in the Arena.",
-    lair: "The Arena, at dusk.",
-    lesson: "Bitcoin's history and the whitepaper.",
-  },
 ];
 
 export const villain = (id: string | null | undefined) => VILLAINS.find((v) => v.id === id);
@@ -179,9 +181,6 @@ export const villainOfWorld = (world: string) => LAIR_VILLAINS.find((v) => v.wor
 
 /** What the mentor says on your first win, when their villain's lair opens (docs/STORY.md). */
 export const MENTOR_SENDOFF = "Now you're ready. Go up the mountain.";
-/** Sollie's last line after Satoshi (docs/STORY.md). */
-export const SATOSHI_LINE = "Even the one who started it all thinks you're ready.";
-export const SATOSHI_BADGE = "Satoshi's Respect";
 
 // ---------- Art slots (designer). Listed here only after image QC; until then a silhouette shows. ----------
 export type VillainPose = "ready" | "think" | "hit" | "ko" | "win";
