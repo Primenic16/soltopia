@@ -148,3 +148,38 @@ export function gearBoostPct(t: TopiaState, world: string | undefined): number {
     .reduce((s, m) => s + (m && m.world === world ? m.gear.boostPct : 0), 0);
   return Math.min(GEAR_CAP_PCT, sum);
 }
+
+/**
+ * Mentor reactions in battle (owner 2026-12-13). The designer draws full-body poses on the same canvas
+ * and feet line as full.webp, at public/art/flat/mentors/<mentor>/battle/<pose>.webp. A pose shows only
+ * once it is listed here (image QC pass); anything else falls back to full.webp, so poses can land one
+ * mentor at a time.
+ */
+export type BattlePose = "idle" | "think" | "hit" | "cheer" | "ko" | "win";
+export const BATTLE_POSES: Exclude<BattlePose, "idle">[] = ["think", "hit", "cheer", "ko", "win"];
+export const MENTOR_POSES_READY: Record<string, readonly BattlePose[]> = {
+  ellie: [],
+  bernie: [],
+  ali: [],
+  kim: [],
+  paul: [],
+  ravi: [],
+};
+
+/**
+ * Which pose the mentor holds. Before your answer: thinking until their own answer is in, then idle.
+ * After it: knocked out or winning if an HP bar hit 0, else hurt if they took the bigger hit,
+ * cheering if they dealt it, idle if nobody was hit.
+ */
+export function battlePose(s: { reveal: boolean; botDone: boolean; toThem: number; toYou: number; foeHp: number; myHp: number }): BattlePose {
+  if (!s.reveal) return s.botDone ? "idle" : "think";
+  if (s.foeHp === 0) return "ko";
+  if (s.myHp === 0) return "win";
+  if (!s.toThem && !s.toYou) return "idle";
+  return s.toThem >= s.toYou ? "hit" : "cheer";
+}
+
+/** The pose's file if it has passed QC, else null (show full.webp). */
+export function poseArt(mentor: string, pose: BattlePose): string | null {
+  return pose !== "idle" && MENTOR_POSES_READY[mentor]?.includes(pose) ? `/art/flat/mentors/${mentor}/battle/${pose}.webp` : null;
+}

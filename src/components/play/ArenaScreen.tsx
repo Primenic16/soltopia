@@ -8,7 +8,7 @@ import type { ChoiceStep } from "@/lib/lesson/types";
 import { computeUnlocks } from "@/lib/campaign/unlocks";
 import { progression, useProgression } from "@/lib/progressionStore";
 import { readTopia } from "@/lib/topia";
-import { ARENA, ARENA_MENTORS, arenaMentor, botAnswer, exchange, hpLeft, outcomeOf, readArena, seeded, type ArenaAward, type ArenaMentor, type Gear, type ArenaOutcome } from "@/lib/arena";
+import { ARENA, ARENA_MENTORS, arenaMentor, battlePose, botAnswer, poseArt, type BattlePose, exchange, hpLeft, outcomeOf, readArena, seeded, type ArenaAward, type ArenaMentor, type Gear, type ArenaOutcome } from "@/lib/arena";
 import { MENTORS } from "@/content/mentors";
 import { ArtSlot, TactileButton, Tape } from "@/components/ui";
 import { Highlight, NextArrow } from "@/components/ui/kit";
@@ -200,6 +200,15 @@ function GearRack({ owned, equipped }: { owned: string[]; equipped: string[] }) 
 
 const LIMIT = ARENA.secondsPerQuestion * 1000;
 
+/** The mentor on the stage: the reaction pose when it has passed QC, else the full-body art. */
+function MentorSprite({ art, pose, alt }: { art: string; pose: BattlePose; alt: string }) {
+  const file = poseArt(art.split(".")[1], pose);
+  if (!file) return <ArtSlot id={art} className="battle__mentor" alt={alt} />;
+  // Same canvas as full.webp, so the same ratio keeps the feet on the ring.
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img src={file} alt={alt} className="ui-art battle__mentor" data-pose={pose} style={{ aspectRatio: String(asset(art).ratio) }} />;
+}
+
 /** You in the battle: seen from behind when your character's back view has passed QC, else the front view. */
 function PlayerBack({ look }: { look: PlayerLook }) {
   const c = charOf(look);
@@ -294,6 +303,7 @@ function Match({ mentor, questions, seed, name, look, worldTitle, onQuit, onDone
   const left = Math.max(0, (LIMIT - elapsed) / 1000);
   const botDone = reveal || elapsed >= bot[i].ms;
   const pct = (hp: number) => `${(hp / ARENA.hp) * 100}%`;
+  const pose = battlePose({ reveal, botDone, toThem: fx?.toThem ?? 0, toYou: fx?.toYou ?? 0, foeHp, myHp });
 
   return (
     <section className="battle" aria-label={`Arena battle against ${foe}`}>
@@ -341,8 +351,8 @@ function Match({ mentor, questions, seed, name, look, worldTitle, onQuit, onDone
         <div className="battle__bg" style={bg ? { backgroundImage: `url(${bg})` } : undefined} aria-hidden />
         <div className={`battle__spot battle__spot--foe ${fx?.toThem ? "is-hit" : ""} ${fx?.toYou ? "is-lunge-foe" : ""}`} key={`foe-${i}-${reveal}`}>
           <span className="battle__ring battle__ring--red" />
-          {/* Full-body art: the mood poses are cut at the hips, so they can't stand on a ring. */}
-          {who && <ArtSlot id={who.art} className="battle__mentor" alt={foe} />}
+          {/* Full-body art (the mood poses are cut at the hips). Battle reactions swap in as each passes QC. */}
+          {who && <MentorSprite art={who.art} pose={pose} alt={foe} />}
           {fx?.toThem ? <span className="battle__dmg">-{fx.toThem}</span> : null}
         </div>
         <div className={`battle__spot battle__spot--me ${fx?.toYou ? "is-hit-late" : ""} ${fx?.toThem ? "is-lunge" : ""}`} key={`me-${i}-${reveal}`}>

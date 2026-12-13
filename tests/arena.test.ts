@@ -85,3 +85,35 @@ test("battle: a right answer hits for its points; a miss lets the opponent land 
   assert.equal(hpLeft(ARENA.hp + 500), 0);
   assert.equal(hpLeft(100), ARENA.hp - 100);
 });
+
+test("mentor battle pose follows the battle state", async () => {
+  const { battlePose, ARENA } = await import("../src/lib/arena.ts");
+  const base = { reveal: false, botDone: false, toThem: 0, toYou: 0, foeHp: ARENA.hp, myHp: ARENA.hp };
+  assert.equal(battlePose(base), "think");
+  assert.equal(battlePose({ ...base, botDone: true }), "idle");
+  const r = { ...base, reveal: true, botDone: true };
+  assert.equal(battlePose(r), "idle");
+  assert.equal(battlePose({ ...r, toThem: 600 }), "hit");
+  assert.equal(battlePose({ ...r, toYou: 600 }), "cheer");
+  assert.equal(battlePose({ ...r, toThem: 300, toYou: 700 }), "cheer");
+  assert.equal(battlePose({ ...r, toThem: 700, toYou: 300 }), "hit");
+  assert.equal(battlePose({ ...r, toThem: 600, foeHp: 0 }), "ko");
+  assert.equal(battlePose({ ...r, toYou: 600, myHp: 0 }), "win");
+});
+
+test("mentor poses: none shows until QC'd, and each QC'd pose has its file on full.webp's canvas", async () => {
+  const { MENTOR_POSES_READY, poseArt } = await import("../src/lib/arena.ts");
+  const { existsSync } = await import("node:fs");
+  const { execFileSync } = await import("node:child_process");
+  const size = (f: string) => execFileSync("/usr/bin/python3", ["-c", "import sys;from PIL import Image;print(*Image.open(sys.argv[1]).size)", f]).toString().trim().split(" ").map(Number);
+  for (const [m, poses] of Object.entries(MENTOR_POSES_READY)) {
+    assert.equal(poseArt(m, "idle"), null);
+    for (const p of poses) {
+      const f = `public${poseArt(m, p)}`;
+      assert.ok(existsSync(f), f);
+      const [w, h] = size(f), [fw, fh] = size(`public/art/flat/mentors/${m}/full.webp`);
+      assert.ok(Math.abs(w / h - fw / fh) < 0.01, `${f} must match full.webp's canvas`);
+    }
+  }
+  assert.equal(poseArt("ellie", "hit"), MENTOR_POSES_READY.ellie.includes("hit") ? "/art/flat/mentors/ellie/battle/hit.webp" : null);
+});
