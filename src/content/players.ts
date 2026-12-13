@@ -26,8 +26,9 @@ export type PlayerChar = {
   milestone?: Milestone;
 };
 
-/** $TOPIA per tier (PLAYER_PERKS.md). Game money only; tune here. */
-export const TIER_PRICE: Record<Tier, number> = { 0: 0, 1: 200, 2: 500, 3: 1000 };
+/** $TOPIA per tier. Owner 2026-12-13: "they shouldn't be too cheap". About 1½, 3½ and 7½ hours of missions
+ *  (~330 $TOPIA an hour; the whole ~7½-hour campaign pays ~2,600). Game money only; tune here. */
+export const TIER_PRICE: Record<Tier, number> = { 0: 0, 1: 500, 2: 1200, 3: 2500 };
 
 export const PLAYERS: PlayerChar[] = [
   { id: "alex", file: "00_alex", base: "male", name: "Alex", style: "Free starter", tier: 0 },
