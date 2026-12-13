@@ -2146,13 +2146,12 @@ button.battle__btn:focus-visible, .battle__move:focus-visible { outline: 3px sol
 .arena-card__go { grid-area: 1 / 1; justify-self: end; align-self: start; margin: 14px 14px 0 0; padding: 8px 16px; border-radius: 999px; background: var(--c-mint, #4ee0a6); color: var(--c-ink, #1d1640); font-weight: 900; }
 .arena-card:focus-visible { outline-color: var(--c-sun, #ffcf5c); }
 @media (max-width: 700px) { .arena-card--map .arena-card__art { aspect-ratio: 16 / 7; } }
-/* The Arena tab stands out: raised, sun-coloured ring, a touch bigger (owner 2026-12-13). */
-.sx-nav__tab--feature { width: 64px; height: 64px; margin-block: -14px 0; translate: 0 -8px; background: linear-gradient(135deg, var(--c-coral, #ff6b8b), var(--c-purple, #9945ff)); color: #fff; border: 3px solid var(--c-sun, #ffcf5c); box-shadow: 0 6px 16px rgba(153, 69, 255, 0.45); }
-.sx-nav__tab--feature svg { width: 30px; height: 30px; }
+/* Owner 2026-12-13 ("align all logos"): the Arena tab keeps its colours but takes the same size, centre line and icon size as the other tabs, on the bar and on the rail. */
+.sx-nav__tab--feature { background: linear-gradient(135deg, var(--c-coral, #ff6b8b), var(--c-purple, #9945ff)); color: #fff; border: 3px solid var(--c-sun, #ffcf5c); box-shadow: 0 6px 16px rgba(153, 69, 255, 0.45); }
 .sx-nav__tab--feature:hover { color: #fff; filter: brightness(1.08); }
+.play[data-theme="minimal"] .sx-nav__tab--feature:not(.is-active) { color: #fff; }
 .sx-nav__tab--feature.is-active, .play[data-theme="minimal"] .sx-nav__tab--feature.is-active { background: var(--c-sun, #ffcf5c); color: var(--c-ink); border-color: #fff; }
 .sx-nav__tab--feature .sx-nav__dot { top: 4px; right: 4px; }
-@media (min-width: 900px) { .sx-nav__tab--feature { width: 80px; height: auto; margin-block: 0; translate: 6px 0; } }
 .arena-card__text, .arena-card__go { position: relative; } /* above the art, whose filter makes its own layer */
 /* "Fight <mentor> in the Arena" on the lesson-complete screen (owner 2026-12-13). */
 .ui-btn--sun { --face: #ffcf5c; --side: #d9952a; --text: #2a1a05; }
