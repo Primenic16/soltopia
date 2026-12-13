@@ -11,6 +11,8 @@ import { CLOTHES, clothesKey, DEFAULT_LOOK, type PlayerLook } from "@/content/pl
 import { PlayerFigure } from "@/components/PlayerFigure";
 import { OUTFITS_READY } from "@/content/outfits";
 import { ClothesShop } from "./ClothesShop";
+import { CAST_READY } from "@/content/players";
+import { CharacterPicker, milestoneFacts } from "./CharacterPicker";
 import { TactileButton } from "@/components/ui";
 import { Highlight } from "@/components/ui/kit";
 import { Hud, PlayShell } from "./PlayShell";
@@ -128,6 +130,12 @@ export function ShopScreen({ campaign }: { campaign: CampaignIndex }) {
                   </TactileButton>
                 </div>
                 {t.balance < STREAK_FREEZE.price && t.freezes < STREAK_FREEZE.max && <p className="shop__note">You need {STREAK_FREEZE.price - t.balance} more $TOPIA. Clear a mission to earn it.</p>}
+                {CAST_READY ? (
+                  <>
+                    <h3 id="characters" className="shop__h shop__h--sub">Characters</h3>
+                    <CharacterPicker look={look} owned={t.owned} balance={t.balance} facts={milestoneFacts(campaign, p)} onChange={(l) => progression.setProfile({ look: l })} title="Unlock a character" />
+                  </>
+                ) : (<>
                 <h3 id="clothes" className="shop__h shop__h--sub">Clothes</h3>
                 {OUTFITS_READY ? (
                   <ClothesShop look={look} topia={t} />
@@ -179,6 +187,7 @@ export function ShopScreen({ campaign }: { campaign: CampaignIndex }) {
                 </p>
                   </>
                 )}
+                </>)}
               </section>
             </div>
           </>

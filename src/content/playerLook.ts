@@ -16,6 +16,8 @@ export type PlayerLook = {
   outfit?: string;
   /** Clothes shop: one item per slot (content/outfits.ts). Missing = the default outfit. */
   wear?: Wear;
+  /** Ready-made character (content/players.ts), drawn whole instead of the layers once CAST_READY. */
+  character?: string;
 };
 
 /**

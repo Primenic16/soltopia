@@ -1825,3 +1825,23 @@ svg.icon-solid path { stroke: none !important; }
   .play .home .mstrip__gecko { width: 28px; height: 28px; }
   .play .home .mstrip__foot { margin-top: 8px; }
 }
+/* Pick your character (content/players.ts, CharacterPicker.tsx). Whole drawings, portrait 2:3. */
+.pchar { display: grid; gap: 14px; }
+.pchar__stage { display: grid; grid-template-columns: 140px 1fr; gap: 14px; align-items: center; }
+.pchar__big { width: 140px; aspect-ratio: 2 / 3; object-fit: contain; object-position: bottom; }
+.pchar__panel { display: grid; gap: 6px; align-content: center; justify-items: start; }
+.pchar__eyebrow { margin: 0; font-size: var(--fs-xs); font-weight: 900; text-transform: uppercase; letter-spacing: 0.06em; color: var(--c-ink-soft); }
+.pchar__name { font: 900 var(--fs-xl)/1.1 var(--f-display); }
+.pchar__style { margin: 0 0 4px; font-weight: 700; color: var(--c-ink-soft); }
+.pchar__hint { margin: 0; font-size: var(--fs-sm); font-weight: 600; color: var(--c-ink-soft); }
+.pchar__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+@media (min-width: 600px) { .pchar__grid { grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); } }
+.pchar__card { all: unset; box-sizing: border-box; cursor: pointer; width: 100%; display: grid; justify-items: center; gap: 2px; padding: 6px 6px 8px; border: var(--line-thin) solid transparent; border-radius: var(--r-md); background: #fff; }
+.pchar__card img { width: 100%; aspect-ratio: 2 / 3; object-fit: contain; object-position: bottom; }
+.pchar__card.is-locked img { filter: saturate(0.35) brightness(0.92); }
+.pchar__card.is-on { border-color: var(--c-ink); background: var(--c-sun-soft); }
+.pchar__card.is-you { background: var(--c-mint-soft); }
+.pchar__card:focus-visible { outline: 3px solid var(--c-purple); outline-offset: 2px; }
+.pchar__card-name { font-size: var(--fs-sm); font-weight: 900; }
+.pchar__card-tag { display: inline-flex; align-items: center; gap: 3px; font-size: var(--fs-xs); font-weight: 800; color: var(--c-ink-soft); }
+@media (min-width: 900px) { .pchar__stage { grid-template-columns: 200px 1fr; } .pchar__big { width: 200px; } }

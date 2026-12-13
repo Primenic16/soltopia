@@ -7,6 +7,8 @@ import { ArtSlot } from "@/components/ui";
 import { Hud, PlayShell } from "./PlayShell";
 import { readTopia } from "@/lib/topia";
 import { Creator, currentLook } from "./Creator";
+import { CAST_READY } from "@/content/players";
+import { CharacterPicker, milestoneFacts } from "./CharacterPicker";
 
 export function MeScreen({ campaign }: { campaign: CampaignIndex }) {
   return (
@@ -18,7 +20,11 @@ export function MeScreen({ campaign }: { campaign: CampaignIndex }) {
             <p className="territory__eyebrow">Me</p>
             <h1 className="territory__title">Your character</h1>
             <section className="cast__you" aria-labelledby="you-h">
-              <Creator look={currentLook(p)} owned={readTopia(p.topia).owned} onChange={(l) => progression.setProfile({ look: l })} title={p.profile.name ?? "You"} />
+              {CAST_READY ? (
+                <CharacterPicker look={currentLook(p)} owned={readTopia(p.topia).owned} balance={readTopia(p.topia).balance} facts={milestoneFacts(campaign, p)} onChange={(l) => progression.setProfile({ look: l })} title={p.profile.name ?? "You"} />
+              ) : (
+                <Creator look={currentLook(p)} owned={readTopia(p.topia).owned} onChange={(l) => progression.setProfile({ look: l })} title={p.profile.name ?? "You"} />
+              )}
             </section>
             <nav className="me__links" aria-label="More">
               <Link href="/play/sollie" className="me__link">

@@ -9,6 +9,8 @@ import { ISLANDERS, islanderArt } from "@/content/cast";
 import { ArtSlot } from "@/components/ui";
 import { readTopia } from "@/lib/topia";
 import { Creator, currentLook } from "./Creator";
+import { CAST_READY } from "@/content/players";
+import { CharacterPicker, milestoneFacts } from "./CharacterPicker";
 import { Hud, PlayShell } from "./PlayShell";
 
 /** Mirror every second card so the cast doesn't all face one way (owner, 2026-12-11).
@@ -40,7 +42,11 @@ export function CastScreen({ campaign }: { campaign: CampaignIndex }) {
               <h1 className="territory__title">Meet the cast</h1>
 
               <section className="cast__you" aria-labelledby="you-h">
-                <Creator look={look} owned={readTopia(p.topia).owned} onChange={(l) => progression.setProfile({ look: l })} title={`You${p.profile.name ? `, ${p.profile.name}` : ""}`} />
+                {CAST_READY ? (
+                  <CharacterPicker look={look} owned={readTopia(p.topia).owned} balance={readTopia(p.topia).balance} facts={milestoneFacts(campaign, p)} onChange={(l) => progression.setProfile({ look: l })} title={`You${p.profile.name ? `, ${p.profile.name}` : ""}`} />
+                ) : (
+                  <Creator look={look} owned={readTopia(p.topia).owned} onChange={(l) => progression.setProfile({ look: l })} title={`You${p.profile.name ? `, ${p.profile.name}` : ""}`} />
+                )}
               </section>
 
               <h2 className="cast__h">Your guides</h2>

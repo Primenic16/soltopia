@@ -15,6 +15,8 @@ import { installSounds } from "@/lib/sound";
 import { Welcome } from "./Welcome";
 import { PlayLoading } from "./PlayLoading";
 import { Creator } from "./Creator";
+import { CAST_READY } from "@/content/players";
+import { CharacterPicker } from "./CharacterPicker";
 import { DEFAULT_LOOK, type PlayerLook } from "@/content/playerLook";
 import { DEMO_KEY, TESTER_KEY } from "@/lib/campaign/unlocks";
 import { Highlight, Icon, PillNav, RoundBack, SwipeButton, type NavTab } from "@/components/ui/kit";
@@ -271,7 +273,7 @@ function Onboarding() {
           <>
             <h1>{ONBOARDING_COPY.askLook}</h1>
             <div className="cast__you onboard__creator">
-              <Creator look={myLook} onChange={setLook} hint="" soon={false} />
+              {CAST_READY ? <CharacterPicker look={myLook} onChange={setLook} startersOnly title="Pick who you play" /> : <Creator look={myLook} onChange={setLook} hint="" soon={false} />}
             </div>
             <p className="onboard__note">{ONBOARDING_COPY.lookWhy}</p>
             {nav(true)}
