@@ -310,7 +310,9 @@ function Match({ mentor, questions, seed, name, look, worldTitle, onQuit, onDone
         </div>
       </header>
 
-      <div className="battle__stage" style={bg ? { backgroundImage: `url(${bg})` } : undefined}>
+      <div className="battle__stage">
+        {/* The world, softly dimmed and blurred so both fighters stand out from busy scenes. */}
+        <div className="battle__bg" style={bg ? { backgroundImage: `url(${bg})` } : undefined} aria-hidden />
         <div className={`battle__spot battle__spot--foe ${fx?.toThem ? "is-hit" : ""} ${fx?.toYou ? "is-lunge-foe" : ""}`} key={`foe-${i}-${reveal}`}>
           <span className="battle__ring battle__ring--red" />
           {who && <ArtSlot id={reveal ? (bot[i].correct ? who.moods.cheer : who.moods.wrong) : botDone ? who.moods.hello : who.moods.think} className="battle__mentor" alt={foe} />}
