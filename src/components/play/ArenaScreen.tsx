@@ -658,10 +658,13 @@ function Match({ mentor, islander, villain: vil, questions, seed, name, look, my
       <div className={`battle__stage${bigHit ? " is-shake" : ""}${koNow ? " is-ko" : ""}`}>
         {/* The arena (owner 2026-12-13: battles happen in the arena, not in the worlds). Its 3:2 box covers the stage
             like the image does, so the fighters stand on the rings painted in the floor at any screen size. */}
-        <div className={`battle__arena${vil ? ` battle__arena--villain battle__arena--${vil.kind}` : ""}`}>
+        <div className={`battle__arena${vil ? ` battle__arena--villain battle__arena--${vil.kind} battle__arena--${vil.id}` : ""}`}>
           {/* A villain fights in their own lair (art slot, docs/STORY.md). Until it passes QC: the Arena, in shadow. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img className="battle__arena-bg" src={vil && LAIRS_READY.includes(vil.id) ? lairArt(vil.id) : ARENA_SCENE} alt="" aria-hidden draggable={false} />
+          {/* Lair mood (owner 2026-12-13: lair art after the hackathon): a colour tint over the colosseum, under the
+              fighters, so they stay readable. Light dim only, no blur. Colours per villain in kit.css. */}
+          {vil && !LAIRS_READY.includes(vil.id) && <span className="battle__tint" aria-hidden />}
           {/* The rings are drawn in code on the ring-free floor, where the painted ones were (QC 2026-12-13). */}
           <span className="battle__floor-ring battle__floor-ring--blue" aria-hidden />
           <span className="battle__floor-ring battle__floor-ring--red" aria-hidden />

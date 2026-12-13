@@ -2379,11 +2379,23 @@ button.battle__btn:focus-visible, .battle__move:focus-visible { outline: 3px sol
 .truestory__sources { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: 0.88rem; font-weight: 700; }
 .truestory__sources a { color: var(--c-purple-deep, #5b2fc4); overflow-wrap: anywhere; }
 
-/* In battle: the lair is the Arena in shadow until its own background passes QC. */
-.battle__arena--lair .battle__arena-bg { filter: saturate(0.85) brightness(0.5) hue-rotate(-18deg); }
-.battle__arena--villain::after { content: ""; position: absolute; inset: 0; background: radial-gradient(80% 70% at 60% 40%, transparent 30%, rgba(22, 10, 52, 0.55)); pointer-events: none; }
-.battle__arena--gate .battle__arena-bg { filter: saturate(0.6) brightness(0.38) hue-rotate(-30deg); }
-.battle__arena--boss .battle__arena-bg { filter: saturate(0.7) brightness(0.32) hue-rotate(-40deg) contrast(1.2); }
+/* In battle, until lair art exists (owner 2026-12-13: after the hackathon), each villain fights in the colosseum with a
+   colour mood per lair, in code. Light dim only, no blur (owner rule). .battle__tint sits over the scene and under the
+   fighters: a soft colour wash (--tint, blended as "color" so the scene keeps its shapes) plus a gentle vignette. */
+.battle__arena--villain .battle__arena-bg { filter: saturate(1.2) contrast(1.15) brightness(var(--dim, 0.82)); }
+.battle__tint { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(85% 75% at 55% 45%, transparent 35%, var(--edge, rgba(22, 10, 52, 0.45))), var(--wash, transparent); }
+.battle__tint::before { content: ""; position: absolute; inset: 0; background: var(--tint, transparent); mix-blend-mode: color; opacity: var(--tint-a, 0.5); }
+.battle__tint::after { content: ""; position: absolute; inset: 0; background: var(--glow, none); mix-blend-mode: screen; }
+/* The six lairs. */
+.battle__arena--nocoin { --tint: #ff5fb4; --glow: radial-gradient(2px 2px at 18% 22%, #fff 50%, transparent 51%), radial-gradient(2px 2px at 72% 16%, #ffe3f2 50%, transparent 51%), radial-gradient(3px 3px at 86% 38%, #fff 50%, transparent 51%), radial-gradient(2px 2px at 34% 12%, #ffd6ec 50%, transparent 51%), radial-gradient(60% 40% at 50% 0%, rgba(255, 120, 200, 0.22), transparent); }
+.battle__arena--vault-ghost { --tint: #1fc9bd; --tint-a: 0.62; --dim: 0.74; --wash: rgba(10, 90, 100, 0.14); --edge: rgba(6, 30, 40, 0.5); --glow: radial-gradient(70% 50% at 50% 100%, rgba(120, 255, 240, 0.16), transparent); }
+.battle__arena--rug-rascal { --tint: #ff8a2a; --tint-a: 0.55; --glow: radial-gradient(50% 40% at 20% 10%, rgba(255, 170, 60, 0.25), transparent), radial-gradient(50% 40% at 80% 10%, rgba(255, 90, 60, 0.2), transparent); }
+.battle__arena--stable-wizard { --tint: #3b6dff; --tint-a: 0.62; --dim: 0.7; --wash: rgba(20, 30, 120, 0.16); --edge: rgba(8, 14, 60, 0.55); --glow: radial-gradient(2px 2px at 12% 14%, #fff 50%, transparent 51%), radial-gradient(2px 2px at 40% 8%, #dfe8ff 50%, transparent 51%), radial-gradient(2px 2px at 64% 18%, #fff 50%, transparent 51%), radial-gradient(3px 3px at 88% 10%, #fff 50%, transparent 51%), radial-gradient(2px 2px at 26% 30%, #cdd9ff 50%, transparent 51%); }
+.battle__arena--yield-baron { --tint: #9bc23a; --tint-a: 0.5; --glow: radial-gradient(60% 45% at 50% 0%, rgba(255, 210, 90, 0.25), transparent); }
+.battle__arena--exchange-king { --tint: #f2b632; --tint-a: 0.55; --glow: radial-gradient(70% 50% at 50% 5%, rgba(255, 215, 110, 0.3), transparent); }
+/* The summit: the Syndicate at night with a cold screen glow; the Masked Council darkest, lit gold. */
+.battle__arena--syndicate { --tint: #3a3f9e; --tint-a: 0.5; --dim: 0.6; --wash: rgba(6, 10, 36, 0.42); --edge: rgba(4, 6, 24, 0.62); --glow: radial-gradient(45% 35% at 50% 18%, rgba(90, 200, 255, 0.28), transparent); }
+.battle__arena--mastermind { --tint: #2a1a55; --tint-a: 0.55; --dim: 0.5; --wash: rgba(6, 2, 18, 0.55); --edge: rgba(4, 2, 14, 0.7); --glow: radial-gradient(55% 40% at 50% 12%, rgba(255, 196, 70, 0.32), transparent), radial-gradient(40% 30% at 50% 100%, rgba(255, 196, 70, 0.14), transparent); }
 .battle__tag--villain { background: var(--c-coral, #ff6b8b); color: #fff; }
 .battle__face--villain { display: grid; place-items: end center; overflow: hidden; background: #2a1a55; }
 .battle__face--villain .villain-sil { height: 130%; }
