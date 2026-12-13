@@ -121,9 +121,8 @@ test("mentor poses: none shows until QC'd, and each QC'd pose has its file at fu
   assert.equal(poseArt("ellie", "hit"), "/art/flat/mentors/ellie/battle/hit.webp");
   // All 30 reaction poses passed QC: every mentor has all five.
   for (const poses of Object.values(MENTOR_POSES_READY)) for (const p of ["think", "hit", "cheer", "ko", "win"] as const) assert.ok(poses.includes(p));
-  // Ready stance as the idle pose: Ellie's passed; Ravi's is being redrawn, so he idles in full.webp.
-  assert.equal(poseArt("ellie", "idle"), "/art/flat/mentors/ellie/battle/ready.webp");
-  assert.equal(poseArt("ravi", "idle"), null);
+  // Ready stance as the idle pose: all 6 passed QC.
+  for (const m of Object.keys(MENTOR_POSES_READY)) assert.equal(poseArt(m, "idle"), `/art/flat/mentors/${m}/battle/ready.webp`);
   assert.equal(poseArt("kim", "cheer"), "/art/flat/mentors/kim/battle/cheer.webp");
   assert.equal(poseArt("nobody", "hit"), null);
 });

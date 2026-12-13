@@ -159,14 +159,14 @@ export function gearBoostPct(t: TopiaState, world: string | undefined): number {
 export type BattlePose = "idle" | "think" | "hit" | "cheer" | "ko" | "win";
 export const BATTLE_POSES: Exclude<BattlePose, "idle">[] = ["think", "hit", "cheer", "ko", "win"];
 // QC 2026-12-13: all 30 pass (creator-heads 9b25a8be; Kim's redrawn cheer 57114d1b).
-// "idle" is the ready stance (battle/ready.webp, creator-heads cc409b78): 5 pass; Ravi's hand is being redrawn, so he idles in full.webp.
+// "idle" is the ready stance (battle/ready.webp, creator-heads cc409b78; Ravi's redrawn hand a6a00a6e): all 6 pass.
 export const MENTOR_POSES_READY: Record<string, readonly BattlePose[]> = {
   ellie: ["think", "hit", "cheer", "ko", "win", "idle"],
   bernie: ["think", "hit", "cheer", "ko", "win", "idle"],
   ali: ["think", "hit", "cheer", "ko", "win", "idle"],
   kim: ["think", "hit", "cheer", "ko", "win", "idle"],
   paul: ["think", "hit", "cheer", "ko", "win", "idle"],
-  ravi: ["think", "hit", "cheer", "ko", "win"],
+  ravi: ["think", "hit", "cheer", "ko", "win", "idle"],
 };
 /** A passed pose standing in for one still being redrawn (QC's call). Empty: all 30 have passed. */
 export const POSE_STAND_IN: Record<string, Partial<Record<BattlePose, BattlePose>>> = {};
