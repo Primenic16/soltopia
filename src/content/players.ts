@@ -64,6 +64,14 @@ export const charArt = (c: PlayerChar) => `/art/flat/players/${c.file}.webp`;
 /** The drawings are portrait 2:3 (1024x1536 drafts; finals keep the ratio). */
 export const CHAR_RATIO = 2 / 3;
 
+/**
+ * Back views for the Arena (you seen from behind, facing the opponent). Only image-QC'd ones
+ * (creator-heads 10f196f0, QC 2026-12-13). Priya's failed (a raised finger reads wrong from behind);
+ * Mateo, Kofi, Sofia, Jun and Noah aren't drawn yet. Those fall back to the front view.
+ */
+export const BACK_READY = new Set(["alex", "sam", "aiko", "amara", "finn", "leila", "mei", "diego", "hana", "jaylen", "valentina", "tane", "rico"]);
+export const charBackArt = (c: PlayerChar) => (BACK_READY.has(c.id) ? `/art/flat/players/back/${c.file}.webp` : null);
+
 /** What the milestone check needs: cleared world numbers and the Daily Rival win count. */
 export type MilestoneFacts = { worldsDone: number[]; rivalWins: number };
 export function milestoneMet(m: Milestone | undefined, f: MilestoneFacts | null): boolean {

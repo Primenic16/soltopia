@@ -58,3 +58,14 @@ test("creator retired: old saves keep progress and $TOPIA, bought clothes are re
   assert.equal(charOf(s.profile.look!).id, "alex");
   assert.equal(charOf({ base: "female" } as never).id, "sam");
 });
+
+test("Arena back views: only QC-passed ones, each with its file; Priya and the undrawn five fall back", async () => {
+  const { existsSync } = await import("node:fs");
+  const { BACK_READY, PLAYERS, charBackArt } = await import("../src/content/players.ts");
+  assert.equal(BACK_READY.size, 13);
+  for (const id of ["priya", "mateo", "kofi", "sofia", "jun", "noah"]) assert.ok(!BACK_READY.has(id));
+  for (const c of PLAYERS) {
+    const art = charBackArt(c);
+    if (art) assert.ok(existsSync(`public${art}`), art);
+  }
+});

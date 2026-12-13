@@ -14,6 +14,7 @@ import { ArtSlot, TactileButton, Tape } from "@/components/ui";
 import { Highlight, NextArrow } from "@/components/ui/kit";
 import { MyAvatar } from "@/components/Avatar";
 import { PlayerFigure } from "@/components/PlayerFigure";
+import { CAST_READY, CHAR_RATIO, charBackArt, charOf } from "@/content/players";
 import { lookOf, type PlayerLook } from "@/content/playerLook";
 import { STAGES } from "@/content/stages";
 import { asset } from "@/content/assets";
@@ -187,6 +188,19 @@ function GearRack({ owned, equipped }: { owned: string[]; equipped: string[] }) 
 
 const LIMIT = ARENA.secondsPerQuestion * 1000;
 
+/** You in the battle: seen from behind when your character's back view has passed QC, else the front view. */
+function PlayerBack({ look }: { look: PlayerLook }) {
+  const c = charOf(look);
+  const back = CAST_READY ? charBackArt(c) : null;
+  if (!back) return <PlayerFigure look={look} className="battle__me" />;
+  return (
+    <div className="battle__me" style={{ aspectRatio: CHAR_RATIO }} role="img" aria-label={`You, ${c.name}, seen from behind`}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={back} alt="" draggable={false} style={{ width: "100%", height: "100%", objectFit: "contain", objectPosition: "bottom" }} />
+    </div>
+  );
+}
+
 type Fx = { toThem: number; toYou: number } | null;
 
 /** One mentor battle (owner 2026-12-13: "Pokémon-style", layout ref docs/refs/arena_battle_layout_ref.jpg,
@@ -321,7 +335,7 @@ function Match({ mentor, questions, seed, name, look, worldTitle, onQuit, onDone
         </div>
         <div className={`battle__spot battle__spot--me ${fx?.toYou ? "is-hit-late" : ""} ${fx?.toThem ? "is-lunge" : ""}`} key={`me-${i}-${reveal}`}>
           <span className="battle__ring battle__ring--blue" />
-          <PlayerFigure look={look} className="battle__me" />
+          <PlayerBack look={look} />
           {fx?.toYou ? <span className="battle__dmg battle__dmg--late">-{fx.toYou}</span> : null}
         </div>
         <p className="battle__status">{reveal ? "" : botDone ? `${foe} has answered…` : `${foe} is thinking…`}</p>
