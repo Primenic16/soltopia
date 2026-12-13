@@ -1,7 +1,8 @@
 "use client";
 // Browser storage for progression (localStorage). One key, versioned.
 // Kept separate from the pure rules so a server database can replace it later.
-import { applyMentorFight, applyIslanderFight, toggleGear, type ArenaOutcome } from "./arena";
+import { applyMentorFight, applyIslanderFight, applyVillainFight, toggleGear, type ArenaOutcome } from "./arena";
+import type { VillainId } from "@/content/villains";
 import { buy, buyFreeze, openChest, readTopia, referralReward, shareReward } from "./topia";
 import { useSyncExternalStore } from "react";
 import {
@@ -134,6 +135,14 @@ export const progression = {
     loaded = false;
     const s = load();
     const r = applyIslanderFight(readTopia(s.topia), outcome, localDay(), new Date());
+    save({ ...s, topia: r.state });
+    return r.award;
+  },
+  /** Records a Rug Mountain fight: first win returns the stolen $TOPIA and catches the villain for good. */
+  arenaVillain(id: VillainId, outcome: ArenaOutcome) {
+    loaded = false;
+    const s = load();
+    const r = applyVillainFight(readTopia(s.topia), id, outcome, localDay(), new Date());
     save({ ...s, topia: r.state });
     return r.award;
   },

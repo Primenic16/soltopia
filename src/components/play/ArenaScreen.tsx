@@ -9,7 +9,7 @@ import { computeUnlocks } from "@/lib/campaign/unlocks";
 import { progression, rivalDay, useProgression } from "@/lib/progressionStore";
 import Link from "next/link";
 import { readTopia } from "@/lib/topia";
-import { ARENA, ARENA_MENTORS, ISLANDER_BOT, arenaMentor, battlePose, botAnswer, islanderAnswers, poseArt, type BattlePose, exchange, hpLeft, outcomeOf, readArena, seeded, type ArenaAward, type ArenaMentor, type Gear, type ArenaOutcome } from "@/lib/arena";
+import { ARENA, ARENA_MENTORS, ISLANDER_BOT, VILLAIN_HP, arenaMentor, villainBot, villainOpen, villainsBeaten, battlePose, botAnswer, islanderAnswers, poseArt, type BattlePose, exchange, hpLeft, outcomeOf, readArena, seeded, type ArenaAward, type ArenaMentor, type Gear, type ArenaOutcome } from "@/lib/arena";
 import { hintCard, powerCoinFor } from "@/lib/arenaPowers";
 import { powerOf, type PowerCard } from "@/content/powers";
 import { PLAYERS, charArt, charPrice, ownsChar, playerChar, type PlayerChar } from "@/content/players";
@@ -25,16 +25,25 @@ import { lookOf, type PlayerLook } from "@/content/playerLook";
 import { asset } from "@/content/assets";
 import { Hud, PlayShell } from "./PlayShell";
 import { ShareOnX } from "./ShareOnX";
+import { MENTOR_SENDOFF, SATOSHI_BADGE, SATOSHI_LINE, LAIR_VILLAINS, villain, villainOfWorld, lairArt, LAIRS_READY, type Villain, type VillainId } from "@/content/villains";
+import { MountainList, TrueStoryCard, VillainFigure } from "./RugMountain";
 
 type Turn = { you: { choice: string | null; ms: number; pts: number }; them: { correct: boolean; ms: number; pts: number } };
 type View =
   | { kind: "hub" }
   | { kind: "mentors" }
   | { kind: "islanders" }
-  | { kind: "loading"; world: string; foe?: string }
-  | { kind: "error"; world: string; foe?: string; message: string }
-  | { kind: "match"; world: string; foe?: string; seed: string; questions: ChoiceStep[] }
-  | { kind: "result"; world: string; foe?: string; questions: ChoiceStep[]; turns: Turn[]; outcome: ArenaOutcome; award: ArenaAward; myMax: number };
+  | { kind: "mountain" }
+  | { kind: "loading"; world: string; foe?: string; villain?: VillainId }
+  | { kind: "error"; world: string; foe?: string; villain?: VillainId; message: string }
+  | { kind: "match"; world: string; foe?: string; villain?: VillainId; seed: string; questions: ChoiceStep[] }
+  | { kind: "result"; world: string; foe?: string; villain?: VillainId; questions: ChoiceStep[]; turns: Turn[]; outcome: ArenaOutcome; award: ArenaAward; myMax: number; foeMax: number };
+
+/** A villain fight runs on its world's lessons; the summit and Satoshi have their own label. */
+const villainWorld = (v: Villain) => v.world ?? ARENA_MENTORS[v.kind === "summit" ? ARENA_MENTORS.length - 1 : 0].world;
+const foeMaxOf = (v?: Villain) => (v ? VILLAIN_HP[v.kind] : ARENA.hp);
+/** Where Forfeit and "back" go after a fight. */
+const backTo = (v: { foe?: string; villain?: VillainId }): View => ({ kind: v.villain ? "mountain" : v.foe ? "islanders" : "mentors" });
 
 const total = (turns: Turn[], who: "you" | "them") => turns.reduce((a, t) => a + t[who].pts, 0);
 
@@ -44,7 +53,10 @@ export function ArenaScreen({ campaign }: { campaign: CampaignIndex }) {
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
     const mode = q.get("mode");
-    if (mode === "mentors" || mode === "islanders") setView({ kind: mode });
+    if (mode === "mentors" || mode === "islanders" || mode === "mountain") setView({ kind: mode });
+    // ?mode=mountain&foe=<villain> (from the Map's Rug Mountain): straight into that fight, if it's open.
+    const v = mode === "mountain" ? villain(q.get("foe")) : undefined;
+    if (v && villainOpen(readTopia(progression.get().topia), v.id)) start(villainWorld(v), undefined, v.id);
     // ?mode=islanders&foe=<id> (from a character's sheet): straight into that fight, on your furthest world's lessons.
     const foe = playerChar(q.get("foe"));
     if (mode === "islanders" && foe) start(islanderWorld(campaign, computeUnlocks(campaign, progression.get())), foe.id);
@@ -53,18 +65,19 @@ export function ArenaScreen({ campaign }: { campaign: CampaignIndex }) {
   }, []);
 
   /** A mentor fight in `world`, or an islander fight (`foe` = character id) on `world`'s lessons. */
-  async function start(world: string, foe?: string) {
+  async function start(world: string, foe?: string, vil?: VillainId) {
     const seed = `${Date.now().toString(36)}`;
-    setView({ kind: "loading", world, foe });
+    setView({ kind: "loading", world, foe, villain: vil });
     try {
-      const res = await fetch(`/api/arena?world=${world}&seed=${seed}`);
+      const res = await fetch(`/api/arena?${vil ? `villain=${vil}` : `world=${world}`}&seed=${seed}`);
       const body = await res.json();
       if (!res.ok) throw new Error(body?.error ?? "The fight didn't load.");
-      setView({ kind: "match", world, foe, seed, questions: body.questions });
+      setView({ kind: "match", world, foe, villain: vil, seed, questions: body.questions });
     } catch (e) {
-      setView({ kind: "error", world, foe, message: e instanceof Error ? e.message : "The fight didn't load." });
+      setView({ kind: "error", world, foe, villain: vil, message: e instanceof Error ? e.message : "The fight didn't load." });
     }
   }
+  const fightVillain = (id: VillainId) => start(villainWorld(villain(id)!), undefined, id);
 
   return (
     <PlayShell tone="twilight" tab={view.kind === "match" ? undefined : "arena"} calm={view.kind === "match"}>
@@ -75,20 +88,22 @@ export function ArenaScreen({ campaign }: { campaign: CampaignIndex }) {
           return (
             <Match
               key={view.seed}
-              mentor={view.foe ? undefined : arenaMentor(view.world)}
+              mentor={view.foe || view.villain ? undefined : arenaMentor(view.world)}
               islander={playerChar(view.foe)}
+              villain={villain(view.villain)}
               questions={view.questions}
               seed={view.seed}
               name={p.profile.name ?? "You"}
               look={lookOf(p.profile)}
               myMax={myMax}
-              worldTitle={campaign.worlds.find((w) => w.id === view.world)?.title ?? ""}
-              onQuit={() => setView({ kind: view.foe ? "islanders" : "mentors" })}
+              worldTitle={view.villain === "syndicate" ? "Every world" : view.villain === "satoshi" ? "Bitcoin's story" : (campaign.worlds.find((w) => w.id === view.world)?.title ?? "")}
+              onQuit={() => setView(backTo(view))}
               onDone={(turns) => {
+                const foeMax = foeMaxOf(villain(view.villain));
                 // Most HP left wins (a knockout leaves the loser on 0).
-                const outcome = outcomeOf(hpLeft(total(turns, "them"), myMax), hpLeft(total(turns, "you")));
-                const award = view.foe ? progression.arenaIslander(outcome) : progression.arenaFight(view.world, outcome);
-                setView({ kind: "result", world: view.world, foe: view.foe, questions: view.questions, turns, outcome, award, myMax });
+                const outcome = outcomeOf(hpLeft(total(turns, "them"), myMax), hpLeft(total(turns, "you"), foeMax));
+                const award = view.villain ? progression.arenaVillain(view.villain, outcome) : view.foe ? progression.arenaIslander(outcome) : progression.arenaFight(view.world, outcome);
+                setView({ kind: "result", world: view.world, foe: view.foe, villain: view.villain, questions: view.questions, turns, outcome, award, myMax, foeMax });
               }}
             />
           );
@@ -112,6 +127,14 @@ export function ArenaScreen({ campaign }: { campaign: CampaignIndex }) {
                     <button type="button" className="arena__mode arena__mode--mentor" onClick={() => setView({ kind: "mentors" })}>
                       <b>Fight a mentor</b>
                       <span>Beat each world&apos;s mentor for $TOPIA and gear that boosts your earnings.</span>
+                    </button>
+                    <button type="button" className="arena__mode arena__mode--mountain" onClick={() => setView({ kind: "mountain" })}>
+                      <b>Rug Mountain</b>
+                      <span>
+                        {villainsBeaten(t).includes("syndicate")
+                          ? "The raiders are gone. A hooded figure waits in the Arena…"
+                          : `Catch the raiders in their lairs. ${LAIR_VILLAINS.filter((v) => villainsBeaten(t).includes(v.id)).length} of ${LAIR_VILLAINS.length} caught.`}
+                      </span>
                     </button>
                     <button type="button" className="arena__mode arena__mode--islanders" onClick={() => setView({ kind: "islanders" })}>
                       <b>Islanders</b>
@@ -209,14 +232,24 @@ export function ArenaScreen({ campaign }: { campaign: CampaignIndex }) {
                   </ul>
                 </>
               )}
+              {view.kind === "mountain" && (
+                <>
+                  <p className="territory__eyebrow">Arena · Rug Mountain</p>
+                  <h1 className="territory__title">
+                    Catch the <Highlight>raiders</Highlight>
+                  </h1>
+                  <p className="arena__lede">Raiders wrecked the mentors&apos; homes and rugged the islanders. Beat a world&apos;s mentor to open their villain&apos;s lair. Catch all six to reach the summit.</p>
+                  <MountainList topia={t} onFight={fightVillain} />
+                </>
+              )}
               {view.kind === "loading" && <p className="arena__lede">Getting the questions ready…</p>}
               {view.kind === "error" && (
                 <>
                   <p className="arena__lede">{view.message}</p>
-                  <TactileButton onClick={() => start(view.world, view.foe)}>Try again</TactileButton>
+                  <TactileButton onClick={() => start(view.world, view.foe, view.villain)}>Try again</TactileButton>
                 </>
               )}
-              {view.kind === "result" && <Result view={view} onAgain={() => start(view.world, view.foe)} onBack={() => setView({ kind: view.foe ? "islanders" : "mentors" })} />}
+              {view.kind === "result" && <Result view={view} onAgain={() => start(view.world, view.foe, view.villain)} onBack={() => setView(backTo(view))} onVillain={fightVillain} />}
             </section>
           </>
         );
@@ -307,17 +340,20 @@ type Fx = { toThem: number; toYou: number } | null;
 /** One mentor battle (owner 2026-12-13: "Pokémon-style", layout ref docs/refs/arena_battle_layout_ref.jpg,
  *  copied for layout only). HP bars face each other; your right answer is a hit on the mentor (faster =
  *  harder), theirs is a hit on you. First to 0 HP loses; otherwise most HP after the last question wins. */
-function Match({ mentor, islander, questions, seed, name, look, myMax, worldTitle, onQuit, onDone }: { mentor?: ArenaMentor; islander?: PlayerChar; questions: ChoiceStep[]; seed: string; name: string; look: PlayerLook; myMax: number; worldTitle: string; onQuit: () => void; onDone: (turns: Turn[]) => void }) {
+function Match({ mentor, islander, villain: vil, questions, seed, name, look, myMax, worldTitle, onQuit, onDone }: { mentor?: ArenaMentor; islander?: PlayerChar; villain?: Villain; questions: ChoiceStep[]; seed: string; name: string; look: PlayerLook; myMax: number; worldTitle: string; onQuit: () => void; onDone: (turns: Turn[]) => void }) {
   const who = mentor ? MENTORS[mentor.world] : undefined;
-  const foe = islander?.name ?? who?.name ?? "Mentor";
+  const foe = vil?.name ?? islander?.name ?? who?.name ?? "Mentor";
+  // Villains have more HP than mentors (lib/arena.ts VILLAIN_HP).
+  const foeMax = foeMaxOf(vil);
   // The islander's superpower, fired once a match (missions-only powers stay out of the Arena).
   const foePower = islander ? powerOf(islander.id) : undefined;
   const foeFires = !!foePower && !foePower.missionOnly;
   const bot = useMemo(() => {
     if (islander) return islanderAnswers(ISLANDER_BOT[islander.tier], `${islander.id}|${seed}`, questions.length, foeFires);
-    const rand = seeded(`${mentor?.world}|${seed}|bot`);
-    return questions.map(() => ({ ...botAnswer(mentor!.bot, rand), power: false }));
-  }, [mentor, islander, foeFires, questions, seed]);
+    const rand = seeded(`${vil?.id ?? mentor?.world}|${seed}|bot`);
+    const profile = vil ? villainBot(vil) : mentor!.bot;
+    return questions.map(() => ({ ...botAnswer(profile, rand), power: false }));
+  }, [mentor, islander, vil, foeFires, questions, seed]);
   // Your own power: one use a match, as a hint. Starters have none.
   const me = charOf(look);
   const myPower = CAST_READY ? powerOf(me.id) : undefined;
@@ -402,7 +438,7 @@ function Match({ mentor, islander, questions, seed, name, look, myMax, worldTitl
     setLog((l) => [...l, ...lines].slice(-3));
     const id = setTimeout(() => {
       const next = [...turns, turn];
-      const ko = hpLeft(total(next, "you")) === 0 || hpLeft(total(next, "them"), myMax) === 0;
+      const ko = hpLeft(total(next, "you"), foeMax) === 0 || hpLeft(total(next, "them"), myMax) === 0;
       if (ko || i + 1 >= questions.length) done.current(next);
       else {
         setTurns(next);
@@ -418,7 +454,7 @@ function Match({ mentor, islander, questions, seed, name, look, myMax, worldTitl
   const dealt = total(turns, "you") + (fx?.toThem ?? 0);
   const taken = total(turns, "them") + (fx?.toYou ?? 0);
   const myHp = hpLeft(taken, myMax);
-  const foeHp = hpLeft(dealt);
+  const foeHp = hpLeft(dealt, foeMax);
   const left = Math.max(0, (LIMIT - elapsed) / 1000);
   const botDone = reveal || elapsed >= bi.ms;
   const pct = (hp: number, max: number = ARENA.hp) => `${(hp / max) * 100}%`;
@@ -453,28 +489,34 @@ function Match({ mentor, islander, questions, seed, name, look, myMax, worldTitl
         <div className="battle__fighter battle__fighter--foe">
           <div className="battle__meta">
             <p className="battle__name">
-              <span className="battle__tag">{islander ? "Islander" : "Mentor"}</span>
+              <span className={`battle__tag${vil ? " battle__tag--villain" : ""}`}>{vil ? (vil.kind === "epilogue" ? "Mystery" : "Villain") : islander ? "Islander" : "Mentor"}</span>
               <span className="battle__tag">Bot</span> {foe}
             </p>
-            <div className="battle__hp battle__hp--foe" aria-label={`${foe}'s HP ${foeHp} of ${ARENA.hp}`}>
-              <span style={{ width: pct(foeHp) }} />
+            <div className="battle__hp battle__hp--foe" aria-label={`${foe}'s HP ${foeHp} of ${foeMax}`}>
+              <span style={{ width: pct(foeHp, foeMax) }} />
             </div>
             <small>
-              {foeHp}<span className="battle__hpnum-max"> / {ARENA.hp}</span> HP
+              {foeHp}<span className="battle__hpnum-max"> / {foeMax}</span> HP
             </small>
           </div>
           {who && <ArtSlot id={who.face} className="battle__face" alt={foe} />}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           {islander && <img src={charArt(islander)} className="battle__face battle__face--islander" alt={foe} />}
+          {vil && (
+            <span className="battle__face battle__face--villain" aria-hidden>
+              <VillainFigure v={vil} />
+            </span>
+          )}
         </div>
       </header>
 
       <div className="battle__stage">
         {/* The arena (owner 2026-12-13: battles happen in the arena, not in the worlds). Its 3:2 box covers the stage
             like the image does, so the fighters stand on the rings painted in the floor at any screen size. */}
-        <div className="battle__arena">
+        <div className={`battle__arena${vil ? ` battle__arena--villain battle__arena--${vil.kind}` : ""}`}>
+          {/* A villain fights in their own lair (art slot, docs/STORY.md). Until it passes QC: the Arena, in shadow. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="battle__arena-bg" src={ARENA_SCENE} alt="" aria-hidden draggable={false} />
+          <img className="battle__arena-bg" src={vil && LAIRS_READY.includes(vil.id) ? lairArt(vil.id) : ARENA_SCENE} alt="" aria-hidden draggable={false} />
           {/* The rings are drawn in code on the ring-free floor, where the painted ones were (QC 2026-12-13). */}
           <span className="battle__floor-ring battle__floor-ring--blue" aria-hidden />
           <span className="battle__floor-ring battle__floor-ring--red" aria-hidden />
@@ -483,11 +525,12 @@ function Match({ mentor, islander, questions, seed, name, look, myMax, worldTitl
               className={`battle__spot battle__spot--foe ${fx?.toThem ? "is-hit" : ""} ${fx?.toYou ? "is-lunge-foe" : ""}`}
               key={`foe-${i}-${reveal}`}
               // The spot is as wide as full.webp, so wider poses spread evenly around the same centre.
-              style={who ? { aspectRatio: String(asset(who.art).ratio) } : islander ? { aspectRatio: String(CHAR_RATIO) } : undefined}
+              style={who ? { aspectRatio: String(asset(who.art).ratio) } : islander || vil ? { aspectRatio: String(CHAR_RATIO) } : undefined}
             >
               {/* Full-body art (the mood poses are cut at the hips). Battle reactions swap in as each passes QC. */}
               {who && <MentorSprite art={who.art} pose={pose} alt={foe} />}
               {islander && <IslanderSprite c={islander} pose={pose} />}
+              {vil && <VillainFigure v={vil} pose={pose} className="ui-art battle__mentor battle__islander battle__villain" />}
               {fx?.toThem ? <span className="battle__dmg">-{fx.toThem}</span> : null}
             </div>
           </div>
@@ -569,30 +612,63 @@ function Match({ mentor, islander, questions, seed, name, look, myMax, worldTitl
   );
 }
 
-function Result({ view, onAgain, onBack }: { view: Extract<View, { kind: "result" }>; onAgain: () => void; onBack: () => void }) {
+function Result({ view, onAgain, onBack, onVillain }: { view: Extract<View, { kind: "result" }>; onAgain: () => void; onBack: () => void; onVillain: (id: VillainId) => void }) {
   const islander = playerChar(view.foe);
-  const who = islander ? undefined : MENTORS[view.world];
+  const vil = villain(view.villain);
+  const who = islander || vil ? undefined : MENTORS[view.world];
   // HP left on each side at the end.
   const you = hpLeft(total(view.turns, "them"), view.myMax);
-  const them = hpLeft(total(view.turns, "you"));
+  const them = hpLeft(total(view.turns, "you"), view.foeMax);
   const right = view.turns.filter((t, k) => t.you.choice === view.questions[k].answer).length;
   const p = useProgression();
   const equipped = readArena(readTopia(p.topia)).gear;
+  const won = view.outcome === "win";
+  // First win over a mentor: they send you up the mountain, to their world's villain (docs/STORY.md).
+  const next = who && won && view.award.firstWin ? villainOfWorld(view.world) : undefined;
+  const home = vil?.world ? MENTORS[vil.world] : undefined;
   return (
     <div className="arena-result">
-      <Tape as="h2" tone={view.outcome === "win" ? "gold" : view.outcome === "draw" ? "mint" : "pink"}>
-        {view.outcome === "win" ? "You win!" : view.outcome === "draw" ? "Draw!" : `${islander?.name ?? who?.name ?? "Your mentor"} wins!`}
+      <Tape as="h2" tone={won ? "gold" : view.outcome === "draw" ? "mint" : "pink"}>
+        {won ? (vil && vil.kind !== "epilogue" ? `${vil.name}: caught!` : "You win!") : view.outcome === "draw" ? "Draw!" : `${vil?.name ?? islander?.name ?? who?.name ?? "Your mentor"} wins!`}
       </Tape>
-      {who && <ArtSlot id={view.outcome === "win" ? who.moods.proud : who.moods.cheer} className="arena-result__mentor" alt={who.name} />}
+      {who && <ArtSlot id={won ? who.moods.proud : who.moods.cheer} className="arena-result__mentor" alt={who.name} />}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       {islander && <img src={charArt(islander)} className="arena-result__mentor arena-result__islander" alt={islander.name} />}
+      {vil && <VillainFigure v={vil} pose={won ? "ko" : "win"} className="arena-result__mentor arena-result__villain" />}
       <p className="arena-result__score">
         <b>{you}</b> HP – <b>{them}</b> HP
       </p>
       <p className="arena__note">
         You got {right} of {view.questions.length} right.
       </p>
-      {view.award.topia > 0 && <p className="arena-result__pay">+{view.award.topia} $TOPIA</p>}
+      {view.award.topia > 0 && (
+        <p className="arena-result__pay">
+          +{view.award.topia.toLocaleString("en-US")} $TOPIA
+          {vil && view.award.firstWin && vil.kind !== "epilogue" && <small>Stolen $TOPIA returned to the islanders</small>}
+        </p>
+      )}
+      {next && (
+        <div className="arena-result__sendoff">
+          <p>
+            <b>{who?.name}:</b> “{MENTOR_SENDOFF}”
+          </p>
+          <TactileButton tone="mint" onClick={() => onVillain(next.id)}>
+            Fight {next.name}
+          </TactileButton>
+        </div>
+      )}
+      {vil && won && view.award.firstWin && home && <p className="arena-result__home">{home.name}&apos;s home is fixed. The raiders are gone from it.</p>}
+      {vil?.kind === "summit" && won && view.award.firstWin && <p className="arena-result__home">The raiders are gone. Every home is rebuilt, and the island throws a party.</p>}
+      {vil?.kind === "epilogue" && won && (
+        <div className="arena-result__credits">
+          <p className="arena-result__badge">Badge: {SATOSHI_BADGE}</p>
+          <p>
+            <b>Sollie:</b> “{SATOSHI_LINE}”
+          </p>
+          <p className="arena__note">Nobody knows who Satoshi is. Thanks for playing Soltopia.</p>
+        </div>
+      )}
+      {vil?.story && won && <TrueStoryCard v={vil} story={vil.story} />}
       {view.award.gear && (
         <div className="arena-result__gear">
           <GearIcon gear={view.award.gear} big />
@@ -617,13 +693,13 @@ function Result({ view, onAgain, onBack }: { view: Extract<View, { kind: "result
           );
         })}
       </ol>
-      {view.outcome === "win" && <ShareOnX className="results__share" />}
+      {won && <ShareOnX className="results__share" />}
       <div className="results__actions">
         <TactileButton big onClick={onAgain}>
           Rematch
         </TactileButton>
         <TactileButton tone="ghost" onClick={onBack}>
-          {islander ? "Other islanders" : "Other mentors"}
+          {vil ? "Rug Mountain" : islander ? "Other islanders" : "Other mentors"}
           <NextArrow />
         </TactileButton>
       </div>

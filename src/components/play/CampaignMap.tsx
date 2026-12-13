@@ -16,8 +16,10 @@ import { mentorFor } from "@/content/mentors";
 import { fixedSpots } from "./WorldStage";
 import type { ProgressionState } from "@/lib/progression";
 import type { WorldSummary } from "@/lib/campaign/types";
-import { ARENA_READY } from "@/lib/arena";
+import { ARENA_READY, STORY_READY } from "@/lib/arena";
 import { ArenaCard } from "./ArenaCard";
+import { MountainCard } from "./RugMountain";
+import { readTopia } from "@/lib/topia";
 
 /** How far one world is repaired: fixed spots out of all its spots. */
 export function worldRepair(w: WorldSummary, p: ProgressionState) {
@@ -59,10 +61,14 @@ export function CampaignMap({ campaign }: { campaign: CampaignIndex }) {
             <section className="territory">
               {/* The Arena: a landmark, not a 7th world. A wide banner above the worlds, so nobody scrolls past them to find it (owner 2026-12-13). */}
               {ARENA_READY && <ArenaCard campaign={campaign} p={p} where="map" />}
+              {/* Rug Mountain (docs/STORY.md): the raiders' lairs, right under the Arena that opens them. */}
+              {ARENA_READY && <MountainCard topia={readTopia(p.topia)} />}
               <p className="territory__eyebrow">{campaign.title}</p>
               <h1 className="territory__title">The island</h1>
               <p className="territory__blurb">
-                Soltopia&apos;s six worlds are broken. Every mission you clear fixes a piece of its world, and each mentor&apos;s CoinGecko Challenge restores the last one.
+                {STORY_READY
+                  ? "Six worlds, six mentors. Train in each world's missions, beat its mentor in the Arena, then catch the raider who wrecked their home."
+                  : "Soltopia's six worlds are broken. Every mission you clear fixes a piece of its world, and each mentor's CoinGecko Challenge restores the last one."}
               </p>
               {u.next && (
                 <Link className="ui-btn ui-btn--mint ui-btn--big" href={missionHref(u.next.world, u.next.id)}>
@@ -88,7 +94,7 @@ export function CampaignMap({ campaign }: { campaign: CampaignIndex }) {
                   const mentor = mentorFor(w.id);
                   const body = (
                     <>
-                      <WorldThumb worldId={w.id} fixed={r.fixed} locked={state === "locked" || state === "coming-soon"} />
+                      <WorldThumb worldId={w.id} fixed={STORY_READY ? r.total : r.fixed} locked={state === "locked" || state === "coming-soon"} />
                       <span className="mission-node__text">
                         <span className="mission-node__num">World {w.num}{mentor ? ` · ${mentor.name}` : ""}</span>
                         <b>{w.title}</b>
@@ -97,7 +103,7 @@ export function CampaignMap({ campaign }: { campaign: CampaignIndex }) {
                             ? "Coming soon"
                             : state === "locked"
                               ? "Clear the world before to unlock"
-                              : `${done} of ${all.length} missions${r.total ? ` · ${r.fixed === r.total ? "restored" : `${r.fixed} of ${r.total} fixed`}` : ""}`}
+                              : `${done} of ${all.length} missions${!STORY_READY && r.total ? ` · ${r.fixed === r.total ? "restored" : `${r.fixed} of ${r.total} fixed`}` : ""}`}
                         </span>
                       </span>
                       <span className="mission-node__go">{state === "complete" ? "✓" : state === "open" ? "Enter" : <img className="mission-node__lock" src="/art/flat/ui/lock.webp" alt="Locked" width={128} height={128} />}</span>

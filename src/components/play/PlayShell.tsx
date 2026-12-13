@@ -7,7 +7,8 @@ import { useEffect, useState, type ReactNode } from "react";
 import { DAILY_GOAL_XP, liveStreak, xpToday, type DailyGoal, type ProgressionState, type RoastLevel } from "@/lib/progression";
 import { AGES, DAILY_GOALS, GOALS, IMPOSSIBLE, LEVELS, ONBOARDING_COPY, ROAST } from "@/content/onboarding";
 import { progression, rivalDay, today, useProgression } from "@/lib/progressionStore";
-import { ARENA_READY } from "@/lib/arena";
+import { ARENA_READY, STORY_READY } from "@/lib/arena";
+import { StoryIntro } from "./StoryIntro";
 import type { CampaignIndex } from "@/lib/campaign/types";
 import { asset } from "@/content/assets";
 import { ArtSlot, StatPill, TactileButton, Logo } from "@/components/ui";
@@ -176,6 +177,8 @@ function Onboarding() {
   const [roast, setRoast] = useState<RoastLevel>("cheeky");
   const [step, setStep] = useState(0);
   const [welcome, setWelcome] = useState(true);
+  // The story's opening plays once, right before you pick who you play (docs/STORY.md).
+  const [introDone, setIntroDone] = useState(!STORY_READY);
   const STEPS = 8;
   const [look, setLook] = useState<PlayerLook | null>(null);
   const myLook: PlayerLook = look ?? DEFAULT_LOOK.female;
@@ -282,7 +285,8 @@ function Onboarding() {
             {nav(true)}
           </>
         )}
-        {step === 4 && (
+        {step === 4 && !introDone && <StoryIntro onDone={() => setIntroDone(true)} />}
+        {step === 4 && introDone && (
           <>
             <h1>{ONBOARDING_COPY.askLook}</h1>
             <div className="cast__you onboard__creator">

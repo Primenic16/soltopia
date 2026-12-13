@@ -4,6 +4,7 @@
 // Scoring: faster right answers score more (lead's reading of the owner; being confirmed).
 // Mentor fights run on this device, like missions. Player-vs-player (later) is scored on the server.
 import { grant, readTopia, type TopiaState } from "./topia.ts";
+import { LAIR_VILLAINS, villain, type Villain, type VillainId } from "../content/villains.ts";
 
 /**
  * Shows the Arena: the Arena tab (it replaces the Rival tab; the Daily Rival moves inside the Arena) and the map's
@@ -11,6 +12,10 @@ import { grant, readTopia, type TopiaState } from "./topia.ts";
  * until the owner OKs it. /play/arena works either way.
  */
 export const ARENA_READY = process.env.NODE_ENV !== "production";
+
+/** The story (docs/STORY.md): Rug Mountain, villains, the intro, wrecked mentor homes, and whole worlds. Same gate as
+ *  the Arena: on in dev builds, off in production until the owner OKs it. */
+export const STORY_READY = ARENA_READY;
 
 export const ARENA = {
   questions: 7,
@@ -97,13 +102,14 @@ export function botAnswer(bot: BotProfile, rand: () => number): { correct: boole
 }
 
 /** Arena record kept with $TOPIA. Gear owned lives in TopiaState.owned (gear:<world>). */
-export type ArenaState = { wins: number; losses: number; draws: number; /** Worn gear ids, at most GEAR_SLOTS. */ gear: string[]; paid?: { day: string; n: number } };
+export type ArenaState = { wins: number; losses: number; draws: number; /** Worn gear ids, at most GEAR_SLOTS. */ gear: string[]; paid?: { day: string; n: number }; /** Rug Mountain villains beaten (content/villains.ts ids). */ villains?: string[] };
 
 export function readArena(t: TopiaState): ArenaState {
   const a = (t.arena ?? {}) as Partial<ArenaState> & { gear?: unknown };
   // Before 2026-12-13 one gear id was stored as a string.
   const gear = typeof a.gear === "string" ? [a.gear] : Array.isArray(a.gear) ? a.gear.filter((g): g is string => typeof g === "string") : [];
-  return { wins: a.wins ?? 0, losses: a.losses ?? 0, draws: a.draws ?? 0, ...(a.paid ? { paid: a.paid } : {}), gear: gear.slice(0, GEAR_SLOTS) };
+  const villains = Array.isArray(a.villains) ? a.villains.filter((v): v is string => typeof v === "string") : [];
+  return { wins: a.wins ?? 0, losses: a.losses ?? 0, draws: a.draws ?? 0, ...(a.paid ? { paid: a.paid } : {}), gear: gear.slice(0, GEAR_SLOTS), ...(villains.length ? { villains } : {}) };
 }
 
 export type ArenaOutcome = "win" | "loss" | "draw";
@@ -236,4 +242,68 @@ export function applyIslanderFight(t0: TopiaState, outcome: ArenaOutcome, today:
   if (n >= ARENA.rematchPaidPerDay) return { state: { ...t, arena: tally }, award: { ...none, capped: true } };
   const paid = grant(t, { topia: ARENA.rematchWin, chest: null, lines: [{ label: "Arena islander win", topia: ARENA.rematchWin }] }, `arena-islander-${now.getTime()}`, now);
   return { state: { ...paid, arena: { ...tally, paid: { day: today, n: n + 1 } } }, award: { topia: ARENA.rematchWin, gear: null, firstWin: false, capped: false } };
+}
+
+// ---------- Rug Mountain (owner-approved story, docs/STORY.md, 2026-12-13) ----------
+// Beat a world's mentor → that world's villain's lair opens. All six lairs → the Shadow Syndicate at the summit.
+// The Syndicate → Satoshi. Same match engine; villains are sharper than their world's mentor and have more HP.
+
+export const VILLAIN_REWARD = {
+  /** First win over a lair villain: "stolen $TOPIA returned". */
+  lair: 250,
+  summit: 1000,
+  /** Satoshi isn't a villain: the first win pays like a lair and gives the Satoshi's Respect badge. */
+  epilogue: 250,
+} as const;
+
+/** Starting HP: villains outlast mentors. */
+export const VILLAIN_HP: Record<Villain["kind"], number> = { lair: 3000, summit: 4000, epilogue: 3500 };
+
+/** Each lair villain plays a notch above their world's mentor; the summit and Satoshi above the last mentor. */
+export function villainBot(v: Villain): BotProfile {
+  if (v.kind === "summit") return { accuracy: 0.92, fastS: 2, slowS: 5 };
+  if (v.kind === "epilogue") return { accuracy: 0.9, fastS: 2.5, slowS: 5.5 };
+  const m = arenaMentor(v.world ?? "")!.bot;
+  return { accuracy: Math.min(0.92, m.accuracy + 0.07), fastS: Math.max(2, m.fastS - 0.5), slowS: Math.max(5, m.slowS - 0.5) };
+}
+
+export const villainsBeaten = (t: TopiaState): string[] => readArena(readTopia(t)).villains ?? [];
+export const mentorBeaten = (t: TopiaState, world: string) => {
+  const m = arenaMentor(world);
+  return !!m && readTopia(t).owned.includes(m.gear.id);
+};
+
+/** Is this villain's fight open? Lairs: their world's mentor beaten. Summit: all six lairs. Satoshi: the summit. */
+export function villainOpen(t: TopiaState, id: VillainId): boolean {
+  const v = villain(id);
+  if (!v) return false;
+  const beaten = villainsBeaten(t);
+  if (v.kind === "lair") return mentorBeaten(t, v.world ?? "");
+  if (v.kind === "summit") return LAIR_VILLAINS.every((l) => beaten.includes(l.id));
+  return beaten.includes("syndicate");
+}
+
+export type VillainAward = ArenaAward & { villain: VillainId; caught: boolean };
+
+/**
+ * Records a villain fight. First win: VILLAIN_REWARD for its kind ("stolen $TOPIA returned"), and the villain is
+ * caught for good (the mentor's home is restored, the True Story card unlocks). Later wins: ARENA.rematchWin on
+ * the shared daily cap. A fight that isn't open yet records the tally and pays nothing.
+ */
+export function applyVillainFight(t0: TopiaState, id: VillainId, outcome: ArenaOutcome, today: string, now: Date): { state: TopiaState; award: VillainAward } {
+  const t = readTopia(t0);
+  const a = readArena(t);
+  const v = villain(id);
+  const tally: ArenaState = { ...a, wins: a.wins + (outcome === "win" ? 1 : 0), losses: a.losses + (outcome === "loss" ? 1 : 0), draws: a.draws + (outcome === "draw" ? 1 : 0) };
+  const none: VillainAward = { topia: 0, gear: null, firstWin: false, capped: false, villain: id, caught: (a.villains ?? []).includes(id) };
+  if (!v || outcome !== "win" || !villainOpen(t, id)) return { state: { ...t, arena: tally }, award: none };
+  if (!(a.villains ?? []).includes(id)) {
+    const pay = VILLAIN_REWARD[v.kind];
+    const paid = grant(t, { topia: pay, chest: null, lines: [{ label: `${v.name} caught: stolen $TOPIA returned`, topia: pay }] }, `villain-first-${id}`, now);
+    return { state: { ...paid, arena: { ...tally, villains: [...(a.villains ?? []), id] } }, award: { topia: pay, gear: null, firstWin: true, capped: false, villain: id, caught: true } };
+  }
+  const n = a.paid?.day === today ? a.paid.n : 0;
+  if (n >= ARENA.rematchPaidPerDay) return { state: { ...t, arena: tally }, award: { ...none, capped: true } };
+  const paid = grant(t, { topia: ARENA.rematchWin, chest: null, lines: [{ label: "Rug Mountain rematch win", topia: ARENA.rematchWin }] }, `villain-${id}-${now.getTime()}`, now);
+  return { state: { ...paid, arena: { ...tally, paid: { day: today, n: n + 1 } } }, award: { ...none, topia: ARENA.rematchWin } };
 }
