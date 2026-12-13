@@ -2,7 +2,7 @@
 // Arena (owner 2026-12-13): timed quiz battles. Step 1: mentor fights (bots), one per world, open once
 // the world is unlocked. Questions keep coming until one side is at 0 HP, 10 s each; a right answer scores more the faster it comes.
 // Player-vs-player needs X sign-in and Supabase (step 2 and 3, see notes ARENA_PLAN.md).
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { CampaignIndex } from "@/lib/campaign/types";
 import type { ChoiceStep } from "@/lib/lesson/types";
 import { computeUnlocks } from "@/lib/campaign/unlocks";
@@ -25,7 +25,7 @@ import { lookOf, type PlayerLook } from "@/content/playerLook";
 import { asset } from "@/content/assets";
 import { Hud, PlayShell } from "./PlayShell";
 import { ShareOnX } from "./ShareOnX";
-import { MENTOR_SENDOFF, LAIR_VILLAINS, villain, villainOfWorld, lairArt, LAIRS_READY, type Villain, type VillainId } from "@/content/villains";
+import { MENTOR_SENDOFF, LAIR_VILLAINS, villain, villainOfWorld, lairArt, LAIRS_READY, HEAD_CROP, type Villain, type VillainId } from "@/content/villains";
 import { MountainList, TrueStoryCard, VillainFigure } from "./RugMountain";
 import { VisualView } from "@/components/chart/Visuals";
 import { boosted, strengthOf, strengthPct, type Strength } from "@/content/charCoins";
@@ -578,6 +578,9 @@ function Match({ mentor, islander, villain: vil, questions, seed, name, look, my
   // A power card is on screen (yours or the islander's), once the move has played. On short screens it takes the stage's place.
   const mineOpen = hint?.i === i && !!(hint.card || hint.loading) && !moveNow;
   const powerOpen = mineOpen || (fired && !reveal);
+  // Long names ("The Exchange King") shrink before they get cut off.
+  const fitMe = useFitText(name);
+  const fitFoe = useFitText(foe);
   const reason = myMove && !powerUsed && !reveal ? blockedReason(myMove, { hp: myStart, max: myMax }, { hp: foeStart, max: foeMax }, q) : "";
   const choices = q.choices.filter((c) => !(gone?.i === i && c.id === gone.id));
   const pose = battlePose({ reveal, botDone, toThem: fx?.toThem ?? 0, toYou: fx?.toYou ?? 0, foeHp, myHp });
@@ -588,7 +591,7 @@ function Match({ mentor, islander, villain: vil, questions, seed, name, look, my
         <div className="battle__fighter">
           <MyAvatar size={56} className="battle__face" />
           <div className="battle__meta">
-            <p className="battle__name">
+            <p className="battle__name" ref={fitMe}>
               {name} <span className="battle__tag battle__tag--you">Player</span>
             </p>
             <div className={`battle__hp${moveNow?.who === "me" && moveNow.kind === "heal" ? " is-heal" : ""}`} aria-label={`Your HP ${myHp} of ${myMax}`}>
@@ -606,7 +609,7 @@ function Match({ mentor, islander, villain: vil, questions, seed, name, look, my
         </div>
         <div className="battle__fighter battle__fighter--foe">
           <div className="battle__meta">
-            <p className="battle__name">
+            <p className="battle__name" ref={fitFoe}>
               <span className={`battle__tag${vil ? " battle__tag--villain" : ""}`}>{vil ? (vil.kind === "boss" ? "Big boss" : "Villain") : islander ? "Islander" : "Mentor"}</span>
               <span className="battle__tag">Bot</span> {foe}
             </p>
@@ -622,7 +625,11 @@ function Match({ mentor, islander, villain: vil, questions, seed, name, look, my
           {/* eslint-disable-next-line @next/next/no-img-element */}
           {islander && <img src={charArt(islander)} className="battle__face battle__face--islander" alt={foe} />}
           {vil && (
-            <span className="battle__face battle__face--villain" aria-hidden>
+            <span
+              className="battle__face battle__face--villain"
+              aria-hidden
+              style={{ ["--hx" as string]: HEAD_CROP[vil.id][0], ["--hy" as string]: HEAD_CROP[vil.id][1], ["--hs" as string]: HEAD_CROP[vil.id][2] }}
+            >
               <VillainFigure v={vil} />
             </span>
           )}
@@ -753,6 +760,41 @@ function Match({ mentor, islander, villain: vil, questions, seed, name, look, my
       </div>
     </section>
   );
+}
+
+/** Shrinks a one-line label's font (down to 75%) until it fits, then lets it take two lines; never cuts it off. */
+function useFitText(text: string) {
+  const ref = useRef<HTMLParagraphElement>(null);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const fit = () => {
+      el.style.fontSize = "";
+      el.classList.remove("is-two-lines");
+      const base = parseFloat(getComputedStyle(el).fontSize);
+      let size = base;
+      while (el.scrollWidth > el.clientWidth && size > base * 0.75) {
+        size -= 0.5;
+        el.style.fontSize = `${size}px`;
+      }
+      // Still too long at 75%: two lines at that size rather than tiny text or "…".
+      if (el.scrollWidth > el.clientWidth) el.classList.add("is-two-lines");
+    };
+    fit();
+    // The display font may arrive after the first measure.
+    void document.fonts?.ready.then(fit);
+    // Refit only when the width changes (the font change itself alters the height).
+    let w = el.clientWidth;
+    const ro = new ResizeObserver(() => {
+      if (el.clientWidth !== w) {
+        w = el.clientWidth;
+        fit();
+      }
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [text]);
+  return ref;
 }
 
 /** Damage at or above this shakes the stage and plays the heavy hit. */

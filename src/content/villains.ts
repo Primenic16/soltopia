@@ -183,6 +183,19 @@ export const villainOfWorld = (world: string) => LAIR_VILLAINS.find((v) => v.wor
 export const MENTOR_SENDOFF = "Now you're ready. Go up the mountain.";
 
 // ---------- Art slots (designer). Listed here only after image QC; until then a silhouette shows. ----------
+/** Where each villain's face sits in its ready.webp (percent of width, percent of height, face box as percent of
+ *  height), for the small square face in the fight header. Measured by eye on a contact sheet, 2026-12-13. */
+export const HEAD_CROP: Record<VillainId, [x: number, y: number, size: number]> = {
+  "exchange-king": [45, 21, 18],
+  mastermind: [47, 28, 15],
+  nocoin: [57, 31, 19],
+  "rug-rascal": [55, 17, 17],
+  "stable-wizard": [52, 27, 18],
+  syndicate: [50, 18, 15],
+  "vault-ghost": [35, 33, 19],
+  "yield-baron": [45, 18, 17],
+};
+
 export type VillainPose = "ready" | "think" | "hit" | "ko" | "win";
 export const villainArt = (id: VillainId, pose: VillainPose) => `/art/flat/villains/${id}/battle/${pose}.webp`;
 export const lairArt = (id: VillainId) => `/art/flat/arena/lairs/${id}.webp`;
@@ -197,6 +210,8 @@ export const VILLAIN_ART_READY: Partial<Record<VillainId, VillainPose[]>> = {
   "yield-baron": ["ready"],
   "exchange-king": ["ready"],
   syndicate: ["ready"],
+  // Owner OK'd the masks 2026-12-13; QC passed ready and think (3eb1abd5). hit is held for a background haze.
+  mastermind: ["ready", "think"],
 };
 /** Lair backgrounds that passed QC. Empty: lairs use the Arena with a dark tint. */
 export const LAIRS_READY: VillainId[] = [];

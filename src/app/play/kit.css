@@ -2525,12 +2525,8 @@ button.battle__btn:focus-visible, .battle__move:focus-visible { outline: 3px sol
 .battle__movefx--boost { background: radial-gradient(circle at 50% 60%, rgba(255, 70, 100, 0.5), transparent 65%); }
 .battle__movefx--trick { background: radial-gradient(circle at 50% 60%, rgba(214, 168, 255, 0.5), transparent 65%); }
 .healer-tag { justify-self: start; width: fit-content; }
-/* Villain art in the small header face: the full-body pose cropped to the head and shoulders. */
+/* Villain art in the small header face: cropped to each villain's head (rules at the end of this file). */
 .battle__face--villain { overflow: hidden; }
-.battle__face--villain > img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; transform: scale(1.9); transform-origin: 50% 12%; }
-/* These two stand lower in their 960x1440 frame (art starts at y 213 and 171). */
-.battle__face--villain > img[src*="/vault-ghost/"] { transform-origin: 50% 27%; }
-.battle__face--villain > img[src*="/syndicate/"] { transform-origin: 50% 22%; }
 
 /* ---------- Move effects v2 (lead 2026-12-13: nothing over faces, crisp, no blurry glyphs) ----------
    The box covers the fighter but paints nothing in its middle: a glow ellipse on the floor, and 8 small crisp
@@ -2631,3 +2627,17 @@ button.battle__btn:focus-visible, .battle__move:focus-visible { outline: 3px sol
 .pchar__stats dt { white-space: nowrap; font-size: 0.8rem; } .pchar__stats dd { min-height: 1.4rem; }
 .pchar__card { grid-template-rows: auto 1.25rem 1.35rem 1rem 1.05rem 1.3rem; }
 .pchar__card-power { display: block; align-self: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; line-height: 1.05rem; }
+
+/* Villain header face: the image is placed so the villain's own head fills the square (content/villains HEAD_CROP:
+   --hx/--hy = head centre in % of the art, --hs = head box in % of its height). Replaces the shared scale guess. */
+.battle__face--villain { position: relative; display: block; }
+.battle__face--villain > img {
+  position: absolute; max-width: none; transform: none; object-fit: fill;
+  height: calc(100% * 100 / var(--hs, 20)); width: calc(100% * 200 / (3 * var(--hs, 20)));
+  left: calc(50% - var(--hx, 50) * 1% * 200 / (3 * var(--hs, 20)));
+  top: calc(50% - var(--hy, 20) * 1% * 100 / var(--hs, 20));
+}
+
+/* Fighter names shrink to fit before they would cut off (FitName in ArenaScreen); ellipsis only below the floor. */
+.battle__name { min-width: 0; }
+.battle__name.is-two-lines { white-space: normal; line-height: 1.1; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
