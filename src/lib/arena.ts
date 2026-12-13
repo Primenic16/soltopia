@@ -17,7 +17,25 @@ export const ARENA = {
   firstWin: 150,
   rematchWin: 20,
   rematchPaidPerDay: 3,
+  /** Battle look (owner 2026-12-13, "Pokémon-style"): each side starts with this much HP. */
+  hp: 2500,
+  /** A wrong answer or a timeout lets the opponent land at least this much. */
+  missHit: 150,
 } as const;
+
+/**
+ * One exchange of the battle. Your right answer hits the opponent for your points (faster = harder).
+ * Their right answer hits you for theirs. If you miss or run out of time, their hit lands for at least
+ * ARENA.missHit, even if they missed too.
+ */
+export function exchange(youRight: boolean, youMs: number, themRight: boolean, themMs: number): { toThem: number; toYou: number } {
+  const toThem = points(youRight, youMs);
+  const theirs = points(themRight, themMs);
+  return { toThem, toYou: youRight ? theirs : Math.max(theirs, ARENA.missHit) };
+}
+
+/** HP left after the damage dealt so far, never below 0. */
+export const hpLeft = (damageTaken: number) => Math.max(0, ARENA.hp - damageTaken);
 
 /** Points for one answer: 0 if wrong or out of time; otherwise more the faster it came. */
 export function points(correct: boolean, msUsed: number): number {
@@ -30,19 +48,25 @@ export function points(correct: boolean, msUsed: number): number {
 /** How a mentor plays: chance of a right answer, and how many seconds they usually take. */
 export type BotProfile = { accuracy: number; fastS: number; slowS: number };
 
-/** Gear a mentor drops on your first win against them. Placeholder names and boosts until the designer's gear lands. */
+/** Gear a mentor drops on your first win (designer's docs/characters/ARENA_GEAR.md on creator-heads, draft
+ *  2026-12-13). Each boosts $TOPIA from its own world's lessons. Their extra perks (weekly streak save,
+ *  refunds, chart time, Rival bonus) wait for the owner's OK and aren't built. */
 export type Gear = { id: string; name: string; boostPct: number; what: string };
+
+/** Up to this many gear items worn at once; their boosts add up to at most GEAR_CAP_PCT. */
+export const GEAR_SLOTS = 2;
+export const GEAR_CAP_PCT = 25;
 
 export type ArenaMentor = { world: string; bot: BotProfile; gear: Gear };
 
 /** One per world, in campaign order: each later mentor is sharper and quicker. */
 export const ARENA_MENTORS: ArenaMentor[] = [
-  { world: "crypto-basics", bot: { accuracy: 0.55, fastS: 5, slowS: 9 }, gear: { id: "gear:crypto-basics", name: "Ellie's sketch pin", boostPct: 5, what: "+5% $TOPIA from missions" } },
-  { world: "wallets-safety", bot: { accuracy: 0.62, fastS: 4.5, slowS: 8.5 }, gear: { id: "gear:wallets-safety", name: "Bernie's whistle", boostPct: 5, what: "+5% $TOPIA from missions" } },
-  { world: "market-fundamentals", bot: { accuracy: 0.68, fastS: 4, slowS: 8 }, gear: { id: "gear:market-fundamentals", name: "Ali's lucky hook", boostPct: 6, what: "+6% $TOPIA from missions" } },
-  { world: "reading-charts", bot: { accuracy: 0.74, fastS: 3.5, slowS: 7.5 }, gear: { id: "gear:reading-charts", name: "Kim's set square", boostPct: 7, what: "+7% $TOPIA from missions" } },
-  { world: "risk-strategy", bot: { accuracy: 0.8, fastS: 3, slowS: 7 }, gear: { id: "gear:risk-strategy", name: "Paul's queen", boostPct: 8, what: "+8% $TOPIA from missions" } },
-  { world: "solana-onchain", bot: { accuracy: 0.86, fastS: 2.5, slowS: 6 }, gear: { id: "gear:solana-onchain", name: "Ravi's explorer badge", boostPct: 10, what: "+10% $TOPIA from missions" } },
+  { world: "crypto-basics", bot: { accuracy: 0.55, fastS: 5, slowS: 9 }, gear: { id: "gear:crypto-basics", name: "Ellie's Golden Brush", boostPct: 10, what: "+10% $TOPIA from World 1 lessons" } },
+  { world: "wallets-safety", bot: { accuracy: 0.62, fastS: 4.5, slowS: 8.5 }, gear: { id: "gear:wallets-safety", name: "Bernie's Lifeguard Whistle", boostPct: 10, what: "+10% $TOPIA from World 2 lessons" } },
+  { world: "market-fundamentals", bot: { accuracy: 0.68, fastS: 4, slowS: 8 }, gear: { id: "gear:market-fundamentals", name: "Ali's Brass Market Scale", boostPct: 10, what: "+10% $TOPIA from World 3 lessons" } },
+  { world: "reading-charts", bot: { accuracy: 0.74, fastS: 3.5, slowS: 7.5 }, gear: { id: "gear:reading-charts", name: "Kim's Drafting Compass", boostPct: 10, what: "+10% $TOPIA from World 4 lessons" } },
+  { world: "risk-strategy", bot: { accuracy: 0.8, fastS: 3, slowS: 7 }, gear: { id: "gear:risk-strategy", name: "Paul's Ivory Knight", boostPct: 10, what: "+10% $TOPIA from World 5 lessons" } },
+  { world: "solana-onchain", bot: { accuracy: 0.86, fastS: 2.5, slowS: 6 }, gear: { id: "gear:solana-onchain", name: "Ravi's Neon Visor", boostPct: 10, what: "+10% $TOPIA from World 6 lessons" } },
 ];
 
 export const arenaMentor = (world: string) => ARENA_MENTORS.find((m) => m.world === world);
@@ -68,9 +92,14 @@ export function botAnswer(bot: BotProfile, rand: () => number): { correct: boole
 }
 
 /** Arena record kept with $TOPIA. Gear owned lives in TopiaState.owned (gear:<world>). */
-export type ArenaState = { wins: number; losses: number; draws: number; gear?: string; paid?: { day: string; n: number } };
+export type ArenaState = { wins: number; losses: number; draws: number; /** Worn gear ids, at most GEAR_SLOTS. */ gear: string[]; paid?: { day: string; n: number } };
 
-export const readArena = (t: TopiaState): ArenaState => ({ wins: 0, losses: 0, draws: 0, ...(t.arena ?? {}) });
+export function readArena(t: TopiaState): ArenaState {
+  const a = (t.arena ?? {}) as Partial<ArenaState> & { gear?: unknown };
+  // Before 2026-12-13 one gear id was stored as a string.
+  const gear = typeof a.gear === "string" ? [a.gear] : Array.isArray(a.gear) ? a.gear.filter((g): g is string => typeof g === "string") : [];
+  return { wins: a.wins ?? 0, losses: a.losses ?? 0, draws: a.draws ?? 0, ...(a.paid ? { paid: a.paid } : {}), gear: gear.slice(0, GEAR_SLOTS) };
+}
 
 export type ArenaOutcome = "win" | "loss" | "draw";
 export const outcomeOf = (you: number, them: number): ArenaOutcome => (you > them ? "win" : you < them ? "loss" : "draw");
@@ -91,7 +120,7 @@ export function applyMentorFight(t0: TopiaState, world: string, outcome: ArenaOu
   if (!t.owned.includes(m.gear.id)) {
     const paid = grant(t, { topia: ARENA.firstWin, chest: null, lines: [{ label: `Beat ${m.gear.name.split("'")[0]}`, topia: ARENA.firstWin }] }, `arena-first-${world}`, now);
     return {
-      state: { ...paid, owned: [...paid.owned, m.gear.id], arena: { ...tally, gear: tally.gear ?? m.gear.id } },
+      state: { ...paid, owned: [...paid.owned, m.gear.id], arena: { ...tally, gear: tally.gear.length < GEAR_SLOTS ? [...tally.gear, m.gear.id] : tally.gear } },
       award: { topia: ARENA.firstWin, gear: m.gear, firstWin: true, capped: false },
     };
   }
@@ -101,18 +130,21 @@ export function applyMentorFight(t0: TopiaState, world: string, outcome: ArenaOu
   return { state: { ...paid, arena: { ...tally, paid: { day: today, n: n + 1 } } }, award: { topia: ARENA.rematchWin, gear: null, firstWin: false, capped: false } };
 }
 
-/** Equips owned gear (or none). */
-export function equipGear(t0: TopiaState, gearId: string | null): TopiaState {
+/** Puts owned gear on, or takes it off if worn. With both slots full, the item worn longest comes off. */
+export function toggleGear(t0: TopiaState, gearId: string): TopiaState {
   const t = readTopia(t0);
   const a = readArena(t);
-  if (gearId && !t.owned.includes(gearId)) return t;
-  const { gear: _drop, ...rest } = a;
-  void _drop;
-  return { ...t, arena: gearId ? { ...rest, gear: gearId } : rest };
+  if (!t.owned.includes(gearId)) return t;
+  const gear = a.gear.includes(gearId) ? a.gear.filter((g) => g !== gearId) : [...a.gear, gearId].slice(-GEAR_SLOTS);
+  return { ...t, arena: { ...a, gear } };
 }
 
-/** The equipped gear's boost to mission $TOPIA, as a percentage (0 with none). */
-export function gearBoostPct(t: TopiaState): number {
-  const id = readArena(readTopia(t)).gear;
-  return id && t.owned.includes(id) ? (gearById(id)?.boostPct ?? 0) : 0;
+/** Worn gear's boost to $TOPIA from a lesson in `world`, as a percentage (each item boosts its own world; capped). */
+export function gearBoostPct(t: TopiaState, world: string | undefined): number {
+  const tt = readTopia(t);
+  const sum = readArena(tt)
+    .gear.filter((id) => tt.owned.includes(id))
+    .map((id) => ARENA_MENTORS.find((m) => m.gear.id === id))
+    .reduce((s, m) => s + (m && m.world === world ? m.gear.boostPct : 0), 0);
+  return Math.min(GEAR_CAP_PCT, sum);
 }

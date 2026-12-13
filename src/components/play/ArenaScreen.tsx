@@ -8,11 +8,15 @@ import type { ChoiceStep } from "@/lib/lesson/types";
 import { computeUnlocks } from "@/lib/campaign/unlocks";
 import { progression, useProgression } from "@/lib/progressionStore";
 import { readTopia } from "@/lib/topia";
-import { ARENA, ARENA_MENTORS, arenaMentor, botAnswer, outcomeOf, points, readArena, seeded, type ArenaAward, type ArenaMentor, type ArenaOutcome } from "@/lib/arena";
+import { ARENA, ARENA_MENTORS, arenaMentor, botAnswer, exchange, hpLeft, outcomeOf, readArena, seeded, type ArenaAward, type ArenaMentor, type ArenaOutcome } from "@/lib/arena";
 import { MENTORS } from "@/content/mentors";
 import { ArtSlot, TactileButton, Tape } from "@/components/ui";
 import { Highlight, NextArrow } from "@/components/ui/kit";
 import { MyAvatar } from "@/components/Avatar";
+import { PlayerFigure } from "@/components/PlayerFigure";
+import { lookOf, type PlayerLook } from "@/content/playerLook";
+import { STAGES } from "@/content/stages";
+import { asset } from "@/content/assets";
 import { Hud, PlayShell } from "./PlayShell";
 import { ShareOnX } from "./ShareOnX";
 
@@ -53,9 +57,13 @@ export function ArenaScreen({ campaign }: { campaign: CampaignIndex }) {
               mentor={arenaMentor(view.world)!}
               questions={view.questions}
               seed={view.seed}
+              name={p.profile.name ?? "You"}
+              look={lookOf(p.profile)}
+              worldTitle={campaign.worlds.find((w) => w.id === view.world)?.title ?? ""}
               onQuit={() => setView({ kind: "mentors" })}
               onDone={(turns) => {
-                const outcome = outcomeOf(total(turns, "you"), total(turns, "them"));
+                // Most HP left wins (a knockout leaves the loser on 0).
+                const outcome = outcomeOf(hpLeft(total(turns, "them")), hpLeft(total(turns, "you")));
                 setView({ kind: "result", world: view.world, questions: view.questions, turns, outcome, award: progression.arenaFight(view.world, outcome) });
               }}
             />
@@ -150,7 +158,7 @@ export function ArenaScreen({ campaign }: { campaign: CampaignIndex }) {
   );
 }
 
-function GearRack({ owned, equipped }: { owned: string[]; equipped?: string }) {
+function GearRack({ owned, equipped }: { owned: string[]; equipped: string[] }) {
   const mine = ARENA_MENTORS.filter((m) => owned.includes(m.gear.id));
   return (
     <section className="arena__gear" aria-labelledby="gear-h">
@@ -158,7 +166,7 @@ function GearRack({ owned, equipped }: { owned: string[]; equipped?: string }) {
         Your gear
       </h2>
       {mine.length === 0 ? (
-        <p className="arena__note">Beat a mentor to win their gear. Wear one piece at a time to earn more $TOPIA from missions.</p>
+        <p className="arena__note">Beat a mentor to win their gear. Wear up to 2 pieces; each boosts the $TOPIA you earn from its world's lessons.</p>
       ) : (
         <ul>
           {mine.map((m) => (
@@ -166,8 +174,8 @@ function GearRack({ owned, equipped }: { owned: string[]; equipped?: string }) {
               <span>
                 <b>{m.gear.name}</b> {m.gear.what}
               </span>
-              <button type="button" className={`arena__equip ${equipped === m.gear.id ? "is-on" : ""}`} aria-pressed={equipped === m.gear.id} onClick={() => progression.equipGear(equipped === m.gear.id ? null : m.gear.id)}>
-                {equipped === m.gear.id ? "Wearing" : "Wear"}
+              <button type="button" className={`arena__equip ${equipped.includes(m.gear.id) ? "is-on" : ""}`} aria-pressed={equipped.includes(m.gear.id)} onClick={() => progression.toggleGear(m.gear.id)}>
+                {equipped.includes(m.gear.id) ? "Wearing" : "Wear"}
               </button>
             </li>
           ))}
@@ -179,8 +187,16 @@ function GearRack({ owned, equipped }: { owned: string[]; equipped?: string }) {
 
 const LIMIT = ARENA.secondsPerQuestion * 1000;
 
-function Match({ mentor, questions, seed, onQuit, onDone }: { mentor: ArenaMentor; questions: ChoiceStep[]; seed: string; onQuit: () => void; onDone: (turns: Turn[]) => void }) {
+type Fx = { toThem: number; toYou: number } | null;
+
+/** One mentor battle (owner 2026-12-13: "Pokémon-style", layout ref docs/refs/arena_battle_layout_ref.jpg,
+ *  copied for layout only). HP bars face each other; your right answer is a hit on the mentor (faster =
+ *  harder), theirs is a hit on you. First to 0 HP loses; otherwise most HP after the last question wins. */
+function Match({ mentor, questions, seed, name, look, worldTitle, onQuit, onDone }: { mentor: ArenaMentor; questions: ChoiceStep[]; seed: string; name: string; look: PlayerLook; worldTitle: string; onQuit: () => void; onDone: (turns: Turn[]) => void }) {
   const who = MENTORS[mentor.world];
+  const foe = who?.name ?? "Mentor";
+  const stage = STAGES[mentor.world];
+  const bg = stage ? asset(stage.scene).file : undefined;
   const bot = useMemo(() => {
     const rand = seeded(`${mentor.world}|${seed}|bot`);
     return questions.map(() => botAnswer(mentor.bot, rand));
@@ -189,6 +205,7 @@ function Match({ mentor, questions, seed, onQuit, onDone }: { mentor: ArenaMento
   const [turns, setTurns] = useState<Turn[]>([]);
   const [picked, setPicked] = useState<{ choice: string | null; ms: number } | null>(null);
   const [now, setNow] = useState(0);
+  const [log, setLog] = useState<string[]>([`${foe} steps into the ring.`]);
   const startedAt = useRef(0);
   const done = useRef(onDone);
   useEffect(() => {
@@ -208,78 +225,140 @@ function Match({ mentor, questions, seed, onQuit, onDone }: { mentor: ArenaMento
     const id = setInterval(() => setNow(performance.now() - startedAt.current), 100);
     return () => clearInterval(id);
   }, [i, reveal]);
-
   const elapsed = reveal ? picked.ms : Math.min(now, LIMIT);
   useEffect(() => {
     if (!reveal && now >= LIMIT) setPicked({ choice: null, ms: LIMIT });
   }, [now, reveal]);
 
-  // After the answer: show who was right for a moment, then the next question.
+  const fx: Fx = reveal ? exchange(picked.choice === q.answer, picked.ms, bot[i].correct, bot[i].ms) : null;
+
+  // After the answer: the hits play out, the log updates, then the next question (or the knockout).
   useEffect(() => {
-    if (!picked) return;
+    if (!picked || !fx) return;
     const b = bot[i];
-    const turn: Turn = {
-      you: { choice: picked.choice, ms: picked.ms, pts: points(picked.choice === q.answer, picked.ms) },
-      them: { correct: b.correct, ms: b.ms, pts: points(b.correct, b.ms) },
-    };
+    const right = picked.choice === q.answer;
+    const turn: Turn = { you: { choice: picked.choice, ms: picked.ms, pts: fx.toThem }, them: { correct: b.correct, ms: b.ms, pts: fx.toYou } };
+    const lines = [
+      right ? `You answer in ${(picked.ms / 1000).toFixed(1)} s!` : picked.choice ? "You pick the wrong answer." : "Time's up!",
+      ...(fx.toThem ? [`${fx.toThem} damage to ${foe}.`] : []),
+      b.correct ? `${foe} answers in ${(b.ms / 1000).toFixed(1)} s!` : `${foe} gets it wrong.`,
+      ...(fx.toYou ? [`${fx.toYou} damage to ${name}.`] : []),
+    ];
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setLog((l) => [...l, ...lines].slice(-3));
     const id = setTimeout(() => {
       const next = [...turns, turn];
-      if (i + 1 >= questions.length) done.current(next);
+      const ko = hpLeft(total(next, "you")) === 0 || hpLeft(total(next, "them")) === 0;
+      if (ko || i + 1 >= questions.length) done.current(next);
       else {
         setTurns(next);
         setPicked(null);
         setI(i + 1);
       }
-    }, 1800);
+    }, 2400);
     return () => clearTimeout(id);
-  }, [picked, bot, i, q, questions.length, turns]);
+    // fx is derived from picked; listing it would restart the timer on every render.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [picked]);
 
-  const you = total(turns, "you") + (reveal ? points(picked.choice === q.answer, picked.ms) : 0);
-  const them = total(turns, "them") + (reveal ? points(bot[i].correct, bot[i].ms) : 0);
-  const botDone = reveal || elapsed >= bot[i].ms;
+  const dealt = total(turns, "you") + (fx?.toThem ?? 0);
+  const taken = total(turns, "them") + (fx?.toYou ?? 0);
+  const myHp = hpLeft(taken);
+  const foeHp = hpLeft(dealt);
   const left = Math.max(0, (LIMIT - elapsed) / 1000);
+  const botDone = reveal || elapsed >= bot[i].ms;
+  const pct = (hp: number) => `${(hp / ARENA.hp) * 100}%`;
 
   return (
-    <section className="arena-match" aria-label={`Arena match against ${who?.name}`}>
-      <header className="arena-match__top">
-        <button type="button" className="arena-match__quit" onClick={onQuit}>
-          Leave
-        </button>
-        <span>
-          Question {i + 1} of {questions.length}
-        </span>
+    <section className="battle" aria-label={`Arena battle against ${foe}`}>
+      <header className="battle__top">
+        <div className="battle__fighter">
+          <MyAvatar size={56} className="battle__face" />
+          <div className="battle__meta">
+            <p className="battle__name">
+              {name} <span className="battle__tag battle__tag--you">Player</span>
+            </p>
+            <div className="battle__hp" aria-label={`Your HP ${myHp} of ${ARENA.hp}`}>
+              <span style={{ width: pct(myHp) }} />
+            </div>
+            <small>
+              {myHp}<span className="battle__hpnum-max"> / {ARENA.hp}</span> HP
+            </small>
+          </div>
+        </div>
+        <div className="battle__vs">
+          <small>Versus · {worldTitle}</small>
+          <b>VS</b>
+          <small>
+            Q {i + 1} / {questions.length}
+          </small>
+        </div>
+        <div className="battle__fighter battle__fighter--foe">
+          <div className="battle__meta">
+            <p className="battle__name">
+              <span className="battle__tag">Mentor</span>
+              <span className="battle__tag">Bot</span> {foe}
+            </p>
+            <div className="battle__hp battle__hp--foe" aria-label={`${foe}'s HP ${foeHp} of ${ARENA.hp}`}>
+              <span style={{ width: pct(foeHp) }} />
+            </div>
+            <small>
+              {foeHp}<span className="battle__hpnum-max"> / {ARENA.hp}</span> HP
+            </small>
+          </div>
+          {who && <ArtSlot id={who.face} className="battle__face" alt={foe} />}
+        </div>
       </header>
-      <div className="arena-match__stage">
-        <div className="arena-match__side arena-match__side--them">
-          {who && <ArtSlot id={botDone ? (reveal ? (bot[i].correct ? who.moods.cheer : who.moods.wrong) : who.moods.think) : who.moods.think} className="arena-match__mentor" alt={who.name} />}
-          <div className="arena-match__plate">
-            <b>{who?.name}</b>
-            <span className="arena-match__score">{them}</span>
-            <small>{reveal ? (bot[i].correct ? `Right in ${(bot[i].ms / 1000).toFixed(1)} s` : "Wrong") : botDone ? "Answered" : "Thinking…"}</small>
+
+      <div className="battle__stage" style={bg ? { backgroundImage: `url(${bg})` } : undefined}>
+        <div className={`battle__spot battle__spot--foe ${fx?.toThem ? "is-hit" : ""} ${fx?.toYou ? "is-lunge-foe" : ""}`} key={`foe-${i}-${reveal}`}>
+          <span className="battle__ring battle__ring--red" />
+          {who && <ArtSlot id={reveal ? (bot[i].correct ? who.moods.cheer : who.moods.wrong) : botDone ? who.moods.hello : who.moods.think} className="battle__mentor" alt={foe} />}
+          {fx?.toThem ? <span className="battle__dmg">-{fx.toThem}</span> : null}
+        </div>
+        <div className={`battle__spot battle__spot--me ${fx?.toYou ? "is-hit-late" : ""} ${fx?.toThem ? "is-lunge" : ""}`} key={`me-${i}-${reveal}`}>
+          <span className="battle__ring battle__ring--blue" />
+          <PlayerFigure look={look} className="battle__me" />
+          {fx?.toYou ? <span className="battle__dmg battle__dmg--late">-{fx.toYou}</span> : null}
+        </div>
+        <p className="battle__status">{reveal ? "" : botDone ? `${foe} has answered…` : `${foe} is thinking…`}</p>
+        <ol className="battle__log" aria-live="polite">
+          {log.map((l, k) => (
+            <li key={`${i}-${k}-${l}`}>{l}</li>
+          ))}
+        </ol>
+      </div>
+
+      <div className="battle__panel">
+        <div className="battle__side">
+          <span className="battle__btn is-on">Moves</span>
+          <span className="battle__btn" aria-disabled title="Gear boosts come here">
+            Items
+          </span>
+          <button type="button" className="battle__btn" onClick={onQuit}>
+            Forfeit
+          </button>
+        </div>
+        <div className="battle__main">
+          <div className="battle__q">
+            <div className="battle__timer" role="timer" aria-label={`${Math.ceil(left)} seconds left`} style={{ ["--left" as string]: String(left / ARENA.secondsPerQuestion) }}>
+              <span>{Math.ceil(left)}</span>
+            </div>
+            <h2>{q.prompt}</h2>
+          </div>
+          <div className="battle__moves">
+            {q.choices.map((c, k) => {
+              const state = !reveal ? "" : c.id === q.answer ? "is-right" : c.id === picked.choice ? "is-wrong" : "is-dim";
+              return (
+                <button key={c.id} type="button" className={`battle__move ${state} ${reveal && c.id === picked.choice ? "is-picked" : ""}`} disabled={reveal} onClick={() => setPicked({ choice: c.id, ms: Math.round(performance.now() - startedAt.current) })}>
+                  <span className="battle__move-tag">Move {String.fromCharCode(65 + k)}</span>
+                  <b>{c.label}</b>
+                  <small>{reveal ? (c.id === q.answer ? "Right answer" : "") : "Faster = harder hit"}</small>
+                </button>
+              );
+            })}
           </div>
         </div>
-        <div className="arena-match__side arena-match__side--you">
-          <MyAvatar size={72} className="arena-match__me" />
-          <div className="arena-match__plate">
-            <b>You</b>
-            <span className="arena-match__score">{you}</span>
-            <small>{reveal ? (picked.choice === q.answer ? `Right in ${(picked.ms / 1000).toFixed(1)} s` : picked.choice ? "Wrong" : "Out of time") : ""}</small>
-          </div>
-        </div>
-      </div>
-      <div className="arena-match__timer" role="timer" aria-label={`${Math.ceil(left)} seconds left`} style={{ ["--left" as string]: String(left / ARENA.secondsPerQuestion) }}>
-        <span>{Math.ceil(left)}</span>
-      </div>
-      <h2 className="arena-match__q">{q.prompt}</h2>
-      <div className="arena-match__choices">
-        {q.choices.map((c) => {
-          const state = !reveal ? "" : c.id === q.answer ? "is-right" : c.id === picked.choice ? "is-wrong" : "is-dim";
-          return (
-            <button key={c.id} type="button" className={`arena-match__choice ${state}`} disabled={reveal} onClick={() => setPicked({ choice: c.id, ms: Math.round(performance.now() - startedAt.current) })}>
-              {c.label}
-            </button>
-          );
-        })}
       </div>
     </section>
   );
@@ -287,8 +366,9 @@ function Match({ mentor, questions, seed, onQuit, onDone }: { mentor: ArenaMento
 
 function Result({ view, onAgain, onBack }: { view: Extract<View, { kind: "result" }>; onAgain: () => void; onBack: () => void }) {
   const who = MENTORS[view.world];
-  const you = total(view.turns, "you");
-  const them = total(view.turns, "them");
+  // HP left on each side at the end.
+  const you = hpLeft(total(view.turns, "them"));
+  const them = hpLeft(total(view.turns, "you"));
   const right = view.turns.filter((t, k) => t.you.choice === view.questions[k].answer).length;
   const p = useProgression();
   const equipped = readArena(readTopia(p.topia)).gear;
@@ -299,7 +379,7 @@ function Result({ view, onAgain, onBack }: { view: Extract<View, { kind: "result
       </Tape>
       {who && <ArtSlot id={view.outcome === "win" ? who.moods.proud : who.moods.cheer} className="arena-result__mentor" alt={who.name} />}
       <p className="arena-result__score">
-        <b>{you}</b> – <b>{them}</b>
+        <b>{you}</b> HP – <b>{them}</b> HP
       </p>
       <p className="arena__note">
         You got {right} of {view.questions.length} right.
@@ -309,7 +389,7 @@ function Result({ view, onAgain, onBack }: { view: Extract<View, { kind: "result
         <div className="arena-result__gear">
           <b>New gear: {view.award.gear.name}</b>
           <span>
-            {view.award.gear.what}. {equipped === view.award.gear.id ? "You're wearing it." : "Wear it from the Arena page."}
+            {view.award.gear.what}. {equipped.includes(view.award.gear.id) ? "You're wearing it." : "Wear it from the Arena page."}
           </span>
         </div>
       )}

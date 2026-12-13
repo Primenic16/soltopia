@@ -1,5 +1,6 @@
 import { loadCampaign, loadMission } from "@/lib/campaign/load";
 import { arenaMentor, ARENA, seeded } from "@/lib/arena";
+import { arrangeSteps } from "@/lib/lesson/arrange";
 import type { ChoiceStep, Mission } from "@/lib/lesson/types";
 
 // GET /api/arena?world=<id>&seed=<text>  →  { questions: ChoiceStep[] }
@@ -26,16 +27,9 @@ export async function GET(req: Request) {
     const j = Math.floor(rand() * (i + 1));
     [pool[i], pool[j]] = [pool[j], pool[i]];
   }
-  // Lessons often list the right answer first, so the answers are shuffled too.
-  const shuffle = <T,>(xs: T[]) => {
-    const out = [...xs];
-    for (let i = out.length - 1; i > 0; i--) {
-      const j = Math.floor(rand() * (i + 1));
-      [out[i], out[j]] = [out[j], out[i]];
-    }
-    return out;
-  };
-  const questions = pool.slice(0, ARENA.questions).map((q) => ({ ...q, choices: shuffle(q.choices) }));
+  // Lessons often list the right answer first: reorder the answers the same way missions do
+  // (lib/lesson/arrange.ts rotates the right answer through the slots).
+  const questions = arrangeSteps(pool.slice(0, ARENA.questions), `arena|${world}|${seed}`) as ChoiceStep[];
   if (questions.length < ARENA.questions) return Response.json({ error: "Not enough questions in this world yet." }, { status: 422 });
   return Response.json({ questions });
 }

@@ -1,7 +1,7 @@
 "use client";
 // Browser storage for progression (localStorage). One key, versioned.
 // Kept separate from the pure rules so a server database can replace it later.
-import { applyMentorFight, equipGear, type ArenaOutcome } from "./arena";
+import { applyMentorFight, toggleGear, type ArenaOutcome } from "./arena";
 import { buy, buyFreeze, openChest, readTopia, referralReward, shareReward } from "./topia";
 import { useSyncExternalStore } from "react";
 import {
@@ -125,11 +125,11 @@ export const progression = {
     save({ ...s, topia: r.state });
     return r.award;
   },
-  /** Equips Arena gear (or none). */
-  equipGear(gearId: string | null) {
+  /** Puts Arena gear on or takes it off (2 slots). */
+  toggleGear(gearId: string) {
     loaded = false;
     const s = load();
-    save({ ...s, topia: equipGear(readTopia(s.topia), gearId) });
+    save({ ...s, topia: toggleGear(readTopia(s.topia), gearId) });
   },
   /** Buys a store item with $TOPIA. */
   buy(itemId: string, price: number) {

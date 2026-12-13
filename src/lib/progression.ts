@@ -131,7 +131,7 @@ export function emptyProgression(): ProgressionState {
   };
 }
 
-export type MissionResult = { missionId: string; stars: 1 | 2 | 3; conquered: boolean; /** A CoinGecko Challenge (world mastery): pays a Coral chest on first clear. */ mastery?: boolean; /** Questions right on the first try (pays $TOPIA on first clear). */ correct?: number; /** Questions asked (sets the accuracy cut). */ total?: number };
+export type MissionResult = { missionId: string; /** The mission's world (Arena gear boosts its own world). */ world?: string; stars: 1 | 2 | 3; conquered: boolean; /** A CoinGecko Challenge (world mastery): pays a Coral chest on first clear. */ mastery?: boolean; /** Questions right on the first try (pays $TOPIA on first clear). */ correct?: number; /** Questions asked (sets the accuracy cut). */ total?: number };
 
 export type Award = {
   xp: number;
@@ -221,7 +221,7 @@ export function applyMissionResult(
       { label: "Mission bonus", topia: firstClear && !result.mastery ? scaled(EARN.missionFirstClear, cut) : 0 },
       { label: "World restored", topia: firstClear && result.mastery ? scaled(EARN.worldRestored, cut) : 0 },
       { label: "Real market questions", topia: conquerBonus ? EARN.conquer : 0 },
-      ...(firstClear ? gearLine(streak.state, right * EARN.perRightAnswer + (result.mastery ? scaled(EARN.worldRestored, cut) : scaled(EARN.missionFirstClear, cut))) : []),
+      ...(firstClear ? gearLine(streak.state, result.world, right * EARN.perRightAnswer + (result.mastery ? scaled(EARN.worldRestored, cut) : scaled(EARN.missionFirstClear, cut))) : []),
       ...(streak.line ? [streak.line] : []),
     ],
     firstClear && result.mastery ? "large" : null,
@@ -233,8 +233,8 @@ export function applyMissionResult(
 }
 
 /** Arena gear boost on a first clear: the equipped gear's % of the mission's $TOPIA (lib/arena.ts). */
-function gearLine(t: TopiaState, base: number): { label: string; topia: number }[] {
-  const pct = gearBoostPct(t);
+function gearLine(t: TopiaState, world: string | undefined, base: number): { label: string; topia: number }[] {
+  const pct = gearBoostPct(t, world);
   const topia = Math.round((base * pct) / 100);
   return pct && topia > 0 ? [{ label: `Gear boost (+${pct}%)`, topia }] : [];
 }
