@@ -1,4 +1,4 @@
-// Character coins and strength (content/charCoins.ts). The 7-day numbers below are made-up test values, not market data.
+// Character coins and strength (content/charCoins.ts). The 24-hour numbers below are made-up test values, not market data.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { CHAR_COINS, STAT_COIN_IDS, STRENGTH_CAP, STRENGTH_MAX_AGE_MS, boosted, strengthOf, strengthPct, type CoinWeek } from "../src/content/charCoins.ts";
@@ -6,9 +6,9 @@ import { PLAYERS, TIER_PRICE, charPrice } from "../src/content/players.ts";
 import { ARENA, exchange } from "../src/lib/arena.ts";
 
 const now = new Date("2026-12-13T16:00:00Z");
-const week = (d7: Record<string, number | null>, minsAgo = 5): CoinWeek => ({
+const week = (d1: Record<string, number | null>, minsAgo = 5): CoinWeek => ({
   fetchedAt: new Date(now.getTime() - minsAgo * 60_000).toISOString(),
-  coins: Object.fromEntries(Object.entries(d7).map(([id, v]) => [id, { d7: v, image: null }])),
+  coins: Object.fromEntries(Object.entries(d1).map(([id, v]) => [id, { d1: v, image: null }])),
 });
 
 test("every character has a locked coin; the owner's table, starters on USDC", () => {
@@ -24,14 +24,14 @@ test("every character has a locked coin; the owner's table, starters on USDC", (
   assert.equal(STAT_COIN_IDS.length, 17);
 });
 
-test("strength = 1 + 7-day change, capped at ±30%", () => {
+test("strength = 1 + 24-hour change, capped at ±30%", () => {
   const w = week({ bitcoin: 12, ethereum: -8, solana: 55, hyperliquid: -70 });
   assert.equal(strengthOf("amara", w, now).mult, 1.12);
   assert.equal(strengthPct(strengthOf("amara", w, now)), "112%");
   assert.equal(strengthOf("jun", w, now).mult, 0.92);
   assert.equal(strengthOf("valentina", w, now).mult, 1 + STRENGTH_CAP);
   assert.equal(strengthOf("sofia", w, now).mult, 1 - STRENGTH_CAP);
-  assert.equal(strengthOf("valentina", w, now).d7, 55, "the sheet shows the real move; only the stat is capped");
+  assert.equal(strengthOf("valentina", w, now).d1, 55, "the sheet shows the real move; only the stat is capped");
 });
 
 test("the starters stay at ×1.00 whatever USDC does, even with no data", () => {

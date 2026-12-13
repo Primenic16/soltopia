@@ -1,6 +1,6 @@
 "use client";
 // Character coins on screen (content/charCoins.ts): the coin's logo and ticker, and today's strength from its last
-// 7 days. Data comes from our /api/coins (one shared, cached CoinGecko call), never from CoinGecko directly.
+// 24 hours. Data comes from our /api/coins (one shared, cached CoinGecko call), never from CoinGecko directly.
 import { useEffect, useState } from "react";
 import { api } from "@/lib/api";
 import { strengthOf, strengthPct, type CoinWeek, type Strength } from "@/content/charCoins";
@@ -56,7 +56,7 @@ export function CoinBadge({ s, className }: { s: Strength; className?: string })
   );
 }
 
-/** "Strength today: 112% (BTC +12% this week · CoinGecko · 14:05)", with an up or down arrow. */
+/** "Strength today: 112% (BTC +12% today · CoinGecko · 14:05)", with an up or down arrow. */
 export function StrengthLine({ s }: { s: Strength }) {
   if (!s.coin) return null;
   if (s.state === "stable")
@@ -73,7 +73,7 @@ export function StrengthLine({ s }: { s: Strength }) {
         <span>{s.coin.symbol} · market data unavailable</span>
       </p>
     );
-  const up = (s.d7 ?? 0) >= 0;
+  const up = (s.d1 ?? 0) >= 0;
   const time = s.fetchedAt ? new Date(s.fetchedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "";
   return (
     <p className={`strength ${up ? "is-up" : "is-down"}`}>
@@ -82,7 +82,7 @@ export function StrengthLine({ s }: { s: Strength }) {
       </b>
       <span>
         ({s.coin.symbol} {up ? "+" : ""}
-        {(s.d7 ?? 0).toFixed(0)}% this week · CoinGecko · {time})
+        {(s.d1 ?? 0).toFixed(1)}% today · CoinGecko · {time})
       </span>
     </p>
   );
@@ -91,7 +91,7 @@ export function StrengthLine({ s }: { s: Strength }) {
 /** "105% ▲" in the coin's colour, "100%" for a stablecoin, "100%" greyed when the data is unavailable. */
 export function StrengthValue({ s }: { s: Strength }) {
   if (!s.coin) return null;
-  const up = (s.d7 ?? 0) >= 0;
+  const up = (s.d1 ?? 0) >= 0;
   const cls = s.state === "live" ? (up ? "is-up" : "is-down") : s.state === "stable" ? "is-flat" : "is-off";
   return (
     <span className={`strength-val ${cls}`} title={s.state === "unavailable" ? "Market data unavailable" : undefined}>
@@ -107,5 +107,5 @@ export function strengthNote(s: Strength): string {
   if (s.state === "stable") return "USDC is a stablecoin: always 100%. Safe, but never grows.";
   if (s.state === "unavailable") return `${s.coin.symbol} · market data unavailable, so 100% for now.`;
   const time = s.fetchedAt ? new Date(s.fetchedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "";
-  return `${s.coin.symbol} ${(s.d7 ?? 0) >= 0 ? "+" : ""}${(s.d7 ?? 0).toFixed(0)}% this week · CoinGecko · ${time}`;
+  return `${s.coin.symbol} ${(s.d1 ?? 0) >= 0 ? "+" : ""}${(s.d1 ?? 0).toFixed(1)}% today · CoinGecko · ${time}`;
 }

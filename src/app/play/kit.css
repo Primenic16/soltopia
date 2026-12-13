@@ -2641,3 +2641,26 @@ button.battle__btn:focus-visible, .battle__move:focus-visible { outline: 3px sol
 /* Fighter names shrink to fit before they would cut off (FitName in ArenaScreen); ellipsis only below the floor. */
 .battle__name { min-width: 0; }
 .battle__name.is-two-lines { white-space: normal; line-height: 1.1; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+
+/* Coin chart on a character's sheet (CoinChart.tsx). */
+.coinchart { display: grid; gap: 6px; margin: 8px 0 4px; padding: 10px; border-radius: 14px; background: #f6f3ff; }
+.coinchart__top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.coinchart__title { font-size: 0.85rem; font-weight: 900; }
+.coinchart__tabs { display: flex; gap: 6px; }
+.coinchart__tabs button { all: unset; cursor: pointer; padding: 4px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 800; color: var(--c-ink-soft, #5b5675); background: #fff; }
+.coinchart__tabs button.is-on { background: var(--c-ink, #1d1640); color: #fff; }
+.coinchart__tabs button:focus-visible { outline: 3px solid var(--c-purple, #9945ff); outline-offset: 2px; }
+.coinchart__head { margin: 0; font-weight: 900; font-variant-numeric: tabular-nums; }
+.coinchart__head.is-up { color: #0e9a5f; }
+.coinchart__head.is-down { color: #d63d62; }
+.coinchart__head b { color: var(--c-ink, #1d1640); margin-right: 4px; }
+.coinchart__head span { font-weight: 700; color: var(--c-ink-soft, #5b5675); font-size: 0.8rem; }
+.coinchart__svg { width: 100%; height: auto; display: block; }
+.coinchart__base { stroke: #b9b2d6; stroke-width: 1; stroke-dasharray: 3 4; }
+.coinchart__range { margin: 0; display: flex; justify-content: space-between; font-size: 0.72rem; font-weight: 700; color: var(--c-ink-soft, #5b5675); font-variant-numeric: tabular-nums; }
+.coinchart__src { margin: 0; font-size: 0.68rem; color: #8a84a6; }
+.coinchart__empty { height: 120px; display: grid; place-items: center; font-size: 0.8rem; color: var(--c-ink-soft, #5b5675); }
+/* On wider screens the sheet slides in from the side, so the character grid stays in view behind it. */
+@media (min-width: 760px) { .csheet { margin: 0 0 0 auto; height: 100dvh; max-height: 100dvh; border-radius: 26px 0 0 26px; animation: csheet-in 0.25s ease-out; } }
+@keyframes csheet-in { from { transform: translateX(40px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .csheet { animation: none; } }

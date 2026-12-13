@@ -12,6 +12,7 @@ import { charArt, charHp, charPrice, milestoneText, type PlayerChar } from "@/co
 import { ARENA_READY } from "@/lib/arena";
 import { TactileButton } from "@/components/ui";
 import { PowerCardView, usePowerCard } from "./PowerCardView";
+import { CoinChart } from "./CoinChart";
 
 export function CharacterSheet({
   c,
@@ -66,7 +67,8 @@ export function CharacterSheet({
         <section className="csheet__block csheet__coin">
           <p className="csheet__label">Linked coin</p>
           <StrengthLine s={strength} />
-          <p className="csheet__note">Game stats follow the coin&apos;s last 7 days. Not financial advice.</p>
+          {strength.coin && <CoinChart coinId={strength.coin.id} symbol={strength.coin.symbol} name={strength.coin.name} />}
+          <p className="csheet__note">Game stats follow the coin&apos;s last 24 hours. Not financial advice.</p>
         </section>
 
         <section className="csheet__block">
