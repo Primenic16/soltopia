@@ -1,6 +1,7 @@
 "use client";
 // Browser storage for progression (localStorage). One key, versioned.
 // Kept separate from the pure rules so a server database can replace it later.
+import { applyMentorFight, equipGear, type ArenaOutcome } from "./arena";
 import { buy, buyFreeze, openChest, readTopia, referralReward, shareReward } from "./topia";
 import { useSyncExternalStore } from "react";
 import {
@@ -115,6 +116,20 @@ export const progression = {
     const s = load();
     const now = new Date();
     save({ ...s, topia: referralReward(readTopia(s.topia), friends, `referral-${now.getTime()}`, now) });
+  },
+  /** Records a mentor fight in the Arena; returns what it paid (lib/arena.ts). */
+  arenaFight(world: string, outcome: ArenaOutcome) {
+    loaded = false;
+    const s = load();
+    const r = applyMentorFight(readTopia(s.topia), world, outcome, localDay(), new Date());
+    save({ ...s, topia: r.state });
+    return r.award;
+  },
+  /** Equips Arena gear (or none). */
+  equipGear(gearId: string | null) {
+    loaded = false;
+    const s = load();
+    save({ ...s, topia: equipGear(readTopia(s.topia), gearId) });
   },
   /** Buys a store item with $TOPIA. */
   buy(itemId: string, price: number) {

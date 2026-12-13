@@ -4,6 +4,7 @@
 
 import { migrateLegacyClothes, OUTFITS_READY } from "../content/outfits.ts";
 import type { PlayerLook } from "../content/playerLook.ts";
+import { gearBoostPct } from "./arena.ts";
 import { cutOf, gainOf, grant, scaled, readTopia, streakExtra, EARN, type TopiaGain, type TopiaState } from "./topia.ts";
 
 export const PROGRESSION_VERSION = 3;
@@ -220,6 +221,7 @@ export function applyMissionResult(
       { label: "Mission bonus", topia: firstClear && !result.mastery ? scaled(EARN.missionFirstClear, cut) : 0 },
       { label: "World restored", topia: firstClear && result.mastery ? scaled(EARN.worldRestored, cut) : 0 },
       { label: "Real market questions", topia: conquerBonus ? EARN.conquer : 0 },
+      ...(firstClear ? gearLine(streak.state, right * EARN.perRightAnswer + (result.mastery ? scaled(EARN.worldRestored, cut) : scaled(EARN.missionFirstClear, cut))) : []),
       ...(streak.line ? [streak.line] : []),
     ],
     firstClear && result.mastery ? "large" : null,
@@ -228,6 +230,13 @@ export function applyMissionResult(
   const topia = grant(streak.state, topiaGain, `mission-${id}`, now);
   const state: ProgressionState = { ...touched, missions: { ...prev.missions, [id]: record }, ledger, missionDays, topia };
   return { state, award: { xp, firstClear, newBestStars, conquerBonus, streakAfter: state.streak, lines, topia: topiaGain } };
+}
+
+/** Arena gear boost on a first clear: the equipped gear's % of the mission's $TOPIA (lib/arena.ts). */
+function gearLine(t: TopiaState, base: number): { label: string; topia: number }[] {
+  const pct = gearBoostPct(t);
+  const topia = Math.round((base * pct) / 100);
+  return pct && topia > 0 ? [{ label: `Gear boost (+${pct}%)`, topia }] : [];
 }
 
 /** Counts activity on `today`: adds XP, moves the streak (+1 on a new day, reset after a gap).

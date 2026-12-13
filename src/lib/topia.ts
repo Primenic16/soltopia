@@ -3,6 +3,8 @@
 // and chests by playing, open the chests, and spend $TOPIA in the island store.
 // Amounts are a first proposal; the owner can change them here.
 
+import type { ArenaState } from "./arena.ts";
+
 export type ChestSize = "small" | "medium" | "large";
 
 export const CHESTS: Record<ChestSize, { name: string; topia: number; closed: string; open: string }> = {
@@ -75,7 +77,7 @@ export const EARN_RULES: { what: string; get: string }[] = [
 export const CUT_RULE = "Bonuses scale with your answers: all right keeps 100% of your cut, each wrong answer shrinks it. You never lose $TOPIA you already have.";
 
 export type Chest = { id: string; size: ChestSize; from: string; at: string; openedAt?: string };
-export type TopiaState = { balance: number; earned: number; chests: Chest[]; owned: string[]; /** Streak freezes bought and not used yet. */ freezes: number; /** Last day the streak extra was paid. */ streakDay?: string; /** Last day the X share reward was paid. */ shareDay?: string };
+export type TopiaState = { balance: number; earned: number; chests: Chest[]; owned: string[]; /** Streak freezes bought and not used yet. */ freezes: number; /** Last day the streak extra was paid. */ streakDay?: string; /** Last day the X share reward was paid. */ shareDay?: string; /** Arena record and equipped gear (lib/arena.ts). */ arena?: ArenaState };
 
 export const emptyTopia = (): TopiaState => ({ balance: 0, earned: 0, chests: [], owned: [], freezes: 0 });
 
@@ -115,6 +117,7 @@ export function readTopia(raw: unknown): TopiaState {
     freezes: typeof r.freezes === "number" && r.freezes > 0 ? Math.min(STREAK_FREEZE.max, Math.floor(r.freezes)) : 0,
     ...(typeof r.streakDay === "string" ? { streakDay: r.streakDay } : {}),
     ...(typeof r.shareDay === "string" ? { shareDay: r.shareDay } : {}),
+    ...(r.arena && typeof r.arena === "object" && typeof r.arena.wins === "number" ? { arena: r.arena } : {}),
   };
 }
 

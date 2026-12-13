@@ -9,6 +9,7 @@ import { readTopia } from "@/lib/topia";
 import { Creator, currentLook } from "./Creator";
 import { CAST_READY } from "@/content/players";
 import { ShareOnX } from "./ShareOnX";
+import { ARENA_READY } from "@/lib/arena";
 import { CharacterPicker, milestoneFacts } from "./CharacterPicker";
 
 export function MeScreen({ campaign }: { campaign: CampaignIndex }) {
@@ -29,6 +30,12 @@ export function MeScreen({ campaign }: { campaign: CampaignIndex }) {
             </section>
             <ShareOnX className="me__share" />
             <nav className="me__links" aria-label="More">
+              {ARENA_READY && (
+                <Link href="/play/arena" className="me__link">
+                  <ArtSlot id="flat.ellie.face" className="me__link-art" decorative />
+                  <span><b>Arena</b><small>Quiz battles against the mentors for $TOPIA and gear</small></span>
+                </Link>
+              )}
               <Link href="/play/sollie" className="me__link">
                 <ArtSlot id="sollie.idle" className="me__link-art" decorative />
                 <span><b>Sollie and settings</b><small>Roast level, sound, your journey, achievements</small></span>
