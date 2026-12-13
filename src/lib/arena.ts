@@ -18,7 +18,16 @@ export const ARENA_READY = process.env.NEXT_PUBLIC_ARENA !== "off";
 export const STORY_READY = ARENA_READY;
 
 export const ARENA = {
-  questions: 7,
+  /** No question cap (owner 2026-12-13: "KEEP ASKING QUESTIONS TILL HP DRAINS"): a fight goes on until one side
+   *  is at 0 HP. The server sends up to `batch` different questions and they repeat if a fight outlasts them.
+   *  Every exchange deals at least minPoints or missHit, so a fight always ends; `maxTurns` is only a safety net
+   *  (then the most HP left wins). */
+  batch: 30,
+  /** A world needs at least this many questions for a fight. */
+  minQuestions: 7,
+  maxTurns: 120,
+  /** An islander fires its power within the first this-many questions. */
+  powerWindow: 7,
   secondsPerQuestion: 10,
   /** Points for a right answer with the whole 10 s left; shrinks with time, never below `minPoints`. */
   maxPoints: 1000,
@@ -224,7 +233,7 @@ export function botPowerTurn(seed: string, n: number): number {
  *  that's the only change, and it happens on one question at most. */
 export function islanderAnswers(bot: BotProfile, seed: string, n: number, hasPower: boolean): { correct: boolean; ms: number; power: boolean }[] {
   const rand = seeded(`${seed}|bot`);
-  const turn = hasPower ? botPowerTurn(seed, n) : -1;
+  const turn = hasPower ? botPowerTurn(seed, Math.min(n, ARENA.powerWindow)) : -1;
   return Array.from({ length: n }, (_, k) => {
     const a = botAnswer(bot, rand);
     return k === turn ? { ...a, correct: true, power: true } : { ...a, power: false };

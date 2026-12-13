@@ -1,4 +1,4 @@
-// Live questions for mentor fights (owner 2026-12-13, via the lead): 2 or 3 of the 7 questions come from
+// Live questions for mentor fights (owner 2026-12-13, via the lead): 2 or 3 questions in the first seven come from
 // CoinGecko data fetched on the server a few minutes ago. Facts as of the snapshot only: no predictions,
 // no advice. If the data is older than LIVE_MAX_AGE_MS, missing or too close to call, a question is
 // skipped, and the fight simply uses lesson questions instead.

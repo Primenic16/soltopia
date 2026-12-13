@@ -2123,7 +2123,12 @@ button.battle__btn:focus-visible, .battle__move:focus-visible { outline: 3px sol
 /* The status pill sits in the top-right corner, clear of your head (left) and the mentor's (lower down). */
 .battle .battle__status { left: auto; right: 8px; top: 6px; transform: none; }
 /* Owner 2026-12-13: "the arena is way too pale". Richer colour and a touch more contrast on the scene only; no blur, and the fighters stay untouched. */
-.battle__arena-bg { filter: saturate(1.45) contrast(1.1) brightness(0.96); }
+/* Owner again (2026-12-13): "still not enough contrast ... pale". Deeper colour and darker darks on the scene only,
+   so the fighters (untouched) still pop: more saturation and contrast, a little less brightness. */
+.battle__arena-bg { filter: saturate(1.75) contrast(1.32) brightness(0.86); }
+/* During a fight the page around it goes dusk-purple, so the battle isn't floating on a pale page. */
+.play:has(> .battle) { background: radial-gradient(120% 70% at 50% 15%, #4a3594, #1d1442 70%); }
+.play:has(> .battle)::before { opacity: 0.18; filter: saturate(1.4); }
 /* Live CoinGecko questions in mentor fights (owner 2026-12-13): a small tag with the data's time. */
 .battle__qtext { display: grid; gap: 4px; min-width: 0; }
 .battle__live { justify-self: start; margin: 0; padding: 2px 8px; border-radius: 6px; background: rgba(126, 240, 179, 0.16); color: var(--c-mint); font-size: 0.68rem; font-weight: 900; letter-spacing: 0.04em; }

@@ -69,12 +69,12 @@ test("power coin: themed on lesson questions, never the coin a live question ask
 
 test("bot power fires at most once, never on the first or last question, and only with a power", () => {
   for (const seed of ["a", "b", "c", "d", "e", "f", "g"]) {
-    const k = botPowerTurn(seed, ARENA.questions);
-    assert.ok(k >= 1 && k <= ARENA.questions - 2);
-    const withPower = islanderAnswers(ISLANDER_BOT[2], seed, ARENA.questions, true);
+    const k = botPowerTurn(seed, ARENA.powerWindow);
+    assert.ok(k >= 1 && k <= ARENA.powerWindow - 2);
+    const withPower = islanderAnswers(ISLANDER_BOT[2], seed, ARENA.maxTurns, true);
     assert.equal(withPower.filter((a) => a.power).length, 1);
     assert.ok(withPower[k].power && withPower[k].correct);
-    assert.equal(islanderAnswers(ISLANDER_BOT[0], seed, ARENA.questions, false).filter((a) => a.power).length, 0);
+    assert.equal(islanderAnswers(ISLANDER_BOT[0], seed, ARENA.maxTurns, false).filter((a) => a.power).length, 0);
   }
 });
 
