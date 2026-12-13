@@ -25,7 +25,7 @@ import { lookOf, type PlayerLook } from "@/content/playerLook";
 import { asset } from "@/content/assets";
 import { Hud, PlayShell } from "./PlayShell";
 import { ShareOnX } from "./ShareOnX";
-import { MENTOR_SENDOFF, SATOSHI_BADGE, SATOSHI_LINE, LAIR_VILLAINS, villain, villainOfWorld, lairArt, LAIRS_READY, type Villain, type VillainId } from "@/content/villains";
+import { MENTOR_SENDOFF, LAIR_VILLAINS, villain, villainOfWorld, lairArt, LAIRS_READY, type Villain, type VillainId } from "@/content/villains";
 import { MountainList, TrueStoryCard, VillainFigure } from "./RugMountain";
 import { VisualView } from "@/components/chart/Visuals";
 
@@ -40,8 +40,8 @@ type View =
   | { kind: "match"; world: string; foe?: string; villain?: VillainId; seed: string; questions: ChoiceStep[] }
   | { kind: "result"; world: string; foe?: string; villain?: VillainId; questions: ChoiceStep[]; turns: Turn[]; outcome: ArenaOutcome; award: ArenaAward; myMax: number; foeMax: number };
 
-/** A villain fight runs on its world's lessons; the summit and Satoshi have their own label. */
-const villainWorld = (v: Villain) => v.world ?? ARENA_MENTORS[v.kind === "summit" ? ARENA_MENTORS.length - 1 : 0].world;
+/** A villain fight runs on its world's lessons; the fortress fights (Syndicate, Mastermind) mix every world. */
+const villainWorld = (v: Villain) => v.world ?? ARENA_MENTORS[ARENA_MENTORS.length - 1].world;
 const foeMaxOf = (v?: Villain) => (v ? VILLAIN_HP[v.kind] : ARENA.hp);
 /** Where Forfeit and "back" go after a fight. */
 const backTo = (v: { foe?: string; villain?: VillainId }): View => ({ kind: v.villain ? "mountain" : v.foe ? "islanders" : "mentors" });
@@ -97,7 +97,7 @@ export function ArenaScreen({ campaign }: { campaign: CampaignIndex }) {
               name={p.profile.name ?? "You"}
               look={lookOf(p.profile)}
               myMax={myMax}
-              worldTitle={view.villain === "syndicate" ? "Every world" : view.villain === "satoshi" ? "Bitcoin's story" : (campaign.worlds.find((w) => w.id === view.world)?.title ?? "")}
+              worldTitle={view.villain === "syndicate" || view.villain === "mastermind" ? "Every world" : (campaign.worlds.find((w) => w.id === view.world)?.title ?? "")}
               onQuit={() => setView(backTo(view))}
               onDone={(turns) => {
                 const foeMax = foeMaxOf(villain(view.villain));
@@ -489,7 +489,7 @@ function Match({ mentor, islander, villain: vil, questions, seed, name, look, my
         <div className="battle__fighter battle__fighter--foe">
           <div className="battle__meta">
             <p className="battle__name">
-              <span className={`battle__tag${vil ? " battle__tag--villain" : ""}`}>{vil ? (vil.kind === "epilogue" ? "Mystery" : "Villain") : islander ? "Islander" : "Mentor"}</span>
+              <span className={`battle__tag${vil ? " battle__tag--villain" : ""}`}>{vil ? (vil.kind === "boss" ? "Big boss" : "Villain") : islander ? "Islander" : "Mentor"}</span>
               <span className="battle__tag">Bot</span> {foe}
             </p>
             <div className="battle__hp battle__hp--foe" aria-label={`${foe}'s HP ${foeHp} of ${foeMax}`}>
@@ -632,7 +632,7 @@ function Result({ view, onAgain, onBack, onVillain }: { view: Extract<View, { ki
   return (
     <div className="arena-result">
       <Tape as="h2" tone={won ? "gold" : view.outcome === "draw" ? "mint" : "pink"}>
-        {won ? (vil && vil.kind !== "epilogue" ? `${vil.name}: caught!` : "You win!") : view.outcome === "draw" ? "Draw!" : `${vil?.name ?? islander?.name ?? who?.name ?? "Your mentor"} wins!`}
+        {won ? (vil ? `${vil.name}: caught!` : "You win!") : view.outcome === "draw" ? "Draw!" : `${vil?.name ?? islander?.name ?? who?.name ?? "Your mentor"} wins!`}
       </Tape>
       {who && <ArtSlot id={won ? who.moods.proud : who.moods.cheer} className="arena-result__mentor" alt={who.name} />}
       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -647,7 +647,7 @@ function Result({ view, onAgain, onBack, onVillain }: { view: Extract<View, { ki
       {view.award.topia > 0 && (
         <p className="arena-result__pay">
           +{view.award.topia.toLocaleString("en-US")} $TOPIA
-          {vil && view.award.firstWin && vil.kind !== "epilogue" && <small>Stolen $TOPIA returned to the islanders</small>}
+          {vil && view.award.firstWin && <small>Stolen $TOPIA returned to the islanders</small>}
         </p>
       )}
       {next && (
@@ -661,14 +661,19 @@ function Result({ view, onAgain, onBack, onVillain }: { view: Extract<View, { ki
         </div>
       )}
       {vil && won && view.award.firstWin && home && <p className="arena-result__home">{home.name}&apos;s home is fixed. The raiders are gone from it.</p>}
-      {vil?.kind === "summit" && won && view.award.firstWin && <p className="arena-result__home">The raiders are gone. Every home is rebuilt, and the island throws a party.</p>}
-      {vil?.kind === "epilogue" && won && (
+      {vil?.kind === "gate" && won && view.award.firstWin && <p className="arena-result__home">The fortress doors open. The Mastermind is waiting in the top chamber.</p>}
+      {vil?.kind === "gate" && won && (
+        <div className="arena-result__sendoff">
+          <TactileButton tone="mint" onClick={() => onVillain("mastermind")}>
+            Fight The Mastermind
+          </TactileButton>
+        </div>
+      )}
+      {/* The ending (docs/STORY.md): after the big boss. */}
+      {vil?.kind === "boss" && won && (
         <div className="arena-result__credits">
-          <p className="arena-result__badge">Badge: {SATOSHI_BADGE}</p>
-          <p>
-            <b>Sollie:</b> “{SATOSHI_LINE}”
-          </p>
-          <p className="arena__note">Nobody knows who Satoshi is. Thanks for playing Soltopia.</p>
+          <p className="arena-result__home">The raiders are gone. Every home is rebuilt, the stolen $TOPIA is returned, and the island throws a party.</p>
+          <p className="arena__note">Thanks for playing Soltopia.</p>
         </div>
       )}
       {vil?.story && won && <TrueStoryCard v={vil} story={vil.story} />}

@@ -25,7 +25,7 @@ export const ARENA = {
   batch: 30,
   /** A world needs at least this many questions for a fight. */
   minQuestions: 7,
-  maxTurns: 120,
+  maxTurns: 200,
   /** An islander fires its power within the first this-many questions. */
   powerWindow: 7,
   secondsPerQuestion: 10,
@@ -254,24 +254,25 @@ export function applyIslanderFight(t0: TopiaState, outcome: ArenaOutcome, today:
 }
 
 // ---------- Rug Mountain (owner-approved story, docs/STORY.md, 2026-12-13) ----------
-// Beat a world's mentor → that world's villain's lair opens. All six lairs → the Shadow Syndicate at the summit.
-// The Syndicate → Satoshi. Same match engine; villains are sharper than their world's mentor and have more HP.
+// Beat a world's mentor → that world's villain's lair opens. All six lairs → the Shadow Syndicate (the fortress gate).
+// The Syndicate → The Mastermind, the big boss. Same match engine; villains are sharper than their world's mentor and have more HP.
 
 export const VILLAIN_REWARD = {
   /** First win over a lair villain: "stolen $TOPIA returned". */
   lair: 250,
-  summit: 1000,
-  /** Satoshi isn't a villain: the first win pays like a lair and gives the Satoshi's Respect badge. */
-  epilogue: 250,
+  gate: 500,
+  /** The big boss: and the ending (homes rebuilt, party, credits). */
+  boss: 1000,
 } as const;
 
 /** Starting HP: villains outlast mentors. */
-export const VILLAIN_HP: Record<Villain["kind"], number> = { lair: 3000, summit: 4000, epilogue: 3500 };
+export const VILLAIN_HP: Record<Villain["kind"], number> = { lair: 3000, gate: 4000, boss: 5000 };
 
-/** Each lair villain plays a notch above their world's mentor; the summit and Satoshi above the last mentor. */
+/** Each lair villain plays a notch above their world's mentor; the Syndicate above the last mentor; the boss is the
+ *  sharpest and fastest in the game. */
 export function villainBot(v: Villain): BotProfile {
-  if (v.kind === "summit") return { accuracy: 0.92, fastS: 2, slowS: 5 };
-  if (v.kind === "epilogue") return { accuracy: 0.9, fastS: 2.5, slowS: 5.5 };
+  if (v.kind === "gate") return { accuracy: 0.92, fastS: 2, slowS: 5 };
+  if (v.kind === "boss") return { accuracy: 0.94, fastS: 1.5, slowS: 4.5 };
   const m = arenaMentor(v.world ?? "")!.bot;
   return { accuracy: Math.min(0.92, m.accuracy + 0.07), fastS: Math.max(2, m.fastS - 0.5), slowS: Math.max(5, m.slowS - 0.5) };
 }
@@ -282,13 +283,13 @@ export const mentorBeaten = (t: TopiaState, world: string) => {
   return !!m && readTopia(t).owned.includes(m.gear.id);
 };
 
-/** Is this villain's fight open? Lairs: their world's mentor beaten. Summit: all six lairs. Satoshi: the summit. */
+/** Is this villain's fight open? Lairs: their world's mentor beaten. The Syndicate: all six lairs. The boss: the Syndicate. */
 export function villainOpen(t: TopiaState, id: VillainId): boolean {
   const v = villain(id);
   if (!v) return false;
   const beaten = villainsBeaten(t);
   if (v.kind === "lair") return mentorBeaten(t, v.world ?? "");
-  if (v.kind === "summit") return LAIR_VILLAINS.every((l) => beaten.includes(l.id));
+  if (v.kind === "gate") return LAIR_VILLAINS.every((l) => beaten.includes(l.id));
   return beaten.includes("syndicate");
 }
 

@@ -12,7 +12,7 @@ const LOOK: Record<VillainId, Look> = {
   "yield-baron": { body: "#5a1a2a", trim: "#e8c27a", eye: "#ffb347" },
   "exchange-king": { body: "#262a6b", trim: "#ffd34a", eye: "#ff5a6e" },
   syndicate: { body: "#16121f", trim: "#ff3b5c", eye: "#ff3b5c" },
-  satoshi: { body: "#1b1433", trim: "#ffe9a8", eye: "#ffe9a8" },
+  mastermind: { body: "#120c22", trim: "#b14bff", eye: "#ff2d55" },
 };
 
 /** Shoulders and torso, shared by most figures. */
@@ -161,15 +161,19 @@ function Figure({ id }: { id: VillainId }) {
           <rect x="36" y="44" width="10" height="2" rx="1" fill="#fff" opacity="0.7" />
         </g>
       );
-    case "satoshi":
+    case "mastermind":
+      // The big boss: much bulkier than the others (STORY.md), filling the frame, a high collar and one glowing visor.
       return (
         <g>
-          <ellipse cx="50" cy="72" rx="46" ry="68" fill={l.trim} opacity="0.3" className="vshadow__halo" />
-          <path d="M50 8 C30 8 22 26 22 44 C22 52 24 58 27 62 C16 70 10 86 10 106 L10 146 L90 146 L90 106 C90 86 84 70 73 62 C76 58 78 52 78 44 C78 26 70 8 50 8 Z" fill={l.body} />
-          <path d="M50 8 C30 8 22 26 22 44 C22 52 24 58 27 62" fill="none" stroke={l.trim} strokeWidth="1.5" opacity="0.8" />
-          <path d="M50 8 C70 8 78 26 78 44 C78 52 76 58 73 62" fill="none" stroke={l.trim} strokeWidth="1.5" opacity="0.8" />
-          <ellipse cx="50" cy="44" rx="15" ry="17" fill="#07040f" />
-          <path d="M50 66 L50 146" stroke={l.trim} strokeWidth="1" opacity="0.4" />
+          <path d="M50 52 C24 52 4 64 2 90 L0 150 L100 150 L98 90 C96 64 76 52 50 52 Z" fill={l.body} />
+          <path d="M22 58 L30 40 L40 56 Z M78 58 L70 40 L60 56 Z" fill={l.trim} />
+          <path d="M50 58 L44 64 L50 120 L56 64 Z" fill={l.trim} opacity="0.9" />
+          <path d="M10 100 L30 100 M70 100 L90 100" stroke={l.trim} strokeWidth="2" opacity="0.6" />
+          <ellipse cx="50" cy="36" rx="15" ry="18" fill="#1d1533" />
+          <rect x="35" y="30" width="30" height="9" rx="4.5" fill="#05030a" />
+          <rect x="37" y="32" width="26" height="5" rx="2.5" fill={l.eye} className="vshadow__eye" />
+          {/* A circlet of wires: every raid ran through him */}
+          <path d="M36 22 L40 14 L45 20 L50 10 L55 20 L60 14 L64 22" fill="none" stroke={l.trim} strokeWidth="2.5" strokeLinejoin="round" />
         </g>
       );
   }

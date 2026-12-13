@@ -10,13 +10,13 @@ import stableWizard from "../../content/villains/stable-wizard.json" with { type
 import yieldBaron from "../../content/villains/yield-baron.json" with { type: "json" };
 import exchangeKing from "../../content/villains/exchange-king.json" with { type: "json" };
 import syndicate from "../../content/villains/syndicate.json" with { type: "json" };
-import satoshi from "../../content/villains/satoshi.json" with { type: "json" };
 
 type VillainSet = { id: string; questions: unknown[] };
-const sets: VillainSet[] = [nocoin, vaultGhost, rugRascal, stableWizard, yieldBaron, exchangeKing, syndicate, satoshi];
+const sets: VillainSet[] = [nocoin, vaultGhost, rugRascal, stableWizard, yieldBaron, exchangeKing, syndicate];
 
-export const VILLAIN_QUESTIONS = Object.fromEntries(sets.map((s) => [s.id, s.questions as ChoiceStep[]])) as Record<VillainId, ChoiceStep[]>;
+const BY_ID = Object.fromEntries(sets.map((s) => [s.id, s.questions as ChoiceStep[]]));
+/** The Mastermind has no set of his own yet: his "hacker topics" are the Syndicate's set (docs/STORY.md). */
+export const VILLAIN_QUESTIONS = { ...BY_ID, mastermind: BY_ID.syndicate } as Record<VillainId, ChoiceStep[]>;
 
-/** How many of a villain's own questions go into one fight (7 in all). The rest come from lessons and live data.
- *  Satoshi's fight is his set only: Bitcoin's history and the whitepaper. */
-export const VILLAIN_QUESTIONS_PER_FIGHT: Record<Villain["kind"], number> = { lair: 3, summit: 4, epilogue: 7 };
+/** How many of a villain's own questions go into the first seven of a fight. The rest come from lessons and live data. */
+export const VILLAIN_QUESTIONS_PER_FIGHT: Record<Villain["kind"], number> = { lair: 3, gate: 5, boss: 4 };

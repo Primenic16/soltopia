@@ -2382,8 +2382,8 @@ button.battle__btn:focus-visible, .battle__move:focus-visible { outline: 3px sol
 /* In battle: the lair is the Arena in shadow until its own background passes QC. */
 .battle__arena--lair .battle__arena-bg { filter: saturate(0.85) brightness(0.5) hue-rotate(-18deg); }
 .battle__arena--villain::after { content: ""; position: absolute; inset: 0; background: radial-gradient(80% 70% at 60% 40%, transparent 30%, rgba(22, 10, 52, 0.55)); pointer-events: none; }
-.battle__arena--summit .battle__arena-bg { filter: saturate(0.6) brightness(0.38) hue-rotate(-30deg); }
-.battle__arena--epilogue .battle__arena-bg { filter: saturate(0.9) brightness(0.62) sepia(0.25); }
+.battle__arena--gate .battle__arena-bg { filter: saturate(0.6) brightness(0.38) hue-rotate(-30deg); }
+.battle__arena--boss .battle__arena-bg { filter: saturate(0.7) brightness(0.32) hue-rotate(-40deg) contrast(1.2); }
 .battle__tag--villain { background: var(--c-coral, #ff6b8b); color: #fff; }
 .battle__face--villain { display: grid; place-items: end center; overflow: hidden; background: #2a1a55; }
 .battle__face--villain .villain-sil { height: 130%; }
