@@ -186,7 +186,17 @@ export const MENTOR_SENDOFF = "Now you're ready. Go up the mountain.";
 export type VillainPose = "ready" | "think" | "hit" | "ko" | "win";
 export const villainArt = (id: VillainId, pose: VillainPose) => `/art/flat/villains/${id}/battle/${pose}.webp`;
 export const lairArt = (id: VillainId) => `/art/flat/arena/lairs/${id}.webp`;
-/** Poses that passed QC, per villain. Empty: no villain art yet. */
-export const VILLAIN_ART_READY: Partial<Record<VillainId, VillainPose[]>> = {};
+/** Poses that passed QC, per villain. The other poses fall back to "ready"; a villain not listed keeps its code stand-in.
+ *  Ready poses for 7 (designer creator-heads a708b4c3, Nocoin and the Wizard fixed in feadd79c; image QC passed all 7,
+ *  2026-12-13). The Masked Council waits on the owner's OK. */
+export const VILLAIN_ART_READY: Partial<Record<VillainId, VillainPose[]>> = {
+  nocoin: ["ready"],
+  "vault-ghost": ["ready"],
+  "rug-rascal": ["ready"],
+  "stable-wizard": ["ready"],
+  "yield-baron": ["ready"],
+  "exchange-king": ["ready"],
+  syndicate: ["ready"],
+};
 /** Lair backgrounds that passed QC. Empty: lairs use the Arena with a dark tint. */
 export const LAIRS_READY: VillainId[] = [];

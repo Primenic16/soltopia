@@ -2530,3 +2530,9 @@ button.battle__btn:focus-visible, .battle__move:focus-visible { outline: 3px sol
 .battle__spot:has(.battle__movefx--time) :is(img, svg) { filter: drop-shadow(0 0 10px #ffd66b); }
 .battle__spot:has(.battle__movefx--trick) :is(img, svg) { filter: drop-shadow(0 0 10px #b46bff); }
 .healer-tag { justify-self: start; width: fit-content; }
+/* Villain art in the small header face: the full-body pose cropped to the head and shoulders. */
+.battle__face--villain { overflow: hidden; }
+.battle__face--villain > img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; transform: scale(1.9); transform-origin: 50% 12%; }
+/* These two stand lower in their 960x1440 frame (art starts at y 213 and 171). */
+.battle__face--villain > img[src*="/vault-ghost/"] { transform-origin: 50% 27%; }
+.battle__face--villain > img[src*="/syndicate/"] { transform-origin: 50% 22%; }
