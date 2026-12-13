@@ -2774,3 +2774,5 @@ button.battle__btn:focus-visible, .battle__move:focus-visible { outline: 3px sol
   .casebook__who h2 { font-size: 1.15rem; }
   .casebook__stamp { font-size: 0.68rem; padding: 3px 7px; }
 }
+/* Narrow phones: the Go! tag sits closer to its mission, clear of the label above (lead QC 2026-12-13). */
+@media (max-width: 399px) { .trail__go { top: -40px; } }

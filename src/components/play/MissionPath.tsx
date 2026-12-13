@@ -21,6 +21,7 @@ import { MoodFace } from "./Motion";
 import { HighlightLast, Icon, NextArrow } from "@/components/ui/kit";
 
 const STEP = 172; // vertical distance between stops, px
+const STEP_NARROW = 204; // the same below 400 px wide
 const MIN_W = 272; // road box width on the narrowest phones (320 px screens), px; grows with the screen up to MAX_W
 const MAX_W = 560;
 const LABEL = 150; // stop label width: stops stay this far from the edges
@@ -143,9 +144,11 @@ export function MissionPath({
     return () => ro.disconnect();
   }, []);
 
-  const height = (stops.length - 1) * STEP + 170;
+  // Narrow phones: labels wrap to two lines, so stops get more room (the Go! tag must clear the label above it).
+  const step = width < 400 ? STEP_NARROW : STEP;
+  const height = (stops.length - 1) * step + 170;
   const cx = sCurve(worldId, width, height);
-  const y = (i: number) => i * STEP + 70;
+  const y = (i: number) => i * step + 70;
   const x = (i: number) => cx(y(i));
   const along = (y0: number, y1: number) => {
     const out: [number, number][] = [];
