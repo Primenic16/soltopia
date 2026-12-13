@@ -210,8 +210,8 @@ export const VILLAIN_ART_READY: Partial<Record<VillainId, VillainPose[]>> = {
   "yield-baron": ["ready"],
   "exchange-king": ["ready"],
   syndicate: ["ready"],
-  // Owner OK'd the masks 2026-12-13; QC passed ready and think (3eb1abd5). hit is held for a background haze.
-  mastermind: ["ready", "think"],
+  // Owner OK'd the masks 2026-12-13; QC passed ready and think (3eb1abd5), hit (ea0a6449).
+  mastermind: ["ready", "think", "hit"],
 };
 /** Lair backgrounds that passed QC. Empty: lairs use the Arena with a dark tint. */
 export const LAIRS_READY: VillainId[] = [];
