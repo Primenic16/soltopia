@@ -407,7 +407,14 @@ function Match({ mentor, questions, seed, name, look, myMax, worldTitle, onQuit,
             <div className="battle__timer" role="timer" aria-label={`${Math.ceil(left)} seconds left`} style={{ ["--left" as string]: String(left / ARENA.secondsPerQuestion) }}>
               <span>{Math.ceil(left)}</span>
             </div>
-            <h2>{q.prompt}</h2>
+            <div className="battle__qtext">
+              {q.data && (
+                <p className="battle__live">
+                  Live · CoinGecko · {new Date(q.data.fetchedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
+                </p>
+              )}
+              <h2>{q.prompt}</h2>
+            </div>
           </div>
           <div className={`battle__moves battle__moves--${q.choices.length}`}>
             {q.choices.map((c, k) => {

@@ -2109,3 +2109,20 @@ button.battle__btn:focus-visible, .battle__move:focus-visible { outline: 3px sol
 .landmark__go { grid-area: 1 / 1; justify-self: end; align-self: end; margin: 0 16px 16px 0; padding: 10px 18px; border-radius: 999px; background: var(--c-mint, #4ee0a6); color: var(--c-ink, #1d1640); font-weight: 900; }
 .landmark:focus-visible { outline-color: var(--c-sun, #ffcf5c); }
 @media (max-width: 700px) { .landmark__art { aspect-ratio: 16 / 9; } .landmark__go { display: none; } }
+/* Heads never cut (owner 2026-12-13). The arena box covers the stage, so a stage wider than 3:2 crops the scene's top,
+   and with it the heads. On phones the stage now keeps a 4:3 shape (narrower than 3:2: only the empty sides crop),
+   capped by the screen height so short phones still show the answers. */
+@media (max-width: 700px) {
+  .battle .battle__stage { height: auto; aspect-ratio: 4 / 3; width: min(100%, calc(42svh * 4 / 3)); margin-inline: auto; }
+  .battle__log { max-width: 58%; }
+  .battle__log li { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; box-sizing: border-box; }
+  .battle__status { padding: 3px 10px; font-size: 0.7rem; }
+}
+/* The status pill sits in the top-right corner, clear of your head (left) and the mentor's (lower down). */
+.battle .battle__status { left: auto; right: 8px; top: 6px; transform: none; }
+/* Owner 2026-12-13: "the arena is way too pale". Richer colour and a touch more contrast on the scene only; no blur, and the fighters stay untouched. */
+.battle__arena-bg { filter: saturate(1.45) contrast(1.1) brightness(0.96); }
+/* Live CoinGecko questions in mentor fights (owner 2026-12-13): a small tag with the data's time. */
+.battle__qtext { display: grid; gap: 4px; min-width: 0; }
+.battle__live { justify-self: start; margin: 0; padding: 2px 8px; border-radius: 6px; background: rgba(126, 240, 179, 0.16); color: var(--c-mint); font-size: 0.68rem; font-weight: 900; letter-spacing: 0.04em; }
+.battle__live::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 6px; border-radius: 50%; background: var(--c-mint); vertical-align: middle; }
