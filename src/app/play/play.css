@@ -1022,3 +1022,10 @@ button.bars__row:active { transform: translateY(2px); box-shadow: 0 1px 0 #e3d9f
   .datatable__cards dt { font-size: 0.66rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: #8a7aa3; }
   .datatable__cards dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 }
+
+/* Sound settings (components/ui SoundSettings): on/off switches and volume sliders. */
+.sound-settings { display: grid; gap: 10px; }
+.sound-settings__row { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-weight: 800; }
+.sound-settings__row input[type="range"] { width: min(55%, 220px); accent-color: var(--c-purple, #9945ff); }
+.sound-settings__row input[type="checkbox"] { width: 44px; height: 26px; accent-color: var(--c-purple, #9945ff); }
+.sound-settings__row:has(input:disabled) { opacity: 0.5; }

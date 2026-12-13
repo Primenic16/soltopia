@@ -29,6 +29,8 @@ import { MENTOR_SENDOFF, LAIR_VILLAINS, villain, villainOfWorld, lairArt, LAIRS_
 import { MountainList, TrueStoryCard, VillainFigure } from "./RugMountain";
 import { VisualView } from "@/components/chart/Visuals";
 import { boosted, strengthOf, strengthPct, type Strength } from "@/content/charCoins";
+import { sfx } from "@/lib/synth";
+import { setTrack } from "@/lib/music";
 import { activate, blockedReason, clockMs, clueFor, instantHeal, moveOf, resolve, wrongToRemove, type Active, type MoveKind } from "@/lib/battleMoves";
 import { CoinBadge, useCoinWeek } from "./CoinStrength";
 
@@ -359,6 +361,11 @@ type Fx = { toThem: number; toYou: number } | null;
  *  harder), theirs is a hit on you. No question cap: questions keep coming (repeating if the set runs out) until
  *  one side is at 0 HP. */
 function Match({ mentor, islander, villain: vil, questions, seed, name, look, myMax: myBase, myStrength, foeStrength, worldTitle, onQuit, onDone }: { mentor?: ArenaMentor; islander?: PlayerChar; villain?: Villain; questions: ChoiceStep[]; seed: string; name: string; look: PlayerLook; myMax: number; myStrength: Strength; foeStrength: Strength; worldTitle: string; onQuit: () => void; onDone: (turns: Turn[], maxes: { myMax: number; foeMax: number }) => void }) {
+  // Fight music while the fight runs: the boss track against villains, back to the island after.
+  useEffect(() => {
+    setTrack(vil ? "boss" : "battle");
+    return () => setTrack("island");
+  }, [vil]);
   // Coin strength is read once, when the fight starts, and holds for the whole fight.
   const [st] = useState(() => ({ me: myStrength, foe: foeStrength }));
   const myMax = boosted(myBase, st.me);
@@ -449,6 +456,7 @@ function Match({ mentor, islander, villain: vil, questions, seed, name, look, my
     }
     const line = h ? `${nm} healed ${Math.round((h / self.max) * 100)}%!` : `${move.short}!`;
     setShow({ who, i, title: `${nm} used ${power.name}!`, line, kind: move.kind, n: Date.now() });
+    sfx(move.kind);
     setLog((l) => [...l, `${nm} used ${power.name}!`, line].slice(-4));
     // The live CoinGecko card rides along when it loads and can't give the answer away.
     if (power.missionOnly) return;
@@ -523,6 +531,13 @@ function Match({ mentor, islander, villain: vil, questions, seed, name, look, my
     ];
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setLog((l) => [...l, ...lines].slice(-4));
+    // Sounds in step with the animation: your hit lands first, theirs ~0.8 s later (kit.css is-hit-late).
+    const blockedOn = (who: "me" | "foe") => res.notes.some((n) => n.who === who && n.text === "Hit blocked!");
+    if (res.toThem) sfx(res.toThem >= BIG_HIT ? "bigHit" : "hit");
+    else if (blockedOn("foe")) sfx("blocked");
+    const late = setTimeout(() => (res.toYou ? sfx(res.toYou >= BIG_HIT ? "bigHit" : "hurt") : blockedOn("me") && sfx("blocked")), 800);
+    const endsHere = hpLeft(lost([...turns, turn], "them"), foeMax) === 0 || hpLeft(lost([...turns, turn], "you"), myMax) === 0;
+    const koAt = endsHere ? setTimeout(() => sfx("ko"), 1300) : undefined;
     const id = setTimeout(() => {
       const next = [...turns, turn];
       const ko = hpLeft(lost(next, "them"), foeMax) === 0 || hpLeft(lost(next, "you"), myMax) === 0;
@@ -535,8 +550,12 @@ function Match({ mentor, islander, villain: vil, questions, seed, name, look, my
         setPicked(null);
         setI(i + 1);
       }
-    }, 2400);
-    return () => clearTimeout(id);
+    }, endsHere ? 2900 : 2400);
+    return () => {
+      clearTimeout(id);
+      clearTimeout(late);
+      if (koAt) clearTimeout(koAt);
+    };
     // res is derived from picked; listing it would restart the timer on every render.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [picked]);
@@ -544,6 +563,14 @@ function Match({ mentor, islander, villain: vil, questions, seed, name, look, my
   const myHp = hpLeft(myMax - myStart + (fx?.toYou ?? 0) - (res?.healMe ?? 0), myMax);
   const foeHp = hpLeft(foeMax - foeStart + (fx?.toThem ?? 0) - (res?.healFoe ?? 0), foeMax);
   const left = Math.max(0, (myLimit - elapsed) / 1000);
+  const secs = Math.ceil(left);
+  // The clock ticks out loud in its last 3 seconds.
+  useEffect(() => {
+    if (!reveal && secs > 0 && secs <= 3) sfx("tick");
+  }, [secs, reveal]);
+  // Big hits shake the stage; a knockout flashes it.
+  const bigHit = !!fx && Math.max(fx.toThem, fx.toYou) >= BIG_HIT;
+  const koNow = !!res && (hpLeft(lost(turns, "them") + res.toThem - res.healFoe, foeMax) === 0 || hpLeft(lost(turns, "you") + res.toYou - res.healMe, myMax) === 0);
   const botDone = reveal || elapsed >= bi.ms;
   const pct = (hp: number, max: number = ARENA.hp) => `${(hp / max) * 100}%`;
   const moveNow = show?.i === i && !reveal && show.n !== moveOver ? show : null;
@@ -602,7 +629,7 @@ function Match({ mentor, islander, villain: vil, questions, seed, name, look, my
         </div>
       </header>
 
-      <div className="battle__stage">
+      <div className={`battle__stage${bigHit ? " is-shake" : ""}${koNow ? " is-ko" : ""}`}>
         {/* The arena (owner 2026-12-13: battles happen in the arena, not in the worlds). Its 3:2 box covers the stage
             like the image does, so the fighters stand on the rings painted in the floor at any screen size. */}
         <div className={`battle__arena${vil ? ` battle__arena--villain battle__arena--${vil.kind}` : ""}`}>
@@ -695,7 +722,7 @@ function Match({ mentor, islander, villain: vil, questions, seed, name, look, my
         </div>
         <div className="battle__main">
           <div className="battle__q">
-            <div className="battle__timer" role="timer" aria-label={`${Math.ceil(left)} seconds left`} style={{ ["--left" as string]: String(left / ARENA.secondsPerQuestion) }}>
+            <div className={`battle__timer${!reveal && secs <= 3 ? " is-low" : ""}`} role="timer" aria-label={`${Math.ceil(left)} seconds left`} style={{ ["--left" as string]: String(left / ARENA.secondsPerQuestion) }}>
               <span>{Math.ceil(left)}</span>
             </div>
             <div className="battle__qtext">
@@ -728,6 +755,20 @@ function Match({ mentor, islander, villain: vil, questions, seed, name, look, my
   );
 }
 
+/** Damage at or above this shakes the stage and plays the heavy hit. */
+const BIG_HIT = 450;
+
+/** Confetti for a win, drawn in CSS: 28 pieces in the game's colours, falling once. */
+function Confetti() {
+  return (
+    <div className="confetti" aria-hidden>
+      {Array.from({ length: 28 }, (_, k) => (
+        <i key={k} style={{ ["--x" as string]: `${(k * 37) % 100}%`, ["--d" as string]: `${(k % 7) * 0.12}s`, ["--r" as string]: `${(k * 53) % 360}deg`, ["--c" as string]: ["#ffd23f", "#9945ff", "#14f195", "#ff6b8b", "#5ab8ff"][k % 5] }} />
+      ))}
+    </div>
+  );
+}
+
 /** A move's effect on the fighter (CSS only, crisp): a glow on the floor ring, sparkles rising up the sides from the
  *  feet, never over the face. The fighter's own outline glows in the move's colour (kit.css). */
 function MoveFx({ kind }: { kind: MoveKind }) {
@@ -755,8 +796,13 @@ function Result({ view, onAgain, onBack, onVillain }: { view: Extract<View, { ki
   // First win over a mentor: they send you up the mountain, to their world's villain (docs/STORY.md).
   const next = who && won && view.award.firstWin ? villainOfWorld(view.world) : undefined;
   const home = vil?.world ? MENTORS[vil.world] : undefined;
+  // A fanfare for a win, a short sad sting for a loss.
+  useEffect(() => {
+    if (view.outcome !== "draw") sfx(view.outcome === "win" ? "win" : "lose");
+  }, [view.outcome]);
   return (
     <div className="arena-result">
+      {won && <Confetti />}
       <Tape as="h2" tone={won ? "gold" : view.outcome === "draw" ? "mint" : "pink"}>
         {won ? (vil ? `${vil.name}: caught!` : "You win!") : view.outcome === "draw" ? "Draw!" : `${vil?.name ?? islander?.name ?? who?.name ?? "Your mentor"} wins!`}
       </Tape>

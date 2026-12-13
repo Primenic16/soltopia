@@ -87,3 +87,25 @@ export function StrengthLine({ s }: { s: Strength }) {
     </p>
   );
 }
+
+/** "105% ▲" in the coin's colour, "100%" for a stablecoin, "100%" greyed when the data is unavailable. */
+export function StrengthValue({ s }: { s: Strength }) {
+  if (!s.coin) return null;
+  const up = (s.d7 ?? 0) >= 0;
+  const cls = s.state === "live" ? (up ? "is-up" : "is-down") : s.state === "stable" ? "is-flat" : "is-off";
+  return (
+    <span className={`strength-val ${cls}`} title={s.state === "unavailable" ? "Market data unavailable" : undefined}>
+      {strengthPct(s)}
+      {s.state === "live" && <i aria-hidden>{up ? " ▲" : " ▼"}</i>}
+    </span>
+  );
+}
+
+/** One short line under the stats: where the strength comes from. */
+export function strengthNote(s: Strength): string {
+  if (!s.coin) return "";
+  if (s.state === "stable") return "USDC is a stablecoin: always 100%. Safe, but never grows.";
+  if (s.state === "unavailable") return `${s.coin.symbol} · market data unavailable, so 100% for now.`;
+  const time = s.fetchedAt ? new Date(s.fetchedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "";
+  return `${s.coin.symbol} ${(s.d7 ?? 0) >= 0 ? "+" : ""}${(s.d7 ?? 0).toFixed(0)}% this week · CoinGecko · ${time}`;
+}

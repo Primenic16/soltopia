@@ -15,7 +15,11 @@ export const SFX = {
 export type SfxName = keyof typeof SFX;
 
 const KEY = "soltopia.sound";
+const VOL_KEY = "soltopia.volume";
 let ctx: AudioContext | null = null;
+/** Sound effects go through this bus, music through its own (lib/music.ts), so each has its own volume. */
+let sfxBus: GainNode | null = null;
+const unlockListeners = new Set<() => void>();
 const buffers = new Map<SfxName, AudioBuffer>();
 const listeners = new Set<() => void>();
 
@@ -29,6 +33,31 @@ export function setMuted(m: boolean) {
   listeners.forEach((l) => l());
 }
 
+/** Sound-effect volume, 0 to 1 (default 0.8). Kept on this device. */
+export function sfxVolume(): number {
+  if (typeof localStorage === "undefined") return 0.8;
+  const v = Number(localStorage.getItem(VOL_KEY));
+  return localStorage.getItem(VOL_KEY) !== null && Number.isFinite(v) ? Math.max(0, Math.min(1, v)) : 0.8;
+}
+export function setSfxVolume(v: number) {
+  localStorage.setItem(VOL_KEY, String(Math.max(0, Math.min(1, v))));
+  if (sfxBus && ctx) sfxBus.gain.setTargetAtTime(sfxVolume(), ctx.currentTime, 0.02);
+  listeners.forEach((l) => l());
+}
+
+/** The shared audio context once the player has tapped (null before: browsers block sound until then). */
+export const audio = () => ctx;
+/** Where sound effects connect. */
+export const sfxOut = () => sfxBus;
+/** Runs when audio unlocks (or at once if it already has). */
+export function onUnlock(l: () => void) {
+  if (ctx) l();
+  else unlockListeners.add(l);
+  return () => void unlockListeners.delete(l);
+}
+/** Notifies the sound settings (used by the music settings too). */
+export const notifySound = () => listeners.forEach((l) => l());
+
 export function onMuteChange(l: () => void) {
   listeners.add(l);
   return () => void listeners.delete(l);
@@ -39,6 +68,11 @@ function unlock() {
   const AC = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
   if (!AC) return;
   ctx = new AC();
+  sfxBus = ctx.createGain();
+  sfxBus.gain.value = sfxVolume();
+  sfxBus.connect(ctx.destination);
+  unlockListeners.forEach((l) => l());
+  unlockListeners.clear();
   for (const name of Object.keys(SFX) as SfxName[]) {
     fetch(SFX[name].file)
       .then((r) => r.arrayBuffer())
@@ -58,7 +92,7 @@ export function kaching() {
   const t = ctx.currentTime + 0.01;
   const out = ctx.createGain();
   out.gain.value = 0.55;
-  out.connect(ctx.destination);
+  out.connect(sfxBus ?? ctx.destination);
 
   // "ka": 40 ms of filtered noise with a sharp attack
   const len = Math.floor(ctx.sampleRate * 0.05);
@@ -104,7 +138,7 @@ export function play(name: SfxName) {
   const g = ctx.createGain();
   g.gain.value = SFX[name].gain;
   src.buffer = buf;
-  src.connect(g).connect(ctx.destination);
+  src.connect(g).connect(sfxBus ?? ctx.destination);
   src.start();
 }
 

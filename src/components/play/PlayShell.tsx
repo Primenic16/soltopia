@@ -14,6 +14,7 @@ import { asset } from "@/content/assets";
 import { ArtSlot, StatPill, TactileButton, Logo } from "@/components/ui";
 import { MyAvatar } from "@/components/Avatar";
 import { installSounds } from "@/lib/sound";
+import { setTrack } from "@/lib/music";
 import { Welcome } from "./Welcome";
 import { PlayLoading } from "./PlayLoading";
 import { Creator } from "./Creator";
@@ -66,6 +67,8 @@ export function PlayShell({ tone, tab, worldId, calm, children }: { tone: "twili
   const [hydrated, setHydrated] = useState(false);
   useEffect(() => {
     installSounds();
+    // Calm island music everywhere; an Arena fight switches to its own track while it runs (ArenaScreen).
+    setTrack("island");
     setHydrated(true);
   }, []);
   if (!hydrated) return <PlayLoading />;
