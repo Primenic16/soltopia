@@ -204,20 +204,25 @@ export async function cachedTrending() {
 
 /** Coins the Arena's live questions ask about: the featured coins and a few other large, well-known ones. */
 export const ARENA_LIVE_COINS = [...FEATURED_COINS, "ripple", "dogecoin", "cardano", "tron"];
+/** Coins whose 24-hour line is fetched for the up/down question: the featured ones. */
+export const ARENA_CHART_COINS = [...FEATURED_COINS];
 
 /**
  * The data behind a mentor fight's live questions, from the shared caches (each part keeps its own fetch time,
  * and buildArenaLive drops any part older than 15 minutes). A part that fails is simply missing.
  */
 export async function arenaLiveData(): Promise<ArenaLiveData> {
-  const [m, g, t] = await Promise.all([
+  const [m, g, t, lines] = await Promise.all([
     cachedMarkets([...ARENA_LIVE_COINS]).catch(() => null),
     cachedGlobal().catch(() => null),
     cachedTrending().catch(() => null),
+    // 24-hour price lines for the up/down question (shown with it), shared 5-minute caches.
+    Promise.all(ARENA_CHART_COINS.map((id) => cachedPrices5m(id).then((c) => [id, c] as const).catch(() => null))),
   ]);
   return {
     markets: m ? { coins: m.rows.map((r) => ({ id: r.id, name: r.name, symbol: r.symbol, mcap: r.market_cap, h24: r.price_change_percentage_24h })), fetchedAt: m.fetchedAt } : null,
-    global: g ? { btcDominance: g.global.btcDominance, fearGreed: g.global.fearGreed ? { value: g.global.fearGreed.value } : null, fetchedAt: g.fetchedAt } : null,
+    global: g ? { btcDominance: g.global.btcDominance, ethDominance: g.global.ethDominance, fearGreed: g.global.fearGreed ? { value: g.global.fearGreed.value } : null, fetchedAt: g.fetchedAt } : null,
     trending: t,
+    charts: Object.fromEntries(lines.filter((x) => x !== null)),
   };
 }

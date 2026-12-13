@@ -1578,6 +1578,8 @@ svg.icon-solid path { stroke: none !important; }
 /* Creator inside onboarding */
 .onboard__creator { width: 100%; max-width: 640px; margin: 8px auto 4px; text-align: left; }
 .onboard__creator .cast__you-pick { display: grid; }
+/* The picker is the wrapper's only child: give it the full width (at 700px+ the wrapper's 200px first column squeezed it). */
+.onboard__creator:has(> .pchar) { grid-template-columns: minmax(0, 1fr); }
 /* Nav: the Me tab shows your face */
 .sx-nav__face.avatar { width: 32px !important; height: 32px !important; border: 2px solid rgba(255,255,255,0.85); }
 .sx-nav__tab.is-active .sx-nav__face.avatar { border-color: #1f1636; }
@@ -2121,7 +2123,12 @@ button.battle__btn:focus-visible, .battle__move:focus-visible { outline: 3px sol
 /* The status pill sits in the top-right corner, clear of your head (left) and the mentor's (lower down). */
 .battle .battle__status { left: auto; right: 8px; top: 6px; transform: none; }
 /* Owner 2026-12-13: "the arena is way too pale". Richer colour and a touch more contrast on the scene only; no blur, and the fighters stay untouched. */
-.battle__arena-bg { filter: saturate(1.45) contrast(1.1) brightness(0.96); }
+/* Owner again (2026-12-13): "still not enough contrast ... pale". Deeper colour and darker darks on the scene only,
+   so the fighters (untouched) still pop: more saturation and contrast, a little less brightness. */
+.battle__arena-bg { filter: saturate(1.75) contrast(1.32) brightness(0.86); }
+/* During a fight the page around it goes dusk-purple, so the battle isn't floating on a pale page. */
+.play:has(> .battle) { background: radial-gradient(120% 70% at 50% 15%, #4a3594, #1d1442 70%); }
+.play:has(> .battle)::before { opacity: 0.18; filter: saturate(1.4); }
 /* Live CoinGecko questions in mentor fights (owner 2026-12-13): a small tag with the data's time. */
 .battle__qtext { display: grid; gap: 4px; min-width: 0; }
 .battle__live { justify-self: start; margin: 0; padding: 2px 8px; border-radius: 6px; background: rgba(126, 240, 179, 0.16); color: var(--c-mint); font-size: 0.68rem; font-weight: 900; letter-spacing: 0.04em; }
@@ -2282,15 +2289,40 @@ button.battle__btn:focus-visible, .battle__move:focus-visible { outline: 3px sol
   .battle.has-power .battle__power { min-height: 150px; align-content: start; }
 }
 
+/* Live questions: the data panel sits between the question and the answers (owner: "ALWAYS SHOW THE DATA"). Compact,
+   so it fits a 375x667 phone with every answer in view; the stage shrinks while it is up. */
+.battle__data.viz { padding: 26px 10px 8px; border-radius: 14px; box-shadow: 0 3px 0 #e3d9f1; color: var(--ink, #1d1640); }
+.battle__data .viz__tag { top: 6px; font-size: 0.62rem; }
+.battle__data .viz__note { margin-top: 4px; font-size: 0.7rem; }
+.battle__data .bars { gap: 2px; }
+.battle__data .bars__row { padding: 2px 2px; grid-template-columns: 52px 1fr auto; }
+.battle__data .bars__value { font-size: 1rem; font-weight: 900; }
+.battle__data.viz--line .viz__svg { max-height: 120px; }
+.battle__data .donut { grid-template-columns: 84px 1fr; gap: 10px; }
+.battle__data .donut__svg { width: 84px; height: 84px; }
+.battle__data .donut__legend { gap: 2px; }
+.battle__data .donut__legend b { font-size: 1rem; font-weight: 900; }
+.battle__data .gauge { grid-template-columns: minmax(0, 140px) auto; }
+.battle__data .gauge__read b { font-size: 2rem; }
+.battle__data .rank { gap: 2px 10px; }
+.battle__data .rank li { font-size: 0.78rem; }
+.battle__data .rank li b { width: 18px; height: 18px; font-size: 0.68rem; }
+@media (max-width: 700px) {
+  .battle.has-live .battle__stage { width: min(100%, calc(22svh * 4 / 3)); }
+  .battle.has-live .battle__main { gap: 6px; }
+  .battle.has-live .battle__move small { display: none; }
+}
+
 /* ---------- Rug Mountain (docs/STORY.md, 2026-12-13) ----------
    Dark night-purple, so the raiders' side reads apart from the sunny island. Villain art is a hooded
    silhouette until the designer's poses pass QC. */
 .villain-sil { display: block; height: 100%; width: auto; }
-.villain-sil__body { fill: #1b1433; }
-.villain-sil__face { fill: #07040f; }
-.villain-sil__glow { fill: #ffe9a8; opacity: 0.35; filter: blur(6px); }
+.vshadow__halo { filter: blur(6px); }
+.vshadow__eye { filter: drop-shadow(0 0 2px currentColor); }
+@media (prefers-reduced-motion: no-preference) { .vshadow__eye { animation: vshadow-blink 4.5s infinite; transform-box: fill-box; transform-origin: center; } }
+@keyframes vshadow-blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
 .villain-fig { display: inline-flex; justify-content: center; align-items: flex-end; }
-.villain-fig .villain-sil { filter: drop-shadow(0 0 6px rgba(186, 140, 255, 0.55)); }
+.villain-fig .villain-sil { filter: drop-shadow(0 0 1.5px rgba(255, 255, 255, 0.6)) drop-shadow(0 0 8px rgba(186, 140, 255, 0.5)); }
 
 .mountain { position: relative; display: grid; gap: 14px; margin-bottom: var(--sp-4); padding: 18px 16px 16px; border-radius: 26px; color: #fff; overflow: hidden;
   background: radial-gradient(120% 80% at 50% 0%, #5b3b9e 0%, #2a1a55 55%, #160d33 100%); box-shadow: var(--shadow-md, 0 10px 30px rgba(40, 20, 90, 0.18)); outline: 3px solid #fff; }
@@ -2370,7 +2402,6 @@ button.battle__btn:focus-visible, .battle__move:focus-visible { outline: 3px sol
 .lair-tile--summit { padding: 8px 12px; }
 .lair-tile--summit .lair-tile__fig { height: 44px; }
 /* Silhouettes read on the dark lair: a lighter cloak and a coral rim light. */
-.battle__villain .villain-sil__body, .battle__face--villain .villain-sil__body { fill: #2e2152; }
 .battle__villain .villain-sil { filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.5)) drop-shadow(0 0 14px rgba(255, 107, 139, 0.65)); }
 .battle__face--villain { background: radial-gradient(circle at 50% 35%, #7a54d0, #2a1a55); }
 .battle__face--villain .villain-sil { filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.55)); }

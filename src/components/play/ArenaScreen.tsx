@@ -1,6 +1,6 @@
 "use client";
 // Arena (owner 2026-12-13): timed quiz battles. Step 1: mentor fights (bots), one per world, open once
-// the world is unlocked. 7 questions, 10 s each; a right answer scores more the faster it comes.
+// the world is unlocked. Questions keep coming until one side is at 0 HP, 10 s each; a right answer scores more the faster it comes.
 // Player-vs-player needs X sign-in and Supabase (step 2 and 3, see notes ARENA_PLAN.md).
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { CampaignIndex } from "@/lib/campaign/types";
@@ -28,6 +28,7 @@ import { ShareOnX } from "./ShareOnX";
 import { MENTOR_SENDOFF, SATOSHI_BADGE, SATOSHI_LINE, LAIR_VILLAINS, villain, villainOfWorld, lairArt, LAIRS_READY, type Villain, type VillainId } from "@/content/villains";
 import { MountainList, TrueStoryCard, VillainFigure } from "./RugMountain";
 import { api } from "@/lib/api";
+import { VisualView } from "@/components/chart/Visuals";
 
 type Turn = { you: { choice: string | null; ms: number; pts: number }; them: { correct: boolean; ms: number; pts: number } };
 type View =
@@ -122,7 +123,7 @@ export function ArenaScreen({ campaign }: { campaign: CampaignIndex }) {
                     Quiz <Highlight>battles</Highlight>
                   </h1>
                   <p className="arena__lede">
-                    {ARENA.questions} questions, {ARENA.secondsPerQuestion} seconds each. A right answer hits harder the faster you give it. Knock out your rival, or have the most HP left at the end.
+                    Questions keep coming until someone&apos;s HP hits 0. {ARENA.secondsPerQuestion} seconds each, and a right answer hits harder the faster you give it.
                   </p>
                   <div className="arena__modes">
                     <button type="button" className="arena__mode arena__mode--mentor" onClick={() => setView({ kind: "mentors" })}>
@@ -340,7 +341,8 @@ type Fx = { toThem: number; toYou: number } | null;
 
 /** One mentor battle (owner 2026-12-13: "Pokémon-style", layout ref docs/refs/arena_battle_layout_ref.jpg,
  *  copied for layout only). HP bars face each other; your right answer is a hit on the mentor (faster =
- *  harder), theirs is a hit on you. First to 0 HP loses; otherwise most HP after the last question wins. */
+ *  harder), theirs is a hit on you. No question cap: questions keep coming (repeating if the set runs out) until
+ *  one side is at 0 HP. */
 function Match({ mentor, islander, villain: vil, questions, seed, name, look, myMax, worldTitle, onQuit, onDone }: { mentor?: ArenaMentor; islander?: PlayerChar; villain?: Villain; questions: ChoiceStep[]; seed: string; name: string; look: PlayerLook; myMax: number; worldTitle: string; onQuit: () => void; onDone: (turns: Turn[]) => void }) {
   const who = mentor ? MENTORS[mentor.world] : undefined;
   const foe = vil?.name ?? islander?.name ?? who?.name ?? "Mentor";
@@ -350,11 +352,11 @@ function Match({ mentor, islander, villain: vil, questions, seed, name, look, my
   const foePower = islander ? powerOf(islander.id) : undefined;
   const foeFires = !!foePower && !foePower.missionOnly;
   const bot = useMemo(() => {
-    if (islander) return islanderAnswers(ISLANDER_BOT[islander.tier], `${islander.id}|${seed}`, questions.length, foeFires);
+    if (islander) return islanderAnswers(ISLANDER_BOT[islander.tier], `${islander.id}|${seed}`, ARENA.maxTurns, foeFires);
     const rand = seeded(`${vil?.id ?? mentor?.world}|${seed}|bot`);
     const profile = vil ? villainBot(vil) : mentor!.bot;
-    return questions.map(() => ({ ...botAnswer(profile, rand), power: false }));
-  }, [mentor, islander, vil, foeFires, questions, seed]);
+    return Array.from({ length: ARENA.maxTurns }, () => ({ ...botAnswer(profile, rand), power: false }));
+  }, [mentor, islander, vil, foeFires, seed]);
   // Your own power: one use a match, as a hint. Starters have none.
   const me = charOf(look);
   const myPower = CAST_READY ? powerOf(me.id) : undefined;
@@ -372,7 +374,7 @@ function Match({ mentor, islander, villain: vil, questions, seed, name, look, my
   useEffect(() => {
     done.current = onDone;
   }, [onDone]);
-  const q = questions[i];
+  const q = questions[i % questions.length];
   const reveal = picked !== null;
   // On the power question the bot answers right only if its power actually fired (the card loaded and was safe).
   const fired = botCard?.i === i;
@@ -383,8 +385,9 @@ function Match({ mentor, islander, villain: vil, questions, seed, name, look, my
   useEffect(() => {
     if (!foePower || !bot[i]?.power) return;
     let live = true;
-    fetchPower(foePower.kind, powerCoinFor(questions[i])).then((card) => {
-      const safe = card && hintCard(card, questions[i]);
+    const qi = questions[i % questions.length];
+    fetchPower(foePower.kind, powerCoinFor(qi)).then((card) => {
+      const safe = card && hintCard(card, qi);
       if (live && safe) setBotCard({ i, card: safe });
     });
     return () => {
@@ -440,7 +443,7 @@ function Match({ mentor, islander, villain: vil, questions, seed, name, look, my
     const id = setTimeout(() => {
       const next = [...turns, turn];
       const ko = hpLeft(total(next, "you"), foeMax) === 0 || hpLeft(total(next, "them"), myMax) === 0;
-      if (ko || i + 1 >= questions.length) done.current(next);
+      if (ko || i + 1 >= ARENA.maxTurns) done.current(next);
       else {
         setTurns(next);
         setPicked(null);
@@ -464,7 +467,7 @@ function Match({ mentor, islander, villain: vil, questions, seed, name, look, my
   const pose = battlePose({ reveal, botDone, toThem: fx?.toThem ?? 0, toYou: fx?.toYou ?? 0, foeHp, myHp });
 
   return (
-    <section className={`battle${powerOpen ? " has-power" : ""}`} aria-label={`Arena battle against ${foe}`}>
+    <section className={`battle${powerOpen ? " has-power" : ""}${q.visual ? " has-live" : ""}`} aria-label={`Arena battle against ${foe}`}>
       <header className="battle__top">
         <div className="battle__fighter">
           <MyAvatar size={56} className="battle__face" />
@@ -483,9 +486,6 @@ function Match({ mentor, islander, villain: vil, questions, seed, name, look, my
         <div className="battle__vs">
           <small>Versus · {worldTitle}</small>
           <b>VS</b>
-          <small>
-            Q {i + 1} / {questions.length}
-          </small>
         </div>
         <div className="battle__fighter battle__fighter--foe">
           <div className="battle__meta">
@@ -587,7 +587,7 @@ function Match({ mentor, islander, villain: vil, questions, seed, name, look, my
               <span>{Math.ceil(left)}</span>
             </div>
             <div className="battle__qtext">
-              {q.data && (
+              {q.data && !q.visual && (
                 <p className="battle__live">
                   Live · CoinGecko · {new Date(q.data.fetchedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
                 </p>
@@ -595,6 +595,8 @@ function Match({ mentor, islander, villain: vil, questions, seed, name, look, my
               <h2>{q.prompt}</h2>
             </div>
           </div>
+          {/* Owner rule: every live question shows its data (a chart, a dial or a list) above the answers. */}
+          {q.visual && <VisualView visual={q.visual} className="battle__data" tag={`Live · CoinGecko · ${q.data ? new Date(q.data.fetchedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : ""}`} />}
           <div className={`battle__moves battle__moves--${q.choices.length}`}>
             {q.choices.map((c, k) => {
               const state = !reveal ? "" : c.id === q.answer ? "is-right" : c.id === picked.choice ? "is-wrong" : "is-dim";
@@ -620,7 +622,8 @@ function Result({ view, onAgain, onBack, onVillain }: { view: Extract<View, { ki
   // HP left on each side at the end.
   const you = hpLeft(total(view.turns, "them"), view.myMax);
   const them = hpLeft(total(view.turns, "you"), view.foeMax);
-  const right = view.turns.filter((t, k) => t.you.choice === view.questions[k].answer).length;
+  const qAt = (k: number) => view.questions[k % view.questions.length];
+  const right = view.turns.filter((t, k) => t.you.choice === qAt(k).answer).length;
   const p = useProgression();
   const equipped = readArena(readTopia(p.topia)).gear;
   const won = view.outcome === "win";
@@ -640,7 +643,7 @@ function Result({ view, onAgain, onBack, onVillain }: { view: Extract<View, { ki
         <b>{you}</b> HP – <b>{them}</b> HP
       </p>
       <p className="arena__note">
-        You got {right} of {view.questions.length} right.
+        You got {right} of {view.turns.length} right.
       </p>
       {view.award.topia > 0 && (
         <p className="arena-result__pay">
@@ -682,10 +685,10 @@ function Result({ view, onAgain, onBack, onVillain }: { view: Extract<View, { ki
       {view.award.capped && <p className="arena__note">Today&apos;s {ARENA.rematchPaidPerDay} paid Arena wins are used up. Come back tomorrow.</p>}
       <ol className="arena-result__list">
         {view.turns.map((t, k) => {
-          const q = view.questions[k];
+          const q = qAt(k);
           const ok = t.you.choice === q.answer;
           return (
-            <li key={q.id} className={ok ? "is-right" : "is-wrong"}>
+            <li key={k} className={ok ? "is-right" : "is-wrong"}>
               <span>{q.prompt}</span>
               <small>
                 {ok ? `+${t.you.pts}` : t.you.choice ? "Wrong" : "Out of time"} · answer: {q.choices.find((c) => c.id === q.answer)?.label}

@@ -126,3 +126,16 @@ test("mentor poses: none shows until QC'd, and each QC'd pose has its file at fu
   assert.equal(poseArt("kim", "cheer"), "/art/flat/mentors/kim/battle/cheer.webp");
   assert.equal(poseArt("nobody", "hit"), null);
 });
+
+test("arena: no question cap, yet every fight ends (owner: keep asking till HP drains)", async () => {
+  const { ARENA, exchange, VILLAIN_HP } = await import("../src/lib/arena.ts");
+  // Every exchange hurts someone: a right answer deals at least minPoints, a miss takes at least missHit.
+  for (const youRight of [true, false]) for (const themRight of [true, false]) {
+    const { toThem, toYou } = exchange(youRight, 9_999, themRight, 9_999);
+    assert.ok(toThem + toYou >= Math.min(ARENA.minPoints, ARENA.missHit), `${youRight}/${themRight}`);
+  }
+  // So the safety cap is far past any real fight: the biggest HP pools both drain well before it.
+  const biggest = Math.max(ARENA.hp, ...Object.values(VILLAIN_HP)) + 2000;
+  assert.ok(ARENA.maxTurns * Math.min(ARENA.minPoints, ARENA.missHit) >= 2 * biggest);
+  assert.ok(ARENA.batch > ARENA.minQuestions);
+});

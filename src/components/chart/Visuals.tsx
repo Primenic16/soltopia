@@ -6,13 +6,15 @@ import { fmtPrice } from "@/lib/market/candles";
 
 const DONUT_COLORS = ["#9945ff", "#14f195", "#ffb547", "#ff6b8b", "#4cc9f0", "#b8a6d9"];
 
-export function VisualView({ visual }: { visual: Visual }) {
+export function VisualView({ visual, tag = "Real data", className }: { visual: Visual; tag?: string; className?: string }) {
   return (
-    <figure className="viz">
-      <span className="viz__tag">Real data</span>
+    <figure className={`viz viz--${visual.type}${className ? ` ${className}` : ""}`}>
+      <span className="viz__tag">{tag}</span>
       {visual.type === "bars" && <Bars bars={visual.bars} />}
       {visual.type === "line" && <Line points={visual.points} unit={visual.unit} />}
       {visual.type === "donut" && <Donut slices={visual.slices} />}
+      {visual.type === "gauge" && <Gauge value={visual.value} label={visual.label} />}
+      {visual.type === "rank" && <Rank items={visual.items} />}
       {visual.note && <figcaption className="viz__note">{visual.note}</figcaption>}
     </figure>
   );
@@ -124,5 +126,51 @@ function Donut({ slices }: { slices: { label: string; value: number; display: st
         ))}
       </ul>
     </div>
+  );
+}
+
+/** A half-circle dial from 0 to 100 (red fear, yellow neutral, green greed) with the number big in the middle. */
+function Gauge({ value, label }: { value: number; label: string }) {
+  const v = Math.max(0, Math.min(100, value));
+  const R = 60, cx = 80, cy = 74;
+  const pt = (t: number, r = R) => [cx - r * Math.cos(Math.PI * t), cy - r * Math.sin(Math.PI * t)] as const;
+  const arc = (a: number, b: number) => {
+    const [x1, y1] = pt(a), [x2, y2] = pt(b);
+    return `M${x1.toFixed(1)},${y1.toFixed(1)} A${R},${R} 0 0 1 ${x2.toFixed(1)},${y2.toFixed(1)}`;
+  };
+  const [nx, ny] = pt(v / 100, R - 6);
+  const mood = v < 25 ? "Extreme fear" : v < 45 ? "Fear" : v <= 55 ? "Neutral" : v <= 75 ? "Greed" : "Extreme greed";
+  return (
+    <div className="gauge">
+      <svg viewBox="0 0 160 84" className="gauge__svg" role="img" aria-label={`${label}: ${Math.round(v)} out of 100, ${mood}`}>
+        <path d={arc(0, 0.25)} className="gauge__seg" stroke="#ff8aa4" />
+        <path d={arc(0.25, 0.45)} className="gauge__seg" stroke="#ffc38a" />
+        <path d={arc(0.45, 0.55)} className="gauge__seg" stroke="#ffe08a" />
+        <path d={arc(0.55, 0.75)} className="gauge__seg" stroke="#a8e6a1" />
+        <path d={arc(0.75, 1)} className="gauge__seg" stroke="#6fd6a8" />
+        <line x1={cx} y1={cy} x2={nx} y2={ny} className="gauge__needle" />
+        <circle cx={cx} cy={cy} r="5" className="gauge__hub" />
+        <text x="14" y="83" className="chart__axis">Fear</text>
+        <text x="146" y="83" textAnchor="end" className="chart__axis">Greed</text>
+      </svg>
+      <p className="gauge__read">
+        <b>{Math.round(v)}</b>
+        <span>{mood}</span>
+      </p>
+    </div>
+  );
+}
+
+/** A numbered list, most first. */
+function Rank({ items }: { items: string[] }) {
+  return (
+    <ol className="rank">
+      {items.map((x, i) => (
+        <li key={i} className={i === 0 ? "is-top" : ""}>
+          <b>{i + 1}</b>
+          <span>{x}</span>
+        </li>
+      ))}
+    </ol>
   );
 }

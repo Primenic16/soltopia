@@ -20,8 +20,15 @@ function data(minsAgo = 3): ArenaLiveData {
         { id: "dogecoin", name: "Dogecoin", symbol: "doge", mcap: 30e9, h24: 4.0 },
       ],
     },
-    global: { fetchedAt: at(minsAgo), btcDominance: 56.3, fearGreed: { value: 28 } },
+    global: { fetchedAt: at(minsAgo), btcDominance: 56.3, ethDominance: 11.2, fearGreed: { value: 28 } },
     trending: { fetchedAt: at(minsAgo), coins: ["alpha", "beta", "gamma", "delta", "epsilon", "zeta", "eta"].map((n) => ({ id: n, name: n[0].toUpperCase() + n.slice(1), symbol: n.slice(0, 3) })) },
+    // 24-hour lines that end at the same % move as h24 above.
+    charts: Object.fromEntries(
+      [["bitcoin", 1.8], ["ethereum", -2.4], ["solana", -3.1], ["binancecoin", 0.2], ["dogecoin", 4.0]].map(([id, pct]) => [
+        id as string,
+        { fetchedAt: at(minsAgo), prices: Array.from({ length: 288 }, (_, i) => [i * 300_000, 100 * (1 + ((pct as number) / 100) * (i / 287)) + Math.sin(i / 9) * 0.2] as [number, number]) },
+      ]),
+    ),
   };
 }
 
@@ -54,7 +61,7 @@ test("arena live: each correct answer matches the data", () => {
           assert.equal(right(q).replace(/ \(.*\)$/, ""), names[caps.indexOf(Math.max(...caps))]);
         }
         if (q.id === "live:move") {
-          const sym = q.prompt.match(/Did (\w+) go/)![1].toLowerCase();
+          const sym = q.prompt.match(/did (\w+) go/i)![1].toLowerCase();
           const c = data().markets!.coins.find((x) => x.symbol === sym)!;
           assert.ok(Math.abs(c.h24!) >= 0.5, "too-close moves are skipped");
           assert.equal(right(q), c.h24! > 0 ? "Up" : "Down");
@@ -93,7 +100,45 @@ test("arena live: Ravi (World 6, Solana) asks about SOL's 24h move", () => {
   for (const seed of "abcdef") {
     const q = buildArenaLive(data(), 6, seed, now).find((x) => x.id === "live:move");
     assert.ok(q, "world 6 leads with the move question");
-    assert.match(q.prompt, /Did SOL go/);
+    assert.match(q.prompt, /did SOL go/);
     assert.equal(right(q), "Down");
   }
+});
+
+test("arena live: every live question type shows its data (owner: ALWAYS SHOW THE DATA)", () => {
+  const want: Record<string, string> = { "live:mcap": "bars", "live:move": "line", "live:trending": "rank", "live:feargreed": "gauge", "live:dominance": "donut" };
+  const seen = new Set<string>();
+  for (let w = 1; w <= 6; w++)
+    for (const seed of "abcdefghij")
+      for (const q of buildArenaLive(data(), w, seed, now)) {
+        seen.add(q.id);
+        assert.equal(q.visual?.type, want[q.id], `${q.id} has its ${want[q.id]} panel`);
+      }
+  assert.deepEqual([...seen].sort(), Object.keys(want).sort(), "every type was built and checked");
+});
+
+test("arena live: the data panel holds the real numbers", () => {
+  for (const seed of "abcdefghij")
+    for (const q of buildArenaLive(data(), 1, seed, now)) {
+      const v = q.visual!;
+      if (v.type === "bars") for (const b of v.bars) assert.equal(b.value, data().markets!.coins.find((c) => c.symbol.toUpperCase() === b.label)!.mcap);
+      if (v.type === "donut") assert.equal(v.slices[0].value, 56.3);
+      if (v.type === "line") {
+        assert.match(v.points[0].label, /^24h ago \$/);
+        assert.match(v.points[v.points.length - 1].label, /^Now \$/);
+      }
+    }
+  const fg = buildArenaLive({ ...data(), markets: null, trending: null, charts: {} }, 5, "a", now).find((q) => q.id === "live:feargreed");
+  assert.ok(fg?.visual?.type === "gauge" && fg.visual.value === 28);
+});
+
+test("arena live: no 24-hour chart, no up/down question", () => {
+  for (let w = 1; w <= 6; w++)
+    for (const seed of "abcdef") {
+      assert.ok(!buildArenaLive({ ...data(), charts: {} }, w, seed, now).some((q) => q.id === "live:move"));
+      // A stale chart counts as missing.
+      const old = data();
+      for (const c of Object.values(old.charts!)) c.fetchedAt = at(LIVE_MAX_AGE_MS / 60_000 + 1);
+      assert.ok(!buildArenaLive(old, w, seed, now).some((q) => q.id === "live:move"));
+    }
 });

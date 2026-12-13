@@ -69,7 +69,11 @@ export type ChoiceStep = {
 export type Visual =
   | { type: "bars"; bars: { label: string; value: number; display: string }[]; note?: string }
   | { type: "line"; points: { label: string; value: number }[]; unit: "$" | "%"; note?: string }
-  | { type: "donut"; slices: { label: string; value: number; display: string }[]; note?: string };
+  | { type: "donut"; slices: { label: string; value: number; display: string }[]; note?: string }
+  /** A 0-100 dial, e.g. CoinGecko's Fear & Greed index. */
+  | { type: "gauge"; value: number; label: string; note?: string }
+  /** A numbered list, most first, e.g. CoinGecko's trending searches. */
+  | { type: "rank"; items: string[]; note?: string };
 
 /** Fields every question has. */
 type QuestionBase = {

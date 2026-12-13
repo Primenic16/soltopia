@@ -399,12 +399,12 @@ function QuestionView({ step, state, onAnswer, reactor }: { step: QuestionStep; 
           correct={step.kind === "chart-pick" && answered ? step.answer : undefined}
         />
       ) : null}
-      {step.kind !== "chart-pick" && step.visual && <VisualView visual={step.visual} />}
+      {step.kind !== "chart-pick" && step.visual && <VisualView visual={step.visual} tag={liveTag(step.data)} />}
       {step.kind !== "chart-pick" && step.table && <DataTableView table={step.table} />}
       {step.kind === "chart-pick" && !answered && <p className="question__hint">Tap a candle on the chart.</p>}
       {step.kind === "bar-pick" && (
         <figure className="viz">
-          <span className="viz__tag">Real data</span>
+          <span className="viz__tag">{liveTag(step.data)}</span>
           <Bars bars={step.bars} onPick={answered ? undefined : onAnswer} picked={answered ? Number(answered.given) : undefined} correct={answered ? step.answer : undefined} />
           {!answered && <figcaption className="viz__note">Tap a bar.</figcaption>}
         </figure>
@@ -434,6 +434,13 @@ function QuestionView({ step, state, onAnswer, reactor }: { step: QuestionStep; 
       )}
     </article>
   );
+}
+
+/** "Live · CoinGecko · 14:05" on a live question's data panel; "Real data" otherwise. */
+function liveTag(d: { provider: string; fetchedAt: string } | undefined): string {
+  if (!d?.fetchedAt) return "Real data";
+  const t = new Date(d.fetchedAt);
+  return Number.isFinite(t.getTime()) ? `Live · ${d.provider} · ${t.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}` : "Real data";
 }
 
 function DataTableView({ table }: { table: DataTable }) {
