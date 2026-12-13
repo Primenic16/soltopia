@@ -18,7 +18,12 @@ const devPages = process.env.NODE_ENV === "development";
 // Set NEXT_DEPLOYMENT_ID to pin it (e.g. the git sha); otherwise every build gets a fresh one.
 // The config is loaded again in build workers, so the id is computed once and handed down through the
 // environment (workers inherit it); otherwise each worker would make its own.
-const BUILD_ID = (process.env.NEXT_DEPLOYMENT_ID ||= `b${Date.now().toString(36)}`);
+// The store build must not get a deployment id: Next puts it on every asset (?dpl=) and its router
+// hard-reloads when the static WebView server doesn't echo it back, which looped the app on /play/.
+const BUILD_ID = mobile
+  ? `b${Date.now().toString(36)}`
+  : (process.env.NEXT_DEPLOYMENT_ID ||= `b${Date.now().toString(36)}`);
+if (mobile) delete process.env.NEXT_DEPLOYMENT_ID;
 
 const nextConfig: NextConfig = {
   // The store app ships its files inside the APK, so it has no deploys to tell apart: no ?dpl= on its assets.
