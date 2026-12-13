@@ -1,4 +1,5 @@
 "use client";
+import { api } from "@/lib/api";
 // Sharing Soltopia on X (owner 2026-12-13: "you can also earn $topia by sharing the game on x").
 // The button opens X's web intent with a prefilled post and the game link with the player's referral code.
 // The daily reward is honour-based (X doesn't let us confirm a post cheaply) and capped at once a day.
@@ -28,7 +29,7 @@ function stored(key: string, make: () => string): string {
   }
 }
 const post = (body: object) =>
-  fetch("/api/referral", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) })
+  fetch(api("/api/referral"), { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) })
     .then((r) => (r.ok ? r.json() : null))
     .catch(() => null);
 

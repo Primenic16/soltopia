@@ -5,6 +5,7 @@ import { useState } from "react";
 import { progression, localDay, useProgression } from "@/lib/progressionStore";
 import { readTopia, EARN } from "@/lib/topia";
 import { registerRef, shareUrl } from "@/lib/share";
+import { api } from "@/lib/api";
 
 export function ShareOnX({ className }: { className?: string }) {
   const p = useProgression();
@@ -16,7 +17,7 @@ export function ShareOnX({ className }: { className?: string }) {
         type="button"
         className="share-x__btn"
         onClick={() => {
-          window.open(shareUrl(window.location.origin), "_blank", "noopener,noreferrer");
+          window.open(shareUrl(api("") || window.location.origin), "_blank", "noopener,noreferrer");
           registerRef();
           setPaid(progression.shared());
         }}

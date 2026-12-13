@@ -27,6 +27,7 @@ import { Hud, PlayShell } from "./PlayShell";
 import { ShareOnX } from "./ShareOnX";
 import { MENTOR_SENDOFF, SATOSHI_BADGE, SATOSHI_LINE, LAIR_VILLAINS, villain, villainOfWorld, lairArt, LAIRS_READY, type Villain, type VillainId } from "@/content/villains";
 import { MountainList, TrueStoryCard, VillainFigure } from "./RugMountain";
+import { api } from "@/lib/api";
 
 type Turn = { you: { choice: string | null; ms: number; pts: number }; them: { correct: boolean; ms: number; pts: number } };
 type View =
@@ -69,7 +70,7 @@ export function ArenaScreen({ campaign }: { campaign: CampaignIndex }) {
     const seed = `${Date.now().toString(36)}`;
     setView({ kind: "loading", world, foe, villain: vil });
     try {
-      const res = await fetch(`/api/arena?${vil ? `villain=${vil}` : `world=${world}`}&seed=${seed}`);
+      const res = await fetch(api(`/api/arena?${vil ? `villain=${vil}` : `world=${world}`}&seed=${seed}`));
       const body = await res.json();
       if (!res.ok) throw new Error(body?.error ?? "The fight didn't load.");
       setView({ kind: "match", world, foe, villain: vil, seed, questions: body.questions });
