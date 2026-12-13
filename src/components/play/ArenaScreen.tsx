@@ -31,6 +31,7 @@ import { VisualView } from "@/components/chart/Visuals";
 import { boosted, strengthOf, strengthPct, type Strength } from "@/content/charCoins";
 import { sfx } from "@/lib/synth";
 import { RIVALS, rivalFor } from "@/content/rivalFlirt";
+import { GoldMask } from "./GoldMask";
 import { setTrack } from "@/lib/music";
 import { activate, blockedReason, clockMs, clueFor, instantHeal, moveOf, resolve, wrongToRemove, type Active, type MoveKind } from "@/lib/battleMoves";
 import { CoinBadge, useCoinWeek } from "./CoinStrength";
@@ -259,6 +260,13 @@ export function ArenaScreen({ campaign }: { campaign: CampaignIndex }) {
                     Catch the <Highlight>raiders</Highlight>
                   </h1>
                   <p className="arena__lede">Raiders wrecked the mentors&apos; homes and rugged the islanders. Beat a world&apos;s mentor to open their villain&apos;s lair. Catch all six to reach the summit.</p>
+                  <Link className="casebook-link" href="/play/case">
+                    <GoldMask size={34} />
+                    <span>
+                      <b>Sollie&apos;s case notebook</b>
+                      <small>A page for every raider. Who leaves the gold masks?</small>
+                    </span>
+                  </Link>
                   <MountainList topia={t} onFight={fightVillain} />
                 </>
               )}

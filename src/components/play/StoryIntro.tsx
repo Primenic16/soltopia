@@ -5,11 +5,13 @@
 import { useEffect, useState } from "react";
 import { useReducedMotion } from "motion/react";
 import { Silhouette } from "./RugMountain";
+import { GoldMask } from "./GoldMask";
 
 export const INTRO_READY: number[] = [];
 const introArt = (n: number) => `/art/flat/story/intro_${n}.webp`;
 
-type Panel = { scene: string; figure?: string; night?: boolean; who?: string; text: string };
+/** `lead`: a short scene line before the speaker's words. `mask`: Sollie holds up the gold mask (the story's clue). */
+type Panel = { scene: string; figure?: string; night?: boolean; who?: string; lead?: string; mask?: true; text: string };
 
 /** Captions follow docs/STORY.md "The opening". Sollie's line is word for word. */
 const PANELS: Panel[] = [
@@ -28,7 +30,10 @@ const PANELS: Panel[] = [
     scene: "/art/flat/worlds/wallets-safety/restored.webp",
     figure: "/art/flat/sollie/idle.webp",
     who: "Sollie",
-    text: "You're new? Good. They don't know your face. Help us find them. But first, you need to learn how they trick people.",
+    // docs/STORY.md "The opening", picture 3 (detective Sollie, owner 2026-12-13), word for word.
+    lead: "Morning on the beach. You wake up in a blanket. Sollie, magnifying glass in hand, is watching over you.",
+    mask: true,
+    text: "You were washed up. I patched you up. Now I need a partner. They don't know your face. They leave one of these on every door.",
   },
 ];
 
@@ -64,7 +69,13 @@ export function StoryIntro({ onDone }: { onDone: () => void }) {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         {!ready && p.figure && <img className="intro__figure" src={p.figure} alt="" aria-hidden />}
         {!ready && p.night && <span className="intro__wallet" aria-hidden>0.00</span>}
+        {p.mask && (
+          <span className="intro__mask" aria-hidden>
+            <GoldMask size={72} />
+          </span>
+        )}
       </div>
+      {p.lead && <p className="intro__lead">{p.lead}</p>}
       <p className="intro__text" aria-live="polite">
         {p.who && <b>{p.who}: </b>}
         {p.who ? `“${p.text}”` : p.text}

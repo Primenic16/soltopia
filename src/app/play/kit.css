@@ -2671,3 +2671,50 @@ button.battle__btn:focus-visible, .battle__move:focus-visible { outline: 3px sol
 .arena-result__crew-art { width: 96px; height: auto; }
 /* Daily Rival lobby: the story question under the title. */
 .rival__ask { margin: -4px 0 8px; font-weight: 800; color: #d6cffa; }
+
+/* ---------- Sollie's case notebook (CaseNotebook.tsx, docs/STORY.md) and the gold-mask clue ---------- */
+.goldmask { display: inline-block; flex: none; vertical-align: middle; }
+.casebook-link { display: flex; align-items: center; gap: 12px; padding: 12px 14px; margin: 0 0 14px; border-radius: 18px; background: #fff8e1; border: 2px solid #f2c14e; color: var(--c-ink, #1d1640); text-decoration: none; }
+.casebook-link span { display: grid; gap: 2px; }
+.casebook-link small { font-size: 0.8rem; font-weight: 600; color: var(--c-ink-soft, #5b5675); }
+.casebook-link:focus-visible { outline: 3px solid var(--c-purple, #9945ff); outline-offset: 2px; }
+.casebook { display: grid; gap: 14px; max-width: 640px; margin: 0 auto; padding: 0 12px 120px; }
+.casebook__cover { display: grid; gap: 4px; }
+.casebook__count { margin: 0; display: flex; align-items: center; gap: 8px; font-weight: 800; color: var(--c-ink-soft, #5b5675); }
+/* Lined paper with a red margin line, like a school notebook. */
+.casebook__paper { position: relative; padding: 18px 16px 18px 30px; border-radius: 6px 18px 18px 6px; background-color: #fffdf6; background-image: repeating-linear-gradient(to bottom, transparent 0 27px, #dfe8f5 27px 28px); box-shadow: 0 10px 30px rgba(29, 22, 64, 0.14), inset 6px 0 0 #2a1a55; }
+.casebook__paper::before { content: ""; position: absolute; top: 0; bottom: 0; left: 22px; width: 2px; background: #f2a0ae; }
+.casebook__page { display: grid; gap: 12px; }
+.casebook__where { margin: 0; font-size: 0.75rem; font-weight: 900; letter-spacing: 0.05em; text-transform: uppercase; color: #8a84a6; }
+.casebook__head { display: grid; grid-template-columns: 110px 1fr; gap: 12px; align-items: end; }
+.casebook__fig { height: 150px; display: grid; place-items: end center; overflow: hidden; }
+.casebook__fig img, .casebook__fig .villain-fig, .casebook__fig .villain-sil { max-height: 150px; width: auto; max-width: 100%; object-fit: contain; }
+.casebook__who h2 { margin: 0; font: 900 1.3rem/1.15 var(--f-display); }
+.casebook__title { margin: 2px 0 8px; font-weight: 700; color: var(--c-ink-soft, #5b5675); }
+.casebook__stamp { display: inline-block; padding: 4px 10px; border: 3px solid currentColor; border-radius: 8px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.8rem; transform: rotate(-4deg); }
+.casebook__stamp.is-caught { color: #0e9a5f; }
+.casebook__stamp.is-out { color: #d63d62; }
+.casebook__facts { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; font-size: 0.92rem; }
+.casebook__facts dt { font-weight: 900; }
+.casebook__facts dd { margin: 0; }
+.casebook__line { margin: 0; font-weight: 700; }
+.casebook__clue { margin: 0; display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: 12px; background: #f6f3ff; font-weight: 700; font-size: 0.9rem; color: var(--c-ink-soft, #5b5675); }
+.casebook__clue.is-found { background: #fff3cc; color: var(--c-ink, #1d1640); }
+.casebook__story summary { cursor: pointer; font-weight: 900; color: #6b3fd1; }
+.casebook__story[open] summary { margin-bottom: 8px; }
+.casebook__next { margin: 0; font-weight: 700; color: var(--c-ink-soft, #5b5675); }
+.casebook__page.is-locked .casebook__fig { filter: grayscale(0.6) brightness(0.9); }
+.casebook__nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.casebook__dots { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+.casebook__dots button { all: unset; cursor: pointer; width: 12px; height: 12px; border-radius: 50%; background: #d9d3ea; }
+.casebook__dots button.is-caught { background: #f2c14e; }
+.casebook__dots button.is-on { outline: 2px solid var(--c-ink, #1d1640); outline-offset: 2px; }
+.casebook__dots button:focus-visible { outline: 3px solid var(--c-purple, #9945ff); outline-offset: 2px; }
+
+/* Intro picture 3: the gold mask Sollie holds up (StoryIntro), and the short scene line above his words. */
+.intro__mask { position: absolute; left: 8%; top: 12%; padding: 10px 12px 6px; border-radius: 16px; background: rgba(255, 253, 246, 0.92); box-shadow: 0 6px 18px rgba(29, 22, 64, 0.25); animation: intro-mask 2.4s ease-in-out infinite alternate; }
+@keyframes intro-mask { from { transform: translateY(0) rotate(-4deg); } to { transform: translateY(-6px) rotate(3deg); } }
+@media (prefers-reduced-motion: reduce) { .intro__mask { animation: none; } }
+.intro__lead { margin: 0; font-size: 0.92rem; font-weight: 600; font-style: italic; color: var(--c-ink-soft, #5b5675); }
+.casebook__stamp { white-space: nowrap; }
+.casebook__nav .ui-btn { flex: none; min-width: 0; width: auto; padding: 8px 14px; white-space: nowrap; font-size: 0.9rem; }

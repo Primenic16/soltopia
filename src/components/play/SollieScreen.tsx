@@ -15,6 +15,7 @@ import { sollieGreeting } from "@/content/sollie";
 import { ArtSlot, SoundSettings } from "@/components/ui";
 import { Hud, OptionList, PlayShell } from "./PlayShell";
 import { WalletPanel } from "./WalletPanel";
+import { GoldMask } from "./GoldMask";
 import { SavePanel } from "./SavePanel";
 
 const RIVAL_PICK = [
@@ -46,6 +47,15 @@ export function SollieScreen({ campaign }: { campaign: CampaignIndex }) {
                   {p.profile.goal && GOAL_LINES[p.profile.goal] && <p className="companion__goal">{GOAL_LINES[p.profile.goal]}</p>}
                 </div>
               </section>
+
+              {/* Sollie is the detective (docs/STORY.md): his case notebook is the story-progress screen. */}
+              <Link className="casebook-link" href="/play/case">
+                <GoldMask size={34} />
+                <span>
+                  <b>Case notebook</b>
+                  <small>Every raider you catch gets a page. Who leaves the gold masks?</small>
+                </span>
+              </Link>
 
               <Link className="ui-btn ui-btn--mint cast__open" href="/play/cast">Meet the cast and make your look</Link>
 
