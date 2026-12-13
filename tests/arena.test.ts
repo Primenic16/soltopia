@@ -101,18 +101,22 @@ test("mentor battle pose follows the battle state", async () => {
   assert.equal(battlePose({ ...r, toYou: 600, myHp: 0 }), "win");
 });
 
-test("mentor poses: none shows until QC'd, and each QC'd pose has its file on full.webp's canvas", async () => {
+test("mentor poses: none shows until QC'd, and each QC'd pose has its file at full.webp's height and feet line", async () => {
   const { MENTOR_POSES_READY, poseArt } = await import("../src/lib/arena.ts");
   const { existsSync } = await import("node:fs");
   const { execFileSync } = await import("node:child_process");
-  const size = (f: string) => execFileSync("/usr/bin/python3", ["-c", "import sys;from PIL import Image;print(*Image.open(sys.argv[1]).size)", f]).toString().trim().split(" ").map(Number);
+  // [height, empty rows under the feet]. Poses may be wider than full.webp (the stage pins them bottom-centre), never taller or shorter.
+  const measure = (f: string) =>
+    execFileSync("/usr/bin/python3", ["-c", "import sys;from PIL import Image;im=Image.open(sys.argv[1]).convert('RGBA');b=im.getchannel('A').point(lambda v:255 if v>24 else 0).getbbox();print(im.size[1],im.size[1]-b[3])", f])
+      .toString().trim().split(" ").map(Number);
   for (const [m, poses] of Object.entries(MENTOR_POSES_READY)) {
     assert.equal(poseArt(m, "idle"), null);
     for (const p of poses) {
       const f = `public${poseArt(m, p)}`;
       assert.ok(existsSync(f), f);
-      const [w, h] = size(f), [fw, fh] = size(`public/art/flat/mentors/${m}/full.webp`);
-      assert.ok(Math.abs(w / h - fw / fh) < 0.01, `${f} must match full.webp's canvas`);
+      const [h, gap] = measure(f), [fh, fgap] = measure(`public/art/flat/mentors/${m}/full.webp`);
+      assert.equal(h, fh, `${f} must be ${fh} px tall like full.webp`);
+      assert.ok(Math.abs(gap - fgap) <= 4, `${f}: feet ${gap} px above the bottom, full.webp ${fgap}`);
     }
   }
   assert.equal(poseArt("ellie", "hit"), MENTOR_POSES_READY.ellie.includes("hit") ? "/art/flat/mentors/ellie/battle/hit.webp" : null);

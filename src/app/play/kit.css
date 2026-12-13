@@ -2067,3 +2067,6 @@ button.battle__btn:focus-visible, .battle__move:focus-visible { outline: 3px sol
 .arena__gear li { justify-content: flex-start; }
 .arena__gear li .arena__equip { margin-left: auto; }
 .arena-result__gear { justify-items: center; }
+/* Mentor poses: the foe spot is full.webp's width; every pose is pinned bottom-centre at full height, so wider poses
+   (same 1440 height and feet line) don't jump in size or position. */
+.battle .battle__spot--foe .battle__mentor { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); height: 100%; width: auto; max-width: none; margin: 0; }

@@ -204,9 +204,9 @@ const LIMIT = ARENA.secondsPerQuestion * 1000;
 function MentorSprite({ art, pose, alt }: { art: string; pose: BattlePose; alt: string }) {
   const file = poseArt(art.split(".")[1], pose);
   if (!file) return <ArtSlot id={art} className="battle__mentor" alt={alt} />;
-  // Same canvas as full.webp, so the same ratio keeps the feet on the ring.
+  // Same height and feet line as full.webp; some poses are wider. The stage pins them bottom-centre and the width follows the image.
   // eslint-disable-next-line @next/next/no-img-element
-  return <img src={file} alt={alt} className="ui-art battle__mentor" data-pose={pose} style={{ aspectRatio: String(asset(art).ratio) }} />;
+  return <img src={file} alt={alt} className="ui-art battle__mentor" data-pose={pose} />;
 }
 
 /** You in the battle: seen from behind when your character's back view has passed QC, else the front view. */
@@ -349,7 +349,12 @@ function Match({ mentor, questions, seed, name, look, worldTitle, onQuit, onDone
       <div className="battle__stage">
         {/* The world, softly dimmed and blurred so both fighters stand out from busy scenes. */}
         <div className="battle__bg" style={bg ? { backgroundImage: `url(${bg})` } : undefined} aria-hidden />
-        <div className={`battle__spot battle__spot--foe ${fx?.toThem ? "is-hit" : ""} ${fx?.toYou ? "is-lunge-foe" : ""}`} key={`foe-${i}-${reveal}`}>
+        <div
+          className={`battle__spot battle__spot--foe ${fx?.toThem ? "is-hit" : ""} ${fx?.toYou ? "is-lunge-foe" : ""}`}
+          key={`foe-${i}-${reveal}`}
+          // The spot is as wide as full.webp, so wider poses spread evenly around the same centre.
+          style={who ? { aspectRatio: String(asset(who.art).ratio) } : undefined}
+        >
           <span className="battle__ring battle__ring--red" />
           {/* Full-body art (the mood poses are cut at the hips). Battle reactions swap in as each passes QC. */}
           {who && <MentorSprite art={who.art} pose={pose} alt={foe} />}
