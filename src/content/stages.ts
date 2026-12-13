@@ -40,6 +40,10 @@ export type Stage = {
 
 /** The player's spot in a scene (owner 2026-12-12: "include the characters' image in every scene").
  *  The player stands a step behind the mentor, so they are drawn a little smaller and higher up. */
+/** The player standing in world scenes (d0452cd). Off (owner 2026-12-13: "dont put the character in the
+ *  background there"): the spot code stays, ready for another way to show the player in scenes. */
+export const PLAYER_IN_SCENES = false;
+
 export type PlayerSpot = {
   /** Right edge of the player, as a share of the width (desktop, full 3:2 scene). */
   right: number;

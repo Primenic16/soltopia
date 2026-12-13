@@ -11,7 +11,7 @@ import { Hud, PlayShell } from "./PlayShell";
 import { MissionPath } from "./MissionPath";
 import { MentorSays } from "./MissionPlayer";
 import { mentorFor } from "@/content/mentors";
-import { STAGES } from "@/content/stages";
+import { PLAYER_IN_SCENES, STAGES } from "@/content/stages";
 import { asset } from "@/content/assets";
 import { WorldStage, fixedSpots } from "./WorldStage";
 import { WORLD_FIXES } from "@/content/worldFixes";
@@ -51,7 +51,7 @@ export function WorldScreen({ campaign, worldId }: { campaign: CampaignIndex; wo
                     eyebrow={`World ${w.num}`}
                     title={w.title}
                     worldId={w.id}
-                    look={lookOf(p.profile)}
+                    look={PLAYER_IN_SCENES ? lookOf(p.profile) : undefined}
                     fixed={fixedSpots(w.id, w.missions.filter((m) => p.missions[m.id]).length, w.missions.length, !!(w.mastery && p.missions[w.mastery.id]))}
                   />
                   <p className="territory__blurb">{w.blurb}</p>
