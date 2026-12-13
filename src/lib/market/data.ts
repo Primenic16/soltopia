@@ -2,13 +2,14 @@ import "server-only";
 // Cached CoinGecko reads. All players share one upstream call per cache window,
 // which keeps us far under the rate limit (keyless: about 5 calls a minute).
 import { cacheLife } from "next/cache";
-import { getCategories, getCategoryMarkets, getCoinPlatforms, getSolanaTokenPools, getSolanaTrendingPools, getExchanges, getGlobal, getMarketChart, getMarkets, getOhlcRows, getCoinProfile, getTopMarkets, getTrendingCoins, searchCoins, type OhlcDays, type TopRow } from "@/lib/coingecko/client";
+import { STAT_COIN_IDS, type CoinWeek } from "@/content/charCoins";
+import { getCategories, getCategoryMarkets, getCoinPlatforms, getSolanaTokenPools, getSolanaTrendingPools, getExchanges, getGlobal, getMarketChart, getMarkets, getMarkets7d, getOhlcRows, getCoinProfile, getTopMarkets, getTrendingCoins, searchCoins, type OhlcDays, type TopRow } from "@/lib/coingecko/client";
 import { toCandles } from "./candles";
 import { buildDailyRival, seeded, type RivalSeries } from "./rival";
 import { isCopy, isStable, type PoolCoin, type RivalMarket } from "./rivalPool";
 import { buildDesk, DESK_COINS } from "./desk";
 import { bandOf, buildCoinDesk, pickCoin, shiftOf } from "./coinDesk";
-import { buildBillboard, buildPulse, buildStalls, BILLBOARD_COINS } from "./billboard";
+import { buildBillboard, buildPulse, buildStalls, BILLBOARD_COINS, safeCoinImage } from "./billboard";
 import { FEATURED_COINS, preferFeatured } from "./featured";
 import type { ArenaLiveData } from "./arenaLive";
 
@@ -200,6 +201,15 @@ export async function cachedTrending() {
   cacheLife({ stale: 60, revalidate: 300, expire: 900 });
   const coins = await getTrendingCoins();
   return { coins: coins.map((c) => ({ id: c.id, name: c.name, symbol: c.symbol })), fetchedAt: new Date().toISOString() };
+}
+
+/** Every character's coin, 7-day change (content/charCoins.ts). One call, shared by everyone for about 5 minutes. */
+export async function cachedCoinWeek(): Promise<CoinWeek> {
+  "use cache";
+  cacheLife({ stale: 120, revalidate: 300, expire: 3600 });
+  // USDC rides along in the same call for its logo only: the starters' strength is fixed at 100% and never reads its d7.
+  const rows = await getMarkets7d([...STAT_COIN_IDS, "usd-coin"]);
+  return { fetchedAt: new Date().toISOString(), coins: Object.fromEntries(rows.map((r) => [r.id, { d7: r.id === "usd-coin" ? null : r.d7, image: safeCoinImage(r.image)?.replace("/large/", "/small/") ?? null }])) };
 }
 
 /** Coins the Arena's live questions ask about: the featured coins and a few other large, well-known ones. */

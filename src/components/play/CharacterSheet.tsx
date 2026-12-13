@@ -3,6 +3,8 @@
 // superpower with a live sample of its card right now, their perk, and how to unlock them. "Battle them in the
 // Arena" lets you try them as an opponent first. $TOPIA is game money only.
 import Link from "next/link";
+import { boosted } from "@/content/charCoins";
+import { CoinBadge, StrengthLine, useStrength } from "./CoinStrength";
 import { useEffect, useRef } from "react";
 import { PERKS, powerOf } from "@/content/powers";
 import { charArt, charHp, charPrice, milestoneText, type PlayerChar } from "@/content/players";
@@ -28,6 +30,7 @@ export function CharacterSheet({
   onClose: () => void;
 }) {
   const power = powerOf(c.id);
+  const strength = useStrength(c.id);
   // A live sample of the card on Solana (per-coin powers) or the whole market. Missions-only powers aren't sampled.
   const sample = usePowerCard(power, "solana", !!power && !power.missionOnly);
   const price = charPrice(c);
@@ -51,9 +54,17 @@ export function CharacterSheet({
             <span className="csheet__tier">{c.tier === 0 ? "Free starter" : `Tier ${c.tier}`}</span>
             <b className="csheet__name">{c.name}</b>
             <p className="csheet__style">{c.style}</p>
-            <p className="csheet__hp">{charHp(c).toLocaleString("en-US")} HP in the Arena</p>
+            <p className="csheet__hp">
+              <CoinBadge s={strength} /> {boosted(charHp(c), strength).toLocaleString("en-US")} HP in the Arena today
+            </p>
           </div>
         </div>
+
+        <section className="csheet__block csheet__coin">
+          <p className="csheet__label">Linked coin</p>
+          <StrengthLine s={strength} />
+          <p className="csheet__note">Game stats follow the coin&apos;s last 7 days. Not financial advice.</p>
+        </section>
 
         <section className="csheet__block">
           <p className="csheet__label">Superpower</p>

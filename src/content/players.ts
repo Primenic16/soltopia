@@ -26,9 +26,9 @@ export type PlayerChar = {
   milestone?: Milestone;
 };
 
-/** $TOPIA per tier. Owner 2026-12-13: "they shouldn't be too cheap". About 1½, 3½ and 7½ hours of missions
+/** $TOPIA per tier: 500 / 1,000 / 2,500 (owner 2026-12-13, with the coin-linked stats). "they shouldn't be too cheap". About 1½, 3½ and 7½ hours of missions
  *  (~330 $TOPIA an hour; the whole ~7½-hour campaign pays ~2,600). Game money only; tune here. */
-export const TIER_PRICE: Record<Tier, number> = { 0: 0, 1: 500, 2: 1200, 3: 2500 };
+export const TIER_PRICE: Record<Tier, number> = { 0: 0, 1: 500, 2: 1000, 3: 2500 };
 
 /** Arena HP per tier (owner 2026-12-13: "make the hp higher the higher the tier"). +5% a tier, as in ARENA.md (100/105/110/115). Starters match the mentors.
  *  2,500. Tune here. */

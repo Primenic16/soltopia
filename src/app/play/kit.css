@@ -2447,3 +2447,18 @@ button.battle__btn:focus-visible, .battle__move:focus-visible { outline: 3px sol
 @media (prefers-reduced-motion: reduce) { .intro__pic, .intro__wallet { animation: none; } }
 /* During the intro, its own dots are the only progress shown. */
 .onboard:has(.intro) > .onboard__dots { visibility: hidden; }
+
+/* ---------- Character coins (content/charCoins.ts, owner 2026-12-13) ----------
+   Each character's coin: logo + ticker, and today's strength from the coin's last 7 days. */
+.coinbadge { display: inline-flex; align-items: center; gap: 4px; padding: 1px 7px 1px 3px; border-radius: 99px; background: #f3eefa; color: var(--c-ink, #1d1640); font-size: 0.7rem; line-height: 1.4; vertical-align: middle; white-space: nowrap; }
+.coinbadge img { width: 14px; height: 14px; border-radius: 50%; display: block; }
+.coinbadge b { font-weight: 900; letter-spacing: 0.02em; }
+.pchar__card-coin, .islander__coin { display: inline-flex; flex-wrap: wrap; justify-content: center; max-width: 100%; align-items: center; gap: 4px; font-size: 0.7rem; font-weight: 900; font-variant-numeric: tabular-nums; color: var(--c-ink-soft, #5b5675); }
+.battle__coin { background: rgba(255, 255, 255, 0.14); color: #fff; font-size: 0.62rem; }
+.strength { margin: 4px 0 0; display: grid; gap: 1px; font-size: 0.8rem; color: var(--c-ink-soft, #5b5675); }
+.strength b { font-size: 0.95rem; font-weight: 900; color: var(--c-ink, #1d1640); font-variant-numeric: tabular-nums; }
+.strength i { font-style: normal; font-size: 0.75rem; }
+.strength.is-up i { color: #0fa968; }
+.strength.is-down i { color: #e5486e; }
+.strength--off span { color: #8a6a12; font-weight: 700; }
+.csheet__hp .coinbadge { margin-right: 4px; }

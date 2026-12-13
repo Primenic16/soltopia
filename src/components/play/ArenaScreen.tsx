@@ -28,6 +28,8 @@ import { ShareOnX } from "./ShareOnX";
 import { MENTOR_SENDOFF, LAIR_VILLAINS, villain, villainOfWorld, lairArt, LAIRS_READY, type Villain, type VillainId } from "@/content/villains";
 import { MountainList, TrueStoryCard, VillainFigure } from "./RugMountain";
 import { VisualView } from "@/components/chart/Visuals";
+import { boosted, strengthOf, strengthPct, type Strength } from "@/content/charCoins";
+import { CoinBadge, useCoinWeek } from "./CoinStrength";
 
 type Turn = { you: { choice: string | null; ms: number; pts: number }; them: { correct: boolean; ms: number; pts: number } };
 type View =
@@ -50,6 +52,8 @@ const total = (turns: Turn[], who: "you" | "them") => turns.reduce((a, t) => a +
 
 export function ArenaScreen({ campaign }: { campaign: CampaignIndex }) {
   const [view, setView] = useState<View>({ kind: "hub" });
+  // Character coins (content/charCoins.ts): your character's and an islander's HP and attack follow their coin's week.
+  const week = useCoinWeek();
   // /play/arena?mode=mentors opens straight on the mentor list (the lesson-complete screen links here).
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
@@ -85,6 +89,7 @@ export function ArenaScreen({ campaign }: { campaign: CampaignIndex }) {
       {(p) => {
         // Your starting HP follows your character's tier; the mentors start on ARENA.hp.
         const myMax = CAST_READY ? charHp(charOf(lookOf(p.profile))) : ARENA.hp;
+        const now = new Date();
         if (view.kind === "match")
           return (
             <Match
@@ -97,11 +102,12 @@ export function ArenaScreen({ campaign }: { campaign: CampaignIndex }) {
               name={p.profile.name ?? "You"}
               look={lookOf(p.profile)}
               myMax={myMax}
+              myStrength={CAST_READY ? strengthOf(charOf(lookOf(p.profile)).id, week ?? null, now) : strengthOf(null, null, now)}
+              foeStrength={strengthOf(view.foe, week ?? null, now)}
               worldTitle={view.villain === "syndicate" || view.villain === "mastermind" ? "Every world" : (campaign.worlds.find((w) => w.id === view.world)?.title ?? "")}
               onQuit={() => setView(backTo(view))}
-              onDone={(turns) => {
-                const foeMax = foeMaxOf(villain(view.villain));
-                // Most HP left wins (a knockout leaves the loser on 0).
+              onDone={(turns, { myMax, foeMax }) => {
+                // Most HP left wins (a knockout leaves the loser on 0). Both maxes include coin strength.
                 const outcome = outcomeOf(hpLeft(total(turns, "them"), myMax), hpLeft(total(turns, "you"), foeMax));
                 const award = view.villain ? progression.arenaVillain(view.villain, outcome) : view.foe ? progression.arenaIslander(outcome) : progression.arenaFight(view.world, outcome);
                 setView({ kind: "result", world: view.world, foe: view.foe, villain: view.villain, questions: view.questions, turns, outcome, award, myMax, foeMax });
@@ -226,6 +232,9 @@ export function ArenaScreen({ campaign }: { campaign: CampaignIndex }) {
                                 </>}</span>
                             <b>{c.name}</b>
                             <span className="islander__power">{pw ? pw.name : "No power"}</span>
+                            <span className="islander__coin">
+                              <CoinBadge s={strengthOf(c.id, week ?? null, new Date())} /> {strengthOf(c.id, week ?? null, new Date()).state === "live" ? strengthPct(strengthOf(c.id, week ?? null, new Date())) : null}
+                            </span>
                           </button>
                         </li>
                       );
@@ -342,11 +351,14 @@ type Fx = { toThem: number; toYou: number } | null;
  *  copied for layout only). HP bars face each other; your right answer is a hit on the mentor (faster =
  *  harder), theirs is a hit on you. No question cap: questions keep coming (repeating if the set runs out) until
  *  one side is at 0 HP. */
-function Match({ mentor, islander, villain: vil, questions, seed, name, look, myMax, worldTitle, onQuit, onDone }: { mentor?: ArenaMentor; islander?: PlayerChar; villain?: Villain; questions: ChoiceStep[]; seed: string; name: string; look: PlayerLook; myMax: number; worldTitle: string; onQuit: () => void; onDone: (turns: Turn[]) => void }) {
+function Match({ mentor, islander, villain: vil, questions, seed, name, look, myMax: myBase, myStrength, foeStrength, worldTitle, onQuit, onDone }: { mentor?: ArenaMentor; islander?: PlayerChar; villain?: Villain; questions: ChoiceStep[]; seed: string; name: string; look: PlayerLook; myMax: number; myStrength: Strength; foeStrength: Strength; worldTitle: string; onQuit: () => void; onDone: (turns: Turn[], maxes: { myMax: number; foeMax: number }) => void }) {
+  // Coin strength is read once, when the fight starts, and holds for the whole fight.
+  const [st] = useState(() => ({ me: myStrength, foe: foeStrength }));
+  const myMax = boosted(myBase, st.me);
   const who = mentor ? MENTORS[mentor.world] : undefined;
   const foe = vil?.name ?? islander?.name ?? who?.name ?? "Mentor";
   // Villains have more HP than mentors (lib/arena.ts VILLAIN_HP).
-  const foeMax = foeMaxOf(vil);
+  const foeMax = boosted(foeMaxOf(vil), st.foe);
   // The islander's superpower, fired once a match (missions-only powers stay out of the Arena).
   const foePower = islander ? powerOf(islander.id) : undefined;
   const foeFires = !!foePower && !foePower.missionOnly;
@@ -423,7 +435,9 @@ function Match({ mentor, islander, villain: vil, questions, seed, name, look, my
     if (!reveal && now >= LIMIT) setPicked({ choice: null, ms: LIMIT });
   }, [now, reveal]);
 
-  const fx: Fx = reveal ? exchange(picked.choice === q.answer, picked.ms, bi.correct, bi.ms) : null;
+  // Attack follows coin strength too: your hits scale with yours, an islander's with theirs (mentors and villains: 100%).
+  const raw = reveal ? exchange(picked.choice === q.answer, picked.ms, bi.correct, bi.ms) : null;
+  const fx: Fx = raw ? { toThem: boosted(raw.toThem, st.me), toYou: boosted(raw.toYou, st.foe) } : null;
 
   // After the answer: the hits play out, the log updates, then the next question (or the knockout).
   useEffect(() => {
@@ -442,7 +456,7 @@ function Match({ mentor, islander, villain: vil, questions, seed, name, look, my
     const id = setTimeout(() => {
       const next = [...turns, turn];
       const ko = hpLeft(total(next, "you"), foeMax) === 0 || hpLeft(total(next, "them"), myMax) === 0;
-      if (ko || i + 1 >= ARENA.maxTurns) done.current(next);
+      if (ko || i + 1 >= ARENA.maxTurns) done.current(next, { myMax, foeMax });
       else {
         setTurns(next);
         setPicked(null);
@@ -472,7 +486,7 @@ function Match({ mentor, islander, villain: vil, questions, seed, name, look, my
           <MyAvatar size={56} className="battle__face" />
           <div className="battle__meta">
             <p className="battle__name">
-              {name} <span className="battle__tag battle__tag--you">Player</span>
+              {name} <span className="battle__tag battle__tag--you">Player</span> <CoinBadge s={st.me} className="battle__coin" />
             </p>
             <div className="battle__hp" aria-label={`Your HP ${myHp} of ${myMax}`}>
               <span style={{ width: pct(myHp, myMax) }} />
@@ -490,7 +504,7 @@ function Match({ mentor, islander, villain: vil, questions, seed, name, look, my
           <div className="battle__meta">
             <p className="battle__name">
               <span className={`battle__tag${vil ? " battle__tag--villain" : ""}`}>{vil ? (vil.kind === "boss" ? "Big boss" : "Villain") : islander ? "Islander" : "Mentor"}</span>
-              <span className="battle__tag">Bot</span> {foe}
+              <span className="battle__tag">Bot</span> {foe} {islander && <CoinBadge s={st.foe} className="battle__coin" />}
             </p>
             <div className="battle__hp battle__hp--foe" aria-label={`${foe}'s HP ${foeHp} of ${foeMax}`}>
               <span style={{ width: pct(foeHp, foeMax) }} />

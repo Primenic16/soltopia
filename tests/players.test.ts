@@ -8,11 +8,11 @@ test("roster: 19 characters, unique ids, two free starters (Sam female, Alex mal
   assert.deepEqual(STARTERS.map((c) => [c.id, c.base]).sort(), [["alex", "male"], ["sam", "female"]]);
 });
 
-test("prices follow PLAYER_PERKS tiers: 5 at 500, 5 at 1200, 7 at 2500 (Sofia moved to tier 3)", () => {
-  assert.deepEqual(TIER_PRICE, { 0: 0, 1: 500, 2: 1200, 3: 2500 });
+test("prices: 5 at 500, 5 at 1,000, 7 at 2,500 (owner 2026-12-13, with coin-linked stats)", () => {
+  assert.deepEqual(TIER_PRICE, { 0: 0, 1: 500, 2: 1000, 3: 2500 });
   const by = (n: number) => PLAYERS.filter((c) => charPrice(c) === n).map((c) => c.id).sort();
   assert.deepEqual(by(500), ["diego", "finn", "hana", "leila", "mateo"]);
-  assert.deepEqual(by(1200), ["aiko", "kofi", "mei", "noah", "priya"]);
+  assert.deepEqual(by(1000), ["aiko", "kofi", "mei", "noah", "priya"]);
   assert.deepEqual(by(2500), ["amara", "jaylen", "jun", "rico", "sofia", "tane", "valentina"]);
 });
 

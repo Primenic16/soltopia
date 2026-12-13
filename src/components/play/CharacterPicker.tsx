@@ -2,6 +2,8 @@
 // Pick your character (owner 2026-12-13): two free starters, the rest unlocked with $TOPIA or a
 // milestone (content/players.ts). Replaces the layered creator once CAST_READY. $TOPIA is game money only.
 import { useState } from "react";
+import { boosted, strengthOf, strengthPct } from "@/content/charCoins";
+import { CoinBadge, StrengthLine, useCoinWeek } from "./CoinStrength";
 import { progression } from "@/lib/progressionStore";
 import type { ProgressionState } from "@/lib/progression";
 import type { CampaignIndex } from "@/lib/campaign/types";
@@ -41,6 +43,9 @@ export function CharacterPicker({
 }) {
   const current = charOf(look);
   const [pick, setPick] = useState<PlayerChar>(current);
+  const week = useCoinWeek();
+  const now = new Date();
+  const strength = (c: PlayerChar) => strengthOf(c.id, week ?? null, now);
   const [note, setNote] = useState<string | null>(null);
   // The sheet for the tapped character (not during onboarding, where only the starters show).
   const [sheet, setSheet] = useState<PlayerChar | null>(null);
@@ -68,8 +73,9 @@ export function CharacterPicker({
           <b className="pchar__name">{pick.name}</b>
           <p className="pchar__style">{pick.style}</p>
           <p className="pchar__hp">
-            <b>{charHp(pick).toLocaleString("en-US")} HP</b> in the Arena
+            <b>{boosted(charHp(pick), strength(pick)).toLocaleString("en-US")} HP</b> in the Arena today
           </p>
+          <StrengthLine s={strength(pick)} />
           {note && <p className="shop__ok" role="status">{note}</p>}
           {pick.id === current.id ? (
             <p className="pchar__hint">This is you.</p>
@@ -114,6 +120,9 @@ export function CharacterPicker({
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={charArt(c)} alt="" loading="lazy" />
                 <span className="pchar__card-name">{c.name}</span>
+                <span className="pchar__card-coin">
+                  <CoinBadge s={strength(c)} /> {strength(c).state === "live" ? strengthPct(strength(c)) : null}
+                </span>
                 {!startersOnly && powerOf(c.id) && <span className="pchar__card-power">{powerOf(c.id)!.name}</span>}
                 <span className="pchar__card-tag">
                   {current.id === c.id ? "You" : has ? (c.tier === 0 ? "Free" : "Unlocked") : <><span className="topia-coin" aria-hidden /> {charPrice(c)}</>}

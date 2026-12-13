@@ -105,6 +105,19 @@ export async function getMarkets(ids: string[], vsCurrency = "usd"): Promise<Mar
   }));
 }
 
+/** /coins/markets with the 7-day % change (character strength, content/charCoins.ts): one call for all ids. */
+export async function getMarkets7d(ids: string[], vsCurrency = "usd"): Promise<{ id: string; image: string; d7: number | null }[]> {
+  const rows = await cgGet<(MarketRow & { price_change_percentage_7d_in_currency?: number | null })[]>("/coins/markets", {
+    vs_currency: vsCurrency,
+    ids: ids.join(","),
+    per_page: Math.min(ids.length, 250),
+    page: 1,
+    sparkline: false,
+    price_change_percentage: "7d",
+  });
+  return rows.map((r) => ({ id: r.id, image: r.image, d7: typeof r.price_change_percentage_7d_in_currency === "number" ? r.price_change_percentage_7d_in_currency : null }));
+}
+
 /** The whole crypto market (/global), trimmed to what the lessons use. */
 export type GlobalRow = { totalMarketCapUsd: number; btcDominance: number; ethDominance: number | null; change24h: number | null; activeCryptos: number | null; fearGreed: { value: number; sentiment: string } | null };
 
