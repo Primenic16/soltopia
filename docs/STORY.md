@@ -77,7 +77,7 @@ Each world's villain matches what that world teaches.
 - **Win:** the fortress doors open. No True Story card yet; it comes after the boss.
 
 ### 2. **The Masked Council**, the big boss (id `mastermind`)
-- **Who:** the greedy corporate elite who paid for every raid and command the Syndicate. One huge, broad leader in a dark tailored suit, his face hidden behind an ornate gold masquerade mask, with two or three thinner masked suits behind him. Cartoon, not scary.
+- **Who:** the greedy corporate elite who paid for every raid and command the Syndicate. One huge, broad leader in a dark suit under a black hooded cloak, his face hidden behind a blank gold-leaf porcelain full-face mask, with three masked members behind him in the same blank porcelain masks and cloaks (v2, after the owner rejected luchador-style masks). Cartoon, not scary.
 - **Design limits:** all original. No film look, no real secret-society symbols (eye-in-pyramid and so on), no real logos, no national symbols, and no ethnic or religious caricature features of any kind. Their greed shows through money props, not stereotypes.
 - **Lair:** the fortress's top chamber, a wall of screens showing every theft from the 6 lairs.
 - **The fight:** the hardest in the game. More HP, faster bot, and questions mixed from all 6 worlds plus the hacker topics.
