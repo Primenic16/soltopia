@@ -6,7 +6,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import type { CampaignIndex } from "@/lib/campaign/types";
 import type { ChoiceStep } from "@/lib/lesson/types";
 import { computeUnlocks } from "@/lib/campaign/unlocks";
-import { progression, useProgression } from "@/lib/progressionStore";
+import { progression, rivalDay, useProgression } from "@/lib/progressionStore";
+import Link from "next/link";
 import { readTopia } from "@/lib/topia";
 import { ARENA, ARENA_MENTORS, arenaMentor, battlePose, botAnswer, poseArt, type BattlePose, exchange, hpLeft, outcomeOf, readArena, seeded, type ArenaAward, type ArenaMentor, type Gear, type ArenaOutcome } from "@/lib/arena";
 import { MENTORS } from "@/content/mentors";
@@ -48,7 +49,7 @@ export function ArenaScreen({ campaign }: { campaign: CampaignIndex }) {
   }
 
   return (
-    <PlayShell tone="twilight" tab={view.kind === "match" ? undefined : "home"} calm={view.kind === "match"}>
+    <PlayShell tone="twilight" tab={view.kind === "match" ? undefined : "arena"} calm={view.kind === "match"}>
       {(p) => {
         // Your starting HP follows your character's tier; the mentors start on ARENA.hp.
         const myMax = CAST_READY ? charHp(charOf(lookOf(p.profile))) : ARENA.hp;
@@ -85,13 +86,20 @@ export function ArenaScreen({ campaign }: { campaign: CampaignIndex }) {
                     Quiz <Highlight>battles</Highlight>
                   </h1>
                   <p className="arena__lede">
-                    {ARENA.questions} questions, {ARENA.secondsPerQuestion} seconds each. A right answer scores more the faster you give it. Highest score wins.
+                    {ARENA.questions} questions, {ARENA.secondsPerQuestion} seconds each. A right answer hits harder the faster you give it. Knock out your rival, or have the most HP left at the end.
                   </p>
                   <div className="arena__modes">
                     <button type="button" className="arena__mode arena__mode--mentor" onClick={() => setView({ kind: "mentors" })}>
                       <b>Fight a mentor</b>
                       <span>Beat each world&apos;s mentor for $TOPIA and gear that boosts your earnings.</span>
                     </button>
+                    {/* The Daily Rival lives in the Arena now (owner 2026-12-13); the red dot says today's is unplayed. */}
+                    <Link href="/play/rival" className="arena__mode arena__mode--rival">
+                      <b>
+                        Daily Rival {!p.rival[rivalDay()] && <span className="arena__dot" aria-label="Today's challenge is waiting" />}
+                      </b>
+                      <span>{p.rival[rivalDay()] ? "Played today. A new one comes tomorrow." : "Today's challenge is waiting. One try a day."}</span>
+                    </Link>
                     <div className="arena__mode arena__mode--pvp" aria-disabled>
                       <b>Find a player</b>
                       <span>Battle real players. Coming soon: it needs sign-in with X.</span>

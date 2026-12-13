@@ -16,6 +16,7 @@ import { mentorFor } from "@/content/mentors";
 import { fixedSpots } from "./WorldStage";
 import type { ProgressionState } from "@/lib/progression";
 import type { WorldSummary } from "@/lib/campaign/types";
+import { ARENA_READY } from "@/lib/arena";
 
 /** How far one world is repaired: fixed spots out of all its spots. */
 export function worldRepair(w: WorldSummary, p: ProgressionState) {
@@ -115,6 +116,20 @@ export function CampaignMap({ campaign }: { campaign: CampaignIndex }) {
                   );
                 })}
               </ol>
+              {/* The Arena: a landmark on the island, not a 7th world (owner 2026-12-13, "Map tile + nav"). */}
+              {ARENA_READY && (
+                <Link href="/play/arena" className="landmark landmark--arena">
+                  {/* Crop of the arena scene (creator-heads 4df966a3, image QC pass). */}
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img className="landmark__art" src="/art/flat/arena/arena_tile.webp" alt="The Arena, an open-air colosseum by the sea" />
+                  <span className="landmark__text">
+                    <span className="landmark__tag">Landmark</span>
+                    <b>The Arena</b>
+                    <span>Battle the mentors, play the Daily Rival, and soon take on real players.</span>
+                  </span>
+                  <span className="landmark__go">Enter</span>
+                </Link>
+              )}
             </section>
           </>
         );

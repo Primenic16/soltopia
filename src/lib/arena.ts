@@ -5,8 +5,12 @@
 // Mentor fights run on this device, like missions. Player-vs-player (later) is scored on the server.
 import { grant, readTopia, type TopiaState } from "./topia.ts";
 
-/** Shows the Arena in the nav. Off until the owner has seen it; /play/arena works either way. */
-export const ARENA_READY = false;
+/**
+ * Shows the Arena: the Arena tab (it replaces the Rival tab; the Daily Rival moves inside the Arena) and the map's
+ * Arena landmark. On in dev builds so the owner can test it on localhost (2026-12-13), off in production builds
+ * until the owner OKs it. /play/arena works either way.
+ */
+export const ARENA_READY = process.env.NODE_ENV !== "production";
 
 export const ARENA = {
   questions: 7,

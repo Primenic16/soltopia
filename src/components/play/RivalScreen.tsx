@@ -16,6 +16,7 @@ import { doorHint, rivalReward } from "@/content/rivalFlirt";
 import { GENDERS, ONBOARDING_COPY } from "@/content/onboarding";
 import { ArtSlot, TactileButton, Tape } from "@/components/ui";
 import { Hud, OptionList, PlayShell } from "./PlayShell";
+import { ARENA_READY } from "@/lib/arena";
 import { ArnoldSays, MissionPlayer } from "./MissionPlayer";
 import { PopIn } from "./Motion";
 import { MyAvatar } from "@/components/Avatar";
@@ -54,7 +55,7 @@ export function RivalScreen({ campaign }: { campaign: CampaignIndex }) {
 
   const playing = view.kind === "playing";
   return (
-    <PlayShell tone="twilight" tab={playing ? undefined : "rival"}>
+    <PlayShell tone="twilight" tab={playing ? undefined : ARENA_READY ? "arena" : "rival"}>
       {(p) => {
         const seed = load.status === "ready" ? Number(load.data.day.replaceAll("-", "")) : 0;
         const RIVAL = rivalView(p, campaign, seed);
@@ -77,7 +78,8 @@ export function RivalScreen({ campaign }: { campaign: CampaignIndex }) {
         }
 
         const tally = rivalTally(p);
-        const header = <Hud p={p} campaign={campaign} />;
+        // Inside the Arena, the Daily Rival is one of its modes: back goes to the Arena.
+        const header = <Hud p={p} campaign={campaign} back={ARENA_READY ? { href: "/play/arena", label: "Arena" } : undefined} />;
 
         if (load.status === "loading") {
           return (

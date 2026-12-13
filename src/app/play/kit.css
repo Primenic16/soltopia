@@ -2094,3 +2094,18 @@ button.battle__btn:focus-visible, .battle__move:focus-visible { outline: 3px sol
 /* Owner 2026-12-13: "put the rings closer, so ellie is not out of the arena": both rings move in from the edges onto the open floor. */
 .battle__anchor--me { left: 33%; bottom: 23%; }
 .battle__anchor--foe { left: 65%; bottom: 39%; }
+/* Daily Rival as an Arena mode (owner 2026-12-13). */
+.arena__mode--rival { background: linear-gradient(135deg, #ffcf5c, #ff9f6b); color: var(--c-ink); text-decoration: none; }
+.arena__mode--rival span { color: #5a3a1c; }
+.arena__mode--rival:focus-visible { outline: 3px solid var(--c-purple); outline-offset: 3px; }
+.arena__dot { display: inline-block; width: 10px; height: 10px; margin-left: 6px; border-radius: 50%; background: #ff4d6d; vertical-align: middle; box-shadow: 0 0 0 2px #fff; }
+/* Map landmark: the Arena (owner 2026-12-13). A wide picture card under the six worlds, not a world node. */
+.landmark { position: relative; display: grid; margin-top: var(--sp-4); border-radius: 26px; overflow: hidden; text-decoration: none; color: #fff; box-shadow: var(--shadow-md, 0 10px 30px rgba(40, 20, 90, 0.18)); outline: 3px solid #fff; }
+.landmark__art { grid-area: 1 / 1; width: 100%; aspect-ratio: 3 / 1; object-fit: cover; display: block; }
+.landmark__text { grid-area: 1 / 1; align-self: end; display: grid; gap: 2px; padding: 56px 20px 16px; background: linear-gradient(180deg, transparent, rgba(34, 18, 74, 0.82)); }
+.landmark__text b { font-size: 1.5rem; font-weight: 900; }
+.landmark__text > span:last-child { font-weight: 600; color: #efe6ff; max-width: 34ch; }
+.landmark__tag { justify-self: start; padding: 2px 10px; border-radius: 999px; background: var(--c-sun, #ffcf5c); color: var(--c-ink, #1d1640); font-size: 0.75rem; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase; }
+.landmark__go { grid-area: 1 / 1; justify-self: end; align-self: end; margin: 0 16px 16px 0; padding: 10px 18px; border-radius: 999px; background: var(--c-mint, #4ee0a6); color: var(--c-ink, #1d1640); font-weight: 900; }
+.landmark:focus-visible { outline-color: var(--c-sun, #ffcf5c); }
+@media (max-width: 700px) { .landmark__art { aspect-ratio: 16 / 9; } .landmark__go { display: none; } }

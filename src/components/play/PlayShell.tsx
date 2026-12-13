@@ -7,6 +7,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { DAILY_GOAL_XP, liveStreak, xpToday, type DailyGoal, type ProgressionState, type RoastLevel } from "@/lib/progression";
 import { AGES, DAILY_GOALS, GOALS, IMPOSSIBLE, LEVELS, ONBOARDING_COPY, ROAST } from "@/content/onboarding";
 import { progression, rivalDay, today, useProgression } from "@/lib/progressionStore";
+import { ARENA_READY } from "@/lib/arena";
 import type { CampaignIndex } from "@/lib/campaign/types";
 import { asset } from "@/content/assets";
 import { ArtSlot, StatPill, TactileButton, Logo } from "@/components/ui";
@@ -22,7 +23,7 @@ import { DEFAULT_LOOK, type PlayerLook } from "@/content/playerLook";
 import { DEMO_KEY, TESTER_KEY } from "@/lib/campaign/unlocks";
 import { Highlight, Icon, PillNav, RoundBack, SwipeButton, type NavTab } from "@/components/ui/kit";
 
-export type Tab = "home" | "adventure" | "rival" | "shop" | "me" | "sollie";
+export type Tab = "home" | "adventure" | "rival" | "arena" | "shop" | "me" | "sollie";
 
 /** The one look (owner, 2026-12-10: "go full non-comic"). Comic is archived in docs/legacy/comic_theme. */
 const THEME = "minimal";
@@ -86,7 +87,10 @@ export function PlayShell({ tone, tab, worldId, calm, children }: { tone: "twili
 export const pillTabs = (p: ProgressionState): NavTab[] => [
   { id: "home", href: "/play", label: "Home", icon: Icon.home },
   { id: "adventure", href: "/play/map", label: "Map", icon: Icon.map },
-  { id: "rival", href: "/play/rival", label: "Rival", icon: Icon.rival, dot: p.rival[rivalDay()] ? undefined : "Today's challenge is waiting" },
+  // Owner 2026-12-13 ("Map tile + nav"): the Arena tab takes the Rival tab's place; the Daily Rival is one of its modes.
+  ARENA_READY
+    ? { id: "arena", href: "/play/arena", label: "Arena", icon: Icon.rival, dot: p.rival[rivalDay()] ? undefined : "Today's Rival challenge is waiting" }
+    : { id: "rival", href: "/play/rival", label: "Rival", icon: Icon.rival, dot: p.rival[rivalDay()] ? undefined : "Today's challenge is waiting" },
   { id: "shop", href: "/play/shop", label: "Shop", icon: Icon.shop, dot: unopened(readTopia(p.topia)).length ? "A chest is waiting to be opened" : undefined },
   // Me: your own character's face is the icon (owner, 2026-12-11: "a dedicated icon").
   { id: "me", href: "/play/me", label: "Me", icon: Icon.sollie, face: <MyAvatar size={30} className="sx-nav__face" /> },
