@@ -158,17 +158,17 @@ export function gearBoostPct(t: TopiaState, world: string | undefined): number {
  */
 export type BattlePose = "idle" | "think" | "hit" | "cheer" | "ko" | "win";
 export const BATTLE_POSES: Exclude<BattlePose, "idle">[] = ["think", "hit", "cheer", "ko", "win"];
-// QC 2026-12-13 on creator-heads c693d2c4: 29 of 30 pass. Kim's cheer copied Ellie's pose and is being redrawn.
+// QC 2026-12-13: all 30 pass (creator-heads 9b25a8be; Kim's redrawn cheer 57114d1b).
 export const MENTOR_POSES_READY: Record<string, readonly BattlePose[]> = {
   ellie: ["think", "hit", "cheer", "ko", "win"],
   bernie: ["think", "hit", "cheer", "ko", "win"],
   ali: ["think", "hit", "cheer", "ko", "win"],
-  kim: ["think", "hit", "ko", "win"],
+  kim: ["think", "hit", "cheer", "ko", "win"],
   paul: ["think", "hit", "cheer", "ko", "win"],
   ravi: ["think", "hit", "cheer", "ko", "win"],
 };
-/** A passed pose standing in for one still being redrawn (QC's call): Kim cheers with his win pose. */
-export const POSE_STAND_IN: Record<string, Partial<Record<BattlePose, BattlePose>>> = { kim: { cheer: "win" } };
+/** A passed pose standing in for one still being redrawn (QC's call). Empty: all 30 have passed. */
+export const POSE_STAND_IN: Record<string, Partial<Record<BattlePose, BattlePose>>> = {};
 
 /**
  * Which pose the mentor holds. Before your answer: thinking until their own answer is in, then idle.

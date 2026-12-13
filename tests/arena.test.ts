@@ -120,9 +120,8 @@ test("mentor poses: none shows until QC'd, and each QC'd pose has its file at fu
     }
   }
   assert.equal(poseArt("ellie", "hit"), "/art/flat/mentors/ellie/battle/hit.webp");
-  // Kim's cheer failed QC (a copy of Ellie's pose): his win pose stands in, and the failed file is never used.
-  assert.ok(!MENTOR_POSES_READY.kim.includes("cheer"));
-  assert.equal(poseArt("kim", "cheer"), "/art/flat/mentors/kim/battle/win.webp");
-  assert.ok(!existsSync("public/art/flat/mentors/kim/battle/cheer.webp"));
+  // All 30 poses passed QC: every mentor has all five.
+  for (const poses of Object.values(MENTOR_POSES_READY)) assert.equal(poses.length, 5);
+  assert.equal(poseArt("kim", "cheer"), "/art/flat/mentors/kim/battle/cheer.webp");
   assert.equal(poseArt("nobody", "hit"), null);
 });
