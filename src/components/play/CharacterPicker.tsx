@@ -9,6 +9,8 @@ import { worldComplete } from "@/lib/campaign/unlocks";
 import type { PlayerLook } from "@/content/playerLook";
 import { PLAYERS, STARTERS, charArt, charKey, charHp, charOf, charPrice, milestoneText, ownsChar, type MilestoneFacts, type PlayerChar } from "@/content/players";
 import { TactileButton } from "@/components/ui";
+import { powerOf } from "@/content/powers";
+import { CharacterSheet } from "./CharacterSheet";
 
 /** Milestone facts from the save; null when the screen has no campaign (onboarding: starters only). */
 export function milestoneFacts(campaign: CampaignIndex | null, p: ProgressionState): MilestoneFacts | null {
@@ -40,6 +42,17 @@ export function CharacterPicker({
   const current = charOf(look);
   const [pick, setPick] = useState<PlayerChar>(current);
   const [note, setNote] = useState<string | null>(null);
+  // The sheet for the tapped character (not during onboarding, where only the starters show).
+  const [sheet, setSheet] = useState<PlayerChar | null>(null);
+  const unlock = (c: PlayerChar) => {
+    if (progression.buy(charKey(c.id), charPrice(c))) {
+      choose(c);
+      setPick(c);
+      setNote(`${c.name} unlocked. You're playing as ${c.name} now.`);
+      return true;
+    }
+    return false;
+  };
   const list = startersOnly ? STARTERS : PLAYERS;
   const own = ownsChar(owned, pick, facts);
   const price = charPrice(pick);
@@ -96,11 +109,12 @@ export function CharacterPicker({
                 role="option"
                 aria-selected={pick.id === c.id}
                 className={`pchar__card${pick.id === c.id ? " is-on" : ""}${has ? "" : " is-locked"}${current.id === c.id ? " is-you" : ""}`}
-                onClick={() => { setPick(c); setNote(null); if (startersOnly) choose(c); }}
+                onClick={() => { setPick(c); setNote(null); if (startersOnly) choose(c); else setSheet(c); }}
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={charArt(c)} alt="" loading="lazy" />
                 <span className="pchar__card-name">{c.name}</span>
+                {!startersOnly && powerOf(c.id) && <span className="pchar__card-power">{powerOf(c.id)!.name}</span>}
                 <span className="pchar__card-tag">
                   {current.id === c.id ? "You" : has ? (c.tier === 0 ? "Free" : "Unlocked") : <><span className="topia-coin" aria-hidden /> {charPrice(c)}</>}
                 </span>
@@ -109,6 +123,20 @@ export function CharacterPicker({
           );
         })}
       </ul>
+      {sheet && (
+        <CharacterSheet
+          c={sheet}
+          own={ownsChar(owned, sheet, facts)}
+          isYou={sheet.id === current.id}
+          balance={balance}
+          onUnlock={() => unlock(sheet) && setSheet(null)}
+          onPlay={() => {
+            choose(sheet);
+            setSheet(null);
+          }}
+          onClose={() => setSheet(null)}
+        />
+      )}
     </div>
   );
 }

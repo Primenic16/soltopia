@@ -67,3 +67,24 @@ export type PowerCard = {
   endpoint: string;
   fetchedAt: string;
 };
+
+/** Each character's perk (docs/characters/PLAYER_PERKS.md). Shown on the character sheet; not wired into the game yet. */
+export const PERKS: Record<string, string> = {
+  aiko: "Lessons that teach stop-losses give +10% $TOPIA.",
+  mateo: "Your first mission of the day gives one more Daily Rival try.",
+  amara: "Once a day, a wrong answer costs no streak.",
+  finn: "Hints cost nothing in World 1.",
+  priya: "One bonus question per lesson, with extra $TOPIA.",
+  kofi: "Holding missions pay double.",
+  sofia: "Bold choices that turn out right pay +20%.",
+  jun: "Chart lessons open one world early.",
+  leila: "Shop items cost 10% less $TOPIA.",
+  noah: "His idle animation rides the market: calm when it's flat, surfing when it moves.",
+  mei: "Timed questions give +5 seconds.",
+  diego: "A lost Rival round gives back 25% of the $TOPIA bet.",
+  hana: "Her streak bonus never resets, it only pauses.",
+  jaylen: "Your daily streak gives +1 extra $TOPIA a day.",
+  valentina: "Your first lesson before 9 am gives double $TOPIA.",
+  tane: "Fake-token missions can't be failed on the first try: he warns you.",
+  rico: "Daily Rival wins in the last round pay +25%.",
+};

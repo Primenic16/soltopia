@@ -2149,3 +2149,136 @@ button.battle__btn:focus-visible, .battle__move:focus-visible { outline: 3px sol
 .arena-card__text, .arena-card__go { position: relative; } /* above the art, whose filter makes its own layer */
 /* "Fight <mentor> in the Arena" on the lesson-complete screen (owner 2026-12-13). */
 .ui-btn--sun { --face: #ffcf5c; --side: #d9952a; --text: #2a1a05; }
+/* ---------- Islanders (owner 2026-12-13) ---------- */
+.arena__mode--islanders { background: linear-gradient(135deg, #4fb8ff, #2a6fdb); color: #fff; }
+.arena__islanders { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 10px; }
+.islander { all: unset; box-sizing: border-box; position: relative; display: grid; justify-items: center; gap: 2px; width: 100%; padding: 8px 6px 10px; border-radius: 18px; background: linear-gradient(180deg, #efe8ff, #fff); box-shadow: var(--shadow-sm); cursor: pointer; text-align: center; }
+.islander img { width: 100%; aspect-ratio: 3 / 4; object-fit: contain; object-position: bottom; }
+.islander b { font-weight: 900; font-size: 0.95rem; color: var(--c-ink); }
+.islander__power { font-size: 0.72rem; font-weight: 800; color: #6b3fd1; line-height: 1.2; }
+.islander__badge { position: absolute; top: 6px; left: 6px; padding: 1px 7px; border-radius: 999px; background: var(--c-mint, #4ee0a6); color: var(--c-ink); font-size: 0.62rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.04em; }
+.islander.is-locked img { filter: saturate(0.55) brightness(0.92); }
+.islander.is-locked .islander__badge { background: #2c2660; color: #fff; }
+.islander:hover, .islander:focus-visible { outline: 3px solid var(--gold, #ffd23f); outline-offset: 2px; }
+.battle__face--islander { object-fit: cover; object-position: 50% 8%; }
+.arena-result__islander { max-height: 260px; width: auto; justify-self: center; }
+/* Islanders have no battle poses yet: the stage animates the front art. */
+.battle__islander[data-pose="hit"] { animation: islander-hit 0.5s ease-in-out 0.2s both; }
+.battle__islander[data-pose="ko"] { animation: islander-ko 0.9s ease-in 0.2s both; }
+.battle__islander[data-pose="cheer"], .battle__islander[data-pose="win"] { animation: islander-bounce 0.6s ease-out 0.7s 2; }
+@keyframes islander-hit { 0%, 100% { translate: -50% 0; filter: none; } 20% { translate: calc(-50% - 6px) 0; filter: brightness(1.8) saturate(0.4); } 40% { translate: calc(-50% + 6px) 0; filter: brightness(1.4); } 60% { translate: calc(-50% - 4px) 0; } 80% { translate: calc(-50% + 3px) 0; } }
+@keyframes islander-ko { to { opacity: 0.15; translate: -50% 18%; rotate: 8deg; } }
+@keyframes islander-bounce { 0%, 100% { translate: -50% 0; } 40% { translate: -50% -10%; } }
+.battle .battle__spot--foe .battle__islander { transform: none; translate: -50% 0; }
+@media (prefers-reduced-motion: reduce) { .battle__islander { animation: none !important; } }
+/* Powers in a fight: the bot's banner, the live card over the stage, your Power button. */
+.battle__banner { position: absolute; z-index: 4; left: 50%; top: 38%; translate: -50% -50%; margin: 0; padding: 6px 18px; border-radius: 14px; background: linear-gradient(135deg, var(--c-coral, #ff6b8b), var(--c-purple, #9945ff)); color: #fff; font-weight: 900; font-size: clamp(1.1rem, 5cqw, 1.8rem); font-style: italic; border: 3px solid var(--gold, #ffd23f); white-space: nowrap; animation: power-pop 0.5s ease-out both; pointer-events: none; }
+@keyframes power-pop { from { scale: 0.4; opacity: 0; } 70% { scale: 1.1; opacity: 1; } to { scale: 1; } }
+.battle__powercard { position: absolute; z-index: 3; inset: 8px 8px auto auto; width: min(320px, calc(100% - 16px)); max-height: calc(100% - 16px); overflow: auto; padding: 10px 12px; border-radius: 16px; background: rgba(255, 255, 255, 0.97); color: var(--c-ink); box-shadow: 0 8px 24px rgba(20, 16, 48, 0.35); border: 3px solid var(--c-sky, #4fb8ff); }
+.battle__powercard--foe { border-color: var(--c-coral, #ff6b8b); inset: auto auto 8px 8px; max-height: 58%; }
+.battle__powerwho { margin: 0 24px 4px 0; font-size: 0.72rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.05em; color: #6b3fd1; }
+.battle__powerclose { all: unset; position: absolute; top: 4px; right: 8px; font-size: 1.4rem; font-weight: 900; line-height: 1; cursor: pointer; color: #6b6488; }
+.battle__powernote { position: absolute; z-index: 3; left: 8px; right: 8px; top: 40px; margin: 0; padding: 6px 10px; border-radius: 10px; background: rgba(20, 16, 48, 0.85); color: #fff; font-size: 0.8rem; font-weight: 800; text-align: center; }
+.battle__btn--power:not(:disabled) { background: linear-gradient(135deg, #4fb8ff, #2a6fdb); color: #fff; cursor: pointer; }
+.battle__btn--power.is-none:not(:disabled) { background: var(--navy-2); color: #c9c2ea; }
+.battle__btn--power:disabled { opacity: 0.45; cursor: default; }
+/* Power cards (content/powers.ts via /api/power). */
+.powercard { display: grid; gap: 6px; font-size: 0.85rem; }
+.powercard__src { margin: 0; justify-self: start; padding: 1px 8px; border-radius: 6px; background: rgba(78, 224, 166, 0.2); color: #0a7a4c; font-size: 0.68rem; font-weight: 900; }
+.powercard__title { font-size: 1rem; font-weight: 900; }
+.powercard__rows { margin: 0; display: grid; gap: 2px; }
+.powercard__rows div { display: flex; justify-content: space-between; gap: 10px; }
+.powercard__rows dt { color: #5b5675; font-weight: 700; }
+.powercard__rows dd { margin: 0; font-weight: 900; font-variant-numeric: tabular-nums; }
+.powercard__list { margin: 0; padding-left: 1.2em; display: grid; gap: 2px; }
+.powercard__list li span { font-weight: 700; }
+.powercard__list li { display: list-item; }
+.powercard__list li b { float: right; font-variant-numeric: tabular-nums; }
+.powercard__list small { color: #6b6488; }
+.is-up { color: #0a9e61; }
+.is-down { color: #d23a5a; }
+.powercard__gauge { display: grid; gap: 4px; }
+.powercard__bar { position: relative; height: 10px; border-radius: 99px; background: linear-gradient(90deg, #4ee0a6, #ffd23f, #ff6b8b); }
+.powercard__bar i { position: absolute; top: -3px; width: 6px; height: 16px; translate: -50% 0; border-radius: 3px; background: var(--c-ink, #1d1640); }
+.powercard__ends { display: flex; justify-content: space-between; gap: 6px; font-size: 0.75rem; }
+.powercard__check { margin: 0; padding-left: 1.2em; font-weight: 700; }
+.powercard__text { margin: 0; line-height: 1.4; }
+.powercard__warn { margin: 0; padding: 6px 8px; border-radius: 8px; background: #fff3d6; color: #6a4a00; font-weight: 800; font-size: 0.78rem; }
+.powercard--compact .powercard__text { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.islander .islander__lock { width: 12px; height: 12px; aspect-ratio: auto; vertical-align: -2px; }
+.islander__badge { display: inline-flex; align-items: center; gap: 3px; }
+.arena__islanders { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
+.islander.is-locked .islander__badge { background: #ffd23f; color: var(--c-ink, #1d1640); }
+.islander .islander__lock { width: 13px; height: 13px; }
+/* Power layout fixes: the banner sits at the top, the bot's card under it across the stage; list rows on one line. */
+.battle__banner { top: 8px; translate: -50% 0; }
+.battle__powercard--foe { inset: auto 8px 8px 8px; width: auto; max-height: calc(100% - 64px); }
+.powercard__list { padding: 0; list-style: none; }
+.powercard__list li { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.powercard__list li b { float: none; flex: none; }
+.powercard__list li span { min-width: 0; }
+/* Character sheet (owner 2026-12-13): tap any character to see their power, perk and price. */
+.pchar__card-power { font-size: 0.68rem; font-weight: 800; color: #6b3fd1; line-height: 1.15; }
+.csheet { width: min(460px, calc(100vw - 24px)); max-height: calc(100dvh - 32px); padding: 0; border: 0; border-radius: 26px; background: #fff; color: var(--c-ink, #1d1640); box-shadow: 0 20px 60px rgba(20, 16, 48, 0.45); }
+.csheet::backdrop { background: rgba(20, 16, 48, 0.55); }
+.csheet__body { position: relative; display: grid; gap: 12px; padding: 18px; }
+.csheet__close { all: unset; position: absolute; top: 10px; right: 14px; font-size: 1.8rem; font-weight: 900; line-height: 1; cursor: pointer; color: #6b6488; }
+.csheet__head { display: grid; grid-template-columns: 120px 1fr; gap: 12px; align-items: end; }
+.csheet__art { width: 120px; aspect-ratio: 2 / 3; object-fit: contain; object-position: bottom; border-radius: 18px; background: linear-gradient(180deg, #efe8ff, #fff); }
+.csheet__who { display: grid; gap: 2px; }
+.csheet__tier { justify-self: start; padding: 2px 9px; border-radius: 999px; background: #ffd23f; font-size: 0.7rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.05em; }
+.csheet__name { font-family: var(--f-head); font-size: 1.9rem; font-weight: 900; line-height: 1.05; }
+.csheet__style, .csheet__hp { margin: 0; color: #5b5675; font-weight: 700; }
+.csheet__hp { color: #e2506b; font-weight: 900; font-size: 0.85rem; }
+.csheet__block { display: grid; gap: 4px; padding: 12px; border-radius: 18px; background: #f6f2ff; }
+.csheet__label { margin: 0; font-size: 0.72rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.06em; color: #6b3fd1; }
+.csheet__label small { margin-left: 6px; padding: 1px 6px; border-radius: 6px; background: #e8e0ff; text-transform: none; letter-spacing: 0; font-weight: 800; }
+.csheet__power { font-size: 1.2rem; font-weight: 900; }
+.csheet__what { margin: 0; font-weight: 600; line-height: 1.4; }
+.csheet__note { margin: 0; font-size: 0.82rem; font-weight: 700; color: #5b5675; }
+.csheet__sample { display: grid; gap: 6px; margin-top: 4px; padding: 10px; border-radius: 14px; background: #fff; border: 2px solid #d9cfff; }
+.csheet__actions { display: grid; gap: 8px; }
+.csheet__battle { text-align: center; }
+.csheet { margin: auto; }
+.battle__powercard--foe { inset: 52px auto 8px 8px; width: min(58%, 300px); max-height: none; }
+/* ---------- Powers, redesigned (owner 2026-12-13: "think like a designer, take spacing into account") ----------
+   The banner pops in the middle of the stage and fades; the card is a strip under the stage, never over the fighters. */
+.battle__banner { top: 42%; translate: -50% -50%; animation: power-banner 2.2s ease-out both; }
+@keyframes power-banner { 0% { scale: 0.4; opacity: 0; } 15% { scale: 1.08; opacity: 1; } 25% { scale: 1; } 75% { opacity: 1; } 100% { opacity: 0; scale: 1; } }
+.battle__status[hidden] { display: none; }
+.battle__powercard, .battle__powerclose { display: none; }
+.battle__power { display: grid; gap: 8px; padding: 12px 14px; border-radius: 20px; background: #fff; color: var(--c-ink, #1d1640); box-shadow: var(--shadow-sm); border-left: 6px solid var(--c-sky, #4fb8ff); animation: power-in 0.3s ease-out both; }
+.battle__power--foe { border-left-color: var(--c-coral, #ff6b8b); }
+@keyframes power-in { from { opacity: 0; translate: 0 -6px; } }
+.battle__power-who { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0; }
+.battle__power-who b { font-size: 0.95rem; font-weight: 900; }
+.battle__power-close { all: unset; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #f1ecff; color: #5b5675; font-size: 1.1rem; font-weight: 900; cursor: pointer; flex: none; }
+.battle__power-close:focus-visible { outline: 3px solid var(--gold, #ffd23f); }
+.battle__power-wait { margin: 0; color: #5b5675; font-weight: 700; }
+/* The strip: source and title on one line, then up to 3 single-line facts, then the warning in small type. */
+.powercard--strip { grid-template-columns: 1fr auto; column-gap: 10px; row-gap: 6px; font-size: 0.85rem; }
+.powercard--strip .powercard__title { grid-column: 1; grid-row: 1; align-self: center; font-size: 0.85rem; color: #5b5675; font-weight: 800; }
+.powercard--strip .powercard__src { grid-column: 2; grid-row: 1; align-self: center; }
+.powercard--strip > :not(.powercard__title):not(.powercard__src) { grid-column: 1 / -1; }
+.powercard--strip .powercard__list { gap: 4px; counter-reset: pc; }
+.powercard--strip .powercard__list li { counter-increment: pc; padding: 5px 0; border-top: 1px solid #eee8fb; }
+.powercard--strip .powercard__list li:first-child { border-top: 0; padding-top: 0; }
+.powercard--strip .powercard__list li span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 800; }
+.powercard--strip .powercard__list li span::before { content: counter(pc) ". "; color: #9a92bd; }
+.powercard--strip .powercard__rows div { padding: 4px 0; border-top: 1px solid #eee8fb; }
+.powercard--strip .powercard__rows div:first-child { border-top: 0; padding-top: 0; }
+.powercard--strip .powercard__text { -webkit-line-clamp: 2; display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; }
+.powercard--strip .powercard__check { display: none; }
+.powercard--strip .powercard__warn { padding: 0; background: none; color: #8a6a12; font-size: 0.74rem; font-weight: 700; }
+.powercard__sub { display: block; color: #6b6488; font-size: 0.75rem; font-weight: 600; }
+.powercard__list li span { display: grid; }
+.powercard--strip .powercard__list li span { display: block; }
+/* Sheet sample: label above value for the list, so nothing wraps mid-phrase. */
+.csheet__sample .powercard__list li { align-items: center; padding: 4px 0; border-top: 1px solid #eee8fb; }
+.csheet__sample .powercard__list li:first-child { border-top: 0; }
+.powercard--strip .powercard__list li span::before { content: none; }
+/* Short screens: while a power card is open it replaces the stage, so the question and answers stay in view. */
+@media (max-height: 760px) and (max-width: 700px) {
+  .battle.has-power .battle__stage { display: none; }
+  .battle.has-power .battle__power { min-height: 150px; align-content: start; }
+}

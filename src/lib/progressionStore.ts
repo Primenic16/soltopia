@@ -1,7 +1,7 @@
 "use client";
 // Browser storage for progression (localStorage). One key, versioned.
 // Kept separate from the pure rules so a server database can replace it later.
-import { applyMentorFight, toggleGear, type ArenaOutcome } from "./arena";
+import { applyMentorFight, applyIslanderFight, toggleGear, type ArenaOutcome } from "./arena";
 import { buy, buyFreeze, openChest, readTopia, referralReward, shareReward } from "./topia";
 import { useSyncExternalStore } from "react";
 import {
@@ -72,6 +72,10 @@ export function useProgression(): ProgressionState {
 export const localDay = () => new Date().toLocaleDateString("en-CA"); // YYYY-MM-DD
 
 export const progression = {
+  /** The current save, read once (for one-off decisions outside React, like a deep link). */
+  get(): ProgressionState {
+    return load();
+  },
   /** Re-reads storage first so a stale tab cannot double-pay. */
   complete(result: MissionResult) {
     loaded = false;
@@ -122,6 +126,14 @@ export const progression = {
     loaded = false;
     const s = load();
     const r = applyMentorFight(readTopia(s.topia), world, outcome, localDay(), new Date());
+    save({ ...s, topia: r.state });
+    return r.award;
+  },
+  /** Records an islander fight (Arena): small win pay, same daily cap as mentor rematches. */
+  arenaIslander(outcome: ArenaOutcome) {
+    loaded = false;
+    const s = load();
+    const r = applyIslanderFight(readTopia(s.topia), outcome, localDay(), new Date());
     save({ ...s, topia: r.state });
     return r.award;
   },

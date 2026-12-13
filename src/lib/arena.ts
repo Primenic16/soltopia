@@ -195,3 +195,45 @@ export function poseArt(mentor: string, pose: BattlePose): string | null {
   // The idle pose is the ready stance; its file is ready.webp.
   return use && ready.includes(use) ? `/art/flat/mentors/${mentor}/battle/${use === "idle" ? "ready" : use}.webp` : null;
 }
+
+// ---------- Islanders (owner 2026-12-13): fight the player characters as bots ----------
+// Same match rules as mentor fights. Starters have no power; every other islander fires their CoinGecko
+// superpower once a match. Rewards are small and share the mentor rematch cap (no new economy).
+
+/** Islander bots by tier: about as sharp as the mentors of Worlds 1 to 4. */
+export const ISLANDER_BOT: Record<0 | 1 | 2 | 3, BotProfile> = {
+  0: { accuracy: 0.55, fastS: 5, slowS: 9 },
+  1: { accuracy: 0.62, fastS: 4.5, slowS: 8.5 },
+  2: { accuracy: 0.7, fastS: 4, slowS: 8 },
+  3: { accuracy: 0.78, fastS: 3.5, slowS: 7.5 },
+};
+
+/** The one question an islander fires their power on: never the first or the last, so it lands mid-fight. */
+export function botPowerTurn(seed: string, n: number): number {
+  if (n < 3) return Math.max(0, n - 1);
+  return 1 + Math.floor(seeded(`${seed}|power`)() * (n - 2));
+}
+
+/** The bot's answers for a match. With a power, the power question is answered right (the power helped);
+ *  that's the only change, and it happens on one question at most. */
+export function islanderAnswers(bot: BotProfile, seed: string, n: number, hasPower: boolean): { correct: boolean; ms: number; power: boolean }[] {
+  const rand = seeded(`${seed}|bot`);
+  const turn = hasPower ? botPowerTurn(seed, n) : -1;
+  return Array.from({ length: n }, (_, k) => {
+    const a = botAnswer(bot, rand);
+    return k === turn ? { ...a, correct: true, power: true } : { ...a, power: false };
+  });
+}
+
+/** Records an islander fight: a win pays ARENA.rematchWin, on the same daily cap as mentor rematches. */
+export function applyIslanderFight(t0: TopiaState, outcome: ArenaOutcome, today: string, now: Date): { state: TopiaState; award: ArenaAward } {
+  const t = readTopia(t0);
+  const a = readArena(t);
+  const tally: ArenaState = { ...a, wins: a.wins + (outcome === "win" ? 1 : 0), losses: a.losses + (outcome === "loss" ? 1 : 0), draws: a.draws + (outcome === "draw" ? 1 : 0) };
+  const none: ArenaAward = { topia: 0, gear: null, firstWin: false, capped: false };
+  if (outcome !== "win") return { state: { ...t, arena: tally }, award: none };
+  const n = a.paid?.day === today ? a.paid.n : 0;
+  if (n >= ARENA.rematchPaidPerDay) return { state: { ...t, arena: tally }, award: { ...none, capped: true } };
+  const paid = grant(t, { topia: ARENA.rematchWin, chest: null, lines: [{ label: "Arena islander win", topia: ARENA.rematchWin }] }, `arena-islander-${now.getTime()}`, now);
+  return { state: { ...paid, arena: { ...tally, paid: { day: today, n: n + 1 } } }, award: { topia: ARENA.rematchWin, gear: null, firstWin: false, capped: false } };
+}
