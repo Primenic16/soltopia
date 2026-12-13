@@ -315,7 +315,8 @@ function Match({ mentor, questions, seed, name, look, worldTitle, onQuit, onDone
         <div className="battle__bg" style={bg ? { backgroundImage: `url(${bg})` } : undefined} aria-hidden />
         <div className={`battle__spot battle__spot--foe ${fx?.toThem ? "is-hit" : ""} ${fx?.toYou ? "is-lunge-foe" : ""}`} key={`foe-${i}-${reveal}`}>
           <span className="battle__ring battle__ring--red" />
-          {who && <ArtSlot id={reveal ? (bot[i].correct ? who.moods.cheer : who.moods.wrong) : botDone ? who.moods.hello : who.moods.think} className="battle__mentor" alt={foe} />}
+          {/* Full-body art: the mood poses are cut at the hips, so they can't stand on a ring. */}
+          {who && <ArtSlot id={who.art} className="battle__mentor" alt={foe} />}
           {fx?.toThem ? <span className="battle__dmg">-{fx.toThem}</span> : null}
         </div>
         <div className={`battle__spot battle__spot--me ${fx?.toYou ? "is-hit-late" : ""} ${fx?.toThem ? "is-lunge" : ""}`} key={`me-${i}-${reveal}`}>

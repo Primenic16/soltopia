@@ -2051,3 +2051,13 @@ button.battle__btn:focus-visible, .battle__move:focus-visible { outline: 3px sol
 .battle .battle__ring--red { border-width: 5px; background: rgba(255, 107, 139, 0.32); box-shadow: none; }
 .battle .battle__ring--blue { background: rgba(79, 184, 255, 0.32); box-shadow: none; }
 .battle .battle__spot--me .battle__ring { bottom: 8%; }
+/* Rings centred on the soles (lead 2026-12-13): the ring's middle sits exactly at the spot's bottom edge,
+   which is where the full-body art's feet are (the art is cropped tight to the feet). */
+.battle .battle__ring, .battle .battle__spot--me .battle__ring { bottom: 0; transform: translate(-50%, 50%); }
+/* Your feet and ring stay in view (the reference shows the ring around the feet). */
+.battle .battle__spot--me { bottom: 5%; height: 92%; }
+@media (max-width: 700px) { .battle .battle__spot--me { bottom: 6%; height: 88%; } }
+.battle .battle__spot--foe { right: 13%; bottom: 30%; height: 60%; }
+@media (max-width: 700px) { .battle .battle__spot--foe { right: 6%; bottom: 34%; height: 56%; } }
+/* The layered player figure has ~4.5% empty canvas under the feet (build_*.webp). Re-check when the 19 characters replace it. */
+.battle .battle__spot--me .battle__ring { bottom: 4.5%; }
