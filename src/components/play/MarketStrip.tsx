@@ -72,32 +72,41 @@ export function MarketStrip() {
       {load.status === "ready" && (() => {
         const weather = marketWeather(load.data.market?.capChangePct);
         const line = weatherLine(load.data.market?.capChangePct);
+        const m = load.data.market;
+        const fg = m?.fearGreed;
+        const marketAt = load.data.marketAt ?? load.data.fetchedAt;
+        const coins = tiles(load.data).filter((t) => t.key !== "cap");
+        const arrow = (d: Tile["dir"]) => (d === "up" ? "▲" : d === "down" ? "▼" : "●");
         return (
           <div className="mstrip__body" data-weather={weather ?? undefined}>
-            <span className="mstrip__grid">
-              {tiles(load.data).map((t) => (
-                <span key={t.key} className={`mstrip__tile mstrip__tile--${t.key} is-${t.dir} is-${t.size}`}>
+            <span className="mstrip__head">
+              {m && (
+                <span className={`mstrip__stat is-${m.capDir}`}>
+                  <span className="mstrip__label">Whole crypto market</span>
+                  <LiveSource endpoint="/global" fetchedAt={marketAt} className="mstrip__value"><b>{m.cap}</b></LiveSource>
+                  <span className="mstrip__change">
+                    {m.capChange && <><span aria-hidden>{arrow(m.capDir)}</span> {m.capChange} <small>24h</small></>}
+                    {m.btcDominance && <small> · BTC share <LiveSource endpoint="/global" fetchedAt={marketAt}><b>{m.btcDominance}</b></LiveSource></small>}
+                  </span>
+                </span>
+              )}
+              {fg && (
+                <span className="mstrip__stat mstrip__fg" style={{ "--fg": fg.value } as React.CSSProperties}>
+                  <span className="mstrip__label">Fear &amp; Greed</span>
+                  <span className="mstrip__fg-row">
+                    <LiveSource endpoint="/global" fetchedAt={marketAt} className="mstrip__value"><b>{fg.value}</b></LiveSource>
+                    <span className="mstrip__fg-word">{fg.label}</span>
+                  </span>
+                  <span className="mstrip__fg-bar" role="img" aria-label={`Fear and Greed index ${fg.value} out of 100: ${fg.label}`}><i /></span>
+                </span>
+              )}
+            </span>
+            <span className="mstrip__coins">
+              {coins.map((t) => (
+                <span key={t.key} className={`mstrip__coin is-${t.dir}`}>
                   <span className="mstrip__label">{t.label}</span>
-                  <LiveSource endpoint={t.endpoint} fetchedAt={t.at} className="mstrip__value">
-                    <b>{t.value}</b>
-                  </LiveSource>
-                  {t.change ? (
-                    <span className="mstrip__change">
-                      <span aria-hidden>{t.dir === "up" ? "▲" : t.dir === "down" ? "▼" : "●"}</span> {t.change}
-                      {t.note && <small> {t.note}</small>}
-                    </span>
-                  ) : (
-                    t.note && <span className="mstrip__change mstrip__change--note">{t.note}</span>
-                  )}
-                  {t.size === "big" && load.data.market?.btcDominance && (
-                    <span className="mstrip__share">
-                      BTC share{" "}
-                      <LiveSource endpoint="/global" fetchedAt={t.at}>
-                        <b>{load.data.market.btcDominance}</b>
-                      </LiveSource>{" "}
-                      of the market
-                    </span>
-                  )}
+                  <LiveSource endpoint={t.endpoint} fetchedAt={t.at} className="mstrip__value"><b>{t.value}</b></LiveSource>
+                  {t.change && <span className="mstrip__change"><span aria-hidden>{arrow(t.dir)}</span> {t.change}</span>}
                 </span>
               ))}
             </span>
@@ -106,7 +115,7 @@ export function MarketStrip() {
                 <ArtSlot id={ARNOLD.art} className="mstrip__gecko" decorative />
                 <span>
                   <b>Arnold:</b>{" "}
-                  <LiveSource endpoint="/global" fetchedAt={load.data.marketAt ?? load.data.fetchedAt}>
+                  <LiveSource endpoint="/global" fetchedAt={marketAt}>
                     {line}
                   </LiveSource>
                 </span>
@@ -139,6 +148,8 @@ export function MarketStrip() {
               <dd>The price of one coin in US dollars, and how much it moved in the last 24 hours. HYPE is Hyperliquid&apos;s coin.</dd>
               <dt>The weather</dt>
               <dd>Arnold&apos;s line under the numbers says what the whole market did in the last 24 hours: sunny when it&apos;s up 1% or more, rainy when it&apos;s down 1% or more, cloudy in between. It describes yesterday; it isn&apos;t a forecast.</dd>
+              <dt>Fear &amp; Greed</dt>
+              <dd>CoinGecko&apos;s own mood score for the whole market, from 0 (extreme fear) to 100 (extreme greed). It describes how people feel right now; it doesn&apos;t say what prices will do.</dd>
               <dt>BTC share</dt>
               <dd>How much of the whole market is Bitcoin. Crypto people call it &ldquo;Bitcoin dominance&rdquo;.</dd>
             </dl>

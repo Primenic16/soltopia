@@ -106,10 +106,10 @@ export async function getMarkets(ids: string[], vsCurrency = "usd"): Promise<Mar
 }
 
 /** The whole crypto market (/global), trimmed to what the lessons use. */
-export type GlobalRow = { totalMarketCapUsd: number; btcDominance: number; ethDominance: number | null; change24h: number | null; activeCryptos: number | null };
+export type GlobalRow = { totalMarketCapUsd: number; btcDominance: number; ethDominance: number | null; change24h: number | null; activeCryptos: number | null; fearGreed: { value: number; sentiment: string } | null };
 
 export async function getGlobal(): Promise<GlobalRow> {
-  const r = await cgGet<{ data: { total_market_cap?: Record<string, number>; market_cap_percentage?: Record<string, number>; market_cap_change_percentage_24h_usd?: number; active_cryptocurrencies?: number } }>("/global");
+  const r = await cgGet<{ data: { total_market_cap?: Record<string, number>; market_cap_percentage?: Record<string, number>; market_cap_change_percentage_24h_usd?: number; active_cryptocurrencies?: number; fear_and_greed_index?: { value?: number; sentiment?: string } } }>("/global");
   const d = r.data ?? {};
   return {
     totalMarketCapUsd: d.total_market_cap?.usd ?? NaN,
@@ -117,6 +117,8 @@ export async function getGlobal(): Promise<GlobalRow> {
     ethDominance: d.market_cap_percentage?.eth ?? null,
     change24h: d.market_cap_change_percentage_24h_usd ?? null,
     activeCryptos: d.active_cryptocurrencies ?? null,
+    // CoinGecko's own Fear & Greed index (0-100, in /global on all plans).
+    fearGreed: typeof d.fear_and_greed_index?.value === "number" ? { value: d.fear_and_greed_index.value, sentiment: d.fear_and_greed_index.sentiment ?? "" } : null,
   };
 }
 

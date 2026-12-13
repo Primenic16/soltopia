@@ -15,7 +15,6 @@ import { missionHref } from "./CampaignMap";
 import { PlayShell } from "./PlayShell";
 import { ArnoldBillboard } from "./ArnoldScreens";
 import { MarketStrip } from "./MarketStrip";
-import { MarketStalls } from "./MarketStalls";
 import { rivalFor, RIVALS } from "@/content/rivalFlirt";
 import { demoOn } from "@/lib/campaign/unlocks";
 
@@ -65,41 +64,15 @@ function Home({ p, campaign }: { p: ProgressionState; campaign: CampaignIndex })
         <Continue h={h} />
       </div>
 
+      {/* Today's two daily things right after Continue (owner 2026-12-13: "organize the screen in order of priority"). */}
+      <RivalCard p={p} />
+      <QuestCard p={p} day={day} />
+
       <div className="home__stats">
         <StatTile href="/play/map" icon={Icon.target} tone="mint" label="Missions" value={h.cleared} unit="Total" sub={`of ${h.playable}`} />
         <StatTile href="/play/sollie" icon={Icon.bolt} label="XP" value={p.xp} unit="Total" sub={xpToday(p, day) >= goal ? "Daily goal ✓" : `${xpToday(p, day)}/${goal} today`} />
         <StatTile href="/play/sollie" icon={Icon.flame} tone="sun" label="Streak" value={streak} unit={streak === 1 ? "day" : "days"} sub={streak ? "in a row" : "Play today"} />
       </div>
-
-      {/* Arnold's live board (owner picked "Billboard + Arnold's Desk", 2026-12-11). Real CoinGecko data or "No signal". */}
-      <ArnoldBillboard />
-
-      {/* Market stalls: the top coins by market cap, live from CoinGecko (owner 2026-12-12). */}
-      <MarketStalls />
-
-      <Card className="home__island" label="Island progress">
-        <div className="sx-card__head">
-          <div>
-            <h2 className="sx-title">Island progress</h2>
-            <p className="sx-sub">{`${h.cleared} of ${h.playable} missions cleared`}</p>
-          </div>
-          <p className="home__pct">{pct}%</p>
-        </div>
-        <Slider value={pct / 100} label={`Island progress: ${h.cleared} of ${h.playable} missions cleared`} />
-      </Card>
-
-      <Card className="home__week" label="Your week">
-        <div className="sx-card__head">
-          <h2 className="sx-title">Your week</h2>
-          <Chip tone={weekTotal ? "mint" : undefined}>{plural(weekTotal, "mission")}</Chip>
-        </div>
-        <BarChart
-          compact={weekTotal === 0}
-          label={`Missions you finished each day this week: ${week.map((d) => `${fmtDay(d.day)} ${d.count}`).join(", ")}`}
-          data={week.map((d, i) => ({ key: d.day, label: DAY_LETTERS[i], value: d.count, highlight: d.isToday, faded: d.isFuture, title: `${fmtDay(d.day)}: ${plural(d.count, "mission")}` }))}
-        />
-        {weekTotal === 0 && <p className="sx-chart__empty">No missions yet this week. Finish one and its bar shows up here.</p>}
-      </Card>
 
       <section className="sx-section home__worlds" aria-label="My worlds">
         <div className="sx-section__head">
@@ -128,10 +101,35 @@ function Home({ p, campaign }: { p: ProgressionState; campaign: CampaignIndex })
         </div>
       </section>
 
-      <QuestCard p={p} day={day} />
+      <Card className="home__island" label="Island progress">
+        <div className="sx-card__head">
+          <div>
+            <h2 className="sx-title">Island progress</h2>
+            <p className="sx-sub">{`${h.cleared} of ${h.playable} missions cleared`}</p>
+          </div>
+          <p className="home__pct">{pct}%</p>
+        </div>
+        <Slider value={pct / 100} label={`Island progress: ${h.cleared} of ${h.playable} missions cleared`} />
+      </Card>
+
+      <Card className="home__week" label="Your week">
+        <div className="sx-card__head">
+          <h2 className="sx-title">Your week</h2>
+          <Chip tone={weekTotal ? "mint" : undefined}>{plural(weekTotal, "mission")}</Chip>
+        </div>
+        <BarChart
+          compact={weekTotal === 0}
+          label={`Missions you finished each day this week: ${week.map((d) => `${fmtDay(d.day)} ${d.count}`).join(", ")}`}
+          data={week.map((d, i) => ({ key: d.day, label: DAY_LETTERS[i], value: d.count, highlight: d.isToday, faded: d.isFuture, title: `${fmtDay(d.day)}: ${plural(d.count, "mission")}` }))}
+        />
+        {weekTotal === 0 && <p className="sx-chart__empty">No missions yet this week. Finish one and its bar shows up here.</p>}
+      </Card>
+
+      {/* Arnold's live board (owner picked "Billboard + Arnold's Desk", 2026-12-11). Real CoinGecko data or "No signal". */}
+      <ArnoldBillboard />
+
       <TopiaCard p={p} />
       <LearnCard campaign={campaign} />
-      <RivalCard p={p} />
     </div>
   );
 }

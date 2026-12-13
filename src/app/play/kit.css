@@ -1806,25 +1806,11 @@ svg.icon-solid path { stroke: none !important; }
 .cshop__label { font-size: var(--fs-xs); font-weight: 800; line-height: 1.2; }
 .cshop__price { font-size: var(--fs-xs); font-weight: 900; display: inline-flex; align-items: center; gap: 3px; }
 /* Home, desktop: the live CoinGecko strip goes full-width at the very top, above the columns (owner
-   2026-12-12: "CoinGecko needs to be at the top"; phones already had it there). Compact: the six tiles
-   sit in one row, with Arnold's line and the footer on one line under them. */
+   2026-12-12: "CoinGecko needs to be at the top"; phones already had it there). */
 @media (min-width: 900px) {
-  .play .home {
-    grid-template-areas: "strip strip strip" "hello hello hello" "hero hero stats" "hero hero island" "week week rival" "worlds worlds worlds" "arnold quest quest" "arnold topia topia" "arnold learn learn";
-  }
   .play .home > .mstrip { grid-area: strip; margin: 0; }
-  .play .home .mstrip__grid { grid-template-columns: minmax(0, 2.1fr) repeat(5, minmax(0, 1fr)); }
-  .play .home .mstrip__grid--wait { min-height: 96px; }
-  .play .home .mstrip__tile.is-big, .play .home .mstrip__tile.is-hero, .play .home .mstrip__tile.is-small { grid-column: auto; padding: 8px 12px; }
-  .play .home .mstrip__tile.is-big .mstrip__value { font-size: 1.9rem; }
-  .play .home .mstrip__tile.is-big .mstrip__change { font-size: var(--fs-sm); }
-  .play .home .mstrip__tile.is-hero .mstrip__value, .play .home .mstrip__tile.is-small .mstrip__value { font-size: 1.3rem; }
-  .play .home .mstrip__body { display: grid; grid-template-columns: 1fr auto; column-gap: 16px; align-items: center; }
-  .play .home .mstrip__grid { grid-column: 1 / -1; }
-  .play .home .mstrip__weather { margin: 8px 2px 0; }
-  .play .home .mstrip__gecko { width: 28px; height: 28px; }
-  .play .home .mstrip__foot { margin-top: 8px; }
 }
+
 /* Pick your character (content/players.ts, CharacterPicker.tsx). Whole drawings, portrait 2:3. */
 .pchar { display: grid; gap: 14px; }
 .pchar__stage { display: grid; grid-template-columns: 140px 1fr; gap: 14px; align-items: center; }
@@ -1845,3 +1831,44 @@ svg.icon-solid path { stroke: none !important; }
 .pchar__card-name { font-size: var(--fs-sm); font-weight: 900; }
 .pchar__card-tag { display: inline-flex; align-items: center; gap: 3px; font-size: var(--fs-xs); font-weight: 800; color: var(--c-ink-soft); }
 @media (min-width: 900px) { .pchar__stage { grid-template-columns: 200px 1fr; } .pchar__big { width: 200px; } }
+
+/* Compact market widget (owner 2026-12-13: "a better, more compressed widget ... show also fear and greed").
+   Top row: whole market + CoinGecko's Fear & Greed; then the five featured coins in one row; Arnold's line. */
+.mstrip__body { display: grid; gap: 8px; padding: 10px; }
+.mstrip__head { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 8px; }
+.mstrip__stat { display: grid; gap: 1px; min-width: 0; padding: 8px 10px; border: var(--line-thin) solid var(--c-ink); border-radius: var(--r-md); background: var(--c-sky-soft); }
+.mstrip__stat .mstrip__value { font-size: clamp(1.3rem, 6vw, 1.7rem); }
+.mstrip__stat .mstrip__change { font-size: var(--fs-xs); white-space: normal; }
+.mstrip__stat.is-up .mstrip__change > :not(small) { color: #087a4b; }
+.mstrip__stat.is-down .mstrip__change { color: #c42746; }
+.mstrip__stat .mstrip__change small { color: var(--c-ink-soft); font-weight: 700; }
+.mstrip__fg { background: #fff4d6; }
+.mstrip__fg-row { display: flex; align-items: baseline; gap: 6px; min-width: 0; }
+.mstrip__fg-word { font-size: var(--fs-xs); font-weight: 900; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mstrip__fg-bar { position: relative; height: 8px; margin-top: 4px; border-radius: 99px; background: linear-gradient(90deg, #e0405e, #f39a3d 35%, #f5d547 50%, #8fd36a 65%, #1fae6b); }
+.mstrip__fg-bar i { position: absolute; top: 50%; left: calc(var(--fg) * 1%); width: 12px; height: 12px; translate: -50% -50%; border-radius: 50%; background: #fff; border: 2px solid var(--c-ink); }
+.mstrip__coins { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.mstrip__coin { display: grid; gap: 0; min-width: 0; padding: 6px 7px; border-radius: var(--r-sm); background: var(--c-sun-soft); }
+.mstrip__coin .mstrip__value { font-size: clamp(0.78rem, 3.4vw, 1.05rem); }
+.mstrip__coin .mstrip__change { font-size: 0.68rem; }
+.mstrip__coin.is-up .mstrip__change { color: #087a4b; }
+.mstrip__coin.is-down .mstrip__change { color: #c42746; }
+.mstrip__body .mstrip__weather { margin: 0 2px; }
+.mstrip__body .mstrip__gecko { width: 28px; height: 28px; }
+.mstrip__body .mstrip__foot { margin: 0 2px; }
+@media (min-width: 900px) {
+  .play .home .mstrip__body { grid-template-columns: minmax(0, 1.1fr) minmax(0, 2fr); align-items: stretch; column-gap: 10px; }
+  .play .home .mstrip__head { grid-row: span 1; }
+  .play .home .mstrip__coin { align-content: center; padding: 8px 10px; }
+  .play .home .mstrip__coin .mstrip__value { font-size: 1.25rem; }
+  .play .home .mstrip__coin .mstrip__change { font-size: var(--fs-xs); }
+  .play .home .mstrip__weather, .play .home .mstrip__foot { grid-column: auto; }
+}
+/* Home, desktop, by priority (owner 2026-12-13): market widget, hello, Continue + stats, the day's Rival and
+   Quest, the worlds, then progress, the week and Arnold's board. The Island market stalls left Home (they
+   repeated the widget's five coins). */
+@media (min-width: 900px) {
+  .play .home {
+    grid-template-areas: "strip strip strip" "hello hello hello" "hero hero stats" "hero hero island" "rival rival quest" "worlds worlds worlds" "week week arnold" "topia topia arnold" "learn learn arnold";
+  }
+}
