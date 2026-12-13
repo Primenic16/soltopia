@@ -95,3 +95,9 @@ test("every True Story has text and https source links; Satoshi has none", () =>
     for (const s of v.story.sources) assert.match(s.url, /^https:\/\//);
   }
 });
+
+test("True Story texts are word for word from docs/STORY.md (re-copy when the file changes)", async () => {
+  const { readFileSync } = await import("node:fs");
+  const story = readFileSync(new URL("../docs/STORY.md", import.meta.url), "utf8");
+  for (const v of VILLAINS) for (const t of v.story?.text ?? []) assert.ok(story.includes(t), `${v.id}: "${t.slice(0, 60)}…" not in STORY.md`);
+});

@@ -9,8 +9,9 @@ import { VILLAIN_QUESTIONS, VILLAIN_QUESTIONS_PER_FIGHT } from "@/content/villai
 
 // GET /api/arena?world=<id>&seed=<text>  →  { questions: ChoiceStep[] }
 // GET /api/arena?villain=<id>&seed=<text>: a Rug Mountain fight (docs/STORY.md). A lair uses its world's lessons,
-// the summit mixes all six worlds, Satoshi uses World 1 (Bitcoin basics) until the lessons session supplies his set.
-// Each villain's own scam-topic questions (content/villainQuestions.ts, empty for now) are mixed in.
+// the summit mixes all six worlds. Each villain's own scam-topic questions (content/villains/<id>.json) go in:
+// 3 per lair, 4 at the summit, with fewer live questions (2, then 1) so the world's lessons still count.
+// Satoshi's fight is his set only (Bitcoin's history), with no live data.
 // A mentor fight's questions: plain multiple-choice questions from that world's lessons, so each fits
 // in 10 seconds, plus 2 or 3 live ones built here from CoinGecko data fetched in the last 15 minutes
 // (owner 2026-12-13). If the data is stale or a call fails, the fight is all lesson questions.
@@ -40,8 +41,15 @@ export async function GET(req: Request) {
     [pool[i], pool[j]] = [pool[j], pool[i]];
   }
   // Satoshi's fight is about Bitcoin's history: no live market questions.
-  const live = v?.kind === "epilogue" ? [] : await liveQuestions(world, seed);
-  const own = v ? VILLAIN_QUESTIONS[v.id].slice(0, VILLAIN_QUESTIONS_PER_FIGHT).map((q) => ({ ...q, id: `villain:${v.id}:${q.id}` })) : [];
+  const liveCap = v ? { lair: 2, summit: 1, epilogue: 0 }[v.kind] : ARENA.questions;
+  const live = liveCap === 0 ? [] : (await liveQuestions(world, seed)).slice(0, liveCap);
+  // The villain's own scam-topic questions, a seeded pick from their set (content/villains/<id>.json).
+  const set = v ? [...VILLAIN_QUESTIONS[v.id]] : [];
+  for (let i = set.length - 1; i > 0; i--) {
+    const j = Math.floor(rand() * (i + 1));
+    [set[i], set[j]] = [set[j], set[i]];
+  }
+  const own = v ? set.slice(0, VILLAIN_QUESTIONS_PER_FIGHT[v.kind]).map((q) => ({ ...q, id: `villain:${v.id}:${q.id}` })) : [];
   const mixed = [...own, ...pool].slice(0, ARENA.questions - live.length);
   // Live questions go in at seeded places, never first (the first question sets the scene).
   for (const q of live) mixed.splice(1 + Math.floor(rand() * mixed.length), 0, q);

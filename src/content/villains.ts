@@ -3,7 +3,7 @@
 // and the Shadow Syndicate waits at the summit. After them, Satoshi.
 //
 // Villains are made up. Each is inspired by a real crypto disaster, told on a "True Story" card after the win:
-// facts only, word for word from docs/STORY.md, each with source links (checked 2026-12-13). No jokes about real
+// facts only, word for word from docs/STORY.md (fact-checked: docs/curriculum/STORY_FACTCHECK_2026-12-13.md), each with source links. No jokes about real
 // people, no made-up quotes. If a case changes, update the card and STORY.md together.
 //
 // Art isn't made yet. The game shows a silhouette until a file is listed in VILLAIN_ART_READY or LAIRS_READY
@@ -43,8 +43,9 @@ export const VILLAINS: Villain[] = [
     lesson: "A real coin has a public chain anyone can check.",
     story: {
       title: "OneCoin (2014–2017)",
-      text: ["Investors put in about $4 billion. Its founder Ruja Ignatova disappeared in 2017 and was added to the FBI's Ten Most Wanted list in June 2022. She is still missing."],
+      text: ["Investors put in more than $4 billion. US prosecutors said OneCoin \"lacked a true blockchain\". Its founder Ruja Ignatova disappeared in 2017, was added to the FBI's Ten Most Wanted list in June 2022, and is still wanted by the FBI."],
       sources: [
+        { label: "US DOJ (S.D. New York): charges, 2019", url: "https://www.justice.gov/usao-sdny/pr/manhattan-us-attorney-announces-charges-against-leaders-onecoin-multibillion-dollar" },
         { label: "FBI: Ten Most Wanted, Ruja Ignatova", url: "https://www.fbi.gov/wanted/topten/ruja-ignatova" },
         { label: "NBC News, June 2022", url: "https://www.nbcnews.com/politics/justice-department/cryptoqueen-now-one-fbis-10-wanted-rcna36139" },
       ],
@@ -61,10 +62,10 @@ export const VILLAINS: Villain[] = [
     lesson: "\"Not your keys, not your coins.\"",
     story: {
       title: "Mt. Gox (2014)",
-      text: ["Once the biggest bitcoin exchange, it filed for bankruptcy saying about 850,000 BTC were missing, around 750,000 of them customers'. Who stole them was never fully proven. US prosecutors accused Alexander Vinnik of laundering part of the stolen coins."],
+      text: ["Once the biggest bitcoin exchange, it filed for bankruptcy saying about 850,000 BTC were missing, around 750,000 of them customers'. About 200,000 BTC were found again in March 2014. No one has been convicted of the theft. In 2023, the US Justice Department charged two Russian nationals with laundering about 647,000 of the stolen bitcoins."],
       sources: [
         { label: "TechCrunch, 28 February 2014", url: "https://techcrunch.com/2014/02/28/mt-gox-files-for-bankruptcy/" },
-        { label: "US DOJ (N.D. California): Vinnik indictment, 2017", url: "https://www.justice.gov/usao-ndca/pr/russian-national-and-bitcoin-exchange-charged-21-count-indictment-operating-alleged" },
+        { label: "US DOJ: charges, June 2023", url: "https://www.justice.gov/opa/pr/russian-nationals-charged-hacking-one-cryptocurrency-exchange-and-illicitly-operating-another" },
       ],
     },
   },
@@ -79,10 +80,11 @@ export const VILLAINS: Villain[] = [
     lesson: "Check whether you can sell and whether the liquidity is real. Hype is not value.",
     story: {
       title: "The \"Squid Game\" token (2021)",
-      text: ["It launched on 26 October 2021, rose more than 23,000,000% in a week, then crashed to nearly zero in minutes as its anonymous creators cashed out about $3.38 million. It had no link to Netflix."],
+      text: ["In late October 2021 it rose from about one cent to over $2,800 in about a week. Then it crashed to nearly zero in minutes, and its anonymous creators vanished with an estimated $3.38 million. They were never identified. It had no link to Netflix."],
       sources: [
+        { label: "CoinDesk, 1 November 2021", url: "https://www.coindesk.com/markets/2021/11/01/squid-game-token-crashes-developers-say-theyve-left-the-project/" },
+        { label: "Fortune, 1 November 2021", url: "https://fortune.com/2021/11/01/squid-game-crypto-collapse-scam/" },
         { label: "Gizmodo, November 2021", url: "https://gizmodo.com/squid-game-cryptocurrency-scammers-make-off-with-2-1-m-1847972824" },
-        { label: "Cointelegraph, November 2021", url: "https://cointelegraph.com/news/game-over-squid-game-inspired-crypto-scam-collapses-as-price-crashes-from-2-8k-to-zero" },
       ],
     },
   },
@@ -130,10 +132,11 @@ export const VILLAINS: Villain[] = [
     lesson: "Proof of reserves, and why on-chain transparency matters.",
     story: {
       title: "FTX (2022)",
-      text: ["The exchange collapsed in November 2022. Founder Sam Bankman-Fried was convicted on all seven counts in November 2023 and sentenced to 25 years in March 2024. The judge found customers were defrauded of $8 billion."],
+      text: ["The exchange collapsed in November 2022. Founder Sam Bankman-Fried was convicted on all seven counts in November 2023 and sentenced to 25 years in March 2024. The judge found customers were defrauded of $8 billion. An appeals court upheld the conviction in June 2026."],
       sources: [
         { label: "Bloomberg, 28 March 2024", url: "https://www.bloomberg.com/news/articles/2024-03-28/bankman-fried-is-sentenced-to-25-years-in-prison" },
         { label: "NPR, 28 March 2024", url: "https://www.npr.org/2024/03/28/1241210300/sam-bankman-fried-ftx-sentencing-crimes-crypto-mogul-greed" },
+        { label: "The Block: appeal, 12 June 2026", url: "https://www.theblock.co/news/markets/2026-06-12-appeals-court-rejects-sam-bankman-frieds-bid-for-new-trial-in-ftx-fraud-case-404637" },
       ],
     },
   },
@@ -148,11 +151,12 @@ export const VILLAINS: Villain[] = [
     story: {
       title: "The Bybit hack (21 February 2025)",
       text: [
-        "About $1.5 billion in ETH was stolen, the largest crypto theft ever. The FBI attributed it to North Korea (\"TraderTraitor\", also known as the Lazarus Group).",
-        "The attackers compromised a Safe{Wallet} developer's computer and swapped in malicious code that tricked the signers. The same group was linked by the FBI to the 2022 Ronin bridge hack (about $620 million).",
+        "About $1.5 billion in ETH was stolen, the largest crypto theft on record. The FBI attributed it to North Korea, to a group it calls TraderTraitor (part of the wider Lazarus network).",
+        "According to Safe and its investigators, the attackers compromised a Safe{Wallet} developer's computer and swapped in malicious code that tricked the signers. The same network was linked by the FBI to the 2022 Ronin bridge hack (about $620 million).",
       ],
       sources: [
         { label: "FBI public service announcement I-022625-PSA, 26 February 2025", url: "https://www.ic3.gov/PSA/2025/psa250226" },
+        { label: "Safe Ecosystem Foundation statement", url: "https://safe.global/blog/safe-ecosystem-foundation-statement" },
         { label: "NBC News, February 2025", url: "https://www.nbcnews.com/tech/tech-news/fbi-says-north-korea-was-responsible-15-billion-bybit-hack-rcna193944" },
         { label: "Blockworks: FBI on the Ronin hack, April 2022", url: "https://blockworks.co/news/fbi-says-north-korea-behind-625m-ronin-hack" },
       ],

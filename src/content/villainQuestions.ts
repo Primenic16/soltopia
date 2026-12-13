@@ -1,20 +1,22 @@
-// Scam-topic questions for each Rug Mountain fight (docs/STORY.md). The lessons session writes these; until then
-// every set is empty and villain fights use their world's lesson questions only. Don't invent curriculum here.
-// Format: the same ChoiceStep as lessons (src/lib/lesson/types.ts): kind "choice", prompt, choices, answer.
-// Up to 2 are mixed into each fight (the summit's set can hold phishing and signing-safety questions).
+// Scam-topic questions for each Rug Mountain fight (docs/STORY.md), written by the lessons session:
+// content/villains/<id>.json (lessons-depth 5100cc48, status "draft"; tests/villains.test.ts keeps them valid).
+// Same ChoiceStep shape as lessons, so /api/arena serves them like mentor questions and arrangeSteps reorders the answers.
 import type { ChoiceStep } from "../lib/lesson/types.ts";
-import type { VillainId } from "./villains.ts";
+import type { Villain, VillainId } from "./villains.ts";
+import nocoin from "../../content/villains/nocoin.json" with { type: "json" };
+import vaultGhost from "../../content/villains/vault-ghost.json" with { type: "json" };
+import rugRascal from "../../content/villains/rug-rascal.json" with { type: "json" };
+import stableWizard from "../../content/villains/stable-wizard.json" with { type: "json" };
+import yieldBaron from "../../content/villains/yield-baron.json" with { type: "json" };
+import exchangeKing from "../../content/villains/exchange-king.json" with { type: "json" };
+import syndicate from "../../content/villains/syndicate.json" with { type: "json" };
+import satoshi from "../../content/villains/satoshi.json" with { type: "json" };
 
-export const VILLAIN_QUESTIONS: Record<VillainId, ChoiceStep[]> = {
-  nocoin: [],
-  "vault-ghost": [],
-  "rug-rascal": [],
-  "stable-wizard": [],
-  "yield-baron": [],
-  "exchange-king": [],
-  syndicate: [],
-  satoshi: [],
-};
+type VillainSet = { id: string; questions: unknown[] };
+const sets: VillainSet[] = [nocoin, vaultGhost, rugRascal, stableWizard, yieldBaron, exchangeKing, syndicate, satoshi];
 
-/** How many of a villain's own questions go into one fight. */
-export const VILLAIN_QUESTIONS_PER_FIGHT = 2;
+export const VILLAIN_QUESTIONS = Object.fromEntries(sets.map((s) => [s.id, s.questions as ChoiceStep[]])) as Record<VillainId, ChoiceStep[]>;
+
+/** How many of a villain's own questions go into one fight (7 in all). The rest come from lessons and live data.
+ *  Satoshi's fight is his set only: Bitcoin's history and the whitepaper. */
+export const VILLAIN_QUESTIONS_PER_FIGHT: Record<Villain["kind"], number> = { lair: 3, summit: 4, epilogue: 7 };
