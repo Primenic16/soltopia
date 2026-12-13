@@ -8,12 +8,12 @@ test("roster: 19 characters, unique ids, two free starters (Sam female, Alex mal
   assert.deepEqual(STARTERS.map((c) => [c.id, c.base]).sort(), [["alex", "male"], ["sam", "female"]]);
 });
 
-test("prices follow PLAYER_PERKS tiers: 5 at 200, 6 at 500, 6 at 1000", () => {
+test("prices follow PLAYER_PERKS tiers: 5 at 200, 5 at 500, 7 at 1000 (Sofia moved to tier 3)", () => {
   assert.deepEqual(TIER_PRICE, { 0: 0, 1: 200, 2: 500, 3: 1000 });
   const by = (n: number) => PLAYERS.filter((c) => charPrice(c) === n).map((c) => c.id).sort();
   assert.deepEqual(by(200), ["diego", "finn", "hana", "leila", "mateo"]);
-  assert.deepEqual(by(500), ["aiko", "kofi", "mei", "noah", "priya", "sofia"]);
-  assert.deepEqual(by(1000), ["amara", "jaylen", "jun", "rico", "tane", "valentina"]);
+  assert.deepEqual(by(500), ["aiko", "kofi", "mei", "noah", "priya"]);
+  assert.deepEqual(by(1000), ["amara", "jaylen", "jun", "rico", "sofia", "tane", "valentina"]);
 });
 
 test("ownership: starters free, bought ones by ledger key, milestones unlock Finn, Kofi and Rico", () => {

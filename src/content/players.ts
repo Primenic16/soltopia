@@ -39,7 +39,7 @@ export const PLAYERS: PlayerChar[] = [
   { id: "hana", file: "13_hana", base: "female", name: "Hana", style: "The minimalist", tier: 1 },
   { id: "aiko", file: "01_aiko", base: "female", name: "Aiko", style: "The planner", tier: 2 },
   { id: "priya", file: "05_priya", base: "female", name: "Priya", style: "The researcher", tier: 2 },
-  { id: "sofia", file: "07_sofia", base: "female", name: "Sofia", style: "The risk-taker", tier: 2 },
+  { id: "sofia", file: "07_sofia", base: "female", name: "Sofia", style: "The risk-taker", tier: 3 },
   { id: "noah", file: "10_noah", base: "male", name: "Noah", style: "The surfer", tier: 2 },
   { id: "mei", file: "11_mei", base: "female", name: "Mei", style: "The prodigy", tier: 2 },
   { id: "kofi", file: "06_kofi", base: "male", name: "Kofi", style: "The patient grandpa", tier: 2, milestone: { kind: "world", num: 4 } },
