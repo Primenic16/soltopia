@@ -2089,7 +2089,8 @@ button.battle__btn:focus-visible, .battle__move:focus-visible { outline: 3px sol
    blue centre 28.09% / 79.05%, 43.82% x 16.89%; red 74.22% / 57.71%, 26.56% x 8.59%. Fighters' feet sit on the centres. */
 .battle__arena { container-type: size; }
 .battle__floor-ring { position: absolute; translate: -50% -50%; border-radius: 50%; pointer-events: none; }
-.battle__floor-ring--blue { left: 28.09%; top: 79.05%; width: 43.82%; height: 16.89%; border: max(3px, 0.7cqw) solid #76defc; background: radial-gradient(closest-side, rgba(118, 222, 252, 0.28), rgba(118, 222, 252, 0.08) 70%, transparent); box-shadow: 0 0 1.4cqw rgba(118, 222, 252, 0.85), inset 0 0 1cqw rgba(118, 222, 252, 0.6); }
-.battle__floor-ring--red { left: 74.22%; top: 57.71%; width: 26.56%; height: 8.59%; border: max(3px, 0.55cqw) solid #fd849a; background: radial-gradient(closest-side, rgba(253, 132, 154, 0.25), rgba(253, 132, 154, 0.06) 70%, transparent); box-shadow: 0 0 1.1cqw rgba(253, 132, 154, 0.8), inset 0 0 0.8cqw rgba(253, 132, 154, 0.5); }
-.battle__anchor--me { left: 28.09%; bottom: 20.95%; }
-.battle__anchor--foe { left: 74.22%; bottom: 42.29%; }
+.battle__floor-ring--blue { left: 33%; top: 77%; width: 40%; height: 15.4%; border: max(3px, 0.7cqw) solid #76defc; background: radial-gradient(closest-side, rgba(118, 222, 252, 0.28), rgba(118, 222, 252, 0.08) 70%, transparent); box-shadow: 0 0 1.4cqw rgba(118, 222, 252, 0.85), inset 0 0 1cqw rgba(118, 222, 252, 0.6); }
+.battle__floor-ring--red { left: 65%; top: 61%; width: 29%; height: 9.6%; border: max(3px, 0.55cqw) solid #fd849a; background: radial-gradient(closest-side, rgba(253, 132, 154, 0.25), rgba(253, 132, 154, 0.06) 70%, transparent); box-shadow: 0 0 1.1cqw rgba(253, 132, 154, 0.8), inset 0 0 0.8cqw rgba(253, 132, 154, 0.5); }
+/* Owner 2026-12-13: "put the rings closer, so ellie is not out of the arena": both rings move in from the edges onto the open floor. */
+.battle__anchor--me { left: 33%; bottom: 23%; }
+.battle__anchor--foe { left: 65%; bottom: 39%; }
