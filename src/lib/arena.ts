@@ -25,20 +25,23 @@ export const ARENA = {
   batch: 30,
   /** A world needs at least this many questions for a fight. */
   minQuestions: 7,
-  maxTurns: 200,
+  maxTurns: 250,
   /** An islander fires its power within the first this-many questions. */
   powerWindow: 7,
   secondsPerQuestion: 10,
-  /** Points for a right answer with the whole 10 s left; shrinks with time, never below `minPoints`. */
-  maxPoints: 1000,
-  minPoints: 100,
+  /** Damage for a right answer with the whole 10 s left; shrinks with time, never below `minPoints`.
+   *  Scaled (lead 2026-12-13) so that with no question cap a typical fight lasts about 8-12 questions: simulated
+   *  with a player right 60-75% of the time against every mentor, villain and islander (median 8-12 for most; 6-7 for the
+   *  fortress fights, which hit hardest). Was 1000/100/150, which gave 4-9. */
+  maxPoints: 650,
+  minPoints: 65,
   firstWin: 150,
   rematchWin: 20,
   rematchPaidPerDay: 3,
   /** Battle look (owner 2026-12-13, "Pokémon-style"): each side starts with this much HP. */
   hp: 2500,
   /** A wrong answer or a timeout lets the opponent land at least this much. */
-  missHit: 150,
+  missHit: 100,
 } as const;
 
 /**
