@@ -11,7 +11,7 @@
       "title": "What is malware?",
       "body": "Yesterday you picked a real wallet. Today you watch Bernie move 200 USDC (example) from an exchange to his Solana wallet. First, he copies his address. **Malware** is harmful software that sneaks onto a device.",
       "why": "the first danger in a send is the copy and paste.",
-      "say": "Watch me send. Copy, check, test small, then send. Every time.",
+      "say": "Copy, check, test small, then send. Every time. That's how you don't hand them a gift.",
       "art": "ws.m5.card1"
     },
     {

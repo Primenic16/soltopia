@@ -9,8 +9,8 @@
       "id": "meet",
       "phase": "learn",
       "title": "Meet Ali",
-      "body": "Sollie waddles you down to the harbour, where Ali is gutting the morning's catch. He doesn't stop working; he just nods at an upturned crate. 'Sit. Sollie brings me a new student every season. Mind the scales, they're slippery.'",
-      "say": "Welcome. My hands are busy, but my ears are free. Ask me anything.",
+      "body": "Sollie waddles you down to the harbour, where Ali is gutting the morning's catch beside a net that someone cut to pieces. He doesn't stop working; he just nods at an upturned crate. 'Sit. Sollie brings me a new student every season. Mind the scales, they're slippery.'",
+      "say": "My hands are busy, and my net is torn. They cut it the night they came. Ask me anything.",
       "ask": {
         "prompt": "Ali: what do you already know about markets and prices?",
         "options": [

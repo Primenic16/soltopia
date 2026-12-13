@@ -11,7 +11,7 @@
       "title": "Fast vs slow: MACD",
       "body": "Yesterday's bands sat around one average. Today Kim watches two builders, one quick and one steady. **MACD**, Moving Average Convergence Divergence, compares two **exponential moving averages**:\n- Fast one: usually 12 periods; reacts quicker.\n- Slow one: usually 26; shows the bigger picture.",
       "why": "comparing a fast and a slow average shows whether recent prices are pulling away.",
-      "say": "Two builders, one quick, one steady. How far apart are they?",
+      "say": "Two builders, one quick, one steady. How far apart are they? Let's measure.",
       "art": "rc.m8.card1"
     },
     {

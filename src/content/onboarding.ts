@@ -39,11 +39,11 @@ export const ONBOARDING_COPY = {
   genderWhy: "This picks your rival: another newcomer who wants to catch the raiders first. You can change it in settings.",
   askLook: "Now make your character",
   lookWhy: "This is you on the island. Female or Male also picks your rival. Change either any time from Me.",
-  intro: "I'm Sollie. Welcome to Soltopia.",
-  askName: "What should I call you?",
+  intro: "I'm Sollie, the island's detective. You washed up on my beach.",
+  askName: "What should I write in my notebook? Your name, partner.",
   askGoal: (name: string | null) => `What do you want out of this${name ? `, ${name}` : ""}?`,
-  askLevel: "How much do you know already?",
-  askDaily: "How much time can you give me each day?",
+  askLevel: "How much do you know already? Be honest. Detectives can tell.",
+  askDaily: "How much time can you give the case each day?",
   askAge: "Before I roast you properly: how old are you?",
   askRoast: "How much roasting can you take?",
   savageLocked: "Savage is 18+ only. You get Cheeky at most.",
@@ -56,7 +56,7 @@ export const ONBOARDING_COPY = {
  * Kept free of price predictions: it is a knowledge trap, not a market call.
  */
 export const IMPOSSIBLE = {
-  hello: "Hey. Quick test before you go anywhere.",
+  hello: "You're awake. Good. Before we start, a quick test.",
   question: "In exactly one sentence: how does a validator's vote reach supermajority finality while a leader is skipping slots, and what happens to the fork it abandoned?",
   answers: [
     { id: "a", label: "Uh, the blockchain just... knows?" },
@@ -70,8 +70,8 @@ export const IMPOSSIBLE = {
     c: "The stock market. Oh no. Oh no no no.",
     d: "Your friend doesn't know either. Nobody knows. That's the point.",
   } as Record<string, string>,
-  verdict: "Yeah. You suck at crypto. Don't worry, it's not your fault.",
-  trip: "Pack a bag. I'm taking you to Soltopia: an island where everyone is crypto native. Its six worlds are broken, and every mentor you help fixes one. The locals will teach you, one concept each.",
+  verdict: "Yeah. You don't know crypto. Neither did the islanders they robbed. It's not your fault.",
+  trip: "Here's the case. Raiders hit Soltopia in the night and wrecked the mentors' homes. They leave a little gold mask on every door. I've been on this alone, and they don't know your face. The mentors will train you, one lesson at a time. Partners?",
 };
 
 export const AGES = [
@@ -81,8 +81,8 @@ export const AGES = [
 
 /** Sollie's line for the player's chosen goal (shown on the map and My Sollie). */
 export const GOAL_LINES: Record<string, string> = {
-  prices: "We'll start with why prices move at all. Spoiler: it's people.",
-  charts: "Charts look scary. They're just people arguing in candle form.",
-  mistakes: "Good plan. Most mistakes are skipping the basics. We won't.",
-  curious: "Curious is good. Curious and careful is better.",
+  prices: "We'll start with why prices move. Spoiler: it's people. The raiders fake that part.",
+  charts: "Charts look scary. They're just people arguing in candle form. The raiders hope you never learn to read them.",
+  mistakes: "Good plan. Every raider trick needs you to skip the basics. We won't.",
+  curious: "Curious is good. Curious and careful makes a detective.",
 };

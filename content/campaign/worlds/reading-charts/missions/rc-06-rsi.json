@@ -11,7 +11,7 @@
       "title": "How hard price pushed: RSI",
       "body": "Yesterday you read single candles. Today Kim holds up a gauge: \"How hard has price been pushing?\" **RSI**, the Relative Strength Index, compares the size of recent **gains** with recent **losses**. The result is a score from 0 to 100.",
       "why": "RSI turns a stretch of chart into one number about recent momentum.",
-      "say": "This gauge shows how hard price has been pushing. It shows the past, not the future.",
+      "say": "This gauge shows how hard price has pushed. The past, not the future. Nobody sees the future.",
       "art": "rc.m6.card1"
     },
     {

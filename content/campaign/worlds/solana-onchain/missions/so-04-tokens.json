@@ -11,7 +11,7 @@
       "title": "SOL and everything else: tokens",
       "body": "Yesterday you learned pools. Now Ben runs up the lookout: his wallet shows two coins both called USDC. Ravi starts at the beginning. Solana's own coin is **SOL**. Almost everything else you hold on Solana, like USDC or BONK, is a **token**.",
       "why": "on Solana, SOL is the coin and nearly everything else is a token.",
-      "say": "Two coins, both called USDC? Only one address tells the truth. Let's find it!",
+      "say": "Two coins, both called USDC? Only one address tells the truth. Someone made the other on purpose.",
       "art": "so.m4.card1"
     },
     {

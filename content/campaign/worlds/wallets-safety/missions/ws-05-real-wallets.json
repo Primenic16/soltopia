@@ -11,7 +11,7 @@
       "title": "What is the EVM?",
       "body": "Yesterday you chose to hold your own keys. Today Lea asks you for help: a friend wants to pay her in USDC on Base. What is Base? The **EVM**, short for **Ethereum Virtual Machine**, is the engine that runs smart contracts on Ethereum.",
       "why": "Base is one of many networks built on that same engine.",
-      "say": "Real wallets, real networks, and real fakes. Let's pick yours safely.",
+      "say": "Real wallets, real networks, and real fakes. The raiders made some of the fakes. Let's pick yours safely.",
       "art": "ws.real.card2"
     },
     {

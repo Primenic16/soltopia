@@ -9,8 +9,8 @@
       "id": "meet",
       "phase": "learn",
       "title": "Meet Ravi",
-      "body": "Sollie leads you up the rickety ladder of Ravi's lookout, fresh from Paul's chessboard. Screens blink everywhere. Ravi spins round, nearly knocks over three mugs of cold coffee, and beams: \"A new student? For me? Brilliant! Sit, sit, I've got a hundred things to show you.\"",
-      "say": "Everything on Solana leaves a public trail, and I read trails for fun. Ready?",
+      "body": "Sollie leads you up the rickety ladder of Ravi's lookout, fresh from Paul's chessboard. Half the screens are cracked; the rest still blink. Ravi spins round, nearly knocks over three mugs of cold coffee, and beams: \"A new student? For me? Brilliant! Sit, sit, I've got a hundred things to show you.\"",
+      "say": "They smashed half my screens, but the chain remembers everything. Ready to read it?",
       "ask": {
         "prompt": "Ravi: what do you already know about **Solana** and **on-chain** activity?",
         "options": [

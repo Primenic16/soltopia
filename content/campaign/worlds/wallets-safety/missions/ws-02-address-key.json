@@ -11,7 +11,7 @@
       "title": "What is a public address?",
       "body": "Yesterday you learned that a wallet holds keys. Now a friend wants to send you SOL. You give her your **public address**, also called a **wallet address**: a long string of letters and numbers that people use to send you crypto.",
       "why": "to receive crypto, you only ever give out your address.",
-      "say": "Yesterday you learned a wallet holds keys. Today: one thing you share, one you never share.",
+      "say": "One thing you share, one you never share. The raiders only ever needed the second one.",
       "art": "ws.m2.card1"
     },
     {
