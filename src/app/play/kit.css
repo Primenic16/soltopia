@@ -1723,24 +1723,6 @@ svg.icon-solid path { stroke: none !important; }
 .mstrip__foot { align-items: center; }
 .mstrip__value .live-src__btn { display: block; overflow: hidden; text-overflow: ellipsis; }
 
-/* Market weather: the big tile is a tiny island whose sky follows the market's last 24h (/global). */
-.mstrip__tile.is-big { position: relative; overflow: visible; isolation: isolate; }
-.mstrip__sky { position: absolute; z-index: -1; right: 0; bottom: 0; height: 100%; width: auto; max-width: 52%; }
-.mstrip__tile.is-big:has(.mstrip__sky) { --sky: #d9f1ff; --sea: #8fd8f5; background: linear-gradient(to top, var(--sea) 0 20%, var(--sky) 20%); }
-.mstrip__tile.is-big:has(.is-cloudy) { --sky: #e6ebf3; }
-.mstrip__tile.is-big:has(.is-rainy) { --sky: #d3d8e6; --sea: #8bb4cf; }
-.mstrip__sun { fill: var(--c-sun); stroke: none; }
-.mstrip__sun rect { fill: #ffbf1f; }
-.mstrip__sky.is-sunny .mstrip__sun { transform-origin: 150px 30px; animation: mstrip-spin 30s linear infinite; }
-@keyframes mstrip-spin { to { transform: rotate(360deg); } }
-.mstrip__cloud path { fill: #fff; stroke: var(--c-ink); stroke-width: 2; }
-.mstrip__sky.is-rainy .mstrip__cloud path { fill: #a9b2c8; }
-.mstrip__rain line { stroke: #4f7bd6; stroke-width: 2.5; stroke-linecap: round; animation: mstrip-rain 0.8s linear infinite; }
-@keyframes mstrip-rain { from { transform: translateY(-4px); opacity: 0; } 30% { opacity: 1; } to { transform: translateY(10px); opacity: 0; } }
-.mstrip__sand { fill: #ffe3a3; stroke: var(--c-ink); stroke-width: 2; }
-.mstrip__trunk { fill: none; stroke: #9a6a3c; stroke-width: 3.5; stroke-linecap: round; }
-.mstrip__leaf { fill: #2fcf86; stroke: var(--c-ink); stroke-width: 1.5; stroke-linejoin: round; }
-@media (prefers-reduced-motion: reduce) { .mstrip__sun, .mstrip__rain line { animation: none !important; } }
 .mstrip__weather { display: flex; align-items: center; gap: 8px; margin: 10px 2px 0; font-size: var(--fs-sm); font-weight: 600; line-height: 1.35; }
 .mstrip__weather b { font-weight: 900; }
 .mstrip__gecko { width: 36px; height: 36px; flex: none; object-fit: contain; }
