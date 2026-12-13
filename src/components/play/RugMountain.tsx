@@ -8,21 +8,15 @@ import type { TopiaState } from "@/lib/topia";
 import { ARENA, VILLAIN_REWARD, villainOpen, villainsBeaten } from "@/lib/arena";
 import { LAIR_VILLAINS, VILLAIN_ART_READY, villain, villainArt, type TrueStory, type Villain, type VillainId, type VillainPose } from "@/content/villains";
 import { MENTORS } from "@/content/mentors";
+import { VillainShadow } from "./VillainShadow";
 import type { BattlePose } from "@/lib/arena";
 
 export const mountainHref = (id?: VillainId) => `/play/arena?mode=mountain${id ? `&foe=${id}` : ""}`;
 
-/** A hooded figure, face in shadow: the stand-in until the villain's own art passes QC. Satoshi gets a soft glow. */
-export function Silhouette({ glow, className, label }: { glow?: boolean; className?: string; label: string }) {
-  return (
-    <svg className={`villain-sil${glow ? " villain-sil--glow" : ""}${className ? ` ${className}` : ""}`} viewBox="0 0 100 150" role="img" aria-label={label} style={{ aspectRatio: "2 / 3" }}>
-      {glow && <ellipse cx="50" cy="70" rx="46" ry="66" className="villain-sil__glow" />}
-      {/* Hood and cloak */}
-      <path d="M50 8 C30 8 22 26 22 44 C22 52 24 58 27 62 C16 70 10 86 10 106 L10 146 L90 146 L90 106 C90 86 84 70 73 62 C76 58 78 52 78 44 C78 26 70 8 50 8 Z" className="villain-sil__body" />
-      {/* The face is only shadow */}
-      <ellipse cx="50" cy="44" rx="15" ry="17" className="villain-sil__face" />
-    </svg>
-  );
+/** The stand-in until the villain's own art passes QC: a masked figure in the villain's colours (VillainShadow).
+ *  With no id, a nameless raider (the intro). */
+export function Silhouette({ id, className, label }: { id?: VillainId; className?: string; label: string }) {
+  return <VillainShadow id={id} label={label} className={`villain-sil${className ? ` ${className}` : ""}`} />;
 }
 
 const POSE: Record<BattlePose, VillainPose> = { idle: "ready", think: "think", hit: "hit", cheer: "win", ko: "ko", win: "win" };
@@ -39,7 +33,7 @@ export function VillainFigure({ v, pose = "idle", className }: { v: Villain; pos
     return <img src={file} alt={v.name} className={className} data-pose={pose} draggable={false} onError={() => setBroken(file)} />;
   return (
     <span className={`villain-fig ${className ?? ""}`} data-pose={pose}>
-      <Silhouette glow={v.kind === "epilogue"} label={`${v.name} (art coming)`} />
+      <Silhouette id={v.id} label={`${v.name} (art coming)`} />
     </span>
   );
 }

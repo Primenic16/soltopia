@@ -2286,11 +2286,12 @@ button.battle__btn:focus-visible, .battle__move:focus-visible { outline: 3px sol
    Dark night-purple, so the raiders' side reads apart from the sunny island. Villain art is a hooded
    silhouette until the designer's poses pass QC. */
 .villain-sil { display: block; height: 100%; width: auto; }
-.villain-sil__body { fill: #1b1433; }
-.villain-sil__face { fill: #07040f; }
-.villain-sil__glow { fill: #ffe9a8; opacity: 0.35; filter: blur(6px); }
+.vshadow__halo { filter: blur(6px); }
+.vshadow__eye { filter: drop-shadow(0 0 2px currentColor); }
+@media (prefers-reduced-motion: no-preference) { .vshadow__eye { animation: vshadow-blink 4.5s infinite; transform-box: fill-box; transform-origin: center; } }
+@keyframes vshadow-blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
 .villain-fig { display: inline-flex; justify-content: center; align-items: flex-end; }
-.villain-fig .villain-sil { filter: drop-shadow(0 0 6px rgba(186, 140, 255, 0.55)); }
+.villain-fig .villain-sil { filter: drop-shadow(0 0 1.5px rgba(255, 255, 255, 0.6)) drop-shadow(0 0 8px rgba(186, 140, 255, 0.5)); }
 
 .mountain { position: relative; display: grid; gap: 14px; margin-bottom: var(--sp-4); padding: 18px 16px 16px; border-radius: 26px; color: #fff; overflow: hidden;
   background: radial-gradient(120% 80% at 50% 0%, #5b3b9e 0%, #2a1a55 55%, #160d33 100%); box-shadow: var(--shadow-md, 0 10px 30px rgba(40, 20, 90, 0.18)); outline: 3px solid #fff; }
@@ -2370,7 +2371,6 @@ button.battle__btn:focus-visible, .battle__move:focus-visible { outline: 3px sol
 .lair-tile--summit { padding: 8px 12px; }
 .lair-tile--summit .lair-tile__fig { height: 44px; }
 /* Silhouettes read on the dark lair: a lighter cloak and a coral rim light. */
-.battle__villain .villain-sil__body, .battle__face--villain .villain-sil__body { fill: #2e2152; }
 .battle__villain .villain-sil { filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.5)) drop-shadow(0 0 14px rgba(255, 107, 139, 0.65)); }
 .battle__face--villain { background: radial-gradient(circle at 50% 35%, #7a54d0, #2a1a55); }
 .battle__face--villain .villain-sil { filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.55)); }
