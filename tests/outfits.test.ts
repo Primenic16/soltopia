@@ -77,7 +77,7 @@ test("an old item with no match is refunded at the price paid", () => {
 
 test("when the shop is switched on, every item has its art for every build", { skip: !OUTFITS_READY && "waiting for image QC; the art isn't merged yet" }, () => {
   for (const i of OUTFITS) {
-    assert.ok(existsSync("public" + i.thumb), i.thumb);
-    for (const base of i.bases) for (const b of PLAYER_OPTIONS[base].builds) assert.ok(existsSync(`public/art/flat/player/${base}/creator/clothes/${i.id}_${b.id}.webp`), `${i.id} ${base} ${b.id}`);
+    assert.ok(existsSync("art/archive/creator_2026-12-13/public" + i.thumb), i.thumb);
+    for (const base of i.bases) for (const b of PLAYER_OPTIONS[base].builds) assert.ok(existsSync(`art/archive/creator_2026-12-13/public/art/flat/player/${base}/creator/clothes/${i.id}_${b.id}.webp`), `${i.id} ${base} ${b.id}`);
   }
 });

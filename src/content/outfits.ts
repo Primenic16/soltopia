@@ -1,9 +1,9 @@
 // The island clothes shop (character designer, redesign e2b6202): 71 items in 5 slots, bought with
-// $TOPIA and worn one per slot. Catalogue: public/art/flat/shop/outfits.json.
+// $TOPIA and worn one per slot. Catalogue: src/content/outfits.json (clothes art archived in art/archive/creator_2026-12-13).
 //
 // On since image QC passed the clothes on creator-heads 9f714cb (2026-12-13). Garments in HIDDEN_GARMENTS
 // didn't pass yet: their art isn't merged, and they're left out of the shop, the creator and what can be worn.
-import manifest from "../../public/art/flat/shop/outfits.json" with { type: "json" };
+import manifest from "./outfits.json" with { type: "json" };
 import type { PlayerBase, PlayerLook } from "./playerLook.ts";
 import type { TopiaState } from "../lib/topia.ts";
 
@@ -143,4 +143,16 @@ export function migrateLegacyClothes(t: TopiaState, look: PlayerLook | undefined
     next = { ...rest, wear };
   }
   return { topia: { ...t, owned, balance: t.balance + refunded }, look: next, refunded };
+}
+
+/**
+ * The dress-up creator is retired (owner 2026-12-13: "delete all. keep the 19 characters"; art archived in
+ * art/archive/creator_2026-12-13). Every clothes item bought with $TOPIA is refunded at its price (or the
+ * legacy price paid), and the clothes keys leave the ledger. Runs once: no clothes keys are left after.
+ */
+export function refundRetiredClothes(t: TopiaState): { topia: TopiaState; refunded: number } {
+  const keys = t.owned.filter((k) => k.startsWith("clothes:"));
+  if (!keys.length) return { topia: t, refunded: 0 };
+  const refunded = keys.reduce((s, k) => s + (BY_ID.get(k.slice(8))?.price ?? LEGACY_CLOTHES[k.slice(8)]?.paid ?? 0), 0);
+  return { topia: { ...t, balance: t.balance + refunded, owned: t.owned.filter((k) => !k.startsWith("clothes:")) }, refunded };
 }

@@ -33,3 +33,28 @@ test("charOf: saved character, else the starter that matches the base", () => {
   assert.equal(charOf({ base: "female" }).id, "sam");
   assert.equal(charOf({ base: "male", character: "nobody" }).id, "alex");
 });
+
+test("creator retired: old saves keep progress and $TOPIA, bought clothes are refunded, the look maps to a starter", async () => {
+  const { migrate } = await import("../src/lib/progression.ts");
+  const { ALL_OUTFITS } = await import("../src/content/outfits.ts");
+  const { charOf } = await import("../src/content/players.ts");
+  const item = ALL_OUTFITS.find((i) => i.price > 0)!;
+  const old = {
+    version: 3,
+    xp: 430,
+    missions: { "cb-01-money": { stars: 3, conquered: false, completions: 1, firstCompletedAt: "2026-12-11T05:08:44.990Z", lastCompletedAt: "2026-12-11T05:08:44.990Z" } },
+    profile: { name: "Nic", onboarded: true, look: { base: "male", build: "broad", hair: "shoulder_locs", hairColor: "brown" } },
+    topia: { balance: 40, earned: 300, chests: [], owned: [`clothes:${item.id}`, "clothes:island_shirt", "player:finn"], freezes: 1 },
+  };
+  const s = migrate(old);
+  assert.equal(s.xp, 430);
+  assert.ok(s.missions["cb-01-money"]);
+  const t = s.topia!;
+  assert.equal(t.balance, 40 + item.price + 60);
+  assert.deepEqual(t.owned, ["player:finn"]);
+  assert.equal(t.freezes, 1);
+  // Runs once: migrating again pays nothing more.
+  assert.equal(migrate(JSON.parse(JSON.stringify(s))).topia!.balance, t.balance);
+  assert.equal(charOf(s.profile.look!).id, "alex");
+  assert.equal(charOf({ base: "female" } as never).id, "sam");
+});

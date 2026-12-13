@@ -156,14 +156,6 @@ export const ASSETS: Record<string, AssetSlot> = Object.fromEntries(
     slot("flat.door.open", "End-game door, open (flat 2D, locked 2026-12-10)", 837 / 900, "/art/flat/props/door_open.webp"),
     // Player bases and moods, and the seven islanders with their moods, flat 2D (approved 2026-12-11, QC pass 2bafe63).
     // Made with tools/export_player_web.py; creator layers (builds and hair) live in src/content/playerLook.ts.
-    slot("flat.player.female.full", "Player (female, default look, flat 2D): full", 585 / 1440, "/art/flat/player/female/full.webp"),
-    slot("flat.player.female.happy", "Player (female, flat 2D): happy", 918 / 1440, "/art/flat/player/female/happy.webp"),
-    slot("flat.player.female.think", "Player (female, flat 2D): think", 901 / 1440, "/art/flat/player/female/think.webp"),
-    slot("flat.player.female.cheer", "Player (female, flat 2D): cheer", 1109 / 1440, "/art/flat/player/female/cheer.webp"),
-    slot("flat.player.male.full", "Player (male, default look, flat 2D): full", 560 / 1440, "/art/flat/player/male/full.webp"),
-    slot("flat.player.male.happy", "Player (male, flat 2D): happy", 928 / 1440, "/art/flat/player/male/happy.webp"),
-    slot("flat.player.male.think", "Player (male, flat 2D): think", 917 / 1440, "/art/flat/player/male/think.webp"),
-    slot("flat.player.male.cheer", "Player (male, flat 2D): cheer", 1157 / 1440, "/art/flat/player/male/cheer.webp"),
     slot("flat.islander.lea.full", "Islander lea (flat 2D, approved 2026-12-11): full", 680 / 1440, "/art/flat/islanders/lea/full.webp"),
     slot("flat.islander.lea.worried", "Islander lea (flat 2D): worried", 911 / 1440, "/art/flat/islanders/lea/worried.webp"),
     slot("flat.islander.lea.relieved", "Islander lea (flat 2D): relieved", 946 / 1440, "/art/flat/islanders/lea/relieved.webp"),

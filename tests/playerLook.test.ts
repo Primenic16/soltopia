@@ -13,7 +13,7 @@ test("every look points at drawn layers that exist", () => {
         for (const b of o.builds)
           for (const h of o.hair) {
             const l = lookLayers({ base, build: b.id, hair: h.id, skin: skin.id, hairColor: hairColor.id });
-            for (const f of [l.body, l.hairFront]) assert.ok(existsSync(`public${f}`), f);
+            for (const f of [l.body, l.hairFront]) assert.ok(existsSync(`art/archive/creator_2026-12-13/public${f}`), f); // creator archived 2026-12-13
             n++;
           }
   }

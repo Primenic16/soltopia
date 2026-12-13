@@ -2,7 +2,8 @@
 // Rewards go through a ledger keyed by mission, so replaying a mission can
 // never pay its first-completion reward twice. Storage lives in progressionStore.ts.
 
-import { migrateLegacyClothes, OUTFITS_READY } from "../content/outfits.ts";
+import { migrateLegacyClothes, OUTFITS_READY, refundRetiredClothes } from "../content/outfits.ts";
+import { CAST_READY } from "../content/players.ts";
 import type { PlayerLook } from "../content/playerLook.ts";
 import { gearBoostPct } from "./arena.ts";
 import { cutOf, gainOf, grant, scaled, readTopia, streakExtra, EARN, type TopiaGain, type TopiaState } from "./topia.ts";
@@ -316,6 +317,13 @@ export function liveStreak(state: ProgressionState, today: string): number {
  */
 export function migrate(raw: unknown): ProgressionState {
   const state = migrateFields(raw);
+  // Character select replaced the creator (2026-12-13): clothes bought with $TOPIA are refunded.
+  // The look stays: charOf() maps it to the starter of the same base (Alex or Sam).
+  if (CAST_READY) {
+    const t = readTopia(state.topia);
+    const r = refundRetiredClothes(t);
+    return r.refunded || r.topia !== t ? { ...state, topia: r.topia } : state;
+  }
   // Clothes shop (2026-12-12): old island_shirt / surf_set become their closest new items, or a refund.
   if (!OUTFITS_READY) return state;
   const t = readTopia(state.topia);
