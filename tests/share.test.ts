@@ -16,3 +16,12 @@ test("X share reward: paid once per day, again the next day, kept through a save
   assert.equal(c.topia, EARN.shareX);
   assert.equal(c.state.balance, EARN.shareX * 2);
 });
+
+test("referral reward: 200 per confirmed friend, nothing for zero", async () => {
+  const { referralReward } = await import("../src/lib/topia.ts");
+  const now = new Date("2026-12-13T10:00:00Z");
+  assert.equal(referralReward(emptyTopia(), 0, "referral-1", now).balance, 0);
+  const t = referralReward(emptyTopia(), 2, "referral-1", now);
+  assert.equal(t.balance, 2 * EARN.referral);
+  assert.equal(referralReward(t, 1, "referral-2", now).balance, 3 * EARN.referral);
+});

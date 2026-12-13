@@ -1,7 +1,7 @@
 "use client";
 // Browser storage for progression (localStorage). One key, versioned.
 // Kept separate from the pure rules so a server database can replace it later.
-import { buy, buyFreeze, openChest, readTopia, shareReward } from "./topia";
+import { buy, buyFreeze, openChest, readTopia, referralReward, shareReward } from "./topia";
 import { useSyncExternalStore } from "react";
 import {
   applyMissionResult,
@@ -108,6 +108,13 @@ export const progression = {
     const r = shareReward(readTopia(s.topia), localDay(), new Date());
     if (r.topia) save({ ...s, topia: r.state });
     return r.topia;
+  },
+  /** Pays referral rewards the server confirmed (lib/share.ts syncReferrals). */
+  referralPaid(friends: number) {
+    loaded = false;
+    const s = load();
+    const now = new Date();
+    save({ ...s, topia: referralReward(readTopia(s.topia), friends, `referral-${now.getTime()}`, now) });
   },
   /** Buys a store item with $TOPIA. */
   buy(itemId: string, price: number) {

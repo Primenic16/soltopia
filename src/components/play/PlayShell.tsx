@@ -17,7 +17,7 @@ import { PlayLoading } from "./PlayLoading";
 import { Creator } from "./Creator";
 import { CAST_READY } from "@/content/players";
 import { CharacterPicker } from "./CharacterPicker";
-import { rememberReferrer } from "@/lib/share";
+import { rememberReferrer, syncReferrals } from "@/lib/share";
 import { DEFAULT_LOOK, type PlayerLook } from "@/content/playerLook";
 import { DEMO_KEY, TESTER_KEY } from "@/lib/campaign/unlocks";
 import { Highlight, Icon, PillNav, RoundBack, SwipeButton, type NavTab } from "@/components/ui/kit";
@@ -53,6 +53,12 @@ export function PlayShell({ tone, tab, worldId, calm, children }: { tone: "twili
     window.location.replace(window.location.pathname); // reload so every screen sees the switch
   }, []);
   const p = useProgression();
+  // Referrals (lib/share.ts): report a first cleared mission if a friend sent you; collect friends you sent.
+  const cleared = Object.keys(p.missions).length;
+  useEffect(() => {
+    // No cancel: the server already marked these friends as collected, so the reward must always land.
+    void syncReferrals(cleared).then((n) => n > 0 && progression.referralPaid(n));
+  }, [cleared]);
   const theme = THEME;
   const tint = worldId ? { "data-world": worldId } : {};
   const [hydrated, setHydrated] = useState(false);

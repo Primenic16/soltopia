@@ -38,6 +38,8 @@ export const EARN = {
   streakMax: 20,
   /** Sharing the game on X, once a day (owner 2026-12-13). Honour-based: we can't confirm the post. */
   shareX: 50,
+  /** A friend joined through your share link and cleared a first mission (server-checked, Supabase; max 5 a day). */
+  referral: 200,
   /**
    * Better answers, bigger cut (owner, 2026-12-11: "bad answer = decreases their cut").
    * The mission, world and Rival payouts are multiplied by your accuracy (right ÷ asked), so
@@ -66,6 +68,7 @@ export const EARN_RULES: { what: string; get: string }[] = [
   { what: "Beat the Daily Rival", get: `+${EARN.rivalWin} $TOPIA and a Driftwood chest` },
   { what: "Keep your streak", get: `+${EARN.streakPerDay} a day, up to ${EARN.streakMax}` },
   { what: "Share Soltopia on X (once a day)", get: `+${EARN.shareX} $TOPIA` },
+  { what: "A friend joins through your link and clears a mission", get: `+${EARN.referral} $TOPIA` },
 ];
 
 /** Shown under the rules: how accuracy sets your cut. */
@@ -87,6 +90,13 @@ export function shareReward(t: TopiaState, today: string, now: Date): { state: T
   if (t.shareDay === today) return { state: t, topia: 0 };
   const paid = grant(t, { topia: EARN.shareX, chest: null, lines: [{ label: "Shared on X", topia: EARN.shareX }] }, `share-x-${today}`, now);
   return { state: { ...paid, shareDay: today }, topia: EARN.shareX };
+}
+
+/** Referral rewards the server confirmed: EARN.referral per friend. `source` must be unique per claim. */
+export function referralReward(t: TopiaState, friends: number, source: string, now: Date): TopiaState {
+  if (friends <= 0) return t;
+  const topia = friends * EARN.referral;
+  return grant(t, { topia, chest: null, lines: [{ label: friends === 1 ? "A friend joined" : `${friends} friends joined`, topia }] }, source, now);
 }
 
 /** Buys one streak freeze. Fails (no change) without enough $TOPIA or when already holding the max. */
