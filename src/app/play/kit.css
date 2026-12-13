@@ -2749,3 +2749,28 @@ button.battle__btn:focus-visible, .battle__move:focus-visible { outline: 3px sol
 .casebook__cover-line { margin: 0; font-weight: 700; color: var(--c-ink-soft, #5b5675); }
 .casebook__empty { margin: 0; font-style: italic; font-weight: 700; color: var(--c-ink-soft, #5b5675); }
 .casebook__note { font-style: italic; }
+
+/* Mentor list on phones (lead QC 2026-12-13): the list column may shrink below the cards' min width, and on narrow
+   screens the Fight / Rematch button drops to its own row, so nothing runs off the right edge. */
+.arena__mentors { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 440px) {
+  .arena__foe { flex-wrap: wrap; row-gap: 10px; }
+  .arena__foe > .ui-btn { flex: 1 0 100%; }
+}
+
+/* 320 px phones (lead sweep 2026-12-13): nothing may be wider than the screen. */
+@media (max-width: 359px) {
+  .sx-nav { padding: 5px; gap: 2px; }
+  .sx-nav__tab { width: 50px; height: 50px; }
+}
+.casebook { grid-template-columns: minmax(0, 1fr); }
+.casebook__nav { min-width: 0; }
+.casebook__dots { flex: 1 1 0; min-width: 0; gap: 5px; }
+@media (max-width: 359px) { .casebook__nav .ui-btn { padding: 8px 10px; } .casebook__head { grid-template-columns: 90px 1fr; } }
+.casebook__head { grid-template-columns: 110px minmax(0, 1fr); }
+@media (max-width: 359px) {
+  .casebook__head { grid-template-columns: 80px minmax(0, 1fr); gap: 10px; }
+  .casebook__fig { height: 120px; }
+  .casebook__who h2 { font-size: 1.15rem; }
+  .casebook__stamp { font-size: 0.68rem; padding: 3px 7px; }
+}

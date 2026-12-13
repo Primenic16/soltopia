@@ -21,7 +21,7 @@ import { MoodFace } from "./Motion";
 import { HighlightLast, Icon, NextArrow } from "@/components/ui/kit";
 
 const STEP = 172; // vertical distance between stops, px
-const MIN_W = 320; // road box width on phones, px (grows with the screen up to MAX_W)
+const MIN_W = 272; // road box width on the narrowest phones (320 px screens), px; grows with the screen up to MAX_W
 const MAX_W = 560;
 const LABEL = 150; // stop label width: stops stay this far from the edges
 const PROP_W = 84; // painted prop width, px
