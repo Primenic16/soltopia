@@ -14,7 +14,7 @@ import { ArtSlot, TactileButton, Tape } from "@/components/ui";
 import { Highlight, NextArrow } from "@/components/ui/kit";
 import { MyAvatar } from "@/components/Avatar";
 import { PlayerFigure } from "@/components/PlayerFigure";
-import { CAST_READY, CHAR_RATIO, charBackArt, charOf } from "@/content/players";
+import { CAST_READY, CHAR_RATIO, charBackArt, charHp, charOf } from "@/content/players";
 import { lookOf, type PlayerLook } from "@/content/playerLook";
 import { STAGES } from "@/content/stages";
 import { asset } from "@/content/assets";
@@ -28,7 +28,7 @@ type View =
   | { kind: "loading"; world: string }
   | { kind: "error"; world: string; message: string }
   | { kind: "match"; world: string; seed: string; questions: ChoiceStep[] }
-  | { kind: "result"; world: string; questions: ChoiceStep[]; turns: Turn[]; outcome: ArenaOutcome; award: ArenaAward };
+  | { kind: "result"; world: string; questions: ChoiceStep[]; turns: Turn[]; outcome: ArenaOutcome; award: ArenaAward; myMax: number };
 
 const total = (turns: Turn[], who: "you" | "them") => turns.reduce((a, t) => a + t[who].pts, 0);
 
@@ -51,6 +51,8 @@ export function ArenaScreen({ campaign }: { campaign: CampaignIndex }) {
   return (
     <PlayShell tone="twilight" tab={view.kind === "match" ? undefined : "home"} calm={view.kind === "match"}>
       {(p) => {
+        // Your starting HP follows your character's tier; the mentors start on ARENA.hp.
+        const myMax = CAST_READY ? charHp(charOf(lookOf(p.profile))) : ARENA.hp;
         if (view.kind === "match")
           return (
             <Match
@@ -60,12 +62,13 @@ export function ArenaScreen({ campaign }: { campaign: CampaignIndex }) {
               seed={view.seed}
               name={p.profile.name ?? "You"}
               look={lookOf(p.profile)}
+              myMax={myMax}
               worldTitle={campaign.worlds.find((w) => w.id === view.world)?.title ?? ""}
               onQuit={() => setView({ kind: "mentors" })}
               onDone={(turns) => {
                 // Most HP left wins (a knockout leaves the loser on 0).
-                const outcome = outcomeOf(hpLeft(total(turns, "them")), hpLeft(total(turns, "you")));
-                setView({ kind: "result", world: view.world, questions: view.questions, turns, outcome, award: progression.arenaFight(view.world, outcome) });
+                const outcome = outcomeOf(hpLeft(total(turns, "them"), myMax), hpLeft(total(turns, "you")));
+                setView({ kind: "result", world: view.world, questions: view.questions, turns, outcome, award: progression.arenaFight(view.world, outcome), myMax });
               }}
             />
           );
@@ -227,7 +230,7 @@ type Fx = { toThem: number; toYou: number } | null;
 /** One mentor battle (owner 2026-12-13: "Pokémon-style", layout ref docs/refs/arena_battle_layout_ref.jpg,
  *  copied for layout only). HP bars face each other; your right answer is a hit on the mentor (faster =
  *  harder), theirs is a hit on you. First to 0 HP loses; otherwise most HP after the last question wins. */
-function Match({ mentor, questions, seed, name, look, worldTitle, onQuit, onDone }: { mentor: ArenaMentor; questions: ChoiceStep[]; seed: string; name: string; look: PlayerLook; worldTitle: string; onQuit: () => void; onDone: (turns: Turn[]) => void }) {
+function Match({ mentor, questions, seed, name, look, myMax, worldTitle, onQuit, onDone }: { mentor: ArenaMentor; questions: ChoiceStep[]; seed: string; name: string; look: PlayerLook; myMax: number; worldTitle: string; onQuit: () => void; onDone: (turns: Turn[]) => void }) {
   const who = MENTORS[mentor.world];
   const foe = who?.name ?? "Mentor";
   const stage = STAGES[mentor.world];
@@ -283,7 +286,7 @@ function Match({ mentor, questions, seed, name, look, worldTitle, onQuit, onDone
     setLog((l) => [...l, ...lines].slice(-3));
     const id = setTimeout(() => {
       const next = [...turns, turn];
-      const ko = hpLeft(total(next, "you")) === 0 || hpLeft(total(next, "them")) === 0;
+      const ko = hpLeft(total(next, "you")) === 0 || hpLeft(total(next, "them"), myMax) === 0;
       if (ko || i + 1 >= questions.length) done.current(next);
       else {
         setTurns(next);
@@ -298,11 +301,11 @@ function Match({ mentor, questions, seed, name, look, worldTitle, onQuit, onDone
 
   const dealt = total(turns, "you") + (fx?.toThem ?? 0);
   const taken = total(turns, "them") + (fx?.toYou ?? 0);
-  const myHp = hpLeft(taken);
+  const myHp = hpLeft(taken, myMax);
   const foeHp = hpLeft(dealt);
   const left = Math.max(0, (LIMIT - elapsed) / 1000);
   const botDone = reveal || elapsed >= bot[i].ms;
-  const pct = (hp: number) => `${(hp / ARENA.hp) * 100}%`;
+  const pct = (hp: number, max: number = ARENA.hp) => `${(hp / max) * 100}%`;
   const pose = battlePose({ reveal, botDone, toThem: fx?.toThem ?? 0, toYou: fx?.toYou ?? 0, foeHp, myHp });
 
   return (
@@ -314,11 +317,11 @@ function Match({ mentor, questions, seed, name, look, worldTitle, onQuit, onDone
             <p className="battle__name">
               {name} <span className="battle__tag battle__tag--you">Player</span>
             </p>
-            <div className="battle__hp" aria-label={`Your HP ${myHp} of ${ARENA.hp}`}>
-              <span style={{ width: pct(myHp) }} />
+            <div className="battle__hp" aria-label={`Your HP ${myHp} of ${myMax}`}>
+              <span style={{ width: pct(myHp, myMax) }} />
             </div>
             <small>
-              {myHp}<span className="battle__hpnum-max"> / {ARENA.hp}</span> HP
+              {myHp}<span className="battle__hpnum-max"> / {myMax}</span> HP
             </small>
           </div>
         </div>
@@ -411,7 +414,7 @@ function Match({ mentor, questions, seed, name, look, worldTitle, onQuit, onDone
 function Result({ view, onAgain, onBack }: { view: Extract<View, { kind: "result" }>; onAgain: () => void; onBack: () => void }) {
   const who = MENTORS[view.world];
   // HP left on each side at the end.
-  const you = hpLeft(total(view.turns, "them"));
+  const you = hpLeft(total(view.turns, "them"), view.myMax);
   const them = hpLeft(total(view.turns, "you"));
   const right = view.turns.filter((t, k) => t.you.choice === view.questions[k].answer).length;
   const p = useProgression();

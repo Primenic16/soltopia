@@ -35,7 +35,8 @@ export function exchange(youRight: boolean, youMs: number, themRight: boolean, t
 }
 
 /** HP left after the damage dealt so far, never below 0. */
-export const hpLeft = (damageTaken: number) => Math.max(0, ARENA.hp - damageTaken);
+/** HP left from a starting HP (mentors and starters: ARENA.hp; paid characters have more, see TIER_HP). */
+export const hpLeft = (damageTaken: number, max: number = ARENA.hp) => Math.max(0, max - damageTaken);
 
 /** Points for one answer: 0 if wrong or out of time; otherwise more the faster it came. */
 export function points(correct: boolean, msUsed: number): number {

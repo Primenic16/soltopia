@@ -68,3 +68,13 @@ test("Arena back views: only QC-passed ones, each with its file (all 19 since 2f
     if (art) assert.ok(existsSync(`public${art}`), art);
   }
 });
+
+test("Arena HP rises with the character's tier, and starters match the mentors", async () => {
+  const { PLAYERS, TIER_HP, charHp } = await import("../src/content/players.ts");
+  const { ARENA, hpLeft } = await import("../src/lib/arena.ts");
+  assert.equal(TIER_HP[0], ARENA.hp);
+  assert.ok(TIER_HP[0] < TIER_HP[1] && TIER_HP[1] < TIER_HP[2] && TIER_HP[2] < TIER_HP[3]);
+  for (const c of PLAYERS) assert.equal(charHp(c), TIER_HP[c.tier]);
+  assert.equal(hpLeft(500, TIER_HP[3]), TIER_HP[3] - 500);
+  assert.equal(hpLeft(500), ARENA.hp - 500);
+});

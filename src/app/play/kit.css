@@ -2071,3 +2071,6 @@ button.battle__btn:focus-visible, .battle__move:focus-visible { outline: 3px sol
 /* Mentor poses: the foe spot is full.webp's width; every pose is pinned bottom-centre at full height, so wider poses
    (same 1440 height and feet line) don't jump in size or position. */
 .battle .battle__spot--foe .battle__mentor { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); height: 100%; width: auto; max-width: none; margin: 0; }
+/* Arena HP per tier, under the character's style in the picker. */
+.pchar__hp { margin: 0; font-size: 0.85rem; color: var(--ink-soft, #5b5675); }
+.pchar__hp b { color: #e2506b; }

@@ -7,7 +7,7 @@ import type { ProgressionState } from "@/lib/progression";
 import type { CampaignIndex } from "@/lib/campaign/types";
 import { worldComplete } from "@/lib/campaign/unlocks";
 import type { PlayerLook } from "@/content/playerLook";
-import { PLAYERS, STARTERS, charArt, charKey, charOf, charPrice, milestoneText, ownsChar, type MilestoneFacts, type PlayerChar } from "@/content/players";
+import { PLAYERS, STARTERS, charArt, charKey, charHp, charOf, charPrice, milestoneText, ownsChar, type MilestoneFacts, type PlayerChar } from "@/content/players";
 import { TactileButton } from "@/components/ui";
 
 /** Milestone facts from the save; null when the screen has no campaign (onboarding: starters only). */
@@ -54,6 +54,9 @@ export function CharacterPicker({
           <p className="pchar__eyebrow">{title}</p>
           <b className="pchar__name">{pick.name}</b>
           <p className="pchar__style">{pick.style}</p>
+          <p className="pchar__hp">
+            <b>{charHp(pick).toLocaleString("en-US")} HP</b> in the Arena
+          </p>
           {note && <p className="shop__ok" role="status">{note}</p>}
           {pick.id === current.id ? (
             <p className="pchar__hint">This is you.</p>

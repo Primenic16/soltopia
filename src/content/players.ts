@@ -30,6 +30,10 @@ export type PlayerChar = {
  *  (~330 $TOPIA an hour; the whole ~7½-hour campaign pays ~2,600). Game money only; tune here. */
 export const TIER_PRICE: Record<Tier, number> = { 0: 0, 1: 500, 2: 1200, 3: 2500 };
 
+/** Arena HP per tier (owner 2026-12-13: "make the hp higher the higher the tier"). +5% a tier, as in ARENA.md (100/105/110/115). Starters match the mentors.
+ *  2,500. Tune here. */
+export const TIER_HP: Record<Tier, number> = { 0: 2500, 1: 2625, 2: 2750, 3: 2875 };
+
 export const PLAYERS: PlayerChar[] = [
   { id: "alex", file: "00_alex", base: "male", name: "Alex", style: "Free starter", tier: 0 },
   { id: "sam", file: "00_sam", base: "female", name: "Sam", style: "Free starter", tier: 0 },
@@ -60,6 +64,7 @@ export const charOf = (look: { base: PlayerBase; character?: string }) =>
   playerChar(look.character) ?? STARTERS.find((c) => c.base === look.base) ?? STARTERS[0];
 export const charKey = (id: string) => `player:${id}`;
 export const charPrice = (c: PlayerChar) => TIER_PRICE[c.tier];
+export const charHp = (c: PlayerChar) => TIER_HP[c.tier];
 export const charArt = (c: PlayerChar) => `/art/flat/players/${c.file}.webp`;
 /** The drawings are portrait 2:3 (1024x1536 drafts; finals keep the ratio). */
 export const CHAR_RATIO = 2 / 3;
