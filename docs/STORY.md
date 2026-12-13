@@ -15,7 +15,7 @@ Raiders came to Soltopia for its crypto. They wrecked the mentors' homes, then h
 ## The opening (3 pictures, about 20 seconds, skippable)
 1. **Soltopia, sunny.** Islanders trade and laugh in the market. Arnold the gecko reads the live market on his big screen.
 2. **Night. Hooded raiders land.** Mentors' doors are kicked in, and an islander's wallet screen flashes "0.00". The raiders flee up the mountain.
-3. **Morning on the beach.** You (Alex or Sam) wake up, and Sollie waddles over. *"You're new? Good. They don't know your face. Help us find them. But first, you need to learn how they trick people."*
+3. **Morning on the beach.** You (Alex or Sam) wake up wrapped in a blanket, with Sollie, magnifying glass in hand, watching over you. *"You were washed up. I patched you up. Now I need a partner. They don't know your face."* He holds up a small gold mask: *"They leave one of these on every door."*
 
 ## The loop, in story words
 | Game piece | Story meaning |
@@ -83,6 +83,19 @@ Each world's villain matches what that world teaches.
 - **The fight:** the hardest in the game. More HP, faster bot, and questions mixed from all 6 worlds plus the hacker topics.
 - **True Story: the Bybit hack (21 February 2025).** About $1.5 billion in ETH was stolen, the largest crypto theft on record. The FBI attributed it to North Korea, to a group it calls TraderTraitor (part of the wider Lazarus network). According to Safe and its investigators, the attackers compromised a Safe{Wallet} developer's computer and swapped in malicious code that tricked the signers. The same network was linked by the FBI to the 2022 Ronin bridge hack (about $620 million).
 - **After the win:** the raiders are gone, every home is rebuilt, the stolen $TOPIA is returned, the island throws a party, and the end credits roll.
+
+## Sollie, the detective dodo (owner, 2026-12-13)
+- Sollie has been investigating the raids alone. He found you washed up on the beach, unconscious, and took care of you. You owe him one, so you become his partner on the case; the raiders don't know your face.
+- His running clue is **the small gold mask** the raiders leave on every door. It matches the Masked Council's gold-leaf masks and is only explained at the summit.
+- **Case notebook:** a page is added for each villain caught. It doubles as the story-progress screen and points to the summit.
+- **Look:** Sollie is locked and not redesigned. He only gets a small detective prop (a magnifying glass or a little notebook) from his outfits.
+- **Tone for all dialogue:** mysterious, short, plain words. The 10 sample lines approved by the owner on 2026-12-13 set the tone.
+
+## Dario and Nathalie: the rival newcomers (owner, 2026-12-13: option 3)
+- They washed ashore too, and they also want to catch the raiders, but they want the credit. You get one as your rival: Dario if your character is a woman, Nathalie otherwise (unchanged).
+- **Daily Rival** in story words: "Who's the better raider-hunter today?" Same questions as you, every day.
+- **After the Masked Council falls,** your rival admits you're the real hero and **joins your crew**. Both Dario and Nathalie become playable for free (earned, not bought), with a linked coin and a power like every other character.
+- Their art already exists; only text, the unlock and their coin and power are new.
 
 ## Art needed (flat 2D, no outline, matching the cast; no blur on backgrounds)
 - **6 villains plus the Syndicate** (2 or 3 hooded hackers drawn as one group), front-facing battle art plus think, hit, ko and win poses. Made-up looks only: no real person's face, hair or clothes copied.

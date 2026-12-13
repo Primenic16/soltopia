@@ -54,7 +54,7 @@ export function CharacterSheet({
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img className="csheet__art" src={charArt(c)} alt={`${c.name}, ${c.style.toLowerCase()}`} />
           <div className="csheet__who">
-            <span className="csheet__tier">{c.tier === 0 ? "Free starter" : `Tier ${c.tier}`}</span>
+            <span className="csheet__tier">{c.tier === 0 ? "Free starter" : c.earned ? "Earned" : `Tier ${c.tier}`}</span>
             {move?.healer && <span className="healer-tag">Healer</span>}
             <b className="csheet__name">{c.name}</b>
             <p className="csheet__style">{c.style}</p>
@@ -116,6 +116,9 @@ export function CharacterSheet({
             <TactileButton tone="mint" onClick={onPlay}>
               Play as {c.name}
             </TactileButton>
+          ) : c.earned ? (
+            // Earned characters are never sold: only the story unlocks them.
+            c.milestone && <p className="csheet__note">{milestoneText(c.milestone)}.</p>
           ) : (
             <>
               <TactileButton tone="mint" disabled={balance < price} aria-label={`Unlock ${c.name} for ${price} $TOPIA`} onClick={onUnlock}>

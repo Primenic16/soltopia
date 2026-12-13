@@ -2664,3 +2664,10 @@ button.battle__btn:focus-visible, .battle__move:focus-visible { outline: 3px sol
 @media (min-width: 760px) { .csheet { margin: 0 0 0 auto; height: 100dvh; max-height: 100dvh; border-radius: 26px 0 0 26px; animation: csheet-in 0.25s ease-out; } }
 @keyframes csheet-in { from { transform: translateX(40px); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .csheet { animation: none; } }
+
+/* The rival joins your crew after the Masked Council (ArenaScreen CrewScene, docs/STORY.md). */
+.arena-result__crew { display: grid; grid-template-columns: 96px 1fr; gap: 12px; align-items: center; padding: 12px; border-radius: 18px; background: rgba(255, 255, 255, 0.08); text-align: left; }
+.arena-result__crew p { margin: 0 0 8px; }
+.arena-result__crew-art { width: 96px; height: auto; }
+/* Daily Rival lobby: the story question under the title. */
+.rival__ask { margin: -4px 0 8px; font-weight: 800; color: #d6cffa; }

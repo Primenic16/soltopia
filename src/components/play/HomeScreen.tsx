@@ -142,7 +142,7 @@ function Home({ p, campaign }: { p: ProgressionState; campaign: CampaignIndex })
 /** Judge tour (/play?demo=1): the four things worth seeing in three minutes. */
 const TOUR = [
   { href: "/play/desk", title: "Arnold's Desk", sub: "One real coin from CoinGecko, its chart and a question built from today's numbers." },
-  { href: "/play/rival", title: "Daily Rival", sub: "Same live-data questions for everyone. Beat your rival's score." },
+  { href: "/play/rival", title: "Daily Rival", sub: "Who's the better raider-hunter today? Same live-data questions, beat your rival's score." },
   { href: "/play/reading-charts/rc-04-moving-averages", title: "World 4: moving averages", sub: "Read a real chart and the averages on it." },
   { href: "/play/sollie#devnet", title: "Solana devnet achievement", sub: "Finish any mission, then record \"First steps\" on Solana devnet with your wallet. Test network, no real money." },
 ];
@@ -303,7 +303,7 @@ function RivalCard({ p }: { p: ProgressionState }) {
         <div className="home__rival-text">
           <p className="sx-eyebrow home__rival-eyebrow">Daily Rival</p>
           <h2 className="sx-title">{head}</h2>
-          <p className="sx-sub">{!r ? "A new challenge every day, on real market data." : "Come back tomorrow for a new one."}</p>
+          <p className="sx-sub">{!r ? "Who's the better raider-hunter today? Same questions, real market data." : "Come back tomorrow for a new one."}</p>
         </div>
         <GoButton size="sm" tone="mint" />
       </div>

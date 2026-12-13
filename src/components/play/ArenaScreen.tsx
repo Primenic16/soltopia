@@ -30,6 +30,7 @@ import { MountainList, TrueStoryCard, VillainFigure } from "./RugMountain";
 import { VisualView } from "@/components/chart/Visuals";
 import { boosted, strengthOf, strengthPct, type Strength } from "@/content/charCoins";
 import { sfx } from "@/lib/synth";
+import { RIVALS, rivalFor } from "@/content/rivalFlirt";
 import { setTrack } from "@/lib/music";
 import { activate, blockedReason, clockMs, clueFor, instantHeal, moveOf, resolve, wrongToRemove, type Active, type MoveKind } from "@/lib/battleMoves";
 import { CoinBadge, useCoinWeek } from "./CoinStrength";
@@ -157,7 +158,7 @@ export function ArenaScreen({ campaign }: { campaign: CampaignIndex }) {
                       <b>
                         Daily Rival {!p.rival[rivalDay()] && <span className="arena__dot" aria-label="Today's challenge is waiting" />}
                       </b>
-                      <span>{p.rival[rivalDay()] ? "Played today. A new one comes tomorrow." : "Today's challenge is waiting. One try a day."}</span>
+                      <span>{p.rival[rivalDay()] ? "Played today. A new one comes tomorrow." : "Who's the better raider-hunter today? One try a day."}</span>
                     </Link>
                     <div className="arena__mode arena__mode--pvp" aria-disabled>
                       <b>Find a player</b>
@@ -231,9 +232,9 @@ export function ArenaScreen({ campaign }: { campaign: CampaignIndex }) {
                           <button type="button" className={`islander${has ? "" : " is-locked"}`} onClick={() => start(islanderWorld(campaign, unlocks), c.id)} aria-label={`Fight ${c.name}${pw ? `, power ${pw.name}` : ""}`}>
                             {/* eslint-disable-next-line @next/next/no-img-element */}
                             <img src={charArt(c)} alt="" loading="lazy" />
-                            <span className="islander__badge">{has ? (c.tier === 0 ? "Starter" : "Unlocked") : <>
+                            <span className="islander__badge">{has ? (c.tier === 0 ? "Starter" : c.earned ? "Earned" : "Unlocked") : <>
                                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                                  <img className="islander__lock" src="/art/flat/ui/lock.webp" alt="Locked" /> Tier {c.tier}
+                                  <img className="islander__lock" src="/art/flat/ui/lock.webp" alt="Locked" /> {c.earned ? "Earned later" : `Tier ${c.tier}`}
                                 </>}</span>
                             <b>{c.name}</b>
                             <span className="islander__power">
@@ -505,8 +506,8 @@ function Match({ mentor, islander, villain: vil, questions, seed, name, look, my
   // Both answers in: damage each way, with coin strength and any move working (lib/battleMoves.ts resolve).
   const res = reveal
     ? resolve(
-        { answer: { right: picked.choice === q.answer, ms: picked.ms }, limitMs: myLimit, coin: st.me.mult, active: myAct, hp: myStart, max: myMax },
-        { answer: { right: bi.correct, ms: bi.ms }, limitMs: foeLimit, coin: st.foe.mult, active: foeAct, hp: foeStart, max: foeMax },
+        { answer: { right: picked.choice === q.answer, ms: picked.ms }, limitMs: myLimit, coin: st.me.mult, active: myAct, hp: myStart, max: myMax, chart: !!q.visual },
+        { answer: { right: bi.correct, ms: bi.ms }, limitMs: foeLimit, coin: st.foe.mult, active: foeAct, hp: foeStart, max: foeMax, chart: !!q.visual },
       )
     : null;
   const fx: Fx = res ? { toThem: res.toThem, toYou: res.toYou } : null;
@@ -823,6 +824,27 @@ function MoveFx({ kind }: { kind: MoveKind }) {
   );
 }
 
+/** Your rival joins your crew (once, after the first Masked Council win). Short, plain lines (owner rule). */
+function CrewScene() {
+  const p = useProgression();
+  const id = rivalFor(p.profile.gender, p.profile.rival);
+  const name = RIVALS[id].name;
+  return (
+    <div className="arena-result__crew">
+      <ArtSlot id={`flat.${id}.cheer`} className="arena-result__crew-art" alt={name} />
+      <div>
+        <p>
+          <b>{name}:</b> “Okay, okay. You’re the real raider-hunter, not me. Can I join your crew?”
+        </p>
+        <p className="arena-result__home">Dario and Nathalie join your crew. Play as either one, free.</p>
+        <Link className="ui-btn ui-btn--ghost" href="/play/me">
+          See your crew
+        </Link>
+      </div>
+    </div>
+  );
+}
+
 function Result({ view, onAgain, onBack, onVillain }: { view: Extract<View, { kind: "result" }>; onAgain: () => void; onBack: () => void; onVillain: (id: VillainId) => void }) {
   const islander = playerChar(view.foe);
   const vil = villain(view.villain);
@@ -883,6 +905,9 @@ function Result({ view, onAgain, onBack, onVillain }: { view: Extract<View, { ki
           </TactileButton>
         </div>
       )}
+      {/* docs/STORY.md: after the first Masked Council win, your rival admits you're the hero and joins your crew;
+          Dario and Nathalie both become playable, free (content/players.ts, milestone "council"). */}
+      {vil?.kind === "boss" && won && view.award.firstWin && <CrewScene />}
       {/* The ending (docs/STORY.md): after the big boss. */}
       {vil?.kind === "boss" && won && (
         <div className="arena-result__credits">

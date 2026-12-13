@@ -35,6 +35,10 @@ export const CHAR_COINS: Record<string, CharCoin> = {
   rico: { id: "binancecoin", symbol: "BNB", name: "BNB" },
   jaylen: { id: "ripple", symbol: "XRP", name: "XRP" },
   tane: { id: "chainlink", symbol: "LINK", name: "Chainlink" },
+  // Earned after the Masked Council (owner 2026-12-13). Picked from CoinGecko /coins/markets 2026-12-13 16:22 UTC
+  // by the same rules: well-known, unused, no memes, stablecoins or troubled coins. Cardano ranked 19, NEAR 23.
+  dario: { id: "near", symbol: "NEAR", name: "NEAR Protocol" },
+  nathalie: { id: "cardano", symbol: "ADA", name: "Cardano" },
 };
 
 export const charCoin = (charId: string | undefined | null): CharCoin | undefined => (charId ? CHAR_COINS[charId] : undefined);

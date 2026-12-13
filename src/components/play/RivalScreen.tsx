@@ -241,6 +241,8 @@ export function RivalScreen({ campaign }: { campaign: CampaignIndex }) {
                     </>
                   )}
                 </h1>
+                {/* docs/STORY.md: your rival washed ashore too and wants the credit for catching the raiders. */}
+                <p className="rival__ask">Who&apos;s the better raider-hunter today?</p>
                 <div className="rival__duel">
                   <figure className="rival__side">
                     <MyAvatar size={72} className="rival__me" />

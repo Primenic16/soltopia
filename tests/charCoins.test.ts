@@ -21,7 +21,8 @@ test("every character has a locked coin; the owner's table, starters on USDC", (
   for (const s of ["alex", "sam"]) assert.ok(CHAR_COINS[s].stable && CHAR_COINS[s].symbol === "USDC");
   // USDC is never fetched for stats.
   assert.ok(!STAT_COIN_IDS.includes("usd-coin"));
-  assert.equal(STAT_COIN_IDS.length, 17);
+  assert.equal(STAT_COIN_IDS.length, 19);
+  assert.equal(new Set(Object.entries(CHAR_COINS).filter(([, c]) => !c.stable).map(([, c]) => c.id)).size, 19, "no coin shared");
 });
 
 test("strength = 1 + 24-hour change, capped at ±30%", () => {

@@ -10,6 +10,8 @@ import { progression } from "@/lib/progressionStore";
 import type { ProgressionState } from "@/lib/progression";
 import type { CampaignIndex } from "@/lib/campaign/types";
 import { worldComplete } from "@/lib/campaign/unlocks";
+import { villainsBeaten } from "@/lib/arena";
+import { readTopia } from "@/lib/topia";
 import type { PlayerLook } from "@/content/playerLook";
 import { PLAYERS, STARTERS, charArt, charKey, charHp, charOf, charPrice, milestoneText, ownsChar, type MilestoneFacts, type PlayerChar } from "@/content/players";
 import { TactileButton } from "@/components/ui";
@@ -22,6 +24,7 @@ export function milestoneFacts(campaign: CampaignIndex | null, p: ProgressionSta
   return {
     worldsDone: campaign.worlds.filter((w) => worldComplete(w, p)).map((w) => w.num),
     rivalWins: Object.values(p.rival).filter((r) => r.outcome === "win").length,
+    councilBeaten: villainsBeaten(readTopia(p.topia)).includes("mastermind"),
   };
 }
 
@@ -96,6 +99,9 @@ export function CharacterPicker({
             <TactileButton tone="mint" onClick={() => { choose(pick); setNote(null); }}>
               Play as {pick.name}
             </TactileButton>
+          ) : pick.earned ? (
+            // Earned characters are never sold: only the story unlocks them.
+            pick.milestone && <p className="pchar__hint">{milestoneText(pick.milestone)}.</p>
           ) : (
             <>
               <TactileButton
@@ -145,7 +151,7 @@ export function CharacterPicker({
                 </span>
                 {!startersOnly && <span className="pchar__card-power">{powerOf(c.id)?.name ?? "No power"}</span>}
                 <span className="pchar__card-tag">
-                  {current.id === c.id ? "You" : has ? (c.tier === 0 ? "Free" : "Unlocked") : <><span className="topia-coin" aria-hidden /> {charPrice(c)}</>}
+                  {current.id === c.id ? "You" : has ? (c.tier === 0 ? "Free" : c.earned ? "Earned" : "Unlocked") : c.earned ? "Earned later" : <><span className="topia-coin" aria-hidden /> {charPrice(c)}</>}
                 </span>
               </button>
             </li>

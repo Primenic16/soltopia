@@ -25,8 +25,9 @@ export type Move = {
   untilRight?: true;
   untilHit?: true;
   misses?: number;
-  /** Your hits ×dmg while active (only within `fastMs` if set). */
+  /** Your hits ×dmg while active (only within `fastMs` if set, only on chart questions if `chartOnly`). */
   dmg?: number;
+  chartOnly?: true;
   fastMs?: number;
   /** Damage you take when YOU answer wrong, ×this. */
   wrongTaken?: number;
@@ -53,6 +54,9 @@ export const MOVES: Record<string, Move> = {
   rico: { short: "When behind: next hit x1.75", kind: "boost", untilRight: true, dmg: 1.75, needs: "behind", card: "Biggest exchanges today" },
   jaylen: { short: "Heal 30%", kind: "heal", healer: true, healMaxPct: 0.3, needs: "hurt", card: "How much traded today" },
   tane: { short: "Block next hit", kind: "shield", untilHit: true, hitTaken: 0, card: "Copycat coins" },
+  // Earned (after the Masked Council). Dario: the chart show-off. Nathalie: studies, so she takes her time.
+  dario: { short: "4 turns: chart hits x1.25", kind: "boost", turns: 4, dmg: 1.25, chartOnly: true, card: "The last few candles" },
+  nathalie: { short: "+3 sec for 3 turns", kind: "time", turns: 3, sec: 3, card: "What the project is" },
   // Tier 2
   aiko: { short: "Next 2 misses hurt half", kind: "shield", misses: 2, wrongTaken: 0.5, card: "7-day high and low" },
   priya: { short: "Get a clue", kind: "trick", turns: 1, clue: true, card: "What the project is" },
@@ -101,7 +105,7 @@ export const clockMs = (mine: Active | null, theirs: Active | null) =>
   (ARENA.secondsPerQuestion + (mine?.move.sec ?? 0) - (theirs?.move.foeSec ?? 0)) * 1000;
 
 export type Answer = { right: boolean; ms: number };
-export type SideIn = { answer: Answer; limitMs: number; coin: number; active: Active | null; hp: number; max: number };
+export type SideIn = { answer: Answer; limitMs: number; coin: number; active: Active | null; hp: number; max: number; /** The question shows a chart or data visual. */ chart?: boolean };
 export type Resolved = {
   toThem: number;
   toYou: number;
@@ -116,7 +120,7 @@ export type Resolved = {
 /** Your hits' multiplier: coin strength × an active boost, capped at DMG_CAP. */
 function hitMult(side: SideIn): number {
   const a = side.active;
-  const boost = a?.move.dmg && side.answer.right && (!a.move.fastMs || side.answer.ms <= a.move.fastMs) ? a.move.dmg : 1;
+  const boost = a?.move.dmg && side.answer.right && (!a.move.fastMs || side.answer.ms <= a.move.fastMs) && (!a.move.chartOnly || side.chart) ? a.move.dmg : 1;
   return Math.min(DMG_CAP, side.coin * boost);
 }
 

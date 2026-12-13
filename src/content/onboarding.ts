@@ -36,7 +36,7 @@ export const GENDERS = [
 
 export const ONBOARDING_COPY = {
   askGender: "Are you male, female or other?",
-  genderWhy: "This picks your rival on the island. You can change it in settings.",
+  genderWhy: "This picks your rival: another newcomer who wants to catch the raiders first. You can change it in settings.",
   askLook: "Now make your character",
   lookWhy: "This is you on the island. Female or Male also picks your rival. Change either any time from Me.",
   intro: "I'm Sollie. Welcome to Soltopia.",

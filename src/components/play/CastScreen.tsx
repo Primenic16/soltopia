@@ -64,8 +64,8 @@ export function CastScreen({ campaign }: { campaign: CampaignIndex }) {
 
               <h2 className="cast__h">Your rivals</h2>
               <ul className="cast__grid">
-                <Person flip art="flat.nathalie.full" name="Nathalie" about="Daily Rival. Same questions as you, every day." tag="Rival" />
-                <Person flip="never" art="flat.dario.full" name="Dario" about="Daily Rival. He thinks he reads charts better than you." tag="Rival" />
+                <Person flip art="flat.nathalie.full" name="Nathalie" about="Washed ashore like you, and wants the credit for catching the raiders. Who's the better raider-hunter today?" tag="Rival" />
+                <Person flip="never" art="flat.dario.full" name="Dario" about="Washed ashore like you, and wants the credit for catching the raiders. He thinks he reads charts better than you." tag="Rival" />
               </ul>
 
               <h2 className="cast__h">Islanders</h2>

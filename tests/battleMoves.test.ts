@@ -124,3 +124,16 @@ test("Deep Dive never names an answer option, on any question in the campaign", 
   assert.ok(given > 20, `clues exist for a fair share of questions (${given})`);
   assert.equal(clueFor({ ...q, data: { fetchedAt: "", endpoint: "/x" } as ChoiceStep["data"] }), null, "no clue on live questions");
 });
+
+test("Dario's boost only lands on chart questions; Nathalie adds 3 seconds for 3 turns", () => {
+  const dario = activate(MOVES.dario)!;
+  const side = (chart: boolean): SideIn => ({ answer: { right: true, ms: 2000 }, limitMs: 10000, coin: 1, active: dario, hp: 2500, max: 2500, chart });
+  const foe: SideIn = { answer: { right: false, ms: 9000 }, limitMs: 10000, coin: 1, active: null, hp: 2500, max: 2500 };
+  const plain = resolve(side(false), foe).toThem;
+  const chart = resolve(side(true), foe).toThem;
+  assert.equal(chart, Math.round(plain * 1.25));
+  assert.equal(activate(MOVES.dario)!.turnsLeft, 4);
+  const nat = activate(MOVES.nathalie)!;
+  assert.equal(clockMs(nat, null), clockMs(null, null) + 3000);
+  assert.equal(nat.turnsLeft, 3);
+});

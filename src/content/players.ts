@@ -11,7 +11,7 @@ import type { PlayerBase } from "./playerLook.ts";
 export const CAST_READY = true;
 
 export type Tier = 0 | 1 | 2 | 3;
-export type Milestone = { kind: "world"; num: number } | { kind: "rivalWins"; count: number };
+export type Milestone = { kind: "world"; num: number } | { kind: "rivalWins"; count: number } | { kind: "council" };
 export type PlayerChar = {
   id: string;
   /** Art file stem: art/characters_2d/players/final/<file>.png → public/art/flat/players/<file>.webp */
@@ -24,6 +24,10 @@ export type PlayerChar = {
   tier: Tier;
   /** Also unlocked for free by this milestone (PLAYER_PERKS.md). */
   milestone?: Milestone;
+  /** Only earned, never sold (Dario and Nathalie join your crew after the Masked Council, docs/STORY.md). */
+  earned?: true;
+  /** Full art path when it isn't in players/ (the rivals keep their own drawings). */
+  art?: string;
 };
 
 /** $TOPIA per tier: 500 / 1,000 / 2,500 (owner 2026-12-13, with the coin-linked stats). "they shouldn't be too cheap". About 1½, 3½ and 7½ hours of missions
@@ -54,18 +58,25 @@ export const PLAYERS: PlayerChar[] = [
   { id: "valentina", file: "15_valentina", base: "female", name: "Valentina", style: "The hustler", tier: 3 },
   { id: "tane", file: "16_tane", base: "male", name: "Tane", style: "The protector", tier: 3 },
   { id: "rico", file: "17_rico", base: "male", name: "Rico", style: "The baller", tier: 3, milestone: { kind: "rivalWins", count: 10 } },
+  // The rival newcomers (owner 2026-12-13, docs/STORY.md): after the Masked Council falls, your rival joins your
+  // crew and BOTH become playable, free. Earned only, never in the shop. Tier 3 HP, like the other endgame names.
+  { id: "dario", file: "dario", base: "male", name: "Dario", style: "The chart show-off", tier: 3, milestone: { kind: "council" }, earned: true, art: "/art/flat/rivals/dario/full.webp" },
+  { id: "nathalie", file: "nathalie", base: "female", name: "Nathalie", style: "The bookworm", tier: 3, milestone: { kind: "council" }, earned: true, art: "/art/flat/rivals/nathalie/full.webp" },
 ];
 
 const BY_ID = new Map(PLAYERS.map((c) => [c.id, c]));
 export const playerChar = (id: string | undefined | null) => (id ? BY_ID.get(id) : undefined);
 export const STARTERS = PLAYERS.filter((c) => c.tier === 0);
+/** Characters the shop sells (earned ones are never for sale). */
+export const SOLD = PLAYERS.filter((c) => c.tier > 0 && !c.earned);
 /** The look's character, or the starter that matches its base (Sam for female, Alex for male). */
 export const charOf = (look: { base: PlayerBase; character?: string }) =>
   playerChar(look.character) ?? STARTERS.find((c) => c.base === look.base) ?? STARTERS[0];
 export const charKey = (id: string) => `player:${id}`;
-export const charPrice = (c: PlayerChar) => TIER_PRICE[c.tier];
+/** $TOPIA to unlock; 0 for starters and for earned characters (they can't be bought). */
+export const charPrice = (c: PlayerChar) => (c.earned ? 0 : TIER_PRICE[c.tier]);
 export const charHp = (c: PlayerChar) => TIER_HP[c.tier];
-export const charArt = (c: PlayerChar) => `/art/flat/players/${c.file}.webp`;
+export const charArt = (c: PlayerChar) => c.art ?? `/art/flat/players/${c.file}.webp`;
 /** The drawings are portrait 2:3 (1024x1536 drafts; finals keep the ratio). */
 export const CHAR_RATIO = 2 / 3;
 
@@ -76,13 +87,15 @@ export const CHAR_RATIO = 2 / 3;
 export const BACK_READY = new Set(["alex", "sam", "aiko", "amara", "finn", "leila", "mei", "diego", "hana", "jaylen", "valentina", "tane", "rico", "kofi", "sofia", "jun", "noah", "priya", "mateo"]);
 export const charBackArt = (c: PlayerChar) => (BACK_READY.has(c.id) ? `/art/flat/players/back/${c.file}.webp` : null);
 
-/** What the milestone check needs: cleared world numbers and the Daily Rival win count. */
-export type MilestoneFacts = { worldsDone: number[]; rivalWins: number };
+/** What the milestone check needs: cleared world numbers, the Daily Rival win count, and the Masked Council beaten. */
+export type MilestoneFacts = { worldsDone: number[]; rivalWins: number; councilBeaten?: boolean };
 export function milestoneMet(m: Milestone | undefined, f: MilestoneFacts | null): boolean {
   if (!m || !f) return false;
+  if (m.kind === "council") return f.councilBeaten === true;
   return m.kind === "world" ? f.worldsDone.includes(m.num) : f.rivalWins >= m.count;
 }
 export function milestoneText(m: Milestone): string {
+  if (m.kind === "council") return "Joins your crew after you beat the Masked Council";
   return m.kind === "world" ? `Free when you finish World ${m.num}` : `Free after ${m.count} Daily Rival wins`;
 }
 
