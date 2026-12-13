@@ -2718,3 +2718,9 @@ button.battle__btn:focus-visible, .battle__move:focus-visible { outline: 3px sol
 .intro__lead { margin: 0; font-size: 0.92rem; font-weight: 600; font-style: italic; color: var(--c-ink-soft, #5b5675); }
 .casebook__stamp { white-space: nowrap; }
 .casebook__nav .ui-btn { flex: none; min-width: 0; width: auto; padding: 8px 14px; white-space: nowrap; font-size: 0.9rem; }
+/* The intro's Next / Let's go button: solid purple with white text on every screen (it read white on white when the
+   button colour variables were missing; lead QC, shot 79). */
+.intro__next.ui-btn { background: #7b3fe4; color: #fff; border: 0; box-shadow: 0 4px 0 #5a24b8; text-shadow: none; opacity: 1; }
+.intro__next.ui-btn:hover { background: #8a52ec; }
+.intro__next.ui-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #5a24b8; }
+.intro__next.ui-btn:focus-visible { outline: 3px solid #1d1640; outline-offset: 3px; }
