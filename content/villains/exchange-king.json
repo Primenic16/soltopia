@@ -1,0 +1,295 @@
+{
+  "id": "exchange-king",
+  "name": "The Exchange King",
+  "world": "solana-onchain",
+  "case": "FTX (2022)",
+  "status": "draft",
+  "questions": [
+    {
+      "kind": "choice",
+      "id": "exchange-king-por",
+      "phase": "conquer",
+      "prompt": "What is proof of reserves?",
+      "choices": [
+        {
+          "id": "show",
+          "label": "An exchange showing that it holds the coins it owes customers"
+        },
+        {
+          "id": "ad",
+          "label": "An advert listing an exchange's best coins"
+        },
+        {
+          "id": "insure",
+          "label": "Insurance against hacks"
+        }
+      ],
+      "answer": "show",
+      "explain": "Proof of reserves points to on-chain wallets so anyone can check that the coins are really there."
+    },
+    {
+      "kind": "choice",
+      "id": "exchange-king-public",
+      "phase": "conquer",
+      "prompt": "Why can anyone check a Solana wallet's balance?",
+      "choices": [
+        {
+          "id": "public",
+          "label": "The chain is public, so anyone can look up an address"
+        },
+        {
+          "id": "ask",
+          "label": "Wallets share it if you ask nicely"
+        },
+        {
+          "id": "hack",
+          "label": "Only by hacking the wallet"
+        }
+      ],
+      "answer": "public",
+      "explain": "Every Solana account and its balance is on a public record. Explorers like Solscan let anyone read it."
+    },
+    {
+      "kind": "choice",
+      "id": "exchange-king-commingle",
+      "phase": "conquer",
+      "prompt": "What does commingled funds mean?",
+      "choices": [
+        {
+          "id": "mixed",
+          "label": "Customer money mixed in with the company's own"
+        },
+        {
+          "id": "separate",
+          "label": "Customer money kept in its own account"
+        },
+        {
+          "id": "insured",
+          "label": "Customer money covered by insurance"
+        }
+      ],
+      "answer": "mixed",
+      "explain": "When customer money and company money are mixed, the company can spend what isn't its own. Customer funds should be kept apart."
+    },
+    {
+      "kind": "choice",
+      "id": "exchange-king-defrauded",
+      "phase": "conquer",
+      "prompt": "In the FTX case, about how much did the judge find customers were defrauded of?",
+      "choices": [
+        {
+          "id": "8b",
+          "label": "About $8 billion"
+        },
+        {
+          "id": "8m",
+          "label": "About $8 million"
+        },
+        {
+          "id": "800k",
+          "label": "About $800,000"
+        }
+      ],
+      "answer": "8b",
+      "explain": "The judge found that FTX customers were defrauded of $8 billion."
+    },
+    {
+      "kind": "choice",
+      "id": "exchange-king-sbf",
+      "phase": "conquer",
+      "prompt": "What does the court record say about FTX founder Sam Bankman-Fried?",
+      "choices": [
+        {
+          "id": "convicted",
+          "label": "He was convicted on all seven counts and sentenced to 25 years"
+        },
+        {
+          "id": "plea",
+          "label": "He pleaded guilty and was released"
+        },
+        {
+          "id": "cleared",
+          "label": "He was cleared by a jury"
+        }
+      ],
+      "answer": "convicted",
+      "explain": "A jury convicted Sam Bankman-Fried on all seven counts in November 2023. He was sentenced to 25 years in March 2024."
+    },
+    {
+      "kind": "choice",
+      "id": "exchange-king-debts",
+      "phase": "conquer",
+      "prompt": "Proof of reserves shows the coins an exchange holds. What can it miss?",
+      "choices": [
+        {
+          "id": "debts",
+          "label": "What the exchange owes elsewhere, its debts"
+        },
+        {
+          "id": "price",
+          "label": "The coins' prices"
+        },
+        {
+          "id": "count",
+          "label": "How many coins it holds"
+        }
+      ],
+      "answer": "debts",
+      "explain": "Holding coins proves only half the story. If the exchange owes more than it holds, customers can still lose out."
+    },
+    {
+      "kind": "choice",
+      "id": "exchange-king-solscan",
+      "phase": "conquer",
+      "prompt": "On a block explorer like Solscan, what can you see about a transaction?",
+      "choices": [
+        {
+          "id": "details",
+          "label": "Which address sent what to which address, the fee and the time"
+        },
+        {
+          "id": "names",
+          "label": "The owners' real names"
+        },
+        {
+          "id": "passwords",
+          "label": "The wallet passwords"
+        }
+      ],
+      "answer": "details",
+      "explain": "Explorers show addresses, amounts, fees and times. They don't show names or passwords, but the money's path is open."
+    },
+    {
+      "kind": "choice",
+      "id": "exchange-king-halt",
+      "phase": "conquer",
+      "prompt": "In November 2022, many FTX customers asked for their money at once. What happened?",
+      "choices": [
+        {
+          "id": "halt",
+          "label": "FTX couldn't pay them and stopped withdrawals"
+        },
+        {
+          "id": "paid",
+          "label": "Everyone was paid within hours"
+        },
+        {
+          "id": "bonus",
+          "label": "FTX paid everyone a bonus"
+        }
+      ],
+      "answer": "halt",
+      "explain": "FTX didn't have the customers' money to hand back. It stopped withdrawals and filed for bankruptcy days later."
+    },
+    {
+      "kind": "choice",
+      "id": "exchange-king-trace",
+      "phase": "conquer",
+      "prompt": "Why does on-chain transparency make hiding money harder?",
+      "choices": [
+        {
+          "id": "trace",
+          "label": "Every move is recorded where anyone can trace it"
+        },
+        {
+          "id": "private",
+          "label": "Transactions are private by default"
+        },
+        {
+          "id": "delete",
+          "label": "Old records are deleted every year"
+        }
+      ],
+      "answer": "trace",
+      "explain": "On a public chain, money leaves a trail. Investigators and ordinary users can follow where it went."
+    },
+    {
+      "kind": "choice",
+      "id": "exchange-king-fee",
+      "phase": "conquer",
+      "prompt": "What pays for a transaction on Solana?",
+      "choices": [
+        {
+          "id": "sol",
+          "label": "A small fee in SOL"
+        },
+        {
+          "id": "free",
+          "label": "Nothing, because it's free"
+        },
+        {
+          "id": "card",
+          "label": "A bank card on file"
+        }
+      ],
+      "answer": "sol",
+      "explain": "Every Solana transaction pays a small fee in SOL. That's why even a wallet holding only other tokens needs a little SOL."
+    },
+    {
+      "kind": "choice",
+      "id": "exchange-king-owntoken",
+      "phase": "conquer",
+      "prompt": "An exchange counts its own token as a big part of its reserves. Why is that weak?",
+      "choices": [
+        {
+          "id": "own",
+          "label": "The token's value depends on the exchange itself"
+        },
+        {
+          "id": "strong",
+          "label": "It makes the exchange stronger"
+        },
+        {
+          "id": "stable",
+          "label": "Its own token can't lose value"
+        }
+      ],
+      "answer": "own",
+      "explain": "If the exchange gets into trouble, its own token falls at the same moment. The reserve shrinks just when it's needed."
+    },
+    {
+      "kind": "choice",
+      "id": "exchange-king-address",
+      "phase": "conquer",
+      "prompt": "What is a Solana wallet address?",
+      "choices": [
+        {
+          "id": "public",
+          "label": "A public ID that anyone can send to and look up"
+        },
+        {
+          "id": "secret",
+          "label": "A secret you must hide"
+        },
+        {
+          "id": "email",
+          "label": "An email address for your wallet"
+        }
+      ],
+      "answer": "public",
+      "explain": "You can share your address so people can pay you. The secret part is your private key or seed phrase, never the address."
+    },
+    {
+      "kind": "choice",
+      "id": "exchange-king-selfcustody",
+      "phase": "conquer",
+      "prompt": "Why do some people move coins off an exchange into their own wallet?",
+      "choices": [
+        {
+          "id": "keys",
+          "label": "So that no company holds their keys"
+        },
+        {
+          "id": "fees",
+          "label": "To make trading cheaper"
+        },
+        {
+          "id": "speed",
+          "label": "To make prices move faster"
+        }
+      ],
+      "answer": "keys",
+      "explain": "In your own wallet, an exchange collapse can't freeze your coins. In return, you're fully responsible for your keys."
+    }
+  ]
+}

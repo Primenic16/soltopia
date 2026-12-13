@@ -1,0 +1,295 @@
+{
+  "id": "vault-ghost",
+  "name": "The Vault Ghost",
+  "world": "wallets-safety",
+  "case": "Mt. Gox (2014)",
+  "status": "draft",
+  "questions": [
+    {
+      "kind": "choice",
+      "id": "vault-ghost-keys",
+      "phase": "conquer",
+      "prompt": "\"Not your keys, not your coins.\" What does it mean?",
+      "choices": [
+        {
+          "id": "control",
+          "label": "Whoever holds the keys controls the coins"
+        },
+        {
+          "id": "reset",
+          "label": "Support can always reset lost keys"
+        },
+        {
+          "id": "popular",
+          "label": "Popular wallet apps are always safe"
+        }
+      ],
+      "answer": "control",
+      "explain": "Coins move only with a signature from their key. If someone else holds the key, they decide what happens to your coins."
+    },
+    {
+      "kind": "choice",
+      "id": "vault-ghost-exchange",
+      "phase": "conquer",
+      "prompt": "When your coins sit on an exchange, who holds the keys?",
+      "choices": [
+        {
+          "id": "exchange",
+          "label": "The exchange"
+        },
+        {
+          "id": "you",
+          "label": "You, on your phone"
+        },
+        {
+          "id": "chain",
+          "label": "The blockchain itself"
+        }
+      ],
+      "answer": "exchange",
+      "explain": "An exchange keeps customers' coins in its own wallets, so it holds the keys. Your account balance is a promise that it will give them back."
+    },
+    {
+      "kind": "choice",
+      "id": "vault-ghost-seed",
+      "phase": "conquer",
+      "prompt": "What is a seed phrase?",
+      "choices": [
+        {
+          "id": "backup",
+          "label": "Words that can restore your whole wallet"
+        },
+        {
+          "id": "password",
+          "label": "A password the exchange can reset"
+        },
+        {
+          "id": "name",
+          "label": "Your public wallet name"
+        }
+      ],
+      "answer": "backup",
+      "explain": "A seed phrase is the master backup of your wallet. Anyone who has those words can take everything in it."
+    },
+    {
+      "kind": "choice",
+      "id": "vault-ghost-support",
+      "phase": "conquer",
+      "prompt": "Someone from \"support\" asks for your seed phrase to fix a problem. What do you do?",
+      "choices": [
+        {
+          "id": "never",
+          "label": "Never share it, because real support never asks"
+        },
+        {
+          "id": "half",
+          "label": "Send only half of the words"
+        },
+        {
+          "id": "fast",
+          "label": "Share it if they reply quickly"
+        }
+      ],
+      "answer": "never",
+      "explain": "No real wallet or exchange ever needs your seed phrase. Anyone who asks for it is trying to steal your wallet."
+    },
+    {
+      "kind": "choice",
+      "id": "vault-ghost-gox",
+      "phase": "conquer",
+      "prompt": "What was Mt. Gox?",
+      "choices": [
+        {
+          "id": "biggest",
+          "label": "Once the biggest bitcoin exchange in the world"
+        },
+        {
+          "id": "hardware",
+          "label": "A hardware wallet maker"
+        },
+        {
+          "id": "coin",
+          "label": "A new coin launched in 2014"
+        }
+      ],
+      "answer": "biggest",
+      "explain": "Mt. Gox, based in Tokyo, once handled most of the world's bitcoin trading. It collapsed in 2014."
+    },
+    {
+      "kind": "choice",
+      "id": "vault-ghost-missing",
+      "phase": "conquer",
+      "prompt": "When Mt. Gox filed for bankruptcy in 2014, about how many bitcoin did it say were missing?",
+      "choices": [
+        {
+          "id": "850k",
+          "label": "About 850,000"
+        },
+        {
+          "id": "8500",
+          "label": "About 8,500"
+        },
+        {
+          "id": "85",
+          "label": "About 85"
+        }
+      ],
+      "answer": "850k",
+      "explain": "Mt. Gox said about 850,000 bitcoin were missing, around 750,000 of them belonging to customers. About 200,000 were found in an old wallet weeks later. No one has been convicted of the theft."
+    },
+    {
+      "kind": "choice",
+      "id": "vault-ghost-stuck",
+      "phase": "conquer",
+      "prompt": "Why couldn't Mt. Gox customers just move their bitcoin out when it collapsed?",
+      "choices": [
+        {
+          "id": "held",
+          "label": "The exchange held the keys, and the coins were gone"
+        },
+        {
+          "id": "stopped",
+          "label": "The Bitcoin network had stopped working"
+        },
+        {
+          "id": "banned",
+          "label": "Bitcoin was banned everywhere that year"
+        }
+      ],
+      "answer": "held",
+      "explain": "The Bitcoin network kept running normally. The customers' coins were in Mt. Gox's wallets, so when the exchange lost them, customers couldn't reach them."
+    },
+    {
+      "kind": "choice",
+      "id": "vault-ghost-hotcold",
+      "phase": "conquer",
+      "prompt": "What's the difference between a hot wallet and a cold wallet?",
+      "choices": [
+        {
+          "id": "offline",
+          "label": "A hot wallet is online, a cold wallet keeps its keys offline"
+        },
+        {
+          "id": "fees",
+          "label": "A cold wallet never pays fees"
+        },
+        {
+          "id": "coins",
+          "label": "They hold different coins"
+        }
+      ],
+      "answer": "offline",
+      "explain": "A hot wallet is convenient but always connected. A cold wallet keeps the keys off the internet, which makes them much harder to steal remotely."
+    },
+    {
+      "kind": "choice",
+      "id": "vault-ghost-store",
+      "phase": "conquer",
+      "prompt": "Where is the safest place to keep a seed phrase?",
+      "choices": [
+        {
+          "id": "paper",
+          "label": "Written down, offline, somewhere safe"
+        },
+        {
+          "id": "cloud",
+          "label": "In a photo saved to the cloud"
+        },
+        {
+          "id": "email",
+          "label": "In an email to yourself"
+        }
+      ],
+      "answer": "paper",
+      "explain": "Anything online can be hacked or leaked. A written copy kept somewhere safe and offline is much harder for a thief to reach."
+    },
+    {
+      "kind": "choice",
+      "id": "vault-ghost-self",
+      "phase": "conquer",
+      "prompt": "What does self-custody mean?",
+      "choices": [
+        {
+          "id": "own",
+          "label": "You hold your own keys"
+        },
+        {
+          "id": "bank",
+          "label": "A bank holds coins for you"
+        },
+        {
+          "id": "insured",
+          "label": "The government insures your coins"
+        }
+      ],
+      "answer": "own",
+      "explain": "With self-custody, no company can freeze or lose your coins, but you alone are responsible for keeping the keys safe."
+    },
+    {
+      "kind": "choice",
+      "id": "vault-ghost-2fa",
+      "phase": "conquer",
+      "prompt": "Why turn on two-factor login (2FA) on an exchange account?",
+      "choices": [
+        {
+          "id": "second",
+          "label": "A stolen password alone is no longer enough"
+        },
+        {
+          "id": "speed",
+          "label": "Trades go through faster"
+        },
+        {
+          "id": "fees",
+          "label": "Trading fees go down"
+        }
+      ],
+      "answer": "second",
+      "explain": "2FA asks for a second proof, such as a code from an app on your phone. A thief who has only your password still can't log in."
+    },
+    {
+      "kind": "choice",
+      "id": "vault-ghost-phish",
+      "phase": "conquer",
+      "prompt": "A message says: \"Your wallet is locked. Enter your seed phrase here to unlock it.\" What is it?",
+      "choices": [
+        {
+          "id": "phish",
+          "label": "Phishing: a trick to steal your wallet"
+        },
+        {
+          "id": "update",
+          "label": "A normal security update"
+        },
+        {
+          "id": "support",
+          "label": "A real message from support"
+        }
+      ],
+      "answer": "phish",
+      "explain": "Wallets are never \"locked\" in a way that needs your seed phrase typed into a website. That message is built to steal it."
+    },
+    {
+      "kind": "choice",
+      "id": "vault-ghost-lost",
+      "phase": "conquer",
+      "prompt": "You lose both your phone and your seed phrase. Can anyone restore your self-custody wallet?",
+      "choices": [
+        {
+          "id": "no",
+          "label": "No, without the seed phrase it's gone"
+        },
+        {
+          "id": "support",
+          "label": "Yes, the wallet's support team can"
+        },
+        {
+          "id": "chain",
+          "label": "Yes, the blockchain keeps a copy of your key"
+        }
+      ],
+      "answer": "no",
+      "explain": "Your coins stay on the chain, but only the key can move them. With no phone and no seed phrase, nobody can rebuild that key."
+    }
+  ]
+}
