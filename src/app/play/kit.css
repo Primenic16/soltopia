@@ -1823,3 +1823,23 @@ svg.icon-solid path { stroke: none !important; }
 .cshop__tile.is-on { background: var(--c-mint-soft); }
 .cshop__label { font-size: var(--fs-xs); font-weight: 800; line-height: 1.2; }
 .cshop__price { font-size: var(--fs-xs); font-weight: 900; display: inline-flex; align-items: center; gap: 3px; }
+/* Home, desktop: the live CoinGecko strip goes full-width at the very top, above the columns (owner
+   2026-12-12: "CoinGecko needs to be at the top"; phones already had it there). Compact: the six tiles
+   sit in one row, with Arnold's line and the footer on one line under them. */
+@media (min-width: 900px) {
+  .play .home {
+    grid-template-areas: "strip strip strip" "hello hello hello" "hero hero stats" "hero hero island" "week week rival" "worlds worlds worlds" "arnold quest quest" "arnold topia topia" "arnold learn learn";
+  }
+  .play .home > .mstrip { grid-area: strip; margin: 0; }
+  .play .home .mstrip__grid { grid-template-columns: minmax(0, 2.1fr) repeat(5, minmax(0, 1fr)); }
+  .play .home .mstrip__grid--wait { min-height: 96px; }
+  .play .home .mstrip__tile.is-big, .play .home .mstrip__tile.is-hero, .play .home .mstrip__tile.is-small { grid-column: auto; padding: 8px 12px; }
+  .play .home .mstrip__tile.is-big .mstrip__value { font-size: 1.9rem; }
+  .play .home .mstrip__tile.is-big .mstrip__change { font-size: var(--fs-sm); }
+  .play .home .mstrip__tile.is-hero .mstrip__value, .play .home .mstrip__tile.is-small .mstrip__value { font-size: 1.3rem; }
+  .play .home .mstrip__body { display: grid; grid-template-columns: 1fr auto; column-gap: 16px; align-items: center; }
+  .play .home .mstrip__grid { grid-column: 1 / -1; }
+  .play .home .mstrip__weather { margin: 8px 2px 0; }
+  .play .home .mstrip__gecko { width: 28px; height: 28px; }
+  .play .home .mstrip__foot { margin-top: 8px; }
+}
