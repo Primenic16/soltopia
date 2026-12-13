@@ -15,7 +15,7 @@ type VillainSet = { id: string; questions: unknown[] };
 const sets: VillainSet[] = [nocoin, vaultGhost, rugRascal, stableWizard, yieldBaron, exchangeKing, syndicate];
 
 const BY_ID = Object.fromEntries(sets.map((s) => [s.id, s.questions as ChoiceStep[]]));
-/** The Mastermind has no set of his own yet: his "hacker topics" are the Syndicate's set (docs/STORY.md). */
+/** The Masked Council has no set of its own yet: its "hacker topics" are the Syndicate's set (docs/STORY.md). */
 export const VILLAIN_QUESTIONS = { ...BY_ID, mastermind: BY_ID.syndicate } as Record<VillainId, ChoiceStep[]>;
 
 /** How many of a villain's own questions go into the first seven of a fight. The rest come from lessons and live data. */

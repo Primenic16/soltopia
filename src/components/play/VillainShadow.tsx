@@ -12,7 +12,7 @@ const LOOK: Record<VillainId, Look> = {
   "yield-baron": { body: "#5a1a2a", trim: "#e8c27a", eye: "#ffb347" },
   "exchange-king": { body: "#262a6b", trim: "#ffd34a", eye: "#ff5a6e" },
   syndicate: { body: "#16121f", trim: "#ff3b5c", eye: "#ff3b5c" },
-  mastermind: { body: "#120c22", trim: "#b14bff", eye: "#ff2d55" },
+  mastermind: { body: "#17132a", trim: "#f2c14e", eye: "#ff2d55" },
 };
 
 /** Shoulders and torso, shared by most figures. */
@@ -162,18 +162,40 @@ function Figure({ id }: { id: VillainId }) {
         </g>
       );
     case "mastermind":
-      // The big boss: much bulkier than the others (STORY.md), filling the frame, a high collar and one glowing visor.
+      // The Masked Council (STORY.md): one huge leader in a dark suit and a gold masquerade mask, two thinner masked
+      // suits behind him. Greed shows through money props only.
       return (
         <g>
-          <path d="M50 52 C24 52 4 64 2 90 L0 150 L100 150 L98 90 C96 64 76 52 50 52 Z" fill={l.body} />
-          <path d="M22 58 L30 40 L40 56 Z M78 58 L70 40 L60 56 Z" fill={l.trim} />
-          <path d="M50 58 L44 64 L50 120 L56 64 Z" fill={l.trim} opacity="0.9" />
-          <path d="M10 100 L30 100 M70 100 L90 100" stroke={l.trim} strokeWidth="2" opacity="0.6" />
-          <ellipse cx="50" cy="36" rx="15" ry="18" fill="#1d1533" />
-          <rect x="35" y="30" width="30" height="9" rx="4.5" fill="#05030a" />
-          <rect x="37" y="32" width="26" height="5" rx="2.5" fill={l.eye} className="vshadow__eye" />
-          {/* A circlet of wires: every raid ran through him */}
-          <path d="M36 22 L40 14 L45 20 L50 10 L55 20 L60 14 L64 22" fill="none" stroke={l.trim} strokeWidth="2.5" strokeLinejoin="round" />
+          {[-30, 30].map((dx) => (
+            <g key={dx} transform={`translate(${dx} 6) scale(0.7)`} style={{ transformOrigin: "50px 150px" }} opacity="0.8">
+              <path d={TORSO} fill="#262040" />
+              <path d="M44 66 L50 96 L56 66 Z" fill="#eae4f5" />
+              <Head fill="#d9b48f" />
+              <path d="M34 42 Q50 34 66 42 L64 52 Q50 48 36 52 Z" fill="#c9cbd6" />
+            </g>
+          ))}
+          {/* The leader: far broader than anyone else */}
+          <path d="M50 54 C22 54 2 66 0 94 L0 150 L100 150 L100 94 C98 66 78 54 50 54 Z" fill={l.body} />
+          <path d="M40 56 L50 100 L60 56 Z" fill="#f4f0fa" />
+          <path d="M47 60 L50 64 L53 60 L52 98 L50 102 L48 98 Z" fill="#b3182f" />
+          <path d="M28 58 L46 100 L40 58 Z M72 58 L54 100 L60 58 Z" fill="#221c3b" />
+          <Head fill="#e3b892" y={36} r={16} />
+          <path d="M34 26 Q50 18 66 26 L66 22 Q50 12 34 22 Z" fill="#2a2140" />
+          {/* Gold masquerade mask */}
+          <path d="M28 36 Q38 26 50 34 Q62 26 72 36 Q66 46 56 42 Q50 40 44 42 Q34 46 28 36 Z" fill={l.trim} />
+          <ellipse cx="41" cy="37" rx="4.5" ry="2.6" fill="#05030a" />
+          <ellipse cx="59" cy="37" rx="4.5" ry="2.6" fill="#05030a" />
+          <circle cx="41" cy="37" r="1.3" fill={l.eye} className="vshadow__eye" />
+          <circle cx="59" cy="37" r="1.3" fill={l.eye} className="vshadow__eye" />
+          {/* Money props: a gold coin stack and a cash case */}
+          <g>
+            {[0, 1, 2, 3].map((k) => (
+              <ellipse key={k} cx="18" cy={134 - k * 5} rx="11" ry="3.5" fill={l.trim} stroke="#a8781a" strokeWidth="1" />
+            ))}
+          </g>
+          <rect x="70" y="118" width="26" height="20" rx="3" fill="#5a3a1a" />
+          <rect x="78" y="113" width="10" height="6" rx="2" fill="none" stroke="#5a3a1a" strokeWidth="2.5" />
+          <text x="83" y="132" textAnchor="middle" fontSize="11" fontWeight="900" fill={l.trim}>$</text>
         </g>
       );
   }

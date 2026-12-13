@@ -7,7 +7,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 
 const dir = join(import.meta.dirname, "..", "content", "villains");
-// Satoshi was removed (owner 2026-12-13); his set is archived in content/villains/archive/. The Mastermind uses the Syndicate's set.
+// Satoshi was removed (owner 2026-12-13); his set is archived in content/villains/archive/. The Masked Council uses the Syndicate's set.
 const VILLAINS = ["nocoin", "vault-ghost", "rug-rascal", "stable-wizard", "yield-baron", "exchange-king", "syndicate"];
 const POSITIONAL = /\b(all|none|both|neither) of (the )?(above|below)\b|\boption [a-d]\b|\bthe (first|second|third|last) (one|option|answer|choice)\b/i;
 

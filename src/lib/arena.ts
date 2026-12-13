@@ -255,7 +255,7 @@ export function applyIslanderFight(t0: TopiaState, outcome: ArenaOutcome, today:
 
 // ---------- Rug Mountain (owner-approved story, docs/STORY.md, 2026-12-13) ----------
 // Beat a world's mentor → that world's villain's lair opens. All six lairs → the Shadow Syndicate (the fortress gate).
-// The Syndicate → The Mastermind, the big boss. Same match engine; villains are sharper than their world's mentor and have more HP.
+// The Syndicate → The Masked Council, the big boss. Same match engine; villains are sharper than their world's mentor and have more HP.
 
 export const VILLAIN_REWARD = {
   /** First win over a lair villain: "stolen $TOPIA returned". */

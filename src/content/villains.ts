@@ -1,6 +1,6 @@
 // Rug Mountain (owner-approved story, docs/STORY.md, 2026-12-13). Raiders wrecked the mentors' homes and rugged
 // the islanders. Beat a world's mentor in the Arena and their villain's lair opens on Rug Mountain. Beat all six,
-// and the Shadow Syndicate guards the fortress at the summit. Behind them waits the big boss, The Mastermind.
+// and the Shadow Syndicate guards the fortress at the summit. Behind them waits the big boss, The Masked Council.
 // (Satoshi was removed by the owner on 2026-12-13; his question set is archived in content/villains/archive/.)
 //
 // Villains are made up. Each is inspired by a real crypto disaster, told on a "True Story" card after the win:
@@ -21,7 +21,7 @@ export type Villain = {
   /** A few words under the name. */
   title: string;
   /** "lair": one per world, opens when that world's mentor is beaten. "gate": the Syndicate, all six lairs beaten.
-   *  "boss": the Mastermind, the Syndicate beaten. */
+   *  "boss": the Masked Council, the Syndicate beaten. */
   kind: "lair" | "gate" | "boss";
   /** The world whose mentor opens the lair (lairs only). */
   world?: string;
@@ -153,10 +153,10 @@ export const VILLAINS: Villain[] = [
   },
   {
     id: "mastermind",
-    name: "The Mastermind",
-    title: "He planned every raid",
+    name: "The Masked Council",
+    title: "They paid for every raid",
     kind: "boss",
-    trick: "Planned every raid and leads the Shadow Syndicate.",
+    trick: "The greedy corporate elite who paid for every raid and command the Syndicate, faces hidden behind masks.",
     lair: "The fortress's top chamber, a wall of screens showing every theft from the 6 lairs.",
     lesson: "All six worlds, plus the hacker topics.",
     story: {

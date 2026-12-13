@@ -9,8 +9,8 @@ import { VILLAIN_QUESTIONS, VILLAIN_QUESTIONS_PER_FIGHT } from "@/content/villai
 
 // GET /api/arena?world=<id>&seed=<text>  →  { questions: ChoiceStep[] }
 // GET /api/arena?villain=<id>&seed=<text>: a Rug Mountain fight (docs/STORY.md). A lair uses its world's lessons,
-// the Syndicate and the Mastermind mix all six worlds. Each villain's own scam-topic questions (content/villains/<id>.json)
-// go in the first seven: 3 per lair, 5 for the Syndicate, 4 for the Mastermind (the Syndicate's hacker set), with
+// the Syndicate and the Masked Council mix all six worlds. Each villain's own scam-topic questions (content/villains/<id>.json)
+// go in the first seven: 3 per lair, 5 for the Syndicate, 4 for the Masked Council (the Syndicate's hacker set), with
 // fewer live questions so the lessons still count.
 // A mentor fight's questions: plain multiple-choice questions from that world's lessons, so each fits
 // in 10 seconds, plus 2 or 3 live ones built here from CoinGecko data fetched in the last 15 minutes
@@ -25,7 +25,7 @@ export async function GET(req: Request) {
   const seed = url.searchParams.get("seed") ?? "";
   if ((url.searchParams.has("villain") && !v) || !arenaMentor(world) || !SEED.test(seed)) return Response.json({ error: "Unknown opponent." }, { status: 400 });
   const campaign = await loadCampaign();
-  // The fortress (Syndicate and Mastermind) draws from every world.
+  // The fortress (Syndicate and Masked Council) draws from every world.
   const worlds = v && v.kind !== "lair" ? campaign.worlds.filter((x) => arenaMentor(x.id)) : campaign.worlds.filter((x) => x.id === world);
   if (!worlds.length) return Response.json({ error: "Unknown world." }, { status: 404 });
   const ids = worlds.flatMap((w) => [...w.missions, ...(w.mastery ? [w.mastery] : [])]).map((m) => m.id);

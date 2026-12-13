@@ -40,7 +40,7 @@ type View =
   | { kind: "match"; world: string; foe?: string; villain?: VillainId; seed: string; questions: ChoiceStep[] }
   | { kind: "result"; world: string; foe?: string; villain?: VillainId; questions: ChoiceStep[]; turns: Turn[]; outcome: ArenaOutcome; award: ArenaAward; myMax: number; foeMax: number };
 
-/** A villain fight runs on its world's lessons; the fortress fights (Syndicate, Mastermind) mix every world. */
+/** A villain fight runs on its world's lessons; the fortress fights (Syndicate, Masked Council) mix every world. */
 const villainWorld = (v: Villain) => v.world ?? ARENA_MENTORS[ARENA_MENTORS.length - 1].world;
 const foeMaxOf = (v?: Villain) => (v ? VILLAIN_HP[v.kind] : ARENA.hp);
 /** Where Forfeit and "back" go after a fight. */
@@ -661,11 +661,11 @@ function Result({ view, onAgain, onBack, onVillain }: { view: Extract<View, { ki
         </div>
       )}
       {vil && won && view.award.firstWin && home && <p className="arena-result__home">{home.name}&apos;s home is fixed. The raiders are gone from it.</p>}
-      {vil?.kind === "gate" && won && view.award.firstWin && <p className="arena-result__home">The fortress doors open. The Mastermind is waiting in the top chamber.</p>}
+      {vil?.kind === "gate" && won && view.award.firstWin && <p className="arena-result__home">The fortress doors open. The Masked Council is waiting in the top chamber.</p>}
       {vil?.kind === "gate" && won && (
         <div className="arena-result__sendoff">
           <TactileButton tone="mint" onClick={() => onVillain("mastermind")}>
-            Fight The Mastermind
+            Fight The Masked Council
           </TactileButton>
         </div>
       )}

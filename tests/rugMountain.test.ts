@@ -29,7 +29,7 @@ test("a locked villain pays nothing and isn't caught", () => {
   assert.deepEqual(villainsBeaten(r.state), []);
 });
 
-test("the Syndicate (fortress gate) after all six lairs, then The Mastermind; Satoshi is gone", () => {
+test("the Syndicate (fortress gate) after all six lairs, then The Masked Council; Satoshi is gone", () => {
   assert.equal(villain("satoshi"), undefined);
   assert.deepEqual(VILLAINS.map((v) => v.kind).filter((k) => k !== "lair"), ["gate", "boss"]);
   let t = emptyTopia();

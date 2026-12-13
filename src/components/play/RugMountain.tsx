@@ -51,7 +51,7 @@ export const villainStatus = (t: TopiaState, v: Villain): Status => (villainsBea
 /** Rug Mountain on the Map, right under the Arena banner: the summit on top, the six lairs below. */
 export function MountainCard({ topia }: { topia: TopiaState }) {
   const caught = LAIR_VILLAINS.filter((v) => villainsBeaten(topia).includes(v.id)).length;
-  // The summit tile shows the fortress fight you're on: the Syndicate (the gate), then The Mastermind.
+  // The summit tile shows the fortress fight you're on: the Syndicate (the gate), then The Masked Council.
   const summit = villain(villainsBeaten(topia).includes("syndicate") ? "mastermind" : "syndicate")!;
   return (
     <section className="mountain" aria-labelledby="mountain-h">
