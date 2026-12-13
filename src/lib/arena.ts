@@ -159,12 +159,13 @@ export function gearBoostPct(t: TopiaState, world: string | undefined): number {
 export type BattlePose = "idle" | "think" | "hit" | "cheer" | "ko" | "win";
 export const BATTLE_POSES: Exclude<BattlePose, "idle">[] = ["think", "hit", "cheer", "ko", "win"];
 // QC 2026-12-13: all 30 pass (creator-heads 9b25a8be; Kim's redrawn cheer 57114d1b).
+// "idle" is the ready stance (battle/ready.webp, creator-heads cc409b78): 5 pass; Ravi's hand is being redrawn, so he idles in full.webp.
 export const MENTOR_POSES_READY: Record<string, readonly BattlePose[]> = {
-  ellie: ["think", "hit", "cheer", "ko", "win"],
-  bernie: ["think", "hit", "cheer", "ko", "win"],
-  ali: ["think", "hit", "cheer", "ko", "win"],
-  kim: ["think", "hit", "cheer", "ko", "win"],
-  paul: ["think", "hit", "cheer", "ko", "win"],
+  ellie: ["think", "hit", "cheer", "ko", "win", "idle"],
+  bernie: ["think", "hit", "cheer", "ko", "win", "idle"],
+  ali: ["think", "hit", "cheer", "ko", "win", "idle"],
+  kim: ["think", "hit", "cheer", "ko", "win", "idle"],
+  paul: ["think", "hit", "cheer", "ko", "win", "idle"],
   ravi: ["think", "hit", "cheer", "ko", "win"],
 };
 /** A passed pose standing in for one still being redrawn (QC's call). Empty: all 30 have passed. */
@@ -187,5 +188,6 @@ export function battlePose(s: { reveal: boolean; botDone: boolean; toThem: numbe
 export function poseArt(mentor: string, pose: BattlePose): string | null {
   const ready = MENTOR_POSES_READY[mentor] ?? [];
   const use = ready.includes(pose) ? pose : POSE_STAND_IN[mentor]?.[pose];
-  return use && use !== "idle" && ready.includes(use) ? `/art/flat/mentors/${mentor}/battle/${use}.webp` : null;
+  // The idle pose is the ready stance; its file is ready.webp.
+  return use && ready.includes(use) ? `/art/flat/mentors/${mentor}/battle/${use === "idle" ? "ready" : use}.webp` : null;
 }
