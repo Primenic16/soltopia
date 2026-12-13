@@ -16,7 +16,6 @@ import { MyAvatar } from "@/components/Avatar";
 import { PlayerFigure } from "@/components/PlayerFigure";
 import { CAST_READY, CHAR_RATIO, charBackArt, charHp, charOf } from "@/content/players";
 import { lookOf, type PlayerLook } from "@/content/playerLook";
-import { STAGES } from "@/content/stages";
 import { asset } from "@/content/assets";
 import { Hud, PlayShell } from "./PlayShell";
 import { ShareOnX } from "./ShareOnX";
@@ -202,6 +201,8 @@ function GearRack({ owned, equipped }: { owned: string[]; equipped: string[] }) 
 }
 
 const LIMIT = ARENA.secondsPerQuestion * 1000;
+/** The arena scene (creator-heads art/arena/drafts/arena_scene_v1.png, 1536x1024), with a blue ring and a red ring in the floor. */
+const ARENA_SCENE = "/art/flat/arena/arena.webp";
 
 /** The mentor on the stage: the reaction pose when it has passed QC, else the full-body art. */
 function MentorSprite({ art, pose, alt }: { art: string; pose: BattlePose; alt: string }) {
@@ -233,8 +234,6 @@ type Fx = { toThem: number; toYou: number } | null;
 function Match({ mentor, questions, seed, name, look, myMax, worldTitle, onQuit, onDone }: { mentor: ArenaMentor; questions: ChoiceStep[]; seed: string; name: string; look: PlayerLook; myMax: number; worldTitle: string; onQuit: () => void; onDone: (turns: Turn[]) => void }) {
   const who = MENTORS[mentor.world];
   const foe = who?.name ?? "Mentor";
-  const stage = STAGES[mentor.world];
-  const bg = stage ? asset(stage.scene).file : undefined;
   const bot = useMemo(() => {
     const rand = seeded(`${mentor.world}|${seed}|bot`);
     return questions.map(() => botAnswer(mentor.bot, rand));
@@ -350,23 +349,29 @@ function Match({ mentor, questions, seed, name, look, myMax, worldTitle, onQuit,
       </header>
 
       <div className="battle__stage">
-        {/* The world, softly dimmed and blurred so both fighters stand out from busy scenes. */}
-        <div className="battle__bg" style={bg ? { backgroundImage: `url(${bg})` } : undefined} aria-hidden />
-        <div
-          className={`battle__spot battle__spot--foe ${fx?.toThem ? "is-hit" : ""} ${fx?.toYou ? "is-lunge-foe" : ""}`}
-          key={`foe-${i}-${reveal}`}
-          // The spot is as wide as full.webp, so wider poses spread evenly around the same centre.
-          style={who ? { aspectRatio: String(asset(who.art).ratio) } : undefined}
-        >
-          <span className="battle__ring battle__ring--red" />
-          {/* Full-body art (the mood poses are cut at the hips). Battle reactions swap in as each passes QC. */}
-          {who && <MentorSprite art={who.art} pose={pose} alt={foe} />}
-          {fx?.toThem ? <span className="battle__dmg">-{fx.toThem}</span> : null}
-        </div>
-        <div className={`battle__spot battle__spot--me ${fx?.toYou ? "is-hit-late" : ""} ${fx?.toThem ? "is-lunge" : ""}`} key={`me-${i}-${reveal}`}>
-          <span className="battle__ring battle__ring--blue" />
-          <PlayerBack look={look} />
-          {fx?.toYou ? <span className="battle__dmg battle__dmg--late">-{fx.toYou}</span> : null}
+        {/* The arena (owner 2026-12-13: battles happen in the arena, not in the worlds). Its 3:2 box covers the stage
+            like the image does, so the fighters stand on the rings painted in the floor at any screen size. */}
+        <div className="battle__arena">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="battle__arena-bg" src={ARENA_SCENE} alt="" aria-hidden draggable={false} />
+          <div className="battle__anchor battle__anchor--foe">
+            <div
+              className={`battle__spot battle__spot--foe ${fx?.toThem ? "is-hit" : ""} ${fx?.toYou ? "is-lunge-foe" : ""}`}
+              key={`foe-${i}-${reveal}`}
+              // The spot is as wide as full.webp, so wider poses spread evenly around the same centre.
+              style={who ? { aspectRatio: String(asset(who.art).ratio) } : undefined}
+            >
+              {/* Full-body art (the mood poses are cut at the hips). Battle reactions swap in as each passes QC. */}
+              {who && <MentorSprite art={who.art} pose={pose} alt={foe} />}
+              {fx?.toThem ? <span className="battle__dmg">-{fx.toThem}</span> : null}
+            </div>
+          </div>
+          <div className="battle__anchor battle__anchor--me">
+            <div className={`battle__spot battle__spot--me ${fx?.toYou ? "is-hit-late" : ""} ${fx?.toThem ? "is-lunge" : ""}`} key={`me-${i}-${reveal}`}>
+              <PlayerBack look={look} />
+              {fx?.toYou ? <span className="battle__dmg battle__dmg--late">-{fx.toYou}</span> : null}
+            </div>
+          </div>
         </div>
         <p className="battle__status">{reveal ? "" : botDone ? `${foe} has answered…` : `${foe} is thinking…`}</p>
         <ol className="battle__log" aria-live="polite">

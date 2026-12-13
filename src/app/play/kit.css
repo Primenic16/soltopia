@@ -2074,3 +2074,14 @@ button.battle__btn:focus-visible, .battle__move:focus-visible { outline: 3px sol
 /* Arena HP per tier, under the character's style in the picker. */
 .pchar__hp { margin: 0; font-size: 0.85rem; color: var(--ink-soft, #5b5675); }
 .pchar__hp b { color: #e2506b; }
+/* The arena (owner 2026-12-13). A 3:2 box the size of the image covers the stage (cover maths with container units),
+   so the fighters' anchors sit on the rings painted in the floor: blue centre 28.1% / 79.1%, red 74.3% / 57.9%.
+   The CSS rings are gone: the floor has them. Desktop keeps the stage at 3:2 so nothing is cropped. */
+.battle .battle__stage { container-type: size; background: #cfc3ef; }
+@media (min-width: 701px) { .battle .battle__stage { aspect-ratio: 3 / 2; width: auto; max-width: 100%; margin-inline: auto; } }
+.battle__arena { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: max(100cqw, 150cqh); aspect-ratio: 3 / 2; }
+.battle__arena-bg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.battle__anchor { position: absolute; width: 0; }
+.battle__anchor--me { left: 28.1%; bottom: 20.9%; height: 66%; }
+.battle__anchor--foe { left: 74.3%; bottom: 42.1%; height: 44%; }
+.battle .battle__arena .battle__spot { position: absolute; left: 0; right: auto; bottom: 0; height: 100%; translate: -50% 0; }
