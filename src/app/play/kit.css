@@ -2060,3 +2060,10 @@ button.battle__btn:focus-visible, .battle__move:focus-visible { outline: 3px sol
 .battle .battle__spot--foe { right: 13%; bottom: 30%; height: 60%; }
 @media (max-width: 700px) { .battle .battle__spot--foe { right: 6%; bottom: 34%; height: 56%; } }
 /* The 19 characters are drawn with the feet on the canvas's bottom edge, so the ring sits right there. */
+/* Gear icons on a tinted tile (the cream knight and white cord vanish on white). */
+.gear-icon { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: linear-gradient(135deg, #d9c7ff, #b9e9ff); }
+.gear-icon img { width: 86%; height: 86%; object-fit: contain; }
+.gear-icon--big { width: 96px; height: 96px; border-radius: 22px; justify-self: center; }
+.arena__gear li { justify-content: flex-start; }
+.arena__gear li .arena__equip { margin-left: auto; }
+.arena-result__gear { justify-items: center; }

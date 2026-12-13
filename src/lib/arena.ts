@@ -51,7 +51,7 @@ export type BotProfile = { accuracy: number; fastS: number; slowS: number };
 /** Gear a mentor drops on your first win (designer's docs/characters/ARENA_GEAR.md on creator-heads, draft
  *  2026-12-13). Each boosts $TOPIA from its own world's lessons. Their extra perks (weekly streak save,
  *  refunds, chart time, Rival bonus) wait for the owner's OK and aren't built. */
-export type Gear = { id: string; name: string; boostPct: number; what: string };
+export type Gear = { id: string; name: string; boostPct: number; what: string; /** Icon (creator-heads 4fc53c0f, QC pass): art/items/gear/final → public/art/flat/items/gear. */ icon: string };
 
 /** Up to this many gear items worn at once; their boosts add up to at most GEAR_CAP_PCT. */
 export const GEAR_SLOTS = 2;
@@ -61,12 +61,12 @@ export type ArenaMentor = { world: string; bot: BotProfile; gear: Gear };
 
 /** One per world, in campaign order: each later mentor is sharper and quicker. */
 export const ARENA_MENTORS: ArenaMentor[] = [
-  { world: "crypto-basics", bot: { accuracy: 0.55, fastS: 5, slowS: 9 }, gear: { id: "gear:crypto-basics", name: "Ellie's Golden Brush", boostPct: 10, what: "+10% $TOPIA from World 1 lessons" } },
-  { world: "wallets-safety", bot: { accuracy: 0.62, fastS: 4.5, slowS: 8.5 }, gear: { id: "gear:wallets-safety", name: "Bernie's Lifeguard Whistle", boostPct: 10, what: "+10% $TOPIA from World 2 lessons" } },
-  { world: "market-fundamentals", bot: { accuracy: 0.68, fastS: 4, slowS: 8 }, gear: { id: "gear:market-fundamentals", name: "Ali's Brass Market Scale", boostPct: 10, what: "+10% $TOPIA from World 3 lessons" } },
-  { world: "reading-charts", bot: { accuracy: 0.74, fastS: 3.5, slowS: 7.5 }, gear: { id: "gear:reading-charts", name: "Kim's Drafting Compass", boostPct: 10, what: "+10% $TOPIA from World 4 lessons" } },
-  { world: "risk-strategy", bot: { accuracy: 0.8, fastS: 3, slowS: 7 }, gear: { id: "gear:risk-strategy", name: "Paul's Ivory Knight", boostPct: 10, what: "+10% $TOPIA from World 5 lessons" } },
-  { world: "solana-onchain", bot: { accuracy: 0.86, fastS: 2.5, slowS: 6 }, gear: { id: "gear:solana-onchain", name: "Ravi's Neon Visor", boostPct: 10, what: "+10% $TOPIA from World 6 lessons" } },
+  { world: "crypto-basics", bot: { accuracy: 0.55, fastS: 5, slowS: 9 }, gear: { icon: "/art/flat/items/gear/w1_ellie_brush.webp", id: "gear:crypto-basics", name: "Ellie's Golden Brush", boostPct: 10, what: "+10% $TOPIA from World 1 lessons" } },
+  { world: "wallets-safety", bot: { accuracy: 0.62, fastS: 4.5, slowS: 8.5 }, gear: { icon: "/art/flat/items/gear/w2_bernie_whistle.webp", id: "gear:wallets-safety", name: "Bernie's Lifeguard Whistle", boostPct: 10, what: "+10% $TOPIA from World 2 lessons" } },
+  { world: "market-fundamentals", bot: { accuracy: 0.68, fastS: 4, slowS: 8 }, gear: { icon: "/art/flat/items/gear/w3_ali_scale.webp", id: "gear:market-fundamentals", name: "Ali's Brass Market Scale", boostPct: 10, what: "+10% $TOPIA from World 3 lessons" } },
+  { world: "reading-charts", bot: { accuracy: 0.74, fastS: 3.5, slowS: 7.5 }, gear: { icon: "/art/flat/items/gear/w4_kim_compass.webp", id: "gear:reading-charts", name: "Kim's Drafting Compass", boostPct: 10, what: "+10% $TOPIA from World 4 lessons" } },
+  { world: "risk-strategy", bot: { accuracy: 0.8, fastS: 3, slowS: 7 }, gear: { icon: "/art/flat/items/gear/w5_paul_knight.webp", id: "gear:risk-strategy", name: "Paul's Ivory Knight", boostPct: 10, what: "+10% $TOPIA from World 5 lessons" } },
+  { world: "solana-onchain", bot: { accuracy: 0.86, fastS: 2.5, slowS: 6 }, gear: { icon: "/art/flat/items/gear/w6_ravi_visor.webp", id: "gear:solana-onchain", name: "Ravi's Neon Visor", boostPct: 10, what: "+10% $TOPIA from World 6 lessons" } },
 ];
 
 export const arenaMentor = (world: string) => ARENA_MENTORS.find((m) => m.world === world);

@@ -8,7 +8,7 @@ import type { ChoiceStep } from "@/lib/lesson/types";
 import { computeUnlocks } from "@/lib/campaign/unlocks";
 import { progression, useProgression } from "@/lib/progressionStore";
 import { readTopia } from "@/lib/topia";
-import { ARENA, ARENA_MENTORS, arenaMentor, botAnswer, exchange, hpLeft, outcomeOf, readArena, seeded, type ArenaAward, type ArenaMentor, type ArenaOutcome } from "@/lib/arena";
+import { ARENA, ARENA_MENTORS, arenaMentor, botAnswer, exchange, hpLeft, outcomeOf, readArena, seeded, type ArenaAward, type ArenaMentor, type Gear, type ArenaOutcome } from "@/lib/arena";
 import { MENTORS } from "@/content/mentors";
 import { ArtSlot, TactileButton, Tape } from "@/components/ui";
 import { Highlight, NextArrow } from "@/components/ui/kit";
@@ -125,6 +125,7 @@ export function ArenaScreen({ campaign }: { campaign: CampaignIndex }) {
                       return (
                         <li key={m.world} className={`arena__foe ${open ? "" : "is-locked"}`}>
                           {who && <ArtSlot id={who.face} className="arena__face" alt={who.name} />}
+                          <GearIcon gear={m.gear} />
                           <div className="arena__foe-text">
                             <b>{who?.name ?? m.world}</b>
                             <span>
@@ -159,6 +160,16 @@ export function ArenaScreen({ campaign }: { campaign: CampaignIndex }) {
   );
 }
 
+/** Gear icon on a tinted tile, so the cream knight and the white cord read on light cards (QC 2026-12-13). */
+function GearIcon({ gear, big }: { gear: Gear; big?: boolean }) {
+  return (
+    <span className={`gear-icon ${big ? "gear-icon--big" : ""}`}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={gear.icon} alt="" draggable={false} />
+    </span>
+  );
+}
+
 function GearRack({ owned, equipped }: { owned: string[]; equipped: string[] }) {
   const mine = ARENA_MENTORS.filter((m) => owned.includes(m.gear.id));
   return (
@@ -172,6 +183,7 @@ function GearRack({ owned, equipped }: { owned: string[]; equipped: string[] }) 
         <ul>
           {mine.map((m) => (
             <li key={m.gear.id}>
+              <GearIcon gear={m.gear} />
               <span>
                 <b>{m.gear.name}</b> {m.gear.what}
               </span>
@@ -404,6 +416,7 @@ function Result({ view, onAgain, onBack }: { view: Extract<View, { kind: "result
       {view.award.topia > 0 && <p className="arena-result__pay">+{view.award.topia} $TOPIA</p>}
       {view.award.gear && (
         <div className="arena-result__gear">
+          <GearIcon gear={view.award.gear} big />
           <b>New gear: {view.award.gear.name}</b>
           <span>
             {view.award.gear.what}. {equipped.includes(view.award.gear.id) ? "You're wearing it." : "Wear it from the Arena page."}

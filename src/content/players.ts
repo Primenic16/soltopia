@@ -66,10 +66,10 @@ export const CHAR_RATIO = 2 / 3;
 
 /**
  * Back views for the Arena (you seen from behind, facing the opponent). Only image-QC'd ones
- * (creator-heads 10f196f0, QC 2026-12-13). Priya's failed (a raised finger reads wrong from behind);
- * Mateo, Kofi, Sofia, Jun and Noah aren't drawn yet. Those fall back to the front view.
+ * (creator-heads 10f196f0 and 4fc53c0f, QC 2026-12-13). Priya's redraw still shows a light rim on ink and
+ * Mateo's has a lilac blob in his hair, so those two fall back to the front view until fixed.
  */
-export const BACK_READY = new Set(["alex", "sam", "aiko", "amara", "finn", "leila", "mei", "diego", "hana", "jaylen", "valentina", "tane", "rico"]);
+export const BACK_READY = new Set(["alex", "sam", "aiko", "amara", "finn", "leila", "mei", "diego", "hana", "jaylen", "valentina", "tane", "rico", "kofi", "sofia", "jun", "noah"]);
 export const charBackArt = (c: PlayerChar) => (BACK_READY.has(c.id) ? `/art/flat/players/back/${c.file}.webp` : null);
 
 /** What the milestone check needs: cleared world numbers and the Daily Rival win count. */
