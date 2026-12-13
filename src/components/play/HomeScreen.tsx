@@ -15,6 +15,8 @@ import { missionHref } from "./CampaignMap";
 import { PlayShell } from "./PlayShell";
 import { ArnoldBillboard } from "./ArnoldScreens";
 import { MarketStrip } from "./MarketStrip";
+import { ArenaCard } from "./ArenaCard";
+import { ARENA_READY } from "@/lib/arena";
 import { rivalFor, RIVALS } from "@/content/rivalFlirt";
 import { demoOn } from "@/lib/campaign/unlocks";
 
@@ -44,6 +46,9 @@ function Home({ p, campaign }: { p: ProgressionState; campaign: CampaignIndex })
     <div className="home">
       {/* Live CoinGecko market first, above everything (owner 2026-12-12). A data credit, not a sponsorship. */}
       <MarketStrip />
+
+      {/* The Arena right under the market, above everything else (owner 2026-12-13: it was hard to reach). */}
+      {ARENA_READY && <ArenaCard campaign={campaign} p={p} where="home" />}
 
       <header className="home__hello">
         <span className="home__sollie">

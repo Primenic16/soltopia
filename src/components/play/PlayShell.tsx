@@ -89,7 +89,7 @@ export const pillTabs = (p: ProgressionState): NavTab[] => [
   { id: "adventure", href: "/play/map", label: "Map", icon: Icon.map },
   // Owner 2026-12-13 ("Map tile + nav"): the Arena tab takes the Rival tab's place; the Daily Rival is one of its modes.
   ARENA_READY
-    ? { id: "arena", href: "/play/arena", label: "Arena", icon: Icon.rival, dot: p.rival[rivalDay()] ? undefined : "Today's Rival challenge is waiting" }
+    ? { id: "arena", href: "/play/arena", label: "Arena", icon: Icon.rival, feature: true, dot: p.rival[rivalDay()] ? undefined : "Today's Rival challenge is waiting" }
     : { id: "rival", href: "/play/rival", label: "Rival", icon: Icon.rival, dot: p.rival[rivalDay()] ? undefined : "Today's challenge is waiting" },
   { id: "shop", href: "/play/shop", label: "Shop", icon: Icon.shop, dot: unopened(readTopia(p.topia)).length ? "A chest is waiting to be opened" : undefined },
   // Me: your own character's face is the icon (owner, 2026-12-11: "a dedicated icon").

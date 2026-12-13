@@ -34,6 +34,10 @@ const total = (turns: Turn[], who: "you" | "them") => turns.reduce((a, t) => a +
 
 export function ArenaScreen({ campaign }: { campaign: CampaignIndex }) {
   const [view, setView] = useState<View>({ kind: "hub" });
+  // /play/arena?mode=mentors opens straight on the mentor list (the lesson-complete screen links here).
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get("mode") === "mentors") setView({ kind: "mentors" });
+  }, []);
 
   async function start(world: string) {
     const seed = `${Date.now().toString(36)}`;
