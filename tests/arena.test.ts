@@ -119,5 +119,10 @@ test("mentor poses: none shows until QC'd, and each QC'd pose has its file at fu
       assert.ok(Math.abs(gap - fgap) <= 4, `${f}: feet ${gap} px above the bottom, full.webp ${fgap}`);
     }
   }
-  assert.equal(poseArt("ellie", "hit"), MENTOR_POSES_READY.ellie.includes("hit") ? "/art/flat/mentors/ellie/battle/hit.webp" : null);
+  assert.equal(poseArt("ellie", "hit"), "/art/flat/mentors/ellie/battle/hit.webp");
+  // Kim's cheer failed QC (a copy of Ellie's pose): his win pose stands in, and the failed file is never used.
+  assert.ok(!MENTOR_POSES_READY.kim.includes("cheer"));
+  assert.equal(poseArt("kim", "cheer"), "/art/flat/mentors/kim/battle/win.webp");
+  assert.ok(!existsSync("public/art/flat/mentors/kim/battle/cheer.webp"));
+  assert.equal(poseArt("nobody", "hit"), null);
 });
