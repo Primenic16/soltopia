@@ -27,6 +27,7 @@ import { Hud, PlayShell } from "./PlayShell";
 import { ShareOnX } from "./ShareOnX";
 import { MENTOR_SENDOFF, SATOSHI_BADGE, SATOSHI_LINE, LAIR_VILLAINS, villain, villainOfWorld, lairArt, LAIRS_READY, type Villain, type VillainId } from "@/content/villains";
 import { MountainList, TrueStoryCard, VillainFigure } from "./RugMountain";
+import { VisualView } from "@/components/chart/Visuals";
 
 type Turn = { you: { choice: string | null; ms: number; pts: number }; them: { correct: boolean; ms: number; pts: number } };
 type View =
@@ -463,7 +464,7 @@ function Match({ mentor, islander, villain: vil, questions, seed, name, look, my
   const pose = battlePose({ reveal, botDone, toThem: fx?.toThem ?? 0, toYou: fx?.toYou ?? 0, foeHp, myHp });
 
   return (
-    <section className={`battle${powerOpen ? " has-power" : ""}`} aria-label={`Arena battle against ${foe}`}>
+    <section className={`battle${powerOpen ? " has-power" : ""}${q.visual ? " has-live" : ""}`} aria-label={`Arena battle against ${foe}`}>
       <header className="battle__top">
         <div className="battle__fighter">
           <MyAvatar size={56} className="battle__face" />
@@ -586,7 +587,7 @@ function Match({ mentor, islander, villain: vil, questions, seed, name, look, my
               <span>{Math.ceil(left)}</span>
             </div>
             <div className="battle__qtext">
-              {q.data && (
+              {q.data && !q.visual && (
                 <p className="battle__live">
                   Live · CoinGecko · {new Date(q.data.fetchedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
                 </p>
@@ -594,6 +595,8 @@ function Match({ mentor, islander, villain: vil, questions, seed, name, look, my
               <h2>{q.prompt}</h2>
             </div>
           </div>
+          {/* Owner rule: every live question shows its data (a chart, a dial or a list) above the answers. */}
+          {q.visual && <VisualView visual={q.visual} className="battle__data" tag={`Live · CoinGecko · ${q.data ? new Date(q.data.fetchedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : ""}`} />}
           <div className={`battle__moves battle__moves--${q.choices.length}`}>
             {q.choices.map((c, k) => {
               const state = !reveal ? "" : c.id === q.answer ? "is-right" : c.id === picked.choice ? "is-wrong" : "is-dim";
