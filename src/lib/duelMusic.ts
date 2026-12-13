@@ -22,6 +22,8 @@ let timer: ReturnType<typeof setInterval> | null = null;
 let cur: (Theme & { id: string; m: [number, number, number][]; solo: number[]; b: Record<string, GainNode> }) | null = null;
 let step = 0;
 let nextT = 0;
+/** True while a song fades out: it keeps playing under the next one (crossfade). */
+let fading = false;
 let ambNodes: AudioScheduledSourceNode[] = [];
 let ambTimers: (ReturnType<typeof setTimeout> | { stop: () => void })[] = [];
 
@@ -617,7 +619,7 @@ function tick() {
 /** Starts a song (fading out the current one). `dest` is the music bus in lib/music.ts. */
 export function playDuel(id: DuelTrackId, ctx: AudioContext, dest: AudioNode) {
   if (!ac) { ac = ctx; buses(dest); }
-  if (cur && cur.id === id) return;
+  if (cur && cur.id === id && !fading) return;
   const now = ac.currentTime, my = ++gen;
   out!.gain.cancelScheduledValues(now);
   out!.gain.setTargetAtTime(0, now, 0.25);
@@ -626,28 +628,31 @@ export function playDuel(id: DuelTrackId, ctx: AudioContext, dest: AudioNode) {
     oldBuses.forEach((b) => { try { b.disconnect(); } catch { /* gone */ } });
     oldBuses = [];
     clearAmb();
+    fading = false;
     const th: Theme = DUEL_TRACKS[id];
     const b = { gtr: chain(0.8, { r: 0.1, hp: 90 }), bass: chain(0.85, { r: 0.04 }), lead: chain(0.9, { r: 0.35, d: 0.22 }), brass: chain(0.65, { r: 0.3 }), arp: chain(0.5, { r: 0.25, d: 0.3 }), drums: chain(1, { r: 0.14 }) };
     cur = { ...th, id, m: motif(id.length * 37 + th.key * 3 + th.bpm), solo: soloLine(th.key + th.bpm), b };
     step = 0;
     nextT = ac.currentTime + 0.1;
     th.amb.forEach((a) => AMB[a]?.());
-    out!.gain.setTargetAtTime(1, ac.currentTime, 0.4);
+    out!.gain.setTargetAtTime(1, ac.currentTime, 0.6);
     if (!timer) timer = setInterval(() => { if (ac?.state === "running") tick(); else if (ac) nextT = ac.currentTime + 0.05; }, 25);
   }, cur ? 600 : 30);
 }
-/** Fades the song out and stops scheduling new notes. */
+/** Fades the song out over about two seconds while it keeps playing, then stops scheduling. */
 export function stopDuel() {
-  if (!ac || !out) return;
+  if (!ac || !out || !cur) return;
   const my = ++gen;
-  cur = null;
+  fading = true;
   out.gain.cancelScheduledValues(ac.currentTime);
-  out.gain.setTargetAtTime(0, ac.currentTime, 0.3);
+  out.gain.setTargetAtTime(0, ac.currentTime, 0.6);
   setTimeout(() => {
     if (my !== gen) return;
+    cur = null;
+    fading = false;
     clearAmb();
     if (timer) clearInterval(timer);
     timer = null;
-  }, 900);
+  }, 2600);
 }
 export const duelPlaying = () => cur?.id ?? null;
