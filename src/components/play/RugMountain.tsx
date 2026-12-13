@@ -2,6 +2,7 @@
 // Rug Mountain (owner-approved story, docs/STORY.md, 2026-12-13): the raiders' hideout. One lair per world opens
 // when you beat that world's mentor in the Arena; the summit opens when all six villains are caught.
 // Villain art isn't made yet: a hooded silhouette stands in until a pose passes image QC (content/villains.ts).
+import { SOLLIE_CASE } from "@/content/story";
 import Link from "next/link";
 import { useState } from "react";
 import type { TopiaState } from "@/lib/topia";
@@ -58,7 +59,7 @@ export function MountainCard({ topia }: { topia: TopiaState }) {
       <header className="mountain__head">
         <span className="mountain__tag">Rug Mountain</span>
         <h2 id="mountain-h">The raiders&apos; hideout</h2>
-        <p>{caught === 0 ? "Beat a mentor in the Arena to open their villain's lair." : `${caught} of ${LAIR_VILLAINS.length} raiders caught.`}</p>
+        <p>{caught === 0 ? `Sollie: “${SOLLIE_CASE.mountainLocked}”` : `${caught} of ${LAIR_VILLAINS.length} raiders caught.`}</p>
       </header>
       <ol className="mountain__lairs">
         {[summit, ...LAIR_VILLAINS].map((v) => (

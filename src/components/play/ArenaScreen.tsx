@@ -25,6 +25,7 @@ import { lookOf, type PlayerLook } from "@/content/playerLook";
 import { asset } from "@/content/assets";
 import { Hud, PlayShell } from "./PlayShell";
 import { ShareOnX } from "./ShareOnX";
+import { MENTOR_STORY, VILLAIN_LINES } from "@/content/story";
 import { MENTOR_SENDOFF, LAIR_VILLAINS, villain, villainOfWorld, lairArt, LAIRS_READY, HEAD_CROP, type Villain, type VillainId } from "@/content/villains";
 import { MountainList, TrueStoryCard, VillainFigure } from "./RugMountain";
 import { VisualView } from "@/components/chart/Visuals";
@@ -420,7 +421,11 @@ function Match({ mentor, islander, villain: vil, questions, seed, name, look, my
   const [turns, setTurns] = useState<Turn[]>([]);
   const [picked, setPicked] = useState<{ choice: string | null; ms: number } | null>(null);
   const [now, setNow] = useState(0);
-  const [log, setLog] = useState<string[]>([`${foe} steps into the ring.`]);
+  // Story lines (content/story.ts, the lessons session's dialogue pass): the villain or mentor speaks in the log.
+  const vLines = vil ? VILLAIN_LINES[vil.id] : undefined;
+  const quote = (text: string) => `${foe}: “${text}”`;
+  const opening = vLines?.intro ?? (mentor ? MENTOR_STORY[mentor.world]?.fightIntro : undefined);
+  const [log, setLog] = useState<string[]>(() => [`${foe} steps into the ring.`, ...(opening ? [quote(opening)] : [])]);
   const startedAt = useRef(0);
   const done = useRef(onDone);
   useEffect(() => {
@@ -500,6 +505,9 @@ function Match({ mentor, islander, villain: vil, questions, seed, name, look, my
     startedAt.current = performance.now();
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setNow(0);
+    // Every third question the villain thinks out loud (content/story.ts).
+    if (vLines && i % 3 === 2) setLog((l) => [...l, quote(vLines.think)].slice(-4));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [i]);
   useEffect(() => {
     if (reveal) return;
@@ -537,6 +545,8 @@ function Match({ mentor, islander, villain: vil, questions, seed, name, look, my
       b.correct ? `${foe} answers in ${(b.ms / 1000).toFixed(1)} s!` : `${foe} gets it wrong.`,
       ...(res.toYou ? [`${res.toYou} damage to ${name}.`] : []),
       ...notes("me"),
+      // A villain stings when you're right and gloats when you're wrong; every third question they think out loud.
+      ...(vLines ? [quote(right ? vLines.hurt : vLines.gloat)] : []),
     ];
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setLog((l) => [...l, ...lines].slice(-4));
@@ -689,7 +699,7 @@ function Match({ mentor, islander, villain: vil, questions, seed, name, look, my
         <p className="battle__status" hidden={!!moveNow}>{reveal ? "" : botDone ? `${foe} has answered…` : `${foe} is thinking…`}</p>
         <ol className="battle__log" aria-live="polite">
           {log.map((l, k) => (
-            <li key={`${i}-${k}-${l}`}>{l}</li>
+            <li key={`${i}-${k}-${l}`} className={l.startsWith(`${foe}: “`) ? "is-say" : undefined}>{l}</li>
           ))}
         </ol>
       </div>
@@ -894,10 +904,22 @@ function Result({ view, onAgain, onBack, onVillain }: { view: Extract<View, { ki
           {vil && view.award.firstWin && <small>Stolen $TOPIA returned to the islanders</small>}
         </p>
       )}
+      {/* Story lines (content/story.ts): the villain's last word, or the mentor's after a loss. */}
+      {vil && (
+        <p className="arena-result__say">
+          <b>{vil.name}:</b> “{won ? VILLAIN_LINES[vil.id].ko : VILLAIN_LINES[vil.id].win}”
+        </p>
+      )}
+      {who && !won && view.outcome === "loss" && MENTOR_STORY[view.world] && (
+        <p className="arena-result__say">
+          <b>{who.name}:</b> “{MENTOR_STORY[view.world].fightLose}”
+        </p>
+      )}
       {next && (
         <div className="arena-result__sendoff">
           <p>
-            <b>{who?.name}:</b> “{MENTOR_SENDOFF}”
+            {/* fightWin already ends with MENTOR_SENDOFF. */}
+            <b>{who?.name}:</b> “{MENTOR_STORY[view.world]?.fightWin ?? MENTOR_SENDOFF}”
           </p>
           <TactileButton tone="mint" onClick={() => onVillain(next.id)}>
             Fight {next.name}

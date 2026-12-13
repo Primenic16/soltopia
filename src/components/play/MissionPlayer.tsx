@@ -1,4 +1,5 @@
 "use client";
+import { ARNOLD_TRAIL } from "@/content/story";
 import { ProChart } from "@/components/chart/ProChart";
 import { charactersIn } from "@/content/cast";
 import { CoinGeckoCredit, SeeOnCoinGecko, coinPage } from "./CoinGecko";
@@ -112,7 +113,7 @@ export function MissionPlayer({
 
       <main className="mission__body" key={`${step.id}-${state.pos}`}>
         {step.kind === "card" && <CardView step={step} mentor={state.pos === 0 || (step.kind === "card" && step.say && !step.who) ? mentor : undefined} world={mission.world} pick={pick} onPick={(i) => setAsked({ pos: state.pos, pick: i })} />}
-        {step.kind === "live" && <LiveIntro step={step} live={live} onLoad={loadLive} />}
+        {step.kind === "live" && <LiveIntro step={step} live={live} onLoad={loadLive} world={mission.world} />}
         {isQuestion(step) && <QuestionView step={step} state={state} onAnswer={give} reactor={reactor} />}
       </main>
 
@@ -326,13 +327,14 @@ function CardView({ step, mentor, world, pick, onPick }: { step: Extract<Step, {
   );
 }
 
-function LiveIntro({ step, live, onLoad }: { step: Extract<Step, { kind: "live" }>; live: LiveState; onLoad: () => void }) {
+function LiveIntro({ step, live, onLoad, world }: { step: Extract<Step, { kind: "live" }>; live: LiveState; onLoad: () => void; world: string }) {
   return (
     <article className="lesson-card lesson-card--live">
       <p className="card__eyebrow">Real market challenge</p>
       <h1 className="card__title">{step.title}</h1>
       <p className="card__text">{step.intro}</p>
-      <ArnoldSays line={ARNOLD.lines.liveIntro} />
+      {/* Arnold follows the money trail up the mountain, one line per world (content/story.ts). */}
+      <ArnoldSays line={ARNOLD_TRAIL[world] ? `${ARNOLD.lines.liveIntro} ${ARNOLD_TRAIL[world]}` : ARNOLD.lines.liveIntro} />
       {live.status === "error" ? (
         <div className="live-error" role="alert">
           <p>

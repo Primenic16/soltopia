@@ -12,6 +12,7 @@ import { MENTORS } from "@/content/mentors";
 import { Hud, PlayShell } from "./PlayShell";
 import { Silhouette, TrueStoryCard, VillainFigure, mountainHref, opener, villainStatus } from "./RugMountain";
 import { GoldMask } from "./GoldMask";
+import { CASE_NOTEBOOK } from "@/content/story";
 
 const ORDER: Villain[] = [...LAIR_VILLAINS, villain("syndicate")!, villain("mastermind")!];
 
@@ -40,7 +41,10 @@ function Page({ v, k, topia }: { v: Villain; k: number; topia: TopiaState }) {
       </div>
 
       {hidden ? (
-        <p className="casebook__line">Someone gives the raiders their orders. Catch the Shadow Syndicate at the summit to find out who.</p>
+        <p className="casebook__line">{CASE_NOTEBOOK.summitHint}</p>
+      ) : caught ? (
+        // Sollie's own note on the case (content/story.ts).
+        <p className="casebook__line casebook__note">{CASE_NOTEBOOK.pages[v.id].note}</p>
       ) : (
         <dl className="casebook__facts">
           <dt>Their trick</dt>
@@ -53,11 +57,7 @@ function Page({ v, k, topia }: { v: Villain; k: number; topia: TopiaState }) {
       <p className={`casebook__clue${caught ? " is-found" : ""}`}>
         <GoldMask size={40} found={caught} />
         <span>
-          {caught
-            ? v.kind === "boss"
-              ? "The gold masks were theirs all along. Case closed."
-              : "Clue found in the lair: a small gold mask, like the one on every door."
-            : "Clue: not found yet. Catch them to search the lair."}
+          {caught ? CASE_NOTEBOOK.pages[v.id].clue : "Clue: not found yet. Catch them to search the lair."}
         </span>
       </p>
 
@@ -104,9 +104,11 @@ function Book({ raw, hud }: { raw: unknown; hud: React.ReactNode }) {
         <header className="casebook__cover">
           <p className="territory__eyebrow">Sollie&apos;s case notebook</p>
           <h1 className="territory__title">Who leaves the gold masks?</h1>
+          <p className="casebook__cover-line">{CASE_NOTEBOOK.cover}</p>
           <p className="casebook__count">
             <GoldMask size={26} /> {caughtCount} of {ORDER.length} caught
           </p>
+          {caughtCount === 0 && <p className="casebook__empty">Sollie: “{CASE_NOTEBOOK.empty}”</p>}
         </header>
         <div className="casebook__paper">
           <Page key={ORDER[k].id} v={ORDER[k]} k={k} topia={topia} />

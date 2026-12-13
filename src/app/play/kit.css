@@ -2724,3 +2724,12 @@ button.battle__btn:focus-visible, .battle__move:focus-visible { outline: 3px sol
 .intro__next.ui-btn:hover { background: #8a52ec; }
 .intro__next.ui-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #5a24b8; }
 .intro__next.ui-btn:focus-visible { outline: 3px solid #1d1640; outline-offset: 3px; }
+
+/* Story lines (content/story.ts): what the villain or mentor says, in the fight log and on the result screen. */
+.battle__log li.is-say { background: #fff8e1; border-left: 4px solid #f2c14e; font-style: italic; }
+@media (max-width: 700px) { .battle__log li.is-say:last-child { white-space: normal; overflow: visible; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; font-size: 0.74rem; } }
+.arena-result__say { margin: 0; max-width: 34rem; text-align: center; font-weight: 700; font-style: italic; }
+.arena-result__say b { font-style: normal; }
+.casebook__cover-line { margin: 0; font-weight: 700; color: var(--c-ink-soft, #5b5675); }
+.casebook__empty { margin: 0; font-style: italic; font-weight: 700; color: var(--c-ink-soft, #5b5675); }
+.casebook__note { font-style: italic; }

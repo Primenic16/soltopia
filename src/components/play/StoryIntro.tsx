@@ -6,39 +6,29 @@ import { useEffect, useState } from "react";
 import { useReducedMotion } from "motion/react";
 import { Silhouette } from "./RugMountain";
 import { GoldMask } from "./GoldMask";
+import { OPENING } from "@/content/story";
 
 export const INTRO_READY: number[] = [];
 const introArt = (n: number) => `/art/flat/story/intro_${n}.webp`;
 
-/** `lead`: a short scene line before the speaker's words. `mask`: Sollie holds up the gold mask (the story's clue). */
-type Panel = { scene: string; figure?: string; night?: boolean; who?: string; lead?: string; mask?: true; text: string };
+/** `pic`: which of the 3 pictures (several steps can share one). `lead`: the caption, above the speaker's words.
+ *  `mask`: Sollie holds up the gold mask (the story's clue). */
+type Panel = { pic: 1 | 2 | 3; scene: string; figure?: string; night?: boolean; who?: string; lead?: string; mask?: true; text: string };
 
-/** Captions follow docs/STORY.md "The opening". Sollie's line is word for word. */
+// Words: content/story.ts OPENING (the lessons session's dialogue pass of docs/STORY.md). Picture 3 is Sollie on the
+// beach, one speech bubble per step, the gold mask on the last.
+const BEACH = { pic: 3, scene: "/art/flat/worlds/wallets-safety/restored.webp", figure: "/art/flat/sollie/idle.webp", who: "Sollie" } as const;
 const PANELS: Panel[] = [
-  {
-    scene: "/art/flat/worlds/crypto-basics/restored.webp",
-    figure: "/art/flat/arnold/idle.webp",
-    text: "Soltopia, on a sunny day. Islanders trade and laugh in the market, and Arnold the gecko reads the live market on his big screen.",
-  },
-  {
-    scene: "/art/flat/worlds/crypto-basics/restored.webp",
-    night: true,
-    text: "One night, hooded raiders land. They kick in the mentors' doors, and an islander's wallet flashes 0.00. Then they flee up the mountain.",
-  },
-  {
-    // Morning on the beach: Bernie's beach (World 2) stands in.
-    scene: "/art/flat/worlds/wallets-safety/restored.webp",
-    figure: "/art/flat/sollie/idle.webp",
-    who: "Sollie",
-    // docs/STORY.md "The opening", picture 3 (detective Sollie, owner 2026-12-13), word for word.
-    lead: "Morning on the beach. You wake up in a blanket. Sollie, magnifying glass in hand, is watching over you.",
-    mask: true,
-    text: "You were washed up. I patched you up. Now I need a partner. They don't know your face. They leave one of these on every door.",
-  },
+  { pic: 1, scene: "/art/flat/worlds/crypto-basics/restored.webp", figure: "/art/flat/arnold/idle.webp", text: OPENING.captions[0] },
+  { pic: 2, scene: "/art/flat/worlds/crypto-basics/restored.webp", night: true, text: OPENING.captions[1] },
+  // Morning on the beach: Bernie's beach (World 2) stands in.
+  { ...BEACH, lead: OPENING.captions[2], text: OPENING.sollie[0] },
+  { ...BEACH, lead: OPENING.captions[2], text: OPENING.sollie[1] },
+  { ...BEACH, lead: OPENING.captions[2], mask: true, text: OPENING.sollie[2] },
 ];
 
-/** About 20 seconds in all; reduced motion turns the auto-advance off. */
-const PANEL_MS = 7000;
+/** About 27 seconds in all: captions stay 7 s, Sollie's short bubbles 4.5 s. Reduced motion turns the auto-advance off. */
+const panelMs = (p: Panel) => (p.who ? 4500 : 7000);
 
 export function StoryIntro({ onDone }: { onDone: () => void }) {
   const [i, setI] = useState(0);
@@ -46,19 +36,19 @@ export function StoryIntro({ onDone }: { onDone: () => void }) {
   const last = i === PANELS.length - 1;
   useEffect(() => {
     if (reduce || last) return;
-    const id = setTimeout(() => setI((n) => n + 1), PANEL_MS);
+    const id = setTimeout(() => setI((n) => n + 1), panelMs(PANELS[i]));
     return () => clearTimeout(id);
   }, [i, reduce, last]);
   const p = PANELS[i];
-  const ready = INTRO_READY.includes(i + 1);
+  const ready = INTRO_READY.includes(p.pic);
   return (
-    <section className="intro" aria-roledescription="story" aria-label={`The story, picture ${i + 1} of ${PANELS.length}`}>
+    <section className="intro" aria-roledescription="story" aria-label={`The story, picture ${PANELS[i].pic} of 3`}>
       <button type="button" className="intro__skip" onClick={onDone}>
         Skip
       </button>
-      <div className={`intro__pic${p.night && !ready ? " is-night" : ""}`} key={i}>
+      <div className={`intro__pic${p.night && !ready ? " is-night" : ""}`} key={p.pic}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className="intro__scene" src={ready ? introArt(i + 1) : p.scene} alt="" aria-hidden />
+        <img className="intro__scene" src={ready ? introArt(p.pic) : p.scene} alt="" aria-hidden />
         {!ready && p.night && (
           <span className="intro__raiders" aria-hidden>
             {[0, 1, 2].map((k) => (
