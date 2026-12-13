@@ -8,13 +8,13 @@ import { LAIR_VILLAINS, villain, type Villain, type VillainId } from "../content
 
 /**
  * Shows the Arena: the Arena tab (it replaces the Rival tab; the Daily Rival moves inside the Arena) and the map's
- * Arena landmark. On in dev builds so the owner can test it on localhost (2026-12-13), off in production builds
- * until the owner OKs it. /play/arena works either way.
+ * Arena landmark. On in every build since the owner's "deploy everything lemme test" (2026-12-13). To hide it
+ * again, build with NEXT_PUBLIC_ARENA=off. /play/arena works either way.
  */
-export const ARENA_READY = process.env.NODE_ENV !== "production";
+export const ARENA_READY = process.env.NEXT_PUBLIC_ARENA !== "off";
 
 /** The story (docs/STORY.md): Rug Mountain, villains, the intro, wrecked mentor homes, and whole worlds. Same gate as
- *  the Arena: on in dev builds, off in production until the owner OKs it. */
+ *  the Arena. */
 export const STORY_READY = ARENA_READY;
 
 export const ARENA = {

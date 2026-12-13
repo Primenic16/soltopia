@@ -3,6 +3,7 @@
 // when you beat that world's mentor in the Arena; the summit opens when all six villains are caught.
 // Villain art isn't made yet: a hooded silhouette stands in until a pose passes image QC (content/villains.ts).
 import Link from "next/link";
+import { useState } from "react";
 import type { TopiaState } from "@/lib/topia";
 import { ARENA, VILLAIN_REWARD, villainOpen, villainsBeaten } from "@/lib/arena";
 import { LAIR_VILLAINS, VILLAIN_ART_READY, villain, villainArt, type TrueStory, type Villain, type VillainId, type VillainPose } from "@/content/villains";
@@ -31,9 +32,11 @@ export function VillainFigure({ v, pose = "idle", className }: { v: Villain; pos
   const p = POSE[pose];
   const ready = VILLAIN_ART_READY[v.id] ?? [];
   const file = ready.includes(p) ? villainArt(v.id, p) : ready.includes("ready") ? villainArt(v.id, "ready") : null;
-  if (file)
+  // A listed file that fails to load (missing from the deploy) falls back to the silhouette.
+  const [broken, setBroken] = useState<string | null>(null);
+  if (file && broken !== file)
     // eslint-disable-next-line @next/next/no-img-element
-    return <img src={file} alt={v.name} className={className} data-pose={pose} draggable={false} />;
+    return <img src={file} alt={v.name} className={className} data-pose={pose} draggable={false} onError={() => setBroken(file)} />;
   return (
     <span className={`villain-fig ${className ?? ""}`} data-pose={pose}>
       <Silhouette glow={v.kind === "epilogue"} label={`${v.name} (art coming)`} />
