@@ -62,12 +62,32 @@ export function shiftOf(now: Date): Shift {
 }
 export const bandOf = (s: Shift): CapBand => ORDER[s.index];
 
+/** Names of tokenised securities and asset-backed paper: real on CoinGecko, but not coins to teach with. */
+const PAPER_NAME = /receivable|tokeni[sz]ed|real[- ]world|\bbonds?\b|\bshares?\b|\bstocks?\b|\bequity\b|\bloans?\b|\bsecurit(y|ies)\b|\betf\b|\bnotes?\b/i;
+/** CoinGecko categories that mark the same thing (checked once the profile is fetched). */
+export const PAPER_CATEGORY = /real world assets|tokenized|\brwa\b|stablecoin|wrapped|bridged|liquid staking|restaking/i;
+/**
+ * A coin people actually trade (owner 2026-12-13: "make sure Arnold's coins are legit"): real 24h volume,
+ * price changes to talk about, a price that moved this week, and not a tokenised security.
+ */
+export function isLegit(r: DeskCoinRow): boolean {
+  if (!(nn(r.total_volume) && r.total_volume >= 100_000)) return false;
+  if (!nn(r.change.h24) || !nn(r.change.d7)) return false;
+  if (r.change.d7 === 0 && (r.change.d30 ?? 0) === 0) return false;
+  const s = r.sparkline7d.filter(nn);
+  if (s.length >= 2) {
+    const lo = Math.min(...s), hi = Math.max(...s);
+    if (!(hi > 0) || (hi - lo) / hi < 0.005) return false; // pinned price: under 0.5% range all week
+  }
+  return !PAPER_NAME.test(r.name);
+}
+
 /** Coins in a band that make a fair lesson: ranked, not a stablecoin, not a copy or asset-backed token. */
 export function eligible(rows: DeskCoinRow[], band: CapBand): DeskCoinRow[] {
   const b = BANDS[band];
   return rows
     .filter((r) => nn(r.market_cap_rank) && r.market_cap_rank >= b.from && r.market_cap_rank <= b.to && r.market_cap > 0 && nn(r.current_price))
-    .filter((r) => !isStable({ id: r.id, symbol: r.symbol, price: r.current_price }) && !isCopy(r))
+    .filter((r) => !isStable({ id: r.id, symbol: r.symbol, price: r.current_price }) && !isCopy(r) && isLegit(r))
     .sort((a, b2) => a.market_cap_rank! - b2.market_cap_rank!);
 }
 
@@ -76,16 +96,22 @@ export function eligible(rows: DeskCoinRow[], band: CapBand): DeskCoinRow[] {
  * same coin twice in a row for the band; the day decides where it starts.
  */
 export function pickCoin(shift: Shift, rows: DeskCoinRow[]): DeskCoinRow | null {
+  return pickCoins(shift, rows, 1)[0] ?? null;
+}
+
+/** The shift's coin first, then the next ones in the walk: fallbacks if a profile shows it isn't a real coin. */
+export function pickCoins(shift: Shift, rows: DeskCoinRow[], n: number): DeskCoinRow[] {
   // High-cap shifts walk the owner's featured coins (BTC, SOL, ETH, BNB, HYPE; 2026-12-12). Mid and
   // low-cap shifts exist to show smaller coins, so they keep the whole band.
   const band = eligible(rows, bandOf(shift));
   const pool = bandOf(shift) === "high" ? preferFeatured(band) : band;
-  if (!pool.length) return null;
+  if (!pool.length) return [];
   const dayNum = Math.floor(Date.parse(`${shift.day}T00:00:00Z`) / 86_400_000);
   const step = 7; // co-prime with most band sizes, so consecutive days jump around the band
   const rnd = seeded(`coin-desk-${bandOf(shift)}`);
   const offset = Math.floor(rnd() * pool.length);
-  return pool[(offset + dayNum * step) % pool.length];
+  const first = (offset + dayNum * step) % pool.length;
+  return Array.from({ length: Math.min(n, pool.length) }, (_, i) => pool[(first + i) % pool.length]);
 }
 
 /** First sentences of CoinGecko's description, as plain text (links and HTML removed). Null if there isn't one. */

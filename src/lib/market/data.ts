@@ -8,7 +8,7 @@ import { toCandles } from "./candles";
 import { buildDailyRival, seeded, type RivalSeries } from "./rival";
 import { isCopy, isStable, type PoolCoin, type RivalMarket } from "./rivalPool";
 import { buildDesk, DESK_COINS } from "./desk";
-import { bandOf, buildCoinDesk, pickCoin, shiftOf } from "./coinDesk";
+import { bandOf, buildCoinDesk, PAPER_CATEGORY, pickCoins, shiftOf } from "./coinDesk";
 import { buildBillboard, buildPulse, buildStalls, BILLBOARD_COINS, safeCoinImage } from "./billboard";
 import { FEATURED_COINS, preferFeatured } from "./featured";
 import type { ArenaLiveData } from "./arenaLive";
@@ -183,10 +183,14 @@ export async function cachedCoinDesk(shiftKey: string) {
   const pages = band === "low" ? [1, 2] : [1];
   const rows = (await Promise.all(pages.map((p) => getTopMarkets(250, undefined, "usd", p)))).flat();
   const fetchedAt = new Date().toISOString();
-  const coin = pickCoin(shift, rows);
-  if (!coin) return null;
-  const profile = await cachedCoinProfile(coin.id).catch(() => null);
-  return buildCoinDesk(shift, coin, profile, fetchedAt);
+  // Walk the shift's candidates and skip any whose CoinGecko categories mark a tokenised security,
+  // stablecoin or wrapped copy (owner 2026-12-13: "make sure Arnold's coins are legit").
+  for (const coin of pickCoins(shift, rows, 6)) {
+    const profile = await cachedCoinProfile(coin.id).catch(() => null);
+    if (profile?.categories.some((c) => PAPER_CATEGORY.test(c))) continue;
+    return buildCoinDesk(shift, coin, profile, fetchedAt);
+  }
+  return null;
 }
 
 async function cachedCoinProfile(id: string) {

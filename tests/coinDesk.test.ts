@@ -1,7 +1,7 @@
 // Arnold's coin of the shift. Rows are made-up test fixtures, not market data.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { bandOf, buildCoinDesk, descriptionExcerpt, eligible, pickCoin, shiftOf, type DeskCoinRow } from "../src/lib/market/coinDesk.ts";
+import { bandOf, buildCoinDesk, descriptionExcerpt, eligible, isLegit, PAPER_CATEGORY, pickCoin, pickCoins, shiftOf, type DeskCoinRow } from "../src/lib/market/coinDesk.ts";
 import { isCorrect } from "../src/lib/lesson/engine.ts";
 
 const row = (rank: number, extra: Partial<DeskCoinRow> = {}): DeskCoinRow => ({
@@ -67,4 +67,26 @@ test("coin of the shift: high-cap shifts walk the featured coins, mid and low ke
   assert.deepEqual([...seen].sort(), ["bitcoin", "hyperliquid", "solana"]);
   const mid = pickCoin(shiftOf(new Date(Date.UTC(2026, 11, 3, 10))), withFeatured)!;
   assert.ok(mid.market_cap_rank! >= 21 && mid.market_cap_rank! <= 150);
+});
+
+test("Arnold skips coins nobody trades: no volume, pinned price, missing changes, tokenised paper (owner 2026-12-13)", () => {
+  const junk = [
+    row(200, { id: "receivable", name: "Tradable NA Legal Receivables SSL", total_volume: 0, current_price: 1, sparkline7d: [1, 1, 1], change: { h1: null, h24: null, d7: 0, d30: 0, y1: null } }),
+    row(201, { id: "dead", total_volume: 50 }),
+    row(202, { id: "pinned", sparkline7d: [1, 1.001, 1] }),
+    row(203, { id: "no-24h", change: { h1: null, h24: null, d7: 3, d30: 1, y1: null } }),
+    row(204, { id: "paper", name: "Acme Tokenized Bond" }),
+  ];
+  const low = eligible([...rows.slice(0, 199), ...junk, ...rows.slice(205)], "low");
+  for (const j of junk) assert.ok(!low.some((r) => r.id === j.id), j.id);
+  assert.ok(low.some((r) => r.id === "coin-206"));
+  assert.ok(isLegit(rows[300]));
+});
+
+test("the fallback walk starts with the shift's coin and never repeats", () => {
+  const s = shiftOf(new Date("2026-12-13T21:00:00Z"));
+  const list = pickCoins(s, rows, 6);
+  assert.equal(list[0].id, pickCoin(s, rows)!.id);
+  assert.equal(new Set(list.map((r) => r.id)).size, 6);
+  assert.ok(PAPER_CATEGORY.test("Real World Assets (RWA)") && !PAPER_CATEGORY.test("Layer 1 (L1)") && !PAPER_CATEGORY.test("Hardware"));
 });
