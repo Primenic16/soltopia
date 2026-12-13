@@ -2260,11 +2260,10 @@ button.battle__btn:focus-visible, .battle__move:focus-visible { outline: 3px sol
 .powercard--strip .powercard__title { grid-column: 1; grid-row: 1; align-self: center; font-size: 0.85rem; color: #5b5675; font-weight: 800; }
 .powercard--strip .powercard__src { grid-column: 2; grid-row: 1; align-self: center; }
 .powercard--strip > :not(.powercard__title):not(.powercard__src) { grid-column: 1 / -1; }
-.powercard--strip .powercard__list { gap: 4px; counter-reset: pc; }
-.powercard--strip .powercard__list li { counter-increment: pc; padding: 5px 0; border-top: 1px solid #eee8fb; }
+.powercard--strip .powercard__list { gap: 4px; }
+.powercard--strip .powercard__list li { padding: 5px 0; border-top: 1px solid #eee8fb; }
 .powercard--strip .powercard__list li:first-child { border-top: 0; padding-top: 0; }
 .powercard--strip .powercard__list li span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 800; }
-.powercard--strip .powercard__list li span::before { content: counter(pc) ". "; color: #9a92bd; }
 .powercard--strip .powercard__rows div { padding: 4px 0; border-top: 1px solid #eee8fb; }
 .powercard--strip .powercard__rows div:first-child { border-top: 0; padding-top: 0; }
 .powercard--strip .powercard__text { -webkit-line-clamp: 2; display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; }
@@ -2276,7 +2275,7 @@ button.battle__btn:focus-visible, .battle__move:focus-visible { outline: 3px sol
 /* Sheet sample: label above value for the list, so nothing wraps mid-phrase. */
 .csheet__sample .powercard__list li { align-items: center; padding: 4px 0; border-top: 1px solid #eee8fb; }
 .csheet__sample .powercard__list li:first-child { border-top: 0; }
-.powercard--strip .powercard__list li span::before { content: none; }
+/* List numbers come from the card labels ("1. Bitcoin"), never from CSS: one number per row. */
 /* Short screens: while a power card is open it replaces the stage, so the question and answers stay in view. */
 @media (max-height: 760px) and (max-width: 700px) {
   .battle.has-power .battle__stage { display: none; }
