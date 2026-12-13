@@ -8,7 +8,7 @@
 // app keeps the layered creator exactly as before.
 import type { PlayerBase } from "./playerLook.ts";
 
-export const CAST_READY = false;
+export const CAST_READY = true;
 
 export type Tier = 0 | 1 | 2 | 3;
 export type Milestone = { kind: "world"; num: number } | { kind: "rivalWins"; count: number };

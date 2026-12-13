@@ -2059,5 +2059,4 @@ button.battle__btn:focus-visible, .battle__move:focus-visible { outline: 3px sol
 @media (max-width: 700px) { .battle .battle__spot--me { bottom: 6%; height: 88%; } }
 .battle .battle__spot--foe { right: 13%; bottom: 30%; height: 60%; }
 @media (max-width: 700px) { .battle .battle__spot--foe { right: 6%; bottom: 34%; height: 56%; } }
-/* The layered player figure has ~4.5% empty canvas under the feet (build_*.webp). Re-check when the 19 characters replace it. */
-.battle .battle__spot--me .battle__ring { bottom: 4.5%; }
+/* The 19 characters are drawn with the feet on the canvas's bottom edge, so the ring sits right there. */
