@@ -8,6 +8,7 @@ import { Hud, PlayShell } from "./PlayShell";
 import { readTopia } from "@/lib/topia";
 import { Creator, currentLook } from "./Creator";
 import { CAST_READY } from "@/content/players";
+import { ShareOnX } from "./ShareOnX";
 import { CharacterPicker, milestoneFacts } from "./CharacterPicker";
 
 export function MeScreen({ campaign }: { campaign: CampaignIndex }) {
@@ -26,6 +27,7 @@ export function MeScreen({ campaign }: { campaign: CampaignIndex }) {
                 <Creator look={currentLook(p)} owned={readTopia(p.topia).owned} onChange={(l) => progression.setProfile({ look: l })} title={p.profile.name ?? "You"} />
               )}
             </section>
+            <ShareOnX className="me__share" />
             <nav className="me__links" aria-label="More">
               <Link href="/play/sollie" className="me__link">
                 <ArtSlot id="sollie.idle" className="me__link-art" decorative />

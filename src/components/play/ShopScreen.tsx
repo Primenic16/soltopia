@@ -11,6 +11,7 @@ import { CLOTHES, clothesKey, DEFAULT_LOOK, type PlayerLook } from "@/content/pl
 import { PlayerFigure } from "@/components/PlayerFigure";
 import { OUTFITS_READY } from "@/content/outfits";
 import { ClothesShop } from "./ClothesShop";
+import { ShareOnX } from "./ShareOnX";
 import { CAST_READY } from "@/content/players";
 import { CharacterPicker, milestoneFacts } from "./CharacterPicker";
 import { TactileButton } from "@/components/ui";
@@ -103,6 +104,7 @@ export function ShopScreen({ campaign }: { campaign: CampaignIndex }) {
                   ))}
                 </ul>
                 <p className="shop__cut">{CUT_RULE}</p>
+                <ShareOnX />
                 <div className="shop__go">
                   <Link className="ui-btn ui-btn--mint" href="/play/quest">Daily Quest</Link>
                   <Link className="ui-btn" href="/play/rival">Daily Rival</Link>

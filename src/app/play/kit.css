@@ -1872,3 +1872,11 @@ svg.icon-solid path { stroke: none !important; }
     grid-template-areas: "strip strip strip" "hello hello hello" "hero hero stats" "hero hero island" "rival rival quest" "worlds worlds worlds" "week week arnold" "topia topia arnold" "learn learn arnold";
   }
 }
+/* Share on X (owner 2026-12-13): black pill with the X mark, and the reward line under it. */
+.share-x { display: grid; justify-items: center; gap: 6px; }
+.share-x__btn { all: unset; box-sizing: border-box; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; padding: 11px 20px; border-radius: var(--r-pill); background: #000; color: #fff; font-weight: 900; box-shadow: var(--shadow-sm); }
+.share-x__btn:hover { background: #222; }
+.share-x__btn:focus-visible { outline: 3px solid var(--c-purple); outline-offset: 2px; }
+.share-x__note { margin: 0; font-size: var(--fs-sm); font-weight: 700; color: var(--c-ink-soft); text-align: center; }
+.me__share { margin: var(--sp-4) 0; }
+.shop__earn .share-x { margin-top: var(--sp-3); }

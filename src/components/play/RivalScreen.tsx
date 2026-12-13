@@ -1,6 +1,7 @@
 "use client";
 // Daily Rival: today's real-data questions (same for everyone, built on the
 // server), played against a fictional rival's fixed score for the day.
+import { ShareOnX } from "./ShareOnX";
 import { TopiaLine } from "./TopiaLine";
 import { CoinGeckoSponsor } from "./CoinGecko";
 import { useCallback, useEffect, useState } from "react";
@@ -188,6 +189,7 @@ export function RivalScreen({ campaign }: { campaign: CampaignIndex }) {
                 <p className="results__note">
                   Record: {tally.wins} won · {tally.losses} lost · {tally.draws} drawn. New questions every day at 00:00 UTC.
                 </p>
+                {outcome === "win" && <ShareOnX className="results__share" />}
                 <TactileButton big onClick={() => setView({ kind: "lobby" })}>
                   Done
                   <NextArrow />

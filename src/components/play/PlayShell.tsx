@@ -17,6 +17,7 @@ import { PlayLoading } from "./PlayLoading";
 import { Creator } from "./Creator";
 import { CAST_READY } from "@/content/players";
 import { CharacterPicker } from "./CharacterPicker";
+import { rememberReferrer } from "@/lib/share";
 import { DEFAULT_LOOK, type PlayerLook } from "@/content/playerLook";
 import { DEMO_KEY, TESTER_KEY } from "@/lib/campaign/unlocks";
 import { Highlight, Icon, PillNav, RoundBack, SwipeButton, type NavTab } from "@/components/ui/kit";
@@ -34,6 +35,8 @@ const THEME = "minimal";
 export function PlayShell({ tone, tab, worldId, calm, children }: { tone: "twilight" | "day"; tab?: Tab; worldId?: string; calm?: boolean; children: (p: ProgressionState) => ReactNode }) {
   // Tester mode switch from the address bar (dev only; see TESTER_KEY in lib/campaign/unlocks).
   useEffect(() => {
+    // Arrived through a friend's share link (?ref=code): remember who sent you (lib/share.ts).
+    rememberReferrer(window.location.search);
     // Judge tour switch, any build: ?demo=1 on, ?demo=0 off (see DEMO_KEY).
     const d = new URLSearchParams(window.location.search).get("demo");
     if (d === "1" || d === "0") {

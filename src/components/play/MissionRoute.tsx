@@ -27,6 +27,7 @@ import { DoorScene } from "./DoorScene";
 import { rivalFor } from "@/content/rivalFlirt";
 import { ACHIEVEMENTS } from "@/content/achievements";
 import { isEarned } from "@/lib/achievements";
+import { ShareOnX } from "./ShareOnX";
 
 type Done = { score: Score; award: Award };
 
@@ -126,6 +127,7 @@ export function MissionRoute({ campaign, mission }: { campaign: CampaignIndex; m
               </p>
             )}
             {!done.award.firstClear && <p className="results__note">Replays pay practice XP only. First-clear rewards are paid once.</p>}
+            <ShareOnX className="results__share" />
             <div className="results__actions">
               {next && nextOpen && (
                 <Link className="ui-btn ui-btn--mint ui-btn--big" href={missionHref(next.world, next.id)}>
