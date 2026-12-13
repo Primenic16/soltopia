@@ -164,7 +164,7 @@ export function lookLayers(look: PlayerLook): LookLayers {
     clothes = outfit ? [`${root}/clothes/${outfit}_${build}.webp`] : [];
   }
   const style = `${root}/hair/${colour}/hair_${num(opts.hair, hair)}_${hair}`;
-  return { hairBack: `${style}_back.webp`, body, clothes, head: `${dir}/head.webp`, brows: `${root}/brows/${colour}.webp`, hairFront: `${style}_front.webp` };
+  return { hairBack: `${style}_back.webp`, body, clothes, head: `${dir}/${OUTFITS_READY ? "head" : "head_tee"}.webp`, brows: `${root}/brows/${colour}.webp`, hairFront: `${style}_front.webp` };
 }
 
 /** Every layer path to draw, bottom first. */
