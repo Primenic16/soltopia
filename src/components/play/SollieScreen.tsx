@@ -56,6 +56,13 @@ export function SollieScreen({ campaign }: { campaign: CampaignIndex }) {
                   <small>Every raider you catch gets a page. Who leaves the gold masks?</small>
                 </span>
               </Link>
+              <Link className="casebook-link casebook-link--story" href="/play/story">
+                <span className="casebook-link__num" aria-hidden>1–6</span>
+                <span>
+                  <b>The story</b>
+                  <small>How the raid happened, and how we catch them. Six short chapters.</small>
+                </span>
+              </Link>
 
               <Link className="ui-btn ui-btn--mint cast__open" href="/play/cast">Meet the cast and make your look</Link>
 

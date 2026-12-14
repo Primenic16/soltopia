@@ -9,6 +9,7 @@ import { AGES, DAILY_GOALS, GOALS, IMPOSSIBLE, LEVELS, ONBOARDING_COPY, ROAST } 
 import { progression, rivalDay, today, useProgression } from "@/lib/progressionStore";
 import { ARENA_READY, STORY_READY } from "@/lib/arena";
 import { StoryIntro } from "./StoryIntro";
+import { STORY_FIRST_KEY, StoryChapters } from "./StoryChapters";
 import type { CampaignIndex } from "@/lib/campaign/types";
 import { asset } from "@/content/assets";
 import { ArtSlot, StatPill, TactileButton, Logo } from "@/components/ui";
@@ -65,6 +66,8 @@ export function PlayShell({ tone, tab, worldId, calm, children }: { tone: "twili
   const theme = THEME;
   const tint = worldId ? { "data-world": worldId } : {};
   const [hydrated, setHydrated] = useState(false);
+  // The story's six chapters show once, right after onboarding (owner 2026-12-14), and can be skipped.
+  const [, storyClosed] = useState(0);
   useEffect(() => {
     installSounds();
     // Calm island music everywhere; an Arena fight switches to its own track while it runs (ArenaScreen).
@@ -73,6 +76,19 @@ export function PlayShell({ tone, tab, worldId, calm, children }: { tone: "twili
   }, []);
   if (!hydrated) return <PlayLoading />;
   if (!p.profile.onboarded) return <Onboarding />;
+  if (STORY_READY && localStorage.getItem(STORY_FIRST_KEY) === "1")
+    return (
+      <div className="play play--twilight" data-theme={theme}>
+        <div className="story-first">
+          <StoryChapters
+            onDone={() => {
+              localStorage.removeItem(STORY_FIRST_KEY);
+              storyClosed((n) => n + 1);
+            }}
+          />
+        </div>
+      </div>
+    );
   if (!tab)
     return (
       <div className={`play play--${tone}${worldId ? " play--world" : ""}`} data-theme={theme} {...tint}>
@@ -192,6 +208,7 @@ function Onboarding() {
   const finish = () => {
     // Ask the browser to keep our save through storage clean-ups (granted silently or ignored).
     void navigator.storage?.persist?.().catch(() => {});
+    if (STORY_READY) localStorage.setItem(STORY_FIRST_KEY, "1");
     return progression.setProfile({ name: name.trim() || null, gender, goal, level, adult, roast: !adult && roast === "savage" ? "cheeky" : roast, dailyGoal: dailyGoal ?? "regular", look: myLook, onboarded: true, createdAt: new Date().toISOString() });
   };
 
