@@ -118,7 +118,7 @@ export function rowChips(r: ListRow, now: number): ListChip[] {
 
 /** "+12.4%", "+1,234%", "−8.1%". */
 export function pctChange(v: number): string {
-  const s = v > 0 ? "+" : v < 0 ? "−" : "";
   const a = Math.abs(v);
+  const s = a < 0.05 ? "" : v > 0 ? "+" : "−";
   return `${s}${a >= 100 ? Math.round(a).toLocaleString("en-US") : a.toFixed(1)}%`;
 }

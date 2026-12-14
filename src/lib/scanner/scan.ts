@@ -56,7 +56,7 @@ export function checkAddress(raw: string, network: ScanNetwork): AddressCheck {
 /* ---------------- the result ---------------- */
 
 export type FlagLevel = "good" | "warn" | "bad" | "unknown";
-export type RiskFlag = { id: "mint" | "freeze" | "liquidity" | "holders" | "age" | "score" | "honeypot"; level: FlagLevel; title: string; detail: string };
+export type RiskFlag = { id: "mint" | "freeze" | "liquidity" | "holders" | "age" | "score" | "honeypot" | "supply" | "rank" | "ath" | "trading" | "exchanges"; level: FlagLevel; title: string; detail: string };
 
 export type ScanPool = { address: string; name: string; dex: string; liquidityUsd: number | null; volume24hUsd: number | null; createdAt: string | null };
 export type ScanCandle = { t: number; c: number };
@@ -75,6 +75,14 @@ export type ScanResult = {
   marketCapUsd: number | null;
   holders: number | null;
   top10Pct: number | null;
+  /** How the supply is split between the biggest wallets and everyone else (CoinGecko's holder buckets). */
+  holderSplit: { label: string; pct: number }[];
+  /** Share held by the creator's wallet, when CoinGecko knows it. */
+  devHoldingPct: number | null;
+  /** GeckoTerminal marked the token's info as verified. */
+  verified: boolean | null;
+  website: string | null;
+  twitter: string | null;
   gtScore: number | null;
   mintAuthority: "yes" | "no" | null;
   freezeAuthority: "yes" | "no" | null;
@@ -176,6 +184,11 @@ export function buildResult(network: ScanNetwork, address: string, raw: RawScan,
     marketCapUsd: num(t.market_cap_usd),
     holders: num(holders.count),
     top10Pct: num(dist.top_10),
+    holderSplit: holderSplit(dist),
+    devHoldingPct: num(i.developer_holding_percentage),
+    verified: typeof i.gt_verified === "boolean" ? i.gt_verified : null,
+    website: httpsUrl(Array.isArray(i.websites) ? i.websites[0] : null),
+    twitter: typeof i.twitter_handle === "string" && /^[A-Za-z0-9_]{1,15}$/.test(i.twitter_handle) ? i.twitter_handle : null,
     gtScore: num(i.gt_score),
     mintAuthority: network === "solana" ? yesNo(i.mint_authority) : null,
     freezeAuthority: network === "solana" ? yesNo(i.freeze_authority) : null,
@@ -187,6 +200,31 @@ export function buildResult(network: ScanNetwork, address: string, raw: RawScan,
     fetchedAt,
   };
   return { ...r, flags: riskFlags(r, now) };
+}
+
+/** CoinGecko's holder buckets ("top_10", "11_20", "rest"…) in order, as readable labels. */
+export function holderSplit(dist: Record<string, unknown>): { label: string; pct: number }[] {
+  const out: { label: string; pct: number; order: number }[] = [];
+  for (const [k, v] of Object.entries(dist)) {
+    const pct = num(v);
+    if (pct === null) continue;
+    if (k === "top_10") out.push({ label: "Top 10 wallets", pct, order: 0 });
+    else if (k === "rest") out.push({ label: "Everyone else", pct, order: 999 });
+    else {
+      const m = /^(\d+)_(\d+)$/.exec(k);
+      if (m) out.push({ label: `Wallets ${m[1]}–${m[2]}`, pct, order: Number(m[1]) });
+    }
+  }
+  return out.sort((a, b) => a.order - b.order).map(({ label, pct }) => ({ label, pct }));
+}
+
+function httpsUrl(u: unknown): string | null {
+  if (typeof u !== "string") return null;
+  try {
+    return new URL(u).protocol === "https:" ? u : null;
+  } catch {
+    return null;
+  }
 }
 
 /** Only https images from CoinGecko's or GeckoTerminal's own hosts. */
@@ -324,14 +362,15 @@ export function chargeScan(t: TopiaState, price = SCAN_PRICE): { state: TopiaSta
   return { state: { ...t, balance: t.balance - price }, ok: true };
 }
 
-export type ScanOutcome = { kind: "ok"; result: ScanResult; charged: number } | { kind: "error"; message: string; reason: string } | { kind: "broke" };
+export type ScanOutcome<T = ScanResult> = { kind: "ok"; result: T; charged: number } | { kind: "error"; message: string; reason: string } | { kind: "broke" };
+type CheckResponse<T> = { ok: true; result: T } | { ok: false; error: string; reason: string };
 
 /**
  * The pay rule (owner 2026-12-14): look up first, charge only after a lookup that found the token.
  * "Not found", a bad address or a CoinGecko error costs nothing. `charge` is called at most once.
  */
-export async function scanThenCharge(run: () => Promise<ScanResponse>, charge: () => boolean, price = SCAN_PRICE): Promise<ScanOutcome> {
-  let res: ScanResponse;
+export async function scanThenCharge<T = ScanResult>(run: () => Promise<CheckResponse<T>>, charge: () => boolean, price = SCAN_PRICE): Promise<ScanOutcome<T>> {
+  let res: CheckResponse<T>;
   try {
     res = await run();
   } catch {
