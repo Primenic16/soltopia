@@ -46,7 +46,7 @@ export function CoinChart({ coinId, symbol, name }: { coinId: string; symbol: st
     const last = closes[closes.length - 1];
     const ch = ((last - first) / first) * 100;
     const up = ch >= 0;
-    const col = up ? "#0e9a5f" : "#d63d62";
+    const col = up ? "#0a9e61" : "#e5486e";
     body = (
       <>
         {/* 24h: the official 24-hour change sits right above (strength line), so only the price here; the candles

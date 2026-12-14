@@ -299,7 +299,7 @@ export function RivalScreen({ campaign }: { campaign: CampaignIndex }) {
               <div className="rival__record">
                 <StatTile icon={Icon.crown} tone="mint" label="Won" value={tally.wins} />
                 <StatTile icon={Icon.target} tone="lilac" label="Lost" value={tally.losses} />
-                <StatTile icon={<span style={{ color: "#e59a0b", display: "contents" }}>{Icon.check}</span>} tone="sun" label="Drawn" value={tally.draws} />
+                <StatTile icon={<span style={{ color: "#b87600", display: "contents" }}>{Icon.check}</span>} tone="sun" label="Drawn" value={tally.draws} />
               </div>
               {p.profile.secretTipAt && (
                 <div className="secret-tip secret-tip--kept">
