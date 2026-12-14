@@ -3083,6 +3083,13 @@ html[data-night] .cast-link { color: var(--p-300); }
 html[data-night] .mstrip__peek-more { color: var(--p-300); }
 html[data-night] .mstrip__peek-stat.is-down .mstrip__peek-chg { color: var(--k-300); }
 html[data-night] .mstrip__peek-stat.is-up .mstrip__peek-chg { color: var(--m-300); }
+/* Owner 2026-12-14 ("paler lettering here, it's not visible enough"): on the night strip the prices and % changes
+   use the pale tints. Mid/dark coral and green were hard to read on the dark gold and purple tiles. */
+html[data-night] :is(.mstrip__coin, .mstrip__stat, .mstrip__tile).is-down,
+html[data-night] :is(.mstrip__coin, .mstrip__stat, .mstrip__tile).is-down .mstrip__change { color: var(--k-200); }
+html[data-night] :is(.mstrip__coin, .mstrip__stat, .mstrip__tile).is-up,
+html[data-night] :is(.mstrip__coin, .mstrip__stat, .mstrip__tile).is-up .mstrip__change,
+html[data-night] .mstrip__stat.is-up .mstrip__change > :not(small) { color: var(--m-200); }
 html[data-night] .play[data-theme] .sx-chip--mint { color: var(--m-300); }
 /* Hard-coded light backgrounds and dark text (from before night mode) mix toward night colours through these.
    In the day both are 0%, so every colour is exactly what it was. */
