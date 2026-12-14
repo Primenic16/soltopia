@@ -3,6 +3,7 @@ import { Luckiest_Guy, Nunito_Sans } from "next/font/google";
 import "./globals.css";
 import { Splash, splashSeenScript } from "@/components/Splash";
 import { DeployWatch } from "@/components/DeployWatch";
+import { nightScript } from "@/lib/night";
 
 // Owner's pick (2026-12-09, concept board "Q"): Luckiest Guy for titles and buttons, Nunito Sans for reading. Both free (Google Fonts).
 const display = Luckiest_Guy({ variable: "--font-display", subsets: ["latin"], weight: "400" });
@@ -27,6 +28,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" suppressHydrationWarning className={`${display.variable} ${body.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: splashSeenScript }} />
+        <script dangerouslySetInnerHTML={{ __html: nightScript }} />
       </head>
       <body>
         <Splash />

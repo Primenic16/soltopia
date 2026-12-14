@@ -5,6 +5,7 @@ import { useEffect, useRef, useState, type ButtonHTMLAttributes, type ReactNode 
 import { asset } from "@/content/assets";
 import { isMuted, onMuteChange, setMuted, setSfxVolume, sfxVolume } from "@/lib/sound";
 import { musicOn, musicVolume, setMusicOn, setMusicVolume } from "@/lib/music";
+import { isNight, onNightChange, setNight } from "@/lib/night";
 import { sfx } from "@/lib/synth";
 
 type Tone = "primary" | "mint" | "ghost" | "danger";
@@ -48,7 +49,9 @@ export function VolumeControl({ className = "", up }: { className?: string; up?:
   const press = useRef<{ t: ReturnType<typeof setTimeout> | null; long: boolean }>({ t: null, long: false });
   useEffect(() => {
     setReady(true);
-    return onMuteChange(() => bump((n) => n + 1));
+    const a = onMuteChange(() => bump((n) => n + 1));
+    const b = onNightChange(() => bump((n) => n + 1));
+    return () => { a(); b(); };
   }, []);
   useEffect(() => {
     if (!open) return;
@@ -61,6 +64,7 @@ export function VolumeControl({ className = "", up }: { className?: string; up?:
   const muted = ready && isMuted();
   const music = ready ? (musicOn() ? musicVolume() : 0) : 0.5;
   const fx = ready ? sfxVolume() : 0.8;
+  const night = ready && isNight();
   const down = () => {
     press.current.long = false;
     press.current.t = setTimeout(() => { press.current.long = true; setOpen(true); }, 500);
@@ -93,7 +97,7 @@ export function VolumeControl({ className = "", up }: { className?: string; up?:
         <svg viewBox="0 0 12 12" aria-hidden><path d="M3 4.5l3 3 3-3" stroke="currentColor" strokeWidth="1.8" fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg>
       </button>
       {open && (
-        <div className="vol__pop" role="group" aria-label="Volume">
+        <div className="vol__pop" role="group" aria-label="Sound and display">
           <label className="vol__row">
             <span>Music</span>
             <input type="range" min={0} max={1} step={0.05} value={muted ? 0 : music} onChange={(e) => {
@@ -112,6 +116,17 @@ export function VolumeControl({ className = "", up }: { className?: string; up?:
             }} onPointerUp={() => sfx("hit")} />
           </label>
           <button type="button" className="vol__mute" onClick={() => setMuted(!muted)}>{muted ? "Turn sound on" : "Mute everything"}</button>
+          {/* Night mode (owner 2026-12-14): follows the device until picked here; the pick is saved. */}
+          <button type="button" className="vol__night" role="switch" aria-checked={night} onClick={() => setNight(!night)}>
+            <svg viewBox="0 0 24 24" aria-hidden>
+              {night ? (
+                <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor" />
+              ) : (
+                <g stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="12" cy="12" r="4.2" fill="currentColor" stroke="none" /><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" /></g>
+              )}
+            </svg>
+            <span>{night ? "Night mode on" : "Night mode off"}</span>
+          </button>
         </div>
       )}
     </div>
