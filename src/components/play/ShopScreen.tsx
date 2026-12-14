@@ -2,7 +2,8 @@
 // The Topia shop (owner, 2026-12-11: "Earn it by playing"). $TOPIA is earned in the game only:
 // chests come from the Daily Quest, the Daily Rival and CoinGecko Challenges, coins from missions.
 // Nothing here costs real money. Clothes (designer ee99086) are bought here and worn in the creator.
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { holdShopMusic } from "@/lib/music";
 import Link from "next/link";
 import type { CampaignIndex } from "@/lib/campaign/types";
 import { progression } from "@/lib/progressionStore";
@@ -28,6 +29,8 @@ export function ShopScreen({ campaign }: { campaign: CampaignIndex }) {
   const [opened, setOpened] = useState<{ id: string; size: ChestSize; topia: number } | null>(null);
   const [bought, setBought] = useState(false);
   const [boughtClothes, setBoughtClothes] = useState<string | null>(null);
+  // The shop has its own song (owner 2026-12-14), crossfading with the learning song.
+  useEffect(() => holdShopMusic(), []);
   return (
     <PlayShell tone="twilight" tab="shop">
       {(p) => {

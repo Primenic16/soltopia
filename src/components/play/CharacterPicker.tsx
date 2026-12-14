@@ -1,7 +1,8 @@
 "use client";
 // Pick your character (owner 2026-12-13): two free starters, the rest unlocked with $TOPIA or a
 // milestone (content/players.ts). Replaces the layered creator once CAST_READY. $TOPIA is game money only.
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { holdShopMusic } from "@/lib/music";
 import { boosted, strengthOf } from "@/content/charCoins";
 import { CoinBadge, StrengthValue, strengthNote, useCoinWeek } from "./CoinStrength";
 import { moveOf } from "@/lib/battleMoves";
@@ -40,6 +41,8 @@ export function CharacterPicker({
 }) {
   const current = charOf(look);
   const [pick, setPick] = useState<PlayerChar>(current);
+  // Picking islanders spends $TOPIA, so the shop song plays here (owner 2026-12-14); onboarding's free starters don't.
+  useEffect(() => (startersOnly ? undefined : holdShopMusic()), [startersOnly]);
   const week = useCoinWeek();
   const now = new Date();
   const strength = (c: PlayerChar) => strengthOf(c.id, week ?? null, now);
