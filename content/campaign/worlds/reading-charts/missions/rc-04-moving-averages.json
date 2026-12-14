@@ -11,7 +11,7 @@
       "title": "One calm line: the moving average",
       "body": "Yesterday you read trends from swings. Today the zigzags make you dizzy, so Kim draws one calm line. A **moving average** is the average of the most recent closing prices: add the closes up, then divide by how many.",
       "why": "an average turns many closes into one number.",
-      "say": "Too many zigzags? One calm line helps you see the shape.",
+      "say": "Too many zigzags? One calm line helps you see the shape, even after a night like that one.",
       "art": "rc.m4.card1"
     },
     {

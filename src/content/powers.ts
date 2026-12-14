@@ -43,6 +43,9 @@ export const POWERS: Record<string, Power> = {
   jaylen: { kind: "strength", name: "Strength Test", what: "How much of the coin traded today compared with its size: real muscle or a light day.", charges: 2, perCoin: true },
   valentina: { kind: "earlybird", name: "Early Bird", what: "Spot the risk: a checklist first, then the hottest new Solana pools to test it on.", charges: 1, perCoin: false, missionOnly: true, warning: "New pools are where most scams start. This is an exercise in spotting risk, not a list to buy from." },
   tane: { kind: "scamshield", name: "Scam Shield", what: "Coins that share this coin's name or ticker, so you can tell the real one from copies.", charges: 2, perCoin: true },
+  // The rivals (earned after the Masked Council). Dario shows off charts; Nathalie studies the project first.
+  dario: { kind: "candles", name: "Chart Flex", what: "The last few 30-minute candles, each one named: up, down or undecided.", charges: 2, perCoin: true },
+  nathalie: { kind: "deepdive", name: "Homework", what: "What the project is, what it's for, and which categories it sits in.", charges: 2, perCoin: true },
   rico: { kind: "clutch", name: "Clutch Time", what: "The biggest exchanges right now, by 24-hour trading volume.", charges: 2, perCoin: false },
 };
 

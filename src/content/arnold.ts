@@ -8,8 +8,8 @@ export const ARNOLD = {
   role: "Market data guide",
   art: "arnold.idle",
   lines: {
-    liveIntro: "These are real market numbers, not a practice drawing. Take your time and read them closely.",
-    liveLoaded: "Fresh from the market. I checked the numbers.",
-    rival: "Today's questions use real daily candles. Same data for everyone.",
+    liveIntro: "These are real market numbers. Raiders say whatever sounds good. Numbers don't. Read them closely.",
+    liveLoaded: "Fresh from the market. I checked them twice.",
+    rival: "Today's questions use real daily candles. Same truth for everyone.",
   },
 } as const;

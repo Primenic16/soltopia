@@ -9,8 +9,8 @@
       "id": "meet",
       "phase": "learn",
       "title": "Meet Paul",
-      "body": "Sollie walks you up to Paul's **chess garden** on the cliffs. Paul doesn't look up. \"Another student, Sollie? The last one quit after losing one pawn.\" Sollie swears you're **patient**. Paul sighs, moves a knight, and finally looks at you.",
-      "say": "Sit. Don't touch the pieces. Let's see if you can wait before you move.",
+      "body": "Sollie walks you up to Paul's **chess garden** on the cliffs. One square on the big board is empty: the king is gone. Paul doesn't look up. \"Another student, Sollie? The last one quit after losing one pawn.\" Sollie swears you're **patient**. Paul sighs, moves a knight, and finally looks at you.",
+      "say": "Sit. They took my king the night of the raid. Let's see if you can wait before you move.",
       "ask": {
         "prompt": "Paul: what do you already know about risk and strategy?",
         "options": [

@@ -2,7 +2,7 @@
 // Arena (owner 2026-12-13): timed quiz battles. Step 1: mentor fights (bots), one per world, open once
 // the world is unlocked. Questions keep coming until one side is at 0 HP, 10 s each; a right answer scores more the faster it comes.
 // Player-vs-player needs X sign-in and Supabase (step 2 and 3, see notes ARENA_PLAN.md).
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { CampaignIndex } from "@/lib/campaign/types";
 import type { ChoiceStep } from "@/lib/lesson/types";
 import { computeUnlocks } from "@/lib/campaign/unlocks";
@@ -25,12 +25,20 @@ import { lookOf, type PlayerLook } from "@/content/playerLook";
 import { asset } from "@/content/assets";
 import { Hud, PlayShell } from "./PlayShell";
 import { ShareOnX } from "./ShareOnX";
-import { MENTOR_SENDOFF, LAIR_VILLAINS, villain, villainOfWorld, lairArt, LAIRS_READY, type Villain, type VillainId } from "@/content/villains";
+import { MENTOR_STORY, VILLAIN_LINES } from "@/content/story";
+import { MENTOR_SENDOFF, LAIR_VILLAINS, villain, villainOfWorld, lairArt, LAIRS_READY, HEAD_CROP, type Villain, type VillainId } from "@/content/villains";
 import { MountainList, TrueStoryCard, VillainFigure } from "./RugMountain";
 import { api } from "@/lib/api";
 import { VisualView } from "@/components/chart/Visuals";
+import { boosted, strengthOf, strengthPct, type Strength } from "@/content/charCoins";
+import { sfx } from "@/lib/synth";
+import { RIVALS, rivalFor } from "@/content/rivalFlirt";
+import { GoldMask } from "./GoldMask";
+import { FIGHT_TRACKS, setTrack } from "@/lib/music";
+import { activate, blockedReason, clockMs, clueFor, instantHeal, moveOf, resolve, wrongToRemove, type Active, type MoveKind } from "@/lib/battleMoves";
+import { CoinBadge, useCoinWeek } from "./CoinStrength";
 
-type Turn = { you: { choice: string | null; ms: number; pts: number }; them: { correct: boolean; ms: number; pts: number } };
+type Turn = { you: { choice: string | null; ms: number; pts: number; heal?: number }; them: { correct: boolean; ms: number; pts: number; heal?: number } };
 type View =
   | { kind: "hub" }
   | { kind: "mentors" }
@@ -48,9 +56,13 @@ const foeMaxOf = (v?: Villain) => (v ? VILLAIN_HP[v.kind] : ARENA.hp);
 const backTo = (v: { foe?: string; villain?: VillainId }): View => ({ kind: v.villain ? "mountain" : v.foe ? "islanders" : "mentors" });
 
 const total = (turns: Turn[], who: "you" | "them") => turns.reduce((a, t) => a + t[who].pts, 0);
+/** HP a side has lost so far: damage taken, less what it healed (battle moves). */
+const lost = (turns: Turn[], side: "you" | "them") => total(turns, side === "you" ? "them" : "you") - turns.reduce((a, t) => a + (t[side].heal ?? 0), 0);
 
 export function ArenaScreen({ campaign }: { campaign: CampaignIndex }) {
   const [view, setView] = useState<View>({ kind: "hub" });
+  // Character coins (content/charCoins.ts): your character's and an islander's HP and attack follow their coin's week.
+  const week = useCoinWeek();
   // /play/arena?mode=mentors opens straight on the mentor list (the lesson-complete screen links here).
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
@@ -86,6 +98,7 @@ export function ArenaScreen({ campaign }: { campaign: CampaignIndex }) {
       {(p) => {
         // Your starting HP follows your character's tier; the mentors start on ARENA.hp.
         const myMax = CAST_READY ? charHp(charOf(lookOf(p.profile))) : ARENA.hp;
+        const now = new Date();
         if (view.kind === "match")
           return (
             <Match
@@ -98,12 +111,13 @@ export function ArenaScreen({ campaign }: { campaign: CampaignIndex }) {
               name={p.profile.name ?? "You"}
               look={lookOf(p.profile)}
               myMax={myMax}
+              myStrength={CAST_READY ? strengthOf(charOf(lookOf(p.profile)).id, week ?? null, now) : strengthOf(null, null, now)}
+              foeStrength={strengthOf(view.foe, week ?? null, now)}
               worldTitle={view.villain === "syndicate" || view.villain === "mastermind" ? "Every world" : (campaign.worlds.find((w) => w.id === view.world)?.title ?? "")}
               onQuit={() => setView(backTo(view))}
-              onDone={(turns) => {
-                const foeMax = foeMaxOf(villain(view.villain));
-                // Most HP left wins (a knockout leaves the loser on 0).
-                const outcome = outcomeOf(hpLeft(total(turns, "them"), myMax), hpLeft(total(turns, "you"), foeMax));
+              onDone={(turns, { myMax, foeMax }) => {
+                // Most HP left wins (a knockout leaves the loser on 0). Both maxes include coin strength.
+                const outcome = outcomeOf(hpLeft(lost(turns, "you"), myMax), hpLeft(lost(turns, "them"), foeMax));
                 const award = view.villain ? progression.arenaVillain(view.villain, outcome) : view.foe ? progression.arenaIslander(outcome) : progression.arenaFight(view.world, outcome);
                 setView({ kind: "result", world: view.world, foe: view.foe, villain: view.villain, questions: view.questions, turns, outcome, award, myMax, foeMax });
               }}
@@ -147,7 +161,7 @@ export function ArenaScreen({ campaign }: { campaign: CampaignIndex }) {
                       <b>
                         Daily Rival {!p.rival[rivalDay()] && <span className="arena__dot" aria-label="Today's challenge is waiting" />}
                       </b>
-                      <span>{p.rival[rivalDay()] ? "Played today. A new one comes tomorrow." : "Today's challenge is waiting. One try a day."}</span>
+                      <span>{p.rival[rivalDay()] ? "Played today. A new one comes tomorrow." : "Who's the better raider-hunter today? One try a day."}</span>
                     </Link>
                     <div className="arena__mode arena__mode--pvp" aria-disabled>
                       <b>Find a player</b>
@@ -221,12 +235,19 @@ export function ArenaScreen({ campaign }: { campaign: CampaignIndex }) {
                           <button type="button" className={`islander${has ? "" : " is-locked"}`} onClick={() => start(islanderWorld(campaign, unlocks), c.id)} aria-label={`Fight ${c.name}${pw ? `, power ${pw.name}` : ""}`}>
                             {/* eslint-disable-next-line @next/next/no-img-element */}
                             <img src={charArt(c)} alt="" loading="lazy" />
-                            <span className="islander__badge">{has ? (c.tier === 0 ? "Starter" : "Unlocked") : <>
+                            <span className="islander__badge">{has ? (c.tier === 0 ? "Starter" : c.earned ? "Earned" : "Unlocked") : <>
                                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                                  <img className="islander__lock" src="/art/flat/ui/lock.webp" alt="Locked" /> Tier {c.tier}
+                                  <img className="islander__lock" src="/art/flat/ui/lock.webp" alt="Locked" /> {c.earned ? "Earned later" : `Tier ${c.tier}`}
                                 </>}</span>
                             <b>{c.name}</b>
-                            <span className="islander__power">{pw ? pw.name : "No power"}</span>
+                            <span className="islander__power">
+                              {pw ? pw.name : "No power"}
+                              {moveOf(c.id) && <small> · {moveOf(c.id)!.short}</small>}
+                              {moveOf(c.id)?.healer && <span className="healer-tag">Healer</span>}
+                            </span>
+                            <span className="islander__coin">
+                              <CoinBadge s={strengthOf(c.id, week ?? null, new Date())} /> {strengthOf(c.id, week ?? null, new Date()).state === "live" ? strengthPct(strengthOf(c.id, week ?? null, new Date())) : null}
+                            </span>
                           </button>
                         </li>
                       );
@@ -241,6 +262,13 @@ export function ArenaScreen({ campaign }: { campaign: CampaignIndex }) {
                     Catch the <Highlight>raiders</Highlight>
                   </h1>
                   <p className="arena__lede">Raiders wrecked the mentors&apos; homes and rugged the islanders. Beat a world&apos;s mentor to open their villain&apos;s lair. Catch all six to reach the summit.</p>
+                  <Link className="casebook-link" href="/play/case">
+                    <GoldMask size={34} />
+                    <span>
+                      <b>Sollie&apos;s case notebook</b>
+                      <small>A page for every raider. Who leaves the gold masks?</small>
+                    </span>
+                  </Link>
                   <MountainList topia={t} onFight={fightVillain} />
                 </>
               )}
@@ -343,32 +371,63 @@ type Fx = { toThem: number; toYou: number } | null;
  *  copied for layout only). HP bars face each other; your right answer is a hit on the mentor (faster =
  *  harder), theirs is a hit on you. No question cap: questions keep coming (repeating if the set runs out) until
  *  one side is at 0 HP. */
-function Match({ mentor, islander, villain: vil, questions, seed, name, look, myMax, worldTitle, onQuit, onDone }: { mentor?: ArenaMentor; islander?: PlayerChar; villain?: Villain; questions: ChoiceStep[]; seed: string; name: string; look: PlayerLook; myMax: number; worldTitle: string; onQuit: () => void; onDone: (turns: Turn[]) => void }) {
+function Match({ mentor, islander, villain: vil, questions, seed, name, look, myMax: myBase, myStrength, foeStrength, worldTitle, onQuit, onDone }: { mentor?: ArenaMentor; islander?: PlayerChar; villain?: Villain; questions: ChoiceStep[]; seed: string; name: string; look: PlayerLook; myMax: number; myStrength: Strength; foeStrength: Strength; worldTitle: string; onQuit: () => void; onDone: (turns: Turn[], maxes: { myMax: number; foeMax: number }) => void }) {
+  // Fight music while the fight runs, a different song per mentor, villain and boss; back to the island after.
+  const song = vil ? FIGHT_TRACKS.villain[vil.id] : mentor ? FIGHT_TRACKS.mentor[mentor.world as keyof typeof FIGHT_TRACKS.mentor] ?? FIGHT_TRACKS.islander : FIGHT_TRACKS.islander;
+  useEffect(() => {
+    setTrack(song);
+    return () => setTrack("island");
+  }, [song]);
+  // Coin strength is read once, when the fight starts, and holds for the whole fight.
+  const [st] = useState(() => ({ me: myStrength, foe: foeStrength }));
+  const myMax = boosted(myBase, st.me);
   const who = mentor ? MENTORS[mentor.world] : undefined;
   const foe = vil?.name ?? islander?.name ?? who?.name ?? "Mentor";
   // Villains have more HP than mentors (lib/arena.ts VILLAIN_HP).
-  const foeMax = foeMaxOf(vil);
-  // The islander's superpower, fired once a match (missions-only powers stay out of the Arena).
+  const foeMax = boosted(foeMaxOf(vil), st.foe);
+  // The islander's superpower: its battle move (lib/battleMoves.ts), used once a match from its power turn on.
   const foePower = islander ? powerOf(islander.id) : undefined;
-  const foeFires = !!foePower && !foePower.missionOnly;
+  const foeMove = islander ? moveOf(islander.id) : undefined;
   const bot = useMemo(() => {
-    if (islander) return islanderAnswers(ISLANDER_BOT[islander.tier], `${islander.id}|${seed}`, ARENA.maxTurns, foeFires);
+    if (islander) return islanderAnswers(ISLANDER_BOT[islander.tier], `${islander.id}|${seed}`, ARENA.maxTurns, !!foeMove);
     const rand = seeded(`${vil?.id ?? mentor?.world}|${seed}|bot`);
     const profile = vil ? villainBot(vil) : mentor!.bot;
     return Array.from({ length: ARENA.maxTurns }, () => ({ ...botAnswer(profile, rand), power: false }));
-  }, [mentor, islander, vil, foeFires, seed]);
-  // Your own power: one use a match, as a hint. Starters have none.
+  }, [mentor, islander, vil, foeMove, seed]);
+  const botPowerAt = bot.findIndex((b) => b.power);
+  // Your own power: its battle move, once a match. Starters have none.
   const me = charOf(look);
   const myPower = CAST_READY ? powerOf(me.id) : undefined;
+  const myMove = CAST_READY ? moveOf(me.id) : undefined;
   const [powerUsed, setPowerUsed] = useState(false);
+  const [foeUsedAt, setFoeUsedAt] = useState<number | null>(null);
+  // Moves still working on each side, and instant heals on the current question.
+  const [myAct, setMyAct] = useState<Active | null>(null);
+  const [foeAct, setFoeAct] = useState<Active | null>(null);
+  const [heal, setHeal] = useState({ me: 0, foe: 0 });
+  // The big "X used Y!" moment, the clue (Deep Dive) and the hidden wrong answer (Second Look).
+  const [show, setShow] = useState<{ who: "me" | "foe"; i: number; title: string; line: string; kind: MoveKind; n: number } | null>(null);
+  const [clue, setClue] = useState<{ i: number; text: string } | null>(null);
+  // The move plays on the stage for 2.2 s before any live card takes its place on a phone.
+  const [moveOver, setMoveOver] = useState(0);
+  useEffect(() => {
+    if (!show) return;
+    const id = setTimeout(() => setMoveOver(show.n), 2200);
+    return () => clearTimeout(id);
+  }, [show]);
+  const [gone, setGone] = useState<{ i: number; id: string } | null>(null);
   const [hint, setHint] = useState<{ i: number; card?: PowerCard; note?: string; loading?: boolean } | null>(null);
-  // The bot's power card: shown only if CoinGecko answers and the card is safe for this question.
+  // The bot's live CoinGecko card, shown next to its move when it loads and is safe for this question.
   const [botCard, setBotCard] = useState<{ i: number; card: PowerCard } | null>(null);
   const [i, setI] = useState(0);
   const [turns, setTurns] = useState<Turn[]>([]);
   const [picked, setPicked] = useState<{ choice: string | null; ms: number } | null>(null);
   const [now, setNow] = useState(0);
-  const [log, setLog] = useState<string[]>([`${foe} steps into the ring.`]);
+  // Story lines (content/story.ts, the lessons session's dialogue pass): the villain or mentor speaks in the log.
+  const vLines = vil ? VILLAIN_LINES[vil.id] : undefined;
+  const quote = (text: string) => `${foe}: “${text}”`;
+  const opening = vLines?.intro ?? (mentor ? MENTOR_STORY[mentor.world]?.fightIntro : undefined);
+  const [log, setLog] = useState<string[]>(() => [`${foe} steps into the ring.`, ...(opening ? [quote(opening)] : [])]);
   const startedAt = useRef(0);
   const done = useRef(onDone);
   useEffect(() => {
@@ -376,94 +435,175 @@ function Match({ mentor, islander, villain: vil, questions, seed, name, look, my
   }, [onDone]);
   const q = questions[i % questions.length];
   const reveal = picked !== null;
-  // On the power question the bot answers right only if its power actually fired (the card loaded and was safe).
-  const fired = botCard?.i === i;
+  // Clocks this question: moves add time to yours or take it off the other side's.
+  const myLimit = clockMs(myAct, foeAct);
+  const foeLimit = clockMs(foeAct, myAct);
+  // The bot's answer: Second Look or Deep Dive used this question means it gets it right; a shorter clock can run out.
   const b0 = bot[i];
-  const bi = b0.power && !fired ? { ...b0, correct: false } : b0;
+  const helped = foeUsedAt === i && !!(foeMove?.removeWrong || foeMove?.clue);
+  const bi = helped ? { ...b0, correct: true } : b0.ms >= foeLimit ? { ...b0, correct: false, ms: foeLimit } : b0;
+  // HP at the start of this question (after any heal used on it).
+  const myStart = hpLeft(lost(turns, "you") - heal.me, myMax);
+  const foeStart = hpLeft(lost(turns, "them") - heal.foe, foeMax);
 
-  // The islander fires its power when the power question opens. Fails quietly: no banner, no card.
-  useEffect(() => {
-    if (!foePower || !bot[i]?.power) return;
-    let live = true;
-    const qi = questions[i % questions.length];
-    fetchPower(foePower.kind, powerCoinFor(qi)).then((card) => {
-      const safe = card && hintCard(card, qi);
-      if (live && safe) setBotCard({ i, card: safe });
+  /** Uses a side's move: heals at once, starts what lasts, plays the move and adds the live card. */
+  function fire(who: "me" | "foe") {
+    const move = who === "me" ? myMove : foeMove;
+    const power = who === "me" ? myPower : foePower;
+    if (!move || !power) return;
+    const self = who === "me" ? { hp: myStart, max: myMax } : { hp: foeStart, max: foeMax };
+    const nm = who === "me" ? me.name : foe;
+    const h = instantHeal(move, self);
+    if (h) setHeal((x) => ({ ...x, [who]: x[who] + h }));
+    if (who === "me") {
+      setMyAct(activate(move));
+      setPowerUsed(true);
+      if (move.removeWrong) {
+        const id = wrongToRemove(q);
+        if (id) setGone({ i, id });
+      }
+      if (move.clue) {
+        const text = clueFor(q);
+        if (text) setClue({ i, text });
+      }
+    } else {
+      setFoeAct(activate(move));
+      setFoeUsedAt(i);
+    }
+    const line = h ? `${nm} healed ${Math.round((h / self.max) * 100)}%!` : `${move.short}!`;
+    setShow({ who, i, title: `${nm} used ${power.name}!`, line, kind: move.kind, n: Date.now() });
+    sfx(move.kind);
+    setLog((l) => [...l, `${nm} used ${power.name}!`, line].slice(-4));
+    // The live CoinGecko card rides along when it loads and can't give the answer away.
+    if (power.missionOnly) return;
+    if (who === "me") setHint({ i, loading: true });
+    fetchPower(power.kind, powerCoinFor(q)).then((card) => {
+      const safe = card && hintCard(card, q);
+      if (who === "me") setHint(safe ? { i, card: safe } : null);
+      else if (safe) setBotCard({ i, card: safe });
     });
-    return () => {
-      live = false;
-    };
-  }, [i, foePower, bot, questions]);
-
-  async function firePower() {
-    if (reveal || powerUsed) return;
-    if (!myPower) return setHint({ i, note: "Unlock a character to get a power." });
-    if (myPower.missionOnly) return setHint({ i, note: `${myPower.name} works inside missions only.` });
-    setHint({ i, loading: true });
-    const card = await fetchPower(myPower.kind, powerCoinFor(q));
-    if (!card) return setHint({ i, note: "No signal from CoinGecko right now. Your power is saved." });
-    const safe = hintCard(card, q);
-    if (!safe) return setHint({ i, note: "Your power has nothing fair to show on this question. It's saved for another one." });
-    setPowerUsed(true);
-    setHint({ i, card: safe });
   }
+
+  function firePower() {
+    if (reveal || powerUsed) return;
+    if (!myMove) return setHint({ i, note: "Unlock a character to get a power." });
+    if (blockedReason(myMove, { hp: myStart, max: myMax }, { hp: foeStart, max: foeMax }, q)) return;
+    fire("me");
+  }
+
+  // The islander uses its move from its power turn on, as soon as it can (a heal waits until it's under 60% HP).
+  useEffect(() => {
+    if (!foeMove || foeUsedAt !== null || botPowerAt < 0 || i < botPowerAt) return;
+    const self = { hp: foeStart, max: foeMax };
+    if (blockedReason(foeMove, self, { hp: myStart, max: myMax }, q)) return;
+    if (foeMove.needs === "hurt" && self.hp > self.max * 0.6) return;
+    fire("foe");
+    // Once per question, at its start.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [i]);
 
   // The clock: restarts on each question, stops once you've answered.
   useEffect(() => {
     startedAt.current = performance.now();
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setNow(0);
+    // Every third question the villain thinks out loud (content/story.ts).
+    if (vLines && i % 3 === 2) setLog((l) => [...l, quote(vLines.think)].slice(-4));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [i]);
   useEffect(() => {
     if (reveal) return;
     const id = setInterval(() => setNow(performance.now() - startedAt.current), 100);
     return () => clearInterval(id);
   }, [i, reveal]);
-  const elapsed = reveal ? picked.ms : Math.min(now, LIMIT);
+  const elapsed = reveal ? picked.ms : Math.min(now, myLimit);
   useEffect(() => {
-    if (!reveal && now >= LIMIT) setPicked({ choice: null, ms: LIMIT });
-  }, [now, reveal]);
+    if (!reveal && now >= myLimit) setPicked({ choice: null, ms: myLimit });
+  }, [now, reveal, myLimit]);
 
-  const fx: Fx = reveal ? exchange(picked.choice === q.answer, picked.ms, bi.correct, bi.ms) : null;
+  // Both answers in: damage each way, with coin strength and any move working (lib/battleMoves.ts resolve).
+  const res = reveal
+    ? resolve(
+        { answer: { right: picked.choice === q.answer, ms: picked.ms }, limitMs: myLimit, coin: st.me.mult, active: myAct, hp: myStart, max: myMax, chart: !!q.visual },
+        { answer: { right: bi.correct, ms: bi.ms }, limitMs: foeLimit, coin: st.foe.mult, active: foeAct, hp: foeStart, max: foeMax, chart: !!q.visual },
+      )
+    : null;
+  const fx: Fx = res ? { toThem: res.toThem, toYou: res.toYou } : null;
 
   // After the answer: the hits play out, the log updates, then the next question (or the knockout).
   useEffect(() => {
-    if (!picked || !fx) return;
+    if (!picked || !res) return;
     const b = bi;
     const right = picked.choice === q.answer;
-    const turn: Turn = { you: { choice: picked.choice, ms: picked.ms, pts: fx.toThem }, them: { correct: b.correct, ms: b.ms, pts: fx.toYou } };
+    const turn: Turn = {
+      you: { choice: picked.choice, ms: picked.ms, pts: res.toThem, heal: heal.me + res.healMe },
+      them: { correct: b.correct, ms: b.ms, pts: res.toYou, heal: heal.foe + res.healFoe },
+    };
+    const notes = (who: "me" | "foe") => res.notes.filter((n) => n.who === who).map((n) => n.text);
     const lines = [
       right ? `You answer in ${(picked.ms / 1000).toFixed(1)} s!` : picked.choice ? "You pick the wrong answer." : "Time's up!",
-      ...(fx.toThem ? [`${fx.toThem} damage to ${foe}.`] : []),
+      ...(res.toThem ? [`${res.toThem} damage to ${foe}.`] : []),
+      ...notes("foe"),
       b.correct ? `${foe} answers in ${(b.ms / 1000).toFixed(1)} s!` : `${foe} gets it wrong.`,
-      ...(fx.toYou ? [`${fx.toYou} damage to ${name}.`] : []),
+      ...(res.toYou ? [`${res.toYou} damage to ${name}.`] : []),
+      ...notes("me"),
+      // A villain stings when you're right and gloats when you're wrong; every third question they think out loud.
+      ...(vLines ? [quote(right ? vLines.hurt : vLines.gloat)] : []),
     ];
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    setLog((l) => [...l, ...lines].slice(-3));
+    setLog((l) => [...l, ...lines].slice(-4));
+    // Sounds in step with the animation: your hit lands first, theirs ~0.8 s later (kit.css is-hit-late).
+    const blockedOn = (who: "me" | "foe") => res.notes.some((n) => n.who === who && n.text === "Hit blocked!");
+    if (res.toThem) sfx(res.toThem >= BIG_HIT ? "bigHit" : "hit");
+    else if (blockedOn("foe")) sfx("blocked");
+    const late = setTimeout(() => (res.toYou ? sfx(res.toYou >= BIG_HIT ? "bigHit" : "hurt") : blockedOn("me") && sfx("blocked")), 800);
+    const endsHere = hpLeft(lost([...turns, turn], "them"), foeMax) === 0 || hpLeft(lost([...turns, turn], "you"), myMax) === 0;
+    const koAt = endsHere ? setTimeout(() => sfx("ko"), 1300) : undefined;
     const id = setTimeout(() => {
       const next = [...turns, turn];
-      const ko = hpLeft(total(next, "you"), foeMax) === 0 || hpLeft(total(next, "them"), myMax) === 0;
-      if (ko || i + 1 >= ARENA.maxTurns) done.current(next);
+      const ko = hpLeft(lost(next, "them"), foeMax) === 0 || hpLeft(lost(next, "you"), myMax) === 0;
+      if (ko || i + 1 >= ARENA.maxTurns) done.current(next, { myMax, foeMax });
       else {
         setTurns(next);
+        setMyAct(res.meAfter);
+        setFoeAct(res.foeAfter);
+        setHeal({ me: 0, foe: 0 });
         setPicked(null);
         setI(i + 1);
       }
-    }, 2400);
-    return () => clearTimeout(id);
-    // fx is derived from picked; listing it would restart the timer on every render.
+    }, endsHere ? 2900 : 2400);
+    return () => {
+      clearTimeout(id);
+      clearTimeout(late);
+      if (koAt) clearTimeout(koAt);
+    };
+    // res is derived from picked; listing it would restart the timer on every render.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [picked]);
 
-  const dealt = total(turns, "you") + (fx?.toThem ?? 0);
-  const taken = total(turns, "them") + (fx?.toYou ?? 0);
-  const myHp = hpLeft(taken, myMax);
-  const foeHp = hpLeft(dealt, foeMax);
-  const left = Math.max(0, (LIMIT - elapsed) / 1000);
+  const myHp = hpLeft(myMax - myStart + (fx?.toYou ?? 0) - (res?.healMe ?? 0), myMax);
+  const foeHp = hpLeft(foeMax - foeStart + (fx?.toThem ?? 0) - (res?.healFoe ?? 0), foeMax);
+  const left = Math.max(0, (myLimit - elapsed) / 1000);
+  const secs = Math.ceil(left);
+  // The clock ticks out loud in its last 3 seconds.
+  useEffect(() => {
+    if (!reveal && secs > 0 && secs <= 3) sfx("tick");
+  }, [secs, reveal]);
+  // Big hits shake the stage; a knockout flashes it.
+  const bigHit = !!fx && Math.max(fx.toThem, fx.toYou) >= BIG_HIT;
+  const koNow = !!res && (hpLeft(lost(turns, "them") + res.toThem - res.healFoe, foeMax) === 0 || hpLeft(lost(turns, "you") + res.toYou - res.healMe, myMax) === 0);
   const botDone = reveal || elapsed >= bi.ms;
   const pct = (hp: number, max: number = ARENA.hp) => `${(hp / max) * 100}%`;
-  // A power card is on screen (yours or the islander's). On short screens it takes the stage's place.
-  const powerOpen = (hint?.i === i && !!(hint.card || hint.loading)) || (fired && !!botCard && !reveal);
+  const moveNow = show?.i === i && !reveal && show.n !== moveOver ? show : null;
+  const fired = botCard?.i === i && !moveNow;
+  // A power card is on screen (yours or the islander's), once the move has played. On short screens it takes the stage's place.
+  const mineOpen = hint?.i === i && !!(hint.card || hint.loading) && !moveNow;
+  const powerOpen = mineOpen || (fired && !reveal);
+  // Long names ("The Exchange King") shrink before they get cut off.
+  const fitMe = useFitText(name);
+  const fitFoe = useFitText(foe);
+  const reason = myMove && !powerUsed && !reveal ? blockedReason(myMove, { hp: myStart, max: myMax }, { hp: foeStart, max: foeMax }, q) : "";
+  const choices = q.choices.filter((c) => !(gone?.i === i && c.id === gone.id));
   const pose = battlePose({ reveal, botDone, toThem: fx?.toThem ?? 0, toYou: fx?.toYou ?? 0, foeHp, myHp });
 
   return (
@@ -472,15 +612,16 @@ function Match({ mentor, islander, villain: vil, questions, seed, name, look, my
         <div className="battle__fighter">
           <MyAvatar size={56} className="battle__face" />
           <div className="battle__meta">
-            <p className="battle__name">
+            <p className="battle__name" ref={fitMe}>
               {name} <span className="battle__tag battle__tag--you">Player</span>
             </p>
-            <div className="battle__hp" aria-label={`Your HP ${myHp} of ${myMax}`}>
+            <div className={`battle__hp${moveNow?.who === "me" && moveNow.kind === "heal" ? " is-heal" : ""}`} aria-label={`Your HP ${myHp} of ${myMax}`}>
               <span style={{ width: pct(myHp, myMax) }} />
             </div>
             <small>
-              {myHp}<span className="battle__hpnum-max"> / {myMax}</span> HP
+              <span className="battle__hpnum">{myHp}<span className="battle__hpnum-max"> / {myMax}</span> HP</span> <CoinBadge s={st.me} className="battle__coin" />
             </small>
+            {myAct && <span className={`battle__fxbadge battle__fxbadge--${myAct.move.kind}`}>{myAct.move.short}</span>}
           </div>
         </div>
         <div className="battle__vs">
@@ -489,35 +630,43 @@ function Match({ mentor, islander, villain: vil, questions, seed, name, look, my
         </div>
         <div className="battle__fighter battle__fighter--foe">
           <div className="battle__meta">
-            <p className="battle__name">
+            <p className="battle__name" ref={fitFoe}>
               <span className={`battle__tag${vil ? " battle__tag--villain" : ""}`}>{vil ? (vil.kind === "boss" ? "Big boss" : "Villain") : islander ? "Islander" : "Mentor"}</span>
               <span className="battle__tag">Bot</span> {foe}
             </p>
-            <div className="battle__hp battle__hp--foe" aria-label={`${foe}'s HP ${foeHp} of ${foeMax}`}>
+            <div className={`battle__hp battle__hp--foe${moveNow?.who === "foe" && moveNow.kind === "heal" ? " is-heal" : ""}`} aria-label={`${foe}'s HP ${foeHp} of ${foeMax}`}>
               <span style={{ width: pct(foeHp, foeMax) }} />
             </div>
             <small>
-              {foeHp}<span className="battle__hpnum-max"> / {foeMax}</span> HP
+              <span className="battle__hpnum">{foeHp}<span className="battle__hpnum-max"> / {foeMax}</span> HP</span> {islander && <CoinBadge s={st.foe} className="battle__coin" />}
             </small>
+            {foeAct && <span className={`battle__fxbadge battle__fxbadge--${foeAct.move.kind}`}>{foeAct.move.short}</span>}
           </div>
           {who && <ArtSlot id={who.face} className="battle__face" alt={foe} />}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           {islander && <img src={charArt(islander)} className="battle__face battle__face--islander" alt={foe} />}
           {vil && (
-            <span className="battle__face battle__face--villain" aria-hidden>
+            <span
+              className="battle__face battle__face--villain"
+              aria-hidden
+              style={{ ["--hx" as string]: HEAD_CROP[vil.id][0], ["--hy" as string]: HEAD_CROP[vil.id][1], ["--hs" as string]: HEAD_CROP[vil.id][2] }}
+            >
               <VillainFigure v={vil} />
             </span>
           )}
         </div>
       </header>
 
-      <div className="battle__stage">
+      <div className={`battle__stage${bigHit ? " is-shake" : ""}${koNow ? " is-ko" : ""}`}>
         {/* The arena (owner 2026-12-13: battles happen in the arena, not in the worlds). Its 3:2 box covers the stage
             like the image does, so the fighters stand on the rings painted in the floor at any screen size. */}
-        <div className={`battle__arena${vil ? ` battle__arena--villain battle__arena--${vil.kind}` : ""}`}>
+        <div className={`battle__arena${vil ? ` battle__arena--villain battle__arena--${vil.kind} battle__arena--${vil.id}` : ""}`}>
           {/* A villain fights in their own lair (art slot, docs/STORY.md). Until it passes QC: the Arena, in shadow. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img className="battle__arena-bg" src={vil && LAIRS_READY.includes(vil.id) ? lairArt(vil.id) : ARENA_SCENE} alt="" aria-hidden draggable={false} />
+          {/* Lair mood (owner 2026-12-13: lair art after the hackathon): a colour tint over the colosseum, under the
+              fighters, so they stay readable. Light dim only, no blur. Colours per villain in kit.css. */}
+          {vil && !LAIRS_READY.includes(vil.id) && <span className="battle__tint" aria-hidden />}
           {/* The rings are drawn in code on the ring-free floor, where the painted ones were (QC 2026-12-13). */}
           <span className="battle__floor-ring battle__floor-ring--blue" aria-hidden />
           <span className="battle__floor-ring battle__floor-ring--red" aria-hidden />
@@ -533,38 +682,46 @@ function Match({ mentor, islander, villain: vil, questions, seed, name, look, my
               {islander && <IslanderSprite c={islander} pose={pose} />}
               {vil && <VillainFigure v={vil} pose={pose} className="ui-art battle__mentor battle__islander battle__villain" />}
               {fx?.toThem ? <span className="battle__dmg">-{fx.toThem}</span> : null}
+              {moveNow?.who === "foe" && <MoveFx key={moveNow.n} kind={moveNow.kind} />}
             </div>
           </div>
           <div className="battle__anchor battle__anchor--me">
             <div className={`battle__spot battle__spot--me ${fx?.toYou ? "is-hit-late" : ""} ${fx?.toThem ? "is-lunge" : ""}`} key={`me-${i}-${reveal}`}>
               <PlayerBack look={look} />
+              {moveNow?.who === "me" && <MoveFx key={moveNow.n} kind={moveNow.kind} />}
               {fx?.toYou ? <span className="battle__dmg battle__dmg--late">-{fx.toYou}</span> : null}
             </div>
           </div>
         </div>
-        {fired && foePower && !reveal && <p className="battle__banner">{foePower.name}!</p>}
+        {/* The special move, Pokémon-style: the move name big, then its plain effect. */}
+        {moveNow && (
+          <p key={moveNow.n} className={`battle__moveban battle__moveban--${moveNow.kind}${moveNow.who === "foe" ? " is-foe" : ""}`} role="status">
+            <b>{moveNow.title}</b>
+            <span>{moveNow.line}</span>
+          </p>
+        )}
         {hint?.i === i && hint.note && <p className="battle__powernote" role="status">{hint.note}</p>}
-        <p className="battle__status" hidden={fired && !reveal}>{reveal ? "" : botDone ? `${foe} has answered…` : `${foe} is thinking…`}</p>
+        <p className="battle__status" hidden={!!moveNow}>{reveal ? "" : botDone ? `${foe} has answered…` : `${foe} is thinking…`}</p>
         <ol className="battle__log" aria-live="polite">
           {log.map((l, k) => (
-            <li key={`${i}-${k}-${l}`}>{l}</li>
+            <li key={`${i}-${k}-${l}`} className={l.startsWith(`${foe}: “`) ? "is-say" : undefined}>{l}</li>
           ))}
         </ol>
       </div>
 
       {/* A power's live card sits under the stage as one tidy strip, so it never covers the fighters (owner 2026-12-13: "think like a designer"). */}
-      {hint?.i === i && (hint.card || hint.loading) ? (
+      {mineOpen && hint ? (
         <div className="battle__power battle__power--mine" role="region" aria-label={`Your power: ${myPower?.name}`}>
           <p className="battle__power-who">
-            <b>You used {myPower?.name}</b>
+            <b>{myMove?.card ?? myPower?.name} · live</b>
             <button type="button" className="battle__power-close" onClick={() => setHint(null)} aria-label="Hide the power card">×</button>
           </p>
           {hint.card ? <PowerCardView card={hint.card} power={myPower} strip /> : <p className="battle__power-wait">Reading CoinGecko…</p>}
         </div>
-      ) : fired && botCard && !reveal ? (
+      ) : fired && botCard && foeUsedAt === i && !reveal ? (
         <div className="battle__power battle__power--foe" role="region" aria-label={`${foe}'s power: ${foePower?.name}`}>
           <p className="battle__power-who">
-            <b>{foe} used {foePower?.name}</b>
+            <b>{foeMove?.card ?? foePower?.name} · live</b>
             <button type="button" className="battle__power-close" onClick={() => setBotCard(null)} aria-label="Hide the power card">×</button>
           </p>
           <PowerCardView card={botCard.card} power={foePower} strip />
@@ -574,8 +731,21 @@ function Match({ mentor, islander, villain: vil, questions, seed, name, look, my
       <div className="battle__panel">
         <div className="battle__side">
           <span className="battle__btn is-on">Moves</span>
-          <button type="button" className={`battle__btn battle__btn--power${powerUsed ? " is-used" : ""}${!myPower ? " is-none" : ""}`} onClick={firePower} disabled={reveal || powerUsed} title={myPower ? `${myPower.name}: ${myPower.what}` : "Unlock a character to get a power"}>
-            {powerUsed ? "Used" : "Power"}
+          <button
+            type="button"
+            className={`battle__btn battle__btn--power${powerUsed ? " is-used" : ""}${!myMove ? " is-none" : ""}${reason ? " is-wait" : ""}`}
+            onClick={firePower}
+            disabled={reveal || powerUsed || !!reason}
+            title={myMove && myPower ? `${myPower.name}: ${myMove.short}` : "Unlock a character to get a power"}
+          >
+            {powerUsed ? "Used" : myMove && myPower ? (
+              <>
+                <b>{myPower.name}</b>
+                <small>{reason || myMove.short}</small>
+              </>
+            ) : (
+              "Power"
+            )}
           </button>
           <button type="button" className="battle__btn" onClick={onQuit}>
             Forfeit
@@ -583,7 +753,7 @@ function Match({ mentor, islander, villain: vil, questions, seed, name, look, my
         </div>
         <div className="battle__main">
           <div className="battle__q">
-            <div className="battle__timer" role="timer" aria-label={`${Math.ceil(left)} seconds left`} style={{ ["--left" as string]: String(left / ARENA.secondsPerQuestion) }}>
+            <div className={`battle__timer${!reveal && secs <= 3 ? " is-low" : ""}`} role="timer" aria-label={`${Math.ceil(left)} seconds left`} style={{ ["--left" as string]: String(left / ARENA.secondsPerQuestion) }}>
               <span>{Math.ceil(left)}</span>
             </div>
             <div className="battle__qtext">
@@ -593,12 +763,13 @@ function Match({ mentor, islander, villain: vil, questions, seed, name, look, my
                 </p>
               )}
               <h2>{q.prompt}</h2>
+              {clue?.i === i && <p className="battle__clue">Clue: {clue.text}</p>}
             </div>
           </div>
           {/* Owner rule: every live question shows its data (a chart, a dial or a list) above the answers. */}
           {q.visual && <VisualView visual={q.visual} className="battle__data" tag={`Live · CoinGecko · ${q.data ? new Date(q.data.fetchedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : ""}`} />}
-          <div className={`battle__moves battle__moves--${q.choices.length}`}>
-            {q.choices.map((c, k) => {
+          <div className={`battle__moves battle__moves--${choices.length}`}>
+            {choices.map((c, k) => {
               const state = !reveal ? "" : c.id === q.answer ? "is-right" : c.id === picked.choice ? "is-wrong" : "is-dim";
               return (
                 <button key={c.id} type="button" className={`battle__move ${state} ${reveal && c.id === picked.choice ? "is-picked" : ""}`} disabled={reveal} onClick={() => setPicked({ choice: c.id, ms: Math.round(performance.now() - startedAt.current) })}>
@@ -615,13 +786,95 @@ function Match({ mentor, islander, villain: vil, questions, seed, name, look, my
   );
 }
 
+/** Shrinks a one-line label's font (down to 75%) until it fits, then lets it take two lines; never cuts it off. */
+function useFitText(text: string) {
+  const ref = useRef<HTMLParagraphElement>(null);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const fit = () => {
+      el.style.fontSize = "";
+      el.classList.remove("is-two-lines");
+      const base = parseFloat(getComputedStyle(el).fontSize);
+      let size = base;
+      while (el.scrollWidth > el.clientWidth && size > base * 0.75) {
+        size -= 0.5;
+        el.style.fontSize = `${size}px`;
+      }
+      // Still too long at 75%: two lines at that size rather than tiny text or "…".
+      if (el.scrollWidth > el.clientWidth) el.classList.add("is-two-lines");
+    };
+    fit();
+    // The display font may arrive after the first measure.
+    void document.fonts?.ready.then(fit);
+    // Refit only when the width changes (the font change itself alters the height).
+    let w = el.clientWidth;
+    const ro = new ResizeObserver(() => {
+      if (el.clientWidth !== w) {
+        w = el.clientWidth;
+        fit();
+      }
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [text]);
+  return ref;
+}
+
+/** Damage at or above this shakes the stage and plays the heavy hit. */
+const BIG_HIT = 450;
+
+/** Confetti for a win, drawn in CSS: 28 pieces in the game's colours, falling once. */
+function Confetti() {
+  return (
+    <div className="confetti" aria-hidden>
+      {Array.from({ length: 28 }, (_, k) => (
+        <i key={k} style={{ ["--x" as string]: `${(k * 37) % 100}%`, ["--d" as string]: `${(k % 7) * 0.12}s`, ["--r" as string]: `${(k * 53) % 360}deg`, ["--c" as string]: ["#ffd23f", "#9945ff", "#14f195", "#ff6b8b", "#5ab8ff"][k % 5] }} />
+      ))}
+    </div>
+  );
+}
+
+/** A move's effect on the fighter (CSS only, crisp): a glow on the floor ring, sparkles rising up the sides from the
+ *  feet, never over the face. The fighter's own outline glows in the move's colour (kit.css). */
+function MoveFx({ kind }: { kind: MoveKind }) {
+  return (
+    <span className={`battle__movefx battle__movefx--${kind}`} aria-hidden>
+      {Array.from({ length: 8 }, (_, k) => (
+        <i key={k} />
+      ))}
+    </span>
+  );
+}
+
+/** Your rival joins your crew (once, after the first Masked Council win). Short, plain lines (owner rule). */
+function CrewScene() {
+  const p = useProgression();
+  const id = rivalFor(p.profile.gender, p.profile.rival);
+  const name = RIVALS[id].name;
+  return (
+    <div className="arena-result__crew">
+      <ArtSlot id={`flat.${id}.cheer`} className="arena-result__crew-art" alt={name} />
+      <div>
+        <p>
+          <b>{name}:</b> “Okay, okay. You’re the real raider-hunter, not me. Can I join your crew?”
+        </p>
+        <p className="arena-result__home">Dario and Nathalie join your crew. Play as either one, free.</p>
+        <Link className="ui-btn ui-btn--ghost" href="/play/me">
+          See your crew
+        </Link>
+      </div>
+    </div>
+  );
+}
+
 function Result({ view, onAgain, onBack, onVillain }: { view: Extract<View, { kind: "result" }>; onAgain: () => void; onBack: () => void; onVillain: (id: VillainId) => void }) {
   const islander = playerChar(view.foe);
   const vil = villain(view.villain);
   const who = islander || vil ? undefined : MENTORS[view.world];
   // HP left on each side at the end.
-  const you = hpLeft(total(view.turns, "them"), view.myMax);
-  const them = hpLeft(total(view.turns, "you"), view.foeMax);
+  const you = hpLeft(lost(view.turns, "you"), view.myMax);
+  const them = hpLeft(lost(view.turns, "them"), view.foeMax);
   const qAt = (k: number) => view.questions[k % view.questions.length];
   const right = view.turns.filter((t, k) => t.you.choice === qAt(k).answer).length;
   const p = useProgression();
@@ -630,8 +883,13 @@ function Result({ view, onAgain, onBack, onVillain }: { view: Extract<View, { ki
   // First win over a mentor: they send you up the mountain, to their world's villain (docs/STORY.md).
   const next = who && won && view.award.firstWin ? villainOfWorld(view.world) : undefined;
   const home = vil?.world ? MENTORS[vil.world] : undefined;
+  // A fanfare for a win, a short sad sting for a loss.
+  useEffect(() => {
+    if (view.outcome !== "draw") sfx(view.outcome === "win" ? "win" : "lose");
+  }, [view.outcome]);
   return (
     <div className="arena-result">
+      {won && <Confetti />}
       <Tape as="h2" tone={won ? "gold" : view.outcome === "draw" ? "mint" : "pink"}>
         {won ? (vil ? `${vil.name}: caught!` : "You win!") : view.outcome === "draw" ? "Draw!" : `${vil?.name ?? islander?.name ?? who?.name ?? "Your mentor"} wins!`}
       </Tape>
@@ -651,10 +909,22 @@ function Result({ view, onAgain, onBack, onVillain }: { view: Extract<View, { ki
           {vil && view.award.firstWin && <small>Stolen $TOPIA returned to the islanders</small>}
         </p>
       )}
+      {/* Story lines (content/story.ts): the villain's last word, or the mentor's after a loss. */}
+      {vil && (
+        <p className="arena-result__say">
+          <b>{vil.name}:</b> “{won ? VILLAIN_LINES[vil.id].ko : VILLAIN_LINES[vil.id].win}”
+        </p>
+      )}
+      {who && !won && view.outcome === "loss" && MENTOR_STORY[view.world] && (
+        <p className="arena-result__say">
+          <b>{who.name}:</b> “{MENTOR_STORY[view.world].fightLose}”
+        </p>
+      )}
       {next && (
         <div className="arena-result__sendoff">
           <p>
-            <b>{who?.name}:</b> “{MENTOR_SENDOFF}”
+            {/* fightWin already ends with MENTOR_SENDOFF. */}
+            <b>{who?.name}:</b> “{MENTOR_STORY[view.world]?.fightWin ?? MENTOR_SENDOFF}”
           </p>
           <TactileButton tone="mint" onClick={() => onVillain(next.id)}>
             Fight {next.name}
@@ -670,6 +940,9 @@ function Result({ view, onAgain, onBack, onVillain }: { view: Extract<View, { ki
           </TactileButton>
         </div>
       )}
+      {/* docs/STORY.md: after the first Masked Council win, your rival admits you're the hero and joins your crew;
+          Dario and Nathalie both become playable, free (content/players.ts, milestone "council"). */}
+      {vil?.kind === "boss" && won && view.award.firstWin && <CrewScene />}
       {/* The ending (docs/STORY.md): after the big boss. */}
       {vil?.kind === "boss" && won && (
         <div className="arena-result__credits">

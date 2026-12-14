@@ -16,7 +16,7 @@ import { PlayShell } from "./PlayShell";
 import { ArnoldBillboard } from "./ArnoldScreens";
 import { MarketStrip } from "./MarketStrip";
 import { ArenaCard } from "./ArenaCard";
-import { ARENA_READY } from "@/lib/arena";
+import { ARENA_MENTORS, ARENA_READY } from "@/lib/arena";
 import { rivalFor, RIVALS } from "@/content/rivalFlirt";
 import { demoOn } from "@/lib/campaign/unlocks";
 
@@ -42,27 +42,58 @@ function Home({ p, campaign }: { p: ProgressionState; campaign: CampaignIndex })
   const weekTotal = week.reduce((n, d) => n + d.count, 0);
   const met = h.worlds.filter((w) => w.state === "open" || w.state === "complete");
 
-  return (
-    <div className="home">
-      {/* Live CoinGecko market first, above everything (owner 2026-12-12). A data credit, not a sponsorship. */}
-      <MarketStrip />
+  // Two Homes (owner 2026-12-13: "encourage newcomers to start well and not feel overwhelmed, and those who
+  // come back to pick up where they left"). Newcomers (under 3 missions): one big Start, three first steps,
+  // a one-line market peek. Returning players: Continue first, then today's Rival and Quest, then the rest.
+  const newbie = h.cleared < NEWCOMER_MISSIONS;
+  const name = p.profile.name;
+  const where = h.next ? `Mission ${missionCode(h.next.world.num, h.next.mission)}, World ${h.next.world.num}` : "Every open world cleared";
 
-      {/* The Arena right under the market, above everything else (owner 2026-12-13: it was hard to reach). */}
-      {ARENA_READY && <ArenaCard campaign={campaign} p={p} where="home" />}
-
-      <header className="home__hello">
-        <span className="home__sollie">
-          <img src={asset("sollie.face").file} alt="Sollie" />
-        </span>
-        <div className="home__hi">
-          <h1>{p.profile.name ? `Hey, ${p.profile.name}!` : "Hey, you!"}</h1>
-          <p className="home__sub">{h.next ? `World ${h.next.world.num} · ${h.next.world.title}` : "Every open world cleared"}</p>
-        </div>
+  const hello = (
+    <header className="home__hello">
+      <span className="home__sollie">
+        <img src={asset("sollie.face").file} alt="Sollie" />
+      </span>
+      <div className="home__hi">
+        <h1>{h.fresh ? (name ? `Welcome, ${name}!` : "Welcome, partner!") : newbie ? (name ? `Nice start, ${name}!` : "Nice start!") : name ? `Welcome back, ${name}!` : "Welcome back!"}</h1>
+        <p className="home__sub">
+          {h.fresh ? "Start here: one short mission with Sollie." : newbie ? `Keep going: ${where}` : h.next ? `Pick up where you left off: ${where}` : where}
+        </p>
+      </div>
+      {!h.fresh && (
         <Chip icon={Icon.flame}>
           <span aria-label={`${streak} day streak`}>{streak}</span>
         </Chip>
-      </header>
+      )}
+    </header>
+  );
 
+  if (newbie)
+    return (
+      <div className="home home--new">
+        {/* CoinGecko stays at the top (owner 2026-12-12), as one line until tapped. */}
+        <MarketStrip compact />
+        {hello}
+        {demoOn() && <JudgeTour />}
+        <div className="home__hero">
+          <Continue h={h} />
+        </div>
+        <FirstSteps p={p} campaign={campaign} />
+        <WorldsSection h={h} met={met} />
+        {ARENA_READY && <ArenaCard campaign={campaign} p={p} where="home" />}
+        {h.cleared > 0 && <RivalCard p={p} />}
+        {h.cleared > 0 && <QuestCard p={p} day={day} />}
+        <TopiaCard p={p} />
+        <LearnCard campaign={campaign} />
+      </div>
+    );
+
+  return (
+    <div className="home home--back">
+      {/* Live CoinGecko market first, above everything (owner 2026-12-12). A data credit, not a sponsorship.
+          One line on phones so Continue stays on the first screen; Arnold's full board is further down. */}
+      <MarketStrip compact="phone" />
+      {hello}
       {demoOn() && <JudgeTour />}
 
       <div className="home__hero">
@@ -73,38 +104,13 @@ function Home({ p, campaign }: { p: ProgressionState; campaign: CampaignIndex })
       <RivalCard p={p} />
       <QuestCard p={p} day={day} />
 
+      {ARENA_READY && <ArenaCard campaign={campaign} p={p} where="home" />}
+
       <div className="home__stats">
         <StatTile href="/play/map" icon={Icon.target} tone="mint" label="Missions" value={h.cleared} unit="Total" sub={`of ${h.playable}`} />
         <StatTile href="/play/sollie" icon={Icon.bolt} label="XP" value={p.xp} unit="Total" sub={xpToday(p, day) >= goal ? "Daily goal ✓" : `${xpToday(p, day)}/${goal} today`} />
         <StatTile href="/play/sollie" icon={Icon.flame} tone="sun" label="Streak" value={streak} unit={streak === 1 ? "day" : "days"} sub={streak ? "in a row" : "Play today"} />
       </div>
-
-      <section className="sx-section home__worlds" aria-label="My worlds">
-        <div className="sx-section__head">
-          <span className="home__worlds-title">
-          <h2>My worlds</h2>
-          {met.length > 0 && (
-            <FaceStack
-              label={`Mentors you've met: ${met.map((w) => mentorFor(w.world.id)?.name).filter(Boolean).join(", ")}`}
-              faces={met.flatMap((w) => {
-                const m = mentorFor(w.world.id);
-                const src = m && asset(m.face).file;
-                return src ? [{ src, alt: m.name, world: w.world.id }] : [];
-              })}
-            />
-          )}
-          </span>
-          <span className="home__links">
-            <Link className="cast-link" href="/play/learn">What you&apos;ll learn →</Link>
-            <Link className="cast-link" href="/play/cast">Meet the cast →</Link>
-          </span>
-        </div>
-        <div className="home__acts">
-          {h.worlds.map((w) => (
-            <WorldTile key={w.world.id} w={w} />
-          ))}
-        </div>
-      </section>
 
       <Card className="home__island" label="Island progress">
         <div className="sx-card__head">
@@ -116,6 +122,8 @@ function Home({ p, campaign }: { p: ProgressionState; campaign: CampaignIndex })
         </div>
         <Slider value={pct / 100} label={`Island progress: ${h.cleared} of ${h.playable} missions cleared`} />
       </Card>
+
+      <WorldsSection h={h} met={met} />
 
       <Card className="home__week" label="Your week">
         <div className="sx-card__head">
@@ -139,10 +147,82 @@ function Home({ p, campaign }: { p: ProgressionState; campaign: CampaignIndex })
   );
 }
 
+/** Under this many cleared missions, Home is the calm newcomer version. */
+const NEWCOMER_MISSIONS = 3;
+
+function WorldsSection({ h, met }: { h: ReturnType<typeof homeData>; met: WorldCard[] }) {
+  return (
+    <section className="sx-section home__worlds" aria-label="My worlds">
+      <div className="sx-section__head">
+        <span className="home__worlds-title">
+          <h2>My worlds</h2>
+          {met.length > 0 && (
+            <FaceStack
+              label={`Mentors you've met: ${met.map((w) => mentorFor(w.world.id)?.name).filter(Boolean).join(", ")}`}
+              faces={met.flatMap((w) => {
+                const m = mentorFor(w.world.id);
+                const src = m && asset(m.face).file;
+                return src ? [{ src, alt: m.name, world: w.world.id }] : [];
+              })}
+            />
+          )}
+        </span>
+        <span className="home__links">
+          <Link className="cast-link" href="/play/learn">What you&apos;ll learn →</Link>
+          <Link className="cast-link" href="/play/cast">Meet the cast →</Link>
+        </span>
+      </div>
+      <div className="home__acts">
+        {h.worlds.map((w) => (
+          <WorldTile key={w.world.id} w={w} />
+        ))}
+      </div>
+    </section>
+  );
+}
+
+/** A newcomer's three first steps, ticked from the real save. */
+function FirstSteps({ p, campaign }: { p: ProgressionState; campaign: CampaignIndex }) {
+  const cleared = Object.keys(p.missions).length;
+  const first = campaign.worlds[0];
+  const mentor = first && mentorFor(first.id);
+  const gear = ARENA_MENTORS.find((m) => m.world === first?.id)?.gear.id;
+  const steps = [
+    { done: cleared >= 1, title: "Finish your first mission", sub: "Sollie shows you what money is. It opens the Daily Quest too.", href: null },
+    { done: rivalTally(p).played > 0, title: "Try the Daily Rival", sub: "Quick questions on real CoinGecko numbers. Everyone gets the same ones today.", href: "/play/rival" },
+    { done: !!gear && readTopia(p.topia).owned.includes(gear), title: `Train in World 1, then face ${mentor?.name ?? "your mentor"} in the Arena`, sub: `A few more missions in World 1 first. Win to earn ${mentor?.name ?? "their"}'s gear.`, href: cleared >= NEWCOMER_MISSIONS && ARENA_READY ? "/play/arena" : null },
+  ];
+  const now = steps.findIndex((s) => !s.done);
+  return (
+    <Card className="home__steps" label="Your first steps">
+      <p className="sx-eyebrow">Your first steps</p>
+      <ol className="home__steps-list">
+        {steps.map((s, i) => {
+          const body = (
+            <>
+              <span className="home__step-mark" aria-hidden>{s.done ? "✓" : i + 1}</span>
+              <span className="home__step-text">
+                <b>{s.title}</b>
+                <span>{s.sub}</span>
+              </span>
+            </>
+          );
+          const state = s.done ? "is-done" : i === now ? "is-now" : "is-later";
+          return (
+            <li key={s.title} className={`home__step ${state}`} aria-current={i === now ? "step" : undefined}>
+              {s.href && !s.done ? <Link href={s.href}>{body}</Link> : <div>{body}</div>}
+            </li>
+          );
+        })}
+      </ol>
+    </Card>
+  );
+}
+
 /** Judge tour (/play?demo=1): the four things worth seeing in three minutes. */
 const TOUR = [
   { href: "/play/desk", title: "Arnold's Desk", sub: "One real coin from CoinGecko, its chart and a question built from today's numbers." },
-  { href: "/play/rival", title: "Daily Rival", sub: "Same live-data questions for everyone. Beat your rival's score." },
+  { href: "/play/rival", title: "Daily Rival", sub: "Who's the better raider-hunter today? Same live-data questions, beat your rival's score." },
   { href: "/play/reading-charts/rc-04-moving-averages", title: "World 4: moving averages", sub: "Read a real chart and the averages on it." },
   { href: "/play/sollie#devnet", title: "Solana devnet achievement", sub: "Finish any mission, then record \"First steps\" on Solana devnet with your wallet. Test network, no real money." },
 ];
@@ -303,7 +383,7 @@ function RivalCard({ p }: { p: ProgressionState }) {
         <div className="home__rival-text">
           <p className="sx-eyebrow home__rival-eyebrow">Daily Rival</p>
           <h2 className="sx-title">{head}</h2>
-          <p className="sx-sub">{!r ? "A new challenge every day, on real market data." : "Come back tomorrow for a new one."}</p>
+          <p className="sx-sub">{!r ? "Who's the better raider-hunter today? Same questions, real market data." : "Come back tomorrow for a new one."}</p>
         </div>
         <GoButton size="sm" tone="mint" />
       </div>

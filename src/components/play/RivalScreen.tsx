@@ -5,6 +5,7 @@ import { ShareOnX } from "./ShareOnX";
 import { TopiaLine } from "./TopiaLine";
 import { CoinGeckoSponsor } from "./CoinGecko";
 import { useCallback, useEffect, useState } from "react";
+import { FIGHT_TRACKS, setTrack } from "@/lib/music";
 import type { QuestionStep } from "@/lib/lesson/types";
 import type { Score } from "@/lib/lesson/engine";
 import type { CampaignIndex } from "@/lib/campaign/types";
@@ -56,6 +57,10 @@ export function RivalScreen({ campaign }: { campaign: CampaignIndex }) {
   }, [fetchRival]);
 
   const playing = view.kind === "playing";
+  // Fight music while the Daily Rival runs; the calm island loop in the lobby and results.
+  useEffect(() => {
+    setTrack(playing ? FIGHT_TRACKS.rival : "island");
+  }, [playing]);
   return (
     <PlayShell tone="twilight" tab={playing ? undefined : ARENA_READY ? "arena" : "rival"}>
       {(p) => {
@@ -246,6 +251,8 @@ export function RivalScreen({ campaign }: { campaign: CampaignIndex }) {
                     </>
                   )}
                 </h1>
+                {/* docs/STORY.md: your rival washed ashore too and wants the credit for catching the raiders. */}
+                <p className="rival__ask">Who&apos;s the better raider-hunter today?</p>
                 <div className="rival__duel">
                   <figure className="rival__side">
                     <MyAvatar size={72} className="rival__me" />

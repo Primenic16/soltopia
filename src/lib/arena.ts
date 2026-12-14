@@ -60,8 +60,7 @@ export function exchange(youRight: boolean, youMs: number, themRight: boolean, t
 export const hpLeft = (damageTaken: number, max: number = ARENA.hp) => Math.max(0, max - damageTaken);
 
 /** Points for one answer: 0 if wrong or out of time; otherwise more the faster it came. */
-export function points(correct: boolean, msUsed: number): number {
-  const limit = ARENA.secondsPerQuestion * 1000;
+export function points(correct: boolean, msUsed: number, limit: number = ARENA.secondsPerQuestion * 1000): number {
   if (!correct || msUsed >= limit) return 0;
   const left = (limit - Math.max(0, msUsed)) / limit;
   return Math.max(ARENA.minPoints, Math.round(ARENA.maxPoints * left));
@@ -239,7 +238,9 @@ export function islanderAnswers(bot: BotProfile, seed: string, n: number, hasPow
   const turn = hasPower ? botPowerTurn(seed, Math.min(n, ARENA.powerWindow)) : -1;
   return Array.from({ length: n }, (_, k) => {
     const a = botAnswer(bot, rand);
-    return k === turn ? { ...a, correct: true, power: true } : { ...a, power: false };
+    // The power turn is when the bot may fire its battle move (lib/battleMoves.ts); the move itself decides
+    // whether it helps the answer (Second Look and Deep Dive do).
+    return k === turn ? { ...a, power: true } : { ...a, power: false };
   });
 }
 

@@ -2,17 +2,17 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { PLAYERS, STARTERS, TIER_PRICE, charKey, charOf, charPrice, milestoneMet, ownsChar, playerChar } from "../src/content/players.ts";
 
-test("roster: 19 characters, unique ids, two free starters (Sam female, Alex male)", () => {
-  assert.equal(PLAYERS.length, 19);
-  assert.equal(new Set(PLAYERS.map((c) => c.id)).size, 19);
+test("roster: 21 characters (19 + the two earned rivals), unique ids, two free starters (Sam female, Alex male)", () => {
+  assert.equal(PLAYERS.length, 21);
+  assert.equal(new Set(PLAYERS.map((c) => c.id)).size, 21);
   assert.deepEqual(STARTERS.map((c) => [c.id, c.base]).sort(), [["alex", "male"], ["sam", "female"]]);
 });
 
-test("prices follow PLAYER_PERKS tiers: 5 at 500, 5 at 1200, 7 at 2500 (Sofia moved to tier 3)", () => {
-  assert.deepEqual(TIER_PRICE, { 0: 0, 1: 500, 2: 1200, 3: 2500 });
+test("prices: 5 at 500, 5 at 1,000, 7 at 2,500 (owner 2026-12-13, with coin-linked stats)", () => {
+  assert.deepEqual(TIER_PRICE, { 0: 0, 1: 500, 2: 1000, 3: 2500 });
   const by = (n: number) => PLAYERS.filter((c) => charPrice(c) === n).map((c) => c.id).sort();
   assert.deepEqual(by(500), ["diego", "finn", "hana", "leila", "mateo"]);
-  assert.deepEqual(by(1200), ["aiko", "kofi", "mei", "noah", "priya"]);
+  assert.deepEqual(by(1000), ["aiko", "kofi", "mei", "noah", "priya"]);
   assert.deepEqual(by(2500), ["amara", "jaylen", "jun", "rico", "sofia", "tane", "valentina"]);
 });
 
@@ -26,6 +26,28 @@ test("ownership: starters free, bought ones by ledger key, milestones unlock Fin
   assert.equal(ownsChar([], kofi, { worldsDone: [4], rivalWins: 0 }), true);
   assert.equal(milestoneMet(rico.milestone, { worldsDone: [], rivalWins: 9 }), false);
   assert.equal(ownsChar([], rico, { worldsDone: [], rivalWins: 10 }), true);
+});
+
+test("Dario and Nathalie: locked until the Masked Council falls, then both free; never sold", async () => {
+  const { SOLD } = await import("../src/content/players.ts");
+  const { CHAR_COINS, STAT_COIN_IDS } = await import("../src/content/charCoins.ts");
+  const { POWERS } = await import("../src/content/powers.ts");
+  const { MOVES } = await import("../src/lib/battleMoves.ts");
+  const before = { worldsDone: [1, 2, 3, 4, 5, 6], rivalWins: 50, councilBeaten: false };
+  const after = { ...before, councilBeaten: true };
+  for (const id of ["dario", "nathalie"]) {
+    const c = playerChar(id)!;
+    assert.ok(c.earned, id);
+    assert.equal(charPrice(c), 0, `${id} has no price`);
+    assert.ok(!SOLD.includes(c), `${id} is not in the shop`);
+    assert.equal(ownsChar([], c, null), false);
+    assert.equal(ownsChar([], c, before), false, `${id} locked before the Council`);
+    assert.equal(ownsChar([], c, after), true, `${id} free after the Council`);
+    assert.ok(CHAR_COINS[id] && !CHAR_COINS[id].stable && STAT_COIN_IDS.includes(CHAR_COINS[id].id));
+    assert.ok(POWERS[id] && MOVES[id], `${id} has a power and a move`);
+  }
+  assert.equal(playerChar("dario")!.base, "male");
+  assert.equal(playerChar("nathalie")!.base, "female");
 });
 
 test("charOf: saved character, else the starter that matches the base", () => {
@@ -59,10 +81,12 @@ test("creator retired: old saves keep progress and $TOPIA, bought clothes are re
   assert.equal(charOf({ base: "female" } as never).id, "sam");
 });
 
-test("Arena back views: only QC-passed ones, each with its file (all 19 since 2f35539a)", async () => {
+test("Arena back views: only QC-passed ones, each with its file (all 19 shop characters since 2f35539a)", async () => {
   const { existsSync } = await import("node:fs");
-  const { BACK_READY, PLAYERS, charBackArt } = await import("../src/content/players.ts");
-  assert.equal(BACK_READY.size, PLAYERS.length);
+  const { BACK_READY, PLAYERS, charBackArt, charArt } = await import("../src/content/players.ts");
+  // Dario and Nathalie have no back view yet: they fall back to their front art.
+  assert.equal(BACK_READY.size, PLAYERS.filter((c) => !c.earned).length);
+  for (const c of PLAYERS) assert.ok(existsSync(`public${charArt(c)}`), charArt(c));
   for (const c of PLAYERS) {
     const art = charBackArt(c);
     if (art) assert.ok(existsSync(`public${art}`), art);

@@ -3,7 +3,9 @@
 // (prefixed .ui-), so ChatGPT's approved design can restyle them in one place.
 import { useEffect, useState, type ButtonHTMLAttributes, type ReactNode } from "react";
 import { asset } from "@/content/assets";
-import { isMuted, onMuteChange, setMuted } from "@/lib/sound";
+import { isMuted, onMuteChange, setMuted, setSfxVolume, sfxVolume } from "@/lib/sound";
+import { musicOn, musicVolume, setMusicOn, setMusicVolume } from "@/lib/music";
+import { sfx } from "@/lib/synth";
 
 type Tone = "primary" | "mint" | "ghost" | "danger";
 
@@ -32,6 +34,36 @@ export function SoundToggle({ className = "", withLabel }: { className?: string;
       <img className="sound-toggle__icon" src={muted ? "/art/flat/ui/sound_off.webp" : "/art/flat/ui/sound_on.webp"} alt="" aria-hidden="true" width={128} height={128} />
       {withLabel && <span>{muted ? "Sound off" : "Sound on"}</span>}
     </button>
+  );
+}
+
+/** Sound settings: sound on/off, music on/off, and a volume for each. Saved on this device. */
+export function SoundSettings() {
+  const [, bump] = useState(0);
+  useEffect(() => onMuteChange(() => bump((n) => n + 1)), []);
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
+  if (!ready) return null;
+  const muted = isMuted();
+  return (
+    <div className="sound-settings" role="group" aria-label="Sound">
+      <label className="sound-settings__row">
+        <span>Sound</span>
+        <input type="checkbox" role="switch" checked={!muted} onChange={(e) => setMuted(!e.target.checked)} />
+      </label>
+      <label className="sound-settings__row">
+        <span>Sound volume</span>
+        <input type="range" min={0} max={1} step={0.05} value={sfxVolume()} disabled={muted} onChange={(e) => setSfxVolume(Number(e.target.value))} onPointerUp={() => sfx("hit")} />
+      </label>
+      <label className="sound-settings__row">
+        <span>Music</span>
+        <input type="checkbox" role="switch" checked={musicOn()} disabled={muted} onChange={(e) => setMusicOn(e.target.checked)} />
+      </label>
+      <label className="sound-settings__row">
+        <span>Music volume</span>
+        <input type="range" min={0} max={1} step={0.05} value={musicVolume()} disabled={muted || !musicOn()} onChange={(e) => setMusicVolume(Number(e.target.value))} />
+      </label>
+    </div>
   );
 }
 

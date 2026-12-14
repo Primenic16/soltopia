@@ -21,7 +21,9 @@ export function fixedSpots(worldId: string, cleared: number, total: number, mast
   return total > 0 ? Math.min(n - 1, Math.floor((cleared / total) * (n - 1))) : 0;
 }
 
-export function WorldStage({ stage, mentor, eyebrow, title, worldId, fixed = 0, look }: { stage: Stage; mentor: Mentor; eyebrow: string; title: string; worldId?: string; fixed?: number; look?: PlayerLook }) {
+/** `talk` replaces the stage's own lines (e.g. the mentor's grateful lines once their villain is caught, content/story.ts). */
+export function WorldStage({ stage, mentor, eyebrow, title, worldId, fixed = 0, look, talk: talkIn }: { stage: Stage; mentor: Mentor; eyebrow: string; title: string; worldId?: string; fixed?: number; look?: PlayerLook; talk?: Stage["talk"] }) {
+  const talk = talkIn ?? stage.talk;
   const [i, setI] = useState(0);
   const reduce = useReducedMotion();
   // The restored scene, with each spot the player hasn't fixed yet laid over it in its broken look.
@@ -29,8 +31,8 @@ export function WorldStage({ stage, mentor, eyebrow, title, worldId, fixed = 0, 
   const scene = fixes?.restored ?? asset(stage.scene).file;
   const broken = fixes ? fixes.spots.slice(fixed).flat() : [];
   const art = asset(mentor.art);
-  const say = stage.talk[i];
-  const last = i === stage.talk.length - 1;
+  const say = talk[i];
+  const last = i === talk.length - 1;
   const vars = {
     "--o": `${stage.outline}px`,
     "--tint": stage.tint,

@@ -9,9 +9,9 @@
       "id": "intro",
       "phase": "learn",
       "title": "Up the beach with Sollie",
-      "body": "Sollie leads you up the beach, past the palm trees and the fishing boats. Sollie: \"First stop: **money** itself. You can't really get crypto until you know what money is. Then the island's **mentors** take it from there.\"",
+      "body": "Sollie leads you up the beach, notebook under his wing. Sollie: \"First stop: **money** itself. The raiders stole it, faked it and hid it. We can't catch them if we don't know what it is. The island's **mentors** will teach you the rest.\"",
       "who": "sollie",
-      "say": "Stick with me. By the end of this island, crypto won't scare you.",
+      "say": "Stick with me, partner. We have a case to crack, and it starts with money.",
       "art": "cb.intro"
     },
     {
@@ -19,9 +19,9 @@
       "id": "arnold",
       "phase": "learn",
       "title": "Meet Arnold",
-      "body": "A gecko with a chart tablet hops onto a rock. Sollie: \"This is **Arnold**. He'll come with us everywhere. The mentors teach you ideas, but ideas serve nothing if you can't read **real market data**. That's Arnold's job.\"",
+      "body": "A gecko with a chart tablet hops onto a rock. Sollie: \"This is **Arnold**. He'll come with us everywhere. The mentors teach you ideas, but raiders live on lies, and the truth is in **real market data**. Reading it is Arnold's job.\"",
       "who": "arnold",
-      "say": "Every challenge ends with real numbers from the market. I'll help you read them, never guess them.",
+      "say": "Raiders say whatever sounds good. Numbers don't. I'll help you read them, never guess them.",
       "art": "cb.arnold"
     },
     {
@@ -29,8 +29,8 @@
       "id": "meet",
       "phase": "learn",
       "title": "Meet Ellie",
-      "body": "Sollie and Arnold walk you up to a paint-splashed studio. **Ellie** drops her brush and claps, delighted. \"A new student? Sollie, you always bring me the best ones!\" She is your first **mentor**: money and crypto basics.",
-      "say": "Sollie, you brought me a student? Wonderful! Come in, mind the wet paint. I'm Ellie.",
+      "body": "Sollie and Arnold walk you up to Ellie's studio. The door hangs off one hinge, and the frames on the walls are empty. **Ellie** puts down her brush and tries to smile. \"A new student? Sollie, you always bring me the best ones.\" She is your first **mentor**: money and crypto basics.",
+      "say": "Come in, mind the broken glass. I'm Ellie. They took my paintings, but not what I know.",
       "art": "cb.meet"
     },
     {

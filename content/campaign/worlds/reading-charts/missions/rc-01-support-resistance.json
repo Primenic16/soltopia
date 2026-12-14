@@ -9,8 +9,8 @@
       "id": "meet",
       "phase": "learn",
       "title": "Meet Kim",
-      "body": "Sollie walks you up to the building site. Kim drops her tape measure, trips over a bucket and laughs. \"Sollie wants **me** to teach you **candlesticks**? I'm the **clumsiest** person on the island!\" She pours you a cup of tea anyway.",
-      "say": "Mind the bucket! Sit down, have some tea, and we'll read a chart together.",
+      "body": "Sollie walks you up to the building site, past a crane lying on its side. Kim drops her tape measure, trips over a bucket and laughs. \"Sollie wants **me** to teach you **candlesticks**? I'm the **clumsiest** person on the island!\" She pours you a cup of tea anyway.",
+      "say": "Mind the bucket. They knocked over my crane, but the plans survived. Let's read a chart.",
       "ask": {
         "prompt": "Kim: what do you already know about reading charts?",
         "options": [

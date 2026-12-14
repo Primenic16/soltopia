@@ -2,13 +2,14 @@ import "server-only";
 // Cached CoinGecko reads. All players share one upstream call per cache window,
 // which keeps us far under the rate limit (keyless: about 5 calls a minute).
 import { cacheLife } from "next/cache";
-import { getCategories, getCategoryMarkets, getCoinPlatforms, getSolanaTokenPools, getSolanaTrendingPools, getExchanges, getGlobal, getMarketChart, getMarkets, getOhlcRows, getCoinProfile, getTopMarkets, getTrendingCoins, searchCoins, type OhlcDays, type TopRow } from "@/lib/coingecko/client";
+import { STAT_COIN_IDS, type CoinWeek } from "@/content/charCoins";
+import { getCategories, getCategoryMarkets, getCoinPlatforms, getSolanaTokenPools, getSolanaTrendingPools, getExchanges, getGlobal, getMarketChart, getMarkets, getMarkets24h, getOhlcRows, getCoinProfile, getTopMarkets, getTrendingCoins, searchCoins, type OhlcDays, type TopRow } from "@/lib/coingecko/client";
 import { toCandles } from "./candles";
 import { buildDailyRival, seeded, type RivalSeries } from "./rival";
 import { isCopy, isStable, type PoolCoin, type RivalMarket } from "./rivalPool";
 import { buildDesk, DESK_COINS } from "./desk";
-import { bandOf, buildCoinDesk, pickCoin, shiftOf } from "./coinDesk";
-import { buildBillboard, buildPulse, buildStalls, BILLBOARD_COINS } from "./billboard";
+import { bandOf, buildCoinDesk, PAPER_CATEGORY, pickCoins, shiftOf } from "./coinDesk";
+import { buildBillboard, buildPulse, buildStalls, BILLBOARD_COINS, safeCoinImage } from "./billboard";
 import { FEATURED_COINS, preferFeatured } from "./featured";
 import type { ArenaLiveData } from "./arenaLive";
 
@@ -182,10 +183,14 @@ export async function cachedCoinDesk(shiftKey: string) {
   const pages = band === "low" ? [1, 2] : [1];
   const rows = (await Promise.all(pages.map((p) => getTopMarkets(250, undefined, "usd", p)))).flat();
   const fetchedAt = new Date().toISOString();
-  const coin = pickCoin(shift, rows);
-  if (!coin) return null;
-  const profile = await cachedCoinProfile(coin.id).catch(() => null);
-  return buildCoinDesk(shift, coin, profile, fetchedAt);
+  // Walk the shift's candidates and skip any whose CoinGecko categories mark a tokenised security,
+  // stablecoin or wrapped copy (owner 2026-12-13: "make sure Arnold's coins are legit").
+  for (const coin of pickCoins(shift, rows, 6)) {
+    const profile = await cachedCoinProfile(coin.id).catch(() => null);
+    if (profile?.categories.some((c) => PAPER_CATEGORY.test(c))) continue;
+    return buildCoinDesk(shift, coin, profile, fetchedAt);
+  }
+  return null;
 }
 
 async function cachedCoinProfile(id: string) {
@@ -200,6 +205,15 @@ export async function cachedTrending() {
   cacheLife({ stale: 60, revalidate: 300, expire: 900 });
   const coins = await getTrendingCoins();
   return { coins: coins.map((c) => ({ id: c.id, name: c.name, symbol: c.symbol })), fetchedAt: new Date().toISOString() };
+}
+
+/** Every character's coin, 24-hour change (content/charCoins.ts). One call, shared by everyone for about 5 minutes. */
+export async function cachedCoinWeek(): Promise<CoinWeek> {
+  "use cache";
+  cacheLife({ stale: 120, revalidate: 300, expire: 3600 });
+  // USDC rides along in the same call for its logo only: the starters' strength is fixed at 100% and never reads its change.
+  const rows = await getMarkets24h([...STAT_COIN_IDS, "usd-coin"]);
+  return { fetchedAt: new Date().toISOString(), coins: Object.fromEntries(rows.map((r) => [r.id, { d1: r.id === "usd-coin" ? null : r.d1, image: safeCoinImage(r.image)?.replace("/large/", "/small/") ?? null }])) };
 }
 
 /** Coins the Arena's live questions ask about: the featured coins and a few other large, well-known ones. */

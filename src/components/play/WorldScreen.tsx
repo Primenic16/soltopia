@@ -19,6 +19,15 @@ import { Icon, NextArrow } from "@/components/ui/kit";
 import { STORY_READY } from "@/lib/arena";
 import { readTopia } from "@/lib/topia";
 import { MentorHome } from "./RugMountain";
+import { MENTOR_STORY } from "@/content/story";
+import { villainOfWorld } from "@/content/villains";
+import { villainsBeaten } from "@/lib/arena";
+
+/** Has this world's villain been caught? Then the mentor's story moves on (content/story.ts). */
+const caughtHere = (topia: unknown, world: string) => {
+  const v = villainOfWorld(world);
+  return !!v && villainsBeaten(readTopia(topia)).includes(v.id);
+};
 
 export function WorldScreen({ campaign, worldId }: { campaign: CampaignIndex; worldId: string }) {
   const w = campaign.worlds.find((x) => x.id === worldId)!;
@@ -55,6 +64,8 @@ export function WorldScreen({ campaign, worldId }: { campaign: CampaignIndex; wo
                     title={w.title}
                     worldId={w.id}
                     look={PLAYER_IN_SCENES ? lookOf(p.profile) : undefined}
+                    // Once this world's villain is caught, the mentor is grateful and drops a clue (content/story.ts).
+                    talk={caughtHere(p.topia, w.id) ? MENTOR_STORY[w.id]?.talkAfter : undefined}
                     // The story (docs/STORY.md): worlds are whole; only the mentor's home is wrecked (card below).
                     fixed={STORY_READY ? (WORLD_FIXES[w.id]?.spots.length ?? 0) : fixedSpots(w.id, w.missions.filter((m) => p.missions[m.id]).length, w.missions.length, !!(w.mastery && p.missions[w.mastery.id]))}
                   />
@@ -66,7 +77,7 @@ export function WorldScreen({ campaign, worldId }: { campaign: CampaignIndex; wo
                   <p className="territory__eyebrow">World {w.num}</p>
                   <h1 className="territory__title">{w.title}</h1>
                   <p className="territory__blurb">{w.blurb}</p>
-                  {mentorFor(w.id) && <MentorSays mentor={mentorFor(w.id)!} line={mentorFor(w.id)!.lines.world} />}
+                  {mentorFor(w.id) && <MentorSays mentor={mentorFor(w.id)!} line={(caughtHere(p.topia, w.id) && MENTOR_STORY[w.id]?.after) || mentorFor(w.id)!.lines.world} />}
                   {w.art.diorama && <ArtSlot id={w.art.diorama} className="territory__diorama" />}
                 </>
               )}

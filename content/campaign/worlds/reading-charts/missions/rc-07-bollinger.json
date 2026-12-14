@@ -11,7 +11,7 @@
       "title": "Three lines: Bollinger Bands",
       "body": "After yesterday's gauge, wind shakes the scaffolding: how wildly does price swing? **Bollinger Bands** are three lines.\n- Middle line: a **simple moving average**, usually of 20 periods.\n- Upper and lower bands: above and below it.",
       "why": "how far apart the bands sit depends on how much price swung lately.",
-      "say": "Feel the wind on the scaffolding? These bands widen when price swings.",
+      "say": "Feel the wind on the scaffolding? These bands widen when price swings. They were wide that night.",
       "art": "rc.m7.card1"
     },
     {

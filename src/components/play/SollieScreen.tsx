@@ -12,9 +12,10 @@ import { ACHIEVEMENTS } from "@/content/achievements";
 import { DAILY_GOALS, GENDERS, GOAL_LINES, GOALS, LEVELS, ROAST } from "@/content/onboarding";
 import { rivalFor } from "@/content/rivalFlirt";
 import { sollieGreeting } from "@/content/sollie";
-import { ArtSlot, SoundToggle } from "@/components/ui";
+import { ArtSlot, SoundSettings } from "@/components/ui";
 import { Hud, OptionList, PlayShell } from "./PlayShell";
 import { WalletPanel } from "./WalletPanel";
+import { GoldMask } from "./GoldMask";
 import { SavePanel } from "./SavePanel";
 
 const RIVAL_PICK = [
@@ -47,6 +48,15 @@ export function SollieScreen({ campaign }: { campaign: CampaignIndex }) {
                 </div>
               </section>
 
+              {/* Sollie is the detective (docs/STORY.md): his case notebook is the story-progress screen. */}
+              <Link className="casebook-link" href="/play/case">
+                <GoldMask size={34} />
+                <span>
+                  <b>Case notebook</b>
+                  <small>Every raider you catch gets a page. Who leaves the gold masks?</small>
+                </span>
+              </Link>
+
               <Link className="ui-btn ui-btn--mint cast__open" href="/play/cast">Meet the cast and make your look</Link>
 
               <section className="panel" aria-labelledby="roast-h">
@@ -67,7 +77,7 @@ export function SollieScreen({ campaign }: { campaign: CampaignIndex }) {
 
               <section className="panel" aria-labelledby="sound-h">
                 <h2 id="sound-h">Sound</h2>
-                <SoundToggle withLabel />
+                <SoundSettings />
               </section>
 
               <section className="panel stats" aria-labelledby="stats-h">

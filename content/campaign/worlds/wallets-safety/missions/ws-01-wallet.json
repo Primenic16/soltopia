@@ -9,8 +9,8 @@
       "id": "meet",
       "phase": "learn",
       "title": "Meet Bernie",
-      "body": "Sollie walks you down the beach to the lifeguard tower. Bernie lowers his binoculars and groans: 'Another one, Sollie?' Then he looks you over, sighs, and hands you a spare whistle. Out here, sharks hunt careless wallets, and he'd rather you met him first.",
-      "say": "Another one, Sollie? Fine. Stay close: the sharks out here want your seed phrase.",
+      "body": "Sollie walks you down the beach to the lifeguard tower. Its rescue box hangs open and empty. Bernie lowers his binoculars and groans: 'Another one, Sollie?' Then he looks you over, sighs, and hands you a spare whistle. Out here, sharks hunt careless wallets, and he'd rather you met him first.",
+      "say": "Another one, Sollie? Fine. They emptied my tower while I slept. Stay close and guard your keys.",
       "ask": {
         "prompt": "Bernie: what do you already know about wallets and staying safe?",
         "options": [

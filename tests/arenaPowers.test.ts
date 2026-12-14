@@ -73,7 +73,7 @@ test("bot power fires at most once, never on the first or last question, and onl
     assert.ok(k >= 1 && k <= ARENA.powerWindow - 2);
     const withPower = islanderAnswers(ISLANDER_BOT[2], seed, ARENA.maxTurns, true);
     assert.equal(withPower.filter((a) => a.power).length, 1);
-    assert.ok(withPower[k].power && withPower[k].correct);
+    assert.ok(withPower[k].power);
     assert.equal(islanderAnswers(ISLANDER_BOT[0], seed, ARENA.maxTurns, false).filter((a) => a.power).length, 0);
   }
 });

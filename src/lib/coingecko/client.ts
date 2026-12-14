@@ -105,6 +105,21 @@ export async function getMarkets(ids: string[], vsCurrency = "usd"): Promise<Mar
   }));
 }
 
+/** /coins/markets with the 24-hour % change (character strength, content/charCoins.ts): one call for all ids. */
+export async function getMarkets24h(ids: string[], vsCurrency = "usd"): Promise<{ id: string; image: string; d1: number | null }[]> {
+  const rows = await cgGet<(MarketRow & { price_change_percentage_24h_in_currency?: number | null })[]>("/coins/markets", {
+    vs_currency: vsCurrency,
+    ids: ids.join(","),
+    per_page: Math.min(ids.length, 250),
+    page: 1,
+    sparkline: false,
+    price_change_percentage: "24h",
+  });
+  const pct = (r: MarketRow & { price_change_percentage_24h_in_currency?: number | null }) =>
+    typeof r.price_change_percentage_24h_in_currency === "number" ? r.price_change_percentage_24h_in_currency : typeof r.price_change_percentage_24h === "number" ? r.price_change_percentage_24h : null;
+  return rows.map((r) => ({ id: r.id, image: r.image, d1: pct(r) }));
+}
+
 /** The whole crypto market (/global), trimmed to what the lessons use. */
 export type GlobalRow = { totalMarketCapUsd: number; btcDominance: number; ethDominance: number | null; change24h: number | null; activeCryptos: number | null; fearGreed: { value: number; sentiment: string } | null };
 

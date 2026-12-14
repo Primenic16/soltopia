@@ -34,3 +34,18 @@ test("every villain has a valid question set", () => {
     }
   }
 });
+
+test("every villain pose listed as ready has its file in public/, 960x1440 (2:3, as QC passed it)", async () => {
+  const { VILLAIN_ART_READY, villainArt } = await import("../src/content/villains.ts");
+  const { existsSync, readFileSync } = await import("node:fs");
+  for (const [id, poses] of Object.entries(VILLAIN_ART_READY))
+    for (const pose of poses ?? []) {
+      const f = join("public", villainArt(id as never, pose));
+      assert.ok(existsSync(f), `${f} exists`);
+      // WebP VP8X header: canvas width-1 and height-1 as 24-bit little-endian at bytes 24 and 27.
+      const b = readFileSync(f);
+      assert.equal(b.toString("ascii", 12, 16), "VP8X", `${f} is an extended WebP (has alpha)`);
+      const w = 1 + b.readUIntLE(24, 3), h = 1 + b.readUIntLE(27, 3);
+      assert.deepEqual([w, h], [960, 1440], f);
+    }
+});

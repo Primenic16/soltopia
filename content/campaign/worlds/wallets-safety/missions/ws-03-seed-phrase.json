@@ -11,7 +11,7 @@
       "title": "What is a seed phrase?",
       "body": "Yesterday you learned to guard your private key. Today Sollie helps you set up a new wallet, and it shows you a list of words: your **seed phrase**, or **recovery phrase**. It can rebuild all your private keys in any compatible wallet app.",
       "why": "the seed phrase is the master backup of your whole wallet.",
-      "say": "Those 12 words are the keys to everything. No screenshots!",
+      "say": "Those 12 words open everything. Someone on this beach typed theirs into a fake site. Never again.",
       "art": "ws.m3.card1"
     },
     {
