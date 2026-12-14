@@ -1,6 +1,6 @@
 "use client";
-// The opening (owner-approved story, docs/STORY.md): 3 pictures, about 20 seconds, skippable, shown once in
-// onboarding right before you pick who you play. The designer's pictures go at public/art/flat/story/intro_<1|2|3>.webp
+// The opening (owner-approved story, docs/STORY.md): the one short intro (owner 2026-12-14: raid, beach, Sollie,
+// gold mask, go). It tells the story once, skippable, right after Welcome and before you pick who you play. The designer's pictures go at public/art/flat/story/intro_<1|2|3>.webp
 // and are listed in INTRO_READY after image QC. Until then, approved art already in the game stands in.
 import { useEffect, useState } from "react";
 import { useReducedMotion } from "motion/react";
@@ -19,12 +19,13 @@ type Panel = { pic: 1 | 2 | 3; scene: string; figure?: string; night?: boolean; 
 // beach, one speech bubble per step, the gold mask on the last.
 const BEACH = { pic: 3, scene: "/art/flat/worlds/wallets-safety/restored.webp", figure: "/art/flat/sollie/idle.webp", who: "Sollie" } as const;
 const PANELS: Panel[] = [
-  { pic: 1, scene: "/art/flat/worlds/crypto-basics/restored.webp", figure: "/art/flat/arnold/idle.webp", text: OPENING.captions[0] },
+  // Raid, beach, Sollie, gold mask, go (owner 2026-12-14). The calm "before" panel with Arnold is archived.
   { pic: 2, scene: "/art/flat/worlds/crypto-basics/restored.webp", night: true, text: OPENING.captions[1] },
   // Morning on the beach: Bernie's beach (World 2) stands in.
   { ...BEACH, lead: OPENING.captions[2], text: OPENING.sollie[0] },
-  { ...BEACH, lead: OPENING.captions[2], text: OPENING.sollie[1] },
-  { ...BEACH, lead: OPENING.captions[2], mask: true, text: OPENING.sollie[2] },
+  { ...BEACH, text: OPENING.sollie[1] },
+  { ...BEACH, mask: true, text: OPENING.sollie[2] },
+  { ...BEACH, text: OPENING.go },
 ];
 
 /** About 27 seconds in all: captions stay 7 s, Sollie's short bubbles 4.5 s. Reduced motion turns the auto-advance off. */
@@ -42,7 +43,7 @@ export function StoryIntro({ onDone }: { onDone: () => void }) {
   const p = PANELS[i];
   const ready = INTRO_READY.includes(p.pic);
   return (
-    <section className="intro" aria-roledescription="story" aria-label={`The story, picture ${PANELS[i].pic} of 3`}>
+    <section className="intro" aria-roledescription="story" aria-label={`The story, part ${i + 1} of ${PANELS.length}`}>
       <button type="button" className="intro__skip" onClick={onDone}>
         Skip
       </button>

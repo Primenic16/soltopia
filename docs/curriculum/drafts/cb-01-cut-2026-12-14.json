@@ -1,0 +1,57 @@
+{
+  "note": "Cut from Mission 1.1 on 2026-12-14 (owner, cut list item 4): the opening cards (Sollie beach, Meet Arnold, Meet Ellie) and the Arnold check question that only tested them. Mission 1 now opens on its first money card. Restore by putting these back at the start of steps.",
+  "from": "content/campaign/worlds/crypto-basics/missions/cb-01-money.json",
+  "steps": [
+    {
+      "kind": "card",
+      "id": "intro",
+      "phase": "learn",
+      "title": "Up the beach with Sollie",
+      "body": "Sollie leads you up the beach, notebook under his wing. Sollie: \"First stop: **money** itself. The raiders stole it, faked it and hid it. We can't catch them if we don't know what it is. The island's **mentors** will teach you the rest.\"",
+      "who": "sollie",
+      "say": "Stick with me, partner. We have a case to crack, and it starts with money.",
+      "art": "cb.intro"
+    },
+    {
+      "kind": "card",
+      "id": "arnold",
+      "phase": "learn",
+      "title": "Meet Arnold",
+      "body": "A gecko with a chart tablet hops onto a rock. Sollie: \"This is **Arnold**. He'll come with us everywhere. The mentors teach you ideas, but raiders live on lies, and the truth is in **real market data**. Reading it is Arnold's job.\"",
+      "who": "arnold",
+      "say": "Raiders say whatever sounds good. Numbers don't. I'll help you read them, never guess them.",
+      "art": "cb.arnold"
+    },
+    {
+      "kind": "card",
+      "id": "meet",
+      "phase": "learn",
+      "title": "Meet Ellie",
+      "body": "Sollie and Arnold walk you up to Ellie's studio. The door hangs off one hinge, and the frames on the walls are empty. **Ellie** puts down her brush and tries to smile. \"A new student? Sollie, you always bring me the best ones.\" She is your first **mentor**: money and crypto basics.",
+      "say": "Come in, mind the broken glass. I'm Ellie. They took my paintings, but not what I know.",
+      "art": "cb.meet"
+    },
+    {
+      "kind": "choice",
+      "id": "k0",
+      "phase": "practise",
+      "prompt": "Who helps you read real market data on Soltopia?",
+      "choices": [
+        {
+          "id": "arnold",
+          "label": "Arnold the gecko"
+        },
+        {
+          "id": "ellie",
+          "label": "Ellie the artist"
+        },
+        {
+          "id": "nobody",
+          "label": "Nobody: the numbers are made up"
+        }
+      ],
+      "answer": "arnold",
+      "explain": "Arnold joins you for every real-data challenge. The numbers are real, never made up."
+    }
+  ]
+}

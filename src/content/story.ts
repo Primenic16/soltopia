@@ -21,6 +21,8 @@ export const OPENING = {
     "Now I need a partner. They don't know your face.",
     "They leave one of these on every door. A little gold mask. Nobody knows what it means. Yet.",
   ],
+  /** The intro's last panel (owner 2026-12-14: one short intro, "go" last). Sollie's line from the old opening. */
+  go: "The mentors will train you, one lesson at a time. Partners?",
 };
 
 /** Each mentor after the lessons: their Arena fight, then their life once their villain falls. */
