@@ -710,7 +710,7 @@ button.bars__row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--
 /* ---------- 2. sticker cards ---------- */
 .play .lesson-card, .play .question, .play .skip, .play .rival__card, .play .panel, .play .settings,
 .play .missions--worlds .mission-node, .play .results__lines li, .play .rival__vs > div {
-  background: var(--cream); border: 3px solid var(--ink-line); border-radius: 22px; box-shadow: 0 5px 0 var(--ink-line);
+  background: var(--cream); border: 3px solid var(--c-edge); border-radius: 22px; box-shadow: 0 5px 0 var(--c-edge-shadow);
 }
 .play .lesson-card, .play .question { padding: 18px 16px; }
 .play .skip { border-style: solid; }
@@ -722,31 +722,31 @@ button.bars__row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--
 
 /* answer tiles: white, ink outline, chunky bottom edge */
 .play .choice, .play .tile, .play .chip {
-  background: color-mix(in srgb, #fff calc(100% - var(--nightmix, 0%)), var(--night-card, #1d1255)); color: var(--ink); border: 3px solid var(--ink-line); box-shadow: 0 4px 0 var(--ink-line); border-radius: 16px;
+  background: color-mix(in srgb, #fff calc(100% - var(--nightmix, 0%)), var(--night-card, #1d1255)); color: var(--ink); border: 3px solid var(--c-edge); box-shadow: 0 4px 0 var(--c-edge-shadow); border-radius: 16px;
 }
-.play .choice:active:not(:disabled), .play .tile:active:not(:disabled), .play .chip:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink-line); }
+.play .choice:active:not(:disabled), .play .tile:active:not(:disabled), .play .chip:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 var(--c-edge-shadow); }
 .play .choice.is-selected, .play .tile.is-selected { background: color-mix(in srgb, var(--p-100) calc(100% - var(--nightmix, 0%)), var(--night-card, #1d1255)); border-color: var(--ink-line); box-shadow: 0 4px 0 var(--brand-purple); }
 .play .choice.is-right { background: color-mix(in srgb, var(--m-100) calc(100% - var(--nightmix, 0%)), var(--night-card, #1d1255)); border-color: var(--ink-line); box-shadow: 0 4px 0 var(--m-600); }
 .play .choice.is-wrong { background: color-mix(in srgb, var(--k-100) calc(100% - var(--nightmix, 0%)), var(--night-card, #1d1255)); border-color: var(--ink-line); box-shadow: 0 4px 0 var(--wrong); }
 .play .tile.pair-a { background: color-mix(in srgb, var(--p-100) calc(100% - var(--nightmix, 0%)), var(--night-card, #1d1255)); border-color: var(--ink-line); box-shadow: 0 4px 0 var(--p-500); }
 .play .tile.pair-b { background: color-mix(in srgb, var(--m-100) calc(100% - var(--nightmix, 0%)), var(--night-card, #1d1255)); border-color: var(--ink-line); box-shadow: 0 4px 0 var(--m-600); }
-.play .chart, .play .datatable { border: 2.5px solid var(--ink-line); box-shadow: 0 4px 0 var(--ink-line); }
+.play .chart, .play .datatable { border: 2.5px solid var(--c-edge); box-shadow: 0 4px 0 var(--c-edge-shadow); }
 
 /* buttons, pills and the progress bar get the ink outline too */
-.play .ui-btn { border: 3px solid var(--ink-line); box-shadow: 0 5px 0 var(--ink-line); }
-.play .ui-btn:active:not(:disabled) { box-shadow: 0 1px 0 var(--ink-line); }
+.play .ui-btn { border: 3px solid var(--c-edge); box-shadow: 0 5px 0 var(--c-edge-shadow); }
+.play .ui-btn:active:not(:disabled) { box-shadow: 0 1px 0 var(--c-edge-shadow); }
 .play .ui-btn--ghost { --face: var(--cream); }
 
-.play .ui-progress { height: 20px; background: color-mix(in srgb, #fff calc(100% - var(--nightmix, 0%)), var(--night-card, #1d1255)); border: 3px solid var(--ink-line); }
-.play .mission__phase { border: 2.5px solid var(--ink-line); box-shadow: 0 2px 0 var(--ink-line); }
-.play .gamenav__tab.is-active { border: 3px solid var(--ink-line); box-shadow: 0 4px 0 var(--ink-line); }
-.play .arnold__bubble { border: 3px solid var(--ink-line); box-shadow: 0 4px 0 var(--ink-line); }
+.play .ui-progress { height: 20px; background: color-mix(in srgb, #fff calc(100% - var(--nightmix, 0%)), var(--night-card, #1d1255)); border: 3px solid var(--c-edge); }
+.play .mission__phase { border: 2.5px solid var(--c-edge); box-shadow: 0 2px 0 var(--c-edge-shadow); }
+.play .gamenav__tab.is-active { border: 3px solid var(--c-edge); box-shadow: 0 4px 0 var(--c-edge-shadow); }
+.play .arnold__bubble { border: 3px solid var(--c-edge); box-shadow: 0 4px 0 var(--c-edge-shadow); }
 .play .arnold__bubble::before { border-color: var(--ink-line) !important; }
 
 
 
 /* the answer sheet slides up as a sticker */
-.play .feedback { border: 3px solid var(--ink-line); border-bottom: 0; box-shadow: 0 -4px 0 color-mix(in srgb, var(--i-900) 12%, transparent); }
+.play .feedback { border: 3px solid var(--c-edge); border-bottom: 0; box-shadow: 0 -4px 0 color-mix(in srgb, var(--i-900) 12%, transparent); }
 .play .feedback.is-right { background: color-mix(in srgb, var(--m-50) calc(100% - var(--nightmix, 0%)), var(--night-card, #1d1255)); }
 .play .feedback.is-wrong { background: color-mix(in srgb, var(--k-50) calc(100% - var(--nightmix, 0%)), var(--night-card, #1d1255)); }
 
@@ -774,9 +774,9 @@ button.bars__row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--
 .react-bubble__face { width: 96px; flex: none; }
 .react-bubble__say {
   position: relative; margin: 0; padding: 10px 14px; border-radius: 18px; background: color-mix(in srgb, var(--p-100) calc(100% - var(--nightmix, 0%)), var(--night-card, #1d1255));
-  border: 3px solid var(--ink-line); box-shadow: 0 3px 0 var(--ink-line); font-weight: 700; line-height: 1.3;
+  border: 3px solid var(--c-edge); box-shadow: 0 3px 0 var(--c-edge-shadow); font-weight: 700; line-height: 1.3;
 }
-.react-bubble__say::before { content: ""; position: absolute; left: -13px; top: 50%; translate: 0 -50%; border: 9px solid transparent; border-right: 12px solid var(--ink-line); border-left: 0; }
+.react-bubble__say::before { content: ""; position: absolute; left: -13px; top: 50%; translate: 0 -50%; border: 9px solid transparent; border-right: 12px solid var(--c-edge); border-left: 0; }
 .react-bubble__say::after { content: ""; position: absolute; left: -8px; top: 50%; translate: 0 -50%; border: 6px solid transparent; border-right: 9px solid var(--p-100); border-left: 0; }
 @media (min-width: 600px) { .react-bubble__face { width: 120px; } }
 
@@ -784,15 +784,15 @@ button.bars__row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--
    .tape__band { animation: none; }
 }
 @media (min-width: 900px) {
-  .play--nav .gamenav { background: var(--cream); border-right: 3px solid var(--ink-line); }
+  .play--nav .gamenav { background: var(--cream); border-right: 3px solid var(--c-edge); }
   
   
 }
-.play--nav .gamenav { background: var(--cream); border-top: 3px solid var(--ink-line); }
+.play--nav .gamenav { background: var(--cream); border-top: 3px solid var(--c-edge); }
 .territory__blurb { color: var(--ink) !important; font-weight: 600; }
 /* page ends rest above the sea */
 .play__main, .play:not(.play--nav) > .results, .play:not(.play--nav) > .rival-run { padding-bottom: 15vh; }
-.play .rival__facts, .play .rival__done { padding: 12px 14px; border-radius: 18px; background: var(--cream); border: 3px solid var(--ink-line); box-shadow: 0 4px 0 var(--ink-line); }
+.play .rival__facts, .play .rival__done { padding: 12px 14px; border-radius: 18px; background: var(--cream); border: 3px solid var(--c-edge); box-shadow: 0 4px 0 var(--c-edge-shadow); }
 .play .rival__done { background: color-mix(in srgb, var(--m-50) calc(100% - var(--nightmix, 0%)), var(--night-card, #1d1255)); }
   
 
@@ -825,7 +825,7 @@ button.bars__row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--
   position: relative; overflow: hidden; isolation: isolate;
   margin: 0 -16px; height: min(70vh, 600px); min-height: 440px;
   background-color: var(--p-300);
-  border-bottom: 3px solid var(--ink-line);
+  border-bottom: 3px solid var(--c-edge);
 }
 .stage__scene { position: absolute; inset: -8px; z-index: 0; overflow: hidden; filter: blur(1.1px) saturate(0.92); }
 /* The scene plate: full height, 3:2, placed like background-position on the stage's focus. */
@@ -835,7 +835,7 @@ button.bars__row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--
 /* Atmospheric perspective: the farther away (higher up in the scene, toward the horizon),
    the lighter and hazier; the front boards where the mentor stands stay clear. */
 .stage__scene::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, color-mix(in srgb, var(--p-50) 42%, transparent) 0%, color-mix(in srgb, var(--p-50) 36%, transparent) 30%, color-mix(in srgb, var(--p-50) 26%, transparent) 46%, color-mix(in srgb, var(--s-50) 12%, transparent) 62%, color-mix(in srgb, var(--s-50) 3%, transparent) 78%, transparent 88%); }
-.stage__title { position: absolute; top: 12px; left: 12px; z-index: 4; background: var(--cream); border: 3px solid var(--ink-line); border-radius: 14px; box-shadow: 0 4px 0 var(--ink-line); padding: 6px 12px 8px; transform: rotate(-1.5deg); }
+.stage__title { position: absolute; top: 12px; left: 12px; z-index: 4; background: var(--cream); border: 3px solid var(--c-edge); border-radius: 14px; box-shadow: 0 4px 0 var(--c-edge-shadow); padding: 6px 12px 8px; transform: rotate(-1.5deg); }
 .stage__title h1 { margin: 0; font-size: clamp(1.3rem, 5.4vw, 2rem); line-height: 1.05; color: var(--ink-line); }
 .stage__eyebrow { margin: 0; font-weight: 900; font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--p-600); }
 
@@ -870,10 +870,10 @@ button.bars__row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--
   position: absolute; z-index: 3; left: 10px; right: 10px; bottom: 12px;
   display: grid; grid-template-columns: 1fr; gap: 4px; align-items: start; text-align: left;
   font: inherit; color: var(--ink-line); cursor: pointer;
-  background: var(--cream); border: 3px solid var(--ink-line); border-radius: 18px; box-shadow: 0 5px 0 var(--ink-line); padding: 10px 12px;
+  background: var(--cream); border: 3px solid var(--c-edge); border-radius: 18px; box-shadow: 0 5px 0 var(--c-edge-shadow); padding: 10px 12px;
 }
-.stage__bubble::before { content: ""; position: absolute; left: 34px; top: -16px; border: 9px solid transparent; border-bottom: 14px solid var(--ink-line); border-top: 0; }
-.stage__bubble:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--ink-line); }
+.stage__bubble::before { content: ""; position: absolute; left: 34px; top: -16px; border: 9px solid transparent; border-bottom: 14px solid var(--c-edge); border-top: 0; }
+.stage__bubble:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--c-edge-shadow); }
 .stage__face { width: 52px; height: 52px; }
 .stage__say { font-weight: 700; font-size: 0.95rem; line-height: 1.35; }
 .stage__say b { display: block; color: var(--p-600); font-weight: 900; }
@@ -881,17 +881,17 @@ button.bars__row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--
 @media (min-width: 600px) and (max-width: 899px) { .stage { margin: 0 -24px; } }
 /* Desktop: the whole 3:2 scene, the bubble beside his head. */
 @media (min-width: 900px) {
-  .stage { margin: 0; height: auto; min-height: 0; aspect-ratio: 3 / 2; border: 3px solid var(--ink-line); border-radius: 24px; box-shadow: 0 6px 0 var(--ink-line); }
+  .stage { margin: 0; height: auto; min-height: 0; aspect-ratio: 3 / 2; border: 3px solid var(--c-edge); border-radius: 24px; box-shadow: 0 6px 0 var(--c-edge-shadow); }
   .stage__mentor { left: var(--x); height: var(--h); }
   .stage__player { right: var(--p-right); bottom: var(--p-floor); height: var(--p-h); }
   /* With the player on the right there's no room beside the mentor's head: the bubble runs
      along the bottom like on phones, its tail pointing up at the mentor. */
   .stage--with-player .stage__bubble { left: 14px; right: 14px; top: auto; bottom: 14px; width: auto; }
-  .stage--with-player .stage__bubble::before { left: calc(var(--x) + 10%); top: -16px; border: 9px solid transparent; border-bottom: 14px solid var(--ink-line); border-top: 0; }
+  .stage--with-player .stage__bubble::before { left: calc(var(--x) + 10%); top: -16px; border: 9px solid transparent; border-bottom: 14px solid var(--c-edge); border-top: 0; }
   .stage__scene { filter: blur(1.6px) saturate(0.92); }
   .stage__title { left: auto; right: 14px; top: 14px; transform: rotate(1.5deg); }
   .stage__bubble { left: calc(var(--x) + 29%); right: auto; bottom: auto; top: 20%; width: min(420px, 44%); }
-  .stage__bubble::before { left: -14px; top: 26px; border: 9px solid transparent; border-right: 14px solid var(--ink-line); border-left: 0; }
+  .stage__bubble::before { left: -14px; top: 26px; border: 9px solid transparent; border-right: 14px solid var(--c-edge); border-left: 0; }
 }
 
 /* ---------- world backdrop: flat world colours, the world faint behind the path ----------
