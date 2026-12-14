@@ -1,0 +1,16 @@
+/* Moment popup with its share card (owner 2026-12-14). Base .moment rules live in app/play/kit.css;
+   these are the card version's own, scoped with dialog.moment--card so they win without touching kit.css.
+   Flat: brand colours, no blur. */
+dialog.moment--card { width: min(460px, calc(100vw - 24px)); }
+dialog.moment--card .moment__card { display: grid; place-items: center; margin: 12px 12px 0; aspect-ratio: 1200 / 675; overflow: hidden; border-radius: 18px; background: var(--c-purple-soft); }
+dialog.moment--card .moment__card img { display: block; width: 100%; height: 100%; object-fit: cover; }
+dialog.moment--card .moment__card-wait { padding: 0 16px; font-size: var(--fs-sm); font-weight: 800; color: var(--c-purple-deep); text-align: center; }
+dialog.moment--card .moment__body { gap: 8px; padding: 12px 16px 10px; }
+dialog.moment--card .moment__title { font-size: var(--fs-lg); }
+.moment__tools { display: flex; gap: 8px; width: 100%; }
+.moment__tool { all: unset; box-sizing: border-box; flex: 1; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 12px; border-radius: var(--r-pill); background: var(--c-purple-soft); color: var(--c-purple-deep); font-weight: 900; font-size: var(--fs-sm); cursor: pointer; text-align: center; }
+.moment__tool:hover { background: #e3d0ff; }
+.moment__tool:focus-visible { outline: 3px solid var(--c-purple); outline-offset: 2px; }
+.moment__hint, .moment__status { margin: 0; font-size: var(--fs-xs); font-weight: 800; color: var(--c-ink-soft); text-align: center; }
+.moment__status:empty { display: none; }
+dialog.moment--card .moment__skip { min-height: 40px; padding: 8px 18px; }

@@ -89,8 +89,18 @@ export function siteUrl(): string {
   return typeof window === "undefined" ? "" : window.location.origin;
 }
 
+/**
+ * This player's game link with their ?ref= code. `path` is /play by default; a moment share uses
+ * /s?m=<moment>&n=<name> (app/s/route.ts), whose page gives X a preview card and then opens /play.
+ */
+export function shareLink(path = "/play"): string {
+  return `${siteUrl()}${path}${path.includes("?") ? "&" : "?"}ref=${refCode()}`;
+}
+
+/** The link a moment share points at: its preview page, with the moment and the player's name. */
+export const momentPath = (key: string, name: string | null) => `/s?${new URLSearchParams({ m: key, ...(name ? { n: name.slice(0, 24) } : {}) })}`;
+
 /** X web intent with the post text and this player's game link (?ref= referral code). */
-export function shareUrl(text: string = SHARE_TEXT): string {
-  const link = `${siteUrl()}/play?ref=${refCode()}`;
-  return `https://twitter.com/intent/tweet?${new URLSearchParams({ text, url: link })}`;
+export function shareUrl(text: string = SHARE_TEXT, path?: string): string {
+  return `https://twitter.com/intent/tweet?${new URLSearchParams({ text, url: shareLink(path) })}`;
 }

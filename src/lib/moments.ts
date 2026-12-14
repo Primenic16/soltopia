@@ -55,15 +55,15 @@ export const islanderMoment = (c: PlayerChar): Moment => ({
   brag: `${c.name} just joined my crew on Soltopia.`,
 });
 
-/** An Arena win against one opponent (mentor, islander or villain). Once per opponent. */
-export const arenaMoment = (foe: { key: string; name: string; art: Moment["art"] }): Moment => ({
+/** An Arena win against one opponent (mentor, islander or villain). Once per opponent. A villain is caught. */
+export const arenaMoment = (foe: { key: string; name: string; art: Moment["art"]; villain?: boolean }): Moment => ({
   key: `arena:${foe.key}`,
   kind: "arena",
-  eyebrow: "Arena win",
-  title: `You beat ${foe.name}`,
-  line: "Fast, right answers won the fight.",
+  eyebrow: foe.villain ? "Villain caught" : "Arena win",
+  title: foe.villain ? `Caught ${foe.name}` : `Beat ${foe.name} in the Arena`,
+  line: foe.villain ? "The stolen $TOPIA goes back to the island." : "Fast, right answers won the fight.",
   art: foe.art,
-  brag: `I just beat ${foe.name} in the Soltopia Arena.`,
+  brag: foe.villain ? `I just caught ${foe.name} in the Soltopia Arena.` : `I just beat ${foe.name} in the Soltopia Arena.`,
 });
 
 /** Everything that became true between two saves, biggest first. */

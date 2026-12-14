@@ -54,7 +54,7 @@ type View =
 /** The share card for an Arena win: who you beat, with their existing art (lib/moments.ts). */
 function winMoment(world: string, foe?: string, vil?: VillainId): Moment | null {
   const v = villain(vil);
-  if (v) return arenaMoment({ key: `villain:${v.id}`, name: v.name, art: VILLAIN_ART_READY[v.id]?.includes("ready") ? { src: villainArt(v.id, "ready") } : { slot: "sollie.levelup" } });
+  if (v) return arenaMoment({ key: `villain:${v.id}`, name: v.name, villain: true, art: VILLAIN_ART_READY[v.id]?.includes("ready") ? { src: villainArt(v.id, "ready") } : { slot: "sollie.levelup" } });
   const c = playerChar(foe);
   if (c) return arenaMoment({ key: `islander:${c.id}`, name: c.name, art: { src: charArt(c) } });
   const m = MENTORS[world];
