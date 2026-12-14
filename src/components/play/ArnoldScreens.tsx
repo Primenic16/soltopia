@@ -118,7 +118,7 @@ export function ArnoldBillboard({ deskHref = "/play/desk" }: { deskHref?: string
                 </li>
               ))}
             </ul>
-            <CoinGeckoCredit dark live lead="Live from" extra={`updated ${timeOf(load.data.fetchedAt)}`} />
+            <CoinGeckoCredit live lead="Live from" extra={`updated ${timeOf(load.data.fetchedAt)}`} />
           </>
         )}
       </div>

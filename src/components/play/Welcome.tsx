@@ -52,7 +52,7 @@ export function Welcome({ onStart }: { onStart: () => void }) {
                   animate={{ opacity: [0, 1, 1, 0], x: [0, d.dx * 0.6, d.dx], y: [0, d.dy, d.dy + 30], scale: [0.4, 1, 0.8] }}
                   transition={{ duration: 1.6, delay: 1.4 + d.d, repeat: Infinity, repeatDelay: 2.4, ease: "easeOut" }}
                 >
-                  <Drop fill={i === 1 ? "#2fd8a8" : "#19b3f0"} />
+                  <Drop fill={i === 1 ? "#14f195" : "#c9a6ff"} />
                 </motion.span>
               ))}
           </motion.span>

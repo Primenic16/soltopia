@@ -75,4 +75,4 @@ export function MarketStalls() {
   );
 }
 
-const AWNINGS = ["#ff6b8b", "#4fb8ff", "#9945ff", "#ffd23f", "#14f195", "#ff9f43"];
+const AWNINGS = ["#ff6b8b", "#c9a6ff", "#9945ff", "#ffc94d", "#14f195", "#f2a91e"];
