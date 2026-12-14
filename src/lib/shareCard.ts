@@ -84,6 +84,14 @@ function wrap(ctx: CanvasRenderingContext2D, text: string, max: number): string[
   return lines;
 }
 
+/** `text`, cut with "…" so it fits `max` at the context's current font. */
+function fit(ctx: CanvasRenderingContext2D, text: string, max: number): string {
+  if (ctx.measureText(text).width <= max) return text;
+  let t = text;
+  while (t.length > 1 && ctx.measureText(`${t}…`).width > max) t = t.slice(0, -1);
+  return `${t.trimEnd()}…`;
+}
+
 function pill(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number) {
   ctx.beginPath();
   ctx.roundRect(x, y, w, h, r);
@@ -134,20 +142,45 @@ export async function drawCard(input: CardInput): Promise<Blob> {
   ctx.fillStyle = C.deep;
   ctx.fillRect(0, BAND, CARD_W, CARD_H - BAND);
 
-  // Footer in the band (the characters stand in front of its right end).
+  // Footer in the band, kept left of Sollie so nothing hides behind the characters (owner 2026-12-14: the live
+  // address ran under Sollie's foot). The address always shows in full: it shrinks on the name's line first,
+  // and if it still doesn't fit it gets a line of its own.
   ctx.textBaseline = "middle";
   ctx.textAlign = "left";
   const fy = BAND + (CARD_H - BAND) / 2;
+  const sollieLeft = sollie ? 748 - ((sollie.naturalWidth / sollie.naturalHeight) * 300) / 2 : 760;
+  const footRoom = sollieLeft - 18 - LEFT;
+  ctx.font = `900 28px ${f.body}`;
+  const who = fit(ctx, `${input.name} on Soltopia`, footRoom);
+  const whoW = ctx.measureText(who).width;
+  let one = 0;
+  for (let px = 24; px >= 18; px -= 2) {
+    ctx.font = `800 ${px}px ${f.body}`;
+    if (whoW + 36 + ctx.measureText(input.host).width <= footRoom) {
+      one = px;
+      break;
+    }
+  }
   ctx.font = `900 28px ${f.body}`;
   ctx.fillStyle = C.white;
-  const who = `${input.name} on Soltopia`;
-  const whoW = ctx.measureText(who).width;
-  ctx.fillText(who, LEFT, fy);
-  ctx.fillStyle = C.soft;
-  ctx.fillText("·", LEFT + whoW + 14, fy);
-  ctx.font = `800 24px ${f.body}`;
-  ctx.fillStyle = C.sun;
-  ctx.fillText(input.host, LEFT + whoW + 36, fy);
+  if (one) {
+    ctx.fillText(who, LEFT, fy);
+    ctx.fillStyle = C.soft;
+    ctx.fillText("·", LEFT + whoW + 14, fy);
+    ctx.font = `800 ${one}px ${f.body}`;
+    ctx.fillStyle = C.sun;
+    ctx.fillText(input.host, LEFT + whoW + 36, fy);
+  } else {
+    ctx.font = `900 26px ${f.body}`;
+    ctx.fillText(fit(ctx, `${input.name} on Soltopia`, footRoom), LEFT, BAND + 28);
+    let px = 24;
+    for (; px > 14; px -= 1) {
+      ctx.font = `800 ${px}px ${f.body}`;
+      if (ctx.measureText(input.host).width <= footRoom) break;
+    }
+    ctx.fillStyle = C.sun;
+    ctx.fillText(input.host, LEFT, BAND + 64);
+  }
 
   // Characters: the player, Sollie cheering in front of them.
   if (player) stand(ctx, player, 985, 668, 620);
