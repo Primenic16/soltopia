@@ -3542,3 +3542,9 @@ html[data-night] .play[data-world="risk-strategy"], html[data-night] .play:has(.
 html[data-night] body:has(.play[data-world="risk-strategy"]), html[data-night] body:has(.mission[data-world="risk-strategy"]), html[data-night]:has(.play[data-world="risk-strategy"]), html[data-night]:has(.mission[data-world="risk-strategy"]) { background-color: color-mix(in srgb, var(--p-500) 22%, #12052a); }
 html[data-night] .play[data-world="solana-onchain"], html[data-night] .play:has(.mission[data-world="solana-onchain"]), html[data-night] .play:has(.results[data-world="solana-onchain"]) { --c-bg-app: color-mix(in srgb, var(--m-500) 22%, #12052a); --c-cream: color-mix(in srgb, var(--m-500) 26%, var(--p-900)); --c-paper: color-mix(in srgb, var(--m-500) 26%, var(--p-800)); --c-well: color-mix(in srgb, var(--m-500) 26%, var(--p-800)); background-color: var(--c-bg-app); }
 html[data-night] body:has(.play[data-world="solana-onchain"]), html[data-night] body:has(.mission[data-world="solana-onchain"]), html[data-night]:has(.play[data-world="solana-onchain"]), html[data-night]:has(.mission[data-world="solana-onchain"]) { background-color: color-mix(in srgb, var(--m-500) 22%, #12052a); }
+/* Night ghost / Cancel buttons: fixed colours, so no local palette remap (the Big Screen's) can turn the text dark.
+   White on #4e1896 = 10.6:1. */
+html[data-night] .play .ui-btn--ghost, html[data-night] .play .scan .ui-btn--ghost, html[data-night] .play[data-theme="minimal"] .ui-btn--secondary { --face: #4e1896; --side: #24094a; --text: #fff; color: #fff; }
+/* Night AA: the Rival's purple "Play today's challenge" gets white text; Me's selected sort chip a deeper purple. */
+html[data-night] .play[data-theme] .rival .ui-btn--mint { --text: #fff; color: #fff; }
+html[data-night] .coll__sort.is-on { background: #7c2ee8; color: #fff; }
