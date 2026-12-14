@@ -45,6 +45,7 @@ export const FIGHT_TRACKS = {
 
 const MUSIC_KEY = "soltopia.music";
 const MVOL_KEY = "soltopia.music.volume";
+export const MUSIC_DEFAULT = 0.3;
 
 export const musicOn = () => typeof localStorage === "undefined" || localStorage.getItem(MUSIC_KEY) !== "off";
 export function setMusicOn(on: boolean) {
@@ -52,12 +53,12 @@ export function setMusicOn(on: boolean) {
   notifySound();
   sync();
 }
-/** 0 to 1, default 0.5. */
+/** 0 to 1, default 0.3 (owner 2026-12-14: songs start at 30%). */
 export function musicVolume(): number {
-  if (typeof localStorage === "undefined") return 0.5;
+  if (typeof localStorage === "undefined") return MUSIC_DEFAULT;
   const raw = localStorage.getItem(MVOL_KEY);
   const v = Number(raw);
-  return raw !== null && Number.isFinite(v) ? Math.max(0, Math.min(1, v)) : 0.5;
+  return raw !== null && Number.isFinite(v) ? Math.max(0, Math.min(1, v)) : MUSIC_DEFAULT;
 }
 export function setMusicVolume(v: number) {
   localStorage.setItem(MVOL_KEY, String(Math.max(0, Math.min(1, v))));

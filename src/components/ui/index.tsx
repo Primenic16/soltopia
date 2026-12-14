@@ -62,7 +62,7 @@ export function VolumeControl({ className = "", up }: { className?: string; up?:
     return () => { document.removeEventListener("pointerdown", away); document.removeEventListener("keydown", esc); };
   }, [open]);
   const muted = ready && isMuted();
-  const music = ready ? (musicOn() ? musicVolume() : 0) : 0.5;
+  const music = ready ? (musicOn() ? musicVolume() : 0) : 0.3;
   const fx = ready ? sfxVolume() : 0.8;
   const night = ready && isNight();
   const down = () => {
