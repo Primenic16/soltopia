@@ -11,6 +11,8 @@ const BUILD_ID = (process.env.NEXT_DEPLOYMENT_ID ||= `b${Date.now().toString(36)
 const nextConfig: NextConfig = {
   deploymentId: BUILD_ID,
   env: { NEXT_PUBLIC_BUILD_ID: BUILD_ID },
+  // Dev only: let the owner's phone on the home Wi-Fi load the dev server (its IP changes).
+  allowedDevOrigins: ["192.168.*.*", "10.*.*.*", "*.local"],
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {
