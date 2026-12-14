@@ -16,6 +16,7 @@
   --p-700: #6b23c9;
   --p-800: #4e1896;
   --p-900: #36116a;
+  --p-950: #24094a;   /* night page and the Arena floor: deepest purple, never navy */
   /* mint */
   --m-50: #eafff5;
   --m-100: #d2fbe6;
@@ -499,7 +500,7 @@ button.landbar { cursor: pointer; text-align: left; font: inherit; }
 .lvl { z-index: 5; width: 64px; height: 64px; transform: translate(-50%, -50%); background: none; border: 0; padding: 0; cursor: pointer; display: grid; place-items: center; }
 .lvl__base {
   position: relative; display: grid; place-items: start center; width: 60px; height: 56px; padding-top: 3px;
-  border-radius: 50%; background: linear-gradient(#fff, var(--k-50)); box-shadow: 0 5px 0 var(--i-300), 0 9px 10px color-mix(in srgb, var(--k-900) 25%, transparent);
+  border-radius: 50%; background: linear-gradient(#fff, var(--k-50)); box-shadow: 0 5px 0 var(--i-300), 0 9px 10px color-mix(in srgb, var(--p-950) 25%, transparent);
 }
 .lvl__dome {
   display: grid; place-items: center; width: 48px; height: 42px; border-radius: 50%;

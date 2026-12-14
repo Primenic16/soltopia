@@ -126,7 +126,7 @@
 .card__eyebrow { margin: 0; font-weight: 800; color: var(--brand-purple); text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.8rem; }
 .card__source { margin: 0; font-size: 0.85rem; color: var(--ink-soft); }
 .card__source a { color: inherit; }
-.live-error { display: grid; gap: 10px; padding: 14px; border-radius: 14px; background: color-mix(in srgb, var(--k-50) calc(100% - var(--nightmix, 0%)), var(--night-card, #1d1255)); color: color-mix(in srgb, var(--k-900) calc(100% - var(--nightlift, 0%)), var(--p-100)); }
+.live-error { display: grid; gap: 10px; padding: 14px; border-radius: 14px; background: color-mix(in srgb, var(--k-50) calc(100% - var(--nightmix, 0%)), var(--night-card, #1d1255)); color: color-mix(in srgb, var(--p-950) calc(100% - var(--nightlift, 0%)), var(--p-100)); }
 .live-error p { margin: 0; }
 
 .question { display: grid; gap: 14px; }
@@ -420,7 +420,7 @@ a.ui-btn { text-decoration: none; text-align: center; }
 .rival__vs i { color: var(--accent-text); }
 .wallet { border-color: color-mix(in srgb, var(--p-500) 35%, transparent); }
 .wallet a, .linkish, .wallet__row code { color: var(--accent-text); }
-.wallet__error { background: color-mix(in srgb, var(--k-50) calc(100% - var(--nightmix, 0%)), var(--night-card, #1d1255)); color: color-mix(in srgb, var(--k-900) calc(100% - var(--nightlift, 0%)), var(--p-100)); }
+.wallet__error { background: color-mix(in srgb, var(--k-50) calc(100% - var(--nightmix, 0%)), var(--night-card, #1d1255)); color: color-mix(in srgb, var(--p-950) calc(100% - var(--nightlift, 0%)), var(--p-100)); }
 .save__ok { background: color-mix(in srgb, var(--m-50) calc(100% - var(--nightmix, 0%)), var(--night-card, #1d1255)); color: color-mix(in srgb, var(--m-900) calc(100% - var(--nightlift, 0%)), var(--p-100)); }
 .onboard__dots span { background: var(--line); }
 .onboard__dots span.is-on { background: var(--brand-purple); }
