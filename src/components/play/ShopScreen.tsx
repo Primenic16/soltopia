@@ -1,16 +1,16 @@
 "use client";
 // The Topia shop (owner, 2026-12-11: "Earn it by playing"). $TOPIA is earned in the game only:
 // chests come from the Daily Rival and CoinGecko Challenges, coins from missions.
-// Nothing here costs real money. Chests, the streak freeze and characters only: clothes and the Daily Quest
-// were cut (owner 2026-12-14); the old shop is in archive/cuts_2026-12-14.
+// Nothing here costs real money. Chests and the streak freeze only: clothes and the Daily Quest were cut
+// (owner 2026-12-14; old shop in archive/cuts_2026-12-14). Characters live in the collection on Me only
+// (owner 2026-12-14: they repeated here); the shop links to it. Shop with characters: archive/shop_characters_2026-12-14.
 import { useEffect, useState } from "react";
 import { holdShopMusic } from "@/lib/music";
 import type { CampaignIndex } from "@/lib/campaign/types";
 import { progression } from "@/lib/progressionStore";
 import { CHESTS, CUT_RULE, EARN_RULES, STREAK_FREEZE, readTopia, unopened, type ChestSize } from "@/lib/topia";
-import { DEFAULT_LOOK, type PlayerLook } from "@/content/playerLook";
 import { ShareOnX } from "./ShareOnX";
-import { CharacterPicker, milestoneFacts } from "./CharacterPicker";
+import Link from "next/link";
 import { TactileButton } from "@/components/ui";
 import { Highlight } from "@/components/ui/kit";
 import { Hud, PlayShell } from "./PlayShell";
@@ -32,7 +32,6 @@ export function ShopScreen({ campaign }: { campaign: CampaignIndex }) {
       {(p) => {
         const t = readTopia(p.topia);
         const waiting = unopened(t);
-        const look: PlayerLook = p.profile.look ?? DEFAULT_LOOK[p.profile.gender === "male" ? "male" : "female"];
         return (
           <>
             <Hud p={p} campaign={campaign} />
@@ -127,8 +126,15 @@ export function ShopScreen({ campaign }: { campaign: CampaignIndex }) {
                   </TactileButton>
                 </div>
                 {t.balance < STREAK_FREEZE.price && t.freezes < STREAK_FREEZE.max && <p className="shop__note">You need {STREAK_FREEZE.price - t.balance} more $TOPIA. Clear a mission to earn it.</p>}
-                <h3 id="characters" className="shop__h shop__h--sub">Characters</h3>
-                <CharacterPicker look={look} owned={t.owned} balance={t.balance} facts={milestoneFacts(campaign, p)} onChange={(l) => progression.setProfile({ look: l })} title="Unlock a character" />
+                <Link href="/play/me#collection" className="shop__item shop__chars" id="characters">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img className="shop__item-icon" src="/brand/topia-coin.webp" alt="" aria-hidden width={256} height={256} />
+                  <div>
+                    <b>Characters</b>
+                    <p>Unlock them in your collection, on Me.</p>
+                  </div>
+                  <span className="shop__chars-go" aria-hidden>→</span>
+                </Link>
               </section>
             </div>
           </>

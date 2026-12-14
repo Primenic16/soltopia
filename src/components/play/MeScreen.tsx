@@ -1,5 +1,5 @@
 "use client";
-// Me: your character first (the one character maker, saved as you change it), then the Arena, settings and the shop.
+// Me: your character first (the one character maker, saved as you change it), then the Arena, settings and the shop. All character unlocks happen here.
 import Link from "next/link";
 import type { CampaignIndex } from "@/lib/campaign/types";
 import { progression } from "@/lib/progressionStore";
@@ -20,7 +20,7 @@ export function MeScreen({ campaign }: { campaign: CampaignIndex }) {
           <div className="cast me">
             <p className="territory__eyebrow">Me</p>
             <h1 className="territory__title">Your character</h1>
-            <section className="cast__you" aria-labelledby="you-h">
+            <section className="cast__you" id="collection" aria-label="Your characters">
               <CharacterPicker look={currentLook(p)} owned={readTopia(p.topia).owned} balance={readTopia(p.topia).balance} facts={milestoneFacts(campaign, p)} onChange={(l) => progression.setProfile({ look: l })} title={p.profile.name ?? "You"} nav />
             </section>
             <ShareOnX className="me__share" />
@@ -38,7 +38,7 @@ export function MeScreen({ campaign }: { campaign: CampaignIndex }) {
               <Link href="/play/shop" className="me__link">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src="/brand/topia-coin.webp" alt="" className="me__link-art" />
-                <span><b>Topia shop</b><small>Open chests, unlock characters</small></span>
+                <span><b>Topia shop</b><small>Open chests, get a streak freeze</small></span>
               </Link>
             </nav>
           </div>

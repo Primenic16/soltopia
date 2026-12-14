@@ -883,7 +883,7 @@ function CrewScene() {
           <b>{name}:</b> “Okay, okay. You’re the real raider-hunter, not me. Can I join your crew?”
         </p>
         <p className="arena-result__home">Dario and Nathalie join your crew. Play as either one, free.</p>
-        <Link className="ui-btn ui-btn--ghost" href="/play/me">
+        <Link className="ui-btn ui-btn--ghost" href="/play/me#collection">
           See your crew
         </Link>
       </div>

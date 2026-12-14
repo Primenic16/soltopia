@@ -3272,3 +3272,8 @@ html[data-night] .coll__show { --t-bg: var(--p-800); --t-edge: var(--p-700); }
 /* Onboarding: only the two free starters, side by side */
 .coll--starters .coll__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .coll--starters .coll-card__art { height: 140px; }
+/* Shop → collection on Me (owner 2026-12-14: characters only on Me) */
+.shop__chars { color: inherit; text-decoration: none; margin-top: 12px; border: 3px solid var(--p-200); }
+.shop__chars:focus-visible { outline: 3px solid var(--p-500); outline-offset: 2px; }
+.shop__chars-go { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--p-500); color: #fff; font-weight: 900; font-size: 1.2rem; }
+#collection { scroll-margin-top: 90px; }
