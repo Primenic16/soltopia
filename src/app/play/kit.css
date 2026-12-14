@@ -3188,7 +3188,7 @@ html[data-night] .vol__night[aria-checked="true"] { background: var(--p-800); co
 .coll__bigbtn:focus-visible { outline: 3px solid var(--p-500); outline-offset: 4px; border-radius: 16px; }
 .coll__big { position: relative; display: block; height: 210px; width: auto; max-width: 100%; aspect-ratio: 2 / 3; object-fit: contain; object-position: bottom; margin-bottom: 52px; }
 .coll--starters .coll__big { margin-bottom: 30px; }
-.coll__big.is-locked { filter: brightness(0) saturate(0); opacity: 0.35; }
+.coll__big.is-locked, .coll-card__art.is-faded { opacity: 0.5; }
 .coll__inplay, .coll-card__inplay { padding: 3px 10px; border-radius: 999px; background: var(--m-500); color: var(--i-900); font-size: 0.72rem; font-weight: 900; letter-spacing: 0.02em; white-space: nowrap; }
 .coll__inplay { position: absolute; bottom: 10px; left: 50%; translate: -50% 0; font-size: 0.85rem; padding: 6px 14px; }
 .coll__act { position: absolute; bottom: 0; left: 50%; translate: -50% 0; min-height: 44px; padding: 8px 16px; font-size: 0.95rem; white-space: nowrap; }
@@ -3237,11 +3237,7 @@ html[data-night] .vol__night[aria-checked="true"] { background: var(--p-800); co
 .coll-card .coll-stars { justify-self: start; }
 .coll-card__inplay { position: absolute; top: 5px; right: 5px; font-size: 0.62rem; padding: 2px 7px; }
 .coll-card__art { display: block; width: 100%; height: 108px; object-fit: contain; object-position: bottom; align-self: end; }
-.coll-card__shadow { position: relative; background: var(--p-700); opacity: 0.55; -webkit-mask: var(--art) center bottom / contain no-repeat; mask: var(--art) center bottom / contain no-repeat; }
-.coll-card__lock { position: absolute; left: 50%; top: 52%; translate: -50% -50%; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #fff; }
-.coll-card__lock svg { width: 18px; height: 18px; fill: var(--p-700); }
-/* The lock sits on the masked silhouette, so it is drawn by the card instead (masks clip children). */
-.coll-card.is-locked .coll-card__shadow .coll-card__lock { display: none; }
+/* Padlock on locked cards, over the faded art. */
 .coll-card.is-locked::after { content: ""; position: absolute; left: 50%; top: 52px; translate: -50% 0; width: 34px; height: 34px; border-radius: 50%; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%236b23c9' d='M7 10V8a5 5 0 0 1 10 0v2h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zm2 0h6V8a3 3 0 0 0-6 0z'/%3E%3C/svg%3E") center / 18px no-repeat; }
 .coll-card__name { margin-top: 4px; font-weight: 900; font-size: 0.86rem; color: var(--i-900); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .coll-card__price { display: inline-flex; align-items: center; gap: 3px; margin-top: 2px; padding: 1px 8px; border-radius: 999px; background: #fff; font-size: 0.72rem; font-weight: 900; color: var(--p-700); }

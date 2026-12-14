@@ -1,7 +1,7 @@
 "use client";
 // Your characters, as a collection screen (owner 2026-12-14: "like a mobile-game collection screen"; layout pattern
 // only, our own islanders, art and palette). Top: the picked character on a spotlight with an info bubble.
-// Then "Owned n/N" with sort chips, then the grid; characters you don't own are purple silhouettes with a padlock
+// Then "Owned n/N" with sort chips, then the grid; characters you don't own show faded, with a padlock
 // and their $TOPIA price, and tapping one opens the unlock sheet. Every number is real: tier, coin, coin strength,
 // Arena HP, power and price come from content/players, charCoins and powers. There is no "level" in the game, so
 // none is shown. Onboarding reuses the same grid with only the two free starters. $TOPIA is game money only.
@@ -238,13 +238,9 @@ export function CharacterPicker({
               >
                 <Stars tier={c.tier} />
                 {you && <span className="coll-card__inplay">In play</span>}
-                {mine ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img className="coll-card__art" src={charArt(c)} alt="" loading="lazy" />
-                ) : (
-                  <span className="coll-card__art coll-card__shadow" style={{ ["--art" as string]: `url("${charArt(c)}")` }} aria-hidden>
-                  </span>
-                )}
+                {/* Locked: the real art, faded, with the padlock (owner 2026-12-14: full colour, no silhouettes). */}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img className={`coll-card__art${mine ? "" : " is-faded"}`} src={charArt(c)} alt="" loading="lazy" />
                 <span className="coll-card__name">{c.name}</span>
                 {!mine && (
                   <span className="coll-card__price">
