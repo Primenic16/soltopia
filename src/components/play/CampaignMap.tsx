@@ -19,6 +19,7 @@ import type { WorldSummary } from "@/lib/campaign/types";
 import { ARENA_READY, STORY_READY } from "@/lib/arena";
 import { ArenaCard } from "./ArenaCard";
 import { MountainCard } from "./RugMountain";
+import { ScannerCard } from "./ScannerScreen";
 import { readTopia } from "@/lib/topia";
 
 /** How far one world is repaired: fixed spots out of all its spots. */
@@ -61,6 +62,8 @@ export function CampaignMap({ campaign }: { campaign: CampaignIndex }) {
             <section className="territory">
               {/* The Arena: a landmark, not a 7th world. A wide banner above the worlds, so nobody scrolls past them to find it (owner 2026-12-13). */}
               {ARENA_READY && <ArenaCard campaign={campaign} p={p} where="map" />}
+              {/* Arnold's Big Screen: the contract-address checker (owner 2026-12-14; replaces ArnoldBillboard). */}
+              <ScannerCard />
               {/* Rug Mountain (docs/STORY.md): the raiders' lairs, right under the Arena that opens them. */}
               {ARENA_READY && <MountainCard topia={readTopia(p.topia)} />}
               <p className="territory__eyebrow">{campaign.title}</p>

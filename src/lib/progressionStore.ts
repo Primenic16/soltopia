@@ -4,6 +4,7 @@
 import { applyMentorFight, applyIslanderFight, applyVillainFight, toggleGear, type ArenaOutcome } from "./arena";
 import type { VillainId } from "@/content/villains";
 import { buy, buyFreeze, openChest, readTopia, referralReward, shareReward } from "./topia";
+import { chargeScan } from "./scanner/scan";
 import { useSyncExternalStore } from "react";
 import {
   applyMissionResult,
@@ -151,6 +152,14 @@ export const progression = {
     loaded = false;
     const s = load();
     save({ ...s, topia: toggleGear(readTopia(s.topia), gearId) });
+  },
+  /** Pays for one scan on Arnold's market screen. Called only after a scan found the token (lib/scanner/scan.ts). */
+  payScan(price: number) {
+    loaded = false;
+    const s = load();
+    const r = chargeScan(readTopia(s.topia), price);
+    if (r.ok) save({ ...s, topia: r.state });
+    return r.ok;
   },
   /** Buys a store item with $TOPIA. */
   buy(itemId: string, price: number) {
