@@ -25,8 +25,10 @@ import { lookOf, type PlayerLook } from "@/content/playerLook";
 import { asset } from "@/content/assets";
 import { Hud, PlayShell } from "./PlayShell";
 import { ShareOnX } from "./ShareOnX";
+import { celebrate } from "./MomentCard";
+import { arenaMoment, type Moment } from "@/lib/moments";
 import { MENTOR_STORY, VILLAIN_LINES } from "@/content/story";
-import { MENTOR_SENDOFF, LAIR_VILLAINS, villain, villainOfWorld, lairArt, LAIRS_READY, HEAD_CROP, type Villain, type VillainId } from "@/content/villains";
+import { MENTOR_SENDOFF, LAIR_VILLAINS, villain, villainOfWorld, lairArt, LAIRS_READY, HEAD_CROP, villainArt, VILLAIN_ART_READY, type Villain, type VillainId } from "@/content/villains";
 import { MountainList, TrueStoryCard, VillainFigure } from "./RugMountain";
 import { VisualView } from "@/components/chart/Visuals";
 import { boosted, strengthOf, strengthPct, type Strength } from "@/content/charCoins";
@@ -49,6 +51,16 @@ type View =
   | { kind: "result"; world: string; foe?: string; villain?: VillainId; questions: ChoiceStep[]; turns: Turn[]; outcome: ArenaOutcome; award: ArenaAward; myMax: number; foeMax: number };
 
 /** A villain fight runs on its world's lessons; the fortress fights (Syndicate, Masked Council) mix every world. */
+/** The share card for an Arena win: who you beat, with their existing art (lib/moments.ts). */
+function winMoment(world: string, foe?: string, vil?: VillainId): Moment | null {
+  const v = villain(vil);
+  if (v) return arenaMoment({ key: `villain:${v.id}`, name: v.name, art: VILLAIN_ART_READY[v.id]?.includes("ready") ? { src: villainArt(v.id, "ready") } : { slot: "sollie.levelup" } });
+  const c = playerChar(foe);
+  if (c) return arenaMoment({ key: `islander:${c.id}`, name: c.name, art: { src: charArt(c) } });
+  const m = MENTORS[world];
+  return m ? arenaMoment({ key: `mentor:${world}`, name: m.name, art: { slot: m.moods?.proud ?? m.art } }) : null;
+}
+
 const villainWorld = (v: Villain) => v.world ?? ARENA_MENTORS[ARENA_MENTORS.length - 1].world;
 const foeMaxOf = (v?: Villain) => (v ? VILLAIN_HP[v.kind] : ARENA.hp);
 /** Where Forfeit and "back" go after a fight. */
@@ -117,8 +129,12 @@ export function ArenaScreen({ campaign }: { campaign: CampaignIndex }) {
               onDone={(turns, { myMax, foeMax }) => {
                 // Most HP left wins (a knockout leaves the loser on 0). Both maxes include coin strength.
                 const outcome = outcomeOf(hpLeft(lost(turns, "you"), myMax), hpLeft(lost(turns, "them"), foeMax));
+                const before = progression.get();
                 const award = view.villain ? progression.arenaVillain(view.villain, outcome) : view.foe ? progression.arenaIslander(outcome) : progression.arenaFight(view.world, outcome);
                 setView({ kind: "result", world: view.world, foe: view.foe, villain: view.villain, questions: view.questions, turns, outcome, award, myMax, foeMax });
+                // A first win against this opponent pops a share card (once per opponent), plus anything it unlocked.
+                const win = outcome === "win" ? winMoment(view.world, view.foe, view.villain) : null;
+                celebrate(before, campaign, win ? [win] : []);
               }}
             />
           );

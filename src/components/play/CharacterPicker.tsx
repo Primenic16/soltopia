@@ -9,24 +9,16 @@ import { kaching } from "@/lib/sound";
 import { progression } from "@/lib/progressionStore";
 import type { ProgressionState } from "@/lib/progression";
 import type { CampaignIndex } from "@/lib/campaign/types";
-import { worldComplete } from "@/lib/campaign/unlocks";
-import { villainsBeaten } from "@/lib/arena";
-import { readTopia } from "@/lib/topia";
+import { announce } from "./MomentCard";
+import { islanderMoment } from "@/lib/moments";
 import type { PlayerLook } from "@/content/playerLook";
 import { PLAYERS, STARTERS, charArt, charKey, charHp, charOf, charPrice, milestoneText, ownsChar, type MilestoneFacts, type PlayerChar } from "@/content/players";
 import { TactileButton } from "@/components/ui";
 import { powerOf } from "@/content/powers";
 import { CharacterSheet } from "./CharacterSheet";
 
-/** Milestone facts from the save; null when the screen has no campaign (onboarding: starters only). */
-export function milestoneFacts(campaign: CampaignIndex | null, p: ProgressionState): MilestoneFacts | null {
-  if (!campaign) return null;
-  return {
-    worldsDone: campaign.worlds.filter((w) => worldComplete(w, p)).map((w) => w.num),
-    rivalWins: Object.values(p.rival).filter((r) => r.outcome === "win").length,
-    councilBeaten: villainsBeaten(readTopia(p.topia)).includes("mastermind"),
-  };
-}
+/** Milestone facts from the save; null without a campaign (onboarding: starters only). Lives in lib/moments. */
+export { milestoneFacts } from "@/lib/moments";
 
 export function CharacterPicker({
   look,
@@ -60,6 +52,7 @@ export function CharacterPicker({
       choose(c);
       setPick(c);
       setNote(`${c.name} unlocked. You're playing as ${c.name} now.`);
+      announce([islanderMoment(c)]);
       return true;
     }
     return false;
@@ -112,6 +105,7 @@ export function CharacterPicker({
                   if (progression.buy(charKey(pick.id), price)) {
                     choose(pick);
                     setNote(`${pick.name} unlocked. You're playing as ${pick.name} now.`);
+                    announce([islanderMoment(pick)]);
                   }
                 }}
               >

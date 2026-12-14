@@ -12,6 +12,7 @@ import { localDay, progression, useProgression } from "@/lib/progressionStore";
 import { ArtSlot, TactileButton } from "@/components/ui";
 import { Highlight, Icon, StatTile } from "@/components/ui/kit";
 import { Hud, PlayShell } from "./PlayShell";
+import { celebrate } from "./MomentCard";
 import { MissionPlayer } from "./MissionPlayer";
 
 type Quest = { day: string; steps: QuestionStep[]; from: string[]; worlds: string[] };
@@ -56,7 +57,11 @@ export function QuestScreen({ campaign }: { campaign: CampaignIndex }) {
               mission={{ id: `quest-${d.day}`, world: "quest", kind: "story", title: "Daily Quest", goal: "", steps: d.steps }}
               roast={effectiveRoast(p.profile)}
               onExit={() => setView({ kind: "lobby" })}
-              onDone={(score) => setView({ kind: "results", score, award: progression.quest(score.correct, score.total) })}
+              onDone={(score) => {
+                const before = progression.get();
+                setView({ kind: "results", score, award: progression.quest(score.correct, score.total) });
+                celebrate(before, campaign);
+              }}
             />
           );
         }

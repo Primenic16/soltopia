@@ -2973,3 +2973,30 @@ html:has(.play .arena), body:has(.play .arena) { background: #0d0726; }
 .battle__vol { justify-self: center; align-self: center; background: #24166a; color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.14); }
 .battle__vol .vol__more { color: #c9c2ea; }
 @media (max-width: 700px) { .battle .battle__side { grid-template-columns: repeat(3, 1fr) auto; } }
+
+/* Moment card (owner 2026-12-14): a big moment pops a small card to share it on X (components/play/MomentCard.tsx).
+   Flat like the rest of the kit: cream card, ink border and slab shadow, solid backdrop, no blur. */
+.moment { margin: auto; inset: 0; width: min(360px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 0; border: 3px solid var(--c-ink); border-radius: var(--r-xl); background: var(--c-cream); color: var(--c-ink); box-shadow: var(--shadow-lg); overflow: auto; overscroll-behavior: contain; }
+.moment::backdrop { background: rgb(28 16 48 / 0.62); }
+.moment[open] { animation: moment-in 0.28s cubic-bezier(.2, .9, .3, 1.2) both; }
+@keyframes moment-in { from { opacity: 0; transform: translateY(14px) scale(0.96); } }
+@media (prefers-reduced-motion: reduce) { .moment[open] { animation: none; } }
+.moment__art { display: grid; place-items: center; height: 168px; overflow: hidden; background: var(--c-sun-soft); border-bottom: 3px solid var(--c-ink); }
+.moment__art > img, .moment__art > .ui-art { width: auto; height: 148px; max-width: 86%; object-fit: contain; }
+.moment--world .moment__art > img { width: 100%; height: 100%; max-width: none; object-fit: cover; }
+.moment--badge .moment__art { background: var(--c-purple-soft); }
+.moment--islander .moment__art, .moment--arena .moment__art { align-items: end; background: var(--c-sky-soft); }
+.moment--arena .moment__art > .ui-art { height: 160px; }
+/* Full-body art (islanders, villains, 2:3): framed from the waist up so the face reads. */
+.moment--islander .moment__art:has(> img:not(.ui-art)), .moment--arena .moment__art:has(> img:not(.ui-art)) { align-items: start; }
+.moment--islander .moment__art > img:not(.ui-art), .moment--arena .moment__art > img:not(.ui-art) { height: 340px; max-width: none; margin-top: 6px; }
+.moment--mission .moment__art { background: var(--c-mint-soft); }
+.moment__body { display: grid; justify-items: center; gap: 6px; padding: 16px 20px 14px; text-align: center; }
+.moment__eyebrow { margin: 0; font-size: var(--fs-xs); font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase; color: var(--c-purple-deep); }
+.moment__title { margin: 0; font-family: var(--f-head); font-size: var(--fs-xl); font-weight: 900; line-height: 1.15; text-wrap: balance; }
+.moment__line { margin: 0 0 8px; font-size: var(--fs-sm); font-weight: 700; color: var(--c-ink-soft); text-wrap: pretty; }
+.moment__share { width: 100%; }
+.moment__share .share-x__btn { width: 100%; min-height: 48px; justify-content: center; }
+.moment__skip { all: unset; box-sizing: border-box; cursor: pointer; min-height: 44px; padding: 10px 18px; border-radius: var(--r-pill); font-weight: 800; color: var(--c-ink-soft); }
+.moment__skip:hover { color: var(--c-ink); }
+.moment__skip:focus-visible { outline: 3px solid var(--c-purple); outline-offset: 2px; }

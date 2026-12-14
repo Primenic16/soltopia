@@ -15,6 +15,7 @@ import { ArtSlot, TactileButton, Tape } from "@/components/ui";
 import { Highlight, Icon, NextArrow, StatTile } from "@/components/ui/kit";
 import { PlayShell } from "./PlayShell";
 import { MissionPlayer } from "./MissionPlayer";
+import { celebrate } from "./MomentCard";
 
 type Result = { score: Score; passed: boolean; award: Award | null };
 
@@ -25,10 +26,12 @@ export function PlacementRoute({ campaign, worldId, mastery }: { campaign: Campa
   const [result, setResult] = useState<Result | null>(null);
   const onDone = useCallback(
     (score: Score) => {
+      const before = progression.get();
       const r = progression.placement(worldId, mastery.id, { correct: score.correct, total: score.total, conquered: score.conquered, stars: score.stars });
       setResult({ score, passed: r.passed, award: r.award });
+      celebrate(before, campaign);
     },
-    [worldId, mastery.id],
+    [worldId, mastery.id, campaign],
   );
   const pct = Math.round(PLACEMENT_PASS * 100);
   const nextWorld = campaign.worlds.slice(w.num).find((x) => x.status === "live");

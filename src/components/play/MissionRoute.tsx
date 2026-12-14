@@ -28,6 +28,7 @@ import { rivalFor } from "@/content/rivalFlirt";
 import { ACHIEVEMENTS } from "@/content/achievements";
 import { isEarned } from "@/lib/achievements";
 import { ShareOnX } from "./ShareOnX";
+import { celebrate } from "./MomentCard";
 import { ARENA_MENTORS, ARENA_READY } from "@/lib/arena";
 import { readTopia } from "@/lib/topia";
 
@@ -40,10 +41,12 @@ export function MissionRoute({ campaign, mission }: { campaign: CampaignIndex; m
   const world = campaign.worlds.find((w) => w.id === mission.world)!;
   const onDone = useCallback(
     (score: Score) => {
+      const before = progression.get();
       setDone({ score, award: progression.complete({ missionId: mission.id, world: mission.world, stars: score.stars, conquered: score.conquered, mastery: mission.kind === "mastery", correct: score.correct, total: score.total }) });
       play(mission.kind === "mastery" ? "levelup" : "clear");
+      celebrate(before, campaign);
     },
-    [mission.id, mission.kind],
+    [mission.id, mission.kind, mission.world, campaign],
   );
 
   return (

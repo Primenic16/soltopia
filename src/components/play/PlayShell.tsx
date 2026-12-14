@@ -17,6 +17,7 @@ import { MyAvatar } from "@/components/Avatar";
 import { installSounds } from "@/lib/sound";
 import { setTrack } from "@/lib/music";
 import { Welcome } from "./Welcome";
+import { MomentHost } from "./MomentCard";
 import { PlayLoading } from "./PlayLoading";
 import { Creator } from "./Creator";
 import { CAST_READY } from "@/content/players";
@@ -93,12 +94,14 @@ export function PlayShell({ tone, tab, worldId, calm, children }: { tone: "twili
     return (
       <div className={`play play--${tone}${worldId ? " play--world" : ""}`} data-theme={theme} {...tint}>
         {children(p)}
+        <MomentHost />
       </div>
     );
   return (
     <div className={`play play--${tone} play--pill ${calm ? "play--calm" : ""}${worldId ? " play--world" : ""}`} data-theme={theme} {...tint}>
       <PillNav tabs={pillTabs(p)} active={tab} />
       <div className="play__main">{children(p)}</div>
+      <MomentHost />
     </div>
   );
 }
