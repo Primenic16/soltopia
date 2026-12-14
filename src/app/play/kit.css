@@ -2156,7 +2156,10 @@ button.battle__btn:focus-visible, .battle__move:focus-visible { outline: 3px sol
 /* "Fight <mentor> in the Arena" on the lesson-complete screen (owner 2026-12-13). */
 .ui-btn--sun { --face: #ffcf5c; --side: #d9952a; --text: #2a1a05; }
 /* ---------- Islanders (owner 2026-12-13) ---------- */
-.arena__mode--islanders { background: linear-gradient(135deg, #4fb8ff, #2a6fdb); color: #fff; }
+.arena__mode--islanders { background: linear-gradient(135deg, #1d68c0, #1a4fae); color: #fff; }
+/* Light blue on white text failed contrast (2.2:1); the deeper blue keeps both lines above 4.9:1. */
+.arena__mode--islanders span { color: #eaf4ff; }
+.arena__mode--islanders:focus-visible { outline: 3px solid var(--c-sun); outline-offset: 3px; }
 .arena__islanders { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 10px; }
 .islander { all: unset; box-sizing: border-box; position: relative; display: grid; justify-items: center; gap: 2px; width: 100%; padding: 8px 6px 10px; border-radius: 18px; background: linear-gradient(180deg, #efe8ff, #fff); box-shadow: var(--shadow-sm); cursor: pointer; text-align: center; }
 .islander img { width: 100%; aspect-ratio: 3 / 4; object-fit: contain; object-position: bottom; }

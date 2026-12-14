@@ -4,6 +4,7 @@
 import type { ChoiceStep } from "./lesson/types.ts";
 import type { PowerCard } from "../content/powers.ts";
 import { FEATURED_COINS } from "./market/featured.ts";
+import { api } from "./api.ts";
 
 const ALIASES: Record<string, string[]> = {
   bitcoin: ["bitcoin", "btc"],
@@ -54,7 +55,7 @@ export function hintCard(card: PowerCard, q: ChoiceStep): PowerCard | null {
  *  and nothing is charged. */
 export async function fetchPower(kind: string, coin: string, get: typeof fetch = fetch): Promise<PowerCard | null> {
   try {
-    const res = await get(`/api/power?kind=${encodeURIComponent(kind)}&coin=${encodeURIComponent(coin)}`);
+    const res = await get(api(`/api/power?kind=${encodeURIComponent(kind)}&coin=${encodeURIComponent(coin)}`));
     if (!res.ok) return null;
     const card = (await res.json()) as PowerCard;
     return card && typeof card.fetchedAt === "string" ? card : null;
