@@ -323,7 +323,7 @@ export function liveStreak(state: ProgressionState, today: string): number {
 export function migrate(raw: unknown): ProgressionState {
   const state = migrateFields(raw);
   // Character select replaced the creator (2026-12-13): clothes bought with $TOPIA are refunded.
-  // The look stays: charOf() maps it to the starter of the same base (Alex or Sam).
+  // The look stays: charOf() maps it to the starter of the same base (Alex or Rachel).
   if (CAST_READY) {
     const t = readTopia(state.topia);
     const r = refundRetiredClothes(t);

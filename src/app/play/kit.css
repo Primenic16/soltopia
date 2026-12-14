@@ -3382,3 +3382,12 @@ html[data-night] .coll__show { --t-bg: var(--p-800); }
 html[data-night] .coll__owned, html[data-night] .coll__sort { background: var(--p-900); }
 html[data-night] .coll__sort.is-on { background: var(--p-500); }
 html:not([data-night]) .lair-tile.is-locked { color: var(--p-800); }
+/* WCAG AA in the bright day look: white text only on p-500 or deeper (4.5:1+); light fills get purple text. */
+html:not([data-night]) .lair-tile { background: var(--p-600); }
+html:not([data-night]) .lair-tile--summit:not(.is-locked) { background: var(--k-700); }
+html:not([data-night]) .arena__mode--islanders { background: linear-gradient(135deg, var(--p-500), var(--p-600)); }
+html:not([data-night]) .arena__mode--mentor { background: linear-gradient(135deg, var(--k-700), var(--p-600)); }
+html:not([data-night]) .arena__mode:not(.arena__mode--rival) span, html:not([data-night]) .arena .arena__lede, html:not([data-night]) .arena > p, html:not([data-night]) .arena .territory__eyebrow { color: #fff; }
+html:not([data-night]) .mountain__tag { background: var(--k-700); }
+html:not([data-night]) .arena__record, html:not([data-night]) .arena__record span { color: #fff; }
+html:not([data-night]) .play[data-theme="minimal"] .arena .territory__eyebrow { color: #fff !important; } /* sun on p-500 is 2.95:1 */
