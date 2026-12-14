@@ -102,7 +102,7 @@ SOLTOPIA_TARGET=mobile NEXT_PUBLIC_API_BASE=http://localhost:3130 npx next build
 
 1. **Host the API on Cloudflare.** Create a free Cloudflare account (no card needed) and run `npx wrangler login` once. Claude can then set the key as a secret, deploy and test it, but only after your OK. Never commit the key. Then build the app with `NEXT_PUBLIC_API_BASE` set to the Worker's https address.
 2. **Confirm the app id:** `app.soltopia.game` in `capacitor.config.ts`. **It can never change after the first upload to either store.** Change it now if you want something else (it has to be a domain-style id you're happy to own).
-3. **Privacy policy URL** (both stores require one). **Live: https://soltopia.machineprime.workers.dev/privacy** (`src/app/privacy/page.tsx`). Contact: primeforgedevs@gmail.com (`CONTACT` in that file). Use the same address on the store listings. Keep the page true to the code. The original notes follow: It should say: progress is stored on the device; no account; no personal data collected; market data comes from CoinGecko through our server; an optional Solana wallet is used only to sign achievement proofs; there is no real money. It can be a page on the hosted site, e.g. `/privacy`.
+3. **Privacy policy URL** (both stores require one). **Live: https://soltopia.live/privacy** (once the soltopia.live zone is active; until then https://soltopia.machineprime.workers.dev/privacy) (`src/app/privacy/page.tsx`). Contact: primeforgedevs@gmail.com (`CONTACT` in that file). Use the same address on the store listings. Keep the page true to the code. The original notes follow: It should say: progress is stored on the device; no account; no personal data collected; market data comes from CoinGecko through our server; an optional Solana wallet is used only to sign achievement proofs; there is no real money. It can be a page on the hosted site, e.g. `/privacy`.
 
 ### Google Play (first)
 
@@ -137,7 +137,7 @@ Use this in the store descriptions and the review notes. The app has no single A
 - Android (Pixel 8 emulator, Android 17 / API 37): the debug APK installs and runs. Splash, onboarding and Home work, and the live CoinGecko board loads through the API. `/api/rival`, `/api/desk`, `/api/market/candles` and `POST /api/quest` all return 200 from inside the app. Safe areas measure 51 px top and 24 px bottom, and the nav clears the home bar. The status-bar strip and icon colour follow the screen. Back on the first screen minimises the app.
 - On Android 12 and later, the system launch screen shows the app icon on purple (an Android rule), and then the web splash with the full logo plays.
 - iOS: the platform has been added and is portrait only, but it hasn't been run in the Simulator yet (Play first).
-- **Live on Cloudflare (deployed with the owner's OK): https://soltopia.machineprime.workers.dev**
+- **Live on Cloudflare (deployed with the owner's OK): https://soltopia.machineprime.workers.dev**, and **https://soltopia.live** once its zone is active (custom domain in `wrangler.jsonc`; www.soltopia.live redirects to soltopia.live/play). The store app calls the API on workers.dev and shares soltopia.live links (`NEXT_PUBLIC_SITE_URL` in `mobile:build`).
   - The website and every API return 200 (about 0.05 s), and the quest POST works.
   - CORS admits only the app's origins, and the CoinGecko key appears in no response.
   - The key is a Worker secret. KV namespace `soltopia-cache` holds the cache.

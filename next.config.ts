@@ -42,6 +42,19 @@ const nextConfig: NextConfig = {
         images: { unoptimized: true },
       }
     : {}),
+  // soltopia.live (owner's domain, 2026-12-14): www goes to the apex, straight to the game. "/" -> /play is
+  // src/app/page.tsx. A static export has no redirects, so the store build leaves them out.
+  ...(mobile
+    ? {}
+    : {
+        async redirects() {
+          const www = [{ type: "host" as const, value: "www.soltopia.live" }];
+          return [
+            { source: "/", has: www, destination: "https://soltopia.live/play", permanent: true },
+            { source: "/:path+", has: www, destination: "https://soltopia.live/:path+", permanent: true },
+          ];
+        },
+      }),
   turbopack: {
     ...(mobile ? { resolveAlias: { "@/lib/campaign/load": "./src/lib/campaign/load.static.ts" } } : {}),
     ...(cloudflare ? { resolveAlias: { "@/lib/campaign/load": "./src/lib/campaign/load.worker.ts" } } : {}),

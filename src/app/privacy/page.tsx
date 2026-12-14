@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 // Privacy policy for the website and the store apps (Google Play / App Store need a public URL:
-// https://soltopia.machineprime.workers.dev/privacy). Keep it true to the code: if a feature starts
+// https://soltopia.live/privacy; also on soltopia.machineprime.workers.dev). Keep it true to the code: if a feature starts
 // sending new data anywhere, update this page in the same change. Facts checked 2026-12-11.
 export const metadata: Metadata = {
   title: "Privacy policy · Soltopia",

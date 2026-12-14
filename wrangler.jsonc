@@ -5,6 +5,14 @@
   "name": "soltopia",
   "main": ".open-next/worker.js",
   "compatibility_date": "2026-12-01",
+  // soltopia.live (bought 2026-12-14). Custom domains need soltopia.live to be an ACTIVE zone on this
+  // Cloudflare account; check before deploying, and drop "routes" for that deploy if it isn't yet.
+  // workers.dev stays on (the store app's API base and the fallback link).
+  "workers_dev": true,
+  "routes": [
+    { "pattern": "soltopia.live", "custom_domain": true },
+    { "pattern": "www.soltopia.live", "custom_domain": true }
+  ],
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": {
     "directory": ".open-next/assets",
