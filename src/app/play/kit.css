@@ -2918,3 +2918,32 @@ button.battle__btn:focus-visible, .battle__move:focus-visible { outline: 3px sol
 .battle__hp--foe span { background: linear-gradient(270deg, #ff2e63, #ff8a3d); }
 .battle { --navy: #1a1050; --navy-2: #2a1a78; }
 .play:has(> .battle) { background: radial-gradient(120% 70% at 50% 15%, #5a2bd0, #1d0b4a 70%); }
+/* ---------- Arena value pass (owner 2026-12-14: "i mean more value") ----------
+   Not more colour: more light/dark range. The Arena sits on a deep night surface, cards are the mid tones with a hard
+   dark base edge, and the text, HP bars and buttons are the lights. Flat, no blur. */
+html:has(.play .arena), body:has(.play .arena) { background: #0d0726; }
+.play[data-theme="minimal"]:has(.arena) { background: linear-gradient(180deg, #1c0f4d 0%, #0d0726 55%, #07041a 100%); --bg-waves-opacity: 0.06; }
+.play[data-theme="minimal"] .arena .territory__eyebrow { color: #ffcf5c !important; } /* play.css sets eyebrows with !important */
+.play[data-theme="minimal"] .arena .territory__title { color: #fff; }
+.arena .arena__lede, .arena .arena__note, .arena > p { color: #cfc5f2; }
+.arena .arena__record { color: #cfc5f2; }
+.arena .arena__record b { color: #fff; }
+/* Cards: one step lighter than the page, with a hard dark base so they lift off it. */
+.arena__mode { box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.22), 0 6px 0 #04020f; }
+.arena__mode--mountain { background: linear-gradient(135deg, #5a22b8, #2a0f6e); }
+.arena__mode--mentor { background: linear-gradient(135deg, #8a3dff, #5418c8); }
+.lair, .lair--boss { box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.18), 0 5px 0 #04020f; }
+.lair { background: linear-gradient(135deg, #4a24ad, #2a1275); }
+.arena__foe, .arena__gear { box-shadow: 0 5px 0 #04020f; }
+/* The stage: dark edges and sky, the lit floor in the middle where the fighters stand (they sit above this layer). */
+.battle__shade { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(70% 62% at 50% 66%, transparent 32%, rgba(6, 2, 24, 0.62) 100%), linear-gradient(180deg, rgba(6, 2, 24, 0.35), transparent 38%); }
+.battle__arena-bg { filter: saturate(1.6) contrast(1.45) brightness(0.84); }
+/* Surfaces around the stage go near-black, so the moves, the stage and the HP bars are the bright things. */
+.battle { --navy: #0b0624; --navy-2: #24166a; }
+.battle__top, .battle__panel { box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.08); }
+.battle__move { border-color: #4a3aa8; }
+.battle__hp { height: 14px; background: #04020f; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.16); }
+.battle__hp span { background: linear-gradient(90deg, #00e070, #7dffb0); box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.3); }
+.battle__hp--foe span { background: linear-gradient(270deg, #ff2e63, #ff9a3d); }
+.play:has(> .battle) { background: linear-gradient(180deg, #1c0f4d 0%, #07041a 70%); }
+.play:has(> .battle)::before { opacity: 0.06; }

@@ -675,6 +675,8 @@ function Match({ mentor, islander, villain: vil, questions, seed, name, look, my
           {vil && !LAIRS_READY.includes(vil.id) && <span className="battle__tint" aria-hidden />}
           {/* Owner 2026-12-14 ("the arena needs more saturation"): a colour wash on the pastel colosseum, under the fighters. */}
           {!vil && <span className="battle__wash" aria-hidden />}
+          {/* Owner 2026-12-14 ("i mean more value"): dark edges and sky, lit floor, so the stage has real light and shade. */}
+          {!vil && <span className="battle__shade" aria-hidden />}
           {/* The rings are drawn in code on the ring-free floor, where the painted ones were (QC 2026-12-13). */}
           <span className="battle__floor-ring battle__floor-ring--blue" aria-hidden />
           <span className="battle__floor-ring battle__floor-ring--red" aria-hidden />
