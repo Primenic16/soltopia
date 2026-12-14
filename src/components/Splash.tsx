@@ -3,28 +3,46 @@
 import { useEffect, useState } from "react";
 
 /**
- * Opening splash (owner, 2026-12-11): on a purple background only the official logo (logo 67) builds itself:
- * the paper waves pop in, the coin sun rises behind them and the $TOPIA coins fly out of it. No Sollie (owner, 2026-12-11).
- * Plays once per browser session; tap anywhere to skip. Layers are cut from the 4K master into public/brand/splash.
+ * Opening splash (owner, 2026-12-11; redone clean 2026-12-14: "Redo this clean and make the animation").
+ * The official logo 67 builds itself on purple in about 2.4s: the background fades in, the waves sweep up and
+ * the letters pop onto them with a soft squash, the coin sun rises behind them, the $TOPIA coins drop in with a
+ * flip and a bounce, a shine runs across the coins, a short hold, then the app. Transforms and opacity only.
+ * Layers are cut from the 4K master (art/source/logo/splash_layers_4k, smooth alpha) into public/brand/splash2.
+ * Plays once per browser session; tap anywhere to skip. Reduced motion: the still logo, then the app.
  */
 
-// Coin sprites, cut from the 1600×1001 logo: left, top, width, height in px of that frame.
-const FRAME = { w: 1600, h: 1001 };
-const SUN = { x: 211, y: 45, w: 501, h: 372 };
-const COINS = [
-  { x: 1206, y: 25, w: 208, h: 193 },
-  { x: 1364, y: 171, w: 179, h: 173 },
-  { x: 10, y: 283, w: 141, h: 175 },
-  { x: 60, y: 164, w: 148, h: 132 },
-  { x: 1037, y: 3, w: 140, h: 115 },
-  { x: 1444, y: 330, w: 134, h: 126 },
+// Layer boxes in px of the 2400×1487 logo frame (from the cut's meta.json).
+const FRAME = { w: 2400, h: 1487 };
+type Box = { x: number; y: number; w: number; h: number };
+const SUN: Box = { x: 309, y: 59, w: 762, h: 567 };
+const WAVES: Box = { x: -4, y: -4, w: 2408, h: 1494 };
+const LETTERS: Box = { x: 5, y: 719, w: 2383, h: 702 };
+// Small coins, in the order they land.
+const COINS: (Box & { file: string })[] = [
+  { file: "coin4", x: 81, y: 239, w: 228, h: 194 },
+  { file: "coin5", x: 1554, y: -4, w: 217, h: 180 },
+  { file: "coin3", x: 7, y: 428, w: 218, h: 258 },
+  { file: "coin1", x: 1808, y: 29, w: 320, h: 297 },
+  { file: "coin2", x: 2047, y: 250, w: 276, h: 257 },
+  { file: "coin6", x: 2167, y: 499, w: 207, h: 186 },
 ];
-const SUN_CX = SUN.x + SUN.w / 2;
-const SUN_CY = SUN.y + SUN.h / 2;
 const pct = (v: number, of: number) => `${(v / of) * 100}%`;
+const place = (b: Box) => ({ left: pct(b.x, FRAME.w), top: pct(b.y, FRAME.h), width: pct(b.w, FRAME.w), height: pct(b.h, FRAME.h) });
+const src = (file: string) => `/brand/splash2/${file}.webp`;
 
-const TOTAL_MS = 3400;
+const TOTAL_MS = 2450;
 const KEY = "soltopia-splash-seen";
+
+function Shine({ box, file, delay }: { box: Box; file: string; delay: number }) {
+  const mask = `url(${src(file)}) center / 100% 100% no-repeat`;
+  return (
+    <span
+      className="splash__shine"
+      aria-hidden
+      style={{ ...place(box), WebkitMask: mask, mask, ["--delay" as string]: `${delay}ms` }}
+    />
+  );
+}
 
 export function Splash() {
   const [phase, setPhase] = useState<"play" | "leaving" | "gone">("play");
@@ -52,38 +70,21 @@ export function Splash() {
       onClick={() => setPhase("leaving")}
     >
       <div className="splash__stage">
-        <div className="splash__logo" style={{ aspectRatio: `${FRAME.w} / ${FRAME.h}` }}>
-          <img
-            className="splash__sun"
-            src="/brand/splash/coin0.webp"
-            alt=""
-            style={{ left: pct(SUN.x, FRAME.w), top: pct(SUN.y, FRAME.h), width: pct(SUN.w, FRAME.w) }}
-          />
-          {COINS.map((c, i) => {
-            // Start each coin at the sun's centre, measured in the coin's own size.
-            const dx = ((SUN_CX - (c.x + c.w / 2)) / c.w) * 100;
-            const dy = ((SUN_CY - (c.y + c.h / 2)) / c.h) * 100;
-            const spin = i % 2 ? -1 : 1;
-            return (
-              <img
-                key={i}
-                className="splash__coin"
-                src={`/brand/splash/coin${i + 1}.webp`}
-                alt=""
-                style={{
-                  left: pct(c.x, FRAME.w),
-                  top: pct(c.y, FRAME.h),
-                  width: pct(c.w, FRAME.w),
-                  ["--dx" as string]: `${dx}%`,
-                  ["--dy" as string]: `${dy}%`,
-                  ["--spin" as string]: `${spin * (220 + i * 40)}deg`,
-                  ["--delay" as string]: `${1150 + i * 110}ms`,
-                  ["--bob" as string]: `${2.2 + (i % 3) * 0.45}s`,
-                }}
-              />
-            );
-          })}
-          <img className="splash__waves" src="/brand/splash/waves.webp" alt="Soltopia" />
+        <div className="splash__logo" style={{ aspectRatio: `${FRAME.w} / ${FRAME.h}` }} role="img" aria-label="Soltopia">
+          <img className="splash__sun" src={src("coin0")} alt="" style={place(SUN)} />
+          <img className="splash__waves" src={src("waves")} alt="" style={place(WAVES)} />
+          {COINS.map((c, i) => (
+            <img
+              key={c.file}
+              className="splash__coin"
+              src={src(c.file)}
+              alt=""
+              style={{ ...place(c), ["--delay" as string]: `${720 + i * 85}ms`, ["--flip" as string]: i % 2 ? "-1" : "1" }}
+            />
+          ))}
+          <img className="splash__letters" src={src("letters")} alt="" style={place(LETTERS)} />
+          <Shine box={SUN} file="coin0" delay={1520} />
+          {COINS.map((c, i) => <Shine key={c.file} box={c} file={c.file} delay={1600 + i * 40} />)}
         </div>
       </div>
       <p className="splash__skip">tap to skip</p>
