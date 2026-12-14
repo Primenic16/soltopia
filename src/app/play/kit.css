@@ -3411,3 +3411,17 @@ html[data-night] .csheet__art { background: var(--p-800); }
   .coll__big { height: 480px; }
   .coll__info::before { display: block; }
 }
+
+/* Desktop Home: no empty band above the hero (owner 2026-12-14). The card starts ~18px under the greeting and
+   Ellie's head overlaps up into the greeting row (on the right, where there's no text). */
+@media (min-width: 900px) {
+  .play .home .home__hero .sx-hero { margin-top: 0; }
+  .play .home > .home__hero { position: relative; z-index: 2; }
+  .play .home:not(:has(> .home__tour)) > .home__hero { margin-top: -22px; }
+  .play .home .sx-hero__art { pointer-events: none; }
+}
+@media (min-width: 1200px) {
+  .play .home .home__hero .sx-hero { height: 100%; }
+  .play .home.home--back > .arena-card--home, .play .home > .home__steps { margin-top: 0; }
+  .play .home:not(:has(> .home__tour)) > .arena-card--home, .play .home:not(:has(> .home__tour)) > .home__steps { margin-top: -22px; }
+}
