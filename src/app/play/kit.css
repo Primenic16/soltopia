@@ -3391,3 +3391,23 @@ html:not([data-night]) .arena__mode:not(.arena__mode--rival) span, html:not([dat
 html:not([data-night]) .mountain__tag { background: var(--k-700); }
 html:not([data-night]) .arena__record, html:not([data-night]) .arena__record span { color: #fff; }
 html:not([data-night]) .play[data-theme="minimal"] .arena .territory__eyebrow { color: #fff !important; } /* sun on p-500 is 2.95:1 */
+
+/* Characters shown big when you tap them (owner 2026-12-14: "can the characters be displayed in a wayyy bigger way"). */
+.csheet__head { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 10px; }
+.csheet__art { width: 100%; height: min(54dvh, 460px); aspect-ratio: auto; object-fit: contain; object-position: center bottom; border-radius: 22px; background: var(--p-100); padding-top: 12px; box-sizing: border-box; }
+.csheet__who { justify-items: center; }
+.csheet__name { font-size: 2rem; }
+html[data-night] .csheet__art { background: var(--p-800); }
+
+/* Me showcase: the character first and big, the info card under it. */
+.coll__show { grid-template-columns: 1fr; padding: 14px; gap: 6px; }
+.coll__stage { min-height: 0; }
+.coll__big { height: min(50dvh, 430px); margin-bottom: 58px; }
+.coll--starters .coll__big { height: min(40dvh, 340px); margin-bottom: 34px; }
+.coll__spot { left: 18%; right: 18%; bottom: 46px; height: 40px; }
+.coll__info::before { display: none; }
+@media (min-width: 900px) {
+  .coll__show { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); padding: 20px 28px; gap: 24px; }
+  .coll__big { height: 480px; }
+  .coll__info::before { display: block; }
+}
