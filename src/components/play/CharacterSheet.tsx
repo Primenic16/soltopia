@@ -124,7 +124,7 @@ export function CharacterSheet({
               <TactileButton tone="mint" disabled={balance < price} aria-label={`Unlock ${c.name} for ${price} $TOPIA`} onClick={onUnlock}>
                 Unlock · <span className="topia-coin" aria-hidden /> {price.toLocaleString("en-US")}
               </TactileButton>
-              {balance < price && <p className="csheet__note">You need {(price - balance).toLocaleString("en-US")} more $TOPIA.</p>}
+              {balance < price && <p className="csheet__note">You need {(price - balance).toLocaleString("en-US")} more $TOPIA. Clear a mission or beat the Daily Rival to earn it.</p>}
               {c.milestone && <p className="csheet__note">{milestoneText(c.milestone)}.</p>}
             </>
           )}

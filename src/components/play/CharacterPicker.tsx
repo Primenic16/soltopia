@@ -187,7 +187,7 @@ export function CharacterPicker({
           </dl>
           {s.coin && <p className="coll__note">{strengthNote(s)}</p>}
           {!own && pick.milestone && <p className="coll__note">{milestoneText(pick.milestone)}.</p>}
-          {!own && !pick.earned && balance < charPrice(pick) && <p className="coll__note">You need {(charPrice(pick) - balance).toLocaleString("en-US")} more $TOPIA.</p>}
+          {!own && !pick.earned && balance < charPrice(pick) && <p className="coll__note">You need {(charPrice(pick) - balance).toLocaleString("en-US")} more $TOPIA. Clear a mission or beat the Daily Rival to earn it.</p>}
           {note && (
             <p className="shop__ok" role="status">
               {note}

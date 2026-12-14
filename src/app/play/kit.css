@@ -3198,8 +3198,8 @@ html[data-night] .vol__night[aria-checked="true"] { background: var(--p-800); co
 .coll__name { font-family: var(--f-head); font-size: 1.5rem; font-weight: 900; line-height: 1.05; }
 .coll__what { margin: 0 0 4px; font-size: 0.85rem; font-weight: 700; color: var(--i-600); }
 .coll__rows { margin: 0; display: grid; gap: 6px; }
-.coll__rows > div { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-width: 0; }
-.coll__rows dd { margin: 0; font-weight: 900; font-size: 0.88rem; text-align: right; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.coll__rows > div { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 6px; min-width: 0; }
+.coll__rows dd { margin: 0 0 0 auto; font-weight: 900; font-size: 0.88rem; text-align: right; min-width: 0; line-height: 1.2; }
 .coll-tag { flex: none; padding: 2px 8px; border-radius: 999px; font-size: 0.68rem; font-weight: 900; letter-spacing: 0.02em; }
 .coll-tag--sun { background: var(--s-200); color: var(--s-800); }
 .coll-tag--mint { background: var(--m-100); color: var(--m-800); }
