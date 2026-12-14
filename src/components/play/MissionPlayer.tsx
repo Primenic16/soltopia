@@ -9,7 +9,6 @@ import { sollieScale } from "@/content/scale";
 import type { CSSProperties } from "react";
 import type { Mentor } from "@/content/mentors";
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import Link from "next/link";
 import { isQuestion, type CardTv, type DataTable, type Mission, type Phase, type QuestionStep, type Step } from "@/lib/lesson/types";
 import * as engine from "@/lib/lesson/engine";
 import { arrangeSteps, attemptSeed } from "@/lib/lesson/arrange";
@@ -300,11 +299,6 @@ function CardView({ step, mentor, world, pick, onPick }: { step: Extract<Step, {
           {pick !== null && (
             <div className="card__ask-reply" aria-live="polite">
               {mentor ? <MentorSays mentor={mentor} line={step.ask.options[pick].reply} side="left" face /> : <p className="card__text">{step.ask.options[pick].reply}</p>}
-              {step.ask.options[pick].skipTest && (
-                <Link className="ui-btn ui-btn--ghost" href={`/play/${world}/test`}>
-                  Take the skip test
-                </Link>
-              )}
             </div>
           )}
         </div>

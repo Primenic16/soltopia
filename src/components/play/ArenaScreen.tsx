@@ -184,11 +184,7 @@ export function ArenaScreen({ campaign }: { campaign: CampaignIndex }) {
                       <span>{p.rival[rivalDay()] ? "Played today. A new one comes tomorrow." : "Who's the better raider-hunter today? One try a day."}</span>
                       <ModeArt srcs={[`/art/flat/rivals/${rivalFor(p.profile.gender, p.profile.rival)}/hello.webp`]} />
                     </Link>
-                    <div className="arena__mode arena__mode--pvp" aria-disabled>
-                      <b>Find a player</b>
-                      <span>Battle real players. Coming soon: it needs sign-in with X.</span>
-                      <ModeArt srcs={["/art/flat/players/00_alex.webp", "/art/flat/players/00_sam.webp"]} />
-                    </div>
+                    {/* "Find a player" (PvP, disabled) was cut (owner 2026-12-14); its card is in archive/cuts_2026-12-14/README.md. */}
                   </div>
                   <div className="arena__record">
                     <span>

@@ -6,8 +6,6 @@
 import Link from "next/link";
 import type { CampaignIndex } from "@/lib/campaign/types";
 import { computeUnlocks } from "@/lib/campaign/unlocks";
-import { canTakePlacement } from "@/lib/progression";
-import { localDay } from "@/lib/progressionStore";
 import { Hud, PlayShell } from "./PlayShell";
 import { WORLD_FIXES } from "@/content/worldFixes";
 import { STAGES } from "@/content/stages";
@@ -52,9 +50,6 @@ export function CampaignMap({ campaign }: { campaign: CampaignIndex }) {
     <PlayShell tone="twilight" tab="adventure">
       {(p) => {
         const u = computeUnlocks(campaign, p);
-        // Players who said they aren't brand new get offered the skip test of the world they're on.
-        const current = campaign.worlds.find((w) => u.worlds[w.id] === "open");
-        const offerSkip = p.profile.level && p.profile.level !== "new" && current?.mastery && canTakePlacement(p, current.id, localDay()) && !current.missions.some((m) => p.missions[m.id]);
         return (
           <>
             <Hud p={p} campaign={campaign} />
@@ -74,16 +69,6 @@ export function CampaignMap({ campaign }: { campaign: CampaignIndex }) {
                 <Link className="ui-btn ui-btn--mint ui-btn--big" href={missionHref(u.next.world, u.next.id)}>
                   {Object.keys(p.missions).length ? "Continue" : "Start"}: {u.next.title}
                 </Link>
-              )}
-              {offerSkip && current && (
-                <div className="skip">
-                  <p>
-                    <b>You said you&apos;re not brand new.</b> Pass the {current.title} skip test to jump ahead.
-                  </p>
-                  <Link className="ui-btn ui-btn--ghost" href={`/play/${current.id}/test`}>
-                    Take the skip test
-                  </Link>
-                </div>
               )}
               <ol className="missions missions--worlds">
                 {campaign.worlds.map((w) => {

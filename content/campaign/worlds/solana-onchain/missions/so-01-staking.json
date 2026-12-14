@@ -24,8 +24,7 @@
           },
           {
             "label": "Quite a lot",
-            "reply": "Ooh, a fellow explorer! Prove it: take my skip test, or stay and brush up.",
-            "skipTest": true
+            "reply": "Ooh, a fellow explorer! Prove it."
           }
         ]
       },

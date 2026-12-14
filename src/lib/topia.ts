@@ -65,7 +65,6 @@ export const EARN_RULES: { what: string; get: string }[] = [
   { what: "Finish a mission for the first time", get: `+${EARN.missionFirstClear} $TOPIA` },
   { what: "All its real market questions right", get: `+${EARN.conquer} $TOPIA` },
   { what: "Restore a world (pass its CoinGecko Challenge)", get: `+${EARN.worldRestored} $TOPIA and a Coral chest` },
-  { what: "Daily Quest: each right answer", get: `+${EARN.questPerRight}, and a Palm basket` },
   { what: "Play the Daily Rival", get: `+${EARN.rivalPlayed} $TOPIA` },
   { what: "Beat the Daily Rival", get: `+${EARN.rivalWin} $TOPIA and a Driftwood chest` },
   { what: "Keep your streak", get: `+${EARN.streakPerDay} a day, up to ${EARN.streakMax}` },

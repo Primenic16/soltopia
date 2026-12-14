@@ -24,8 +24,7 @@
           },
           {
             "label": "Quite a lot",
-            "reply": "Prove it: take my skip test, or stay and brush up. The fish won't mind.",
-            "skipTest": true
+            "reply": "Prove it. The fish won't mind."
           }
         ]
       },

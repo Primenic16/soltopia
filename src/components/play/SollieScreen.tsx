@@ -1,20 +1,19 @@
 "use client";
-// My Sollie: the companion profile. Sollie's greeting, roast intensity, the
-// player's preferences, stats and achievements. Layout is a functional
-// placeholder until the approved UI design lands.
+// Settings (the one settings page; sound and night mode live in the speaker button). Sollie's greeting, roast
+// and age, badges, the player's name and rival, and the save. Cut 2026-12-14 (owner): the duplicate sound panel,
+// "Your journey" stats, the devnet wallet, goal/experience/daily-goal prefs, the cast link.
 import Link from "next/link";
 import type { ReactNode } from "react";
 import type { CampaignIndex } from "@/lib/campaign/types";
-import { DAILY_GOAL_XP, effectiveRoast, liveStreak, rivalTally } from "@/lib/progression";
+import { effectiveRoast, liveStreak } from "@/lib/progression";
 import { progression, today } from "@/lib/progressionStore";
 import { isEarned, type WorldMastery } from "@/lib/achievements";
 import { ACHIEVEMENTS } from "@/content/achievements";
-import { DAILY_GOALS, GENDERS, GOAL_LINES, GOALS, LEVELS, ROAST } from "@/content/onboarding";
+import { GENDERS, GOAL_LINES, ONBOARDING_COPY, ROAST } from "@/content/onboarding";
 import { rivalFor } from "@/content/rivalFlirt";
 import { sollieGreeting } from "@/content/sollie";
-import { ArtSlot, SoundSettings } from "@/components/ui";
+import { ArtSlot } from "@/components/ui";
 import { Hud, OptionList, PlayShell } from "./PlayShell";
-import { WalletPanel } from "./WalletPanel";
 import { GoldMask } from "./GoldMask";
 import { SavePanel } from "./SavePanel";
 
@@ -26,14 +25,12 @@ const RIVAL_PICK = [
 
 export function SollieScreen({ campaign }: { campaign: CampaignIndex }) {
   const mastery: WorldMastery = Object.fromEntries(campaign.worlds.map((w) => [w.id, w.mastery?.id ?? null]));
-  const totalMissions = campaign.worlds.reduce((n, w) => n + w.missions.length + (w.mastery ? 1 : 0), 0);
 
   return (
     <PlayShell tone="twilight" tab="me">
       {(p) => {
         const streak = liveStreak(p, today());
         const cleared = Object.keys(p.missions).length;
-        const tally = rivalTally(p);
         const level = effectiveRoast(p.profile);
         const roast = ROAST.find((r) => r.id === level)!;
         return (
@@ -64,8 +61,6 @@ export function SollieScreen({ campaign }: { campaign: CampaignIndex }) {
                 </span>
               </Link>
 
-              <Link className="ui-btn ui-btn--mint cast__open" href="/play/cast">Meet the cast and make your look</Link>
-
               <section className="panel" aria-labelledby="roast-h">
                 <h2 id="roast-h">Roast intensity</h2>
                 <div className="segmented" role="radiogroup" aria-label="Roast intensity">
@@ -82,24 +77,8 @@ export function SollieScreen({ campaign }: { campaign: CampaignIndex }) {
                 </label>
               </section>
 
-              <section className="panel" aria-labelledby="sound-h">
-                <h2 id="sound-h">Sound</h2>
-                <SoundSettings />
-              </section>
-
-              <section className="panel stats" aria-labelledby="stats-h">
-                <h2 id="stats-h">Your journey</h2>
-                <dl>
-                  <Stat k="XP" v={p.xp} />
-                  <Stat k="Day streak" v={streak} />
-                  <Stat k="Missions cleared" v={`${cleared}/${totalMissions}`} />
-                  <Stat k="Rival record" v={`${tally.wins}W ${tally.losses}L ${tally.draws}D`} />
-                  <Stat k="Daily goal" v={`${DAILY_GOAL_XP[p.profile.dailyGoal]} XP`} />
-                </dl>
-              </section>
-
               <section className="panel" aria-labelledby="achv-h">
-                <h2 id="achv-h">Achievements</h2>
+                <h2 id="achv-h">Badges</h2>
                 <ul className="achv">
                   {ACHIEVEMENTS.map((a) => {
                     const earned = isEarned(a, p, mastery);
@@ -109,16 +88,12 @@ export function SollieScreen({ campaign }: { campaign: CampaignIndex }) {
                         <div>
                           <b>{a.title}</b>
                           <span>{a.description}</span>
-                          {a.onchain && <span className="achv__chain">Can be recorded on Solana</span>}
                         </div>
                         <span className="achv__state">{earned ? "Earned" : "Locked"}</span>
                       </li>
                     );
                   })}
                 </ul>
-                <div id="devnet">
-                  <WalletPanel p={p} mastery={mastery} />
-                </div>
               </section>
 
               <section className="panel" aria-labelledby="prefs-h">
@@ -144,33 +119,16 @@ export function SollieScreen({ campaign }: { campaign: CampaignIndex }) {
                   />
                   {p.profile.rival === null && <p className="onboard__note">Right now: {rivalFor(p.profile.gender) === "dario" ? "Dario" : "Nathalie"}.</p>}
                 </Pref>
-                <Pref title="Your goal">
-                  <OptionList items={GOALS} value={p.profile.goal as (typeof GOALS)[number]["id"] | null} onPick={(goal) => progression.setProfile({ goal })} />
-                </Pref>
-                <Pref title="Experience">
-                  <OptionList items={LEVELS} value={p.profile.level as (typeof LEVELS)[number]["id"] | null} onPick={(level) => progression.setProfile({ level })} />
-                </Pref>
-                <Pref title="Daily goal">
-                  <OptionList items={DAILY_GOALS} value={p.profile.dailyGoal} onPick={(dailyGoal) => progression.setProfile({ dailyGoal })} />
-                </Pref>
               </section>
 
               <SavePanel p={p} />
+              <p className="onboard__note">{ONBOARDING_COPY.done}</p>
 
             </div>
           </>
         );
       }}
     </PlayShell>
-  );
-}
-
-function Stat({ k, v }: { k: string; v: ReactNode }) {
-  return (
-    <div>
-      <dt>{k}</dt>
-      <dd>{v}</dd>
-    </div>
   );
 }
 

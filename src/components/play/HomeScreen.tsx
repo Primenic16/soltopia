@@ -5,27 +5,21 @@ import { readTopia, unopened } from "@/lib/topia";
 import Link from "next/link";
 import { missionCode } from "@/lib/campaign/code";
 import type { CampaignIndex } from "@/lib/campaign/types";
-import { DAILY_GOAL_XP, liveStreak, missionWeek, rivalTally, xpToday, type ProgressionState } from "@/lib/progression";
-import { progression, rivalDay, today } from "@/lib/progressionStore";
+import { type ProgressionState } from "@/lib/progression";
 import { homeData, type WorldCard } from "@/lib/home";
 import { mentorFor } from "@/content/mentors";
 import { asset } from "@/content/assets";
-import { ActivityCard, Bar, BarChart, Card, Chip, FaceStack, GoButton, HeroCard, HighlightLast, Icon, Slider, StatTile } from "@/components/ui/kit";
+import { ActivityCard, Bar, Card, Chip, FaceStack, GoButton, HeroCard, HighlightLast, Icon } from "@/components/ui/kit";
 import { missionHref } from "./CampaignMap";
 import { PlayShell } from "./PlayShell";
-import { ArnoldBillboard } from "./ArnoldScreens";
 import { MarketStrip } from "./MarketStrip";
 import { ArenaCard } from "./ArenaCard";
 import { ARENA_MENTORS, ARENA_READY } from "@/lib/arena";
-import { rivalFor, RIVALS } from "@/content/rivalFlirt";
 import { demoOn } from "@/lib/campaign/unlocks";
 import { VolumeControl } from "@/components/ui";
 import { STORY_READY } from "@/lib/arena";
 import { GoldMask } from "./GoldMask";
 
-const DAY_LETTERS = ["M", "T", "W", "T", "F", "S", "S"];
-const fmtDay = (day: string) => new Date(`${day}T12:00:00`).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" });
-const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 
 export function HomeScreen({ campaign }: { campaign: CampaignIndex }) {
   return (
@@ -37,17 +31,13 @@ export function HomeScreen({ campaign }: { campaign: CampaignIndex }) {
 
 function Home({ p, campaign }: { p: ProgressionState; campaign: CampaignIndex }) {
   const h = homeData(campaign, p);
-  const day = today();
-  const streak = liveStreak(p, day);
-  const pct = h.playable ? Math.round((h.cleared / h.playable) * 100) : 0;
-  const goal = DAILY_GOAL_XP[p.profile.dailyGoal];
-  const week = missionWeek(p, day);
-  const weekTotal = week.reduce((n, d) => n + d.count, 0);
   const met = h.worlds.filter((w) => w.state === "open" || w.state === "complete");
 
   // Two Homes (owner 2026-12-13: "encourage newcomers to start well and not feel overwhelmed, and those who
-  // come back to pick up where they left"). Newcomers (under 3 missions): one big Start, three first steps,
-  // a one-line market peek. Returning players: Continue first, then today's Rival and Quest, then the rest.
+  // come back to pick up where they left"). Newcomers (under 3 missions): one big Start, two first steps,
+  // a one-line market peek. Returning players: Continue first, then the Arena, worlds, shop and story.
+  // Cut 2026-12-14 (owner): Daily Quest, the Rival card (Rival is in the Arena), stat tiles, island bar, week chart,
+  // streak chip, "What you'll learn", "Meet the cast", Arnold's Billboard. Progress lives in the top bar, Map and results.
   const newbie = h.cleared < NEWCOMER_MISSIONS;
   const name = p.profile.name;
   const where = h.next ? `Mission ${missionCode(h.next.world.num, h.next.mission)}, World ${h.next.world.num}` : "Every open world cleared";
@@ -65,11 +55,6 @@ function Home({ p, campaign }: { p: ProgressionState; campaign: CampaignIndex })
       </div>
       <span className="home__tools">
         <VolumeControl className="home__vol" />
-        {!h.fresh && (
-          <Chip icon={Icon.flame}>
-            <span aria-label={`${streak} day streak`}>{streak}</span>
-          </Chip>
-        )}
       </span>
     </header>
   );
@@ -88,10 +73,7 @@ function Home({ p, campaign }: { p: ProgressionState; campaign: CampaignIndex })
         <FirstSteps p={p} campaign={campaign} />
         <WorldsSection h={h} met={met} />
         {ARENA_READY && <ArenaCard campaign={campaign} p={p} where="home" />}
-        {h.cleared > 0 && <RivalCard p={p} />}
-        {h.cleared > 0 && <QuestCard p={p} day={day} />}
         <TopiaCard p={p} />
-        <LearnCard campaign={campaign} />
       </div>
     );
 
@@ -107,49 +89,11 @@ function Home({ p, campaign }: { p: ProgressionState; campaign: CampaignIndex })
         <Continue h={h} />
       </div>
 
-      {/* Today's two daily things right after Continue (owner 2026-12-13: "organize the screen in order of priority"). */}
-      <RivalCard p={p} />
-      <QuestCard p={p} day={day} />
-
       {ARENA_READY && <ArenaCard campaign={campaign} p={p} where="home" />}
-
-      <div className="home__stats">
-        <StatTile href="/play/map" icon={Icon.target} tone="mint" label="Missions" value={h.cleared} unit="Total" sub={`of ${h.playable}`} />
-        <StatTile href="/play/sollie" icon={Icon.bolt} label="XP" value={p.xp} unit="Total" sub={xpToday(p, day) >= goal ? "Daily goal ✓" : `${xpToday(p, day)}/${goal} today`} />
-        <StatTile href="/play/sollie" icon={Icon.flame} tone="sun" label="Streak" value={streak} unit={streak === 1 ? "day" : "days"} sub={streak ? "in a row" : "Play today"} />
-      </div>
-
-      <Card className="home__island" label="Island progress">
-        <div className="sx-card__head">
-          <div>
-            <h2 className="sx-title">Island progress</h2>
-            <p className="sx-sub">{`${h.cleared} of ${h.playable} missions cleared`}</p>
-          </div>
-          <p className="home__pct">{pct}%</p>
-        </div>
-        <Slider value={pct / 100} label={`Island progress: ${h.cleared} of ${h.playable} missions cleared`} />
-      </Card>
 
       <WorldsSection h={h} met={met} />
 
-      <Card className="home__week" label="Your week">
-        <div className="sx-card__head">
-          <h2 className="sx-title">Your week</h2>
-          <Chip tone={weekTotal ? "mint" : undefined}>{plural(weekTotal, "mission")}</Chip>
-        </div>
-        <BarChart
-          compact={weekTotal === 0}
-          label={`Missions you finished each day this week: ${week.map((d) => `${fmtDay(d.day)} ${d.count}`).join(", ")}`}
-          data={week.map((d, i) => ({ key: d.day, label: DAY_LETTERS[i], value: d.count, highlight: d.isToday, faded: d.isFuture, title: `${fmtDay(d.day)}: ${plural(d.count, "mission")}` }))}
-        />
-        {weekTotal === 0 && <p className="sx-chart__empty">No missions yet this week. Finish one and its bar shows up here.</p>}
-      </Card>
-
-      {/* Arnold's live board (owner picked "Billboard + Arnold's Desk", 2026-12-11). Real CoinGecko data or "No signal". */}
-      <ArnoldBillboard />
-
       <TopiaCard p={p} />
-      <LearnCard campaign={campaign} />
       {STORY_READY && <StoryCard />}
     </div>
   );
@@ -175,10 +119,6 @@ function WorldsSection({ h, met }: { h: ReturnType<typeof homeData>; met: WorldC
             />
           )}
         </span>
-        <span className="home__links">
-          <Link className="cast-link" href="/play/learn">What you&apos;ll learn →</Link>
-          <Link className="cast-link" href="/play/cast">Meet the cast →</Link>
-        </span>
       </div>
       <div className="home__acts">
         {h.worlds.map((w) => (
@@ -196,8 +136,7 @@ function FirstSteps({ p, campaign }: { p: ProgressionState; campaign: CampaignIn
   const mentor = first && mentorFor(first.id);
   const gear = ARENA_MENTORS.find((m) => m.world === first?.id)?.gear.id;
   const steps = [
-    { done: cleared >= 1, title: "Finish your first mission", sub: "Sollie shows you what money is. It opens the Daily Quest too.", href: null },
-    { done: rivalTally(p).played > 0, title: "Try the Daily Rival", sub: "Quick questions on real CoinGecko numbers. Everyone gets the same ones today.", href: "/play/rival" },
+    { done: cleared >= 1, title: "Finish your first mission", sub: "Ellie shows you what money is.", href: null },
     { done: !!gear && readTopia(p.topia).owned.includes(gear), title: `Train in World 1, then face ${mentor?.name ?? "your mentor"} in the Arena`, sub: `A few more missions in World 1 first. Win to earn ${mentor?.name ?? "their"}'s gear.`, href: cleared >= NEWCOMER_MISSIONS && ARENA_READY ? "/play/arena" : null },
   ];
   const now = steps.findIndex((s) => !s.done);
@@ -227,12 +166,11 @@ function FirstSteps({ p, campaign }: { p: ProgressionState; campaign: CampaignIn
   );
 }
 
-/** Judge tour (/play?demo=1): the four things worth seeing in three minutes. */
+/** Judge tour (/play?demo=1): the things worth seeing in three minutes. */
 const TOUR = [
   { href: "/play/desk", title: "Arnold's Desk", sub: "One real coin from CoinGecko, its chart and a question built from today's numbers." },
-  { href: "/play/rival", title: "Daily Rival", sub: "Who's the better raider-hunter today? Same live-data questions, beat your rival's score." },
+  { href: "/play/arena", title: "Arena", sub: "Quiz battles against the mentors, and the Daily Rival on live CoinGecko numbers." },
   { href: "/play/reading-charts/rc-04-moving-averages", title: "World 4: moving averages", sub: "Read a real chart and the averages on it." },
-  { href: "/play/sollie#devnet", title: "Solana devnet achievement", sub: "Finish any mission, then record \"First steps\" on Solana devnet with your wallet. Test network, no real money." },
 ];
 
 function JudgeTour() {
@@ -264,7 +202,7 @@ function Continue({ h }: { h: ReturnType<typeof homeData> }) {
     return (
       <Card label="All cleared">
         <h2 className="sx-title">Every open world is cleared</h2>
-        <p className="sx-sub">New worlds show up here as soon as they open. Daily Rival is waiting meanwhile.</p>
+        <p className="sx-sub">New worlds show up here as soon as they open. The Arena is waiting meanwhile.</p>
       </Card>
     );
   const { mission, world } = h.next;
@@ -337,26 +275,6 @@ function StoryCard() {
   );
 }
 
-/** The table of contents: everything the app teaches. */
-function LearnCard({ campaign }: { campaign: CampaignIndex }) {
-  const missions = campaign.worlds.reduce((n, w) => n + w.missions.length + (w.mastery ? 1 : 0), 0);
-  return (
-    <Card href="/play/learn" className="home__learn" label="What you'll learn">
-      <div className="home__rival-row">
-        <span className="home__learn-icon" aria-hidden>
-          <svg viewBox="0 0 24 24"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z" fill="#8b5cf6" /><path d="M13 4h5.5c.8 0 1.5.7 1.5 1.5v13c0 .8-.7 1.5-1.5 1.5H13z" fill="#c4b5fd" /><path d="M6.5 8h2.5M6.5 11h2.5M15.5 8h2M15.5 11h2" stroke="#fff" strokeWidth="1.6" strokeLinecap="round" /></svg>
-        </span>
-        <div className="home__rival-text">
-          <p className="sx-eyebrow">Table of contents</p>
-          <h2 className="sx-title">What you&apos;ll learn</h2>
-          <p className="sx-sub">{campaign.worlds.length} worlds, {missions} missions. See every lesson, from your first coin to on-chain data.</p>
-        </div>
-        <GoButton size="sm" tone="mint" />
-      </div>
-    </Card>
-  );
-}
-
 /** $TOPIA balance and chests waiting to be opened. */
 function TopiaCard({ p }: { p: ProgressionState }) {
   const t = readTopia(p.topia);
@@ -368,59 +286,10 @@ function TopiaCard({ p }: { p: ProgressionState }) {
         <div className="home__rival-text">
           <p className="sx-eyebrow">Topia shop</p>
           <h2 className="sx-title">{t.balance.toLocaleString("en-US")} $TOPIA</h2>
-          <p className="sx-sub">{waiting ? `${waiting} chest${waiting === 1 ? "" : "s"} waiting to open!` : "Earn chests in the Daily Quest, the Rival and CoinGecko Challenges."}</p>
+          <p className="sx-sub">{waiting ? `${waiting} chest${waiting === 1 ? "" : "s"} waiting to open!` : "Earn chests in the Daily Rival and CoinGecko Challenges."}</p>
         </div>
         <GoButton size="sm" tone="mint" />
       </div>
-    </Card>
-  );
-}
-
-/** Daily Quest: 8–10 mixed questions from everything learned so far. */
-function QuestCard({ p, day }: { p: ProgressionState; day: string }) {
-  const done = p.quests?.[day];
-  const learned = Object.keys(p.missions).length;
-  return (
-    <Card href="/play/quest" className="home__quest" label="Daily Quest">
-      <div className="home__rival-row">
-        <span className="home__quest-icon" aria-hidden>{Icon.target}</span>
-        <div className="home__rival-text">
-          <p className="sx-eyebrow">Daily Quest</p>
-          <h2 className="sx-title">{done ? `Done: ${done.correct} of ${done.total} right` : learned ? "Today's mixed questions" : "Unlocks after Mission 1.1"}</h2>
-          <p className="sx-sub">{done ? "A new mix comes tomorrow." : learned ? `8–10 random questions from the ${learned} mission${learned === 1 ? "" : "s"} you've cleared.` : "Random questions from everything you've learned."}</p>
-        </div>
-        <GoButton size="sm" tone="mint" />
-      </div>
-    </Card>
-  );
-}
-
-function RivalCard({ p }: { p: ProgressionState }) {
-  const r = p.rival[rivalDay()];
-  const t = rivalTally(p);
-  const id = rivalFor(p.profile.gender, p.profile.rival);
-  const name = RIVALS[id].name;
-  const face = asset(`flat.${id}.face`).file;
-  const [him, He] = id === "dario" ? ["him", "He"] : ["her", "She"];
-  const head = !r ? `Beat ${name} today` : r.outcome === "win" ? `You beat ${him} ${r.score}–${r.rivalScore}` : r.outcome === "loss" ? `${He} won ${r.rivalScore}–${r.score}` : `Draw, ${r.score}–${r.rivalScore}`;
-  return (
-    <Card tone="dark" href="/play/rival" className="home__rival" label="Daily Rival">
-      <div className="home__rival-row">
-        {face && <img className="sx-face sx-face--lg" src={face} alt={`${name}, your rival`} />}
-        <div className="home__rival-text">
-          <p className="sx-eyebrow home__rival-eyebrow">Daily Rival</p>
-          <h2 className="sx-title">{head}</h2>
-          <p className="sx-sub">{!r ? "Who's the better raider-hunter today? Same questions, real market data." : "Come back tomorrow for a new one."}</p>
-        </div>
-        <GoButton size="sm" tone="mint" />
-      </div>
-      {t.played > 0 && (
-        <div className="home__rival-tally">
-          <Chip tone="mint">{plural(t.wins, "win")}</Chip>
-          <Chip>{plural(t.losses, "loss", "losses")}</Chip>
-          {t.draws > 0 && <Chip>{plural(t.draws, "draw")}</Chip>}
-        </div>
-      )}
     </Card>
   );
 }

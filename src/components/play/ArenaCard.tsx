@@ -5,21 +5,20 @@ import Link from "next/link";
 import type { CampaignIndex } from "@/lib/campaign/types";
 import { computeUnlocks } from "@/lib/campaign/unlocks";
 import type { ProgressionState } from "@/lib/progression";
-import { rivalDay } from "@/lib/progressionStore";
 import { readTopia } from "@/lib/topia";
 import { ARENA_MENTORS } from "@/lib/arena";
 import { MENTORS } from "@/content/mentors";
 
-/** One line of Arena status: the next mentor to beat (else a rematch), and whether today's Rival is waiting. */
-export function arenaStatus(campaign: CampaignIndex, p: ProgressionState): { line: string; rival: boolean } {
+/** One line of Arena status: the next mentor to beat, else a rematch. No "Daily Rival ready" nudge outside the
+ *  Arena (owner 2026-12-14, cut item 7). */
+export function arenaStatus(campaign: CampaignIndex, p: ProgressionState): { line: string } {
   const u = computeUnlocks(campaign, p);
   const owned = readTopia(p.topia).owned;
   const open = ARENA_MENTORS.filter((m) => u.worlds[m.world] === "open" || u.worlds[m.world] === "complete");
   const next = open.find((m) => !owned.includes(m.gear.id));
   const name = (w: string) => MENTORS[w]?.name ?? "A mentor";
-  const rival = !p.rival[rivalDay()];
   const line = next ? `${name(next.world)} is ready to fight` : open.length ? "Every open mentor beaten · rematch any time" : "Quiz battles on real market data";
-  return { line: rival ? `${line} · Daily Rival ready` : line, rival };
+  return { line };
 }
 
 export function ArenaCard({ campaign, p, where }: { campaign: CampaignIndex; p: ProgressionState; where: "home" | "map" }) {
@@ -34,7 +33,6 @@ export function ArenaCard({ campaign, p, where }: { campaign: CampaignIndex; p: 
         <b className="arena-card__title">Arena</b>
         <span className="arena-card__status">
           {s.line}
-          {s.rival && <i className="arena-card__dot" role="status" aria-label="Today's Rival challenge is waiting" />}
         </span>
       </span>
       <span className="arena-card__go" aria-hidden>

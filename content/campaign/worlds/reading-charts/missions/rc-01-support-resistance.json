@@ -24,8 +24,7 @@
           },
           {
             "label": "Quite a lot",
-            "reply": "A builder already! Prove it: take my skip test, or stay and brush up.",
-            "skipTest": true
+            "reply": "A builder already! Prove it."
           }
         ]
       },

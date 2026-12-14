@@ -1,25 +1,22 @@
 "use client";
 // The Topia shop (owner, 2026-12-11: "Earn it by playing"). $TOPIA is earned in the game only:
-// chests come from the Daily Quest, the Daily Rival and CoinGecko Challenges, coins from missions.
-// Nothing here costs real money. Clothes (designer ee99086) are bought here and worn in the creator.
+// chests come from the Daily Rival and CoinGecko Challenges, coins from missions.
+// Nothing here costs real money. Chests, the streak freeze and characters only: clothes and the Daily Quest
+// were cut (owner 2026-12-14); the old shop is in archive/cuts_2026-12-14.
 import { useEffect, useState } from "react";
 import { holdShopMusic } from "@/lib/music";
-import Link from "next/link";
 import type { CampaignIndex } from "@/lib/campaign/types";
 import { progression } from "@/lib/progressionStore";
 import { CHESTS, CUT_RULE, EARN_RULES, STREAK_FREEZE, readTopia, unopened, type ChestSize } from "@/lib/topia";
-import { CLOTHES, clothesKey, DEFAULT_LOOK, type PlayerLook } from "@/content/playerLook";
-import { PlayerFigure } from "@/components/PlayerFigure";
-import { OUTFITS_READY } from "@/content/outfits";
-import { ClothesShop } from "./ClothesShop";
+import { DEFAULT_LOOK, type PlayerLook } from "@/content/playerLook";
 import { ShareOnX } from "./ShareOnX";
-import { CAST_READY } from "@/content/players";
 import { CharacterPicker, milestoneFacts } from "./CharacterPicker";
 import { TactileButton } from "@/components/ui";
 import { Highlight } from "@/components/ui/kit";
 import { Hud, PlayShell } from "./PlayShell";
 
-const SIZES: ChestSize[] = ["small", "medium", "large"];
+/** Chests you can still win (the small Palm basket came from the Daily Quest, cut 2026-12-14). */
+const SIZES: ChestSize[] = ["medium", "large"];
 
 function Coin() {
   return <span className="topia-coin" aria-hidden />;
@@ -28,7 +25,6 @@ function Coin() {
 export function ShopScreen({ campaign }: { campaign: CampaignIndex }) {
   const [opened, setOpened] = useState<{ id: string; size: ChestSize; topia: number } | null>(null);
   const [bought, setBought] = useState(false);
-  const [boughtClothes, setBoughtClothes] = useState<string | null>(null);
   // The shop has its own song (owner 2026-12-14), crossfading with the learning song.
   useEffect(() => holdShopMusic(), []);
   return (
@@ -90,7 +86,7 @@ export function ShopScreen({ campaign }: { campaign: CampaignIndex }) {
                       <span>
                         <Coin /> {CHESTS[s].topia}
                       </span>
-                      <small>{s === "small" ? "Win: Daily Quest" : s === "medium" ? "Win: beat the Rival" : "Win: CoinGecko Challenge"}</small>
+                      <small>{s === "medium" ? "Win: beat the Rival" : "Win: CoinGecko Challenge"}</small>
                     </li>
                   ))}
                 </ul>
@@ -108,10 +104,6 @@ export function ShopScreen({ campaign }: { campaign: CampaignIndex }) {
                 </ul>
                 <p className="shop__cut">{CUT_RULE}</p>
                 <ShareOnX />
-                <div className="shop__go">
-                  <Link className="ui-btn ui-btn--mint" href="/play/quest">Daily Quest</Link>
-                  <Link className="ui-btn" href="/play/rival">Daily Rival</Link>
-                </div>
               </section>
 
               <section className="shop__store" aria-labelledby="store-h">
@@ -135,64 +127,8 @@ export function ShopScreen({ campaign }: { campaign: CampaignIndex }) {
                   </TactileButton>
                 </div>
                 {t.balance < STREAK_FREEZE.price && t.freezes < STREAK_FREEZE.max && <p className="shop__note">You need {STREAK_FREEZE.price - t.balance} more $TOPIA. Clear a mission to earn it.</p>}
-                {CAST_READY ? (
-                  <>
-                    <h3 id="characters" className="shop__h shop__h--sub">Characters</h3>
-                    <CharacterPicker look={look} owned={t.owned} balance={t.balance} facts={milestoneFacts(campaign, p)} onChange={(l) => progression.setProfile({ look: l })} title="Unlock a character" />
-                  </>
-                ) : (<>
-                <h3 id="clothes" className="shop__h shop__h--sub">Clothes</h3>
-                {OUTFITS_READY ? (
-                  <ClothesShop look={look} topia={t} />
-                ) : (
-                  <>
-                <div className="shop__store-row">
-                  <PlayerFigure look={look} className="shop__fig" />
-                  <ul className="shop__clothes">
-                    {CLOTHES.map((c) => {
-                      const own = t.owned.includes(clothesKey(c.id));
-                      const wearing = look.outfit === c.id;
-                      return (
-                        <li key={c.id} className="shop__item shop__item--clothes">
-                          <span className="shop__clothes-tile" aria-hidden>
-                            {/* eslint-disable-next-line @next/next/no-img-element */}
-                            <img src={c.thumb} alt="" width={512} height={512} />
-                          </span>
-                          <div>
-                            <b>{c.label}</b>
-                            <p>{c.blurb}</p>
-                            {boughtClothes === c.id && <p className="shop__ok" role="status">Bought, and you&apos;re wearing it.</p>}
-                          </div>
-                          {own ? (
-                            <TactileButton tone={wearing ? "ghost" : "mint"} disabled={wearing} onClick={() => progression.setProfile({ look: { ...look, outfit: c.id } })}>
-                              {wearing ? "Wearing" : "Wear"}
-                            </TactileButton>
-                          ) : (
-                            <TactileButton
-                              tone="mint"
-                              disabled={t.balance < c.price}
-                              aria-label={`Buy ${c.label} for ${c.price} $TOPIA`}
-                              onClick={() => {
-                                if (progression.buy(clothesKey(c.id), c.price)) {
-                                  progression.setProfile({ look: { ...look, outfit: c.id } });
-                                  setBoughtClothes(c.id);
-                                }
-                              }}
-                            >
-                              <Coin /> {c.price}
-                            </TactileButton>
-                          )}
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </div>
-                <p className="shop__note">
-                  Change outfits any time in <Link href="/play/cast">your look</Link>. More clothes are being drawn.
-                </p>
-                  </>
-                )}
-                </>)}
+                <h3 id="characters" className="shop__h shop__h--sub">Characters</h3>
+                <CharacterPicker look={look} owned={t.owned} balance={t.balance} facts={milestoneFacts(campaign, p)} onChange={(l) => progression.setProfile({ look: l })} title="Unlock a character" />
               </section>
             </div>
           </>
