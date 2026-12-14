@@ -163,10 +163,6 @@ export function ScannerScreen({ campaign }: { campaign: CampaignIndex }) {
                     />
                   )}
                 </div>
-                <div className="scan__legs" aria-hidden>
-                  <i />
-                  <i />
-                </div>
               </div>
 
               {open ? (
