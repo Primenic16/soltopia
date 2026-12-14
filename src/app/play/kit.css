@@ -3455,3 +3455,68 @@ html[data-night] .csheet__art { background: var(--p-800); }
   .play .home .home__hero .sx-hero__art { height: 460px; right: 28px; max-width: 250px; }
   .play .home .sx-hero__title { font-size: clamp(3.4rem, 4.4vw, 4.6rem); }
 }
+
+/* Arnold's Big Screen at night (owner 2026-12-14: "big screen is still white"). scanner.css is written in palette
+   tokens, so night flips the scale inside .scan / .scan-card only: light fills become deep purples, dark text
+   becomes light. Literal values on purpose (a var() here would point at the remapped name). */
+html[data-night] .scan, html[data-night] .scan-card {
+  --p-50: #24094a; --p-100: #36116a; --p-200: #4e1896; --p-300: #6b23c9; --p-700: #dccaff; --p-800: #efe3ff;
+  --i-100: #36116a; --i-200: #4e1896; --i-500: #b27aff; --i-600: #c9a6ff; --i-700: #efe3ff; --i-900: #f7f2ff;
+  --m-50: #06472c; --m-100: #0a5c3a; --m-300: #0a9e61; --m-700: #14f195; --m-800: #6ff5b8; --m-900: #d2fbe6;
+  --k-50: #5c1426; --k-100: #7a1c34; --k-200: #8f2440; --k-300: #b8304f; --k-600: #ff6b8b; --k-700: #ff9fb5; --k-900: #ffe0e7;
+  --s-50: #4a3300; --s-100: #5c4000; --s-200: #6b4a00; --s-300: #b87600; --s-800: #ffe066;
+  --scan-tile: #36116a; --scan-soft: none; --scan-card-shadow: none;
+  --c-ink: #f7f2ff; --c-ink-soft: #c9a6ff;
+}
+html[data-night] .scan__close, html[data-night] .scan__form, html[data-night] .scan__ranges button, html[data-night] .scan__flag,
+html[data-night] .scan__screen .scan__src .live-src__btn, html[data-night] .scan__bubble, html[data-night] .scan-card__screen,
+html[data-night] .scan-mk { background: #36116a; }
+html[data-night] .scan__input input { background: #24094a; color: #f7f2ff; }
+/* Mint and sun buttons keep dark text. */
+html[data-night] .scan-card__go, html[data-night] .scan .ui-btn--mint, html[data-night] .scan [class*="__go"] { color: #1c1030; }
+html[data-night] .scan button.is-on, html[data-night] .scan [aria-pressed="true"], html[data-night] .scan [aria-selected="true"] { background: #9945ff; color: #fff; }
+
+/* Story 6, How to play (owner 2026-12-14: "this looks so noob"). Three solid colour cards, the character big
+   and standing in the card, then the step and one line. Round arrow chips between the cards. */
+.story__pic--play { background: var(--p-100); }
+.story__steps { padding: 12px; gap: 14px; }
+.story__steps li.story__step { grid-template-rows: minmax(0, 1fr) auto auto; gap: 2px; padding: 8px 6px 12px; border: 0; box-shadow: none; overflow: visible; }
+.story__steps li.story__step--learn { background: var(--m-200); }
+.story__steps li.story__step--fight { background: var(--k-200); }
+.story__steps li.story__step--climb { background: var(--s-200); }
+.story__step-stage { display: flex; align-items: flex-end; justify-content: center; width: 100%; min-height: 0; height: 100%; }
+.story__steps .story__step-art { width: 100%; height: 100%; max-height: none; object-fit: contain; object-position: bottom; }
+.story__steps .villain-fig.story__step-art { height: 100%; }
+.story__steps li.story__step b { font-family: var(--f-head); font-size: clamp(1rem, 2.6vw, 1.6rem); line-height: 1.1; color: var(--i-900); }
+.story__steps li.story__step small { font-size: clamp(0.7rem, 1.5vw, 0.95rem); font-weight: 800; color: var(--i-700); text-align: center; line-height: 1.2; }
+.story__steps li::before { left: 8px; top: 8px; width: 28px; height: 28px; background: #fff; color: var(--p-700); z-index: 1; }
+.story__steps li + li::after { content: ""; left: -19px; top: 44%; width: 24px; height: 24px; z-index: 2; border-radius: 50%; background: var(--p-500) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12h13M13 6l6 6-6 6' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 14px no-repeat; }
+html[data-night] .story__pic--play { background: var(--p-900); }
+html[data-night] .story__step--learn { background: #0a5c3a; }
+html[data-night] .story__step--fight { background: #7a1c34; }
+html[data-night] .story__step--climb { background: #6b4a00; }
+html[data-night] .story__steps li.story__step b { color: #fff; }
+html[data-night] .story__steps li.story__step small { color: var(--p-100); }
+
+/* Story 2, the raid: the gold mask hangs on the studio's clothesline with the prints, pegged like them. */
+.story__mask:not(.story__mask--big) { right: 12%; top: 3%; width: 12%; padding: 0; background: none; box-shadow: none; border-radius: 0; rotate: 7deg; transform-origin: 50% 0; filter: drop-shadow(2px 4px 0 rgba(36, 9, 74, 0.45)); }
+.story__mask:not(.story__mask--big) svg { width: 100%; height: auto; margin-top: 8px; }
+.story__mask:not(.story__mask--big)::before { content: ""; position: absolute; left: 50%; top: 0; width: 7px; height: 16px; translate: -50% 0; border-radius: 2px; background: var(--s-700); box-shadow: inset 2px 0 0 var(--s-500); }
+.story__mask:not(.story__mask--big) { right: 3%; top: 2%; width: 15%; aspect-ratio: 4 / 5; padding: 14% 1.5% 0; box-sizing: border-box; display: grid; place-items: start center; background: #fff8e6; border-radius: 3px; rotate: 5deg; filter: none; box-shadow: 3px 5px 0 rgba(36, 9, 74, 0.35); }
+.story__mask:not(.story__mask--big) svg { width: 88%; margin-top: 0; }
+.story__mask:not(.story__mask--big)::before { top: -7px; width: 8px; height: 18px; }
+.story__mask:not(.story__mask--big) { aspect-ratio: 1; width: 14%; padding: 0; place-items: center; background: #b9a8c6; }
+.story__mask:not(.story__mask--big) svg { width: 80%; filter: drop-shadow(0 0 6px rgba(255, 201, 77, 0.85)); }
+
+/* Night background one step darker (owner 2026-12-14: "can we use darker dark for background? in night mode").
+   Page #12052a (darkest purple), cards stay p-900 so they lift off it; the waves fade further. */
+html[data-night] { --cream: #12052a; }
+html[data-night] body, html[data-night] .play, html[data-night] .play[data-theme], html[data-night]:has(.play), html[data-night] body:has(.play) { background-color: #12052a; }
+html[data-night] .play, html[data-night] .play[data-theme] { --c-bg-app: #12052a; --bg-waves-opacity: 0.12; }
+html[data-night] .play[data-theme="minimal"]::before { opacity: 0.12; }
+/* Story 5, the summit: no card. The gold mask glows in the dark above the Syndicate, the question mark beside it. */
+.story__mask--big { background: none; box-shadow: none; padding: 0; top: 7%; }
+.story__mask--big svg { filter: drop-shadow(0 0 14px rgba(255, 201, 77, 0.7)); }
+.story__mask--big b { color: var(--s-300); }
+html:not([data-night]) .story__summit .story__mask--big b { color: var(--s-200); }
+.story__mask:not(.story__mask--big) { right: 24%; top: 10%; width: 12%; rotate: -4deg; }
