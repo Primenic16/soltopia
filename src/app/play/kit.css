@@ -3277,3 +3277,6 @@ html[data-night] .coll__show { --t-bg: var(--p-800); --t-edge: var(--p-700); }
 .shop__chars:focus-visible { outline: 3px solid var(--p-500); outline-offset: 2px; }
 .shop__chars-go { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--p-500); color: #fff; font-weight: 900; font-size: 1.2rem; }
 #collection { scroll-margin-top: 90px; }
+/* Me collection: the old picker card clipped its contents, which cut the Map/Shop buttons' 3D lip (owner 2026-12-14). */
+#collection.cast__you { overflow: visible; }
+.coll__nav { padding-bottom: 6px; }
