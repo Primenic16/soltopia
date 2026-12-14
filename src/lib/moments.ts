@@ -123,4 +123,5 @@ export function pickMoment(moments: Moment[], seen: ReadonlySet<string>, lastAt:
 export const MAKER_HANDLE = "@primenic_eth";
 
 /** The X post for a moment: what happened, what Soltopia is, the tag. The link is added by shareUrl. */
-export const postText = (m: Moment) => `${m.brag} It's a free game that teaches crypto with Sollie the dodo, made by ${MAKER_HANDLE}. Game money only. Play:`;
+// An empty line between sentences reads better on X (owner 2026-12-14).
+export const postText = (m: Moment) => [m.brag, `It's a free game that teaches crypto with Sollie the dodo, made by ${MAKER_HANDLE}.`, "Game money only. Play:"].join("\n\n");

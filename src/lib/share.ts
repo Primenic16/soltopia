@@ -73,7 +73,11 @@ export function rememberReferrer(search: string) {
   }
 }
 
-export const SHARE_TEXT = "I'm learning crypto on Soltopia with Sollie the dodo, using real market data from CoinGecko. A free game made by @primenic_eth. Game money only. Play:";
+export const SHARE_TEXT = [
+  "I'm learning crypto on Soltopia with Sollie the dodo, using real market data from CoinGecko.",
+  "A free game made by @primenic_eth.",
+  "Game money only. Play:",
+].join("\n\n");
 
 /**
  * The game's public address, from ONE place: NEXT_PUBLIC_SITE_URL (set it once the domain exists),
