@@ -3106,3 +3106,56 @@ html[data-night] .tv__caption a, html[data-night] .card__why b { color: #c9a6ff;
 html[data-night] .play[data-theme] .mission__phase { color: #1b1530; }
 html[data-night] .play[data-theme] .mission__phase.is-practise, html[data-night] .play[data-theme] .mission__phase.is-conquer { color: #fff; }
 html[data-night] .vol__night[aria-checked="true"] { background: #3a2590; color: #fff; }
+
+/* =====================================================================
+   Home + desktop centring (owner 2026-12-14: "can't this be organised better? centered and everything?")
+   Phones (and up to 1199px) keep the single stack, unchanged. From 1200px: one centred container,
+   6 columns, every card full width, two thirds + one third, or exactly half. The DOM stays in phone order;
+   grid areas place the cards. This block replaces the older grid-area rules above, which still named
+   cards that were cut (stats, week, rival, quest...) and squeezed Home into a thin column.
+   ===================================================================== */
+.home__screen { display: none; }
+@media (min-width: 900px) {
+  .play .home.home--back, .play .home.home--new { max-width: 760px; grid-template-columns: minmax(0, 1fr); grid-template-areas: none; gap: var(--sp-5); align-items: start; }
+  .play .home .mstrip, .play .home .home__hello, .play .home .home__tour, .play .home .home__hero, .play .home .home__worlds, .play .home .home__screen,
+  .play .home .home__steps, .play .home .arena-card--home, .play .home .home__topia, .play .home .home__story { grid-area: auto; margin-top: 0; align-self: auto; }
+  .play .home .home__hero .sx-hero { margin-top: 40px; height: auto; min-height: 260px; align-content: center; }
+  .play .home .arena-card--home .arena-card__art { height: auto; aspect-ratio: 16 / 7; }
+  .play .home .home__acts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1200px) {
+  /* Content sits in the middle of the window: the right gap grows to match the nav's 148px on the left. */
+  .play--pill { padding-right: clamp(32px, calc(100% - 1308px), 148px); }
+  /* The side nav stays beside the content instead of at the window's edge. */
+  .sx-nav { left: max(22px, calc(50% - 580px - 128px)); }
+  .play .home.home--back, .play .home.home--new { max-width: 1160px; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--sp-5) var(--sp-5); align-items: stretch; }
+  .play .home.home--back {
+    grid-template-areas:
+      "strip strip strip strip strip strip" "hello hello hello hello hello hello" "tour tour tour tour tour tour"
+      "hero hero hero hero arena arena" "hero hero hero hero screen screen"
+      "worlds worlds worlds worlds worlds worlds" "topia topia topia story story story";
+  }
+  .play .home.home--new {
+    grid-template-areas:
+      "strip strip strip strip strip strip" "hello hello hello hello hello hello" "tour tour tour tour tour tour"
+      "hero hero hero hero steps steps" "worlds worlds worlds worlds worlds worlds"
+      "arena arena arena story story story" "screen screen screen topia topia topia";
+  }
+  .play .home.home--new > .arena-card--home .arena-card__art { min-height: 150px; }
+  .play .home > .mstrip { grid-area: strip; }
+  .play .home > .home__hello { grid-area: hello; }
+  .play .home > .home__tour { grid-area: tour; }
+  .play .home > .home__hero { grid-area: hero; }
+  .play .home > .home__steps { grid-area: steps; margin-top: 40px; align-content: center; }
+  .play .home > .home__worlds { grid-area: worlds; }
+  .play .home > .arena-card--home { grid-area: arena; }
+  .play .home > .home__screen { grid-area: screen; display: grid; }
+  .play .home > .home__topia { grid-area: topia; align-content: center; }
+  .play .home > .home__story { grid-area: story; align-content: center; }
+  .play .home .home__hero .sx-hero { height: calc(100% - 40px); min-height: 280px; }
+  /* Arena fills its cell; the art crops instead of stretching. */
+  .play .home > .arena-card--home .arena-card__art { height: 100%; aspect-ratio: auto; min-height: 200px; }
+  .play .home.home--back > .arena-card--home { margin-top: 40px; }
+  .home__screen .scan-card { margin: 0; height: 100%; }
+  .play .home .home__acts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}

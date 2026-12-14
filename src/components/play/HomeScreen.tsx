@@ -19,6 +19,7 @@ import { demoOn } from "@/lib/campaign/unlocks";
 import { VolumeControl } from "@/components/ui";
 import { STORY_READY } from "@/lib/arena";
 import { GoldMask } from "./GoldMask";
+import { ScannerCard } from "./ScannerScreen";
 
 
 export function HomeScreen({ campaign }: { campaign: CampaignIndex }) {
@@ -73,6 +74,7 @@ function Home({ p, campaign }: { p: ProgressionState; campaign: CampaignIndex })
         <FirstSteps p={p} campaign={campaign} />
         <WorldsSection h={h} met={met} />
         {ARENA_READY && <ArenaCard campaign={campaign} p={p} where="home" />}
+        <BigScreen />
         <TopiaCard p={p} />
       </div>
     );
@@ -90,6 +92,7 @@ function Home({ p, campaign }: { p: ProgressionState; campaign: CampaignIndex })
       </div>
 
       {ARENA_READY && <ArenaCard campaign={campaign} p={p} where="home" />}
+      <BigScreen />
 
       <WorldsSection h={h} met={met} />
 
@@ -253,6 +256,15 @@ function WorldTile({ w }: { w: WorldCard }) {
         <Bar value={w.total ? w.done / w.total : 0} label={`${w.world.title}: ${w.done} of ${w.total}`} />
       )}
     </ActivityCard>
+  );
+}
+
+/** Arnold's Big Screen, desktop only (phones reach it from the Map; Home stays as it was there). */
+function BigScreen() {
+  return (
+    <div className="home__screen">
+      <ScannerCard />
+    </div>
   );
 }
 

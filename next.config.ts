@@ -14,6 +14,11 @@ const nextConfig: NextConfig = {
   // Dev only: let the owner's phone on the home Wi-Fi load the dev server (its IP changes).
   allowedDevOrigins: ["192.168.*.*", "10.*.*.*", "*.local"],
   cacheComponents: true,
+  // Old /play/home links (Home moved to /play on 2026-12-10). A config redirect, not a page that calls
+  // redirect(): that page tripped the dev "instant" check and showed "1 Issue" on every load.
+  async redirects() {
+    return [{ source: "/play/home", destination: "/play", permanent: false }];
+  },
   partialPrefetching: true,
   turbopack: {
     rules: {
