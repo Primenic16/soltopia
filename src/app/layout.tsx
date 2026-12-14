@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   title: "Soltopia",
   description: "Learn to read crypto charts in short lessons with Sollie the dodo, then practise on live market data.",
   appleWebApp: { capable: true, title: "Soltopia", statusBarStyle: "default" },
-  icons: { icon: "/icon-192.png", apple: "/apple-icon.png" },
+  icons: { icon: [{ url: "/favicon.ico", sizes: "48x48" }, { url: "/icon-192.png", type: "image/png", sizes: "192x192" }], apple: "/apple-icon.png" }, // Sollie icon, locked by the owner 2026-12-14
 };
 
 export const viewport: Viewport = {
