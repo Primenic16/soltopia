@@ -753,9 +753,9 @@ button.bars__row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--
 /* ---------- 3. tape banners ---------- */
 .tape { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 0; font-family: var(--font-display), system-ui, sans-serif; font-weight: 400; line-height: 1; }
 .tape__band {
-  display: inline-block; padding: 0.3em 0.7em 0.18em; border: 3px solid var(--ink-line, var(--i-900)); border-radius: 6px;
+  display: inline-block; padding: 0.3em 0.7em 0.18em; border: 3px solid var(--c-edge); border-radius: 6px;
   background: var(--s-500); color: var(--ink-line, var(--i-900)); font-size: clamp(1.6rem, 7vw, 2.2rem); letter-spacing: 0.03em;
-  box-shadow: 0 4px 0 var(--ink-line, var(--i-900)); rotate: -3deg; animation: tape-slap 420ms cubic-bezier(0.2, 0.9, 0.3, 1.4) backwards;
+  box-shadow: 0 4px 0 var(--c-edge-shadow); rotate: -3deg; animation: tape-slap 420ms cubic-bezier(0.2, 0.9, 0.3, 1.4) backwards;
 }
 .tape--mint .tape__band { background: var(--m-300); }
 .tape--pink .tape__band { background: var(--k-300); }
@@ -798,16 +798,16 @@ button.bars__row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--
 
 /* ---------- Sollie's intro: impossible question + roast meter ---------- */
 .onboard__say { margin: 0; font-weight: 800; }
-.onboard__trap { font-family: var(--font-body); font-weight: 900; font-size: clamp(1.05rem, 4vw, 1.3rem); line-height: 1.35; background: color-mix(in srgb, var(--s-50) calc(100% - var(--nightmix, 0%)), var(--night-card, #1d1255)); color: var(--ink-line, var(--i-900)); border: 3px solid var(--ink-line, var(--i-900)); border-radius: 18px; box-shadow: 0 5px 0 var(--ink-line, var(--i-900)); padding: 14px 16px; }
+.onboard__trap { font-family: var(--font-body); font-weight: 900; font-size: clamp(1.05rem, 4vw, 1.3rem); line-height: 1.35; background: color-mix(in srgb, var(--s-50) calc(100% - var(--nightmix, 0%)), var(--night-card, #1d1255)); color: var(--ink-line, var(--i-900)); border: 3px solid var(--c-edge); border-radius: 18px; box-shadow: 0 5px 0 var(--c-edge-shadow); padding: 14px 16px; }
 .onboard__roast { margin: 0; font-family: var(--font-display); font-size: clamp(1.2rem, 5vw, 1.6rem); color: var(--k-600); text-shadow: 2px 2px 0 var(--ink-line, var(--i-900)); animation: answer-shake 420ms ease; }
 .onboard__sollie--react { height: min(200px, 26vh); }
-.roast-meter { width: 100%; display: grid; gap: 10px; background: color-mix(in srgb, var(--s-50) calc(100% - var(--nightmix, 0%)), var(--night-card, #1d1255)); color: var(--ink-line, var(--i-900)); border: 3px solid var(--ink-line, var(--i-900)); border-radius: 18px; box-shadow: 0 5px 0 var(--ink-line, var(--i-900)); padding: 14px; }
+.roast-meter { width: 100%; display: grid; gap: 10px; background: color-mix(in srgb, var(--s-50) calc(100% - var(--nightmix, 0%)), var(--night-card, #1d1255)); color: var(--ink-line, var(--i-900)); border: 3px solid var(--c-edge); border-radius: 18px; box-shadow: 0 5px 0 var(--c-edge-shadow); padding: 14px; }
 .roast-meter h2 { margin: 0; font-size: 1.15rem; }
-.roast-meter__bar { -webkit-appearance: none; appearance: none; width: 100%; height: 22px; border-radius: 99px; border: 3px solid var(--ink-line, var(--i-900)); background: linear-gradient(90deg, var(--m-500), var(--s-500) 50%, var(--k-600)); cursor: pointer; }
-.roast-meter__bar::-webkit-slider-thumb { -webkit-appearance: none; width: 34px; height: 34px; border-radius: 50%; background: color-mix(in srgb, #fff calc(100% - var(--nightmix, 0%)), var(--night-card, #1d1255)); border: 3px solid var(--ink-line, var(--i-900)); box-shadow: 0 3px 0 var(--ink-line, var(--i-900)); }
-.roast-meter__bar::-moz-range-thumb { width: 30px; height: 30px; border-radius: 50%; background: color-mix(in srgb, #fff calc(100% - var(--nightmix, 0%)), var(--night-card, #1d1255)); border: 3px solid var(--ink-line, var(--i-900)); }
+.roast-meter__bar { -webkit-appearance: none; appearance: none; width: 100%; height: 22px; border-radius: 99px; border: 3px solid var(--c-edge); background: linear-gradient(90deg, var(--m-500), var(--s-500) 50%, var(--k-600)); cursor: pointer; }
+.roast-meter__bar::-webkit-slider-thumb { -webkit-appearance: none; width: 34px; height: 34px; border-radius: 50%; background: color-mix(in srgb, #fff calc(100% - var(--nightmix, 0%)), var(--night-card, #1d1255)); border: 3px solid var(--c-edge); box-shadow: 0 3px 0 var(--c-edge-shadow); }
+.roast-meter__bar::-moz-range-thumb { width: 30px; height: 30px; border-radius: 50%; background: color-mix(in srgb, #fff calc(100% - var(--nightmix, 0%)), var(--night-card, #1d1255)); border: 3px solid var(--c-edge); }
 .roast-meter__labels { display: flex; justify-content: space-between; gap: 6px; }
-.roast-meter__labels button { flex: 1; font: inherit; font-weight: 900; padding: 6px 4px; border-radius: 10px; border: 2px solid var(--ink-line, var(--i-900)); background: color-mix(in srgb, #fff calc(100% - var(--nightmix, 0%)), var(--night-card, #1d1255)); color: inherit; cursor: pointer; }
+.roast-meter__labels button { flex: 1; font: inherit; font-weight: 900; padding: 6px 4px; border-radius: 10px; border: 2px solid var(--c-edge); background: color-mix(in srgb, #fff calc(100% - var(--nightmix, 0%)), var(--night-card, #1d1255)); color: inherit; cursor: pointer; }
 .roast-meter__labels button.is-on { background: var(--brand-purple, var(--p-500)); color: #fff; }
 .roast-meter__labels button:disabled { opacity: 0.4; cursor: not-allowed; }
 .roast-meter__sample { margin: 0; font-weight: 800; font-style: italic; }
@@ -816,7 +816,7 @@ button.bars__row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--
 .onboard h1.onboard__trap { font-family: var(--font-body); font-weight: 900; text-transform: none; letter-spacing: 0; }
 .onboard__roast { position: relative; font-family: var(--font-body); font-weight: 900; font-size: 1.1rem; line-height: 1.35; color: var(--ink-line, var(--i-900)); text-shadow: none; background: color-mix(in srgb, var(--s-50) calc(100% - var(--nightmix, 0%)), var(--night-card, #1d1255)); border: 3px solid var(--k-600); border-radius: 18px; box-shadow: 0 5px 0 var(--k-600); padding: 12px 16px; }
 .onboard__roast::before { content: ""; position: absolute; top: -12px; left: 50%; margin-left: -10px; border: 10px solid transparent; border-top: 0; border-bottom: 12px solid var(--k-600); }
-.play--twilight .onboard .choice.is-selected { background: var(--p-500); color: #fff; border-color: var(--ink-line, var(--i-900)); box-shadow: 0 4px 0 var(--ink-line, var(--i-900)); }
+.play--twilight .onboard .choice.is-selected { background: var(--p-500); color: #fff; border-color: var(--p-700); box-shadow: 0 4px 0 var(--p-700); }
 
 /* ---------- world stage: the scene fills the screen, the mentor stands in it ----------
    The stage always shows the scene's full height (3:2 on desktop; cover by height on
@@ -912,7 +912,7 @@ button.bars__row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--
 .door-scene__layer { position: absolute; inset: 0; }
 .secret-tip {
   position: relative; z-index: 2; max-width: 340px; padding: 18px 20px; border-radius: 20px;
-  background: color-mix(in srgb, var(--s-50) calc(100% - var(--nightmix, 0%)), var(--night-card, #1d1255)); border: 3px solid var(--ink-line, var(--i-800)); box-shadow: 0 6px 0 var(--ink-line, var(--i-800)), 0 0 40px color-mix(in srgb, var(--m-500) 45%, transparent);
+  background: color-mix(in srgb, var(--s-50) calc(100% - var(--nightmix, 0%)), var(--night-card, #1d1255)); border: 3px solid var(--c-edge); box-shadow: 0 6px 0 var(--c-edge-shadow), 0 0 40px color-mix(in srgb, var(--m-500) 45%, transparent);
   text-align: center; color: var(--ink);
 }
 .door-scene .secret-tip { width: min(84vw, 340px); margin-top: -34%; }

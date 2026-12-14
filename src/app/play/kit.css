@@ -2982,12 +2982,12 @@ html:has(.play .arena), body:has(.play .arena) { background: var(--p-950); }
 
 /* Moment card (owner 2026-12-14): a big moment pops a small card to share it on X (components/play/MomentCard.tsx).
    Flat like the rest of the kit: cream card, ink border and slab shadow, solid backdrop, no blur. */
-.moment { margin: auto; inset: 0; width: min(360px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 0; border: 3px solid var(--c-ink); border-radius: var(--r-xl); background: var(--c-cream); color: var(--c-ink); box-shadow: var(--shadow-lg); overflow: auto; overscroll-behavior: contain; }
+.moment { margin: auto; inset: 0; width: min(360px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 0; border: 3px solid var(--c-edge); border-radius: var(--r-xl); background: var(--c-cream); color: var(--c-ink); box-shadow: var(--shadow-lg); overflow: auto; overscroll-behavior: contain; }
 .moment::backdrop { background: color-mix(in srgb, var(--p-900) 62%, transparent); }
 .moment[open] { animation: moment-in 0.28s cubic-bezier(.2, .9, .3, 1.2) both; }
 @keyframes moment-in { from { opacity: 0; transform: translateY(14px) scale(0.96); } }
 @media (prefers-reduced-motion: reduce) { .moment[open] { animation: none; } }
-.moment__art { display: grid; place-items: center; height: 168px; overflow: hidden; background: var(--c-sun-soft); border-bottom: 3px solid var(--c-ink); }
+.moment__art { display: grid; place-items: center; height: 168px; overflow: hidden; background: var(--c-sun-soft); border-bottom: 3px solid var(--c-edge); }
 .moment__art > img, .moment__art > .ui-art { width: auto; height: 148px; max-width: 86%; object-fit: contain; }
 .moment--world .moment__art > img { width: 100%; height: 100%; max-width: none; object-fit: cover; }
 .moment--badge .moment__art { background: var(--c-purple-soft); }
