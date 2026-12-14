@@ -11,6 +11,9 @@ export function sourceLabel(endpoint: string): string {
   if (e === "/search/trending") return "Trending search";
   if (e === "/coins/categories") return "Coin categories";
   if (e.startsWith("/exchanges")) return "Exchanges";
+  if (/^\/onchain\/networks\/[^/]+\/tokens\/[^/]+\/info$/.test(e)) return "Onchain token info (GeckoTerminal)";
+  if (/^\/onchain\/networks\/[^/]+\/tokens\/[^/]+$/.test(e)) return "Onchain token data (GeckoTerminal)";
+  if (/\/ohlcv\//.test(e)) return "Onchain pool chart (GeckoTerminal)";
   if (e.startsWith("/onchain")) return "GeckoTerminal onchain pools";
   if (/^\/coins\/[^/]+$/.test(e)) return "Coin data";
   return e;
