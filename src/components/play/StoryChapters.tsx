@@ -9,6 +9,7 @@ import { useReducedMotion } from "motion/react";
 import { STORY_CHAPTERS } from "@/content/story";
 import { villain } from "@/content/villains";
 import { GoldMask } from "./GoldMask";
+import { VolumeControl } from "@/components/ui";
 import { Silhouette, VillainFigure } from "./RugMountain";
 
 /** Set when onboarding finishes; the story then shows once and clears it (PlayShell). Existing players never see it
@@ -123,11 +124,14 @@ export function StoryChapters({ onDone }: { onDone?: () => void }) {
     <section className="story" aria-roledescription="carousel" aria-label="The story of Soltopia">
       <header className="story__head">
         <p className="sx-eyebrow">The story · {i + 1} of {STORY_CHAPTERS.length}</p>
-        {onDone && (
-          <button type="button" className="story__skip" onClick={onDone}>
-            Skip
-          </button>
-        )}
+        <span className="story__tools">
+          <VolumeControl />
+          {onDone && (
+            <button type="button" className="story__skip" onClick={onDone}>
+              Skip
+            </button>
+          )}
+        </span>
       </header>
       <div className="story__track" ref={track} tabIndex={0} aria-label="Chapters. Swipe or use the buttons.">
         {STORY_CHAPTERS.map((c, k) => (

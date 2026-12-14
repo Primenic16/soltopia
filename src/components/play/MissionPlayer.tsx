@@ -21,7 +21,7 @@ import { ARNOLD } from "@/content/arnold";
 import { CandleChart } from "@/components/chart/CandleChart";
 import { Bars, VisualView } from "@/components/chart/Visuals";
 import { FillView, MatchView, OrderView } from "@/components/play/Exercises";
-import { ArtSlot, ProgressBar, SoundToggle, TactileButton, Tape } from "@/components/ui";
+import { ArtSlot, ProgressBar, TactileButton, Tape, VolumeControl } from "@/components/ui";
 import { kaching, play } from "@/lib/sound";
 import { ReactBubble, type Reactor } from "./Motion";
 import { HighlightLast, NextArrow } from "@/components/ui/kit";
@@ -108,7 +108,7 @@ export function MissionPlayer({
         </TactileButton>
         <ProgressBar value={engine.progressRatio(state)} label="Mission progress" />
         <span className={`mission__phase is-${step.phase}`}>{PHASE_LABEL[step.phase]}</span>
-        <SoundToggle className="mission__sound" />
+        <VolumeControl className="mission__sound" />
       </header>
 
       <main className="mission__body" key={`${step.id}-${state.pos}`}>

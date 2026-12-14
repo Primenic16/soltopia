@@ -12,7 +12,7 @@ import { StoryIntro } from "./StoryIntro";
 import { STORY_FIRST_KEY, StoryChapters } from "./StoryChapters";
 import type { CampaignIndex } from "@/lib/campaign/types";
 import { asset } from "@/content/assets";
-import { ArtSlot, StatPill, TactileButton, Logo } from "@/components/ui";
+import { ArtSlot, StatPill, TactileButton, Logo, VolumeControl } from "@/components/ui";
 import { MyAvatar } from "@/components/Avatar";
 import { installSounds } from "@/lib/sound";
 import { setTrack } from "@/lib/music";
@@ -169,6 +169,7 @@ export function Hud({ p, campaign, back }: { p: ProgressionState; campaign: Camp
           <span className="hud__backlabel">{back.label}</span>
         </Link>
       )}
+      <VolumeControl className="hud__vol" />
       <div className="hud__bar">
         <DailyMeter p={p} />
         <HudItem className="hud__streak" icon={Icon.flame} value={streak} label="Streak" title={`${streak} day streak`} />

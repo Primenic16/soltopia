@@ -16,7 +16,7 @@ import { PLAYERS, charArt, charPrice, ownsChar, playerChar, type PlayerChar } fr
 import { fetchPower, PowerCardView } from "./PowerCardView";
 import { milestoneFacts } from "./CharacterPicker";
 import { MENTORS } from "@/content/mentors";
-import { ArtSlot, TactileButton, Tape } from "@/components/ui";
+import { ArtSlot, TactileButton, Tape, VolumeControl } from "@/components/ui";
 import { Highlight, NextArrow } from "@/components/ui/kit";
 import { MyAvatar } from "@/components/Avatar";
 import { PlayerFigure } from "@/components/PlayerFigure";
@@ -760,6 +760,7 @@ function Match({ mentor, islander, villain: vil, questions, seed, name, look, my
           <button type="button" className="battle__btn" onClick={onQuit}>
             Forfeit
           </button>
+          <VolumeControl className="battle__vol" up />
         </div>
         <div className="battle__main">
           <div className="battle__q">

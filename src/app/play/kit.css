@@ -2947,3 +2947,29 @@ html:has(.play .arena), body:has(.play .arena) { background: #0d0726; }
 .battle__hp--foe span { background: linear-gradient(270deg, #ff2e63, #ff9a3d); }
 .play:has(> .battle) { background: linear-gradient(180deg, #1c0f4d 0%, #07041a 70%); }
 .play:has(> .battle)::before { opacity: 0.06; }
+/* ---------- Volume control (owner 2026-12-14: "we'll need a volume toggle for sound") ----------
+   A white pill: the speaker (tap = mute everything) and a caret for the Music / Sound-effects sliders.
+   Muted = coral with a crossed speaker, so the state reads at a glance. */
+.vol { position: relative; flex: none; display: inline-flex; align-items: center; height: 44px; padding: 2px; border-radius: 999px; background: #fff; box-shadow: var(--shadow-sm, 0 2px 8px rgba(40, 20, 90, 0.12)); color: var(--c-ink, #1c1030); }
+.vol__speaker, .vol__more { all: unset; box-sizing: border-box; display: grid; place-items: center; cursor: pointer; -webkit-touch-callout: none; user-select: none; }
+.vol__speaker { width: 40px; height: 40px; border-radius: 50%; }
+.vol__speaker svg { width: 24px; height: 24px; }
+.vol__more { width: 22px; height: 40px; margin-left: -4px; padding-right: 4px; color: #6b6488; border-radius: 0 999px 999px 0; }
+.vol__more svg { width: 12px; height: 12px; transition: rotate 0.15s; }
+.vol.is-open .vol__more svg { rotate: 180deg; }
+.vol__speaker:focus-visible, .vol__more:focus-visible { outline: 3px solid var(--c-purple, #7c4dff); outline-offset: 1px; }
+.vol.is-muted .vol__speaker { background: #ff4d6d; color: #fff; }
+.vol__pop { position: absolute; z-index: 40; right: 0; top: calc(100% + 8px); width: 240px; display: grid; gap: 12px; padding: 14px; border-radius: 18px; background: #fff; color: var(--c-ink, #1c1030); box-shadow: 0 12px 32px rgba(20, 8, 60, 0.28), 0 0 0 1px rgba(40, 20, 90, 0.08); }
+.vol--up .vol__pop { top: auto; bottom: calc(100% + 8px); }
+.vol__row { display: grid; gap: 4px; font-weight: 800; font-size: 0.88rem; }
+.vol__row input { width: 100%; accent-color: var(--c-purple, #7c4dff); }
+.vol__mute { all: unset; box-sizing: border-box; text-align: center; padding: 8px 12px; border-radius: 999px; background: #f1ebff; color: #4a22a3; font-weight: 900; font-size: 0.85rem; cursor: pointer; }
+.vol__mute:focus-visible { outline: 3px solid var(--c-purple, #7c4dff); }
+/* Where it sits. */
+.hud__vol .vol__pop { right: auto; left: 0; }
+.home__tools { flex: none; margin-left: auto; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+.play[data-theme="minimal"] .mission__sound.vol { width: auto; min-width: 0; height: 44px; padding: 2px; display: inline-flex; border-radius: 999px; background: #fff; }
+.story__tools { display: inline-flex; align-items: center; gap: 8px; }
+.battle__vol { justify-self: center; align-self: center; background: #24166a; color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.14); }
+.battle__vol .vol__more { color: #c9c2ea; }
+@media (max-width: 700px) { .battle .battle__side { grid-template-columns: repeat(3, 1fr) auto; } }

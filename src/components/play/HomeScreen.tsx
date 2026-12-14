@@ -19,6 +19,7 @@ import { ArenaCard } from "./ArenaCard";
 import { ARENA_MENTORS, ARENA_READY } from "@/lib/arena";
 import { rivalFor, RIVALS } from "@/content/rivalFlirt";
 import { demoOn } from "@/lib/campaign/unlocks";
+import { VolumeControl } from "@/components/ui";
 import { STORY_READY } from "@/lib/arena";
 import { GoldMask } from "./GoldMask";
 
@@ -62,11 +63,14 @@ function Home({ p, campaign }: { p: ProgressionState; campaign: CampaignIndex })
           {h.fresh ? "Start here: one short mission with Sollie." : newbie ? `Keep going: ${where}` : h.next ? `Pick up where you left off: ${where}` : where}
         </p>
       </div>
-      {!h.fresh && (
-        <Chip icon={Icon.flame}>
-          <span aria-label={`${streak} day streak`}>{streak}</span>
-        </Chip>
-      )}
+      <span className="home__tools">
+        <VolumeControl className="home__vol" />
+        {!h.fresh && (
+          <Chip icon={Icon.flame}>
+            <span aria-label={`${streak} day streak`}>{streak}</span>
+          </Chip>
+        )}
+      </span>
     </header>
   );
 
