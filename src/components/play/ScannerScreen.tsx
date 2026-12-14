@@ -31,6 +31,8 @@ type Open = { target: Target; range: ChartRange; card: InfoCard | null; loading:
 
 const short = (a: string) => (a.length > 14 ? `${a.slice(0, 6)}…${a.slice(-5)}` : a);
 const netLabel = (n: string | null) => NETWORKS.find((x) => x.id === n)?.label ?? "Solana";
+/** Colour class for a % change: mint up, coral down, plain ink when it rounds to 0.0%. */
+const dir = (v: number | null) => (v === null || Math.abs(v) < 0.05 ? "" : v > 0 ? "is-up" : "is-down");
 const RANGE_LABEL: Record<ChartRange, string> = { "1d": "1D", "7d": "7D", "30d": "30D", "1y": "1Y" };
 const RANGE_WORDS: Record<ChartRange, string> = { "1d": "24 hours", "7d": "7 days", "30d": "30 days", "1y": "year" };
 const big = (n: number) => (n >= 1e12 ? `${(n / 1e12).toFixed(2)}T` : n >= 1e9 ? `${(n / 1e9).toFixed(2)}B` : n >= 1e6 ? `${(n / 1e6).toFixed(2)}M` : Math.round(n).toLocaleString("en-US"));
@@ -323,7 +325,7 @@ function Card(props: CardProps) {
       <div className="scan__pricerow">
         <p className="scan__price">{src(c.priceUsd, usdPrice)}</p>
         {c.change24h !== null && (
-          <p className={`scan__chg ${c.change24h >= 0 ? "is-up" : "is-down"}`}>
+          <p className={`scan__chg ${dir(c.change24h)}`}>
             <LiveSource endpoint={c.endpoints.main} fetchedAt={at}>
               {c.change24h >= 0 ? "▲ " : "▼ "}
               {pctChange(c.change24h)}
@@ -358,7 +360,7 @@ function Card(props: CardProps) {
       </ul>
 
       <FullCheck {...props} />
-      {full.kind !== "ok" && <CoinGeckoCredit dark live lead="Data:" coin={c.coingeckoId ?? undefined} extra={new Date(at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })} />}
+      {full.kind !== "ok" && <CoinGeckoCredit live lead="Data:" coin={c.coingeckoId ?? undefined} extra={new Date(at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })} />}
     </div>
   );
 }
@@ -377,9 +379,8 @@ function PriceChart({ points, note, words, symbol, endpoint, fetchedAt, dim }: {
   const pts = v.map((n, i) => `${x(i).toFixed(1)},${y(n).toFixed(1)}`).join(" ");
   const ch = ((v[v.length - 1] - v[0]) / v[0]) * 100;
   const up = ch >= 0;
-  const col = up ? "#14f195" : "#ff6b8b";
   return (
-    <figure className={`scan__chart${dim ? " is-dim" : ""}`}>
+    <figure className={`scan__chart ${up ? "is-up" : "is-down"}${dim ? " is-dim" : ""}`}>
       <figcaption className={up ? "is-up" : "is-down"}>
         <LiveSource endpoint={endpoint} fetchedAt={fetchedAt}>
           {up ? "▲ " : "▼ "}
@@ -390,12 +391,12 @@ function PriceChart({ points, note, words, symbol, endpoint, fetchedAt, dim }: {
       <svg viewBox={`0 0 ${CW} ${CH}`} role="img" aria-label={`${symbol} price over the last ${words}: ${up ? "up" : "down"} ${Math.abs(ch).toFixed(1)}%`}>
         <defs>
           <linearGradient id="scan-fill" x1="0" x2="0" y1="0" y2="1">
-            <stop offset="0" stopColor={col} stopOpacity="0.35" />
-            <stop offset="1" stopColor={col} stopOpacity="0" />
+            <stop offset="0" className="scan__stop" stopOpacity="0.45" />
+            <stop offset="1" className="scan__stop" stopOpacity="0" />
           </linearGradient>
         </defs>
         <polygon points={`${x(0)},${CH - PAD} ${pts} ${x(v.length - 1)},${CH - PAD}`} fill="url(#scan-fill)" />
-        <polyline points={pts} fill="none" stroke={col} strokeWidth="2.4" strokeLinejoin="round" strokeLinecap="round" />
+        <polyline className="scan__line" points={pts} fill="none" strokeWidth="2.4" strokeLinejoin="round" strokeLinecap="round" />
       </svg>
       <p className="scan__range">
         <span>Low {usdPrice(lo)}</span>
@@ -479,7 +480,8 @@ function Flags({ flags, endpoint, at }: { flags: ScanResult["flags"]; endpoint: 
   );
 }
 
-const SPLIT_COLORS = ["#ff6b8b", "#ffd23f", "#14f195", "#7cc4ff"];
+/** Holder split: brand colours only (coral, sun, mint, soft purple). */
+const SPLIT_COLORS = ["var(--coral)", "var(--sun)", "var(--mint)", "var(--purple-soft)"];
 
 function TokenCheck({ r, charged }: { r: ScanResult; charged: number }) {
   const at = r.fetchedAt;
@@ -562,7 +564,7 @@ function TokenCheck({ r, charged }: { r: ScanResult; charged: number }) {
           </ul>
         </>
       )}
-      <CoinGeckoCredit dark live lead="Data:" coin={r.coingeckoId ?? undefined} extra={`onchain data, ${new Date(at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}`} />
+      <CoinGeckoCredit live lead="Data:" coin={r.coingeckoId ?? undefined} extra={`onchain data, ${new Date(at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}`} />
     </div>
   );
 }
@@ -618,7 +620,7 @@ function CoinCheckView({ r, charged }: { r: CoinCheck; charged: number }) {
           <small>The coin&apos;s own site, as listed on CoinGecko.</small>
         </p>
       )}
-      <CoinGeckoCredit dark live lead="Data:" coin={r.id} extra={new Date(at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })} />
+      <CoinGeckoCredit live lead="Data:" coin={r.id} extra={new Date(at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })} />
     </div>
   );
 }
@@ -722,7 +724,7 @@ function Row({ r, data, showVol, onPick }: { r: MarketRow; data: MarketTabData; 
       </button>
       <span className="scan-row__nums">
         <b className="scan-row__price">{src(r.priceUsd, usdPrice)}</b>
-        <span className={`scan-row__chg ${r.change24h === null ? "" : r.change24h >= 0 ? "is-up" : "is-down"}`}>{src(r.change24h, pctChange)}</span>
+        <span className={`scan-row__chg ${dir(r.change24h)}`}>{src(r.change24h, pctChange)}</span>
         {showVol && <small className="scan-row__vol">Vol {src(r.volume24hUsd, usdShort)}</small>}
       </span>
     </li>
@@ -737,8 +739,8 @@ function Spark({ v }: { v: number[] }) {
   const pts = v.map((n, i) => `${((i / (v.length - 1)) * 56).toFixed(1)},${(2 + (1 - (n - lo) / span) * 20).toFixed(1)}`).join(" ");
   const up = v[v.length - 1] >= v[0];
   return (
-    <svg className="scan-row__spark" viewBox="0 0 56 24" aria-hidden>
-      <polyline points={pts} fill="none" stroke={up ? "#14f195" : "#ff6b8b"} strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round" />
+    <svg className={`scan-row__spark ${up ? "is-up" : "is-down"}`} viewBox="0 0 56 24" aria-hidden>
+      <polyline points={pts} fill="none" strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round" />
     </svg>
   );
 }
@@ -750,7 +752,7 @@ export function ScannerCard() {
       <span className="scan-card__screen" aria-hidden>
         <i>LIVE</i>
         <svg viewBox="0 0 120 40">
-          <polyline points="2,30 18,26 30,32 44,18 58,22 72,10 86,16 100,6 118,12" fill="none" stroke="#14f195" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
+          <polyline points="2,30 18,26 30,32 44,18 58,22 72,10 86,16 100,6 118,12" fill="none" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
         </svg>
       </span>
       <span className="scan-card__text">
