@@ -12,11 +12,12 @@ import { StoryIntro } from "./StoryIntro";
 import { STORY_FIRST_KEY, StoryChapters } from "./StoryChapters";
 import type { CampaignIndex } from "@/lib/campaign/types";
 import { asset } from "@/content/assets";
-import { ArtSlot, StatPill, TactileButton, Logo } from "@/components/ui";
+import { ArtSlot, StatPill, TactileButton, Logo, VolumeControl } from "@/components/ui";
 import { MyAvatar } from "@/components/Avatar";
 import { installSounds } from "@/lib/sound";
 import { setTrack } from "@/lib/music";
 import { Welcome } from "./Welcome";
+import { MomentHost } from "./MomentCard";
 import { PlayLoading } from "./PlayLoading";
 import { Creator } from "./Creator";
 import { CAST_READY } from "@/content/players";
@@ -93,12 +94,14 @@ export function PlayShell({ tone, tab, worldId, calm, children }: { tone: "twili
     return (
       <div className={`play play--${tone}${worldId ? " play--world" : ""}`} data-theme={theme} {...tint}>
         {children(p)}
+        <MomentHost />
       </div>
     );
   return (
     <div className={`play play--${tone} play--pill ${calm ? "play--calm" : ""}${worldId ? " play--world" : ""}`} data-theme={theme} {...tint}>
       <PillNav tabs={pillTabs(p)} active={tab} />
       <div className="play__main">{children(p)}</div>
+      <MomentHost />
     </div>
   );
 }
@@ -169,6 +172,7 @@ export function Hud({ p, campaign, back }: { p: ProgressionState; campaign: Camp
           <span className="hud__backlabel">{back.label}</span>
         </Link>
       )}
+      <VolumeControl className="hud__vol" />
       <div className="hud__bar">
         <DailyMeter p={p} />
         <HudItem className="hud__streak" icon={Icon.flame} value={streak} label="Streak" title={`${streak} day streak`} />

@@ -1,23 +1,26 @@
-// The code-made music (lib/music.ts): every track is a clean 4-bar loop with valid notes.
+// The music (lib/music.ts): the learning and shop songs ship with its licence note, and every fight maps to a real song.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { TRACKS, freq, steps } from "../src/lib/music.ts";
+import { existsSync, readFileSync, statSync } from "node:fs";
+import { FIGHT_TRACKS, SONG_FILE, SONGS } from "../src/lib/music.ts";
+import { DUEL_TRACKS } from "../src/lib/duelMusic.ts";
 
-test("notes convert to the right pitch", () => {
-  assert.equal(Math.round(freq("A4")), 440);
-  assert.equal(Math.round(freq("C4")), 262);
-  assert.equal(Math.round(freq("A#0")), 29);
+test("the learning song is in public/, small enough for the web, and credited", () => {
+  const file = `public${SONG_FILE}`;
+  assert.ok(existsSync(file), file);
+  assert.ok(statSync(file).size < 3_000_000, "re-encoded for the web");
+  assert.match(readFileSync("public/audio/CREDITS.md", "utf8"), /StudioKolomna/);
 });
 
-test("each track: 4 bars of 8 steps in every part, valid notes, one pad chord a bar", () => {
-  for (const [id, t] of Object.entries(TRACKS)) {
-    for (const part of [t.lead, t.bass]) {
-      const s = steps(part);
-      assert.equal(s.length, 32, `${id}: 32 steps`);
-      for (const n of s) if (n !== ".") assert.ok(Number.isFinite(freq(n)), `${id}: ${n}`);
-    }
-    for (const d of [t.kick, t.snare, t.hat]) assert.match(steps(d).join(""), /^[x.]{32}$/, id);
-    if (t.pad) assert.equal(t.pad.length, 4, id);
-    assert.ok(t.bpm >= 80 && t.bpm <= 170, id);
-  }
+test("every fight song exists", () => {
+  const all = [...Object.values(FIGHT_TRACKS.mentor), ...Object.values(FIGHT_TRACKS.villain), FIGHT_TRACKS.islander, FIGHT_TRACKS.rival, FIGHT_TRACKS.pvp];
+  for (const id of all) assert.ok(id in DUEL_TRACKS, id);
+});
+
+test("the shop song is in public/, small, credited, and loops inside the file", () => {
+  const file = `public${SONGS.shop.file}`;
+  assert.ok(existsSync(file), file);
+  assert.ok(statSync(file).size < 3_000_000, "re-encoded for the web");
+  assert.match(readFileSync("public/audio/CREDITS.md", "utf8"), /9JackJack8/);
+  for (const s of Object.values(SONGS)) assert.ok(s.start >= 0 && s.start < s.end, s.file);
 });

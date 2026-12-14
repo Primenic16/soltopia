@@ -2,6 +2,7 @@
 // Daily Rival: today's real-data questions (same for everyone, built on the
 // server), played against a fictional rival's fixed score for the day.
 import { ShareOnX } from "./ShareOnX";
+import { celebrate } from "./MomentCard";
 import { TopiaLine } from "./TopiaLine";
 import { CoinGeckoSponsor } from "./CoinGecko";
 import { useCallback, useEffect, useState } from "react";
@@ -79,7 +80,9 @@ export function RivalScreen({ campaign }: { campaign: CampaignIndex }) {
                 reactor={RIVAL}
                 onExit={() => setView({ kind: "lobby" })}
                 onDone={(score) => {
+                  const before = progression.get();
                   setView({ kind: "results", score, award: progression.rival(d.day, score.correct, score.total, d.rivalScore) });
+                  celebrate(before, campaign);
                   void offerRivalReminder(); // store app only
                 }}
               />

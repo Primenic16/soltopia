@@ -74,10 +74,25 @@ export function rememberReferrer(search: string) {
   }
 }
 
-export const SHARE_TEXT = "I'm learning crypto on Soltopia with Sollie the dodo, using real market data from CoinGecko. Game money only. Play free:";
+export const SHARE_TEXT = [
+  "I'm learning crypto on Soltopia with Sollie the dodo, using real market data from CoinGecko.",
+  "A free game made by @primenic_eth.",
+  "Game money only. Play:",
+].join("\n\n");
 
-/** X web intent with the post text and this player's game link. */
-export function shareUrl(origin: string): string {
-  const link = `${origin}/play?ref=${refCode()}`;
-  return `https://twitter.com/intent/tweet?${new URLSearchParams({ text: SHARE_TEXT, url: link })}`;
+/**
+ * The game's public address, from ONE place: NEXT_PUBLIC_SITE_URL (set it once the domain exists),
+ * else the address this page is served from. The mobile app needs the env value (its own origin is local).
+ */
+export function siteUrl(): string {
+  const env = (process.env.NEXT_PUBLIC_SITE_URL ?? "").trim().replace(/\/+$/, "");
+  if (env) return env;
+  // Store app: the WebView origin is localhost, so share the hosted site instead.
+  return api("") || (typeof window === "undefined" ? "" : window.location.origin);
+}
+
+/** X web intent with the post text and this player's game link (?ref= referral code). */
+export function shareUrl(text: string = SHARE_TEXT): string {
+  const link = `${siteUrl()}/play?ref=${refCode()}`;
+  return `https://twitter.com/intent/tweet?${new URLSearchParams({ text, url: link })}`;
 }

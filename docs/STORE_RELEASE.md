@@ -112,7 +112,7 @@ SOLTOPIA_TARGET=mobile NEXT_PUBLIC_API_BASE=http://localhost:3130 npx next build
    keytool -genkey -v -keystore soltopia-upload.jks -keyalg RSA -keysize 2048 -validity 10000 -alias upload
    ```
    Then build the bundle in Android Studio: Build > Generate Signed App Bundle (`.aab`).
-3. **Store listing:** short description (80 characters), full description, the 512×512 icon (`assets/icon-only.png`, resized), a 1024×500 feature graphic, and at least 2 phone screenshots (Claude can make these from the emulator).
+3. **Store listing:** short description (80 characters), full description, the 512×512 icon (`assets/play_store_512.png`, Sollie, owner-locked 2026-12-14), a 1024×500 feature graphic, and at least 2 phone screenshots (Claude can make these from the emulator).
 4. **Content rating** questionnaire (IARC). Answer: no gambling, no real-money purchases, no user-to-user chat. Educational.
 5. **Data safety form:** this matches the privacy policy above. No data collected or shared, except that a wallet address is sent to the server when the player asks for an on-chain achievement proof.
 6. **Financial features declaration.** Play asks every app about this. Answer that the app provides **no** financial services, no trading, no wallets holding funds and no crypto exchange; it is **educational**. Put this in the listing as well (see the framing below).
