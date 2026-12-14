@@ -14,6 +14,7 @@ export function sourceLabel(endpoint: string): string {
   if (/^\/onchain\/networks\/[^/]+\/tokens\/[^/]+\/info$/.test(e)) return "Onchain token info (GeckoTerminal)";
   if (/^\/onchain\/networks\/[^/]+\/tokens\/[^/]+$/.test(e)) return "Onchain token data (GeckoTerminal)";
   if (/\/ohlcv\//.test(e)) return "Onchain pool chart (GeckoTerminal)";
+  if (e === "/onchain/pools/megafilter") return "Onchain pool filter (GeckoTerminal)";
   if (e.startsWith("/onchain")) return "GeckoTerminal onchain pools";
   if (/^\/coins\/[^/]+$/.test(e)) return "Coin data";
   return e;

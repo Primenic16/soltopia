@@ -5,13 +5,14 @@
 // Replaces ArnoldBillboard (cut list 2026-12-14, item 16). Entry point: the Map landmark (ScannerCard).
 import "./scanner.css";
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { CampaignIndex } from "@/lib/campaign/types";
 import { api } from "@/lib/api";
 import { progression } from "@/lib/progressionStore";
 import { EARN_RULES, readTopia } from "@/lib/topia";
 import { ageText, checkAddress, NETWORKS, SCAN_PRICE, scanThenCharge, usdPrice, usdShort, addressKind, type ScanNetwork, type ScanOutcome, type ScanResponse, type ScanResult } from "@/lib/scanner/scan";
 import { dexName } from "@/lib/market/onchain";
+import { pctChange, rowChips, type ListRow, type MarketList } from "@/lib/scanner/lists";
 import { ArtSlot, TactileButton } from "@/components/ui";
 import { ARNOLD } from "@/content/arnold";
 import { CoinGeckoCredit } from "./CoinGecko";
@@ -205,6 +206,19 @@ export function ScannerScreen({ campaign }: { campaign: CampaignIndex }) {
                 </div>
               )}
 
+              {view.kind !== "ok" && view.kind !== "scanning" && view.kind !== "confirm" && (
+                <MarketLists
+                  onPick={(addr) => {
+                    // Free to look; picking a token fills the box and offers the normal paid scan.
+                    setAddress(addr);
+                    setNetwork("solana");
+                    setInputError(null);
+                    if (!broke) setView({ kind: "confirm", address: addr, network: "solana" });
+                    window.scrollTo({ top: 0, behavior: "smooth" });
+                  }}
+                />
+              )}
+
               {view.kind === "ok" && (
                 <TactileButton big tone="primary" className="scan__again" onClick={() => setView({ kind: "idle" })}>
                   Scan another token
@@ -383,5 +397,87 @@ export function ScannerCard() {
         Open
       </span>
     </Link>
+  );
+}
+
+type Lists = { volume: MarketList; gainers: MarketList };
+
+/** The two free lists: Solana tokens most traded today, and the biggest 24h price rises. Tap a token to scan it. */
+function MarketLists({ onPick }: { onPick: (address: string) => void }) {
+  const [state, setState] = useState<{ status: "loading" } | { status: "error" } | { status: "ready"; data: Lists }>({ status: "loading" });
+  useEffect(() => {
+    let live = true;
+    fetch(api("/api/scan/lists"), { cache: "no-store" })
+      .then(async (r) => {
+        const body = await r.json();
+        if (!r.ok) throw new Error();
+        return body as Lists;
+      })
+      .then((data) => live && setState({ status: "ready", data }))
+      .catch(() => live && setState({ status: "error" }));
+    return () => {
+      live = false;
+    };
+  }, []);
+
+  if (state.status === "loading") return <p className="scan-lists__msg">Loading today&apos;s market lists…</p>;
+  if (state.status === "error") return <p className="scan-lists__msg">The market lists can&apos;t reach CoinGecko right now. Arnold never fills the gap with made-up numbers.</p>;
+  const { volume, gainers } = state.data;
+  return (
+    <div className="scan-lists">
+      <MarketListCard title="Most traded today" sub="Solana tokens with the most trading in 24 hours" list={volume} onPick={onPick} />
+      <MarketListCard title="Biggest price rises today" sub="Solana tokens whose price rose most in 24 hours" warn="Big jumps often fall just as fast. Facts, not advice." list={gainers} onPick={onPick} />
+      <p className="scan-lists__floor">Free to look. Only pools with at least $50k in them are listed. Tap a token to scan it for {SCAN_PRICE} $TOPIA.</p>
+    </div>
+  );
+}
+
+function MarketListCard({ title, sub, warn, list, onPick }: { title: string; sub: string; warn?: string; list: MarketList; onPick: (address: string) => void }) {
+  const now = Date.parse(list.fetchedAt);
+  const na = <span className="scan__na">n/a</span>;
+  const src = (v: number | null, text: (n: number) => string) => (v === null ? na : <LiveSource endpoint={list.endpoint} fetchedAt={list.fetchedAt}>{text(v)}</LiveSource>);
+  return (
+    <section className="scan-list" aria-label={title}>
+      <h2 className="scan-list__h">{title}</h2>
+      <p className="scan-list__sub">{sub}</p>
+      {warn && <p className="scan-list__warn">{warn}</p>}
+      {list.rows.length === 0 ? (
+        <p className="scan-lists__msg">No token passes the floor right now.</p>
+      ) : (
+        <ol className="scan-list__rows">
+          {list.rows.map((r: ListRow) => {
+            const chips = rowChips(r, now);
+            return (
+              <li key={r.address} className="scan-row">
+                <button type="button" className="scan-row__pick" onClick={() => onPick(r.address)} aria-label={`Scan ${r.symbol} for ${SCAN_PRICE} $TOPIA`}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  {r.imageUrl ? <img src={r.imageUrl} alt="" width={32} height={32} className="scan-row__logo" loading="lazy" /> : <span className="scan-row__logo is-empty" aria-hidden>{r.symbol.slice(0, 1)}</span>}
+                  <span className="scan-row__id">
+                    <b>{r.symbol}</b>
+                    <small>
+                      {r.name} · <span className="scan__mono">{short(r.address)}</span>
+                    </small>
+                    {chips.length > 0 && (
+                      <span className="scan-row__chips">
+                        {chips.map((c) => (
+                          <i key={c.id} className={`scan-chip is-${c.level}`}>
+                            {c.label}
+                          </i>
+                        ))}
+                      </span>
+                    )}
+                  </span>
+                </button>
+                <span className="scan-row__nums">
+                  <b className="scan-row__price">{src(r.priceUsd, usdPrice)}</b>
+                  <span className={`scan-row__chg ${r.change24h === null ? "" : r.change24h >= 0 ? "is-up" : "is-down"}`}>{src(r.change24h, pctChange)}</span>
+                  <small className="scan-row__vol">Vol {src(r.volume24hUsd, usdShort)}</small>
+                </span>
+              </li>
+            );
+          })}
+        </ol>
+      )}
+    </section>
   );
 }

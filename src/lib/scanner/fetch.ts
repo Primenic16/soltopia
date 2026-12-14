@@ -8,6 +8,7 @@ import "server-only";
 //   /onchain/networks/{net}/pools/{pool}/ohlcv/{tf} the chart, priced in USD for this token
 import { cacheLife } from "next/cache";
 import { cgGet, CoinGeckoError } from "@/lib/coingecko/client";
+import { buildList, FLOORS, parsePoolList, type ListKind, type MarketList } from "./lists";
 import { buildResult, firstPoolAt, parsePools, timeframeFor, type ScanNetwork, type ScanResult } from "./scan";
 
 type Raw = { data?: unknown };
@@ -50,4 +51,42 @@ export async function cachedScan(network: ScanNetwork, address: string): Promise
     new Date(now).toISOString(),
     now,
   );
+}
+
+/* ---------- the two free lists (Most traded / Biggest price rises), Solana only ---------- */
+
+
+const MEGA = "/onchain/pools/megafilter";
+
+/**
+ * One list. First choice: /onchain/pools/megafilter (paid plans), sorted and floored by CoinGecko.
+ * If that fails: /onchain/networks/solana/pools (volume sort) plus trending_pools, sorted here.
+ * Our own floor and de-duplication run either way. `endpoint` says which source was used.
+ */
+async function marketList(kind: ListKind): Promise<MarketList> {
+  const f = FLOORS[kind];
+  const sort = kind === "volume" ? "h24_volume_usd_desc" : "h24_price_change_percentage_desc";
+  const params: Record<string, string | number> = { networks: "solana", sort, reserve_in_usd_min: f.liquidityUsd, include: "base_token", page: 1 };
+  if (f.volume24hUsd > 0) params.h24_volume_usd_min = f.volume24hUsd;
+  try {
+    const raw = await cgGet<unknown>(MEGA, params);
+    const rows = buildList(parsePoolList(raw), kind);
+    if (rows.length) return { kind, rows, endpoint: `${MEGA}?sort=${sort}`, fetchedAt: new Date().toISOString() };
+  } catch {
+    /* fall through to the open pool lists */
+  }
+  const [top, trending] = await Promise.all([
+    cgGet<unknown>("/onchain/networks/solana/pools", { sort: "h24_volume_usd_desc", include: "base_token", page: 1 }),
+    cgGet<unknown>("/onchain/networks/solana/trending_pools", { include: "base_token", duration: "24h", page: 1 }).catch(() => null),
+  ]);
+  const rows = buildList([...parsePoolList(top), ...parsePoolList(trending)], kind);
+  return { kind, rows, endpoint: kind === "volume" ? "/onchain/networks/solana/pools?sort=h24_volume_usd_desc" : "/onchain/networks/solana/trending_pools", fetchedAt: new Date().toISOString() };
+}
+
+/** Both lists, shared by every player for 90 s. */
+export async function cachedMarketLists(): Promise<{ volume: MarketList; gainers: MarketList }> {
+  "use cache";
+  cacheLife({ stale: 90, revalidate: 90, expire: 600 });
+  const [volume, gainers] = await Promise.all([marketList("volume"), marketList("gainers")]);
+  return { volume, gainers };
 }
