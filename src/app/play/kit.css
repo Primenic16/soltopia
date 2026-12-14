@@ -3168,3 +3168,111 @@ html[data-night] .vol__night[aria-checked="true"] { background: var(--p-800); co
   .home__screen .scan-card { margin: 0; height: 100%; }
   .play .home .home__acts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+
+/* =====================================================================
+   Character collection (CharacterPicker.tsx, owner 2026-12-14). Layout pattern of a mobile-game collection
+   screen, in our family colours: flat, no blur, no black borders. Rarity = tier: 1 to 4 stars.
+   ===================================================================== */
+.cast__you:has(> .coll), .onboard__creator:has(> .coll) { display: block; padding: 0; background: none; box-shadow: none; }
+.coll { display: grid; gap: 14px; }
+.coll-stars { color: var(--s-600); font-size: 0.8rem; letter-spacing: -0.04em; line-height: 1; text-shadow: 0 1px 0 #fff; }
+
+/* Showcase: character on a spotlight, info bubble beside */
+.coll__show { --t-bg: var(--s-100); --t-edge: var(--s-300); display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 10px; align-items: center; padding: 14px 12px 14px 8px; border-radius: 28px; background: var(--t-bg); border: 3px solid var(--t-edge); }
+.coll__show--t1 { --t-bg: var(--m-100); --t-edge: var(--m-300); }
+.coll__show--t2 { --t-bg: var(--k-100); --t-edge: var(--k-300); }
+.coll__show--t3 { --t-bg: var(--p-100); --t-edge: var(--p-300); }
+.coll__stage { position: relative; display: grid; justify-items: center; align-content: end; min-height: 240px; }
+.coll__spot { position: absolute; left: 8%; right: 8%; bottom: 46px; height: 34px; border-radius: 50%; background: #fff; opacity: 0.85; }
+.coll__bigbtn { all: unset; cursor: pointer; position: relative; display: block; }
+.coll__bigbtn:focus-visible { outline: 3px solid var(--p-500); outline-offset: 4px; border-radius: 16px; }
+.coll__big { position: relative; display: block; height: 210px; width: auto; max-width: 100%; aspect-ratio: 2 / 3; object-fit: contain; object-position: bottom; margin-bottom: 52px; }
+.coll--starters .coll__big { margin-bottom: 30px; }
+.coll__big.is-locked { filter: brightness(0) saturate(0); opacity: 0.35; }
+.coll__inplay, .coll-card__inplay { padding: 3px 10px; border-radius: 999px; background: var(--m-500); color: var(--i-900); font-size: 0.72rem; font-weight: 900; letter-spacing: 0.02em; white-space: nowrap; }
+.coll__inplay { position: absolute; bottom: 10px; left: 50%; translate: -50% 0; font-size: 0.85rem; padding: 6px 14px; }
+.coll__act { position: absolute; bottom: 0; left: 50%; translate: -50% 0; min-height: 44px; padding: 8px 16px; font-size: 0.95rem; white-space: nowrap; }
+.coll__info { position: relative; display: grid; gap: 4px; align-content: start; padding: 12px 12px 10px; border-radius: 20px; background: #fff; border: 2px solid var(--t-edge); color: var(--i-900); }
+.coll__info::before { content: ""; position: absolute; left: -10px; top: 38px; width: 16px; height: 16px; background: #fff; border-left: 2px solid var(--t-edge); border-bottom: 2px solid var(--t-edge); rotate: 45deg; }
+.coll__eyebrow { margin: 0; display: flex; align-items: center; gap: 6px; font-size: 0.7rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.06em; color: var(--p-700); }
+.coll__name { font-family: var(--f-head); font-size: 1.5rem; font-weight: 900; line-height: 1.05; }
+.coll__what { margin: 0 0 4px; font-size: 0.85rem; font-weight: 700; color: var(--i-600); }
+.coll__rows { margin: 0; display: grid; gap: 6px; }
+.coll__rows > div { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-width: 0; }
+.coll__rows dd { margin: 0; font-weight: 900; font-size: 0.88rem; text-align: right; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.coll-tag { flex: none; padding: 2px 8px; border-radius: 999px; font-size: 0.68rem; font-weight: 900; letter-spacing: 0.02em; }
+.coll-tag--sun { background: var(--s-200); color: var(--s-800); }
+.coll-tag--mint { background: var(--m-100); color: var(--m-800); }
+.coll-tag--coral { background: var(--k-100); color: var(--k-700); }
+.coll-tag--purple { background: var(--p-100); color: var(--p-700); }
+.coll__note { margin: 2px 0 0; font-size: 0.72rem; font-weight: 700; line-height: 1.35; color: var(--i-600); }
+
+/* Collection bar */
+.coll__bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.coll__owned { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px 6px 8px; border-radius: 999px; background: #fff; border: 2px solid var(--p-200); font-weight: 800; font-size: 0.9rem; color: var(--i-900); cursor: pointer; }
+.coll__owned input { width: 20px; height: 20px; accent-color: var(--p-500); margin: 0; }
+.coll__owned b { color: var(--p-700); }
+.coll__help { all: unset; cursor: pointer; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--p-100); color: var(--p-700); font-weight: 900; }
+.coll__help:focus-visible, .coll__sort:focus-visible { outline: 3px solid var(--p-500); outline-offset: 2px; }
+.coll__sorts { display: flex; gap: 6px; flex-wrap: wrap; margin-left: auto; }
+.coll__sort { all: unset; cursor: pointer; padding: 6px 11px; border-radius: 999px; background: #fff; border: 2px solid var(--p-200); font-weight: 800; font-size: 0.8rem; color: var(--i-700); }
+.coll__sort.is-on { background: var(--p-500); border-color: var(--p-500); color: #fff; }
+.coll__helptext { flex-basis: 100%; margin: 0; padding: 10px 12px; border-radius: 14px; background: var(--p-50); border: 2px solid var(--p-200); font-size: 0.82rem; font-weight: 700; line-height: 1.4; color: var(--i-700); }
+
+/* Grid of cards: warm colour by rarity, faint star pattern */
+.coll__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.coll-card {
+  --c-bg: var(--s-100); --c-edge: var(--s-300);
+  all: unset; box-sizing: border-box; cursor: pointer; position: relative; display: grid; grid-template-rows: auto 1fr auto; justify-items: center; width: 100%; height: 100%; min-height: 168px; padding: 6px 6px 8px; border-radius: 18px;
+  background-color: var(--c-bg);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36'%3E%3Cpath d='M18 9l2.2 4.6 5 .7-3.6 3.5.9 5L18 20.4 13.5 22.8l.9-5-3.6-3.5 5-.7z' fill='%23ffffff' fill-opacity='.45'/%3E%3C/svg%3E");
+  border: 3px solid var(--c-edge); transition: transform 0.12s;
+}
+.coll-card--t1 { --c-bg: var(--m-100); --c-edge: var(--m-300); }
+.coll-card--t2 { --c-bg: var(--k-100); --c-edge: var(--k-300); }
+.coll-card--t3 { --c-bg: var(--p-100); --c-edge: var(--p-300); }
+.coll-card.is-on { border-color: var(--p-500); box-shadow: 0 0 0 3px var(--p-200); }
+.coll-card:active { transform: scale(0.97); }
+.coll-card:focus-visible { outline: 3px solid var(--p-500); outline-offset: 2px; }
+.coll-card .coll-stars { justify-self: start; }
+.coll-card__inplay { position: absolute; top: 5px; right: 5px; font-size: 0.62rem; padding: 2px 7px; }
+.coll-card__art { display: block; width: 100%; height: 108px; object-fit: contain; object-position: bottom; align-self: end; }
+.coll-card__shadow { position: relative; background: var(--p-700); opacity: 0.55; -webkit-mask: var(--art) center bottom / contain no-repeat; mask: var(--art) center bottom / contain no-repeat; }
+.coll-card__lock { position: absolute; left: 50%; top: 52%; translate: -50% -50%; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #fff; }
+.coll-card__lock svg { width: 18px; height: 18px; fill: var(--p-700); }
+/* The lock sits on the masked silhouette, so it is drawn by the card instead (masks clip children). */
+.coll-card.is-locked .coll-card__shadow .coll-card__lock { display: none; }
+.coll-card.is-locked::after { content: ""; position: absolute; left: 50%; top: 52px; translate: -50% 0; width: 34px; height: 34px; border-radius: 50%; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%236b23c9' d='M7 10V8a5 5 0 0 1 10 0v2h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zm2 0h6V8a3 3 0 0 0-6 0z'/%3E%3C/svg%3E") center / 18px no-repeat; }
+.coll-card__name { margin-top: 4px; font-weight: 900; font-size: 0.86rem; color: var(--i-900); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.coll-card__price { display: inline-flex; align-items: center; gap: 3px; margin-top: 2px; padding: 1px 8px; border-radius: 999px; background: #fff; font-size: 0.72rem; font-weight: 900; color: var(--p-700); }
+
+/* Map and Shop */
+.coll__nav { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.coll__navbtn { display: grid; place-items: center; min-height: 58px; border-radius: 999px; font-family: var(--f-head); font-size: 1.25rem; font-weight: 900; text-decoration: none; }
+.coll__navbtn--map { background: var(--s-500); color: var(--i-900); box-shadow: 0 5px 0 var(--s-700); }
+.coll__navbtn--shop { background: var(--p-500); color: #fff; box-shadow: 0 5px 0 var(--p-700); }
+.coll__navbtn:active { translate: 0 3px; box-shadow: none; }
+.coll__navbtn:focus-visible { outline: 3px solid var(--p-700); outline-offset: 3px; }
+
+@media (max-width: 359px) { .coll__show { grid-template-columns: 1fr; } .coll__info::before { display: none; } }
+@media (min-width: 600px) {
+  .coll__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .coll__big { height: 260px; }
+  .coll__stage { min-height: 300px; }
+}
+@media (min-width: 900px) {
+  .coll__grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .coll__show { grid-template-columns: 300px 1fr; padding: 18px 24px 18px 12px; }
+  .coll__info { padding: 18px 20px 14px; }
+  .coll__name { font-size: 2rem; }
+  .coll__nav { max-width: 520px; margin: 0 auto; width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .coll-card { transition: none; } }
+html[data-night] .coll__info, html[data-night] .coll__info::before { background: var(--p-900); color: var(--p-50); }
+html[data-night] .coll__owned, html[data-night] .coll__sort { background: var(--p-900); color: var(--p-50); border-color: var(--p-700); }
+html[data-night] .coll-card__name, html[data-night] .coll__rows dd { color: var(--p-50); }
+html[data-night] .coll-card { --c-bg: var(--p-800); --c-edge: var(--p-700); }
+html[data-night] .coll__show { --t-bg: var(--p-800); --t-edge: var(--p-700); }
+/* Onboarding: only the two free starters, side by side */
+.coll--starters .coll__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.coll--starters .coll-card__art { height: 140px; }

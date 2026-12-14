@@ -21,7 +21,7 @@ export function MeScreen({ campaign }: { campaign: CampaignIndex }) {
             <p className="territory__eyebrow">Me</p>
             <h1 className="territory__title">Your character</h1>
             <section className="cast__you" aria-labelledby="you-h">
-              <CharacterPicker look={currentLook(p)} owned={readTopia(p.topia).owned} balance={readTopia(p.topia).balance} facts={milestoneFacts(campaign, p)} onChange={(l) => progression.setProfile({ look: l })} title={p.profile.name ?? "You"} />
+              <CharacterPicker look={currentLook(p)} owned={readTopia(p.topia).owned} balance={readTopia(p.topia).balance} facts={milestoneFacts(campaign, p)} onChange={(l) => progression.setProfile({ look: l })} title={p.profile.name ?? "You"} nav />
             </section>
             <ShareOnX className="me__share" />
             <nav className="me__links" aria-label="More">
