@@ -3,10 +3,23 @@
 // Drawn on a canvas, not with next/og: next/og can't read WebP, and all of Soltopia's art is WebP. The canvas
 // also works offline in the store app and adds nothing to the Cloudflare Worker.
 // 1200x675 (16:9): X shows a single attached 16:9 image uncropped on phones and on desktop.
-// Brand colours only (purple, mint, sun and their tints); no navy, no black outlines, no blur.
+// Brand colours only (purple, mint, sun and their tints) plus the logo's own gold coin art; no navy, no black
+// outlines, no blur.
 
 export const CARD_W = 1200;
 export const CARD_H = 675;
+/** The big gold coin with the wave from the Soltopia logo 67 (the splash uses the same cut-out). */
+const SUN_COIN = "/brand/splash2/coin0.webp";
+/** The logo's small flying coins (owner 2026-12-14: "make multiple coins"): file, centre x, centre y, width.
+ *  Placed clear of the text column, the stats, the top-right medal and the characters' faces. */
+const FLYING: [string, number, number, number][] = [
+  ["/brand/splash2/coin1.webp", 700, 128, 112],
+  ["/brand/splash2/coin2.webp", 840, 46, 74],
+  ["/brand/splash2/coin3.webp", 372, 64, 52],
+  ["/brand/splash2/coin4.webp", 676, 296, 62],
+  ["/brand/splash2/coin5.webp", 1158, 300, 76],
+  ["/brand/splash2/coin6.webp", 1166, 470, 62],
+];
 
 const C = {
   purple: "#9945ff",
@@ -85,7 +98,8 @@ function stand(ctx: CanvasRenderingContext2D, img: HTMLImageElement, cx: number,
 
 export async function drawCard(input: CardInput): Promise<Blob> {
   const f = fonts();
-  const [player, sollie, medal, logo] = await Promise.all([load(input.player), load(input.sollie), load(input.medal), load(input.logo)]);
+  const [player, sollie, medal, logo, coin] = await Promise.all([load(input.player), load(input.sollie), load(input.medal), load(input.logo), load(SUN_COIN)]);
+  const flying = await Promise.all(FLYING.map(([src]) => load(src)));
   await Promise.all([document.fonts.load(`${f.weight} 64px ${f.head}`), document.fonts.load(`900 24px ${f.body}`), document.fonts.load(`700 24px ${f.body}`)]).catch(() => {});
 
   const canvas = document.createElement("canvas");
@@ -96,17 +110,27 @@ export async function drawCard(input: CardInput): Promise<Blob> {
   const COL = 560;
   const BAND = 585;
 
-  // Ground: purple, a sun behind the characters, a deep purple band along the bottom.
+  // Ground: purple, the logo's gold wave coin rising behind the characters, a deep purple band along the bottom.
   ctx.fillStyle = C.purple;
   ctx.fillRect(0, 0, CARD_W, CARD_H);
-  ctx.fillStyle = C.sun;
-  ctx.beginPath();
-  ctx.arc(960, 330, 250, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.fillStyle = C.sunSoft;
-  ctx.beginPath();
-  ctx.arc(960, 330, 175, 0, Math.PI * 2);
-  ctx.fill();
+  if (coin) {
+    // The coin is cut flat along its bottom (in the logo the waves cover it), so it sits on the band like a
+    // sun on the sea; the band hides the cut. Drawn smaller than its 762 px source, so it stays crisp.
+    const w = 640, h = (coin.naturalHeight / coin.naturalWidth) * w;
+    ctx.drawImage(coin, 950 - w / 2, BAND + 6 - h, w, h);
+  } else {
+    ctx.fillStyle = C.sun;
+    ctx.beginPath();
+    ctx.arc(960, 330, 250, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  // Flying coins around it, as in the logo. Each is drawn smaller than its source, so it stays crisp.
+  flying.forEach((img, i) => {
+    if (!img) return;
+    const [, cx, cy, w] = FLYING[i];
+    const h = (img.naturalHeight / img.naturalWidth) * w;
+    ctx.drawImage(img, cx - w / 2, cy - h / 2, w, h);
+  });
   ctx.fillStyle = C.deep;
   ctx.fillRect(0, BAND, CARD_W, CARD_H - BAND);
 
@@ -129,7 +153,7 @@ export async function drawCard(input: CardInput): Promise<Blob> {
   if (player) stand(ctx, player, 985, 668, 620);
   if (sollie) stand(ctx, sollie, 748, 660, 300);
 
-  // The moment's own art, as a medal on the sun.
+  // The moment's own art, as a medal in the top corner.
   if (medal) {
     const cx = 1112, cy = 104, r = 74;
     ctx.fillStyle = C.cream;
