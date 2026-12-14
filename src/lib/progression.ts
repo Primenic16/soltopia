@@ -210,6 +210,8 @@ export function applyMissionResult(
   };
 
   const xp = lines.reduce((a, l) => a + l.xp, 0);
+  // The day's first mission, cleared or replayed, earns a Palm basket (owner 2026-12-14: back after the Daily Quest cut).
+  const firstToday = !prev.missionDays[today];
   const missionDays = { ...prev.missionDays, [today]: (prev.missionDays[today] ?? 0) + 1 };
   const touched = touchDay(prev, today, xp);
   const streak = streakExtra(readTopia(touched.topia), today, touched.streak);
@@ -228,7 +230,10 @@ export function applyMissionResult(
     firstClear && result.mastery ? "large" : null,
     firstClear ? { correct: right, total: asked } : undefined,
   );
-  const topia = grant(streak.state, topiaGain, `mission-${id}`, now);
+  const paid = grant(streak.state, topiaGain, `mission-${id}`, now);
+  const topia = firstToday ? grant(paid, { topia: 0, chest: "small" }, `daily-first-${today}`, now) : paid;
+  // Results show one chest: the bigger one if both came today.
+  if (firstToday && !topiaGain.chest) topiaGain.chest = "small";
   const state: ProgressionState = { ...touched, missions: { ...prev.missions, [id]: record }, ledger, missionDays, topia };
   return { state, award: { xp, firstClear, newBestStars, conquerBonus, streakAfter: state.streak, lines, topia: topiaGain } };
 }

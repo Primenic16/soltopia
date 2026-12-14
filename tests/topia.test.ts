@@ -19,7 +19,7 @@ test("a CoinGecko Challenge pays a Coral chest once", () => {
   const a = applyMissionResult(emptyProgression(), { missionId: "cb-mastery", stars: 2, conquered: true, mastery: true }, now, day);
   assert.equal(a.award.topia.chest, "large");
   const b = applyMissionResult(a.state, { missionId: "cb-mastery", stars: 3, conquered: true, mastery: true }, now, day);
-  assert.equal(b.state.topia?.chests.length, 1);
+  assert.equal(b.state.topia?.chests.filter((c) => c.size === "large").length, 1, "one Coral chest (plus the day's Palm basket)");
 });
 
 test("Daily Quest pays a Palm basket; Daily Rival pays coins and a chest on a win, once a day", () => {
@@ -102,4 +102,16 @@ test("a streak freeze costs 20 $TOPIA and covers one missed day", async () => {
   const c = applyMissionResult({ ...p, topia: emptyTopia() }, { missionId: "cb-01", stars: 3, conquered: false }, now, day);
   assert.equal(c.state.streak, 1);
   assert.equal(buyFreeze({ ...emptyTopia(), balance: 999, freezes: STREAK_FREEZE.max }).ok, false);
+});
+
+test("the day's first mission earns a Palm basket, once a day", () => {
+  const a = applyMissionResult(emptyProgression(), { missionId: "cb-01", stars: 3, conquered: false }, now, day);
+  assert.equal(a.award.topia.chest, "small");
+  assert.deepEqual(a.state.topia?.chests.map((c) => c.size), ["small"]);
+  const b = applyMissionResult(a.state, { missionId: "cb-02", stars: 3, conquered: false }, now, day);
+  assert.equal(b.award.topia.chest, null);
+  assert.equal(b.state.topia?.chests.length, 1);
+  const c = applyMissionResult(b.state, { missionId: "cb-01", stars: 3, conquered: false }, new Date("2026-12-12T10:00:00Z"), "2026-12-12");
+  assert.equal(c.award.topia.chest, "small", "a replay counts on a new day");
+  assert.equal(c.state.topia?.chests.length, 2);
 });

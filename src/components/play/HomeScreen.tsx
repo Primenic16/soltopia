@@ -298,7 +298,7 @@ function TopiaCard({ p }: { p: ProgressionState }) {
         <div className="home__rival-text">
           <p className="sx-eyebrow">Topia shop</p>
           <h2 className="sx-title">{t.balance.toLocaleString("en-US")} $TOPIA</h2>
-          <p className="sx-sub">{waiting ? `${waiting} chest${waiting === 1 ? "" : "s"} waiting to open!` : "Earn chests in the Daily Rival and CoinGecko Challenges."}</p>
+          <p className="sx-sub">{waiting ? `${waiting} chest${waiting === 1 ? "" : "s"} waiting to open!` : "Your first mission each day earns a chest."}</p>
         </div>
         <GoButton size="sm" tone="mint" />
       </div>

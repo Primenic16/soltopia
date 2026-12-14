@@ -1,6 +1,6 @@
 "use client";
 // The Topia shop (owner, 2026-12-11: "Earn it by playing"). $TOPIA is earned in the game only:
-// chests come from the Daily Rival and CoinGecko Challenges, coins from missions.
+// chests come from the first mission of the day, the Daily Rival and CoinGecko Challenges; coins from missions.
 // Nothing here costs real money. Chests and the streak freeze only: clothes and the Daily Quest were cut
 // (owner 2026-12-14; old shop in archive/cuts_2026-12-14). Characters live in the collection on Me only
 // (owner 2026-12-14: they repeated here); the shop links to it. Shop with characters: archive/shop_characters_2026-12-14.
@@ -15,8 +15,9 @@ import { TactileButton } from "@/components/ui";
 import { Highlight } from "@/components/ui/kit";
 import { Hud, PlayShell } from "./PlayShell";
 
-/** Chests you can still win (the small Palm basket came from the Daily Quest, cut 2026-12-14). */
-const SIZES: ChestSize[] = ["medium", "large"];
+/** Chests you can win. The Palm basket is back as the first mission of the day (owner 2026-12-14). */
+const SIZES: ChestSize[] = ["small", "medium", "large"];
+const WIN: Record<ChestSize, string> = { small: "Win: first mission of the day", medium: "Win: beat the Rival", large: "Win: CoinGecko Challenge" };
 
 function Coin() {
   return <span className="topia-coin" aria-hidden />;
@@ -85,7 +86,7 @@ export function ShopScreen({ campaign }: { campaign: CampaignIndex }) {
                       <span>
                         <Coin /> {CHESTS[s].topia}
                       </span>
-                      <small>{s === "medium" ? "Win: beat the Rival" : "Win: CoinGecko Challenge"}</small>
+                      <small>{WIN[s]}</small>
                     </li>
                   ))}
                 </ul>
