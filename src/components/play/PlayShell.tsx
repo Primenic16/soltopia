@@ -4,8 +4,8 @@
 import { readTopia, unopened } from "@/lib/topia";
 import Link from "next/link";
 import { useEffect, useState, type ReactNode } from "react";
-import { liveStreak, type ProgressionState } from "@/lib/progression";
-import { ONBOARDING_COPY } from "@/content/onboarding";
+import { liveStreak, type ProgressionState, type RoastLevel } from "@/lib/progression";
+import { ONBOARDING_COPY, ROAST } from "@/content/onboarding";
 import { progression, today, useProgression } from "@/lib/progressionStore";
 import { ARENA_READY, STORY_READY } from "@/lib/arena";
 import { StoryIntro } from "./StoryIntro";
@@ -153,16 +153,18 @@ export function Hud({ p, campaign, back }: { p: ProgressionState; campaign: Camp
 
 /**
  * First run (owner 2026-12-14, cut list items 1–5): Welcome (the one "practice only" line), one short story intro,
- * your name, then who you play. No trick question, no goal/level/daily/age/roast questions: those use defaults
- * (roast starts Gentle; age and roast live in Settings). The old flow is in archive/cuts_2026-12-14.
+ * your name, how much roasting you can take, then who you play. No trick question, no goal/level/daily questions.
+ * The roast step is the old age + roast screen made simple (owner 2026-12-14): three choices, no age question;
+ * Savage means 18+. The old flow is in archive/cuts_2026-12-14.
  */
 function Onboarding() {
   const theme = THEME;
   const [name, setName] = useState("");
+  const [roast, setRoast] = useState<RoastLevel>("gentle");
   const [step, setStep] = useState(0);
   const [welcome, setWelcome] = useState(true);
   const [introDone, setIntroDone] = useState(!STORY_READY);
-  const STEPS = 2;
+  const STEPS = 3;
   const [look, setLook] = useState<PlayerLook | null>(null);
   const myLook: PlayerLook = look ?? DEFAULT_LOOK.female;
   // No separate gender step (critique 2026-12-12, #5): the picker's Female/Male sets the rival.
@@ -170,7 +172,7 @@ function Onboarding() {
   const finish = () => {
     // Ask the browser to keep our save through storage clean-ups (granted silently or ignored).
     void navigator.storage?.persist?.().catch(() => {});
-    return progression.setProfile({ name: name.trim() || null, gender, goal: null, level: null, adult: null, roast: "gentle", dailyGoal: "regular", look: myLook, onboarded: true, createdAt: new Date().toISOString() });
+    return progression.setProfile({ name: name.trim() || null, gender, goal: null, level: null, adult: roast === "savage" ? true : null, roast, dailyGoal: "regular", look: myLook, onboarded: true, createdAt: new Date().toISOString() });
   };
 
   if (welcome)
@@ -212,13 +214,27 @@ function Onboarding() {
         )}
         {step === 1 && (
           <>
+            <ArtSlot id="sollie.hint" className="onboard__sollie onboard__sollie--react" alt="Sollie, getting ready to roast" />
+            <h1>{ONBOARDING_COPY.askRoastOnly}</h1>
+            <OptionList items={ROAST_CHOICES} value={roast} onPick={setRoast} />
+            <p className="onboard__note">{ONBOARDING_COPY.roastNote}</p>
+            <div className="onboard__nav">
+              <RoundBack onClick={() => setStep(0)} />
+              <TactileButton big tone="primary" onClick={() => setStep(2)}>
+                Next
+              </TactileButton>
+            </div>
+          </>
+        )}
+        {step === 2 && (
+          <>
             <h1>{ONBOARDING_COPY.askLook}</h1>
             <div className="cast__you onboard__creator">
               <CharacterPicker look={myLook} onChange={setLook} startersOnly title="Pick who you play" />
             </div>
             <p className="onboard__note">{ONBOARDING_COPY.lookWhy}</p>
             <div className="onboard__nav">
-              <RoundBack onClick={() => setStep(0)} />
+              <RoundBack onClick={() => setStep(1)} />
               <TactileButton big tone="mint" onClick={finish}>
                 Let&apos;s go
               </TactileButton>
@@ -229,6 +245,9 @@ function Onboarding() {
     </div>
   );
 }
+
+/** The roast choices, each with Sollie's sample line under it. */
+const ROAST_CHOICES = ROAST.map((r) => ({ id: r.id, label: r.id === "savage" ? `${r.label} (18+)` : r.label, sub: `“${r.sample}”` }));
 
 /** Big tappable single-choice list (onboarding and profile). */
 export function OptionList<T extends string>({ items, value, onPick }: { items: readonly { id: T; label: string; sub?: string }[]; value: T | null; onPick: (v: T) => void }) {
