@@ -216,3 +216,16 @@ export const SOLLIE_CASE = {
   mountainLocked: "Not yet, partner. Beat the mentor first. Then we go up.",
   rivalDaily: "Who's the better raider-hunter today? Same questions, same truth.",
 };
+
+/** The Story screen (/play/story; owner 2026-12-14: "can we have a story section to explain the game?"). Six short
+ *  chapters, one scene each, from docs/STORY.md. The worlds are whole; only the mentors' homes were wrecked. The
+ *  Masked Council stays a mystery here: chapter 5 only names the Syndicate and the gold masks. */
+export type StoryChapter = { id: string; title: string; text: string };
+export const STORY_CHAPTERS: StoryChapter[] = [
+  { id: "beach", title: "Washed up", text: "You wake on a beach. A dodo is watching over you. It's Detective Sollie. He patched you up, and now he needs a partner." },
+  { id: "raid", title: "The raid", text: "One night, hooded raiders hit Soltopia. They wrecked the mentors' homes and rugged the islanders. On every door, they left a small gold mask." },
+  { id: "mentors", title: "The mentors", text: "Each world has a mentor. Learn their lessons, then beat them in the Arena to prove you're ready." },
+  { id: "mountain", title: "Rug Mountain", text: "The raiders hide on Rug Mountain, one lair for each world. Every villain is based on a real crypto rug. Catch one, and its True Story opens." },
+  { id: "summit", title: "The summit", text: "At the top, the Shadow Syndicate guards the gate. But who sent them? And who wears the gold masks? Nobody knows. Yet." },
+  { id: "play", title: "How to play", text: "Learn in lessons, fight in the Arena, then climb the mountain. You earn $TOPIA as you go, and each islander's strength follows the live market." },
+];

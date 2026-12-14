@@ -2814,3 +2814,107 @@ button.battle__btn:focus-visible, .battle__move:focus-visible { outline: 3px sol
 .home--new .home__sub, .home--back .home__sub { white-space: normal; overflow: visible; text-overflow: clip; }
 .home--new .home__hi h1, .home--back .home__hi h1 { white-space: normal; overflow: visible; text-overflow: clip; }
 .mstrip__peek .mstrip__peek-stat { color: var(--c-ink); }
+/* ---------- The Story (owner 2026-12-14): six swipeable chapters, one flat scene each ---------- */
+.story { display: grid; gap: 12px; width: 100%; max-width: 640px; margin: 0 auto; }
+.story__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 34px; }
+.story__head .sx-eyebrow { margin: 0; }
+.story__skip { all: unset; padding: 7px 16px; border-radius: 999px; background: var(--c-ink); color: #fff; font-weight: 900; font-size: 0.85rem; cursor: pointer; }
+.story__skip:focus-visible { outline: 3px solid var(--c-sun); outline-offset: 2px; }
+.story__track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; border-radius: 24px; }
+.story__track::-webkit-scrollbar { display: none; }
+.story__track:focus-visible { outline: 3px solid var(--c-purple); outline-offset: 3px; }
+.story__slide { flex: 0 0 100%; box-sizing: border-box; padding: 0 2px; scroll-snap-align: start; scroll-snap-stop: always; display: grid; align-content: start; gap: 10px; }
+.story__pic { position: relative; aspect-ratio: 4 / 3; border-radius: 24px; overflow: hidden; background: #2a1a55; }
+.story__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.story__bg.is-night { filter: brightness(0.38) saturate(0.8) hue-rotate(-25deg); }
+.story__fig { position: absolute; bottom: 0; height: 74%; width: auto; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.25)); }
+.story__fig--right { right: 8%; }
+.story__raiders { position: absolute; left: 6%; bottom: 4%; height: 58%; display: flex; align-items: flex-end; }
+.story__raiders .villain-sil { height: 100%; margin-right: -14%; filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.45)) drop-shadow(0 0 12px rgba(255, 107, 139, 0.55)); }
+.story__raiders .villain-sil:nth-child(2) { height: 88%; }
+.story__raiders .villain-sil__body { fill: #2e2152; }
+.story__wallet { position: absolute; right: 7%; bottom: 12%; padding: 8px 14px; border-radius: 14px; background: #0d0a1a; border: 2px solid var(--c-coral, #ff6b8b); color: var(--c-coral, #ff6b8b); font-family: ui-monospace, monospace; font-weight: 900; font-size: 1.3rem; }
+.story__mask { position: absolute; right: 8%; top: 10%; display: grid; place-items: center; padding: 10px 12px 6px; border-radius: 16px; background: rgba(255, 253, 246, 0.94); box-shadow: 0 6px 18px rgba(29, 22, 64, 0.3); rotate: -5deg; }
+.story__row { position: absolute; inset: auto 0 0; height: 78%; display: flex; justify-content: center; align-items: flex-end; gap: 2%; }
+.story__mentor { display: flex; align-items: flex-end; justify-content: center; height: 100%; width: 31%; }
+.story__mentor:nth-child(2) { height: 108%; }
+.story__mentor-art { height: 100%; width: 100%; object-fit: contain; object-position: bottom; }
+.story__mountain, .story__summit { position: absolute; inset: 0; }
+.story__mountain { background: linear-gradient(180deg, #4b2a9a 0%, #2b1666 60%, #1a0d45 100%); }
+.story__peak { position: absolute; left: 50%; bottom: 0; width: 120%; height: 92%; translate: -50% 0; background: #3b2380; clip-path: polygon(0 100%, 30% 40%, 42% 52%, 55% 8%, 70% 45%, 80% 36%, 100% 100%); }
+.story__villain { height: 82%; width: auto; max-width: 34%; object-fit: contain; object-position: bottom; }
+.story__villain--mid { height: 96%; }
+.story__villain .villain-sil { height: 100%; }
+.story__summit { background: radial-gradient(80% 70% at 50% 30%, #3a1d6e 0%, #160a33 70%); }
+.story__villain--big { height: 92%; max-width: 70%; }
+.story__mask--big { left: 50%; right: auto; top: 6%; translate: -50% 0; rotate: 0deg; grid-auto-flow: column; gap: 8px; padding: 10px 16px; }
+.story__mask--big b { font-size: 2rem; font-weight: 900; color: #4a22a3; line-height: 1; }
+.story__pic--play { background: #f3eeff; }
+.story__steps { position: absolute; inset: 0; margin: 0; padding: 14px; list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; align-items: stretch; counter-reset: st; }
+.story__steps li { position: relative; display: grid; grid-template-rows: 1fr auto auto; justify-items: center; padding: 10px 6px 12px; border-radius: 18px; background: #fff; box-shadow: var(--shadow-sm); text-align: center; counter-increment: st; }
+.story__steps li::before { content: counter(st); position: absolute; left: 8px; top: 8px; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; background: var(--c-purple); color: #fff; font-weight: 900; font-size: 0.8rem; }
+.story__steps li + li::after { content: "→"; position: absolute; left: -12px; top: 42%; color: var(--c-purple); font-weight: 900; }
+.story__step-art { width: 100%; height: 100%; min-height: 0; max-height: 130px; object-fit: contain; object-position: bottom; }
+.story__steps .villain-fig.story__step-art .villain-sil { height: 100%; }
+.story__steps b { font-size: 1rem; font-weight: 900; }
+.story__steps small { font-size: 0.78rem; font-weight: 700; color: var(--c-ink-soft); }
+.story__title { display: flex; align-items: center; gap: 10px; margin: 4px 2px 0; font-size: 1.35rem; font-weight: 900; }
+.story__title span { display: grid; place-items: center; width: 30px; height: 30px; flex: none; border-radius: 50%; background: var(--c-ink); color: var(--c-sun, #ffcf5c); font-size: 0.95rem; }
+.story__text { margin: 0 2px; font-size: 1.05rem; font-weight: 700; line-height: 1.45; color: var(--c-ink); }
+.story__foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.story__dots { display: flex; gap: 2px; }
+.story__dots button { all: unset; display: grid; place-items: center; height: 28px; padding: 0 3px; cursor: pointer; }
+.story__dots button::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: #d8cff0; }
+.story__dots button.is-on::before { width: 22px; border-radius: 999px; background: var(--c-purple); }
+.story__dots button:focus-visible { outline: 2px solid var(--c-purple); }
+.story__btns { display: flex; gap: 8px; }
+.story__btns .ui-btn { text-decoration: none; }
+/* First run after onboarding: the story fills the screen, above the nav. */
+.story-first { position: fixed; inset: 0; z-index: 6; overflow: auto; display: grid; align-content: start; padding: max(16px, env(safe-area-inset-top)) 16px max(20px, env(safe-area-inset-bottom)); background: var(--c-bg-app, #f6f3fc); }
+/* Home card: the story, with the gold mask as its icon. */
+.home__story-icon { display: grid; place-items: center; width: 56px; height: 56px; flex: none; border-radius: 18px; background: #2a1a55; }
+@media (min-width: 900px) {
+  .play .home--back { grid-template-areas: "hello hello hello" "hero hero stats" "hero hero island" "week week rival" "worlds worlds worlds" "arnold quest quest" "arnold topia topia" "arnold learn learn" "arnold story story"; }
+  .play .home--back .home__story { grid-area: story; align-content: center; }
+}
+.casebook-link--story { background: #f1ebff; border-color: #b9a2f5; }
+.casebook-link__num { display: grid; place-items: center; width: 34px; height: 34px; flex: none; border-radius: 10px; background: #2a1a55; color: #ffcf5c; font-weight: 900; font-size: 0.72rem; }
+.casebook__storylink { justify-self: start; }
+/* ---------- Arena colour pass (owner 2026-12-14: "the arena needs more saturation, it's pale af") ----------
+   Flat colour only: no blur, no heavy dim. Every text colour below keeps 4.5:1 or better. */
+/* Hub mode cards: richer gradients, with art on the right (owner: "missing some images"). */
+.arena__mode { position: relative; overflow: hidden; grid-template-columns: 1fr 96px; align-content: center; min-height: 128px; column-gap: 8px; }
+.arena__mode > b, .arena__mode > span:not(.arena__mode-art) { grid-column: 1; }
+.arena__mode-art { grid-column: 2; grid-row: 1 / span 2; align-self: end; justify-self: center; display: flex; align-items: flex-end; justify-content: center; height: 118px; margin: -8px -14px -20px 0; }
+.arena__mode-fig { height: 100%; width: auto; max-width: 100%; object-fit: contain; object-position: bottom; filter: drop-shadow(0 4px 6px rgba(10, 4, 30, 0.3)); }
+.arena__mode-art.is-pair .arena__mode-fig { max-width: 62%; }
+.arena__mode-art.is-pair .arena__mode-fig + .arena__mode-fig { margin-left: -22%; height: 92%; }
+.arena__mode-art .villain-fig { height: 100%; }
+.arena__mode-art .villain-fig .villain-sil { height: 100%; }
+.arena__mode--mentor { background: linear-gradient(135deg, #7b2ff7, #4a1aa8); }
+.arena__mode--mountain { background: linear-gradient(135deg, #3d1585, #12062e); }
+.arena__mode--islanders { background: linear-gradient(135deg, #1a62d6, #0f3f9e); }
+.arena__mode--rival { background: linear-gradient(135deg, #ffc23a, #ff8a3d); }
+.arena__mode--rival span { color: #4a2a0c; }
+.arena__mode--pvp { opacity: 1; background: linear-gradient(135deg, #0d7c86, #0a5560); color: #fff; }
+.arena__mode--pvp span { color: #fff; }
+.arena__mode--pvp .arena__mode-fig { filter: grayscale(0.35) drop-shadow(0 4px 6px rgba(10, 4, 30, 0.3)); }
+@media (max-width: 359px) { .arena__mode { grid-template-columns: 1fr 76px; } .arena__mode-art { height: 100px; } }
+/* Rug Mountain lairs: full colour even when locked (the lock chip says it), deeper purple cards. */
+.lair { background: linear-gradient(135deg, #3a1d8f, #22105a); }
+.lair--boss { background: linear-gradient(135deg, #6a1a7e, #1d0b4a); }
+.lair.is-locked { opacity: 1; }
+.lair.is-locked .lair__fig { filter: saturate(0.85); }
+.mountain { background: linear-gradient(160deg, #5a2bd0, #22105a); }
+/* The fight. The colosseum art is pastel, so saturation alone can't colour its whites: a flat sky-to-violet wash
+   (multiply) does, under the fighters. Lairs get stronger tints the same way. */
+.battle__arena-bg { filter: saturate(1.9) contrast(1.3) brightness(0.9); }
+.battle__wash { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, #6fc3ff 0%, #b48cff 55%, #ff9ad5 100%); mix-blend-mode: multiply; opacity: 0.42; }
+.battle__arena--villain .battle__arena-bg { filter: saturate(1.5) contrast(1.2) brightness(var(--dim, 0.82)); }
+.battle__tint::before { opacity: calc(var(--tint-a, 0.5) + 0.18); }
+/* HP bars: brighter fills on a darker track. */
+.battle__hp { background: #15102f; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.12); }
+.battle__hp span { background: linear-gradient(90deg, #00d26a, #5cff9d); }
+.battle__hp--foe span { background: linear-gradient(270deg, #ff2e63, #ff8a3d); }
+.battle { --navy: #1a1050; --navy-2: #2a1a78; }
+.play:has(> .battle) { background: radial-gradient(120% 70% at 50% 15%, #5a2bd0, #1d0b4a 70%); }

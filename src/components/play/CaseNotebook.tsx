@@ -109,6 +109,9 @@ function Book({ raw, hud }: { raw: unknown; hud: React.ReactNode }) {
             <GoldMask size={26} /> {caughtCount} of {ORDER.length} caught
           </p>
           {caughtCount === 0 && <p className="casebook__empty">Sollie: “{CASE_NOTEBOOK.empty}”</p>}
+          <Link className="cast-link casebook__storylink" href="/play/story">
+            New to the case? Read the story →
+          </Link>
         </header>
         <div className="casebook__paper">
           <Page key={ORDER[k].id} v={ORDER[k]} k={k} topia={topia} />

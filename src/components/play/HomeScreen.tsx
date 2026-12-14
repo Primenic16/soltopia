@@ -19,6 +19,8 @@ import { ArenaCard } from "./ArenaCard";
 import { ARENA_MENTORS, ARENA_READY } from "@/lib/arena";
 import { rivalFor, RIVALS } from "@/content/rivalFlirt";
 import { demoOn } from "@/lib/campaign/unlocks";
+import { STORY_READY } from "@/lib/arena";
+import { GoldMask } from "./GoldMask";
 
 const DAY_LETTERS = ["M", "T", "W", "T", "F", "S", "S"];
 const fmtDay = (day: string) => new Date(`${day}T12:00:00`).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" });
@@ -78,6 +80,7 @@ function Home({ p, campaign }: { p: ProgressionState; campaign: CampaignIndex })
         <div className="home__hero">
           <Continue h={h} />
         </div>
+        {STORY_READY && <StoryCard />}
         <FirstSteps p={p} campaign={campaign} />
         <WorldsSection h={h} met={met} />
         {ARENA_READY && <ArenaCard campaign={campaign} p={p} where="home" />}
@@ -143,6 +146,7 @@ function Home({ p, campaign }: { p: ProgressionState; campaign: CampaignIndex })
 
       <TopiaCard p={p} />
       <LearnCard campaign={campaign} />
+      {STORY_READY && <StoryCard />}
     </div>
   );
 }
@@ -307,6 +311,25 @@ function WorldTile({ w }: { w: WorldCard }) {
         <Bar value={w.total ? w.done / w.total : 0} label={`${w.world.title}: ${w.done} of ${w.total}`} />
       )}
     </ActivityCard>
+  );
+}
+
+/** The story in six chapters (owner 2026-12-14: "a story section to explain the game"). */
+function StoryCard() {
+  return (
+    <Card href="/play/story" className="home__story" label="The story">
+      <div className="home__rival-row">
+        <span className="home__story-icon" aria-hidden>
+          <GoldMask size={42} />
+        </span>
+        <div className="home__rival-text">
+          <p className="sx-eyebrow">New here?</p>
+          <h2 className="sx-title">The story</h2>
+          <p className="sx-sub">Who raided Soltopia, and how you catch them. Six short chapters.</p>
+        </div>
+        <GoButton size="sm" tone="mint" />
+      </div>
+    </Card>
   );
 }
 

@@ -142,6 +142,7 @@ export function ArenaScreen({ campaign }: { campaign: CampaignIndex }) {
                     <button type="button" className="arena__mode arena__mode--mentor" onClick={() => setView({ kind: "mentors" })}>
                       <b>Fight a mentor</b>
                       <span>Beat each world&apos;s mentor for $TOPIA and gear that boosts your earnings.</span>
+                      <ModeArt srcs={["/art/flat/mentors/ellie/hello.webp", "/art/flat/mentors/ali/hello.webp"]} />
                     </button>
                     <button type="button" className="arena__mode arena__mode--mountain" onClick={() => setView({ kind: "mountain" })}>
                       <b>Rug Mountain</b>
@@ -150,10 +151,14 @@ export function ArenaScreen({ campaign }: { campaign: CampaignIndex }) {
                           ? "The raiders are gone. A hooded figure waits in the Arena…"
                           : `Catch the raiders in their lairs. ${LAIR_VILLAINS.filter((v) => villainsBeaten(t).includes(v.id)).length} of ${LAIR_VILLAINS.length} caught.`}
                       </span>
+                      <span className="arena__mode-art" aria-hidden>
+                        {villain("rug-rascal") && <VillainFigure v={villain("rug-rascal")!} className="arena__mode-fig" />}
+                      </span>
                     </button>
                     <button type="button" className="arena__mode arena__mode--islanders" onClick={() => setView({ kind: "islanders" })}>
                       <b>Islanders</b>
                       <span>Fight the other characters as bots, superpowers and all. Try anyone before you unlock them.</span>
+                      <ModeArt srcs={PLAYERS.slice(2, 4).map(charArt)} />
                     </button>
                     {/* The Daily Rival lives in the Arena now (owner 2026-12-13); the red dot says today's is unplayed. */}
                     <Link href="/play/rival" className="arena__mode arena__mode--rival">
@@ -161,10 +166,12 @@ export function ArenaScreen({ campaign }: { campaign: CampaignIndex }) {
                         Daily Rival {!p.rival[rivalDay()] && <span className="arena__dot" aria-label="Today's challenge is waiting" />}
                       </b>
                       <span>{p.rival[rivalDay()] ? "Played today. A new one comes tomorrow." : "Who's the better raider-hunter today? One try a day."}</span>
+                      <ModeArt srcs={[`/art/flat/rivals/${rivalFor(p.profile.gender, p.profile.rival)}/hello.webp`]} />
                     </Link>
                     <div className="arena__mode arena__mode--pvp" aria-disabled>
                       <b>Find a player</b>
                       <span>Battle real players. Coming soon: it needs sign-in with X.</span>
+                      <ModeArt srcs={["/art/flat/players/00_alex.webp", "/art/flat/players/00_sam.webp"]} />
                     </div>
                   </div>
                   <div className="arena__record">
@@ -666,6 +673,8 @@ function Match({ mentor, islander, villain: vil, questions, seed, name, look, my
           {/* Lair mood (owner 2026-12-13: lair art after the hackathon): a colour tint over the colosseum, under the
               fighters, so they stay readable. Light dim only, no blur. Colours per villain in kit.css. */}
           {vil && !LAIRS_READY.includes(vil.id) && <span className="battle__tint" aria-hidden />}
+          {/* Owner 2026-12-14 ("the arena needs more saturation"): a colour wash on the pastel colosseum, under the fighters. */}
+          {!vil && <span className="battle__wash" aria-hidden />}
           {/* The rings are drawn in code on the ring-free floor, where the painted ones were (QC 2026-12-13). */}
           <span className="battle__floor-ring battle__floor-ring--blue" aria-hidden />
           <span className="battle__floor-ring battle__floor-ring--red" aria-hidden />
@@ -985,5 +994,17 @@ function Result({ view, onAgain, onBack, onVillain }: { view: Extract<View, { ki
         </TactileButton>
       </div>
     </div>
+  );
+}
+
+/** Art on an Arena mode card (owner 2026-12-14: the cards were missing images): one or two figures on the right. */
+function ModeArt({ srcs }: { srcs: string[] }) {
+  return (
+    <span className={`arena__mode-art${srcs.length > 1 ? " is-pair" : ""}`} aria-hidden>
+      {srcs.map((src) => (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img key={src} src={src} alt="" className="arena__mode-fig" loading="lazy" draggable={false} />
+      ))}
+    </span>
   );
 }
