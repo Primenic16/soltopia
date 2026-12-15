@@ -3548,3 +3548,6 @@ html[data-night] .play .ui-btn--ghost, html[data-night] .play .scan .ui-btn--gho
 /* Night AA: the Rival's purple "Play today's challenge" gets white text; Me's selected sort chip a deeper purple. */
 html[data-night] .play[data-theme] .rival .ui-btn--mint { --text: #fff; color: #fff; }
 html[data-night] .coll__sort.is-on { background: #7c2ee8; color: #fff; }
+
+/* Onboarding: Sollie's gender question under the name field (owner 2026-12-15). */
+.onboard__ask { margin: 14px 0 6px; font-weight: 800; text-align: center; }

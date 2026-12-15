@@ -83,7 +83,7 @@ export function StoryIntro({ onDone }: { onDone: () => void }) {
           ))}
         </span>
         <button type="button" className="ui-btn ui-btn--mint intro__next" onClick={() => (last ? onDone() : setI(i + 1))}>
-          {last ? "Let's go" : "Next"}
+          {last ? "Yes!" : "Next"}
         </button>
       </div>
     </section>

@@ -166,9 +166,10 @@ function Onboarding() {
   const [introDone, setIntroDone] = useState(!STORY_READY);
   const STEPS = 3;
   const [look, setLook] = useState<PlayerLook | null>(null);
-  const myLook: PlayerLook = look ?? DEFAULT_LOOK.female;
-  // No separate gender step (critique 2026-12-12, #5): the picker's Female/Male sets the rival.
-  const gender = myLook.base;
+  // Sollie asks your name and gender together, right after you say yes (owner 2026-12-15).
+  // Gender sets your rival and which starter the picker opens on.
+  const [gender, setGender] = useState<"female" | "male">("female");
+  const myLook: PlayerLook = look ?? DEFAULT_LOOK[gender];
   const finish = () => {
     // Ask the browser to keep our save through storage clean-ups (granted silently or ignored).
     void navigator.storage?.persist?.().catch(() => {});
@@ -205,6 +206,8 @@ function Onboarding() {
               <span className="sr-only">Your name</span>
               <input value={name} onChange={(e) => setName(e.target.value)} maxLength={24} placeholder="Your name (optional)" autoComplete="nickname" />
             </label>
+            <p className="onboard__ask">{ONBOARDING_COPY.askGenderIntro}</p>
+            <OptionList items={GENDER_CHOICES} value={gender} onPick={(g) => { setGender(g); setLook(null); }} />
             <div className="onboard__nav">
               <TactileButton big tone="primary" onClick={() => setStep(1)}>
                 Next
@@ -245,6 +248,11 @@ function Onboarding() {
     </div>
   );
 }
+
+const GENDER_CHOICES = [
+  { id: "female", label: "Female" },
+  { id: "male", label: "Male" },
+] as const;
 
 /** The roast choices, each with Sollie's sample line under it. */
 const ROAST_CHOICES = ROAST.map((r) => ({ id: r.id, label: r.id === "savage" ? `${r.label} (18+)` : r.label, sub: `“${r.sample}”` }));
