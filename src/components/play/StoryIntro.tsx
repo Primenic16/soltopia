@@ -23,12 +23,14 @@ const PANELS: Panel[] = [
   { pic: 2, scene: "/art/flat/worlds/crypto-basics/restored.webp", night: true, text: OPENING.captions[1] },
   // Morning on the beach: Bernie's beach (World 2) stands in.
   { ...BEACH, lead: OPENING.captions[2], text: OPENING.sollie[0] },
+  { ...BEACH, who: "You", text: OPENING.you },
   { ...BEACH, text: OPENING.sollie[1] },
-  { ...BEACH, mask: true, text: OPENING.sollie[2] },
+  { ...BEACH, text: OPENING.sollie[2] },
+  { ...BEACH, mask: true, text: OPENING.sollie[3] },
   { ...BEACH, text: OPENING.go },
 ];
 
-/** About 27 seconds in all (29 with the longer raid card): captions stay 9 s, Sollie's short bubbles 4.5 s. Reduced motion turns the auto-advance off. */
+/** About 38 seconds in all: captions stay 9 s, Sollie's short bubbles 4.5 s. Reduced motion turns the auto-advance off. */
 const panelMs = (p: Panel) => (p.who ? 4500 : 9000);
 
 export function StoryIntro({ onDone }: { onDone: () => void }) {
@@ -59,7 +61,7 @@ export function StoryIntro({ onDone }: { onDone: () => void }) {
         )}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         {!ready && p.figure && <img className="intro__figure" src={p.figure} alt="" aria-hidden />}
-        {!ready && p.night && <span className="intro__wallet" aria-hidden>0.00</span>}
+        {!ready && p.night && <span className="intro__wallet" aria-hidden>$0.01</span>}
         {p.mask && (
           <span className="intro__mask" aria-hidden>
             <GoldMask size={72} />

@@ -17,10 +17,13 @@ export const OPENING = {
     "Morning. You wake on the beach, wrapped in a blanket.",
   ],
   sollie: [
-    "You were washed up. I patched you up.",
+    "Ahhh, you finally woke up!",
+    "You're on Soltopia, my friend. You washed up on the beach, I found you and patched you up!",
     "Now I need a partner. They don't know your face.",
     "They leave one of these on every door. A little gold mask. Nobody knows what it means. Yet.",
   ],
+  /** Your one line on the beach (owner 2026-12-15). */
+  you: "Where... where am I?",
   /** The intro's last panel (owner 2026-12-14: one short intro, "go" last). Sollie's line from the old opening. */
   go: "The mentors will train you, one lesson at a time. Partners?",
 };
