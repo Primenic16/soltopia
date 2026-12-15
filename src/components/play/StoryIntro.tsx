@@ -28,8 +28,8 @@ const PANELS: Panel[] = [
   { ...BEACH, text: OPENING.go },
 ];
 
-/** About 27 seconds in all: captions stay 7 s, Sollie's short bubbles 4.5 s. Reduced motion turns the auto-advance off. */
-const panelMs = (p: Panel) => (p.who ? 4500 : 7000);
+/** About 27 seconds in all (29 with the longer raid card): captions stay 9 s, Sollie's short bubbles 4.5 s. Reduced motion turns the auto-advance off. */
+const panelMs = (p: Panel) => (p.who ? 4500 : 9000);
 
 export function StoryIntro({ onDone }: { onDone: () => void }) {
   const [i, setI] = useState(0);

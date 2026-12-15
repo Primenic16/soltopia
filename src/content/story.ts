@@ -13,7 +13,7 @@ import { MENTOR_SENDOFF } from "./villains.ts";
 export const OPENING = {
   captions: [
     "Soltopia. Sun, trade and laughter. Arnold watches the market on his big screen.",
-    "One night, hooded raiders land. Doors are kicked in. Wallets flash 0.00. Then they run, up the mountain.",
+    "One night in Soltopia, hooded raiders ravaged the islanders' houses. Doors kicked in, crypto wallets flashing $0.01, cries in the night. Then they ran to the mountain.",
     "Morning. You wake on the beach, wrapped in a blanket.",
   ],
   sollie: [
