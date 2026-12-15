@@ -6,6 +6,13 @@
 - **Built for:** Long Tail, a Solana hackathon by CoinGecko × Superteam (Dec 2026)
 - **Data:** [CoinGecko API](https://www.coingecko.com/en/api)
 
+- **Demo video (2:09):** https://youtu.be/RBDw0Kk5O2I
+- **Built during the hackathon:** the first commit is from 8 Dec 2026. Everything here was built in the Long Tail build window.
+
+| Story intro | Live CoinGecko question | Arnold's Big Screen | Token full check |
+|---|---|---|---|
+| ![Story intro](docs/screenshots/01_welcome_story_intro.jpg) | ![Live CoinGecko question](docs/screenshots/05_live_coingecko_question.jpg) | ![Big Screen market tabs](docs/screenshots/08_bigscreen_market_tabs.jpg) | ![Solana token full check](docs/screenshots/10_bigscreen_full_check.jpg) |
+
 > Practice only. No real money, no trading, no financial advice. `$TOPIA` is game money: you earn it by playing, you can't buy it, and it has no real value.
 
 ## What you do in the game
