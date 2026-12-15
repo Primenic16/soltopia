@@ -19,11 +19,12 @@ export const OPENING = {
   sollie: [
     "Ahhh, you finally woke up!",
     "You're on Soltopia, my friend. You washed up on the beach, I found you and patched you up!",
-    "Now I need a partner. They don't know your face.",
+    "Don't worry. You're safe here!",
+    "Well, my friends' assets have been stolen. You could help me find the culprits.",
     "They leave one of these on every door. A little gold mask. Nobody knows what it means. Yet.",
   ],
-  /** Your one line on the beach (owner 2026-12-15). */
-  you: "Where... where am I?",
+  /** Your lines on the beach (owner 2026-12-15). */
+  you: ["Where... where am I?", "Th... thank you! I don't remember anything!", "How can I help you back?"],
   /** The intro's last panel (owner 2026-12-14: one short intro, "go" last). Sollie's line from the old opening. */
   go: "The mentors will train you, one lesson at a time. Partners?",
 };
