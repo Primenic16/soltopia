@@ -29,6 +29,8 @@ const nextConfig: NextConfig = {
   // The store app ships its files inside the APK, so it has no deploys to tell apart: no ?dpl= on its assets.
   ...(mobile ? {} : { deploymentId: BUILD_ID }),
   env: { NEXT_PUBLIC_BUILD_ID: BUILD_ID },
+  // Dev only: let the owner's phone on the home Wi-Fi load the dev server (its IP changes).
+  allowedDevOrigins: ["192.168.*.*", "10.*.*.*", "*.local"],
   // Cache Components can't be used with a static export (Next 16), so the store build turns them off.
   pageExtensions: mobile ? ["tsx"] : devPages ? ["dev.tsx", "tsx", "ts", "jsx", "js"] : ["tsx", "ts", "jsx", "js"],
   cacheComponents: !mobile,
@@ -41,17 +43,18 @@ const nextConfig: NextConfig = {
         trailingSlash: true,
         images: { unoptimized: true },
       }
-    : {}),
-  // soltopia.live (owner's domain, 2026-12-14): www goes to the apex, straight to the game. "/" -> /play is
-  // src/app/page.tsx. A static export has no redirects, so the store build leaves them out.
-  ...(mobile
-    ? {}
     : {
+        // A static export has no redirects, so the store build leaves them out.
         async redirects() {
+          // soltopia.live (owner's domain, 2026-12-14): www goes to the apex, its root straight to the game.
+          // "/" -> /play is src/app/page.tsx.
           const www = [{ type: "host" as const, value: "www.soltopia.live" }];
           return [
             { source: "/", has: www, destination: "https://soltopia.live/play", permanent: true },
             { source: "/:path+", has: www, destination: "https://soltopia.live/:path+", permanent: true },
+            // Old /play/home links (Home moved to /play on 2026-12-10). A config redirect, not a page that calls
+            // redirect(): that page tripped the dev "instant" check and showed "1 Issue" on every load.
+            { source: "/play/home", destination: "/play", permanent: false },
           ];
         },
       }),

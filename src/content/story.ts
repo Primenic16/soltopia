@@ -13,14 +13,20 @@ import { MENTOR_SENDOFF } from "./villains.ts";
 export const OPENING = {
   captions: [
     "Soltopia. Sun, trade and laughter. Arnold watches the market on his big screen.",
-    "One night, hooded raiders land. Doors are kicked in. Wallets flash 0.00. Then they run, up the mountain.",
+    "One night in Soltopia, hooded raiders ravaged the islanders' houses. Doors kicked in, crypto wallets flashing $0.01, cries in the night. Then they ran to the mountain.",
     "Morning. You wake on the beach, wrapped in a blanket.",
   ],
   sollie: [
-    "You were washed up. I patched you up.",
-    "Now I need a partner. They don't know your face.",
+    "Ahhh, you finally woke up!",
+    "You're on Soltopia, my friend. You washed up on the beach, I found you and patched you up!",
+    "Don't worry. You're safe here!",
+    "Well, my friends' assets have been stolen. You could help me find the culprits.",
     "They leave one of these on every door. A little gold mask. Nobody knows what it means. Yet.",
   ],
+  /** Your lines on the beach (owner 2026-12-15). */
+  you: ["Where... where am I?", "Th... thank you! I don't remember anything!", "How can I help you back?"],
+  /** The intro's last panel (owner 2026-12-14: one short intro, "go" last). Sollie's line from the old opening. */
+  go: "The mentors will train you, one lesson at a time. Partners?",
 };
 
 /** Each mentor after the lessons: their Arena fight, then their life once their villain falls. */

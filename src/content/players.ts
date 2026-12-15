@@ -40,7 +40,7 @@ export const TIER_HP: Record<Tier, number> = { 0: 2500, 1: 2625, 2: 2750, 3: 287
 
 export const PLAYERS: PlayerChar[] = [
   { id: "alex", file: "00_alex", base: "male", name: "Alex", style: "Free starter", tier: 0 },
-  { id: "sam", file: "00_sam", base: "female", name: "Sam", style: "Free starter", tier: 0 },
+  { id: "sam", file: "00_sam", base: "female", name: "Rachel", style: "Free starter", tier: 0 },
   { id: "finn", file: "04_finn", base: "male", name: "Finn", style: "The nervous newbie", tier: 1, milestone: { kind: "world", num: 1 } },
   { id: "mateo", file: "02_mateo", base: "male", name: "Mateo", style: "The hype guy", tier: 1 },
   { id: "leila", file: "09_leila", base: "female", name: "Leila", style: "The bargain hunter", tier: 1 },
@@ -69,7 +69,7 @@ export const playerChar = (id: string | undefined | null) => (id ? BY_ID.get(id)
 export const STARTERS = PLAYERS.filter((c) => c.tier === 0);
 /** Characters the shop sells (earned ones are never for sale). */
 export const SOLD = PLAYERS.filter((c) => c.tier > 0 && !c.earned);
-/** The look's character, or the starter that matches its base (Sam for female, Alex for male). */
+/** The look's character, or the starter that matches its base (Rachel for female, Alex for male; her id stays "sam"). */
 export const charOf = (look: { base: PlayerBase; character?: string }) =>
   playerChar(look.character) ?? STARTERS.find((c) => c.base === look.base) ?? STARTERS[0];
 export const charKey = (id: string) => `player:${id}`;

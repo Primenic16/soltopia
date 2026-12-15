@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { PLAYERS, STARTERS, TIER_PRICE, charKey, charOf, charPrice, milestoneMet, ownsChar, playerChar } from "../src/content/players.ts";
 
-test("roster: 21 characters (19 + the two earned rivals), unique ids, two free starters (Sam female, Alex male)", () => {
+test("roster: 21 characters (19 + the two earned rivals), unique ids, two free starters (Rachel female, Alex male)", () => {
   assert.equal(PLAYERS.length, 21);
   assert.equal(new Set(PLAYERS.map((c) => c.id)).size, 21);
   assert.deepEqual(STARTERS.map((c) => [c.id, c.base]).sort(), [["alex", "male"], ["sam", "female"]]);

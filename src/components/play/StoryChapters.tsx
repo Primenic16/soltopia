@@ -83,20 +83,22 @@ const SCENES: Record<string, () => ReactNode> = {
   ),
   play: () => (
     <ol className="story__steps">
-      <li>
-        {img("/art/flat/sollie/hint.webp", "story__step-art")}
+      <li className="story__step story__step--learn">
+        <span className="story__step-stage">{img("/art/flat/sollie/hint.webp", "story__step-art")}</span>
         <b>Learn</b>
-        <small>Lessons</small>
+        <small>Missions with Sollie</small>
       </li>
-      <li>
-        {img("/art/flat/mentors/ali/hello.webp", "story__step-art")}
+      <li className="story__step story__step--fight">
+        <span className="story__step-stage">{img("/art/flat/mentors/ali/hello.webp", "story__step-art")}</span>
         <b>Fight</b>
-        <small>Arena</small>
+        <small>Beat the mentors</small>
       </li>
-      <li>
-        <Fig id="rug-rascal" className="story__step-art" />
+      <li className="story__step story__step--climb">
+        <span className="story__step-stage">
+          <Fig id="rug-rascal" className="story__step-art" />
+        </span>
         <b>Climb</b>
-        <small>Rug Mountain</small>
+        <small>Catch the raiders</small>
       </li>
     </ol>
   ),

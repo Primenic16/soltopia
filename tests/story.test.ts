@@ -29,7 +29,7 @@ test("every mentor has story lines; a win ends with the send-off", () => {
 
 test("no dialogue names a real person or case", () => {
   const lines = [
-    ...OPENING.captions, ...OPENING.sollie, CASE_NOTEBOOK.cover, CASE_NOTEBOOK.empty, CASE_NOTEBOOK.summitHint,
+    ...OPENING.captions, ...OPENING.sollie, ...OPENING.you, CASE_NOTEBOOK.cover, CASE_NOTEBOOK.empty, CASE_NOTEBOOK.summitHint,
     ...Object.values(SOLLIE_CASE), ...Object.values(ARNOLD_TRAIL),
     ...Object.values(VILLAIN_LINES).flatMap((l) => Object.values(l)),
     ...Object.values(CASE_NOTEBOOK.pages).flatMap((p) => Object.values(p)),

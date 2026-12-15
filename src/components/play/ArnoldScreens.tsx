@@ -118,7 +118,7 @@ export function ArnoldBillboard({ deskHref = "/play/desk" }: { deskHref?: string
                 </li>
               ))}
             </ul>
-            <CoinGeckoCredit dark live lead="Live from" extra={`updated ${timeOf(load.data.fetchedAt)}`} />
+            <CoinGeckoCredit live lead="Live from" extra={`updated ${timeOf(load.data.fetchedAt)}`} />
           </>
         )}
       </div>
@@ -218,6 +218,11 @@ export function DeskScreen({ campaign }: { campaign: CampaignIndex }) {
                   </>
                 )}
               </div>
+              {!coinPlaying && (
+                <Link className="ui-btn ui-btn--ghost desk__scan" href="/play/scanner" style={{ marginTop: 16, width: "100%" }}>
+                  Check any token on Arnold&apos;s Big Screen
+                </Link>
+              )}
             </section>
           </>
         );

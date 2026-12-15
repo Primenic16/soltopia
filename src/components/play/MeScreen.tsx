@@ -1,13 +1,12 @@
 "use client";
-// Me: your character first (the creator, saved as you change it), then Sollie and settings, the cast and the shop.
+// Me: your character first (the one character maker, saved as you change it), then the Arena, settings and the shop. All character unlocks happen here.
 import Link from "next/link";
 import type { CampaignIndex } from "@/lib/campaign/types";
 import { progression } from "@/lib/progressionStore";
 import { ArtSlot } from "@/components/ui";
 import { Hud, PlayShell } from "./PlayShell";
 import { readTopia } from "@/lib/topia";
-import { Creator, currentLook } from "./Creator";
-import { CAST_READY } from "@/content/players";
+import { currentLook } from "./Creator";
 import { ShareOnX } from "./ShareOnX";
 import { ARENA_READY } from "@/lib/arena";
 import { CharacterPicker, milestoneFacts } from "./CharacterPicker";
@@ -21,12 +20,8 @@ export function MeScreen({ campaign }: { campaign: CampaignIndex }) {
           <div className="cast me">
             <p className="territory__eyebrow">Me</p>
             <h1 className="territory__title">Your character</h1>
-            <section className="cast__you" aria-labelledby="you-h">
-              {CAST_READY ? (
-                <CharacterPicker look={currentLook(p)} owned={readTopia(p.topia).owned} balance={readTopia(p.topia).balance} facts={milestoneFacts(campaign, p)} onChange={(l) => progression.setProfile({ look: l })} title={p.profile.name ?? "You"} />
-              ) : (
-                <Creator look={currentLook(p)} owned={readTopia(p.topia).owned} onChange={(l) => progression.setProfile({ look: l })} title={p.profile.name ?? "You"} />
-              )}
+            <section className="cast__you" id="collection" aria-label="Your characters">
+              <CharacterPicker look={currentLook(p)} owned={readTopia(p.topia).owned} balance={readTopia(p.topia).balance} facts={milestoneFacts(campaign, p)} onChange={(l) => progression.setProfile({ look: l })} title={p.profile.name ?? "You"} nav />
             </section>
             <ShareOnX className="me__share" />
             <nav className="me__links" aria-label="More">
@@ -38,16 +33,12 @@ export function MeScreen({ campaign }: { campaign: CampaignIndex }) {
               )}
               <Link href="/play/sollie" className="me__link">
                 <ArtSlot id="sollie.idle" className="me__link-art" decorative />
-                <span><b>Sollie and settings</b><small>Roast level, sound, your journey, achievements</small></span>
-              </Link>
-              <Link href="/play/cast" className="me__link">
-                <ArtSlot id="flat.nathalie.full" className="me__link-art" decorative />
-                <span><b>Meet the cast</b><small>Guides, mentors, rivals and islanders</small></span>
+                <span><b>Settings</b><small>Roast level, age, your rival, badges, your save</small></span>
               </Link>
               <Link href="/play/shop" className="me__link">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src="/brand/topia-coin.webp" alt="" className="me__link-art" />
-                <span><b>Topia shop</b><small>Open chests, and soon buy clothes</small></span>
+                <span><b>Topia shop</b><small>Open chests, get a streak freeze</small></span>
               </Link>
             </nav>
           </div>

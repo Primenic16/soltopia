@@ -1,11 +1,8 @@
 "use client";
 // One world's mission path: any number of story missions, then the mastery challenge.
 import { lookOf } from "@/content/playerLook";
-import Link from "next/link";
 import type { CampaignIndex } from "@/lib/campaign/types";
 import { computeUnlocks } from "@/lib/campaign/unlocks";
-import { canTakePlacement } from "@/lib/progression";
-import { localDay } from "@/lib/progressionStore";
 import { ArtSlot } from "@/components/ui";
 import { Hud, PlayShell } from "./PlayShell";
 import { MissionPath } from "./MissionPath";
@@ -15,7 +12,6 @@ import { PLAYER_IN_SCENES, STAGES } from "@/content/stages";
 import { asset } from "@/content/assets";
 import { WorldStage, fixedSpots } from "./WorldStage";
 import { WORLD_FIXES } from "@/content/worldFixes";
-import { Icon, NextArrow } from "@/components/ui/kit";
 import { STORY_READY } from "@/lib/arena";
 import { readTopia } from "@/lib/topia";
 import { MentorHome } from "./RugMountain";
@@ -81,31 +77,10 @@ export function WorldScreen({ campaign, worldId }: { campaign: CampaignIndex; wo
                   {w.art.diorama && <ArtSlot id={w.art.diorama} className="territory__diorama" />}
                 </>
               )}
-              {u.worlds[w.id] === "open" && w.mastery && (
-                <div className="skip">
-                  <span className="skip__badge" aria-hidden>
-                    {Icon.target}
-                  </span>
-                  {canTakePlacement(p, w.id, localDay()) ? (
-                    <>
-                      <p>
-                        <b>Already know this?</b> Pass the skip test to jump to the next world.
-                      </p>
-                      <Link className="ui-btn ui-btn--ghost" href={`/play/${w.id}/test`}>
-                        Take the skip test
-                        <NextArrow />
-                      </Link>
-                    </>
-                  ) : (
-                    <p>You took the skip test today. You can try again tomorrow.</p>
-                  )}
-                </div>
-              )}
               {p.placement[w.id]?.passed && <p className="skip skip--done">You skipped this world with the skip test. Its missions are open any time.</p>}
               </div>
               <div className="territory__path">
               <MissionPath worldId={w.id} worldNum={w.num} stops={w.mastery ? [...w.missions, w.mastery] : w.missions} locks={u.missions} p={p} mentor={mentorFor(w.id)} />
-              <Link className="cast-link toc-link" href={`/play/learn#${w.id}`}>Every lesson in this world →</Link>
               </div>
             </section>
           </>

@@ -40,13 +40,17 @@ export const ONBOARDING_COPY = {
   askLook: "Now make your character",
   lookWhy: "This is you on the island. Female or Male also picks your rival. Change either any time from Me.",
   intro: "I'm Sollie, the island's detective. You washed up on my beach.",
-  askName: "What should I write in my notebook? Your name, partner.",
+  askName: "Partners it is! What should I write in my notebook? Your name, partner.",
+  askGenderIntro: "And are you a woman or a man?",
   askGoal: (name: string | null) => `What do you want out of this${name ? `, ${name}` : ""}?`,
   askLevel: "How much do you know already? Be honest. Detectives can tell.",
   askDaily: "How much time can you give the case each day?",
   askAge: "Before I roast you properly: how old are you?",
   askRoast: "How much roasting can you take?",
   savageLocked: "Savage is 18+ only. You get Cheeky at most.",
+  /** The one roast question in onboarding (owner 2026-12-14: "keep this but make it simpler"). */
+  askRoastOnly: "How much roasting can you take?",
+  roastNote: "Picking Savage means you're 18 or older. Change it any time in Settings.",
   done: "Practice only: no real money, no trading advice.",
 };
 

@@ -4,28 +4,25 @@
 import { readTopia, unopened } from "@/lib/topia";
 import Link from "next/link";
 import { useEffect, useState, type ReactNode } from "react";
-import { DAILY_GOAL_XP, liveStreak, xpToday, type DailyGoal, type ProgressionState, type RoastLevel } from "@/lib/progression";
-import { AGES, DAILY_GOALS, GOALS, IMPOSSIBLE, LEVELS, ONBOARDING_COPY, ROAST } from "@/content/onboarding";
-import { progression, rivalDay, today, useProgression } from "@/lib/progressionStore";
+import { liveStreak, type ProgressionState, type RoastLevel } from "@/lib/progression";
+import { ONBOARDING_COPY, ROAST } from "@/content/onboarding";
+import { progression, today, useProgression } from "@/lib/progressionStore";
 import { ARENA_READY, STORY_READY } from "@/lib/arena";
 import { StoryIntro } from "./StoryIntro";
-import { STORY_FIRST_KEY, StoryChapters } from "./StoryChapters";
+import { STORY_FIRST_KEY } from "./StoryChapters";
 import type { CampaignIndex } from "@/lib/campaign/types";
-import { asset } from "@/content/assets";
-import { ArtSlot, StatPill, TactileButton, Logo, VolumeControl } from "@/components/ui";
+import { ArtSlot, TactileButton, VolumeControl } from "@/components/ui";
 import { MyAvatar } from "@/components/Avatar";
 import { installSounds } from "@/lib/sound";
 import { setTrack } from "@/lib/music";
 import { Welcome } from "./Welcome";
 import { MomentHost } from "./MomentCard";
 import { PlayLoading } from "./PlayLoading";
-import { Creator } from "./Creator";
-import { CAST_READY } from "@/content/players";
 import { CharacterPicker } from "./CharacterPicker";
 import { rememberReferrer, syncReferrals } from "@/lib/share";
 import { DEFAULT_LOOK, type PlayerLook } from "@/content/playerLook";
 import { DEMO_KEY, TESTER_KEY } from "@/lib/campaign/unlocks";
-import { Highlight, Icon, PillNav, RoundBack, SwipeButton, type NavTab } from "@/components/ui/kit";
+import { Icon, PillNav, RoundBack, type NavTab } from "@/components/ui/kit";
 
 export type Tab = "home" | "adventure" | "rival" | "arena" | "shop" | "me" | "sollie";
 
@@ -67,8 +64,6 @@ export function PlayShell({ tone, tab, worldId, calm, children }: { tone: "twili
   const theme = THEME;
   const tint = worldId ? { "data-world": worldId } : {};
   const [hydrated, setHydrated] = useState(false);
-  // The story's six chapters show once, right after onboarding (owner 2026-12-14), and can be skipped.
-  const [, storyClosed] = useState(0);
   useEffect(() => {
     installSounds();
     // Calm island music everywhere; an Arena fight switches to its own track while it runs (ArenaScreen).
@@ -77,19 +72,8 @@ export function PlayShell({ tone, tab, worldId, calm, children }: { tone: "twili
   }, []);
   if (!hydrated) return <PlayLoading />;
   if (!p.profile.onboarded) return <Onboarding />;
-  if (STORY_READY && localStorage.getItem(STORY_FIRST_KEY) === "1")
-    return (
-      <div className="play play--twilight" data-theme={theme}>
-        <div className="story-first">
-          <StoryChapters
-            onDone={() => {
-              localStorage.removeItem(STORY_FIRST_KEY);
-              storyClosed((n) => n + 1);
-            }}
-          />
-        </div>
-      </div>
-    );
+  // The six chapters live on /play/story only (owner 2026-12-14: no auto-show). Clear the old first-run flag.
+  if (localStorage.getItem(STORY_FIRST_KEY)) localStorage.removeItem(STORY_FIRST_KEY);
   if (!tab)
     return (
       <div className={`play play--${tone}${worldId ? " play--world" : ""}`} data-theme={theme} {...tint}>
@@ -111,35 +95,14 @@ export const pillTabs = (p: ProgressionState): NavTab[] => [
   { id: "home", href: "/play", label: "Home", icon: Icon.home },
   { id: "adventure", href: "/play/map", label: "Map", icon: Icon.map },
   // Owner 2026-12-13 ("Map tile + nav"): the Arena tab takes the Rival tab's place; the Daily Rival is one of its modes.
+  // No "Rival waiting" dot (owner 2026-12-14, cut item 7): the Daily Rival is reached from the Arena only.
   ARENA_READY
-    ? { id: "arena", href: "/play/arena", label: "Arena", icon: Icon.rival, feature: true, dot: p.rival[rivalDay()] ? undefined : "Today's Rival challenge is waiting" }
-    : { id: "rival", href: "/play/rival", label: "Rival", icon: Icon.rival, dot: p.rival[rivalDay()] ? undefined : "Today's challenge is waiting" },
+    ? { id: "arena", href: "/play/arena", label: "Arena", icon: Icon.rival, feature: true }
+    : { id: "rival", href: "/play/rival", label: "Rival", icon: Icon.rival },
   { id: "shop", href: "/play/shop", label: "Shop", icon: Icon.shop, dot: unopened(readTopia(p.topia)).length ? "A chest is waiting to be opened" : undefined },
   // Me: your own character's face is the icon (owner, 2026-12-11: "a dedicated icon").
   { id: "me", href: "/play/me", label: "Me", icon: Icon.sollie, face: <MyAvatar size={30} className="sx-nav__face" /> },
 ];
-
-/** Today's XP against the daily goal picked at onboarding. */
-export function DailyMeter({ p }: { p: ProgressionState }) {
-  const goal = DAILY_GOAL_XP[p.profile.dailyGoal];
-  const got = xpToday(p, today());
-  const pct = Math.min(1, got / goal);
-  return (
-    <HudItem
-      className={`hud__daily ${got >= goal ? "is-met" : ""}`}
-      title={`Daily goal: ${got} of ${goal} XP today`}
-      icon={
-        <svg viewBox="0 0 36 36" className="ui-daily__ring" aria-hidden>
-          <circle cx="18" cy="18" r="15" />
-          <circle cx="18" cy="18" r="15" strokeDasharray={`${pct * 94.2} 94.2`} className="is-fill" />
-          {got >= goal && <path d="M11 18.5l4.5 4.5 9.5-10" className="is-check" />}
-        </svg>
-      }
-      value={got >= goal ? "Goal ✓" : <>{got}<small>/{goal}</small></>}
-      label="Daily goal"
-    />
-  );
-}
 
 /** One stat in the top bar: icon, a big number and a small label under it. */
 function HudItem({ icon, value, label, title, className = "" }: { icon: ReactNode; value: ReactNode; label: string; title: string; className?: string }) {
@@ -155,7 +118,7 @@ function HudItem({ icon, value, label, title, className = "" }: { icon: ReactNod
 
 /**
  * The top bar on menu screens (map, world, rival, My Sollie): one white rounded bar with
- * today's XP against the daily goal, total XP, streak, $TOPIA and your avatar.
+ * streak, total XP, $TOPIA and your avatar. The daily-goal ring is archived (owner 2026-12-14, cut item 18).
  * Every number is from the save. Back button sits outside the bar when there is one.
  */
 export function Hud({ p, campaign, back }: { p: ProgressionState; campaign: CampaignIndex; back?: { href: string; label: string } }) {
@@ -174,7 +137,6 @@ export function Hud({ p, campaign, back }: { p: ProgressionState; campaign: Camp
       )}
       <VolumeControl className="hud__vol" />
       <div className="hud__bar">
-        <DailyMeter p={p} />
         <HudItem className="hud__streak" icon={Icon.flame} value={streak} label="Streak" title={`${streak} day streak`} />
         <HudItem className="hud__xp" icon={Icon.bolt} value={p.xp.toLocaleString("en-US")} label="XP" title={`${p.xp} XP in total`} />
         <Link href="/play/shop" className="hud__item hud__topia" aria-label={`${topia} $TOPIA: open the Topia shop`} title={`${topia} $TOPIA`}>
@@ -189,53 +151,43 @@ export function Hud({ p, campaign, back }: { p: ProgressionState; campaign: Camp
   );
 }
 
+/**
+ * First run (owner 2026-12-14, cut list items 1–5): Welcome (the one "practice only" line), one short story intro,
+ * your name, how much roasting you can take, then who you play. No trick question, no goal/level/daily questions.
+ * The roast step is the old age + roast screen made simple (owner 2026-12-14): three choices, no age question;
+ * Savage means 18+. The old flow is in archive/cuts_2026-12-14.
+ */
 function Onboarding() {
   const theme = THEME;
-  const [trap, setTrap] = useState<string | null>(null);
   const [name, setName] = useState("");
-  const [goal, setGoal] = useState<string | null>(null);
-  const [level, setLevel] = useState<string | null>(null);
-  const [dailyGoal, setDailyGoal] = useState<DailyGoal | null>(null);
-  const [age, setAge] = useState<"adult" | "minor" | null>(null);
-  const [roast, setRoast] = useState<RoastLevel>("cheeky");
+  const [roast, setRoast] = useState<RoastLevel>("gentle");
   const [step, setStep] = useState(0);
   const [welcome, setWelcome] = useState(true);
-  // The story's opening plays once, right before you pick who you play (docs/STORY.md).
   const [introDone, setIntroDone] = useState(!STORY_READY);
-  const STEPS = 8;
+  const STEPS = 3;
   const [look, setLook] = useState<PlayerLook | null>(null);
-  const myLook: PlayerLook = look ?? DEFAULT_LOOK.female;
-  // No separate gender step (critique 2026-12-12, #5): the creator's Female/Male sets the rival.
-  // "Other" stays available in Me → settings.
-  const gender = myLook.base;
-  const adult = age === "adult";
+  // Sollie asks your name and gender together, right after you say yes (owner 2026-12-15).
+  // Gender sets your rival and which starter the picker opens on.
+  const [gender, setGender] = useState<"female" | "male">("female");
+  const myLook: PlayerLook = look ?? DEFAULT_LOOK[gender];
   const finish = () => {
     // Ask the browser to keep our save through storage clean-ups (granted silently or ignored).
     void navigator.storage?.persist?.().catch(() => {});
-    if (STORY_READY) localStorage.setItem(STORY_FIRST_KEY, "1");
-    return progression.setProfile({ name: name.trim() || null, gender, goal, level, adult, roast: !adult && roast === "savage" ? "cheeky" : roast, dailyGoal: dailyGoal ?? "regular", look: myLook, onboarded: true, createdAt: new Date().toISOString() });
-  };
-
-  const nav = (canGo: boolean, last = false, label?: string) => (
-    <div className="onboard__nav">
-      {step > 1 && <RoundBack onClick={() => setStep(step - 1)} />}
-      <TactileButton big tone={last ? "mint" : "primary"} disabled={!canGo} onClick={() => (last ? finish() : setStep(step + 1))}>
-        {label ?? (last ? "Let's go" : "Next")}
-      </TactileButton>
-    </div>
-  );
-
-  const roastIdx = ROAST.findIndex((r) => r.id === roast);
-  const maxIdx = adult ? 2 : 1;
-  const pickAge = (a: "adult" | "minor") => {
-    setAge(a);
-    if (a === "minor" && roast === "savage") setRoast("cheeky");
+    return progression.setProfile({ name: name.trim() || null, gender, goal: null, level: null, adult: roast === "savage" ? true : null, roast, dailyGoal: "regular", look: myLook, onboarded: true, createdAt: new Date().toISOString() });
   };
 
   if (welcome)
     return (
       <div className="play play--twilight play--welcome" data-theme={theme}>
         <Welcome onStart={() => setWelcome(false)} />
+      </div>
+    );
+  if (!introDone)
+    return (
+      <div className="play play--twilight" data-theme={theme}>
+        <section className="onboard" aria-label="The story">
+          <StoryIntro onDone={() => setIntroDone(true)} />
+        </section>
       </div>
     );
   return (
@@ -248,104 +200,62 @@ function Onboarding() {
         </div>
         {step === 0 && (
           <>
-            <Logo className="onboard__logo" size="lg" />
             <ArtSlot id="sollie.idle" className="onboard__sollie" alt="Sollie the dodo" />
-            <p className="onboard__say">{IMPOSSIBLE.hello}</p>
-            <h1 className="onboard__trap">{IMPOSSIBLE.question}</h1>
-            <OptionList items={IMPOSSIBLE.answers} value={trap} onPick={(v) => { setTrap(v); setStep(1); }} />
+            <h1>{ONBOARDING_COPY.askName}</h1>
+            <label className="field">
+              <span className="sr-only">Your name</span>
+              <input value={name} onChange={(e) => setName(e.target.value)} maxLength={24} placeholder="Your name (optional)" autoComplete="nickname" />
+            </label>
+            <p className="onboard__ask">{ONBOARDING_COPY.askGenderIntro}</p>
+            <OptionList items={GENDER_CHOICES} value={gender} onPick={(g) => { setGender(g); setLook(null); }} />
+            <div className="onboard__nav">
+              <TactileButton big tone="primary" onClick={() => setStep(1)}>
+                Next
+              </TactileButton>
+            </div>
           </>
         )}
         {step === 1 && (
           <>
-            <ArtSlot id="sollie.wrong" className="onboard__sollie onboard__sollie--react" alt="Sollie, unimpressed" />
-            <p className="onboard__roast">{IMPOSSIBLE.roasts[trap ?? "a"]}</p>
-            <h1>{IMPOSSIBLE.verdict}</h1>
-            <p className="onboard__say">{IMPOSSIBLE.trip}</p>
-            {nav(true, false, "Take me to Soltopia")}
+            <ArtSlot id="sollie.hint" className="onboard__sollie onboard__sollie--react" alt="Sollie, getting ready to roast" />
+            <h1>{ONBOARDING_COPY.askRoastOnly}</h1>
+            <OptionList items={ROAST_CHOICES} value={roast} onPick={setRoast} />
+            <p className="onboard__note">{ONBOARDING_COPY.roastNote}</p>
+            <div className="onboard__nav">
+              <RoundBack onClick={() => setStep(0)} />
+              <TactileButton big tone="primary" onClick={() => setStep(2)}>
+                Next
+              </TactileButton>
+            </div>
           </>
         )}
         {step === 2 && (
           <>
-            <ArtSlot id="sollie.hint" className="onboard__sollie onboard__sollie--react" alt="Sollie, getting ready to roast" />
-            <h1>{ONBOARDING_COPY.askAge}</h1>
-            <OptionList items={AGES} value={age} onPick={pickAge} />
-            {age && (
-              <div className="roast-meter">
-                <h2>{ONBOARDING_COPY.askRoast}</h2>
-                <input
-                  type="range"
-                  min={0}
-                  max={2}
-                  step={1}
-                  value={roastIdx}
-                  aria-label="Roast tolerance"
-                  aria-valuetext={ROAST[roastIdx].label}
-                  onChange={(e) => setRoast(ROAST[Math.min(Number(e.target.value), maxIdx)].id)}
-                  className={`roast-meter__bar is-${roast}`}
-                />
-                <div className="roast-meter__labels">
-                  {ROAST.map((r, i) => (
-                    <button key={r.id} type="button" disabled={i > maxIdx} className={r.id === roast ? "is-on" : ""} onClick={() => setRoast(r.id)}>
-                      {r.label}
-                      {i === 2 && " 18+"}
-                    </button>
-                  ))}
-                </div>
-                <p className="roast-meter__sample">“{ROAST[roastIdx].sample}”</p>
-                {!adult && <p className="onboard__note">{ONBOARDING_COPY.savageLocked}</p>}
-              </div>
-            )}
-            {nav(Boolean(age))}
-          </>
-        )}
-        {step === 3 && (
-          <>
-            <ArtSlot id="sollie.idle" className="onboard__sollie" alt="Sollie the dodo" />
-            <h1>{ONBOARDING_COPY.intro}</h1>
-            <label className="field">
-              <span>{ONBOARDING_COPY.askName}</span>
-              <input value={name} onChange={(e) => setName(e.target.value)} maxLength={24} placeholder="Your name (optional)" autoComplete="nickname" />
-            </label>
-            {nav(true)}
-          </>
-        )}
-        {step === 4 && !introDone && <StoryIntro onDone={() => setIntroDone(true)} />}
-        {step === 4 && introDone && (
-          <>
             <h1>{ONBOARDING_COPY.askLook}</h1>
             <div className="cast__you onboard__creator">
-              {CAST_READY ? <CharacterPicker look={myLook} onChange={setLook} startersOnly title="Pick who you play" /> : <Creator look={myLook} onChange={setLook} hint="" soon={false} />}
+              <CharacterPicker look={myLook} onChange={setLook} startersOnly title="Pick who you play" />
             </div>
             <p className="onboard__note">{ONBOARDING_COPY.lookWhy}</p>
-            {nav(true)}
+            <div className="onboard__nav">
+              <RoundBack onClick={() => setStep(1)} />
+              <TactileButton big tone="mint" onClick={finish}>
+                Let&apos;s go
+              </TactileButton>
+            </div>
           </>
         )}
-        {step === 5 && (
-          <>
-            <h1>{ONBOARDING_COPY.askGoal(name.trim() || null)}</h1>
-            <OptionList items={GOALS} value={goal} onPick={setGoal} />
-            {nav(Boolean(goal))}
-          </>
-        )}
-        {step === 6 && (
-          <>
-            <h1>{ONBOARDING_COPY.askLevel}</h1>
-            <OptionList items={LEVELS} value={level} onPick={setLevel} />
-            {nav(Boolean(level))}
-          </>
-        )}
-        {step === 7 && (
-          <>
-            <h1>{ONBOARDING_COPY.askDaily}</h1>
-            <OptionList items={DAILY_GOALS} value={dailyGoal} onPick={setDailyGoal} />
-            {nav(Boolean(dailyGoal), true)}
-          </>
-        )}
-        <p className="onboard__note">{ONBOARDING_COPY.done}</p>
       </section>
     </div>
   );
 }
+
+const GENDER_CHOICES = [
+  { id: "female", label: "Female" },
+  { id: "male", label: "Male" },
+] as const;
+
+/** The roast choices, each with Sollie's sample line under it. */
+const ROAST_CHOICES = ROAST.map((r) => ({ id: r.id, label: r.id === "savage" ? `${r.label} (18+)` : r.label, sub: `“${r.sample}”` }));
 
 /** Big tappable single-choice list (onboarding and profile). */
 export function OptionList<T extends string>({ items, value, onPick }: { items: readonly { id: T; label: string; sub?: string }[]; value: T | null; onPick: (v: T) => void }) {

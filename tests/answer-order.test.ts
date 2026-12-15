@@ -1,6 +1,6 @@
 // Lead, 2026-12-13: 374 of 500 lesson questions list the right answer first, so tapping the first answer
 // must never be a winning strategy in any mode. Every mode that shows answers must reorder them:
-// missions, the Daily Quest, the Rival and skip tests through MissionPlayer (arrangeSteps per attempt),
+// missions and the Rival through MissionPlayer (arrangeSteps per attempt),
 // and the Arena through /api/arena (arrangeSteps per battle).
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -21,7 +21,7 @@ test("every screen that draws answer choices gets them reordered", () => {
     else assert.fail(`${f} draws answer choices without a reorder: send it through MissionPlayer or arrangeSteps`);
   }
   // The other modes reach answers only through MissionPlayer.
-  for (const f of ["QuestScreen.tsx", "RivalScreen.tsx", "PlacementRoute.tsx"]) assert.match(readFileSync(join(COMPONENTS, "play", f), "utf8"), /<MissionPlayer/);
+  for (const f of ["RivalScreen.tsx"]) assert.match(readFileSync(join(COMPONENTS, "play", f), "utf8"), /<MissionPlayer/);
 });
 
 test("in every world, tapping the first answer is right at most about a third of the time after reordering", () => {

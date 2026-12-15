@@ -55,7 +55,7 @@ type View =
 /** The share card for an Arena win: who you beat, with their existing art (lib/moments.ts). */
 function winMoment(world: string, foe?: string, vil?: VillainId): Moment | null {
   const v = villain(vil);
-  if (v) return arenaMoment({ key: `villain:${v.id}`, name: v.name, art: VILLAIN_ART_READY[v.id]?.includes("ready") ? { src: villainArt(v.id, "ready") } : { slot: "sollie.levelup" } });
+  if (v) return arenaMoment({ key: `villain:${v.id}`, name: v.name, villain: true, art: VILLAIN_ART_READY[v.id]?.includes("ready") ? { src: villainArt(v.id, "ready") } : { slot: "sollie.levelup" } });
   const c = playerChar(foe);
   if (c) return arenaMoment({ key: `islander:${c.id}`, name: c.name, art: { src: charArt(c) } });
   const m = MENTORS[world];
@@ -185,11 +185,7 @@ export function ArenaScreen({ campaign }: { campaign: CampaignIndex }) {
                       <span>{p.rival[rivalDay()] ? "Played today. A new one comes tomorrow." : "Who's the better raider-hunter today? One try a day."}</span>
                       <ModeArt srcs={[`/art/flat/rivals/${rivalFor(p.profile.gender, p.profile.rival)}/hello.webp`]} />
                     </Link>
-                    <div className="arena__mode arena__mode--pvp" aria-disabled>
-                      <b>Find a player</b>
-                      <span>Battle real players. Coming soon: it needs sign-in with X.</span>
-                      <ModeArt srcs={["/art/flat/players/00_alex.webp", "/art/flat/players/00_sam.webp"]} />
-                    </div>
+                    {/* "Find a player" (PvP, disabled) was cut (owner 2026-12-14); its card is in archive/cuts_2026-12-14/README.md. */}
                   </div>
                   <div className="arena__record">
                     <span>
@@ -888,7 +884,7 @@ function CrewScene() {
           <b>{name}:</b> “Okay, okay. You’re the real raider-hunter, not me. Can I join your crew?”
         </p>
         <p className="arena-result__home">Dario and Nathalie join your crew. Play as either one, free.</p>
-        <Link className="ui-btn ui-btn--ghost" href="/play/me">
+        <Link className="ui-btn ui-btn--ghost" href="/play/me#collection">
           See your crew
         </Link>
       </div>

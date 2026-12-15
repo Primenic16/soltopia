@@ -4,7 +4,7 @@
 import type { Visual } from "@/lib/lesson/types";
 import { fmtPrice } from "@/lib/market/candles";
 
-const DONUT_COLORS = ["#9945ff", "#14f195", "#ffb547", "#ff6b8b", "#4cc9f0", "#b8a6d9"];
+const DONUT_COLORS = ["#9945ff", "#14f195", "#ffc94d", "#ff6b8b", "#c9a6ff", "#bdb4d1"];
 
 export function VisualView({ visual, tag = "Real data", className }: { visual: Visual; tag?: string; className?: string }) {
   return (
@@ -143,11 +143,11 @@ function Gauge({ value, label }: { value: number; label: string }) {
   return (
     <div className="gauge">
       <svg viewBox="0 0 160 84" className="gauge__svg" role="img" aria-label={`${label}: ${Math.round(v)} out of 100, ${mood}`}>
-        <path d={arc(0, 0.25)} className="gauge__seg" stroke="#ff8aa4" />
-        <path d={arc(0.25, 0.45)} className="gauge__seg" stroke="#ffc38a" />
-        <path d={arc(0.45, 0.55)} className="gauge__seg" stroke="#ffe08a" />
-        <path d={arc(0.55, 0.75)} className="gauge__seg" stroke="#a8e6a1" />
-        <path d={arc(0.75, 1)} className="gauge__seg" stroke="#6fd6a8" />
+        <path d={arc(0, 0.25)} className="gauge__seg" stroke="#ff9fb5" />
+        <path d={arc(0.25, 0.45)} className="gauge__seg" stroke="#ffc94d" />
+        <path d={arc(0.45, 0.55)} className="gauge__seg" stroke="#ffe066" />
+        <path d={arc(0.55, 0.75)} className="gauge__seg" stroke="#a6f7cf" />
+        <path d={arc(0.75, 1)} className="gauge__seg" stroke="#6ff5b8" />
         <line x1={cx} y1={cy} x2={nx} y2={ny} className="gauge__needle" />
         <circle cx={cx} cy={cy} r="5" className="gauge__hub" />
         <text x="14" y="83" className="chart__axis">Fear</text>

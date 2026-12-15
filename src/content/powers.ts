@@ -5,7 +5,7 @@
 // - Every read goes through /api/power, cached server-side and shared by all players (free API plan).
 // - Wording: Aiko "see the 7-day high and low" (not "set your stop"); Leila and Mateo keep their warnings
 //   on the card; Valentina is a "spot the risk" exercise inside missions only (checklist first, pools second).
-// Starters (Alex, Sam) have no power.
+// Starters (Alex, Rachel) have no power.
 
 export type PowerKind =
   | "range7" | "trending" | "coolhead" | "profile" | "deepdive" | "longview" | "volatility" | "candles"

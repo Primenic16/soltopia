@@ -522,10 +522,10 @@ export const CARD_ART: Record<string, CardArtSpec> = {
   "mf.m2.card9": ["candles", { v: "anatomy", a: "open 5, high 7, low 4, close 6" }],
   "rs.m10.card7": ["checklist", { a: "Only pretend $1,000|Risk at most 1%|Stop-loss written first" }],
   /* ---------- "Sollie guides you" pass (2026-12-11): meet cards + split cards ---------- */
-  "cb.meet": ["icons", { a: "people|coin|heart", b: "Sollie|Ellie|let's go" }],
+  // cut from 1.1 (2026-12-14, cards in docs/curriculum/drafts/cb-01-cut-2026-12-14.json): "cb.meet": ["icons", { a: "people|coin|heart", b: "Sollie|Ellie|let's go" }],
   // Shown by BeachStage in MeetStage.tsx; these code scenes are the fallback.
-  "cb.intro": ["icons", { a: "people|heart|chart", b: "Sollie|mentors|let's go" }],
-  "cb.arnold": ["icons", { a: "people|chart|coin", b: "Arnold|real data|prices" }],
+  // cut from 1.1 (2026-12-14, cards in docs/curriculum/drafts/cb-01-cut-2026-12-14.json): "cb.intro": ["icons", { a: "people|heart|chart", b: "Sollie|mentors|let's go" }],
+  // cut from 1.1 (2026-12-14, cards in docs/curriculum/drafts/cb-01-cut-2026-12-14.json): "cb.arnold": ["icons", { a: "people|chart|coin", b: "Arnold|real data|prices" }],
   // cut from 1.1 (2026-12-12, cards in docs/curriculum/drafts/cb-01-cut-2026-12-12.json): "cb.m1.card8": ["agreement"],
   // cut from 1.1 (2026-12-12, cards in docs/curriculum/drafts/cb-01-cut-2026-12-12.json): "cb.m1.card9": ["checklist", { a: "Gold: heavy|Notes: need printing|Digital: just numbers" }],
   // cut from 1.1 (2026-12-12, cards in docs/curriculum/drafts/cb-01-cut-2026-12-12.json): "cb.m1.card10": ["bank", { v: "card" }],

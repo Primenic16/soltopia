@@ -9,8 +9,15 @@ export function sourceLabel(endpoint: string): string {
   if (/^\/coins\/[^/]+\/ohlc$/.test(e)) return "Coin OHLC candles";
   if (/^\/coins\/[^/]+\/market_chart/.test(e)) return "Coin market chart";
   if (e === "/search/trending") return "Trending search";
+  if (e === "/coins/top_gainers_losers") return "Top gainers";
+  if (e === "/coins/list/new") return "Newly listed coins";
+  if (/^\/coins\/[^/]+\/tickers$/.test(e)) return "Coin tickers (exchanges)";
   if (e === "/coins/categories") return "Coin categories";
   if (e.startsWith("/exchanges")) return "Exchanges";
+  if (/^\/onchain\/networks\/[^/]+\/tokens\/[^/]+\/info$/.test(e)) return "Onchain token info (GeckoTerminal)";
+  if (/^\/onchain\/networks\/[^/]+\/tokens\/[^/]+$/.test(e)) return "Onchain token data (GeckoTerminal)";
+  if (/\/ohlcv\//.test(e)) return "Onchain pool chart (GeckoTerminal)";
+  if (e === "/onchain/pools/megafilter") return "Onchain pool filter (GeckoTerminal)";
   if (e.startsWith("/onchain")) return "GeckoTerminal onchain pools";
   if (/^\/coins\/[^/]+$/.test(e)) return "Coin data";
   return e;
