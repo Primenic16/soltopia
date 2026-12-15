@@ -3551,3 +3551,19 @@ html[data-night] .coll__sort.is-on { background: #7c2ee8; color: #fff; }
 
 /* Onboarding: Sollie's gender question under the name field (owner 2026-12-15). */
 .onboard__ask { margin: 14px 0 6px; font-weight: 800; text-align: center; }
+
+/* World page on desktop (owner 2026-12-15): the nav gets its own column, card and path form one centred group,
+   the top bar hugs its content, no duplicate Ellie on the path, and the last missions clear the Start bar. */
+@media (min-width: 900px) {
+  .play .territory--world { grid-template-columns: minmax(0, 1.15fr) minmax(340px, 1fr); gap: 40px; }
+  .play .territory--world .trail__mentorbox { display: none; }
+  .play .territory--world .territory__path { padding-bottom: 150px; }
+  /* Top bar: the white stat pill wraps its stats; the avatar sits right after them. */
+  .play--world .hud--bar .hud__bar { flex: 0 1 auto; justify-content: flex-start; gap: 12px; padding-right: 8px; margin-left: 0; margin-right: auto; }
+  .play--world .hud--bar .hud__me { margin-left: 6px; }
+}
+@media (min-width: 1200px) {
+  /* Same 1160px column as Home, so the nav (placed for 1160) never touches it; the top bar lines up with it. */
+  .play .territory--world { max-width: 1160px; }
+  .play--world .hud--bar { max-width: 1160px; }
+}
